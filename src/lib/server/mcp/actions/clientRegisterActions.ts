@@ -5,6 +5,7 @@ import { validateRecordId } from '$lib/data/isUuid';
 import { getClient } from '$lib/server/clients/getClient';
 import { listClientsKeptBy } from '$lib/server/clients/listClients';
 import { moveClientStage } from '$lib/server/clients/moveClientStage';
+import { describeWebsiteCheck } from '$lib/data/websiteCheck/websiteCheck';
 import { refuseUnapprovedMove } from '$lib/server/clients/prospectApprovers';
 import { describeApprovalsOf } from '$lib/server/clients/describeApprovalsOf';
 import { resolveSalesperson } from '$lib/server/salesPeople/resolveSalesperson';
@@ -91,6 +92,7 @@ async function moveToStage(caller: McpCaller, input: Record<string, unknown>): P
 	const stage = parseClientStage(requestedStage);
 	const approvalRefusal = await refuseUnapprovedMove(caller.supabase, client, stage, caller.accountId);
 	if (approvalRefusal !== null) return approvalRefusal;
-	await moveClientStage(caller.supabase, client.id, stage, caller.accountId);
-	return `${client.name} is now at ${clientStageLabels[stage]}.`;
+	const check = await moveClientStage(caller.supabase, client, stage, caller.accountId);
+	const checkLine = check === null ? '' : `\n${describeWebsiteCheck(check)}`;
+	return `${client.name} is now at ${clientStageLabels[stage]}.${checkLine}`;
 }
