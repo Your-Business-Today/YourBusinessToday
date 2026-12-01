@@ -1,15 +1,12 @@
 <script lang="ts">
-	import NewsWatchListPanel from '$lib/components/news/NewsWatchListPanel.svelte';
-	import TabStrip from '$lib/components/workspace/TabStrip.svelte';
+	import NewsPageBody from '$lib/components/news/NewsPageBody.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
-	import { newsCrumbsFor, newsTabs, newsTitle, watchListTab } from '$lib/components/news/newsPageWords';
+	import { newsCrumbsFor, newsIntroduction, newsTitle } from '$lib/components/news/newsPageWords';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data } = $props();
 
-	const { newsOrganisation: organisation, watchList, suggestions, canKeepWatchList } = $derived(data);
-	const tabs = $derived(newsTabs(watchList.length));
-	let selectedTab = $state(watchListTab);
+	const { newsOrganisation: organisation, watchList, suggestions, stories, projects, canKeepWatchList } = $derived(data);
 </script>
 
 <svelte:head>
@@ -17,13 +14,9 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={newsCrumbsFor(organisation)} title={newsTitle}>
-	<p class="text-sm text-chalk-subtle">
-		The news that touches {organisation.name}’s business, gathered from what it watches. Only its own people and Your Business Today staff see
-		it.
-	</p>
+	<p class="text-sm text-chalk-subtle">{newsIntroduction(organisation.name)}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
-	<TabStrip {tabs} bind:selectedKey={selectedTab} />
-	<NewsWatchListPanel organisationName={organisation.name} {watchList} {suggestions} canKeep={canKeepWatchList} />
+	<NewsPageBody organisationName={organisation.name} {stories} {watchList} {suggestions} {projects} {canKeepWatchList} />
 </div>

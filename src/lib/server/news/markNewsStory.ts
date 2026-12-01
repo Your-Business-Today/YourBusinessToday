@@ -1,7 +1,8 @@
 import { validateRecordId } from '$lib/data/isUuid';
 import { trimmedText } from '$lib/data/trimmedText';
 import { isNewsRelevance, newsRelevances, type NewsRelevance, type NewsStory } from '$lib/data/news/newsStoryRules';
-import { newsStoriesTable, newsStoryColumns, newsStoryMarksTable, newsStoryOf, type NewsStoryRow } from './newsStoryRecord';
+import { newsStoryMarksTable } from './newsStoryRecord';
+import { findNewsStory } from './findNewsStory';
 import type { NewsReader } from './readNewNewsStories';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -20,7 +21,7 @@ export async function markNewsStory(supabase: SupabaseClient, reader: NewsReader
 	if (idRefusal !== null) return idRefusal;
 	const relevance = trimmedText(input.relevance);
 	if (!isNewsRelevance(relevance)) return markRefusals.relevance;
-	const story = await findStory(supabase, reader.organisationId, storyId);
+	const story = await findNewsStory(supabase, reader.organisationId, storyId);
 	if (story === null) return markRefusals.notInTheNews;
 	const mark = {
 		story_id: story.id,
@@ -31,11 +32,4 @@ export async function markNewsStory(supabase: SupabaseClient, reader: NewsReader
 	const { error } = await supabase.from(newsStoryMarksTable).upsert(mark, { onConflict: 'story_id,account_id' });
 	if (error !== null) throw error;
 	return { story, relevance };
-}
-
-async function findStory(supabase: SupabaseClient, organisationId: string, storyId: string): Promise<NewsStory | null> {
-	const { data, error } = await supabase.from(newsStoriesTable).select(newsStoryColumns).eq('organisation_id', organisationId).eq('id', storyId).maybeSingle();
-	if (error !== null) throw error;
-	if (data === null) return null;
-	return newsStoryOf(data as unknown as NewsStoryRow);
 }

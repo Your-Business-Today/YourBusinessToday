@@ -1,7 +1,10 @@
 import { askHost } from './hostChannel.js';
 import { outcomes } from './boxFiles.js';
 
-/** @typedef {import('./boxFiles.js').StepOutcome} StepOutcome */
+/**
+ * @typedef {import('./boxFiles.js').StepOutcome} StepOutcome
+ * @typedef {import('./boxFiles.js').BoxPlace} BoxPlace
+ */
 
 const stepToolName = 'perform_upload_box_step';
 
@@ -14,13 +17,13 @@ const unreachable = {
 
 /**
  * Runs one step of the box's own tool, through the host, and reads what came of it.
- * @param {string} taskId
+ * @param {BoxPlace} place the task the box was opened on, or the whole chat
  * @param {string} step
  * @param {Record<string, unknown>} [fields]
  * @returns {Promise<StepOutcome>}
  */
-export async function performStep(taskId, step, fields = {}) {
-	const toolCall = { name: stepToolName, arguments: { taskId, step, ...fields } };
+export async function performStep(place, step, fields = {}) {
+	const toolCall = { name: stepToolName, arguments: { ...place, step, ...fields } };
 	try {
 		return outcomeIn(await askHost('tools/call', toolCall));
 	} catch {

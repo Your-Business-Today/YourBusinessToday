@@ -18,12 +18,12 @@ export type UploadBoxStep = (
 	input: Record<string, unknown>
 ) => Promise<McpDataAnswer>;
 
-const notStartedHere = 'That upload was not started from this box.';
-const tooBigToRelay =
+export const notStartedHere = 'That upload was not started from this box.';
+export const tooBigToRelay =
 	`Only a file up to ${describeByteCount(maxInlineAttachmentByteCount)} can travel through the ` +
 	'conversation itself.';
 
-function namedFile(input: Record<string, unknown>) {
+export function namedFile(input: Record<string, unknown>) {
 	return { filename: readText(input, 'filename'), mimeType: readText(input, 'mimeType') };
 }
 

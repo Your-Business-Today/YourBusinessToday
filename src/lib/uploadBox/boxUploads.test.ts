@@ -19,7 +19,7 @@ let answerFromStorage = storage.takesTheFile;
 
 vi.mock('./boxSteps.js', () => ({
 	steps: { open: 'open', grant: 'grant', record: 'record', attach: 'attach' },
-	performStep: async (_taskId: string, step: string, fields: Record<string, string> = {}) => {
+	performStep: async (_place: unknown, step: string, fields: Record<string, string> = {}) => {
 		stepCalls.push({ step, fields });
 		return stepAnswers.shift() ?? attached;
 	}

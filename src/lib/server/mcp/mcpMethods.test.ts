@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { answerMcpRequest } from './mcpMethods';
 import { McpErrorCode } from './mcpErrors';
 import {
+	showChatUploadBoxToolName,
 	showUploadBoxToolName,
 	uploadBoxResourceHome,
 	uploadBoxStepToolName
@@ -52,6 +53,7 @@ describe('the connector’s methods', () => {
 		const { result } = await ask('tools/list');
 		const tools: Described[] = result.tools;
 		const showBox = tools.find((tool) => tool.name === showUploadBoxToolName);
+		const showChatBox = tools.find((tool) => tool.name === showChatUploadBoxToolName);
 		const boxStep = tools.find((tool) => tool.name === uploadBoxStepToolName);
 		const page = expect.stringMatching(addressUnderHome);
 		const drawsThePage = { resourceUri: page, visibility: ['model', 'app'] };
@@ -59,6 +61,7 @@ describe('the connector’s methods', () => {
 			annotations: { readOnlyHint: true },
 			_meta: { ui: drawsThePage, 'ui/resourceUri': page }
 		});
+		expect(showChatBox).toMatchObject({ _meta: { ui: drawsThePage } });
 		expect(boxStep).toMatchObject({ _meta: { ui: { visibility: ['app'] } } });
 	});
 

@@ -8,6 +8,7 @@ import boxPasting from '$lib/uploadBox/boxPasting.js?raw';
 import boxRequests from '$lib/uploadBox/boxRequests.js?raw';
 import boxRows from '$lib/uploadBox/boxRows.js?raw';
 import boxSteps from '$lib/uploadBox/boxSteps.js?raw';
+import boxSummaries from '$lib/uploadBox/boxSummaries.js?raw';
 import boxStyles from '$lib/uploadBox/uploadBox.css?raw';
 import boxUploads from '$lib/uploadBox/boxUploads.js?raw';
 import boxView from '$lib/uploadBox/boxView.js?raw';
@@ -24,6 +25,7 @@ export const uploadBoxModules = [
 	boxRows,
 	boxLook,
 	boxEvents,
+	boxSummaries,
 	boxRequests,
 	boxPasting,
 	boxMain

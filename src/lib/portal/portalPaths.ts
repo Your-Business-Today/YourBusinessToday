@@ -6,6 +6,7 @@ export const portalConnectPath = `${portalHomePath}/connect`;
 export const portalWorkflowMapPath = `${portalHomePath}/workflow-map`;
 export const portalBillingPath = `${portalHomePath}/billing`;
 export const portalContractPath = `${portalHomePath}/contract`;
+export const portalNewsPath = `${portalHomePath}/news`;
 export const portalSignInPath = `/account/sign-in?next=${encodeURIComponent(portalHomePath)}`;
 
 const destinationParameter = 'next';

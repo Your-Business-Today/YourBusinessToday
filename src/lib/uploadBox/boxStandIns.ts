@@ -2,8 +2,9 @@ const megabyte = 1024 * 1024;
 
 /** A box opened on a task, as the connector describes one, for the tests of what the box does with a file. */
 export const openBox = {
-	taskId: 'task-1',
-	taskTitle: 'FIX: invoice total is rounded up',
+	place: { taskId: 'task-1' },
+	isChatBox: false,
+	placeName: 'FIX: invoice total is rounded up',
 	uploadPage: 'https://yourbusiness.today/upload/abc.def',
 	largestFile: '25.0 MB',
 	largestFileBytes: 25 * megabyte,
