@@ -3,6 +3,7 @@ import { claimLeaseMinutes } from '$lib/data/lifecycleClaim';
 import { getLifecycleSteps } from '$lib/server/lifecycle/getLifecycleSteps';
 import { lifecycleLines } from './describeLifecycle';
 import { lifecycleStepRefusal } from './lifecycleStepRefusal';
+import { consideredFixFlag } from './consideredFixFlag';
 import { lifecycleStepFields, readLifecycleStepFields, subjectFields } from './lifecycleFields';
 import { noSuchSubject, resolveSubject } from './resolveSubject';
 import { objectSchema } from '../actionTypes';
@@ -32,7 +33,8 @@ export const lifecycleActions: McpAction[] = [
 			`${claimLeaseMinutes} minutes pass with no step from the holder, so record a step at least that often to keep it. ` +
 			'Name yourself alone as the agent, with your session or machine, since agents sharing a ' +
 			'name share a claim. A goal is considered only after a step on every open task under it. ' +
-			'A task considered buildable is tagged buildable; any other outcome takes the tag off.',
+			'A task considered buildable is tagged buildable; any other outcome takes the tag off. ' +
+			'Considering a FIX also says whether FIX tasks on the same area were done in the last two weeks.',
 		inputSchema: objectSchema(lifecycleStepFields, ['step', 'agent']),
 		run: async (caller, input) => {
 			const resolved = await resolveSubject(caller, input);
@@ -43,7 +45,8 @@ export const lifecycleActions: McpAction[] = [
 			if (refusal !== null) return refusal;
 			await recordLifecycleStep(caller.supabase, resolved.projectId, resolved.subject, step);
 			await applyConsideredOutcome(caller.supabase, resolved.subject, step);
-			return `Recorded on "${resolved.title}": ${step.step} by ${step.agent}.`;
+			const repeatParagraph = await consideredFixFlag(caller.supabase, resolved, step.step);
+			return `Recorded on "${resolved.title}": ${step.step} by ${step.agent}.${repeatParagraph}`;
 		}
 	},
 	{
