@@ -4,7 +4,7 @@ import { parseRegisterCompanyRecord, type RegisterCompany } from './registerComp
 const numbersPerRead = 200;
 
 /** The register rows of many companies at once, by company number, read in batches small enough for one request each. */
-export async function readRegisterCompanies(supabase: SupabaseClient, companyNumbers: string[]): Promise<Map<string, RegisterCompany>> {
+export async function readRegisterCompaniesByNumber(supabase: SupabaseClient, companyNumbers: string[]): Promise<Map<string, RegisterCompany>> {
 	const companies = new Map<string, RegisterCompany>();
 	for (let first = 0; first < companyNumbers.length; first += numbersPerRead) {
 		const batch = companyNumbers.slice(first, first + numbersPerRead);

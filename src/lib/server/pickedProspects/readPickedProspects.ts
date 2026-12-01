@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { findRegisterStanding } from '$lib/server/clients/area/findRegisterStanding';
 import { readPickedRows } from './pickedProspectWriter';
-import { readRegisterCompanies } from '$lib/server/register/readRegisterCompanies';
+import { readRegisterCompaniesByNumber } from '$lib/server/register/readRegisterCompaniesByNumber';
 import type { PickedProspect } from '$lib/data/pickedProspects/pickedProspect';
 import type { RegisterCompany } from '$lib/server/register/registerCompanyRecord';
 
@@ -12,7 +12,7 @@ export const mostPickedListed = 200;
 export async function readPickedProspects(supabase: SupabaseClient, isNeedingEmailOnly: boolean, most: number): Promise<PickedProspect[]> {
 	const rows = await readPickedRows(supabase, isNeedingEmailOnly, most);
 	const companyNumbers = rows.map((row) => row.companyNumber);
-	const [companies, standings] = await Promise.all([readRegisterCompanies(supabase, companyNumbers), findRegisterStanding(supabase, companyNumbers)]);
+	const [companies, standings] = await Promise.all([readRegisterCompaniesByNumber(supabase, companyNumbers), findRegisterStanding(supabase, companyNumbers)]);
 	return rows.map((row) => {
 		const standing = standings.get(row.companyNumber) ?? null;
 		return { ...row, ...namedBy(companies.get(row.companyNumber)), clientId: standing?.clientId ?? null };

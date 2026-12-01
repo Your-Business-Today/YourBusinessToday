@@ -14,12 +14,12 @@ const fake = vi.hoisted(() => ({
 
 vi.mock('./prospectCandidates', async (original) => ({
 	...(await original<typeof import('./prospectCandidates')>()),
-	readCandidateReadings: async (_supabase: unknown, readAfter: string) => {
+	readReadingsInTheBand: async (_supabase: unknown, readAfter: string) => {
 		fake.readAfter.push(readAfter);
 		return fake.readings.filter((reading) => reading.readAt > readAfter);
 	}
 }));
-vi.mock('$lib/server/register/readRegisterCompanies', () => ({ readRegisterCompanies: async () => fake.register }));
+vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({ readRegisterCompaniesByNumber: async () => fake.register }));
 vi.mock('$lib/server/register/registerWriter', () => ({ readSuppressedCompanies: async () => fake.suppressed }));
 vi.mock('./pickedProspectWriter', () => ({ insertPickedProspects: async (_supabase: unknown, rows: Record<string, unknown>[]) => fake.inserted.push(...rows) }));
 

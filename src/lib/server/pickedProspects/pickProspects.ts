@@ -1,8 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { beforeAnyReading, isPickable, readCandidateReadings, readingsPerPass } from './prospectCandidates';
+import { beforeAnyReading, isPickable, readReadingsInTheBand, readingsPerPass } from './prospectCandidates';
 import { insertPickedProspects } from './pickedProspectWriter';
 import { pickedRowOf } from './pickedProspectRecord';
-import { readRegisterCompanies } from '$lib/server/register/readRegisterCompanies';
+import { readRegisterCompaniesByNumber } from '$lib/server/register/readRegisterCompaniesByNumber';
 import { readSuppressedCompanies } from '$lib/server/register/registerWriter';
 import type { AccountsReading } from '$lib/data/accountsReadingRules';
 import type { WatchOutcome } from '$lib/server/watch/watchRunLog';
@@ -20,7 +20,7 @@ export async function pickProspects(supabase: SupabaseClient, start: WatchStart,
 	let readAfter = start.resumeMarker === '' ? beforeAnyReading : start.resumeMarker;
 	let pickedCount = 0;
 	for (;;) {
-		const readings = await readCandidateReadings(supabase, readAfter);
+		const readings = await readReadingsInTheBand(supabase, readAfter);
 		pickedCount += await pickFrom(supabase, readings, suppressed);
 		readAfter = readings.at(-1)?.readAt ?? readAfter;
 		await progress(readAfter, pickedCount);
@@ -32,7 +32,7 @@ export async function pickProspects(supabase: SupabaseClient, start: WatchStart,
 
 /** Picks the readings' companies the register shows may be approached, and answers how many that was. */
 async function pickFrom(supabase: SupabaseClient, readings: AccountsReading[], suppressed: Set<string>): Promise<number> {
-	const companies = await readRegisterCompanies(supabase, readings.map((reading) => reading.companyNumber));
+	const companies = await readRegisterCompaniesByNumber(supabase, readings.map((reading) => reading.companyNumber));
 	const pickable = readings.filter((reading) => {
 		const company = companies.get(reading.companyNumber);
 		return company !== undefined && isPickable(company, suppressed);

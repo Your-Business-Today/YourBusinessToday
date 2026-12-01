@@ -12,7 +12,7 @@ export const readingsPerPass = 500;
 export const beforeAnyReading = '1970-01-01T00:00:00Z';
 
 /** The readings kept after the marker whose cash and staff count put the company in the band, the oldest kept first. */
-export async function readCandidateReadings(supabase: SupabaseClient, readAfter: string): Promise<AccountsReading[]> {
+export async function readReadingsInTheBand(supabase: SupabaseClient, readAfter: string): Promise<AccountsReading[]> {
 	const { data, error } = await supabase
 		.from('company_accounts_readings')
 		.select(accountsReadingColumns)

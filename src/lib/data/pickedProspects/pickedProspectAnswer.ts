@@ -20,6 +20,7 @@ export function describePickedProspect(prospect: PickedProspect): string {
 }
 
 export function describePickedList(prospects: PickedProspect[], isNeedingEmailOnly: boolean): string {
-	if (prospects.length > 0) return prospects.map(describePickedProspect).join('\n');
-	return isNeedingEmailOnly ? nothingNeedingEmail : nothingPicked;
+	const isNothingListed = prospects.length === 0;
+	if (isNothingListed) return isNeedingEmailOnly ? nothingNeedingEmail : nothingPicked;
+	return prospects.map(describePickedProspect).join('\n');
 }
