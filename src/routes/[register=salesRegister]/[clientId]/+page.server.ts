@@ -30,6 +30,7 @@ import { filedEmailActions } from './filedEmailActions';
 import { broughtInByActions } from './broughtInByActions';
 import { leadOrganisationActions } from './leadOrganisationActions';
 import { findOrganisationOfClient } from '$lib/server/onboarding/organisationForClient';
+import { describeApprovalsOf } from '$lib/server/clients/describeApprovalsOf';
 import { keepOnItsRegister } from '$lib/server/salesRegisters/keepOnItsRegister';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -58,10 +59,11 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 			getEmailsForClient(locals.supabase, client.id),
 			findOrganisationOfClient(locals.supabase, client.id)
 		]);
+	const approval = (await describeApprovalsOf(locals.supabase, [client])).get(client.id) ?? '';
 	const canImportOfficers = hasCompanyNumber(client) && isCompaniesHouseConfigured();
 	const figures = registerCompany?.figures ?? null;
 	const standing = registerCompany === null ? '' : standingLine(registerCompany);
-	return { client, people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, figures, standing, canImportOfficers, jobAdverts, conversations, emails, staffMembers, premises, organisationId, viewerId: viewer.id };
+	return { client, approval, people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, figures, standing, canImportOfficers, jobAdverts, conversations, emails, staffMembers, premises, organisationId, viewerId: viewer.id };
 };
 
 export const actions: Actions = {

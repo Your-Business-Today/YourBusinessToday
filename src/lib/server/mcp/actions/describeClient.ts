@@ -18,7 +18,7 @@ import type { Premises } from '$lib/server/premises/premisesRecord';
 import type { OrganisationLink } from '$lib/server/onboarding/organisationLinks';
 
 /** The client as the register holds it: who brought it in, its own organisation, and the premises it was made from when it was made from one. */
-export type ClientOnRegister = { client: Client; broughtInBy: string; organisation: OrganisationLink | null; premises: Premises[] };
+export type ClientOnRegister = { client: Client; broughtInBy: string; approval: string; organisation: OrganisationLink | null; premises: Premises[] };
 
 /** What is kept about a client beyond its own row: its contacts, projects, conversations, filed emails and latest quote. */
 export type ClientRecords = {
@@ -31,14 +31,14 @@ export type ClientRecords = {
 
 export const noSuchClient = 'No client on the register has that id. Call list_clients to see them.';
 
-export function describeClientList(clients: ClientSummary[]): string {
+export function describeClientList(clients: ClientSummary[], approvals: Map<string, string>): string {
 	if (clients.length === 0) return 'No clients are on the register yet.';
-	return clients.map(describeClientLine).join('\n');
+	return clients.map((client) => describeClientLine(client, approvals.get(client.id) ?? null)).join('\n');
 }
 
-function describeClientLine(client: ClientSummary): string {
+function describeClientLine(client: ClientSummary, approval: string | null): string {
 	return [
-		`${client.name} — ${clientStageLabels[client.stage]}`,
+		`${client.name} — ${clientStageLabels[client.stage]}${approval === null ? '' : `, ${approval}`}`,
 		`id ${client.id}`,
 		client.primaryContactName === '' ? 'no named contact' : client.primaryContactName,
 		`${client.projectCount} project(s)`,
@@ -47,11 +47,12 @@ function describeClientLine(client: ClientSummary): string {
 }
 
 export function describeClientInFull(
-	{ client, broughtInBy, organisation, premises }: ClientOnRegister,
+	{ client, broughtInBy, approval, organisation, premises }: ClientOnRegister,
 	{ contacts, projects, conversations, emails, quote }: ClientRecords
 ): string {
 	return [
 		`${client.name} — ${clientStageLabels[client.stage]} — id ${client.id}`,
+		approval === '' ? null : approval,
 		client.website === '' ? null : `Website: ${client.website}`,
 		broughtInBy === '' ? 'Brought in by nobody named yet (set_client_brought_in_by)' : `Brought in by ${broughtInBy}`,
 		`On the register since ${formatBritishDate(client.createdAt)}`,

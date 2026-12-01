@@ -7,6 +7,7 @@ import { organisationExportActions } from './organisationExportActions';
 import { organisationInviteActions } from './organisationInviteActions';
 import { organisationModuleActions } from './organisationModuleActions';
 import { organisationPeopleActions } from './organisationPeopleActions';
+import { prospectApproverActions } from './prospectApproverActions';
 import { organisationProjectActions } from './organisationProjectActions';
 import { organisationReadActions } from './organisationReadActions';
 import { organisationWriteActions } from './organisationWriteActions';
@@ -26,6 +27,7 @@ export const organisationActions: McpAction[] = [
 	...organisationModuleActions,
 	...boardroomActions,
 	...organisationPeopleActions,
+	...prospectApproverActions,
 	...organisationProjectActions,
 	...teamWorkActions,
 	...workflowMapActions,

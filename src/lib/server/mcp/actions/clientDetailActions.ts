@@ -1,3 +1,4 @@
+import { describeApprovalsOf } from '$lib/server/clients/describeApprovalsOf';
 import { broughtInByName } from '$lib/data/broughtInByName';
 import { getStaffDirectory } from '$lib/server/projects/getStaffDirectory';
 import { describeClientInFull, noSuchClient } from './describeClient';
@@ -55,7 +56,8 @@ async function readClientInFull(caller: McpCaller, clientId: string): Promise<st
 		findOrganisationLinkOfClient(caller.supabase, client.id)
 	]);
 	const broughtInBy = broughtInByName(staffMembers, client.ownerId);
-	return describeClientInFull({ client, broughtInBy, organisation, premises }, { contacts, projects, conversations, emails, quote });
+	const approval = (await describeApprovalsOf(caller.supabase, [client])).get(client.id) ?? '';
+	return describeClientInFull({ client, broughtInBy, approval, organisation, premises }, { contacts, projects, conversations, emails, quote });
 }
 
 async function readHistoryForClient(caller: McpCaller, clientId: string): Promise<string> {
