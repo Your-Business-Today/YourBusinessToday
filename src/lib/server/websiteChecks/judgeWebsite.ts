@@ -17,7 +17,6 @@ async function findReasons(website: string, now: Date): Promise<WebsiteReason[]>
 	if (!page.isAnswered) return ['unreachable'];
 	if (isParkedPage(page.html)) return ['parked'];
 	const brokenLinkCount = await countBrokenLinks(page.url, page.html);
-	const isHttps = page.url.protocol === 'https:';
-	const visit = { isHttps, elapsedMilliseconds: page.elapsedMilliseconds, html: page.html, brokenLinkCount, yearNow: now.getUTCFullYear() };
+	const visit = { isHttps: page.isHttps, elapsedMilliseconds: page.elapsedMilliseconds, html: page.html, brokenLinkCount, yearNow: now.getUTCFullYear() };
 	return findWebsiteReasons(visit);
 }

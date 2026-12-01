@@ -2,11 +2,12 @@ import { parsePublicUrl } from '$lib/server/clients/parsePublicUrl';
 import { readResponseWithin } from '$lib/server/web/readResponseWithin';
 
 /** What answered at a site's home page, or that nothing did. */
-export type HomePage = { isAnswered: false } | { isAnswered: true; url: URL; elapsedMilliseconds: number; html: string };
+export type HomePage = { isAnswered: false } | { isAnswered: true; url: URL; isHttps: boolean; elapsedMilliseconds: number; html: string };
 
 const visitTimeoutMilliseconds = 10_000;
 const largestPageBytes = 3_000_000;
 const visitHeaders = { 'user-agent': 'Mozilla/5.0 (compatible; YourBusinessTodayWebsiteCheck/1.0)' };
+const secureProtocol = 'https:';
 const notAnswered: HomePage = { isAnswered: false };
 
 /** The site's home page, tried over HTTPS first and then plain HTTP. */
@@ -27,5 +28,7 @@ async function visit(url: URL): Promise<HomePage> {
 	const bytes = await readResponseWithin(response, largestPageBytes).catch(() => null);
 	if (bytes === null) return notAnswered;
 	const html = new TextDecoder().decode(bytes);
-	return { isAnswered: true, url: new URL(response.url || url.href), elapsedMilliseconds: Date.now() - startedAt, html };
+	const answeredUrl = new URL(response.url || url.href);
+	const isHttps = answeredUrl.protocol === secureProtocol;
+	return { isAnswered: true, url: answeredUrl, isHttps, elapsedMilliseconds: Date.now() - startedAt, html };
 }
