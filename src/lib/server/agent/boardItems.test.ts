@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildItems, longTermGoalItems } from './boardItems';
+import { isWaitingForAnotherTask, longTermGoalItems } from './boardItems';
 import type { AgendaBoard, BoardGoal, BoardTask } from './agendaBoard';
 
 const task = (id: string, fields: Partial<BoardTask>): BoardTask => ({
@@ -16,37 +16,17 @@ const board = (goals: BoardGoal[], tasks: BoardTask[]): AgendaBoard => ({
 });
 const idsOf = (items: { subjectId: string | null }[]) => items.map(({ subjectId }) => subjectId);
 
-describe('work the agent can start building', () => {
-	const goals = [goal('now', {}), goal('later', { horizon: 'long_term' })];
+describe('a task that follows another', () => {
+	const tasks = [task('blocker', { status: 'in_progress' }), task('finished', { status: 'done' })];
+	const onBoard = board([goal('now', {})], tasks);
 
-	it('raises buildable development work on current goals that nobody has started', () => {
-		const tasks = [
-			task('ready', {}),
-			task('parked', { goalId: 'later' }),
-			task('not-buildable', { isBuildable: false }),
-			task('admin', { department: 'administration' }),
-			task('finished', { status: 'done' }),
-			task('building', { status: 'in_progress' })
-		];
-		expect(idsOf(buildItems(board(goals, tasks)))).toEqual(['ready']);
+	it('waits while the task it follows is not done', () => {
+		expect(isWaitingForAnotherTask(task('waiting', { waitsForTaskId: 'blocker' }), onBoard)).toBe(true);
 	});
 
-	it('raises a bug nobody has tagged buildable, since bugs come first', () => {
-		const tasks = [
-			task('FIX: overdue follow-ups show lost quotes', { isBuildable: false }),
-			task('FIX: already being fixed', { isBuildable: false, status: 'in_progress' }),
-			task('FIX: on a long term goal', { isBuildable: false, goalId: 'later' })
-		];
-		expect(idsOf(buildItems(board(goals, tasks)))).toEqual(['FIX: overdue follow-ups show lost quotes']);
-	});
-
-	it('holds back work waiting for a task that is not done, through its parent goal too', () => {
-		const tasks = [
-			task('blocker', { isBuildable: false }),
-			task('waiting', { waitsForTaskId: 'blocker' }),
-			task('child', { goalId: null, parentTaskId: 'blocker' })
-		];
-		expect(idsOf(buildItems(board(goals, tasks)))).toEqual(['child']);
+	it('is free once the task it follows is done, or when it follows none', () => {
+		expect(isWaitingForAnotherTask(task('after', { waitsForTaskId: 'finished' }), onBoard)).toBe(false);
+		expect(isWaitingForAnotherTask(task('alone', {}), onBoard)).toBe(false);
 	});
 });
 

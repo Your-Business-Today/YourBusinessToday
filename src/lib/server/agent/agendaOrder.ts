@@ -10,8 +10,8 @@ export type AgendaFocus = { projectId: string | null; isBugsOnly: boolean };
 
 /**
  * The agenda in the order the agent raises it. What the person owes themselves (their asks, jobs,
- * promises and to-dos) is raised on every project they are on, whatever its status; the rest (work to
- * build, people to chase, long term goals) only on their active projects, and of those only the first
+ * promises and to-dos) is raised on every project they are on, whatever its status; the rest (people to
+ * chase, long term goals) only on their active projects, and of those only the first
  * three, in their own order, that have any; work on no project stays. Only current work. Within that: every bug first, then the quick answers, then the rest by priority and size
  * blended, and a long term goal to make current last of all. Items put off until a later day are left
  * out, with the promises made on a task that was put off, and so is anything outside the focus.
