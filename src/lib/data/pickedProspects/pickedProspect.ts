@@ -1,0 +1,48 @@
+import { formatBritishDate } from '../britishDate';
+import { formatPounds } from '../filedFigures';
+
+/** The figures a firm was picked on, as its accounts gave them on the day it was picked. */
+export type PickedFigures = { cash: number; averageEmployees: number; accountsMadeUpTo: string | null };
+
+/** What a scheduled Claude found when it looked for the firm's email: an address and its page, or nothing yet. */
+export type EmailFinding = { email: string; emailSourceUrl: string; emailSearchedAt: string | null };
+
+/** A firm YBT picked by itself, as the list shows it: the register's name and address, and the client it already is, if any. */
+export type PickedProspect = PickedFigures &
+	EmailFinding & {
+		companyNumber: string;
+		name: string;
+		registeredAddress: string;
+		pickedAt: string;
+		clientId: string | null;
+	};
+
+/** Why the firm was picked, in one sentence: "£250k cash at bank and 22 staff on its accounts to 31 Mar 2026." */
+export function pickedReason(figures: PickedFigures): string {
+	const madeUpTo = figures.accountsMadeUpTo === null ? '' : ` to ${formatBritishDate(figures.accountsMadeUpTo)}`;
+	return `${formatPounds(figures.cash)} cash at bank and ${figures.averageEmployees} staff on its accounts${madeUpTo}.`;
+}
+
+export const emailStates = { found: 'found', noneFound: 'none_found', notLookedFor: 'not_looked_for' } as const;
+export type EmailState = (typeof emailStates)[keyof typeof emailStates];
+
+export function emailStateOf(finding: EmailFinding): EmailState {
+	if (finding.email !== '') return emailStates.found;
+	if (finding.emailSearchedAt !== null) return emailStates.noneFound;
+	return emailStates.notLookedFor;
+}
+
+/** The email line of a firm, as the list and a Claude both read it. */
+export function describeEmailFinding(finding: EmailFinding): string {
+	const state = emailStateOf(finding);
+	if (state === emailStates.found) return `${finding.email}, from ${finding.emailSourceUrl}`;
+	if (state === emailStates.notLookedFor) return 'not looked for yet';
+	const lookedAt = finding.emailSourceUrl === '' ? '' : ` (looked at ${finding.emailSourceUrl})`;
+	return `none found on its own pages${lookedAt}`;
+}
+
+export const emailStateLabels: Record<EmailState, string> = {
+	[emailStates.found]: 'Found',
+	[emailStates.noneFound]: 'None on its pages',
+	[emailStates.notLookedFor]: 'Not looked for yet'
+};

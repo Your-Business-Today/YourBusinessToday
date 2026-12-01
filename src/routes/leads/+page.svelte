@@ -10,6 +10,7 @@
 	const { followUpsDue, today } = $derived(data);
 
 	const findingTools = [
+		{ href: '/clients/picked', label: 'Picked by YBT' },
 		{ href: '/clients/research', label: 'Research with your Claude' },
 		{ href: '/clients/prospect', label: 'Search Companies House' },
 		{ href: '/clients/map', label: 'Map an area' },

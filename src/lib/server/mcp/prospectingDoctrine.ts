@@ -34,6 +34,11 @@ export const prospectingDoctrine = [
 	'   log_lead_conversation records what was said once it has happened. list_follow_ups_due says',
 	'   whose next step has come due, the longest overdue first: read_person before each one, and',
 	'   after it the conversation is logged and update_person sets the next step and its day.',
+	'   YBT also picks firms itself, in any trade, each morning from the accounts it has read:',
+	'   list_picked_prospects lists them, each with why it was picked. A Claude run on a schedule',
+	'   takes list_picked_prospects with needingEmail true and, for each firm, keeps one business',
+	'   email address from its own public pages with record_prospect_email, with the page it was',
+	'   read on, or records that its pages give none.',
 	'   Business-contact data only, never LinkedIn, X, Facebook or Instagram, nothing behind a login:',
 	'   the server refuses those pages whatever the doctrine says.'
 ];
