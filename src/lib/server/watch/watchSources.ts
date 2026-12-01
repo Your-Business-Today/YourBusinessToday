@@ -12,10 +12,11 @@ import { geocodeRegisterSource } from './geocodeRegisterSource';
 import { heartbeatSource } from './heartbeatSource';
 import { registerWatchSource } from './registerWatchSource';
 import { tradingPlacesSource } from './tradingPlacesSource';
+import { websiteChecksSource } from './websiteChecksSource';
 import type { WatchSource } from './watchSource';
 
 /** Every watcher the cron door knows by name; a name not here is refused. */
-export const watchSources: WatchSource[] = [heartbeatSource, geocodeRegisterSource, foodHygieneSource, accountsFiledSource, gazetteNoticesSource, registerWatchSource, filingsSource, deployWindowsSource, connectorSelfCheckSource, billingSchedulesSource, cashScreensSource, fillTerritoriesSource, tradingPlacesSource, chatbotRecordKeepingSource];
+export const watchSources: WatchSource[] = [heartbeatSource, geocodeRegisterSource, foodHygieneSource, accountsFiledSource, gazetteNoticesSource, registerWatchSource, filingsSource, deployWindowsSource, connectorSelfCheckSource, billingSchedulesSource, cashScreensSource, fillTerritoriesSource, tradingPlacesSource, chatbotRecordKeepingSource, websiteChecksSource];
 
 /** The watcher a request names, or null: the one value the door accepts from outside is checked against this list. */
 export function validateWatchSourceName(name: string): WatchSource | null {

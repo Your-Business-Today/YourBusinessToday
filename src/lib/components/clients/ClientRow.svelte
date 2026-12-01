@@ -3,9 +3,15 @@
 	import ClientRowActions from './ClientRowActions.svelte';
 	import StagePill from './StagePill.svelte';
 	import { leadSourceLabels } from '$lib/data/leadSources';
+	import Badge from '$lib/components/site/Badge.svelte';
+	import { isWebsitePitch, websitePitchLabel, type WebsiteCheck } from '$lib/data/websiteCheck/websiteCheck';
 	import type { ClientSummary } from '$lib/server/clients/listClients';
 
-	let { client, broughtInBy }: { client: ClientSummary; broughtInBy: string } = $props();
+	let {
+		client,
+		broughtInBy,
+		websiteCheck = null
+	}: { client: ClientSummary; broughtInBy: string; websiteCheck?: WebsiteCheck | null } = $props();
 
 	function describe(client: ClientSummary): string {
 		const contact = client.primaryContactName === '' ? 'No contact yet' : client.primaryContactName;
@@ -26,6 +32,9 @@
 		</p>
 	</div>
 	<div class="flex shrink-0 items-center gap-2">
+		{#if isWebsitePitch(client.stage, websiteCheck)}
+			<Badge label={websitePitchLabel} tone="warning" />
+		{/if}
 		<StagePill stage={client.stage} />
 		<ClientRowActions {client} />
 	</div>

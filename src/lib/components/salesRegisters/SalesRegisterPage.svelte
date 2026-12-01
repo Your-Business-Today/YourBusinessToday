@@ -42,6 +42,8 @@
 			chosenStage={reading.stage}
 			stageCounts={reading.stageCounts}
 			totalCount={reading.totalCount}
+			pitchCount={reading.pitchCount}
+			isPitchOnly={reading.isPitchOnly}
 		/>
 	</nav>
 	<FormErrorNote {message} />
@@ -49,6 +51,6 @@
 	{#if clients.length === 0}
 		<EmptyState message={emptyMessage} />
 	{:else}
-		<ClientTable {clients} staffMembers={reading.staffMembers} />
+		<ClientTable {clients} staffMembers={reading.staffMembers} websiteChecks={reading.websiteChecks} />
 	{/if}
 </div>

@@ -2,6 +2,8 @@ import { listClientsKeptBy, type ClientSummary } from '$lib/server/clients/listC
 import { requireStaff } from '$lib/server/auth/requireStaff';
 import { stageOnRegister, type SalesRegister } from '$lib/data/salesRegisters';
 import type { ClientStage } from '$lib/data/clientLifecycle';
+import { findLatestWebsiteChecks } from '$lib/server/websiteChecks/websiteCheckStore';
+import { isWebsitePitch, websitePitchParameter, type WebsiteCheck } from '$lib/data/websiteCheck/websiteCheck';
 import type { FramePicks } from '$lib/components/frame/framePicks';
 import type { StaffMember } from '$lib/server/projects/getStaffDirectory';
 import { loadOrganisationSalespeople } from '$lib/server/salesPeople/loadOrganisationSalespeople';
@@ -15,6 +17,9 @@ export type SalesRegisterReading = {
 	totalCount: number;
 	staffMembers: StaffMember[];
 	viewerId: string;
+	websiteChecks: Record<string, WebsiteCheck>;
+	pitchCount: number;
+	isPitchOnly: boolean;
 };
 
 const stageParameter = 'stage';
@@ -31,13 +36,19 @@ export async function loadSalesRegister(
 	const pickedOrganisationId = framePicks?.pickedOrganisationId ?? null;
 	const everyRecord = await recordsKeptBy(locals, pickedOrganisationId, register);
 	const staffMembers = await salespeopleFor(locals, pickedOrganisationId, everyRecord);
+	const websiteChecks = Object.fromEntries(await findLatestWebsiteChecks(locals.supabase, everyRecord.map(({ id }) => id)));
+	const isPitch = (client: ClientSummary) => isWebsitePitch(client.stage, websiteChecks[client.id] ?? null);
+	const isPitchOnly = url.searchParams.has(websitePitchParameter);
 	return {
-		clients: everyRecord.filter((client) => stage === null || client.stage === stage),
+		clients: everyRecord.filter((client) => (stage === null || client.stage === stage) && (!isPitchOnly || isPitch(client))),
 		stage,
 		stageCounts: countByStage(everyRecord),
 		totalCount: everyRecord.length,
 		staffMembers,
-		viewerId: viewer.id
+		viewerId: viewer.id,
+		websiteChecks,
+		pitchCount: everyRecord.filter(isPitch).length,
+		isPitchOnly
 	};
 }
 

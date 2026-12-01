@@ -36,6 +36,10 @@
 			"schedule": "50 4 * * *"
 		},
 		{
+			"path": "/api/watch/website_checks",
+			"schedule": "35 3 * * *"
+		},
+		{
 			"path": "/api/watch/geocode_register",
 			"schedule": "5 6 * * *"
 		},
