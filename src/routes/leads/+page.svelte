@@ -11,6 +11,7 @@
 
 	const findingTools = [
 		{ href: '/clients/picked', label: 'Picked by YBT' },
+		{ href: '/clients/approaches', label: 'Approaches' },
 		{ href: '/clients/research', label: 'Research with your Claude' },
 		{ href: '/clients/prospect', label: 'Search Companies House' },
 		{ href: '/clients/map', label: 'Map an area' },

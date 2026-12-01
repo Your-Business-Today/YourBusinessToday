@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { pickedListings, type PickedListing } from '$lib/data/pickedProspects/pickedListing';
 import { pickedProspectColumns, parsePickedProspectRow, type PickedProspectRow } from './pickedProspectRecord';
 
 const pickedTable = 'picked_prospects';
@@ -16,13 +17,39 @@ export async function getPickedProspect(supabase: SupabaseClient, companyNumber:
 	return data === null ? null : parsePickedProspectRow(data);
 }
 
-/** The firms picked, the newest first; or only those nobody has looked for an email for yet, the longest waiting first. */
-export async function readPickedRows(supabase: SupabaseClient, isNeedingEmailOnly: boolean, most: number): Promise<PickedProspectRow[]> {
-	const query = supabase.from(pickedTable).select(pickedProspectColumns);
-	const narrowed = isNeedingEmailOnly ? query.is('email_searched_at', null).order('picked_at') : query.order('picked_at', { ascending: false });
-	const { data, error } = await narrowed.limit(most);
+const readyToApproachView = 'picked_prospects_ready_to_approach';
+
+/**
+ * The firms picked, the newest first; or those nobody has looked for an email for yet, the longest waiting first; or
+ * those with an email, never approached and not asked to be left alone, the longest waiting first.
+ */
+export async function readPickedRows(supabase: SupabaseClient, listing: PickedListing, most: number): Promise<PickedProspectRow[]> {
+	const { data, error } = await pickedQuery(supabase, listing).limit(most);
 	if (error) throw error;
 	return data.map(parsePickedProspectRow);
+}
+
+type PickedQueryBuilder = (supabase: SupabaseClient) => ReturnType<typeof allPicked>;
+
+function allPicked(supabase: SupabaseClient) {
+	return supabase.from(pickedTable).select(pickedProspectColumns).order('picked_at', { ascending: false });
+}
+
+const pickedQueries: Record<PickedListing, PickedQueryBuilder> = {
+	[pickedListings.all]: allPicked,
+	[pickedListings.needingEmail]: (supabase) => supabase.from(pickedTable).select(pickedProspectColumns).is('email_searched_at', null).order('picked_at'),
+	[pickedListings.readyToApproach]: (supabase) => supabase.from(readyToApproachView).select(pickedProspectColumns).order('picked_at')
+};
+
+function pickedQuery(supabase: SupabaseClient, listing: PickedListing) {
+	return pickedQueries[listing](supabase);
+}
+
+/** The picked firm, when it has an email, has never been approached and has not asked to be left alone; otherwise null. */
+export async function getReadyToApproach(supabase: SupabaseClient, companyNumber: string): Promise<PickedProspectRow | null> {
+	const { data, error } = await supabase.from(readyToApproachView).select(pickedProspectColumns).eq('company_number', companyNumber).maybeSingle();
+	if (error) throw error;
+	return data === null ? null : parsePickedProspectRow(data);
 }
 
 export type EmailFindingSeed = { email: string; emailSourceUrl: string };

@@ -16,6 +16,7 @@ export type TransactionalEmail = {
 	replyTo?: string;
 	bcc?: string;
 	from?: string;
+	headers?: Record<string, string>;
 };
 
 export async function sendTransactionalEmail(email: TransactionalEmail): Promise<EmailDelivery> {
@@ -42,7 +43,8 @@ async function deliverThroughResend(email: TransactionalEmail): Promise<EmailDel
 			html: email.html,
 			attachments: email.attachments,
 			reply_to: email.replyTo,
-			bcc: email.bcc
+			bcc: email.bcc,
+			headers: email.headers
 		})
 	});
 	if (!response.ok) throw new Error(`Resend answered ${response.status}`);
