@@ -1,8 +1,9 @@
 /**
  * @typedef {{ outcome: string, reason?: string, [detail: string]: any }} StepOutcome
  * @typedef {{ filename: string, size: string }} AttachedFile
- * @typedef {{ taskId: string, taskTitle: string, uploadPage: string, largestFile: string,
- *   largestFileBytes: number, largestRelayedFileBytes: number }} OpenBox
+ * @typedef {{ taskId: string } | { isChatBox: true }} BoxPlace
+ * @typedef {{ place: BoxPlace, isChatBox: boolean, placeName: string, uploadPage: string,
+ *   largestFile: string, largestFileBytes: number, largestRelayedFileBytes: number }} OpenBox
  */
 
 export const outcomes = {
@@ -77,21 +78,4 @@ export function renamedIfFromClipboard(file, pastedAt) {
 export function uploadPageIn(text) {
 	const [address = null] = uploadPagePattern.exec(text) ?? [];
 	return address;
-}
-
-/** @param {AttachedFile[]} attachedFiles */
-export function namesOf(attachedFiles) {
-	return attachedFiles.map((file) => `${file.filename} (${file.size})`).join(', ');
-}
-
-/**
- * What Claude is told has arrived, so it need not ask.
- * @param {string} taskTitle
- * @param {AttachedFile[]} attachedFiles
- */
-export function attachedSummary(taskTitle, attachedFiles) {
-	return (
-		`Through the upload box the person has put these files on "${taskTitle}": ` +
-		`${namesOf(attachedFiles)}. Call read_task to see them, and read_task_attachment to open one.`
-	);
 }

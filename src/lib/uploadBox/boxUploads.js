@@ -11,6 +11,10 @@ const tooBigForHere = {
 	outcome: outcomes.needsUploadPage,
 	reason: 'Too big to send from here — use the upload page below.'
 };
+const tooBigForTheChat = {
+	outcome: outcomes.refused,
+	reason: 'Too big to send from here — ask Claude for the upload page of its task.'
+};
 
 let canReachStorage = true;
 
@@ -26,7 +30,7 @@ export async function sendFile(box, file) {
 	if (refusal !== null) return refusal;
 	const sentStraight = await sendStraightToStorage(box, file);
 	if (sentStraight !== null) return sentStraight;
-	if (file.size > box.largestRelayedFileBytes) return tooBigForHere;
+	if (file.size > box.largestRelayedFileBytes) return box.isChatBox ? tooBigForTheChat : tooBigForHere;
 	return sendThroughConnector(box, file);
 }
 
@@ -38,11 +42,11 @@ export async function sendFile(box, file) {
 async function sendStraightToStorage(box, file) {
 	if (!canReachStorage) return null;
 	const upload = uploadDescriptionOf(file);
-	const grant = await performStep(box.taskId, steps.grant, upload);
+	const grant = await performStep(box.place, steps.grant, upload);
 	if (grant.outcome !== outcomes.granted) return grant;
 	const hasArrived = await putInStorage(grant.uploadUrl, file, upload.mimeType);
 	if (!hasArrived) return null;
-	return performStep(box.taskId, steps.record, { uploadId: grant.uploadId });
+	return performStep(box.place, steps.record, { uploadId: grant.uploadId });
 }
 
 /**
@@ -69,7 +73,7 @@ async function putInStorage(uploadUrl, file, mimeType) {
 async function sendThroughConnector(box, file) {
 	const contentBase64 = await base64Of(file);
 	const fields = { ...uploadDescriptionOf(file), contentBase64 };
-	return performStep(box.taskId, steps.attach, fields);
+	return performStep(box.place, steps.attach, fields);
 }
 
 /**

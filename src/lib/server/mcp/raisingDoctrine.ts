@@ -90,12 +90,11 @@ export const raisingDoctrine = [
 	'   - Never raise a goal and leave its tasks for later. A goal someone raised that still has no',
 	'     task is listed first by list_waiting_on_me: finish it with them (create_task with its',
 	'     goalId) or delete it (delete_goal), so nothing is left in limbo.',
-	'6. Put every file they mention on it once it exists: attach_file_to_task for one at a public',
-	'   address, grant_task_upload then record_task_upload for one on your own disk, and the tool',
-	'   show_task_upload_box for one only they hold, such as an image pasted into the chat. Name it',
-	'   for what it is and say what it shows.',
-	'7. Tell them what happens next: someone at Your Business Today reads it, weighs it as a need or',
-	'   a want, sizes it and answers in its conversation. A design change waits for YBT to approve or',
-	'   reject it, with the reason. Bring that answer to them when read_latest_messages carries it,',
-	'   and post their reply on the same task with post_message.'
+	'6. Put every file they mention on it once it exists: attach_file_to_task for one at a public address,',
+	'   grant_task_upload then record_task_upload for one on your own disk, show_task_upload_box for one only',
+	'   they hold, such as an image pasted into the chat, and show_chat_upload_box for files for several tasks.',
+	'   Name it for what it is and say what it shows.',
+	'7. Tell them what happens next: someone at Your Business Today reads it, weighs it as a need or a want,',
+	'   sizes it and answers in its conversation. A design change waits for YBT to approve or reject it, with the',
+	'   reason. Bring that answer to them when read_latest_messages carries it, and post their reply on the same task with post_message.'
 ].join('\n');

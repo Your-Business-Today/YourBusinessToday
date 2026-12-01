@@ -4,6 +4,7 @@ import { describeAction, listActions } from './browseActions';
 import { describeContext } from './describeContext';
 import { nextTurnTools } from './nextTurnTool';
 import { openWorkTools, outstandingTools } from './outstandingTool';
+import { chatUploadBoxTool } from './uploadBox/chatUploadBoxTool';
 import { uploadBoxTools } from './uploadBox/uploadBoxTools';
 import type { McpCaller } from './resolveMcpCaller';
 import type { McpToolAnswer } from './mcpContent';
@@ -63,7 +64,7 @@ const browseTools: McpTool[] = [
 	}
 ];
 
-const everyTool: McpTool[] = [...browseTools, ...actionRunTools, ...nextTurnTools, ...outstandingTools, ...openWorkTools, ...uploadBoxTools];
+const everyTool: McpTool[] = [...browseTools, ...actionRunTools, ...nextTurnTools, ...outstandingTools, ...openWorkTools, ...uploadBoxTools, chatUploadBoxTool];
 
 export function findMcpTool(name: unknown): McpTool | null {
 	return everyTool.find((tool) => tool.name === name) ?? null;

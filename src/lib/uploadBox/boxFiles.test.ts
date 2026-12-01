@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { attachedSummary, filesAreInWords } from './boxSummaries.js';
 import {
-	attachedSummary,
 	outcomes,
 	pastedImageName,
 	refusalBeforeSending,
@@ -40,14 +40,14 @@ describe('a file the box is given', () => {
 
 describe('what the box and Claude tell each other', () => {
 	it('finds the upload page in the words Claude was given', () => {
-		const task = { title: openBox.taskTitle } as ProjectTask;
+		const task = { title: openBox.placeName } as ProjectTask;
 		const address = 'https://yourbusiness.today/upload/AbC_d-9.xY_z-0';
 		expect(uploadPageIn(uploadBoxSentence(task, address))).toBe(address);
 		expect(uploadPageIn('No task has that id.')).toBeNull();
 	});
 
 	it('tells Claude a scheduled chat draws no box, so the person goes straight to the link', () => {
-		const task = { title: openBox.taskTitle } as ProjectTask;
+		const task = { title: openBox.placeName } as ProjectTask;
 		const sentence = uploadBoxSentence(task, 'https://yourbusiness.today/upload/token');
 		expect(sentence).toContain('A scheduled chat');
 		expect(sentence).toContain('send the person straight to this link');
@@ -59,9 +59,20 @@ describe('what the box and Claude tell each other', () => {
 			{ filename: 'grid.png', size: '412 KB' },
 			{ filename: 'brief.pdf', size: '1.2 MB' }
 		];
-		const summary = attachedSummary(openBox.taskTitle, attachedFiles);
+		const summary = attachedSummary(openBox, attachedFiles);
 		expect(summary).toContain('grid.png (412 KB), brief.pdf (1.2 MB)');
-		expect(summary).toContain(openBox.taskTitle);
+		expect(summary).toContain(openBox.placeName);
 		expect(summary).toContain('read_task');
+	});
+
+	it('tells Claude, from the box for the whole chat, to look at each file and file it on its task', () => {
+		const chatBox = { ...openBox, place: { isChatBox: true as const }, isChatBox: true, uploadPage: '' };
+		const attachedFiles = [{ filename: 'grid.png', size: '412 KB' }];
+		const summary = attachedSummary(chatBox, attachedFiles);
+		expect(summary).toContain('grid.png (412 KB)');
+		for (const action of ['list_held_uploads', 'read_held_upload', 'file_held_upload']) {
+			expect(summary).toContain(action);
+		}
+		expect(filesAreInWords(chatBox, attachedFiles)).toContain('the whole chat');
 	});
 });

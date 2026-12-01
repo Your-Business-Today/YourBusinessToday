@@ -4,6 +4,7 @@ import {
 	maxAttachmentByteCount,
 	maxInlineAttachmentByteCount
 } from '$lib/data/taskAttachmentRules';
+import { heldStepsByName } from './heldBoxSteps';
 import { isUuid } from '$lib/data/isUuid';
 import { openTaskUploadPage } from '$lib/server/projects/openTaskUploadPage';
 import { reachableTask } from '../projectAccess';
@@ -20,7 +21,7 @@ const taskOutOfReach = 'That task could not be found, or you are not on its proj
 const openBox: UploadBoxStep = async (caller, task) => ({
 	data: {
 		outcome: uploadBoxOutcomes.opened,
-		taskTitle: task.title,
+		placeName: task.title,
 		uploadPage: openTaskUploadPage(task.id, caller.accountId),
 		largestFile: describeByteCount(maxAttachmentByteCount),
 		largestFileBytes: maxAttachmentByteCount,
@@ -41,6 +42,8 @@ export async function performUploadBoxStep(
 ): Promise<McpDataAnswer> {
 	const stepName = readText(input, 'step');
 	if (!isStepName(stepName)) return refusedBecause(noSuchStep);
+	const isChatBox = input.isChatBox === true;
+	if (isChatBox) return heldStepsByName[stepName](caller, input);
 	const taskId = readText(input, 'taskId');
 	if (!isUuid(taskId)) return refusedBecause(taskOutOfReach);
 	const task = await reachableTask(caller, taskId);
