@@ -12,8 +12,8 @@ const PostgresErrors = { uniqueViolation: '23505' } as const;
 const billedOrganisationIndex = 'books_customers_one_per_billed_organisation';
 
 /**
- * The client organisation a customer is to stand for, or null to stand for none; refused unless these are Your Business
- * Today's own books and its staff ask, and unless the organisation is another one that exists.
+ * The client organisation a customer is to stand for, or null to stand for none; refused unless staff ask, and unless
+ * the organisation exists and names these books' organisation as the one that bills it.
  */
 export async function resolveBilledOrganisationLink(supabase: SupabaseClient, place: BilledOrganisationPlace, organisationId: unknown): Promise<string | null> {
 	if (organisationId === null) return null;
@@ -24,6 +24,8 @@ export async function resolveBilledOrganisationLink(supabase: SupabaseClient, pl
 	if (isTheBooksThemselves) throw new BooksRefusal(`${place.organisationName}'s books do not bill ${place.organisationName}; give a client organisation.`);
 	const organisation = await getOrganisation(supabase, writtenId);
 	if (organisation === null) throw new BooksRefusal(`No organisation ${writtenId} is on ${place.organisationName}; list_organisations lists them.`);
+	const isBilledByTheseBooks = organisation.billedByOrganisationId === place.booksOrganisationId;
+	if (!isBilledByTheseBooks) throw new BooksRefusal(`${place.organisationName} does not bill ${organisation.name}, so no customer in its books stands for it.`);
 	return organisation.id;
 }
 

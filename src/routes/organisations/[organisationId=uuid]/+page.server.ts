@@ -25,7 +25,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		getMembersOfOrganisation(locals.supabase, organisation.id),
 		getSwitchedOnModules(locals.supabase, organisation.id),
 		getDirectorsOfOrganisation(locals.supabase, organisation.id),
-		isStaff ? readOrganisationBilling(supabaseServiceClient(), organisation.id) : null,
+		isStaff ? readOrganisationBilling(supabaseServiceClient(), organisation) : null,
 		canManage ? findOrganisationExports(locals.supabase, organisation.id) : null
 	]);
 	const modules = usableModules(visitor, { organisation, switchedOn });
