@@ -25,4 +25,9 @@ describe('the raising doctrine', () => {
 		expect(raisingDoctrine).toContain('infrastructure change or upgrade, costs money');
 		expect(raisingDoctrine).toContain('new dependency');
 	});
+
+	it('sends any change to an automated workflow to Requested, never straight to Features', () => {
+		expect(raisingDoctrine).toContain('changes an automated workflow');
+		expect(raisingDoctrine).toContain('never raised straight onto Features');
+	});
 });
