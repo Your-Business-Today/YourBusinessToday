@@ -4,6 +4,7 @@ import { answerMcpRequest } from '$lib/server/mcp/mcpMethods';
 import { isNotification, readMcpRequest, type McpRequest } from '$lib/server/mcp/readMcpRequest';
 import { protectedResourcePath } from '$lib/server/oauth/oauthSettings';
 import { resolveMcpCaller } from '$lib/server/mcp/resolveMcpCaller';
+import { refusalUntilTermsAccepted } from '$lib/server/mcp/termsGate';
 import type { RequestHandler } from './$types';
 
 export const config = { maxDuration: 300 };
@@ -43,6 +44,8 @@ async function answer(
 		return json(mcpFailure(null, McpErrorCode.InvalidRequest, 'That is not a JSON-RPC request'));
 	}
 	if (isNotification(mcpRequest)) return new Response(null, { status: acknowledged });
+	const termsRefusal = await refusalUntilTermsAccepted(caller, mcpRequest, origin);
+	if (termsRefusal !== null) return json(termsRefusal);
 	return json(await answerMcpRequest(caller, mcpRequest));
 }
 
