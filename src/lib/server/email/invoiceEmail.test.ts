@@ -35,9 +35,17 @@ describe('the invoice email', () => {
 		const html = renderInvoiceEmail({ document: invoice, portalUrl: null });
 		for (const shown of ['Monthly fees', 'Hosting', '£5,000.00', '£5,100.00', '15 December 2026', '04-00-04', 'quote <strong>INV-7', 'PO 991', '16012345'])
 			expect(html).toContain(shown);
-		expect(html).toContain('1 High Street<br />Leeds');
+		expect(html).toContain('1 &zwnj;High &zwnj;Street<br />Leeds');
 		expect(html).toContain('attached as INV-7.pdf');
 		expect(html).not.toContain('Billing on your portal');
+	});
+
+	it('prints the companies\' addresses and registered office so Gmail cannot make map links of them', () => {
+		const registeredOffice = { label: 'Registered office', value: '2 Park Row, Leeds LS1 5HD' };
+		const seller = { ...invoice.seller, facts: [registeredOffice] };
+		const html = renderInvoiceEmail({ document: { ...invoice, seller }, portalUrl: null });
+		expect(html).toContain('2 &zwnj;Park &zwnj;Row, &zwnj;Leeds &zwnj;LS1 &zwnj;5HD');
+		expect(html).not.toContain('Park Row');
 	});
 
 	it('escapes what the books hold and links the portal when given', () => {

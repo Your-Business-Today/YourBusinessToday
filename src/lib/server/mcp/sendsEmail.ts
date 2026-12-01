@@ -1,8 +1,10 @@
 import { consultingMailbox } from '$lib/data/emailToSendRules';
+import { accountsSender } from '$lib/server/email/accountsSender';
 
 /** Who an email that an action sends goes out as, written as the person receiving it reads it. */
 export const emailSenders = {
 	yourBusinessToday: 'Your Business Today <hello@yourbusiness.today>',
+	yourBusinessTodayAccounts: accountsSender,
 	consultingThroughGmail: `${consultingMailbox} through Gmail`
 } as const;
 
