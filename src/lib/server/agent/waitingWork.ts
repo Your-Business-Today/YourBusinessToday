@@ -4,10 +4,10 @@ import { isWaitingForAnotherTask } from './boardItems';
 import type { AgendaBoard } from './agendaBoard';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-const taskWorkKinds: string[] = [agendaKinds.task, agendaKinds.build];
+const taskWorkKinds: string[] = [agendaKinds.task];
 
 /**
- * The agenda without work that waits on someone else: a task, or work to build, whose thread holds a
+ * The agenda without work that waits on someone else: a task whose thread holds a
  * question open for another person, or that follows a task not yet done. A question put to the person
  * themselves always stays.
  */
