@@ -1,5 +1,6 @@
 import { describeEmailFinding, pickedReason, type PickedProspect } from './pickedProspect';
 import { prospectPicking } from './pickedProspectRules';
+import { pickedListings, type PickedListing } from './pickedListing';
 import { formatPounds } from '../filedFigures';
 
 /** The band every firm on the list was picked by, as a Claude and the page both say it. */
@@ -19,8 +20,16 @@ export function describePickedProspect(prospect: PickedProspect): string {
 	return `- ${name} (${prospect.companyNumber})${address}. ${pickedReason(prospect)}${client} Email: ${describeEmailFinding(prospect)}.`;
 }
 
-export function describePickedList(prospects: PickedProspect[], isNeedingEmailOnly: boolean): string {
+export const nothingReadyToApproach = 'No picked firm is waiting for an approach: each has been drafted for already, has no email yet, or asked to be left alone.';
+
+const nothingListed: Record<PickedListing, string> = {
+	[pickedListings.all]: nothingPicked,
+	[pickedListings.needingEmail]: nothingNeedingEmail,
+	[pickedListings.readyToApproach]: nothingReadyToApproach
+};
+
+export function describePickedList(prospects: PickedProspect[], listing: PickedListing): string {
 	const isNothingListed = prospects.length === 0;
-	if (isNothingListed) return isNeedingEmailOnly ? nothingNeedingEmail : nothingPicked;
+	if (isNothingListed) return nothingListed[listing];
 	return prospects.map(describePickedProspect).join('\n');
 }

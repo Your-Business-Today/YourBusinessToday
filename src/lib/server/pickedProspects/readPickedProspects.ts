@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { findRegisterStanding } from '$lib/server/clients/area/findRegisterStanding';
 import { readPickedRows } from './pickedProspectWriter';
+import type { PickedListing } from '$lib/data/pickedProspects/pickedListing';
 import { readRegisterCompaniesByNumber } from '$lib/server/register/readRegisterCompaniesByNumber';
 import type { PickedProspect } from '$lib/data/pickedProspects/pickedProspect';
 import type { RegisterCompany } from '$lib/server/register/registerCompanyRecord';
@@ -9,8 +10,8 @@ import type { RegisterCompany } from '$lib/server/register/registerCompanyRecord
 export const mostPickedListed = 200;
 
 /** The picked firms with the register's name and address, and the client each already is on the register, if any. */
-export async function readPickedProspects(supabase: SupabaseClient, isNeedingEmailOnly: boolean, most: number): Promise<PickedProspect[]> {
-	const rows = await readPickedRows(supabase, isNeedingEmailOnly, most);
+export async function readPickedProspects(supabase: SupabaseClient, listing: PickedListing, most: number): Promise<PickedProspect[]> {
+	const rows = await readPickedRows(supabase, listing, most);
 	const companyNumbers = rows.map((row) => row.companyNumber);
 	const [companies, standings] = await Promise.all([readRegisterCompaniesByNumber(supabase, companyNumbers), findRegisterStanding(supabase, companyNumbers)]);
 	return rows.map((row) => {

@@ -1,0 +1,28 @@
+import type { ApproachState, BatchOutcome } from './approachRules';
+
+/** One approach email as a Claude drafted it for a picked firm. */
+export type ApproachDraft = { companyNumber: string; toEmail: string; subject: string; body: string };
+
+/** An approach email in a batch, with the firm's name from the register and where it has got to. */
+export type ProspectApproach = ApproachDraft & {
+	id: string;
+	batchId: string;
+	firmName: string;
+	state: ApproachState;
+	draftedAt: string;
+	sentAt: string | null;
+	optedOutAt: string | null;
+	optOutToken: string;
+};
+
+/** A batch of approaches: the open one being drafted into, or one reviewed, with how many of its emails went. */
+export type ApproachBatch = {
+	id: string;
+	openedAt: string;
+	outcome: BatchOutcome | null;
+	reviewedAt: string | null;
+	isSentAutomatically: boolean;
+};
+
+/** The one switch: whether the daily run sends the open batch without anyone reviewing it, and who last moved it. */
+export type ApproachSending = { isAutomatic: boolean; switchedBy: string | null; switchedAt: string | null };

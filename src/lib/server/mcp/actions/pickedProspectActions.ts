@@ -1,5 +1,6 @@
 import { describePickedList, noSuchPickedFirm, pickingBand } from '$lib/data/pickedProspects/pickedProspectAnswer';
 import { describeEmailFinding } from '$lib/data/pickedProspects/pickedProspect';
+import { pickedListings, type PickedListing } from '$lib/data/pickedProspects/pickedListing';
 import { getPickedProspect, recordEmailFinding } from '$lib/server/pickedProspects/pickedProspectWriter';
 import { mostPickedListed, readPickedProspects } from '$lib/server/pickedProspects/readPickedProspects';
 import { normaliseCompanyNumber, validateCompanyNumber } from '$lib/data/prospectRules';
@@ -9,7 +10,8 @@ import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
 const needingEmailField = { type: 'boolean', description: 'True for only the firms nobody has looked for an email for yet, the longest waiting first' };
-const needingEmailRefusal = 'needingEmail is true or false, or left out. Nothing was read.';
+const readyToApproachField = { type: 'boolean', description: 'True for only the firms with an email that have never been drafted an approach and have not asked to be left alone, the longest waiting first' };
+const flagRefusal = 'needingEmail and readyToApproach are each true or false, or left out, and at most one is true. Nothing was read.';
 
 /** The firms YBT picks by itself, and the email a scheduled Claude finds for each on the firm's own pages. */
 export const pickedProspectActions: McpAction[] = [
@@ -22,8 +24,9 @@ export const pickedProspectActions: McpAction[] = [
 		guidance:
 			'Run on a schedule with needingEmail true to find their emails: for each firm, find its own website from its name and ' +
 			'registered address, read its public pages (contact, about, the footer) and keep one business email address with the page ' +
-			'it was read on, with record_prospect_email. When its own pages give none, record that, with the page looked at.',
-		inputSchema: objectSchema({ needingEmail: needingEmailField }),
+			'it was read on, with record_prospect_email. When its own pages give none, record that, with the page looked at. ' +
+			'Run it with readyToApproach true to draft approaches: draft_prospect_approach for each firm listed.',
+		inputSchema: objectSchema({ needingEmail: needingEmailField, readyToApproach: readyToApproachField }),
 		run: async (caller, input) => listPicked(caller, input)
 	},
 	{
@@ -49,10 +52,20 @@ export const pickedProspectActions: McpAction[] = [
 ];
 
 async function listPicked(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
+	const listing = readListing(input);
+	if (listing === null) return flagRefusal;
+	const prospects = await readPickedProspects(caller.supabase, listing, mostPickedListed);
+	return describePickedList(prospects, listing);
+}
+
+/** The listing the flags ask for, or null when either is not a yes or no, or both are yes. */
+function readListing(input: Record<string, unknown>): PickedListing | null {
 	const isNeedingEmailOnly = readOptionalFlag(input, 'needingEmail');
-	if (isNeedingEmailOnly === null) return needingEmailRefusal;
-	const prospects = await readPickedProspects(caller.supabase, isNeedingEmailOnly, mostPickedListed);
-	return describePickedList(prospects, isNeedingEmailOnly);
+	const isReadyToApproachOnly = readOptionalFlag(input, 'readyToApproach');
+	const isEitherUnread = isNeedingEmailOnly === null || isReadyToApproachOnly === null;
+	if (isEitherUnread || (isNeedingEmailOnly && isReadyToApproachOnly)) return null;
+	if (isNeedingEmailOnly) return pickedListings.needingEmail;
+	return isReadyToApproachOnly ? pickedListings.readyToApproach : pickedListings.all;
 }
 
 async function recordEmail(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
