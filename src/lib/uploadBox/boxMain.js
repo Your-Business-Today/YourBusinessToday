@@ -27,18 +27,21 @@ let filesBeingSent = Promise.resolve();
 /** @type {AttachedFile[]} */
 const attachedFiles = [];
 
-/** @param {{ arguments?: { taskId?: string } }} toolInput */
+/** @param {{ arguments?: { taskId?: string } }} toolInput the task to open on, or none for the whole chat */
 async function openOnTask({ arguments: toolArguments = {} }) {
 	const { taskId = '' } = toolArguments;
 	if (hasBeenAskedToOpen) return;
 	hasBeenAskedToOpen = true;
-	const opened = await performStep(taskId, steps.open);
+	const isChatBox = taskId === '';
+	const place = isChatBox ? { isChatBox } : { taskId };
+	const opened = await performStep(place, steps.open);
 	if (opened.outcome !== outcomes.opened) {
 		showClosedBox(opened.reason ?? couldNotOpen);
 		return;
 	}
-	const { taskTitle, uploadPage, largestFile, largestFileBytes, largestRelayedFileBytes } = opened;
-	openBox = { taskId, taskTitle, uploadPage, largestFile, largestFileBytes, largestRelayedFileBytes };
+	const { placeName, uploadPage, largestFile, largestFileBytes, largestRelayedFileBytes } = opened;
+	const sizes = { largestFile, largestFileBytes, largestRelayedFileBytes };
+	openBox = { place, isChatBox, placeName, uploadPage, ...sizes };
 	showOpenBox(openBox);
 }
 
@@ -73,8 +76,8 @@ async function sendOne(box, file, row) {
 	showRowOutcome(row, outcome);
 	if (outcome.outcome !== outcomes.attached) return;
 	attachedFiles.push({ filename: outcome.filename, size: outcome.size });
-	noteFilesForClaude(box.taskTitle, attachedFiles);
-	offerToTellClaude(() => tellClaudeTheyAreIn(attachedFiles));
+	noteFilesForClaude(box, attachedFiles);
+	offerToTellClaude(() => tellClaudeTheyAreIn(box, attachedFiles));
 }
 
 async function startUploadBox() {

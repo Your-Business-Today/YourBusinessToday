@@ -33,6 +33,13 @@ describe('the upload box’s two tools, at the door', () => {
 		}
 	});
 
+	it('opens the box for the whole chat on no task, with no upload page of a task to offer', async () => {
+		const opened = await boxStep.run(caller, { step: 'open', isChatBox: true });
+		expect(opened).toMatchObject({ data: { outcome: uploadBoxOutcomes.opened, uploadPage: '' } });
+		const recorded = await boxStep.run(caller, { step: 'record', isChatBox: true, uploadId: 'upload-1' });
+		expect(recorded).toMatchObject(refused);
+	});
+
 	it('tells the model the step tool is the box’s own, and where to go instead', () => {
 		expect(boxStep.description).toContain('never by you');
 		expect(boxStep.description).toContain(showBox.name);

@@ -29,6 +29,8 @@ import { taskStatusActions } from './taskStatusActions';
 import { taskStoryActions } from './taskStoryActions';
 import { taskTeamActions } from './taskTeamActions';
 import { taskUploadActions } from './taskUploadActions';
+import { heldUploadActions } from './heldUploadActions';
+import { taskAttachmentMoveAction } from './taskAttachmentMoveAction';
 import { taskUpdateActions } from './taskUpdateActions';
 import { taskWriteActions } from './taskWriteActions';
 import { emailPathwayActions } from './emailPathwayActions';
@@ -74,5 +76,7 @@ export const taskActions: McpAction[] = [
 	...taskAttachmentReadActions,
 	...taskAttachmentWriteActions,
 	...attachmentFilingActions,
-	...taskUploadActions
+	...taskUploadActions,
+	...heldUploadActions,
+	taskAttachmentMoveAction
 ];
