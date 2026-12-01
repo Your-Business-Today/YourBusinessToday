@@ -15,6 +15,7 @@ export type TransactionalEmail = {
 	attachments?: EmailAttachment[];
 	replyTo?: string;
 	bcc?: string;
+	from?: string;
 };
 
 export async function sendTransactionalEmail(email: TransactionalEmail): Promise<EmailDelivery> {
@@ -35,7 +36,7 @@ async function deliverThroughResend(email: TransactionalEmail): Promise<EmailDel
 			authorization: `Bearer ${env.RESEND_API_KEY}`
 		},
 		body: JSON.stringify({
-			from: env.EMAIL_FROM,
+			from: email.from ?? env.EMAIL_FROM,
 			to: [email.to],
 			subject: email.subject,
 			html: email.html,

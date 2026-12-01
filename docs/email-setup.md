@@ -42,6 +42,11 @@ Environment Variables), for every environment that should send mail:
 | `ENQUIRY_NOTIFICATION_EMAIL` | The inbox that should receive website enquiries | The contact-form notification, and the note that a client has confirmed their workflow map |
 
 `EMAIL_FROM` must use the domain verified in step 1 — Resend rejects any other sender.
+
+Invoices are the one email that does not go out as `EMAIL_FROM`: they go out as
+`Your Business Today Ltd <accounts@yourbusiness.today>` (`accountsSender.ts`), so an
+invoice carrying bank details never arrives from the invitations address. The same
+verified domain covers it, so it needs no setting of its own.
 The live domain is `yourbusiness.today`; no other domain is ever used as a sender.
 
 Redeploy after changing them. The app reads these through `$env/dynamic/private`, so a
