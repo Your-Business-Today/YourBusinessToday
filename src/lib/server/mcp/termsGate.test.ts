@@ -19,9 +19,10 @@ describe('the connector’s terms gate', () => {
 	it('refuses a tool call for an account that has not accepted the terms in force, pointing at the acceptance page', async () => {
 		acceptance.mockResolvedValue(false);
 		const refusal = (await refusalUntilTermsAccepted(caller, toolCall, origin)) as Refused;
-		const [{ text }] = refusal.result.content;
+		const { result } = refusal;
+		const [{ text }] = result.content;
 		expect(refusal.id).toBe(toolCall.id);
-		expect(refusal.result.isError).toBe(true);
+		expect(result.isError).toBe(true);
 		expect(text).toContain(`${origin}/terms/accept`);
 		expect(text).toContain('client@example.com');
 	});

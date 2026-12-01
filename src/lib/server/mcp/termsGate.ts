@@ -2,8 +2,11 @@ import { currentTermsVersion, termsAddresses, termsVersionPublishedOn } from '$l
 import { hasAcceptedTerms } from '$lib/server/termsAcceptance/termsAcceptances';
 import { toolResultOf } from './mcpContent';
 import { jsonRpcVersion } from './mcpErrors';
-import type { McpCaller } from './resolveMcpCaller';
+import type { AccountStanding } from './resolveAccountStanding';
 import type { McpRequest } from './readMcpRequest';
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+type TermsGateCaller = Pick<AccountStanding, 'accountId' | 'email'> & { supabase: SupabaseClient };
 
 const toolCallMethod = 'tools/call';
 
@@ -12,7 +15,7 @@ const toolCallMethod = 'tools/call';
  * but the terms. Connecting, listing the tools and reading the doctrine stay open, so the caller's Claude can say why.
  */
 export async function refusalUntilTermsAccepted(
-	caller: McpCaller,
+	caller: TermsGateCaller,
 	request: McpRequest,
 	origin: string
 ): Promise<Record<string, unknown> | null> {
@@ -26,7 +29,7 @@ export async function refusalUntilTermsAccepted(
 	return { jsonrpc: jsonRpcVersion, id: request.id, result: { resultType: 'complete', ...refusal, isError: true } };
 }
 
-function termsRefusalSentence(caller: McpCaller, origin: string): string {
+function termsRefusalSentence(caller: TermsGateCaller, origin: string): string {
 	const acceptancePage = `${origin}${termsAddresses.accept}`;
 	return [
 		`${caller.email} has not accepted the Your Business Today terms of ${termsVersionPublishedOn}, so nothing can be run through the connector yet.`,
