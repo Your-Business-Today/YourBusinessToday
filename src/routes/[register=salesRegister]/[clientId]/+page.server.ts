@@ -61,10 +61,14 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 		]);
 	const approval = (await describeApprovalsOf(locals.supabase, [client])).get(client.id) ?? '';
 	const canImportOfficers = hasCompanyNumber(client) && isCompaniesHouseConfigured();
-	const figures = registerCompany?.figures ?? null;
-	const standing = registerCompany === null ? '' : standingLine(registerCompany);
+	const { figures, standing } = filedStandingOf(registerCompany);
 	return { client, approval, people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, figures, standing, canImportOfficers, jobAdverts, conversations, emails, staffMembers, premises, organisationId, viewerId: viewer.id };
 };
+
+function filedStandingOf(registerCompany: Awaited<ReturnType<typeof getRegisterCompany>>) {
+	if (registerCompany === null) return { figures: null, standing: '' };
+	return { figures: registerCompany.figures, standing: standingLine(registerCompany) };
+}
 
 export const actions: Actions = {
 	...registerActions,
