@@ -22,7 +22,6 @@ export const outcomesByKind: Record<AgendaKind, TurnOutcome[]> = {
 	promise: [turnOutcomes.done, turnOutcomes.snoozed],
 	todo: [turnOutcomes.done, turnOutcomes.snoozed],
 	chase: [turnOutcomes.snoozed],
-	build: [turnOutcomes.started, turnOutcomes.snoozed],
 	goal: [turnOutcomes.answered, turnOutcomes.snoozed]
 };
 

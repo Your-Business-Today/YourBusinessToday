@@ -1,6 +1,6 @@
 import { agendaFromChase } from './agendaFromChase';
 import { agendaFromOwes } from './agendaFromOwes';
-import { buildItems, longTermGoalItems } from './boardItems';
+import { longTermGoalItems } from './boardItems';
 import { getActiveProjectIds } from './activeProjects';
 import { getChaseList } from '$lib/server/mcp/actions/chaseList';
 import { getConversationRecord, type ConversationRecord } from './conversationRecord';
@@ -19,8 +19,8 @@ export type Agenda = { items: AgendaItem[]; record: ConversationRecord };
 /**
  * Worked out fresh from the board on every turn, so the same board always gives the same next item,
  * however and wherever the conversation starts. What the person owes, on every project they are on;
- * who they chase, the work that can be built now and, once nothing current is open, the long term
- * goals to make current, on their active projects; all placed on their goals and tasks so the order
+ * who they chase and, once nothing current is open, the long term goals to make current, on their
+ * active projects. Never work to build: building is Claude's, never the person's; all placed on their goals and tasks so the order
  * can weigh them. Work that
  * waits on someone else, directly or through a task it follows, is left out.
  */
@@ -39,7 +39,7 @@ export async function buildAgenda(caller: McpCaller, focus: AgendaFocus, now: Da
 	const activeBoard = boardOnProjects(board, activeProjectIds);
 	const chaseItems = chase === null ? [] : agendaFromChase(chase);
 	const placed = placeOnBoard([...owedItems, ...chaseItems], board);
-	const everything = [...placed, ...buildItems(activeBoard), ...longTermGoalItems(activeBoard)];
+	const everything = [...placed, ...longTermGoalItems(activeBoard)];
 	const yours = await withoutWaitingWork(caller.supabase, everything, board, person.accountIds);
 	const items = orderAgenda(yours, focus, record.snoozedKeys, activeProjectIds);
 	return { items, record };
