@@ -1,24 +1,22 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { companyDetails } from '$lib/data/companyDetails';
 import { validateRecordId } from '$lib/data/isUuid';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
 import { BooksRefusal, refuseWhen } from '../booksRefusal';
 import { addCustomer } from '../customers';
 import { findBillingSchedule } from '../billingSchedules';
-import { findBilledCustomer, findOwnBooks, type OwnBooks } from '../ownBooks';
+import { findBilledCustomer, findBillerBooks, type BillerBooks } from '../billerBooks';
 import type { BillingSchedule } from '../billingScheduleRecord';
 import type { Customer } from '../customerRecord';
 
-/** Your Business Today's own books, refused when they are not on the site or when the organisation is them. */
-export async function requireOwnBooksFor(service: SupabaseClient, organisation: Organisation): Promise<OwnBooks> {
-	const books = await findOwnBooks(service);
-	if (books === null) throw new BooksRefusal(`${companyDetails.tradingName}'s own organisation is not on the site, so there are no books to bill from.`);
-	if (books.id === organisation.id) throw new BooksRefusal(`${companyDetails.tradingName} does not bill itself; its Billing is on each client organisation.`);
+/** The books of the organisation that bills this one, refused when nobody does. */
+export async function requireBillerBooksOf(service: SupabaseClient, organisation: Organisation): Promise<BillerBooks> {
+	const books = await findBillerBooks(service, organisation);
+	if (books === null) throw new BooksRefusal(`No organisation bills ${organisation.name}, so there are no books to bill it from.`);
 	return books;
 }
 
 /** The customer that stands for the organisation, made from its Details when none does yet. */
-export async function requireBilledCustomer(service: SupabaseClient, books: OwnBooks, organisation: Organisation): Promise<Customer> {
+export async function requireBilledCustomer(service: SupabaseClient, books: BillerBooks, organisation: Organisation): Promise<Customer> {
 	const customer = await findBilledCustomer(service, books, organisation.id);
 	if (customer !== null) return customer;
 	const place = { isStaff: true, organisationName: books.name };
@@ -28,7 +26,7 @@ export async function requireBilledCustomer(service: SupabaseClient, books: OwnB
 /** One of the organisation's schedules, refused when the books hold none with that id that bills it. */
 export async function requireScheduleOfOrganisation(
 	service: SupabaseClient,
-	books: OwnBooks,
+	books: BillerBooks,
 	organisation: Organisation,
 	scheduleId: unknown
 ): Promise<BillingSchedule> {

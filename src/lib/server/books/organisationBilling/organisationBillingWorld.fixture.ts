@@ -15,10 +15,11 @@ const clientRow = {
 	accounts_contact_name: 'Jo Prentice',
 	accounts_contact_email: 'accounts@prentice.example',
 	parent_organisation_id: null,
+	billed_by_organisation_id: ownBooksId,
 	created_at: '2026-11-01T09:00:00Z'
 };
 
-const ownRow = { id: ownBooksId, name: 'Your Business Today', parent_organisation_id: null, created_at: '2026-07-09T09:00:00Z' };
+const ownRow = { id: ownBooksId, name: 'Your Business Today', parent_organisation_id: null, billed_by_organisation_id: null, created_at: '2026-07-09T09:00:00Z' };
 
 export const clientOrganisation = parseOrganisationRecord(clientRow);
 
@@ -48,7 +49,7 @@ export const monthlyFees = {
 	lines: sevenLines
 };
 
-/** Your Business Today's own books, with Prentice Glass on the site and not yet a customer, and no invoices raised. */
+/** Your Business Today's own books, which bill Prentice Glass, not yet a customer of them, and no invoices raised. */
 export function holdBooksAndClient(): void {
 	holdBooksWithoutSchedules();
 	for (const customer of ledgerTables.books_customers) customer.billed_organisation_id = null;
@@ -61,4 +62,9 @@ export function holdBooksAndClient(): void {
 
 export function heldCustomers(): Record<string, unknown>[] {
 	return ledgerTables.books_customers;
+}
+
+/** The billing organisation's name, as it might be renamed: the biller is found by the link, never by its name. */
+export function renameBillingOrganisation(name: string): void {
+	ledgerTables.organisations = [{ ...ownRow, name }, clientRow];
 }
