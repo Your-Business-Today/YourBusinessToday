@@ -45,8 +45,11 @@ Environment Variables), for every environment that should send mail:
 
 Invoices are the one email that does not go out as `EMAIL_FROM`: they go out as
 `Your Business Today Ltd <accounts@yourbusiness.today>` (`accountsSender.ts`), so an
-invoice carrying bank details never arrives from the invitations address. The same
-verified domain covers it, so it needs no setting of its own.
+invoice carrying bank details never arrives from the invitations address. An invoice
+from any other organisation's books goes from the same mailbox in its seller's name,
+`"Jewel Passive Fire Protection Ltd via Your Business Today" <accounts@yourbusiness.today>`,
+so the customer sees who is billing them. The same verified domain covers it, so it
+needs no setting of its own.
 The live domain is `yourbusiness.today`; no other domain is ever used as a sender.
 
 Redeploy after changing them. The app reads these through `$env/dynamic/private`, so a
