@@ -26,7 +26,7 @@ export const booksInvoiceSendingActions: McpAction[] = [
 		area: 'books',
 		audience: 'everyone',
 		isWrite: true,
-		summary: sendsEmailFrom(emailSenders.yourBusinessTodayAccounts, "email one of an organisation's issued invoices to its customer, keeping when it went"),
+		summary: sendsEmailFrom(emailSenders.accountsInTheSellersName, "email one of an organisation's issued invoices to its customer, keeping when it went"),
 		guidance: sendOnlyWhenThePersonSaysSo,
 		inputSchema: objectSchema({ organisationId: booksOrganisationField, invoiceId: invoiceIdField, to: invoiceSendToField }, [
 			'organisationId',
