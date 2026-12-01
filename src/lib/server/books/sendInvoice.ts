@@ -5,6 +5,7 @@ import { validateRecordId } from '$lib/data/isUuid';
 import type { EmailDelivery } from '$lib/data/emailDelivery';
 import { portalAddress } from '$lib/portal/portalAddress';
 import { portalBilledInvoicePath } from '$lib/portal/portalPaths';
+import { accountsSender } from '$lib/server/email/accountsSender';
 import { invoiceEmailSubject, renderInvoiceEmail } from '$lib/server/email/invoiceEmail';
 import { sendTransactionalEmail, type TransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
 import { BooksRefusal, refuseWhen } from './booksRefusal';
@@ -21,7 +22,7 @@ export type InvoiceSendingRequest = { organisationId: string; invoiceId: unknown
 export type InvoiceSendingOutcome = { invoiceId: string; printedNumber: string; sentTo: string; copiedTo: string | null; delivery: EmailDelivery };
 
 /**
- * Emails an issued or paid invoice to its customer, or to the address given, through the site's own sender, with the
+ * Emails an issued or paid invoice to its customer, or to the address given, from the accounts mailbox, with the
  * invoice attached as a PDF, replies and a copy going to the books' company email, and keeps the sending whatever
  * became of the email.
  */
@@ -43,7 +44,7 @@ export async function sendInvoice(supabase: SupabaseClient, request: InvoiceSend
 async function invoiceEmailOf(supabase: SupabaseClient, organisationId: string, document: InvoiceDocument, sentTo: string): Promise<TransactionalEmail> {
 	const portalUrl = await portalUrlOf(supabase, organisationId, document.invoiceId);
 	const attachments = [await invoicePdfAttachmentOf(document)];
-	const email = { to: sentTo, subject: invoiceEmailSubject(document), html: renderInvoiceEmail({ document, portalUrl }), attachments };
+	const email = { from: accountsSender, to: sentTo, subject: invoiceEmailSubject(document), html: renderInvoiceEmail({ document, portalUrl }), attachments };
 	return { ...email, ...sellersCopyOf(document.seller) };
 }
 

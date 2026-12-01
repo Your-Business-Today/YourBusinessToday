@@ -20,7 +20,7 @@ export const booksBillingRunActions: McpAction[] = [
 		audience: 'everyone',
 		isWrite: true,
 		summary: sendsEmailFrom(
-			emailSenders.yourBusinessToday,
+			emailSenders.yourBusinessTodayAccounts,
 			"raise now the invoices an organisation's billing schedules have due today, issuing and emailing those that send " +
 				'by themselves, as the morning run does'
 		),
