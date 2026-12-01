@@ -26,5 +26,8 @@ export const clientEventLabels: Record<ClientEventKind, string> = {
 	context_confirmed: 'Company context confirmed',
 	owner_changed: 'Brought in by',
 	workflow_map_confirmed: 'Workflow map confirmed',
-	renamed: 'Name corrected'
+	renamed: 'Name corrected',
+	pitch_sample_built: 'Sample site built',
+	pitch_sample_sent: 'Sample site sent',
+	pitch_meeting_booked: 'Pitch meeting booked'
 };

@@ -3,6 +3,7 @@
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import RegisterStageTabs from './RegisterStageTabs.svelte';
+	import PitchStepTabs from './PitchStepTabs.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import type { SalesRegister } from '$lib/data/salesRegisters';
@@ -46,11 +47,16 @@
 			isPitchOnly={reading.isPitchOnly}
 		/>
 	</nav>
+	{#if reading.isPitchOnly}
+		<nav aria-label="Pitch steps">
+			<PitchStepTabs {register} pitchFilter={reading.pitchFilter} pitchCount={reading.pitchCount} pitchFilterCounts={reading.pitchFilterCounts} />
+		</nav>
+	{/if}
 	<FormErrorNote {message} />
 	{@render children?.()}
 	{#if clients.length === 0}
 		<EmptyState message={emptyMessage} />
 	{:else}
-		<ClientTable {clients} staffMembers={reading.staffMembers} websiteChecks={reading.websiteChecks} />
+		<ClientTable {clients} staffMembers={reading.staffMembers} websiteChecks={reading.websiteChecks} pitchStandings={reading.pitchStandings} />
 	{/if}
 </div>

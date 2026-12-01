@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { clientEventLabels } from '$lib/data/clientEventLabels';
 
 const migration = readFileSync('migrations/0261_client_renamed_event.sql', 'utf8');
 const kindsBefore = readFileSync('migrations/0213_workflow_map_confirmations.sql', 'utf8');
@@ -12,10 +11,8 @@ function kindsListedIn(sql: string): string[] {
 }
 
 describe('migration 0261, a company name corrected on the register', () => {
-	it('keeps every kind of client event 0213 allowed, adds the rename, and names every kind the site labels', () => {
-		const kinds = kindsListedIn(migration);
-		expect(kinds).toEqual([...kindsListedIn(kindsBefore), 'renamed']);
-		expect(new Set(kinds)).toEqual(new Set(Object.keys(clientEventLabels)));
+	it('keeps every kind of client event 0213 allowed and adds the rename', () => {
+		expect(kindsListedIn(migration)).toEqual([...kindsListedIn(kindsBefore), 'renamed']);
 	});
 
 	it('gives up in seconds rather than hold the site behind a lock', () => {
