@@ -2,14 +2,19 @@ import { redirect } from '@sveltejs/kit';
 import { getPortalProjects } from '$lib/server/portal/getPortalProjects';
 import { portalSignInPath } from '$lib/portal/portalPaths';
 import { requirePortalVisitor } from '$lib/server/portal/requirePortalVisitor';
+import { findPortalNewsOrganisation } from '$lib/server/portal/requirePortalNews';
+import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import type { Actions, PageServerLoad } from './$types';
 
 const seeOther = 303;
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const visitor = await requirePortalVisitor(locals);
-	const projects = await getPortalProjects(locals.supabase, visitor.clientId);
-	return { visitor, projects };
+	const [projects, newsOrganisationId] = await Promise.all([
+		getPortalProjects(locals.supabase, visitor.clientId),
+		findPortalNewsOrganisation(supabaseServiceClient(), visitor.clientId)
+	]);
+	return { visitor, projects, hasNews: newsOrganisationId !== null };
 };
 
 export const actions: Actions = {

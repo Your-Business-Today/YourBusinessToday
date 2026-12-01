@@ -7,6 +7,7 @@ const routesDirectory = join(import.meta.dirname, '../../../routes');
 const layoutFile = '+layout.server.ts';
 const moduleGateCall = 'requireOrganisationModule(';
 const boardroomGateCall = 'requireBoardroomDirector(';
+const portalNewsGateCall = 'requirePortalNews(';
 
 function directoriesUnder(directory: string): string[] {
 	return readdirSync(directory, { recursive: true, withFileTypes: true })
@@ -33,7 +34,7 @@ const gateOf: Record<OrganisationModule, (source: string) => boolean> = {
 	business_brain: asksTheModuleRule('business_brain'),
 	boardroom: (source) => source.includes(boardroomGateCall),
 	sales: asksTheModuleRule('sales'),
-	news: asksTheModuleRule('news'),
+	news: (source) => asksTheModuleRule('news')(source) || source.includes(portalNewsGateCall),
 	chat: asksTheModuleRule('chat')
 };
 
@@ -45,7 +46,7 @@ function gatesItsModule(module: OrganisationModule, directory: string): boolean 
 }
 
 describe('every page of a module asks the one rule', () => {
-	it('through a layout at the top of the module that calls requireOrganisationModule with that module, or requireBoardroomDirector for the Boardroom', () => {
+	it('through a layout at the top of the module that calls requireOrganisationModule with that module, requireBoardroomDirector for the Boardroom, or requirePortalNews for the portal’s News page', () => {
 		const ungated = moduleDirectories().filter(({ module, directory }) => !gatesItsModule(module, directory));
 		expect(ungated.map(({ directory }) => directory)).toEqual([]);
 	});
