@@ -4,12 +4,12 @@ import type { BilledOrganisationInvoice } from '$lib/data/books/organisationBill
 import { findInvoiceSummaries } from '../invoices';
 import { findSentInvoiceIds } from '../invoiceSendings';
 import { invoiceNumberAsPrinted } from '../invoiceNamings';
-import type { OwnBooks } from '../ownBooks';
+import type { BillerBooks } from '../billerBooks';
 
 /** Every invoice the books have raised to the customer, newest number first, each opening as its document. */
 export async function findBilledOrganisationInvoices(
 	service: SupabaseClient,
-	books: OwnBooks,
+	books: BillerBooks,
 	customer: { id: string; invoicePrefix: string }
 ): Promise<BilledOrganisationInvoice[]> {
 	const [summaries, sentInvoiceIds] = await Promise.all([

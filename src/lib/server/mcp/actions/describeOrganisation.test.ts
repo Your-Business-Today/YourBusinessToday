@@ -12,6 +12,7 @@ const harbourDental = {
 	accountsContactEmail: 'accounts@harbourdental.example',
 	signatoryName: 'Sam Okafor',
 	dataContactName: 'Priya Shah',
+	billedByOrganisationId: null,
 	createdAt: '2026-11-12T09:00:00Z'
 };
 

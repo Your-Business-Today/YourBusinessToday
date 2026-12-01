@@ -4,11 +4,21 @@ import { ledgerTables } from '$lib/server/mcp/actions/booksLedgerDatabase.fixtur
 import { today } from '$lib/server/mcp/actions/booksBillingScheduleWorld.fixture';
 import { readOrganisationBilling } from './readOrganisationBilling';
 import { setUpOrganisationBilling } from './organisationBillingWrites';
-import { billingService, clientOrganisation, clientOrganisationId, heldCustomers, holdBooksAndClient, monthlyFees, ownBooksId, ownOrganisation } from './organisationBillingWorld.fixture';
+import {
+	billingService,
+	clientOrganisation,
+	clientOrganisationId,
+	heldCustomers,
+	holdBooksAndClient,
+	monthlyFees,
+	ownBooksId,
+	ownOrganisation,
+	renameBillingOrganisation
+} from './organisationBillingWorld.fixture';
 
 const service = billingService as unknown as SupabaseClient;
 
-const read = async () => (await readOrganisationBilling(service, clientOrganisationId))!;
+const read = async () => (await readOrganisationBilling(service, clientOrganisation))!;
 
 describe("the Billing tab's reading", () => {
 	beforeEach(() => {
@@ -28,9 +38,17 @@ describe("the Billing tab's reading", () => {
 		expect(billing.today).toBe('2026-11-13');
 	});
 
-	it('is absent on Your Business Today itself', async () => {
-		expect(await readOrganisationBilling(service, ownBooksId)).toBeNull();
-		await expect(setUpOrganisationBilling(service, ownOrganisation, monthlyFees)).rejects.toThrow('does not bill itself');
+	it('is absent on an organisation nobody bills, as Your Business Today is', async () => {
+		expect(await readOrganisationBilling(service, ownOrganisation)).toBeNull();
+		await expect(setUpOrganisationBilling(service, ownOrganisation, monthlyFees)).rejects.toThrow('No organisation bills Your Business Today');
+	});
+
+	it('reads the books of the organisation named as billing it, whatever that organisation is called', async () => {
+		renameBillingOrganisation('Jewel Passive Fire Protection');
+		await setUpOrganisationBilling(service, clientOrganisation, monthlyFees);
+		const customer = heldCustomers().find((row) => row.billed_organisation_id === clientOrganisationId)!;
+		expect(customer.organisation_id).toBe(ownBooksId);
+		expect((await read()).schedules).toHaveLength(1);
 	});
 
 	it('lists the invoices raised to the organisation, whether each was sent, opening as its document', async () => {
