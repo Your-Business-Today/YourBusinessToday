@@ -32,6 +32,7 @@ export type ProjectTask = TaskBuildFields & {
 	requestedBy: string;
 	createdAt: string;
 	designReview?: DesignReview | null;
+	causeClassId?: string | null;
 };
 
 export function parseTaskRecord(row: Record<string, unknown>): ProjectTask {
@@ -59,7 +60,8 @@ export function parseTaskRecord(row: Record<string, unknown>): ProjectTask {
 		createdBy: row.created_by as string,
 		requestedBy: (row.requested_by as string) ?? (row.created_by as string),
 		createdAt: row.created_at as string,
-		designReview: parseDesignReview(row)
+		designReview: parseDesignReview(row),
+		causeClassId: (row.cause_class_id as string) ?? null
 	};
 }
 

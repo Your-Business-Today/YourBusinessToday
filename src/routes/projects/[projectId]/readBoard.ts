@@ -11,6 +11,7 @@ import { getTaskTurns } from '$lib/server/conversations/conversationTurns';
 import { isStaffMember } from '$lib/server/auth/requireOrganisationAccess';
 import { loadDepartmentWork } from '$lib/server/departments/loadDepartmentWork';
 import { readTogether } from '$lib/server/http/readTogether';
+import { bugCausesOnTab } from '$lib/server/causeClasses/bugCausesOnTab';
 import { boardSides, type BoardSide } from '$lib/data/boardSide';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Project } from '$lib/server/projects/projectRecord';
@@ -37,7 +38,8 @@ export function readBoard(locals: App.Locals, project: Project, url: URL) {
 		canTurnOnAutocomplete: isStaffMember(locals),
 		people: getPeopleOnProject(supabase, project.id),
 		buildBoard: buildFactsRead.then(buildBoardOf),
-		stagedTaskCount: countStagedTasks(supabase, project.id)
+		stagedTaskCount: countStagedTasks(supabase, project.id),
+		bugCauses: workRead.then(({ boardTab }) => bugCausesOnTab(supabase, project.id, url, boardTab))
 	});
 }
 
