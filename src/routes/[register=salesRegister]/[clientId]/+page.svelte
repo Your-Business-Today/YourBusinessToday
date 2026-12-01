@@ -33,7 +33,7 @@
 
 <div class="mx-auto flex max-w-5xl flex-col gap-10 px-6 py-16">
 	<div class="flex flex-col gap-4">
-		<ClientHeader {client} {parent} premises={data.premises} figures={data.figures} standing={data.standing} staffMembers={data.staffMembers} />
+		<ClientHeader {client} {parent} approval={data.approval} premises={data.premises} figures={data.figures} standing={data.standing} staffMembers={data.staffMembers} />
 		<LeadTabs company={client} shownTab={leadTabKeys.overview} />
 	</div>
 	<FormErrorNote message={form?.message ?? null} />
