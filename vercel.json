@@ -76,6 +76,10 @@
 			"schedule": "50 4 * * *"
 		},
 		{
+			"path": "/api/watch/public_tenders",
+			"schedule": "55 4 * * *"
+		},
+		{
 			"path": "/api/watch/watched_company_filings",
 			"schedule": "5 5 * * *"
 		},
