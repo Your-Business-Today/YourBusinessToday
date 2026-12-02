@@ -53,8 +53,8 @@ describe('the companies Business News watches', () => {
 	it('tells the standing only when the status or a flag wants watching, each standing under a link of its own', () => {
 		expect(companyFilingStories(acmeWatches.slice(0, 1), profile, [])).toEqual([]);
 		const troubled = { ...profile, status: 'liquidation', indicators: { ...steadyIndicators, isAccountsOverdue: true } };
-		const [standing] = companyFilingStories(acmeWatches.slice(0, 1), troubled, []);
-		expect(standing.story.headline).toBe('Acme Builders: liquidation · accounts overdue');
-		expect(standing.story.link).toBe('https://find-and-update.company-information.service.gov.uk/company/01234567?standing=liquidation%20%C2%B7%20accounts%20overdue');
+		const [{ story }] = companyFilingStories(acmeWatches.slice(0, 1), troubled, []);
+		expect(story.headline).toBe('Acme Builders: liquidation · accounts overdue');
+		expect(story.link).toBe('https://find-and-update.company-information.service.gov.uk/company/01234567?standing=liquidation%20%C2%B7%20accounts%20overdue');
 	});
 });
