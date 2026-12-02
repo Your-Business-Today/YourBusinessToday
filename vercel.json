@@ -60,6 +60,10 @@
 			"schedule": "30 9 * * 1-5"
 		},
 		{
+			"path": "/api/watch/service_end_confirmations",
+			"schedule": "40 9 * * *"
+		},
+		{
 			"path": "/api/watch/pre_onboarding",
 			"schedule": "40 9 * * 1-5"
 		},

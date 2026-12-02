@@ -9,13 +9,14 @@ import { invoiceTargetRefusal } from './invoiceTargets';
 import { findBillingSchedule } from './billingSchedules';
 import { titleTakenMeanwhileRefusal, titleTakenRefusal } from './billingScheduleTitles';
 import { billingSchedulesTable, toScheduleLineRow, toSettingColumns, type BillingSchedule } from './billingScheduleRecord';
+import { noteServiceEnding } from '$lib/server/serviceEnding/noteServiceEnding';
 
 const replaceLinesStep = 'replace_books_billing_schedule_lines';
 
 /**
  * Changes only what was given of one of the organisation's billing schedules: a setting, pausing or resuming it, its
  * last date, or every line at once. Everything left out keeps what the schedule holds, and an invoice already raised
- * from it is never touched. Any value its columns cannot hold is refused before anything is written.
+ * from it is never touched. A last date set or cleared drafts or withdraws the client's end-of-service confirmation. Any value its columns cannot hold is refused before anything is written.
  */
 export async function changeBillingSchedule(supabase: SupabaseClient, organisationId: string, fields: Record<string, unknown>): Promise<void> {
 	const change = validateBillingScheduleChange(fields, ukClockAt(new Date()).date);
@@ -26,6 +27,7 @@ export async function changeBillingSchedule(supabase: SupabaseClient, organisati
 		refuseWhen(await titleTakenRefusal(supabase, organisationId, { customerId: schedule.customerId, title: change.title, scheduleId: schedule.id }));
 	}
 	await changeSettings(supabase, organisationId, schedule, change);
+	if (change.endsOn !== undefined) await noteServiceEnding(supabase, organisationId, schedule.customerId);
 	if (change.lines === undefined) return;
 	await replaceLines(supabase, organisationId, schedule, change.lines);
 }
