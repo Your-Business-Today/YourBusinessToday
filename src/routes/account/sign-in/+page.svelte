@@ -26,6 +26,12 @@
 			{data.next === '' ? 'and you can accept it from your workspace' : "and you'll land straight on it"}.
 		</div>
 	{/if}
+	{#if data.isLinkSpent}
+		<div class="rounded-2xl border border-signal/40 bg-signal/10 px-5 py-4 text-sm text-chalk/80">
+			That link has expired or has already been used. Put your email address in below and
+			choose <strong class="text-chalk">Email me a reset link</strong> for a new one.
+		</div>
+	{/if}
 	<div class="flex flex-col gap-2">
 		<PageTitle>Sign in</PageTitle>
 		<p class="text-chalk/70">{introduction}</p>
