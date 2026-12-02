@@ -1,6 +1,6 @@
 # DPIA Pack
 
-**Internal — Your Business Today Ltd — Version 1.0 — 17 November 2026**
+**Internal — Your Business Today Ltd — Version 1.1 — 2 December 2026**
 
 What YBT gives a client who is carrying out a data protection impact assessment on a Solution YBT builds and runs, or on the data it keeps in YBT's Platform at yourbusiness.today. It is the pack promised in section 2.6 of Schedule 1 (Data Processing Agreement). The client is the controller and writes its own DPIA; this pack gives it YBT's side of the facts. Fill in the bracketed parts for the client before sending it.
 
@@ -51,7 +51,7 @@ The measures are those in Schedule 1, Annex B: a separate Azure subscription, da
 | Data is lost | Geo-redundant backups, tested restores, recovery targets in Schedule 2 | Low |
 | Data is read from outside the UK | Provider data processing terms with the UK Addendum; the Transfer Risk Assessment | Low |
 | An AI session reads more than the work needs | The session has no more access than the person using it, on one client at a time | Low |
-| Client data is used to train an AI model | Client Data is never used for training (MSA clauses 9.6 and 10.3) [and YBT's people work on it only in Claude accounts where model training is off — to confirm] | [To assess once confirmed] |
+| Client data is used to train an AI model | Client Data is never used for training (MSA clauses 9.6 and 10.3), and YBT's people work on it only in Claude accounts where model training is off (Schedule 1, Annex B, point 10) | Low |
 | The client cannot get its data back if YBT stops | Self-service export, a monthly continuity copy to storage the client owns, step-in under Schedule 4 | Low |
 
 ## 7. Contact
