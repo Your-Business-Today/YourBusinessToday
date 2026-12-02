@@ -7,6 +7,7 @@ import { problemWithCredentials, problemWithEmailAddress } from '$lib/server/aut
 import { sendUserPasswordReset } from '$lib/server/admin/sendUserPasswordReset';
 import { emailSendAllowance, tooManyEmailsMessage } from '$lib/server/auth/emailSendAllowance';
 import { signInWithPassword } from '$lib/server/auth/signInWithPassword';
+import { spentLinkParameter, spentLinkValue } from '$lib/server/auth/spentEmailLink';
 import type { Actions, PageServerLoad } from './$types';
 
 const badRequestStatus = 400;
@@ -21,6 +22,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	}
 	return {
 		isInvited: url.searchParams.get('invited') === '1',
+		isLinkSpent: url.searchParams.get(spentLinkParameter) === spentLinkValue,
 		invitedBy: url.searchParams.get('by') ?? '',
 		next: url.searchParams.get('next') ?? ''
 	};
