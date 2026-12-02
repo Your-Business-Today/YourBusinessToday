@@ -186,6 +186,18 @@
 		{
 			"path": "/api/watch/deploy_windows",
 			"schedule": "1 23 * * *"
+		},
+		{
+			"path": "/api/watch/sales_scoreboard",
+			"schedule": "15 6 * * 1"
+		},
+		{
+			"path": "/api/watch/sales_scoreboard",
+			"schedule": "15 7 * * 1"
+		},
+		{
+			"path": "/api/watch/sales_scoreboard",
+			"schedule": "15 8 * * 1"
 		}
 	],
 	"git": {

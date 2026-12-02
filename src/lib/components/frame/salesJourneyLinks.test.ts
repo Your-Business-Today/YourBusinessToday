@@ -14,7 +14,7 @@ describe('salesJourneyFrameLinks', () => {
 			['Leads', { number: 3, count: 4, isStartHere: false }],
 			['Clients', { number: 4, count: 2, isStartHere: false }]
 		]);
-		expect(sales.tools.map(({ label }) => label)).toEqual(['Territories', 'Territory feed', 'People', 'Leaderboard']);
+		expect(sales.tools.map(({ label }) => label)).toEqual(['Monday scoreboard', 'Territories', 'Territory feed', 'People', 'Leaderboard']);
 	});
 
 	it('shows the steps without counts or a marker when none were read', () => {

@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { billingSchedulesSourceName } from './billingSchedulesSource';
 import { deployWindowsSourceName } from './deployWindowsSource';
 import { fillTerritoriesSourceName } from './fillTerritoriesSource';
+import { salesScoreboardSourceName } from './salesScoreboardSource';
 import { tradingPlacesSourceName } from './tradingPlacesSource';
 import { validateWatchSourceName } from './watchSources';
 
@@ -61,5 +62,10 @@ describe("Vercel's crons", () => {
 	it('knock the loading of trading places at ten to three, four and five UTC, half an hour after each territory is filled, so three load in a night', () => {
 		const placesKnocks = crons.filter((cron) => cron.path === `${cronDoor}${tradingPlacesSourceName}`).map((cron) => cron.schedule);
 		expect(placesKnocks).toEqual(['50 2 * * *', '50 3 * * *', '50 4 * * *']);
+	});
+
+	it('knock the sales scoreboard at a quarter past six, seven and eight UTC on Mondays, so one lands after 07:00 UK time all year', () => {
+		const scoreboardKnocks = crons.filter((cron) => cron.path === `${cronDoor}${salesScoreboardSourceName}`).map((cron) => cron.schedule);
+		expect(scoreboardKnocks).toEqual(['15 6 * * 1', '15 7 * * 1', '15 8 * * 1']);
 	});
 });
