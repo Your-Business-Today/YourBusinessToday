@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { describeEmptyBatch, type ProspectingCounts } from './prospectingCounts';
 
-const nothing: ProspectingCounts = { pickedCount: 0, emailsFoundCount: 0, draftedCount: 0, awaitingReviewCount: 0, sentCount: 0 };
+const nothing: ProspectingCounts = { pickedCount: 0, emailsFoundCount: 0, draftedCount: 0, awaitingReviewCount: 0, sentCount: 0, repliedCount: 0, bookedCount: 0 };
 
 describe('describeEmptyBatch', () => {
 	it('says no firm is picked yet when the picker has not run', () => {

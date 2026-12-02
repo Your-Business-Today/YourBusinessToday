@@ -60,6 +60,10 @@
 			"schedule": "30 9 * * 1-5"
 		},
 		{
+			"path": "/api/watch/pre_onboarding",
+			"schedule": "40 9 * * 1-5"
+		},
+		{
 			"path": "/api/watch/chatbot_record_keeping",
 			"schedule": "15 3 * * *"
 		},
