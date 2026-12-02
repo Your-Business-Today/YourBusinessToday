@@ -80,6 +80,10 @@
 			"schedule": "55 4 * * *"
 		},
 		{
+			"path": "/api/watch/watched_company_filings",
+			"schedule": "5 5 * * *"
+		},
+		{
 			"path": "/api/watch/register",
 			"schedule": "40 6 * * *"
 		},
