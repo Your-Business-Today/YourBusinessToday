@@ -52,3 +52,14 @@ export type NewsStory = FiledStory & {
 export function isNewsRelevance(candidate: string): candidate is NewsRelevance {
 	return newsRelevances.some((relevance) => relevance === candidate);
 }
+
+/** The most stories the News page lists, newest first. */
+export const storiesOnThePage = 300;
+
+/** A story as one reader sees it on the News page, with their own mark on it, if any. */
+export type ReadNewsStory = NewsStory & { relevance: NewsRelevance | null };
+
+/** The day a story is listed under: the day it was published where known, else the day it was filed. */
+export function storyDay(story: Pick<NewsStory, 'publishedOn' | 'filedAt'>): string {
+	return story.publishedOn ?? story.filedAt;
+}

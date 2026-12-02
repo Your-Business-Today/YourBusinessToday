@@ -13,6 +13,9 @@ export type TaskUploadGrant = {
 
 export type UploadGrantStanding = 'open' | 'expired' | 'used';
 
+/** Any link that takes one file, once, before it expires. */
+export type OneTimeUpload = Pick<TaskUploadGrant, 'expiresAt' | 'recordedAt'>;
+
 export const uploadGrantStandings = { open: 'open', expired: 'expired', used: 'used' } as const;
 
 export const uploadLinkLifetimeMinutes = 15;
@@ -32,7 +35,7 @@ export function parseUploadGrantRecord(row: Record<string, unknown>): TaskUpload
 }
 
 /** Whether a grant can still take its file: once only, and only before it expires. */
-export function uploadGrantStanding(grant: TaskUploadGrant, now: Date): UploadGrantStanding {
+export function uploadGrantStanding(grant: OneTimeUpload, now: Date): UploadGrantStanding {
 	if (grant.recordedAt !== null) return 'used';
 	if (hasExpired(grant.expiresAt, now)) return 'expired';
 	return 'open';

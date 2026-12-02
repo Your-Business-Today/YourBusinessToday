@@ -2,6 +2,7 @@ import { listClientsKeptBy, type ClientSummary } from '$lib/server/clients/listC
 import { requireStaff } from '$lib/server/auth/requireStaff';
 import { stageOnRegister, type SalesRegister } from '$lib/data/salesRegisters';
 import type { ClientStage } from '$lib/data/clientLifecycle';
+import { isShownByPitch, readWebsitePitches, type WebsitePitchReading } from './readWebsitePitches';
 import type { FramePicks } from '$lib/components/frame/framePicks';
 import type { StaffMember } from '$lib/server/projects/getStaffDirectory';
 import { loadOrganisationSalespeople } from '$lib/server/salesPeople/loadOrganisationSalespeople';
@@ -15,7 +16,7 @@ export type SalesRegisterReading = {
 	totalCount: number;
 	staffMembers: StaffMember[];
 	viewerId: string;
-};
+} & WebsitePitchReading;
 
 const stageParameter = 'stage';
 
@@ -31,13 +32,15 @@ export async function loadSalesRegister(
 	const pickedOrganisationId = framePicks?.pickedOrganisationId ?? null;
 	const everyRecord = await recordsKeptBy(locals, pickedOrganisationId, register);
 	const staffMembers = await salespeopleFor(locals, pickedOrganisationId, everyRecord);
+	const pitches = await readWebsitePitches(locals.supabase, everyRecord, url);
 	return {
-		clients: everyRecord.filter((client) => stage === null || client.stage === stage),
+		clients: everyRecord.filter((client) => (stage === null || client.stage === stage) && isShownByPitch(pitches, client)),
 		stage,
 		stageCounts: countByStage(everyRecord),
 		totalCount: everyRecord.length,
 		staffMembers,
-		viewerId: viewer.id
+		viewerId: viewer.id,
+		...pitches
 	};
 }
 

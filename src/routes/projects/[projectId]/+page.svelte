@@ -6,6 +6,7 @@
 	import ProjectDetailHeader from '$lib/components/projects/ProjectDetailHeader.svelte';
 	import ProjectNewTaskModal from '$lib/components/projects/ProjectNewTaskModal.svelte';
 	import TaskTreePanel from '$lib/components/projects/TaskTreePanel.svelte';
+	import BugCausesPanel from '$lib/components/projects/BugCausesPanel.svelte';
 	import TaskRowModals from '$lib/components/projects/TaskRowModals.svelte';
 	import TaskSheet from './TaskSheet.svelte';
 	import { fade } from 'svelte/transition';
@@ -66,6 +67,9 @@
 	<FlashMessage message={form?.message} />
 	{#key data.boardTab}
 		<div in:fade={tabSwap} class="flex flex-col gap-4">
+			{#if data.bugCauses !== null}
+				<BugCausesPanel projectId={project.id} bugCauses={data.bugCauses} />
+			{/if}
 			{#if isDevelopmentSide}
 				<TaskTreePanel taskTree={data.taskTree} projectId={project.id} sources={data} {handlers} />
 			{:else}

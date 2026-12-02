@@ -18,6 +18,7 @@ import { getThread } from '$lib/server/conversations/getThread';
 import { getLifecycleSteps } from '$lib/server/lifecycle/getLifecycleSteps';
 import { getTodosForTask } from '$lib/server/todos/getTodos';
 import { getEmailsForTask } from '$lib/server/filedEmails/getFiledEmails';
+import { loadFixCause } from '$lib/server/causeClasses/fixCause';
 import type { ProjectTask } from '$lib/server/projects/taskRecord';
 
 export async function loadTaskWorkspace(
@@ -44,13 +45,14 @@ export async function loadTaskWorkspace(
 }
 
 async function loadTaskRecords(supabase: SupabaseClient, task: ProjectTask) {
-	const [projectRecords, conversationRecords, planRecords, family] = await Promise.all([
+	const [projectRecords, conversationRecords, planRecords, family, fixCause] = await Promise.all([
 		loadProjectRecords(supabase, task.projectId),
 		loadConversationRecords(supabase, task.id),
 		loadPlanRecords(supabase, task),
-		getTaskFamily(supabase, task)
+		getTaskFamily(supabase, task),
+		loadFixCause(supabase, task)
 	]);
-	return { ...projectRecords, ...conversationRecords, ...planRecords, ...family };
+	return { ...projectRecords, ...conversationRecords, ...planRecords, ...family, fixCause };
 }
 
 async function loadProjectRecords(supabase: SupabaseClient, projectId: string) {

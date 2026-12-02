@@ -26,13 +26,15 @@ function showZone(hint, zoneState) {
 /** @param {OpenBox} box */
 export function showOpenBox(box) {
 	const footnote = part('footnote');
-	part('task-title').textContent = box.taskTitle;
+	part('task-title').textContent = box.placeName;
 	/** @type {HTMLInputElement} */ (part('file-input')).disabled = false;
 	/** @type {HTMLButtonElement} */ (part('paste-image')).disabled = false;
-	footnote.textContent = `Each file goes straight onto the task, up to ${box.largestFile}.`;
+	footnote.textContent = box.isChatBox
+		? `Each file waits here for Claude to put it on its task, up to ${box.largestFile}.`
+		: `Each file goes straight onto the task, up to ${box.largestFile}.`;
 	footnote.hidden = false;
 	showReadyForFiles();
-	showUploadPage(box.uploadPage);
+	if (box.uploadPage !== '') showUploadPage(box.uploadPage);
 }
 
 export function showReadyForFiles() {

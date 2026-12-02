@@ -1,0 +1,75 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { approachStates, approachesPerDay } from '$lib/data/approaches/approachRules';
+import type { ProspectApproach } from '$lib/data/approaches/approach';
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+const fake = vi.hoisted(() => ({
+	drafts: [] as ProspectApproach[],
+	sentToday: 0,
+	suppressed: new Set<string>(),
+	delivery: 'sent' as 'sent' | 'failed' | 'skipped',
+	marked: [] as [string, string][],
+	emailed: [] as string[],
+	logged: [] as string[]
+}));
+
+vi.mock('./approachWriter', () => ({
+	readBatchApproaches: async () => fake.drafts,
+	countSentSince: async () => fake.sentToday,
+	markApproach: async (_supabase: unknown, id: string, state: string) => fake.marked.push([id, state])
+}));
+vi.mock('$lib/server/register/registerWriter', () => ({ readSuppressedCompanies: async () => fake.suppressed }));
+vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({
+	readRegisterCompaniesByNumber: async (_supabase: unknown, numbers: string[]) => new Map(numbers.map((number) => [number, { companyNumber: number }]))
+}));
+vi.mock('$lib/server/email/sendTransactionalEmail', () => ({
+	sendTransactionalEmail: async (email: { to: string }) => {
+		fake.emailed.push(email.to);
+		return fake.delivery;
+	}
+}));
+vi.mock('./recordApproachOnLead', () => ({ recordApproachOnLead: async (_supabase: unknown, approach: ProspectApproach) => fake.logged.push(approach.companyNumber) }));
+
+const { sendApproachBatch } = await import('./sendApproachBatch');
+
+const supabase = {} as SupabaseClient;
+
+function draftFor(companyNumber: string): ProspectApproach {
+	const draft = { companyNumber, toEmail: `office@firm-${companyNumber}.co.uk`, subject: 'A thought', body: 'Hello.' };
+	return { ...draft, id: `approach-${companyNumber}`, batchId: 'batch-1', firmName: '', state: approachStates.drafted, draftedAt: '', sentAt: null, optedOutAt: null, optOutToken: 'token' };
+}
+
+beforeEach(() => {
+	fake.drafts = ['01111111', '02222222', '03333333'].map(draftFor);
+	Object.assign(fake, { sentToday: 0, suppressed: new Set(), delivery: 'sent', marked: [], emailed: [], logged: [] });
+});
+
+describe('sending a reviewed batch of approaches', () => {
+	it('sends every draft, marks it sent and logs it on its lead', async () => {
+		const sending = await sendApproachBatch(supabase, 'batch-1', 'james');
+		expect(sending).toMatchObject({ sent: 3, withheld: 0, leftForLater: 0 });
+		expect(fake.logged).toEqual(['01111111', '02222222', '03333333']);
+	});
+
+	it('never emails a firm that asked to be left alone', async () => {
+		fake.suppressed = new Set(['02222222']);
+		const sending = await sendApproachBatch(supabase, 'batch-1', 'james');
+		expect(fake.emailed).not.toContain('office@firm-02222222.co.uk');
+		expect(fake.marked).toContainEqual(['approach-02222222', approachStates.withheld]);
+		expect(sending.withheld).toBe(1);
+	});
+
+	it('stops at the daily cap and leaves the rest as drafts for the next run', async () => {
+		fake.sentToday = approachesPerDay - 1;
+		const sending = await sendApproachBatch(supabase, 'batch-1', 'james');
+		expect(sending).toMatchObject({ sent: 1, leftForLater: 2 });
+		expect(fake.emailed).toHaveLength(1);
+	});
+
+	it('leaves every draft as it is when email is not configured', async () => {
+		fake.delivery = 'skipped';
+		const sending = await sendApproachBatch(supabase, 'batch-1', 'james');
+		expect(sending).toMatchObject({ sent: 0, leftForLater: 3, isEmailUnconfigured: true });
+		expect(fake.marked).toEqual([]);
+	});
+});

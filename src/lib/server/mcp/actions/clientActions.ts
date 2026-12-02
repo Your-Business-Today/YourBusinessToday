@@ -20,6 +20,8 @@ import { companySearchActions } from './companySearchActions';
 import { clientContinuityCopyActions } from './clientContinuityCopyActions';
 import { clientProjectActions } from './clientProjectActions';
 import { clientRegisterActions } from './clientRegisterActions';
+import { websiteCheckActions } from './websiteCheckActions';
+import { websitePitchActions } from './websitePitchActions';
 import { clientSetUpActions } from './clientSetUpActions';
 import { clientRemovalActions } from './clientRemovalActions';
 import { leadConversationActions } from './leadConversationActions';
@@ -35,6 +37,8 @@ import type { McpAction } from '../actionTypes';
 
 export const clientActions: McpAction[] = [
 	...clientRegisterActions,
+	...websiteCheckActions,
+	...websitePitchActions,
 	...clientDetailActions,
 	...clientProfileActions,
 	...clientGroupActions,

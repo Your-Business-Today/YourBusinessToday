@@ -13,11 +13,12 @@
 	let {
 		client,
 		parent,
+		approval = '',
 		premises,
 		figures = null,
 		standing = '',
 		staffMembers
-	}: { client: Client; parent: Client | null; premises: Premises[]; figures?: FiledFigures | null; standing?: string; staffMembers: StaffMember[] } = $props();
+	}: { client: Client; parent: Client | null; approval?: string; premises: Premises[]; figures?: FiledFigures | null; standing?: string; staffMembers: StaffMember[] } = $props();
 
 	const register = $derived(registerOfStage(client.stage));
 </script>
@@ -34,6 +35,9 @@
 			· <a href={client.website} class="hover:text-signal">{client.website}</a>
 		{/if}
 	</p>
+	{#if approval !== ''}
+		<p class="text-sm text-chalk/60">{approval}</p>
+	{/if}
 	<ClientPremises {premises} website={client.website} />
 	<ClientBroughtInByForm ownerId={client.ownerId} {staffMembers} />
 	{#if standing !== ''}

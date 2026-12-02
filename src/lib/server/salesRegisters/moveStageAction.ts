@@ -6,6 +6,8 @@ import { validateRecordId } from '$lib/data/isUuid';
 import { requireStaff } from '$lib/server/auth/requireStaff';
 import { getClient } from '$lib/server/clients/getClient';
 import { requireSalesSwitchedOn } from '$lib/server/salesPeople/requireSalesSwitchedOn';
+import { describeWebsiteCheck } from '$lib/data/websiteCheck/websiteCheck';
+import { refuseUnapprovedMove } from '$lib/server/clients/prospectApprovers';
 
 /** Moves a record to another stage from either register; a record that signs, or falls back, changes register with it. */
 export async function moveStageAction({ locals, request }: RequestEvent) {
@@ -19,7 +21,10 @@ export async function moveStageAction({ locals, request }: RequestEvent) {
 	if (client === null) return fail(404, { message: 'That record could not be found.' });
 	await requireSalesSwitchedOn(locals, client.keptByOrganisationId);
 	const stage = parseClientStage(requestedStage);
-	await moveClientStage(locals.supabase, clientId, stage, user.id);
+	const approvalRefusal = await refuseUnapprovedMove(locals.supabase, client, stage, user.id);
+	if (approvalRefusal !== null) return fail(403, { message: approvalRefusal });
+	const check = await moveClientStage(locals.supabase, client, stage, user.id);
 	const register = registerOfStage(stage);
-	return { message: `Moved to ${clientStageLabels[stage]}. It is on ${register.title}.` };
+	const checkLine = check === null ? '' : ` ${describeWebsiteCheck(check)}.`;
+	return { message: `Moved to ${clientStageLabels[stage]}. It is on ${register.title}.${checkLine}` };
 }

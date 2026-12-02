@@ -24,7 +24,10 @@ export type ClientEventKind =
 	| 'context_confirmed'
 	| 'owner_changed'
 	| 'workflow_map_confirmed'
-	| 'renamed';
+	| 'renamed'
+	| 'pitch_sample_built'
+	| 'pitch_sample_sent'
+	| 'pitch_meeting_booked';
 
 export type ClientEvent = {
 	id: string;

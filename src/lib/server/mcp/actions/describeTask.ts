@@ -5,6 +5,7 @@ import { taskFamilyLines } from './describeTaskFamily';
 import { autocompleteSentence } from '$lib/data/autocomplete';
 import { buildableLine, complexityLine, storyLine } from './describeTaskWork';
 import { branchLine } from './describeBranch';
+import { fixCauseLines } from './repeatFixLines';
 import { repositoryLine } from './describeRepository';
 import { lifecycleLines } from './describeLifecycle';
 import { checklistLines, criterionLines } from './describeTaskPlan';
@@ -35,7 +36,7 @@ export function describeTask(workspace: TaskWorkspace): string {
 		`Goal: ${goalTitle(workspace)}. Due: ${task.dueDate ?? 'no date set'}.`,
 		raisedByLine(workspace),
 		teamLine(workspace),
-		storyLine(task),
+		storyLine(task), ...fixCauseLines(workspace.fixCause),
 		designReviewLine(task.designReview ?? null),
 		complexityLine(task),
 		branchLine(task),

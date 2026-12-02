@@ -5,6 +5,9 @@ import { validateRecordId } from '$lib/data/isUuid';
 import { getClient } from '$lib/server/clients/getClient';
 import { listClientsKeptBy } from '$lib/server/clients/listClients';
 import { moveClientStage } from '$lib/server/clients/moveClientStage';
+import { describeWebsiteCheck } from '$lib/data/websiteCheck/websiteCheck';
+import { refuseUnapprovedMove } from '$lib/server/clients/prospectApprovers';
+import { describeApprovalsOf } from '$lib/server/clients/describeApprovalsOf';
 import { resolveSalesperson } from '$lib/server/salesPeople/resolveSalesperson';
 import { salesNotSwitchedOn, salesOrganisationField, salesOrganisationOf } from './salesOrganisation';
 import { broughtInByField, notOneStaffMember } from './salesLeaderboardActions';
@@ -50,7 +53,8 @@ export const clientRegisterActions: McpAction[] = [
 		guidance:
 			'The register is only worth reading if it tells the truth, so move a client the day the ' +
 			'relationship changes, including to dormant or lost. Every move is written into that ' +
-			'client history under your name.',
+			'client history under your name. Moving a lead to prospect approves it as worth serving: where ' +
+			'the organisation names approvers, only they may make that move.',
 		inputSchema: objectSchema(
 			{ clientId: textField('The client id, as given by list_clients'), stage: stageField },
 			['clientId', 'stage']
@@ -62,7 +66,8 @@ export const clientRegisterActions: McpAction[] = [
 async function listRegister(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
 	const organisation = await salesOrganisationOf(caller, input);
 	if (organisation === null) return salesNotSwitchedOn;
-	return describeClientList(await listClientsKeptBy(caller.supabase, organisation.id, clientStageOrder));
+	const clients = await listClientsKeptBy(caller.supabase, organisation.id, clientStageOrder);
+	return describeClientList(clients, await describeApprovalsOf(caller.supabase, clients));
 }
 
 async function addClientToRegister(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
@@ -85,6 +90,9 @@ async function moveToStage(caller: McpCaller, input: Record<string, unknown>): P
 	const client = await getClient(caller.supabase, clientId);
 	if (client === null) return noSuchClient;
 	const stage = parseClientStage(requestedStage);
-	await moveClientStage(caller.supabase, client.id, stage, caller.accountId);
-	return `${client.name} is now at ${clientStageLabels[stage]}.`;
+	const approvalRefusal = await refuseUnapprovedMove(caller.supabase, client, stage, caller.accountId);
+	if (approvalRefusal !== null) return approvalRefusal;
+	const check = await moveClientStage(caller.supabase, client, stage, caller.accountId);
+	const checkLine = check === null ? '' : `\n${describeWebsiteCheck(check)}`;
+	return `${client.name} is now at ${clientStageLabels[stage]}.${checkLine}`;
 }

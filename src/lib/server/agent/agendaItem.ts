@@ -2,9 +2,10 @@ import type { GoalHorizon } from '$lib/data/goalHorizon';
 
 /**
  * What the YBT agent can raise with a person, one at a time: an ask of each kind, a task in their
- * name, a to-do they promised on a task, one on their own list, or someone to chase.
+ * name, a to-do they promised on a task, one on their own list, or someone to chase. Never work to
+ * build: building is Claude's, picked up from the queue, and never a person's.
  */
-export type AgendaKind = 'information' | 'setup' | 'task' | 'promise' | 'todo' | 'chase' | 'build' | 'goal';
+export type AgendaKind = 'information' | 'setup' | 'task' | 'promise' | 'todo' | 'chase' | 'goal';
 
 export const agendaKinds = {
 	information: 'information',
@@ -13,15 +14,14 @@ export const agendaKinds = {
 	promise: 'promise',
 	todo: 'todo',
 	chase: 'chase',
-	build: 'build',
 	goal: 'goal'
 } as const;
 
 /**
  * The order the agent works through, after every bug and the quick answers: information, setup,
- * tasks, promises, to-dos, chasing and building; a long term goal to make current comes after everything.
+ * tasks, promises, to-dos and chasing; a long term goal to make current comes after everything.
  */
-export const agendaKindOrder: AgendaKind[] = ['information', 'setup', 'task', 'promise', 'todo', 'chase', 'build', 'goal'];
+export const agendaKindOrder: AgendaKind[] = ['information', 'setup', 'task', 'promise', 'todo', 'chase', 'goal'];
 
 /** The kinds that ask only a quick answer of the person, a yes, a no or a fact, so they come first. */
 export const quickAnswerKinds: AgendaKind[] = ['information', 'setup'];
@@ -33,7 +33,6 @@ export const agendaKindLabels: Record<AgendaKind, string> = {
 	promise: 'Something you promised',
 	todo: 'On your own list',
 	chase: 'Someone to chase',
-	build: 'Work to build',
 	goal: 'A long term goal to make current'
 };
 

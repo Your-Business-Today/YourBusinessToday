@@ -4,20 +4,35 @@ import { escapeHtml } from '$lib/data/escapeHtml';
 import { invoiceEmailStyles as styles } from './invoiceEmailStyles';
 
 const lineBreak = /\r?\n/g;
+const space = / /g;
+const spaceGmailCannotReadAcross = ' &zwnj;';
 
 /** Text as the email prints it: escaped, its own line breaks kept. */
 export function printedText(text: string): string {
 	return escapeHtml(text).replace(lineBreak, '<br />');
 }
 
+/**
+ * An address as plain text: Gmail turns anything that reads as a street or a postcode into a Google Maps link, and a
+ * zero-width non-joiner after each space keeps it from reading one without changing what the customer sees.
+ */
+export function unlinkedText(text: string): string {
+	return escapeHtml(text).replace(space, spaceGmailCannotReadAcross).replace(lineBreak, '<br />');
+}
+
 /** A company the invoice names, under its heading: name, address, email and the facts it states. */
 export function partyBlock(heading: string, party: DocumentParty): string {
-	const address = party.address === '' ? '' : `<p style="${styles.detail}">${printedText(party.address)}</p>`;
+	const address = party.address === '' ? '' : `<p style="${styles.detail}">${unlinkedText(party.address)}</p>`;
 	const email = party.email === '' ? '' : `<p style="${styles.detail}">${escapeHtml(party.email)}</p>`;
 	return `
 		<p style="${styles.label}">${escapeHtml(heading)}</p>
 		<p style="${styles.partyName}">${escapeHtml(party.name)}</p>
-		${address}${email}${factsBlock(party.facts)}`;
+		${address}${email}${partyFactsBlock(party.facts)}`;
+}
+
+/** A company's own facts, its registered office among them, with nothing in them Gmail can make a map link of. */
+function partyFactsBlock(facts: DocumentFact[]): string {
+	return facts.map((fact) => `<p style="${styles.detail}">${escapeHtml(fact.label)}: <strong>${unlinkedText(fact.value)}</strong></p>`).join('');
 }
 
 /** Labelled facts, one a line: "Sort code: 12-34-56". */

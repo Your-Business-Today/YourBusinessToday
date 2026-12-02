@@ -8,7 +8,7 @@ import { billingService, clientOrganisation, clientOrganisationId, heldCustomers
 
 const service = billingService as unknown as SupabaseClient;
 
-const read = async () => (await readOrganisationBilling(service, clientOrganisationId))!;
+const read = async () => (await readOrganisationBilling(service, clientOrganisation))!;
 
 describe("the Billing tab's writes", () => {
 	beforeEach(() => {

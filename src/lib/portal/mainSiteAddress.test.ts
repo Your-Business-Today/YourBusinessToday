@@ -15,6 +15,7 @@ const sectionsKeptOnTheMainSite = new Set([
 	'.well-known',
 	'about',
 	'api',
+	'approach',
 	'auth',
 	'case-studies',
 	'case-study',
