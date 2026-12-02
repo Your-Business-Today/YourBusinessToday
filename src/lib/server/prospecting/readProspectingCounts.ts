@@ -8,7 +8,7 @@ const noEmail = '';
 
 type CountedQuery = PromiseLike<{ count: number | null; error: unknown }>;
 
-async function countOf(query: CountedQuery): Promise<number> {
+export async function countOf(query: CountedQuery): Promise<number> {
 	const { count, error } = await query;
 	if (error) throw error;
 	return count ?? 0;
@@ -22,13 +22,23 @@ function countApproaches(supabase: SupabaseClient) {
 	return supabase.from(approachTables.approaches).select('id', { count: 'exact', head: true });
 }
 
+/** How many firms YBT has picked, the first step of the sales journey. */
+export function readPickedCount(supabase: SupabaseClient): Promise<number> {
+	return countOf(countPicked(supabase));
+}
+
+/** How many drafted approaches wait in the batch for a person to review. */
+export function readAwaitingReviewCount(supabase: SupabaseClient): Promise<number> {
+	return countOf(countApproaches(supabase).eq('state', approachStates.drafted));
+}
+
 /** The line of counts across the top of Prospecting, read in one go. */
 export async function readProspectingCounts(supabase: SupabaseClient): Promise<ProspectingCounts> {
 	const [pickedCount, emailsFoundCount, draftedCount, awaitingReviewCount, sentCount] = await Promise.all([
-		countOf(countPicked(supabase)),
+		readPickedCount(supabase),
 		countOf(countPicked(supabase).neq('email', noEmail)),
 		countOf(countApproaches(supabase).neq('state', approachStates.removed)),
-		countOf(countApproaches(supabase).eq('state', approachStates.drafted)),
+		readAwaitingReviewCount(supabase),
 		countOf(countApproaches(supabase).eq('state', approachStates.sent))
 	]);
 	return { pickedCount, emailsFoundCount, draftedCount, awaitingReviewCount, sentCount };

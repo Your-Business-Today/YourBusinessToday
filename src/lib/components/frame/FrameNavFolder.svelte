@@ -3,6 +3,7 @@
 	import ChevronIcon from '$lib/components/site/ChevronIcon.svelte';
 	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import FrameNavLink from './FrameNavLink.svelte';
+	import NavGroupHeading from '$lib/components/site/NavGroupHeading.svelte';
 	import { foldOpen } from '$lib/client/motion';
 	import type { FrameFolder, FrameSection } from './frameGroups';
 
@@ -15,7 +16,9 @@
 	let isOpen = $state(true);
 
 	const folderId = $derived(`frame-folder-${section.key}`);
-	const holdsCurrentPage = $derived(section.links.some((link) => link.href === currentHref));
+	const holdsCurrentPage = $derived([...section.links, ...section.tools].some((link) => link.href === currentHref));
+	const hasTools = $derived(section.tools.length > 0);
+	const toolsHeading = 'Tools';
 	const toneClasses = $derived(holdsCurrentPage ? 'text-chalk' : 'text-chalk-subtle');
 </script>
 
@@ -39,6 +42,12 @@
 			{#each section.links as link (link.href)}
 				<FrameNavLink {link} isCurrent={link.href === currentHref} />
 			{/each}
+			{#if hasTools}
+				<NavGroupHeading label={toolsHeading} class="mt-3" />
+				{#each section.tools as link (link.href)}
+					<FrameNavLink {link} isCurrent={link.href === currentHref} />
+				{/each}
+			{/if}
 		</div>
 	{/if}
 </div>

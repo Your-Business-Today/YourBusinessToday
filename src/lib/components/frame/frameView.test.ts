@@ -21,6 +21,8 @@ const noPicks: FramePicks = { organisations: [], pickedOrganisationId: null, pro
 const salesModuleLink: FrameLink = { href: '/organisations/harbour/sales', label: 'Prospecting', icon: 'compass', group: 'sales' };
 const salesSwitchedOn: FramePicks = { ...noPicks, pickedOrganisationId: 'harbour', moduleLinks: [salesModuleLink] };
 
+const salesJourneyLabels = ['Picked firms', 'Approaches to review', 'Leads', 'Clients', 'Territories', 'Territory feed', 'People', 'Leaderboard'];
+
 const siteUrl = (path: string) => new URL(path, 'https://yourbusiness.today');
 const viewAt = (access: FrameAccess, path: string) => frameViewFor(access, siteUrl(path), null);
 const salesViewAt = (access: FrameAccess, path: string) => frameViewFor(access, siteUrl(path), salesSwitchedOn);
@@ -30,7 +32,7 @@ const trailAt = (access: FrameAccess, path: string) => viewAt(access, path).trai
 
 describe('frameViewFor', () => {
 	it('gives a member of staff the sales registers only where the picked organisation has Sales switched on', () => {
-		expect(salesViewAt(staff, '/').links.map(({ label }) => label)).toEqual(['Prospecting', 'Projects', 'Leads', 'Clients', 'Leaderboard']);
+		expect(salesViewAt(staff, '/').links.map(({ label }) => label)).toEqual(['Prospecting', 'Projects', ...salesJourneyLabels]);
 		expect(labelsFor(staff)).toEqual(['Projects']);
 	});
 
@@ -83,7 +85,7 @@ describe('frameViewFor', () => {
 		const picks = { ...noPicks, organisationLinks, moduleLinks, homePath: '/projects' };
 		const view = frameViewFor(staff, siteUrl('/projects/harbour-site/tasks/one'), picks);
 		const labels = view.links.map(({ label }) => label);
-		expect(labels).toEqual(['Overview', 'Projects', 'Accounts', 'Prospecting', 'Leads', 'Clients', 'Leaderboard']);
+		expect(labels).toEqual(['Overview', 'Projects', 'Accounts', 'Prospecting', ...salesJourneyLabels]);
 		expect(labels.filter((label) => label === 'Projects')).toHaveLength(1);
 		expect(view.currentHref).toBe('/projects');
 		expect(view.homePath).toBe('/projects');
