@@ -16,8 +16,9 @@
 	let isOpen = $state(true);
 
 	const folderId = $derived(`frame-folder-${section.key}`);
-	const holdsCurrentPage = $derived([...section.links, ...section.tools].some((link) => link.href === currentHref));
-	const hasTools = $derived(section.tools.length > 0);
+	const { links, tools } = $derived(section);
+	const holdsCurrentPage = $derived([...links, ...tools].some((link) => link.href === currentHref));
+	const hasTools = $derived(tools.length > 0);
 	const toolsHeading = 'Tools';
 	const toneClasses = $derived(holdsCurrentPage ? 'text-chalk' : 'text-chalk-subtle');
 </script>
@@ -39,12 +40,12 @@
 	</button>
 	{#if isOpen}
 		<div id={folderId} class="ml-3 flex flex-col gap-1 border-l border-hairline pl-2" transition:slide={foldOpen}>
-			{#each section.links as link (link.href)}
+			{#each links as link (link.href)}
 				<FrameNavLink {link} isCurrent={link.href === currentHref} />
 			{/each}
 			{#if hasTools}
 				<NavGroupHeading label={toolsHeading} class="mt-3" />
-				{#each section.tools as link (link.href)}
+				{#each tools as link (link.href)}
 					<FrameNavLink {link} isCurrent={link.href === currentHref} />
 				{/each}
 			{/if}
