@@ -1,5 +1,4 @@
-import { frameLinksFor, frameMenuLinksFor, type FrameAccess } from './frameNavigation';
-import { salesPages } from '$lib/data/salesPages';
+import { frameLinksFor, frameMenuLinksFor, salesHeadingsFor, type FrameAccess } from './frameNavigation';
 import { holdsSalesModule } from './moduleFolders';
 import { deepestLinkAt } from './deepestLink';
 import { frameSectionsOf, type FrameLink, type FrameSection } from './frameGroups';
@@ -7,6 +6,7 @@ import { frameTrailTo, type FrameTrail, type OpenProject } from './frameTrail';
 import { portalHomePath } from '$lib/portal/portalPaths';
 import type { FramePicks } from './framePicks';
 import type { NavigationLink } from '$lib/components/site/siteNavigation';
+import type { SalesJourneyCounts } from '$lib/data/salesJourney';
 
 /**
  * What the frame shows round one page: the side bar's links and the folders they sit in, the top-right menu's
@@ -32,14 +32,15 @@ export function frameViewFor(
 	access: FrameAccess,
 	url: URL,
 	picks: FramePicks | null,
-	openProject: OpenProject | null = null
+	openProject: OpenProject | null = null,
+	salesJourneyCounts: SalesJourneyCounts | null = null
 ): FrameView {
 	const { pathname } = url;
 	const moduleLinks = picks?.moduleLinks ?? [];
 	const pickedLinks = picks === null ? [] : [...picks.organisationLinks, ...moduleLinks];
-	const links = eachHrefOnce([...pickedLinks, ...frameLinksFor(access, holdsSalesModule(moduleLinks))]);
+	const links = eachHrefOnce([...pickedLinks, ...frameLinksFor(access, holdsSalesModule(moduleLinks), salesJourneyCounts)]);
 	const menuLinks = frameMenuLinksFor(access);
-	const headingsOutsideTheSideBar = [...menuLinks, ...salesPages, notificationsHeading];
+	const headingsOutsideTheSideBar = [...menuLinks, ...salesHeadingsFor(access), notificationsHeading];
 	const currentLink = deepestLinkAt([...links, ...headingsOutsideTheSideBar], pathname);
 	return {
 		links,

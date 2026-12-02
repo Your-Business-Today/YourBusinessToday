@@ -2,9 +2,6 @@ import {
 	accountLinksFor,
 	adminLink,
 	canSeeOrganisations,
-	clientsLink,
-	leadsLink,
-	leaderboardLink,
 	organisationsLink,
 	projectsLink,
 	type NavigationAccess,
@@ -18,7 +15,9 @@ import {
 	portalPeoplePath,
 	portalWorkflowMapPath
 } from '$lib/portal/portalPaths';
+import { everySalesFrameLink, salesJourneyFrameLinks } from './salesJourneyLinks';
 import type { FrameLink } from './frameGroups';
+import type { SalesJourneyCounts } from '$lib/data/salesJourney';
 
 /** What a signed-in person may open, as the site's layout reads it. */
 export type FrameAccess = {
@@ -41,21 +40,26 @@ const portalPeopleLink: FrameLink = { href: portalPeoplePath, label: 'People', i
 
 const workProjectsLink: FrameLink = { ...projectsLink, icon: 'folderKanban', group: 'work' };
 
-const salesRegisterLinks: FrameLink[] = [
-	{ ...leadsLink, icon: 'target', group: 'sales' },
-	{ ...clientsLink, icon: 'building', group: 'sales' },
-	{ ...leaderboardLink, icon: 'trophy', group: 'sales' }
-];
-
 /**
  * The side bar's links beyond the picked organisation's own: work inside an organisation, and nothing above one.
- * The sales registers are listed only to staff, and only where the picked organisation has Sales switched on.
+ * The sales journey is listed only to staff, and only where the picked organisation has Sales switched on.
  */
-export function frameLinksFor(access: FrameAccess, isSalesSwitchedOn: boolean): FrameLink[] {
+export function frameLinksFor(
+	access: FrameAccess,
+	isSalesSwitchedOn: boolean,
+	salesJourneyCounts: SalesJourneyCounts | null = null
+): FrameLink[] {
 	if (access.isPortalAccount) return portalLinksFor(access.isPortalAdministrator);
 	const { isStaff } = siteAccessOf(access);
 	if (!isStaff || !isSalesSwitchedOn) return [workProjectsLink];
-	return [workProjectsLink, ...salesRegisterLinks];
+	return [workProjectsLink, ...salesJourneyFrameLinks(salesJourneyCounts)];
+}
+
+/** The sales pages that head their own page for staff wherever the side bar leaves them out; nobody else has any. */
+export function salesHeadingsFor(access: FrameAccess): FrameLink[] {
+	const { isStaff } = siteAccessOf(access);
+	if (access.isPortalAccount || !isStaff) return [];
+	return everySalesFrameLink;
 }
 
 /** The top-right menu's links: what sits above any one organisation, and the person's own account. */
