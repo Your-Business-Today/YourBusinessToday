@@ -5,7 +5,13 @@
 	import { approachStates } from '$lib/data/approaches/approachRules';
 	import type { ApproachBatch, ProspectApproach } from '$lib/data/approaches/approach';
 
-	let { batch, approaches }: { batch: ApproachBatch | null; approaches: ProspectApproach[] } = $props();
+	const nothingToReview = 'Nothing waiting for review. A Claude on a schedule drafts approaches here for the firms YBT picked.';
+
+	let {
+		batch,
+		approaches,
+		emptyMessage = nothingToReview
+	}: { batch: ApproachBatch | null; approaches: ProspectApproach[]; emptyMessage?: string } = $props();
 
 	const drafts = $derived(approaches.filter((approach) => approach.state === approachStates.drafted));
 	const hasDrafts = $derived(drafts.length > 0);
@@ -29,6 +35,6 @@
 			<ApproachDraft {approach} />
 		{/each}
 	{:else}
-		<p class="px-6 py-8 text-sm text-chalk/60">Nothing waiting for review. A Claude on a schedule drafts approaches here for the firms YBT picked.</p>
+		<p class="px-6 py-8 text-sm text-chalk/60">{emptyMessage}</p>
 	{/if}
 </DashboardPanel>
