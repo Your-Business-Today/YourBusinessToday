@@ -10,17 +10,19 @@
 
 	let { pipeline, isAdmin }: { pipeline: ProspectingPage; isAdmin: boolean } = $props();
 
-	const isListCut = $derived(pipeline.prospects.length < pipeline.counts.pickedCount);
+	const { counts, prospects, openBatch, approaches, sending, sentToday, perDay } = $derived(pipeline);
+	const { pickedCount } = $derived(counts);
+	const isListCut = $derived(prospects.length < pickedCount);
 </script>
 
-<ProspectingCountTiles counts={pipeline.counts} />
-<OpenBatchPanel batch={pipeline.openBatch} approaches={pipeline.approaches} emptyMessage={describeEmptyBatch(pipeline.counts)} />
-<AutomaticSendingPanel sending={pipeline.sending} sentToday={pipeline.sentToday} perDay={pipeline.perDay} {isAdmin} />
-<DashboardPanel title="Firms YBT picked" count={pipeline.counts.pickedCount}>
+<ProspectingCountTiles {counts} />
+<OpenBatchPanel batch={openBatch} {approaches} emptyMessage={describeEmptyBatch(counts)} />
+<AutomaticSendingPanel {sending} {sentToday} {perDay} {isAdmin} />
+<DashboardPanel title="Firms YBT picked" count={pickedCount}>
 	{#snippet actions()}
 		{#if isListCut}
-			<a href="/clients/picked" class={panelButtonClasses}>See all {pipeline.counts.pickedCount}</a>
+			<a href="/clients/picked" class={panelButtonClasses}>See all {pickedCount}</a>
 		{/if}
 	{/snippet}
-	<PickedProspectsTable prospects={pipeline.prospects} />
+	<PickedProspectsTable {prospects} />
 </DashboardPanel>
