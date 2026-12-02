@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { destinationAfterSignIn } from '$lib/server/auth/destinationAfterSignIn';
-import { readEmailLink } from '$lib/server/auth/emailLink';
+import { readEmailLink, type EmailLink } from '$lib/server/auth/emailLink';
 import { destinationAfterSpentLink, spentLinkSignInPath } from '$lib/server/auth/spentEmailLink';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -21,9 +21,13 @@ export const actions: Actions = {
 		const formData = await request.formData();
 		const link = readEmailLink((field) => formData.get(field)?.toString() ?? null);
 		if (link === null) redirect(seeOther, spentLinkSignInPath);
-		const { auth } = locals.supabase;
-		const { error } = await auth.verifyOtp({ token_hash: link.tokenHash, type: link.linkType });
-		if (error) redirect(seeOther, await destinationAfterSpentLink(locals, link.next));
-		redirect(seeOther, await destinationAfterSignIn(locals, link.next));
+		redirect(seeOther, await destinationAfterOpening(locals, link));
 	}
 };
+
+async function destinationAfterOpening(locals: App.Locals, link: EmailLink): Promise<string> {
+	const { auth } = locals.supabase;
+	const { error } = await auth.verifyOtp({ token_hash: link.tokenHash, type: link.linkType });
+	if (error !== null) return destinationAfterSpentLink(locals, link.next);
+	return destinationAfterSignIn(locals, link.next);
+}
