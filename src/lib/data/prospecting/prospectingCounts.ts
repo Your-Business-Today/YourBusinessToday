@@ -1,10 +1,12 @@
-/** How far the pipeline has got, firm by firm: picked, given an email, drafted for, waiting on a review, sent. */
+/** How far the pipeline has got, firm by firm: picked, given an email, drafted for, waiting on a review, sent, replied, booked. */
 export type ProspectingCounts = {
 	pickedCount: number;
 	emailsFoundCount: number;
 	draftedCount: number;
 	awaitingReviewCount: number;
 	sentCount: number;
+	repliedCount: number;
+	bookedCount: number;
 };
 
 /** Why the batch to review is empty, read from how far the pipeline has got. */
