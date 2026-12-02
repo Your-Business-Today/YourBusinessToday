@@ -10,6 +10,7 @@
 	import { openProjectOn } from '$lib/components/projects/projectPages';
 	import type { FrameAccess } from './frameNavigation';
 	import type { FramePicks } from './framePicks';
+	import type { SalesJourneyCounts } from '$lib/data/salesJourney';
 	import type { Snippet } from 'svelte';
 
 	let {
@@ -17,18 +18,20 @@
 		signedInAs,
 		unreadNotificationCount,
 		picks,
+		salesJourneyCounts = null,
 		children
 	}: {
 		access: FrameAccess;
 		signedInAs: string;
 		unreadNotificationCount: number;
 		picks: FramePicks | null;
+		salesJourneyCounts?: SalesJourneyCounts | null;
 		children: Snippet;
 	} = $props();
 
 	const { route, data, url } = $derived(page);
 	const openProject = $derived(openProjectOn(route.id, data));
-	const view = $derived(frameViewFor(access, url, picks, openProject));
+	const view = $derived(frameViewFor(access, url, picks, openProject, salesJourneyCounts));
 	const isDrawerOpen = $derived(isFrameDrawerOpen(page.state));
 
 	const openDrawer = () => pushState('', withFrameDrawerOpen(page.state));
