@@ -24,7 +24,8 @@ export function releasesIn(body: unknown): Fields[] {
 
 /** The address of the package's next page, or null on its last. */
 export function nextPageOf(body: unknown): string | null {
-	const next = (body as { links?: { next?: unknown } } | null)?.links?.next;
+	const links = fieldsOf(fieldsOf(body).links);
+	const next = links.next;
 	return typeof next === 'string' && next !== '' ? next : null;
 }
 

@@ -26,10 +26,18 @@ function coversAnyOf(watchedCode: string, cpvCodes: string[]): boolean {
 
 /** The story's line: who is buying, what it is worth and when bids close, as far as the notice says. */
 export function tenderStoryNote(notice: TenderNotice): string {
-	const parts = [notice.buyer === '' ? 'Tender' : `Tender from ${notice.buyer}`];
-	if (notice.value !== null) parts.push(`worth ${formatValue(notice.value)}`);
-	if (notice.closesOn !== null) parts.push(`closes ${formatBritishDate(notice.closesOn)}`);
-	return parts.join(', ');
+	const opening = notice.buyer === '' ? 'Tender' : `Tender from ${notice.buyer}`;
+	return [opening, worthOf(notice.value), closingOf(notice.closesOn)].filter((part) => part !== '').join(', ');
+}
+
+function worthOf(value: TenderNotice['value']): string {
+	if (value === null) return '';
+	return `worth ${formatValue(value)}`;
+}
+
+function closingOf(closesOn: string | null): string {
+	if (closesOn === null) return '';
+	return `closes ${formatBritishDate(closesOn)}`;
 }
 
 function formatValue(value: NonNullable<TenderNotice['value']>): string {
