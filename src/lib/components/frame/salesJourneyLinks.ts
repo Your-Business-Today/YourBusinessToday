@@ -8,6 +8,7 @@ const salesGroup = 'sales';
 const stepIcons: Record<number, LineIconKind> = { 1: 'listChecks', 2: 'mail', 3: 'target', 4: 'building' };
 
 const toolIcons: Record<string, LineIconKind> = {
+	'/clients/scoreboard': 'chartColumn',
 	'/clients/patches': 'globe',
 	'/clients/feed': 'newspaper',
 	'/people': 'users',
