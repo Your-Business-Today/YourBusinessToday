@@ -13,6 +13,15 @@ describe('asking for a client contract pack', () => {
 		expect(request.clauseSlugs).toEqual(defaultClauseSlugs);
 	});
 
+	it('leaves the mutual NDA out unless it is chosen, and takes it on its own with its date', () => {
+		const request = validateContractPackRequest({ organisationId });
+		if (typeof request === 'string') throw new Error(request);
+		expect(request.documentSlugs).not.toContain('mutual-nda');
+		const ndaOnItsOwn = validateContractPackRequest({ organisationId, documents: ['mutual-nda'], values: { 'Date of the NDA': '3 December 2026' } });
+		if (typeof ndaOnItsOwn === 'string') throw new Error(ndaOnItsOwn);
+		expect(ndaOnItsOwn.documentSlugs).toEqual(['mutual-nda']);
+	});
+
 	it('refuses an internal procedure, an unknown clause and a clause without the one it needs', () => {
 		expect(validateContractPackRequest({ organisationId, documents: ['data-breach-procedure'] })).toContain('not a contract document');
 		expect(validateContractPackRequest({ organisationId, clauses: ['free-lunch'] })).toContain('no optional clause "free-lunch"');

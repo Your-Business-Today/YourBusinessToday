@@ -43,6 +43,7 @@ export const contractBlanks: readonly ContractBlank[] = [
 	fromQuote('Run service monthly fee', 'monthly', 'The monthly fee of the Run service'),
 	fromQuote('Day rate', 'daily', 'The day rate for additional work'),
 	writtenInPack('Date of the MSA', 'The day the MSA is signed'),
+	writtenInPack('Date of the NDA', 'The day the mutual NDA is signed'),
 	writtenInPack('Order number', 'The Order Form’s number, such as YBT-0001'),
 	writtenInPack('Build stage number', 'Which build stage the Order Form orders'),
 	writtenInPack('Story points of change work a month', 'The change work the Run service includes'),

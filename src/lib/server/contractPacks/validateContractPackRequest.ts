@@ -1,4 +1,4 @@
-import { clientDocumentsFor, documentAudiences } from '$lib/data/clientDocumentCatalogue';
+import { clientDocumentsFor, contractPackDocuments, documentAudiences } from '$lib/data/clientDocumentCatalogue';
 import { defaultClauseSlugs, validateChosenClauses } from '$lib/data/contractOptionalClauses';
 import { contractPackLimits as limits, type ContractPackRequest } from '$lib/data/contractPackRules';
 import { validateRecordId } from '$lib/data/isUuid';
@@ -6,6 +6,7 @@ import { blanksWithNoPlace } from './draftContractDocuments';
 import { validateWrittenValues } from './validateWrittenValues';
 
 const contractSlugs = clientDocumentsFor(documentAudiences.client).map((entry) => entry.slug);
+const packSlugsWhenLeftOut = contractPackDocuments().map((entry) => entry.slug);
 
 /** The pack asked for, every value checked, or why it cannot be made, naming the field. */
 export function validateContractPackRequest(input: Record<string, unknown>): ContractPackRequest | string {
@@ -30,7 +31,7 @@ function readSlugs(given: unknown, whenLeftOut: readonly string[]): string[] | n
 }
 
 function readDocumentSlugs(given: unknown): string[] | string {
-	const slugs = readSlugs(given, contractSlugs);
+	const slugs = readSlugs(given, packSlugsWhenLeftOut);
 	if (slugs === null) return 'The documents are a list of slugs, as list_client_documents gives them.';
 	if (slugs.length === 0) return 'Choose at least one document for the pack.';
 	if (slugs.length > limits.mostDocuments) return `A pack holds at most ${limits.mostDocuments} documents.`;

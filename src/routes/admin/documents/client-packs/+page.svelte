@@ -9,7 +9,7 @@
 	let { data, form } = $props();
 
 	const { picked, pack, sending } = $derived(data);
-	const documents = $derived(data.contractDocuments.map((entry) => ({ ...entry, isTicked: true })));
+	const documents = $derived(data.contractDocuments.map((entry) => ({ ...entry, isTicked: entry.isSentOnItsOwn !== true })));
 	const clauses = $derived(data.optionalClauses.map((clause) => ({ ...clause, isTicked: clause.isChosenByDefault })));
 </script>
 
