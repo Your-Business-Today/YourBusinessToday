@@ -1,0 +1,28 @@
+{
+	"releases": [
+		{
+			"ocid": "ocds-h6vhtk-04a1b2",
+			"id": "041234-2026",
+			"date": "2026-12-01T11:20:00Z",
+			"tag": ["tender"],
+			"buyer": { "name": "Royal Borough of Kingston upon Thames" },
+			"tender": {
+				"title": "Fire door replacement across council housing",
+				"description": "Replacement and inspection of flat entrance fire doors.",
+				"value": { "amount": 1250000, "currency": "GBP" },
+				"tenderPeriod": { "endDate": "2027-01-15T12:00:00Z" },
+				"classification": { "scheme": "CPV", "id": "45421131" },
+				"items": [{ "additionalClassifications": [{ "scheme": "CPV", "id": "44221220-0" }, { "scheme": "OTHER", "id": "99999999" }] }]
+			}
+		},
+		{
+			"ocid": "ocds-h6vhtk-04a1b3",
+			"id": "041235-2026",
+			"date": "2026-12-01T15:00:00Z",
+			"parties": [{ "name": "NHS Supply Chain", "roles": ["buyer", "procuringEntity"] }],
+			"tender": { "title": "Catering services", "classification": { "scheme": "CPV", "id": "55520000" } }
+		},
+		{ "ocid": "ocds-h6vhtk-04a1b4", "date": "2026-12-01T15:00:00Z", "tender": { "title": "No notice id" } }
+	],
+	"links": { "next": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?cursor=abc" }
+}
