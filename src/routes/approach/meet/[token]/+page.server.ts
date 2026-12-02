@@ -1,6 +1,7 @@
 import { error, fail } from '@sveltejs/kit';
 import { bookingRefusals, validatePreOnboardingAnswers } from '$lib/data/preOnboarding/validatePreOnboardingAnswers';
 import { readInvitationByToken, readOpenMeetingSlots, saveBooking } from '$lib/server/preOnboarding/answersPage';
+import { sendMeetingInvites } from '$lib/server/preOnboarding/sendMeetingInvites';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -29,6 +30,7 @@ export const actions: Actions = {
 		if (typeof booking === 'string') return fail(400, { message: booking, given });
 		const isSaved = await saveBooking(serviceSupabase, invitation.id, booking);
 		if (!isSaved) return fail(409, { message: bookingRefusals.timeGone, given });
+		await sendMeetingInvites(serviceSupabase, { ...invitation, ...booking });
 		return { bookedAt: booking.meetingAt };
 	}
 };

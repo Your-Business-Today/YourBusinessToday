@@ -25,7 +25,8 @@ export function isMeetingPlace(candidate: string): candidate is MeetingPlace {
 export const meetingSlotRules = {
 	startTimes: ['10:00', '11:30', '14:00', '15:30'],
 	firstWorkingDayAhead: 2,
-	workingDaysOffered: 10
+	workingDaysOffered: 10,
+	minutesLong: 60
 } as const;
 
 /** Where one invitation has got to, read from its dates. */
