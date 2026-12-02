@@ -72,6 +72,10 @@
 			"schedule": "30 4 * * *"
 		},
 		{
+			"path": "/api/watch/gov_uk_news",
+			"schedule": "50 4 * * *"
+		},
+		{
 			"path": "/api/watch/register",
 			"schedule": "40 6 * * *"
 		},
