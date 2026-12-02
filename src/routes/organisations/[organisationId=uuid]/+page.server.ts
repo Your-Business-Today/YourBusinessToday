@@ -10,6 +10,8 @@ import { organisationExportActions } from './organisationExportActions';
 import { findOrganisationExports } from '$lib/server/organisationExport/organisationExportRecord';
 import { organisationBillingActions } from '$lib/server/books/organisationBilling/organisationBillingFormActions';
 import { readOrganisationBilling } from '$lib/server/books/organisationBilling/readOrganisationBilling';
+import { serviceEndFormActions } from '$lib/server/serviceEnding/serviceEndFormActions';
+import { readServiceEndingOf } from '$lib/server/serviceEnding/readServiceEndingOf';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { requireOrganisationAccess } from '$lib/server/auth/requireOrganisationAccess';
 import { usableModules } from '$lib/data/organisationModuleAccess';
@@ -21,12 +23,13 @@ export const config = { maxDuration: longestExportSeconds };
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const { organisation, canManage, isStaff, visitor } = await requireOrganisationAccess(locals, params.organisationId);
-	const [members, switchedOn, directors, billing, exports] = await Promise.all([
+	const [members, switchedOn, directors, billing, exports, serviceEnding] = await Promise.all([
 		getMembersOfOrganisation(locals.supabase, organisation.id),
 		getSwitchedOnModules(locals.supabase, organisation.id),
 		getDirectorsOfOrganisation(locals.supabase, organisation.id),
 		isStaff ? readOrganisationBilling(supabaseServiceClient(), organisation) : null,
-		canManage ? findOrganisationExports(locals.supabase, organisation.id) : null
+		canManage ? findOrganisationExports(locals.supabase, organisation.id) : null,
+		isStaff ? readServiceEndingOf(supabaseServiceClient(), organisation.id) : null
 	]);
 	const modules = usableModules(visitor, { organisation, switchedOn });
 	return {
@@ -36,6 +39,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		directors: modules.includes('boardroom') ? sittingDirectors(directors) : [],
 		billing,
 		exports,
+		serviceEnding,
 		canManage,
 		isStaff
 	};
@@ -47,5 +51,6 @@ export const actions = {
 	...organisationModuleActions,
 	...organisationDirectorActions,
 	...organisationExportActions,
-	...organisationBillingActions
+	...organisationBillingActions,
+	...serviceEndFormActions
 } satisfies Actions;

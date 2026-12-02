@@ -73,5 +73,6 @@ export const tablesKeptByOrganisation = [
 	'chat_decisions',
 	'chat_whiteboards',
 	'project_documents',
-	'contract_packs'
+	'contract_packs',
+	'service_end_confirmations'
 ];

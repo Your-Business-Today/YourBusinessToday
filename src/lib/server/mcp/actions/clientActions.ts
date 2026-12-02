@@ -3,6 +3,7 @@ import { clientContactActions } from './clientContactActions';
 import { clientDocumentActions } from './clientDocumentActions';
 import { contractPackActions } from './contractPackActions';
 import { contractPackSendingActions } from './contractPackSendingActions';
+import { serviceEndConfirmationActions } from './serviceEndConfirmationActions';
 import { contractPackCountersigningActions } from './contractPackCountersigningActions';
 import { companyResearchActions } from './companyResearchActions';
 import { emailOwnerActions } from './emailOwnerActions';
@@ -69,6 +70,7 @@ export const clientActions: McpAction[] = [
 	...clientDocumentActions,
 	...contractPackActions,
 	...contractPackSendingActions,
+	...serviceEndConfirmationActions,
 	...contractPackCountersigningActions,
 	...areaMapActions
 ];

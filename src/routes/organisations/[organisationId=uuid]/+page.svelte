@@ -35,6 +35,7 @@
 		modules={data.modules}
 		directors={data.directors}
 		billing={data.billing}
+		serviceEnding={data.serviceEnding}
 		exports={data.exports}
 		exportLinks={form?.exportLinks ?? []}
 		canManage={data.canManage}

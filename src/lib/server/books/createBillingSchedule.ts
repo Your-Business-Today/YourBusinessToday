@@ -6,6 +6,7 @@ import { validateRecordId } from '$lib/data/isUuid';
 import { BooksRefusal, refuseWhen } from './booksRefusal';
 import { invoiceTargetRefusal } from './invoiceTargets';
 import { titleTakenMeanwhileRefusal, titleTakenRefusal } from './billingScheduleTitles';
+import { noteServiceEnding } from '$lib/server/serviceEnding/noteServiceEnding';
 import { billingScheduleLinesTable, billingSchedulesTable, toScheduleLineRow, toSettingColumns } from './billingScheduleRecord';
 
 /**
@@ -21,6 +22,7 @@ export async function createBillingSchedule(supabase: SupabaseClient, organisati
 	refuseWhen(await titleTakenRefusal(supabase, organisationId, { ...schedule, scheduleId: null }));
 	const scheduleId = await insertSchedule(supabase, organisationId, schedule);
 	await keepLinesOrWithdraw(supabase, organisationId, scheduleId, schedule);
+	await noteServiceEnding(supabase, organisationId, schedule.customerId);
 	return scheduleId;
 }
 
