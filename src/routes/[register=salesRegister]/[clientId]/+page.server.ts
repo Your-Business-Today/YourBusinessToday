@@ -30,7 +30,7 @@ import { getPreOnboardingForClient } from '$lib/server/preOnboarding/getPreOnboa
 import { filedEmailActions } from './filedEmailActions';
 import { broughtInByActions } from './broughtInByActions';
 import { leadOrganisationActions } from './leadOrganisationActions';
-import { findOrganisationOfClient } from '$lib/server/onboarding/organisationForClient';
+import { findOrganisationOfClient } from '$lib/server/onboarding/findOrganisationOfClient';
 import { describeApprovalsOf } from '$lib/server/clients/describeApprovalsOf';
 import { keepOnItsRegister } from '$lib/server/salesRegisters/keepOnItsRegister';
 import type { Actions, PageServerLoad } from './$types';

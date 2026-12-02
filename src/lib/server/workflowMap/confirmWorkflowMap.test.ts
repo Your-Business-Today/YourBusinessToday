@@ -15,7 +15,7 @@ const doubles = vi.hoisted(() => {
 
 const service = { from: () => ({ insert: doubles.insert }) };
 vi.mock('$lib/server/payments/supabaseServiceClient', () => ({ supabaseServiceClient: () => service }));
-vi.mock('$lib/server/onboarding/organisationForClient', () => ({ findOrganisationOfClient: doubles.findOrganisationOfClient }));
+vi.mock('$lib/server/onboarding/findOrganisationOfClient', () => ({ findOrganisationOfClient: doubles.findOrganisationOfClient }));
 vi.mock('./findLatestMapVersion', async (original) => ({
 	...(await original<typeof import('./findLatestMapVersion')>()),
 	findLatestMapVersion: doubles.findLatestMapVersion
