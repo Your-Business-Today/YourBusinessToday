@@ -1,6 +1,6 @@
 import { canConfirmMap, mapConfirmationHeldBack } from '$lib/data/workflowMap/mapConfirmed';
 import { findLatestMapVersion, newerVersionFiled } from './findLatestMapVersion';
-import { findOrganisationOfClient } from '$lib/server/onboarding/organisationForClient';
+import { findOrganisationOfClient } from '$lib/server/onboarding/findOrganisationOfClient';
 import { mapStageNames } from '$lib/data/workflowMap/workflowMapWords';
 import type { StationMarker } from './markWorkflowMapStation';
 import { notifyWorkflowMapConfirmed } from './notifyWorkflowMapConfirmed';
