@@ -1,14 +1,10 @@
+import './booksYourBusinessTodayStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
 import { runOnTheBankLines as run } from './booksBankLineDatabase.fixture';
 import { heldLine, holdBooksWithAStatement, lineIds, loanId, softwareId } from './booksBankMatchWorld.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: ['books'] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const coffeeOnTheLoan = { counterparty: 'Costa Coffee', direction: 'out', account: { accountId: loanId, description: "James's own coffee" } };
 const archive = (accountId: string) => {
@@ -18,12 +14,12 @@ const archive = (accountId: string) => {
 
 describe('what a bank rule refuses, lists and takes out', () => {
 	beforeEach(async () => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		await holdBooksWithAStatement();
 	});
 
 	it('keeps nothing for an organisation without Books', async () => {
-		standing.switchedOn = [];
+		booksStanding.switchedOn = [];
 		expect(await run('set_bank_rule', { ...coffeeOnTheLoan, applyNow: true })).toBe(moduleNotSwitchedOn('books'));
 		expect(ledgerTables.books_bank_rules).toBeUndefined();
 	});

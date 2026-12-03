@@ -1,3 +1,4 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { describe, expect, it, vi } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -7,13 +8,6 @@ import contract from './pipelineContract.json';
 import { breachesOf, reroutedActionsOf } from './pipelineContractBreaches';
 import type { ContractedAction, ContractedCall, OfferedCall } from './pipelineContractBreaches';
 import type { AccountStanding } from './resolveAccountStanding';
-
-vi.mock('$env/static/public', () => ({
-	PUBLIC_SUPABASE_URL: 'https://files.example/',
-	PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key'
-}));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 const repositoryRoot = join(import.meta.dirname, '../../../..');
 const skillsDirectory = '.claude/skills';

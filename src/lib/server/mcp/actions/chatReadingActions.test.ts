@@ -1,12 +1,9 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { chatReadingActions } from './chatReadingActions';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { chatMessageRefusals } from '$lib/data/chat/chatMessageRules';
 import type { McpCaller } from '../resolveMcpCaller';
-
-vi.mock('$env/static/public', () => ({ PUBLIC_SUPABASE_URL: 'https://files.example/', PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key' }));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 const jewel = { id: 'jewel', name: 'Jewel' };
 const general = { id: 'general', name: 'General', purpose: '', parentRoomId: null, isGeneral: true, isArchived: false };

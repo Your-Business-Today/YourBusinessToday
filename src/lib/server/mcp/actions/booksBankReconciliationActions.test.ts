@@ -1,13 +1,9 @@
+import './booksYourBusinessTodayStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
 import { runOnTheBankLines as run } from './booksBankLineDatabase.fixture';
 import { holdKeyedBooks, holdKeyedJournal, holdReconciledBooks, statementLines } from './booksBankReconciliationWorld.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const bankFeeJournalId = '00000000-0000-4000-8000-0000000f0004';
 const coffee = { date: '2026-11-09', counterparty: 'COSTA COFFEE', reference: '', kind: 'CONTACTLESS', amount: -3.45, balanceAfter: 970.15 };
@@ -25,7 +21,7 @@ const reconciledReading = [
 
 describe('reading whether the bank agrees with the statement', () => {
 	beforeEach(async () => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		await holdReconciledBooks();
 	});
 
@@ -75,7 +71,7 @@ describe('reading whether the bank agrees with the statement', () => {
 
 describe('the bank on the front page of the books', () => {
 	beforeEach(() => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 	});
 
 	it('says the bank is reconciled to the last day of the statement', async () => {

@@ -1,13 +1,9 @@
+import './booksJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
 import { databaseStepStanding, standDatabaseStepsDown } from './booksLedgerCalls.fixture';
 import { heldInvoice, holdDraftInvoice, invoiceId, runOnTheLedger as run } from './booksInvoicePostingWorld.fixture';
 import { heldExpense, holdChartForCosts, softwareId } from './booksExpenseWorld.fixture';
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 const adobe = { expenseDate: '2026-11-05', supplier: 'Adobe', description: 'Creative Cloud', amount: 84.99, expenseAccountId: softwareId };
 

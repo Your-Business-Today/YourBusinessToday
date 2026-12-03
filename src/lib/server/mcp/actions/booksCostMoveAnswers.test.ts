@@ -1,14 +1,10 @@
+import './booksJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import { databaseStepStanding, standDatabaseStepsDown } from './booksLedgerCalls.fixture';
 import { journalRefusal } from './booksStepJournal.fixture';
 import { journalsOfKind, postedLines, runOnTheLedger as run } from './booksInvoicePostingWorld.fixture';
 import { expenseId, heldExpense, holdChartForCosts, holdUnpaidHosting, softwareId } from './booksExpenseWorld.fixture';
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 const adobe = { expenseDate: '2026-11-05', supplier: 'Adobe', description: 'Creative Cloud', amount: 84.99, expenseAccountId: softwareId };
 const readFirst = 'read it before asking again, so nothing is posted twice.';

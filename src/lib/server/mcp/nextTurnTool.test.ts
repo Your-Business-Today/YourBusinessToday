@@ -1,12 +1,6 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { describe, expect, it, vi } from 'vitest';
 import { describeMcpTools } from './mcpTools';
-
-vi.mock('$env/static/public', () => ({
-	PUBLIC_SUPABASE_URL: 'https://files.example/',
-	PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key'
-}));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 const descriptionOf = (name: string) => String(describeMcpTools().find((tool) => tool.name === name)?.description);
 

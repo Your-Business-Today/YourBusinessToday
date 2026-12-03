@@ -1,16 +1,10 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { describe, expect, it, vi } from 'vitest';
 import { actionsFor } from './actionRegistry';
 import { runAction } from './runAction';
 import { idPathsOf, fieldsDescribedAsIdsOf } from './everyActionIdPaths.fixture';
 import type { McpCaller } from './resolveMcpCaller';
 import type { AccountStanding } from './resolveAccountStanding';
-
-vi.mock('$env/static/public', () => ({
-	PUBLIC_SUPABASE_URL: 'https://files.example/',
-	PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key'
-}));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 const anAdministrator = { isAdmin: true, isStaff: true } as AccountStanding;
 const notAnId = 'not-an-id';

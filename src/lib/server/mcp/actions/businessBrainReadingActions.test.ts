@@ -1,23 +1,21 @@
+import './jewelOrganisationMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { businessBrainActions } from './businessBrainActions';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { searchNotReadyYet } from './businessBrainListings';
 import { noSuchPageToRead, noSuchRevision } from './describeBusinessBrainPage';
 import { brainAction as action, nigelOnJewel, openingHours, pageId, staffHandbook } from './businessBrainReadingFixtures';
+import { jewelStanding } from './jewelStanding.fixture';
 
 const brain = vi.hoisted(() => ({
-	switchedOn: ['business_brain'] as string[],
 	matches: [] as unknown[] | null,
 	page: null as Record<string, unknown> | null,
 	revision: null as Record<string, unknown> | null,
 	history: { entries: [] as unknown[], revisionCount: 0 }
 }));
 
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, organisationId: string) =>
-		organisationId === 'jewel' ? { id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' } : null
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => brain.switchedOn }));
+jewelStanding.switchedOn = ['business_brain'];
+
 vi.mock('$lib/server/businessBrain/readBusinessBrainIndex', () => ({ readBusinessBrainIndex: async () => ({ entries: [openingHours], pageCount: 1 }) }));
 vi.mock('$lib/server/businessBrain/readKeptBusinessBrainFiles', async () => (await import('./businessBrainKeptFileFixtures')).noKeptFiles);
 vi.mock('$lib/server/businessBrain/searchBusinessBrain', () => ({ searchBusinessBrain: async () => brain.matches }));
@@ -33,7 +31,7 @@ vi.mock('$lib/server/businessBrain/readBusinessBrainPageHistory', () => ({
 
 describe('reading Your Business Brain', () => {
 	beforeEach(() => {
-		brain.switchedOn = ['business_brain'];
+		jewelStanding.switchedOn = ['business_brain'];
 		brain.matches = [];
 		brain.page = { ...openingHours, parentPageId: null, body: 'Eight to six.', facts: { opens: '08:00' }, source: staffHandbook };
 		brain.revision = null;
@@ -41,7 +39,7 @@ describe('reading Your Business Brain', () => {
 	});
 
 	it('reads nothing while Your Business Brain is off for the organisation', async () => {
-		brain.switchedOn = ['books'];
+		jewelStanding.switchedOn = ['books'];
 		for (const name of ['read_business_brain_index', 'search_business_brain', 'read_business_brain_page']) {
 			expect(await action(name).run(nigelOnJewel, { organisationId: 'jewel', search: 'hours', pageId })).toBe(moduleNotSwitchedOn('business_brain'));
 		}

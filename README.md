@@ -111,12 +111,12 @@ All code follows the conventions in [CLAUDE.md](./CLAUDE.md).
 
 <table><tr><td align="center">
 <strong>Code quality score</strong><h2>99.9%</h2>
-<sub>measured 2026-11-14 · project-process kit 1.41.0</sub>
+<sub>measured 2026-12-03 · project-process kit 1.60.1</sub>
 </td></tr></table>
 
-5,588 files · backend 1,465 · frontend 1,195 · shared 954 · tests 839 · api 649 · database 238 · tooling 149 · docs 79 · infrastructure 20
+7,245 files · backend 1,942 · frontend 1,420 · tests 1,227 · shared 1,220 · api 851 · database 310 · tooling 165 · docs 91 · infrastructure 19
 
-The site by route: 79 routes, 724 components, 0 pieces of markup written by hand where a widget should be — [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md), refreshed alone by *"Run the widget identification"*.
+The site by route: 110 routes, 886 components, 0 pieces of markup written by hand where a widget should be — [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md), refreshed alone by *"Run the widget identification"*.
 
 Brand and widget designs: brand checked never, 8 widget sheets checked 2026-11-13 — say *"Check the site against the brand"* or *"Check the widgets against their designs"* (the `widget-design` skill; every widget's standing is in [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md)).
 
@@ -125,58 +125,68 @@ Brand and widget designs: brand checked never, 8 widget sheets checked 2026-11-1
 
 | Element | Reading | Score | Weight | 0% at |
 | --- | --- | --- | --- | --- |
-| **Standard baseline checks** | | **99.8%** | **60** | |
-| Files over the line limit | 0 in 4952 files | 100.0% | 10 | 50% of files |
+| **Standard baseline checks** | | **99.9%** | **60** | |
+| Files over the line limit | 0 in 6493 files | 100.0% | 10 | 50% of files |
 | Worst file, in limits over | 0 | 100.0% | 5 | 9 |
-| Functions over the line limit | 0 in 7714 functions | 100.0% | 8 | 25% of functions |
-| Else blocks | 0 in 7127 branches | 100.0% | 5 | 50% of branches |
-| Duplication % | 0.32 | 98.4% | 8 | 20 |
-| Explanatory comment lines | 0 in 188.97 thousand lines | 100.0% | 4 | 50 per thousand lines |
-| Inline magic values | 0 in 188.97 thousand lines | 100.0% | 4 | 20 per thousand lines |
-| Orphan components and functions | 0 in 8450 components and functions | 100.0% | 4 | 10% of components and functions |
-| Long member chain lines | 0 in 188.97 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Deeply indented lines | 0 in 188.97 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Overlong function names | 0 in 7714 functions | 100.0% | 4 | 10% of functions |
+| Functions over the line limit | 0 in 10070 functions | 100.0% | 8 | 25% of functions |
+| Else blocks | 0 in 9414 branches | 100.0% | 5 | 50% of branches |
+| Duplication % | 0.14 | 99.3% | 8 | 20 |
+| Explanatory comment lines | 0 in 247.85 thousand lines | 100.0% | 4 | 50 per thousand lines |
+| Inline magic values | 2 in 247.85 thousand lines | 100.0% | 4 | 20 per thousand lines |
+| Orphan components and functions | 0 in 10968 components and functions | 100.0% | 4 | 10% of components and functions |
+| Long member chain lines | 0 in 247.85 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Deeply indented lines | 0 in 247.85 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Overlong function names | 0 in 10070 functions | 100.0% | 4 | 10% of functions |
 | **Design pattern file count** | | **100.0%** | **10** | |
-| Files the patterns predict but are missing | 0 in 249 predicted files | 100.0% | 10 | 50% of predicted files |
+| Files the patterns predict but are missing | 0 in 325 predicted files | 100.0% | 10 | 50% of predicted files |
 | Entities outside their expected file count | not measured | not measured | — | 50% of entities |
-| **Prose** | | **100.0%** | **20** | |
-| Conditions with calls tangled inside calls | 0 in 7127 branches | 100.0% | 8 | 25% of branches |
-| Conditions compared to a raw literal | 0 in 7127 branches | 100.0% | 6 | 25% of branches |
-| Accessor names that want to be a property | 0 in 7714 functions | 100.0% | 6 | 10% of functions |
+| **Prose** | | **99.9%** | **20** | |
+| Conditions with calls tangled inside calls | 0 in 9414 branches | 100.0% | 8 | 25% of branches |
+| Conditions compared to a raw literal | 0 in 9414 branches | 100.0% | 6 | 25% of branches |
+| Accessor names that want to be a property | 2 in 10070 functions | 99.8% | 6 | 10% of functions |
 | **Widget adoption** | | **100.0%** | **8** | |
-| Markup written by hand where a widget should be | 0 in 465 widget slots | 100.0% | 8 | 50% of widget slots |
+| Markup written by hand where a widget should be | 0 in 658 widget slots | 100.0% | 8 | 50% of widget slots |
 | **Input validation** | | **100.0%** | **8** | |
-| Doors that write without checking their input against the columns | 0 in 400 write doors | 100.0% | 8 | 50% of write doors |
+| Doors that write without checking their input against the columns | 0 in 509 write doors | 100.0% | 8 | 50% of write doors |
 
-Each element scores 100% with no offenders and falls in a straight line to 0% when its offenders, measured against the size of the codebase, reach the figure in the last column. The score is the weighted average of the elements that could be measured; an element that could not be measured lends its weight to the rest. Weights and zero points are set in `tools/refactor/rules.json` under `score.elements`. The offenders behind every reading are in `tools/refactor/audit-output/audit.json`.
+Each element scores 100% with no offenders and falls in a straight line to 0% when its offenders, measured against the size of the codebase, reach the figure in the last column. The score is the weighted average of the elements that could be measured; an element that could not be measured lends its weight to the rest. Weights and zero points are set in `tools/refactor/rules.json` under `score.elements`. The offenders behind every reading are in `tools/refactor/audit-output/audit.json` once the audit has run there; git ignores it.
 
 </details>
 
 <details>
-<summary><strong>The repository by area: 5,588 files</strong></summary>
+<summary><strong>The repository by area: 7,245 files</strong></summary>
 
 | Area | Files | Of which audited source | Source lines |
 | --- | --- | --- | --- |
-| backend | 1,465 | 1,454 | 48,856 |
-| frontend | 1,195 | 1,065 | 36,564 |
-| shared | 954 | 936 | 33,901 |
-| tests | 839 | 824 | 39,133 |
-| api | 649 | 648 | 29,624 |
-| database | 238 | 8 | 254 |
-| tooling | 149 | 17 | 638 |
-| docs | 79 | 0 | 0 |
-| infrastructure | 20 | 0 | 0 |
-| **whole repository** | **5,588** | **4,952** | **188,970** |
+| backend | 1,942 | 1,929 | 65,559 |
+| frontend | 1,420 | 1,290 | 43,586 |
+| tests | 1,227 | 1,206 | 56,554 |
+| shared | 1,220 | 1,201 | 42,921 |
+| api | 851 | 850 | 38,606 |
+| database | 310 | 8 | 254 |
+| tooling | 165 | 9 | 370 |
+| docs | 91 | 0 | 0 |
+| infrastructure | 19 | 0 | 0 |
+| **whole repository** | **7,245** | **6,493** | **247,850** |
 
 </details>
 
 <details>
-<summary><strong>The refactoring plan: 1 steps, in order</strong></summary>
+<summary><strong>The refactoring plan: 8 steps, in order</strong></summary>
+
+**Pass 3 — Utility function identification**
+
+1. Give `parseDocumentUpload / parseVersionUpload` one home. The same function, word for word: 8 lines, identical in 2 files: src/lib/server/projectDocuments/documentVersionRecord.ts, src/lib/server/projectDocuments/projectDocumentRecord.ts. Evidence: 0/2 bound from their own markup, 0/2 framework-invoked, 2/2 imported elsewhere.
+2. Give `kindsListedIn` one home. The same function, word for word: 5 lines, identical in 3 files: src/lib/server/clients/clientRenamedMigration.test.ts, src/lib/server/clients/websitePitchEventsMigration.test.ts, src/lib/server/workflowMap/mapConfirmationMigration.test.ts. Evidence: 0/3 bound from their own markup, 0/3 framework-invoked, 0/3 imported elsewhere.
+3. Give `raisingRefusal / whiteboardRoomRefusal` one home. The same function, word for word: 5 lines, identical in 2 files: src/lib/data/chat/validateChatDecision.ts, src/lib/data/chat/validateChatWhiteboard.ts. Evidence: 0/2 bound from their own markup, 0/2 framework-invoked, 2/2 imported elsewhere.
+4. Give `textLeftOutAsBlank / wordsOf` one home. The same function, word for word: 5 lines, identical in 2 files: src/lib/data/chat/validateChatMessage.ts, src/lib/data/fieldChecks.ts. Evidence: 0/2 bound from their own markup, 0/2 framework-invoked, 1/2 imported elsewhere.
+5. Give `acceptanceForm / formWith` one home. The same function, word for word: 5 lines, identical in 2 files: src/lib/server/projects/readTaskDeletionRequest.test.ts, src/lib/server/termsAcceptance/readAcceptanceForm.test.ts. Evidence: 0/2 bound from their own markup, 0/2 framework-invoked, 0/2 imported elsewhere.
 
 **Pass 5 — The sweep to zero**
 
-1. Duplication %: 0.32 to zero. Scores 98.4% at weight 8; the offenders are in audit.json under details.duplication, fifty at a time.
+6. Duplication %: 0.14 to zero. Scores 99.3% at weight 8; the offenders are in audit.json under details.duplication, fifty at a time.
+7. Accessor names that want to be a property: 2 to zero. Scores 99.8% at weight 6; the offenders are in audit.json under details.accessorNames, fifty at a time.
+8. Inline magic values: 2 to zero. Scores 100.0% at weight 4; the offenders are in audit.json under details.magicValues, fifty at a time.
 
 The whole plan, with the measured detail, is in [`tools/refactor/refactor-plan.md`](tools/refactor/refactor-plan.md).
 

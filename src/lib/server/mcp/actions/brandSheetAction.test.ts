@@ -1,28 +1,18 @@
+import './jewelOrganisationMocks';
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { adoptedDecision } from '$lib/brand/testing/decisionFixture';
 import { brandSheetAction, notAProjectOf } from './brandSheetAction';
 import { builtInTraits } from '$lib/brand/traits/traitCatalogue';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import type { McpCaller } from '../resolveMcpCaller';
-
-vi.mock('$env/static/public', () => ({
-	PUBLIC_SUPABASE_URL: 'https://files.example/',
-	PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key'
-}));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
+import { jewelStanding } from './jewelStanding.fixture';
 
 const world = vi.hoisted(() => ({
-	switchedOn: [] as string[],
 	decisions: [] as unknown[],
 	productDecisions: [] as unknown[],
 	productSummary: null as string | null
 }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, organisationId: string) =>
-		organisationId === 'jewel' ? { id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' } : null
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => world.switchedOn }));
 vi.mock('$lib/server/brandKits/loadBrandKit', () => ({
 	loadBrandKit: async (_supabase: unknown, owner: { ownerColumn: string }) => ({
 		catalogue: builtInTraits,
@@ -48,14 +38,14 @@ const nigelOnJewel = {
 
 describe('reading a project’s brand sheet', () => {
 	beforeEach(() => {
-		world.switchedOn = ['brand'];
+		jewelStanding.switchedOn = ['brand'];
 		world.decisions = [adoptedDecision('look.colour.accent', 'web', '#e63946')];
 		world.productDecisions = [];
 		world.productSummary = null;
 	});
 
 	it('is refused while Brand is off for the organisation', async () => {
-		world.switchedOn = [];
+		jewelStanding.switchedOn = [];
 		const input = { organisationId: 'jewel', projectId: 'jewel-site' };
 		expect(await brandSheetAction.run(nigelOnJewel, input)).toBe(moduleNotSwitchedOn('brand'));
 	});

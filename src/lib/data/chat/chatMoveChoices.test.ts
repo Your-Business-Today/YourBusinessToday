@@ -3,16 +3,7 @@ import { destinationRefusal, messagesFromHereOnwards, moveDestinations } from '.
 import { chatMoveRefusals as refusals } from './chatMoveRules';
 import { chatRoomTree } from './chatRoomTree';
 import type { ChatRoom } from './chatRoomRules';
-
-const room = (id: string, name: string, extra: Partial<ChatRoom> = {}): ChatRoom => ({
-	id,
-	name,
-	purpose: '',
-	parentRoomId: null,
-	isGeneral: false,
-	isArchived: false,
-	...extra
-});
+import { room } from './chatRoom.fixture';
 
 const rooms: ChatRoom[] = [
 	room('general', 'General', { isGeneral: true }),

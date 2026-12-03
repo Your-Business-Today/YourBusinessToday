@@ -1,13 +1,9 @@
+import './booksJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
 import { meanwhile, standDatabaseStepsDown } from './booksLedgerCalls.fixture';
 import { journalsOfKind, runOnTheLedger as run } from './booksInvoicePostingWorld.fixture';
 import { expenseId, heldExpense, holdUnpaidHosting } from './booksExpenseWorld.fixture';
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 const payHosting = (paidOn: string) => run('pay_expense', { expenseId, paidOn });
 const refused = 'Nothing was posted. The cost from Vercel was marked paid, or deleted, while this payment was being recorded; list_expenses says where it stands.';

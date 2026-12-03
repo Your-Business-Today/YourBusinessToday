@@ -1,38 +1,21 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
+import './chatConnectorMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { chatWritingActions } from './chatWritingActions';
+import { runChatWriting } from './runChatWriting.fixture';
 import type { McpCaller } from '../resolveMcpCaller';
 import { chatRoomFieldRefusals, chatRoomLimits } from '$lib/data/chat/chatRoomRules';
 import { chatRoomPlacementRefusals } from '$lib/data/chat/chatRoomPlacement';
 import { chatWritingRefusals } from '$lib/data/chat/chatWritingRules';
-import { chatDatabase, elsewhereRoomId, finance, forgetWhatWasWritten, general, jewel, nigelOnTheConnector, oldRoom } from './chatConnectorWorld.fixture';
-
-vi.mock('$env/static/public', () => ({ PUBLIC_SUPABASE_URL: 'https://files.example/', PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key' }));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
-
-const { chat } = vi.hoisted(() => ({ chat: { switchedOn: [] as string[] } }));
-vi.mock('$lib/server/organisations/getOrganisation', async () => {
-	const { jewel: organisation } = await import('./chatConnectorWorld.fixture');
-	return { getOrganisation: async (_supabase: unknown, organisationId: string) => (organisationId === organisation.id ? organisation : null) };
-});
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => chat.switchedOn }));
-vi.mock('$lib/server/chat/readChatRooms', async () => {
-	const { jewelRooms } = await import('./chatConnectorWorld.fixture');
-	return { readChatRooms: async () => jewelRooms };
-});
+import { chatDatabase, elsewhereRoomId, finance, forgetWhatWasWritten, general, jewel, nigelOnTheConnector, oldRoom, chatModules } from './chatConnectorWorld.fixture';
 
 const nigel = nigelOnTheConnector as unknown as McpCaller;
 
-function run(name: string, input: Record<string, unknown>) {
-	const action = chatWritingActions.find((candidate) => candidate.name === name);
-	if (action === undefined) throw new Error(`No action named ${name}`);
-	return action.run(nigel, { organisationId: jewel.id, ...input });
-}
+const run = (name: string, input: Record<string, unknown>) => runChatWriting(nigel, name, input);
 
 describe("a person's own Claude keeping the organisation's chat rooms, through the connector", () => {
 	beforeEach(() => {
 		forgetWhatWasWritten();
-		chat.switchedOn = ['chat'];
+		chatModules.switchedOn = ['chat'];
 	});
 
 	it('opens a room as the site’s New does, refusing a name past its limit by the field', async () => {

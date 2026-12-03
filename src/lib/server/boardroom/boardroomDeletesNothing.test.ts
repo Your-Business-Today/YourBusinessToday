@@ -1,12 +1,9 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { actionsFor } from '$lib/server/mcp/actionRegistry';
 import type { AccountStanding } from '$lib/server/mcp/resolveAccountStanding';
-
-vi.mock('$env/static/public', () => ({ PUBLIC_SUPABASE_URL: 'https://files.example/', PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key' }));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 const anAdministrator = { isAdmin: true, isStaff: true } as AccountStanding;
 const deletingWords = /delete|remove|erase|purge|destroy/i;

@@ -1,12 +1,8 @@
+import './booksJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import { accountIdOfCode, journalsOfKind, postedLines, runOnTheLedger as run, writesTo } from './booksInvoicePostingWorld.fixture';
 import { holdChartForCosts, prepaymentsId, softwareId } from './booksExpenseWorld.fixture';
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 const prepaymentsCode = '1300';
 const missingCostCentreId = '00000000-0000-4000-8000-0000000cc999';

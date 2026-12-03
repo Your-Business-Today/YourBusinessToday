@@ -1,15 +1,11 @@
+import './booksJewelStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import { databaseStepStanding, nigelAccountId, standDatabaseStepsDown } from './booksLedgerCalls.fixture';
 import { holdDraftInvoice, invoiceId, organisationId, runOnTheLedger as run } from './booksInvoicePostingWorld.fixture';
 import { heldExpense, holdChartForCosts, softwareId } from './booksExpenseWorld.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const adobe = { expenseDate: '2026-11-05', supplier: 'Adobe', description: 'Creative Cloud', amount: 84.99, expenseAccountId: softwareId };
 const deletedAt = '2026-11-10T20:15:00Z';
@@ -27,13 +23,13 @@ async function recordAndPayAdobe(): Promise<string> {
 
 describe('the record of what is deleted from the books', () => {
 	beforeEach(() => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		standDatabaseStepsDown();
 		holdDraftInvoice();
 	});
 
 	it('reads nothing for an organisation without Books', async () => {
-		standing.switchedOn = [];
+		booksStanding.switchedOn = [];
 		expect(await run('list_books_deletions', {})).toBe(moduleNotSwitchedOn('books'));
 		expect(await run('read_books_deletion', { deletionId: invoiceId })).toBe(moduleNotSwitchedOn('books'));
 	});

@@ -1,7 +1,11 @@
+import './jewelOrganisationMocks';
+import './chatbotTrailMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { chatbotReadingActions } from './chatbotReadingActions';
 import { isGatedByChatbotRule, notAChatbotYouUse } from '../chatbotGate';
 import { chatbotId, chatbotReading, membersDatabase, personSignedInAs, siteTeam, stuartOnSiteTeam, type MemberRow } from './chatbotReadingFixtures';
+import { chatbotTrail } from './businessBrainChatbotTrailFixtures';
+import { jewelStanding } from './jewelStanding.fixture';
 
 const brain = vi.hoisted(() => {
 	const readings: string[] = [];
@@ -10,23 +14,11 @@ const brain = vi.hoisted(() => {
 		return answer;
 	};
 	const forgetReadings = () => readings.splice(0);
-	return { switchedOn: ['business_brain'] as string[], members: [] as unknown[], readings, record, forgetReadings };
+	return { members: [] as unknown[], readings, record, forgetReadings };
 });
 
-const trail = vi.hoisted(() => ({ questions: [] as { questionId: string; askedBy: string; question: string }[], readings: [] as Record<string, unknown>[] }));
+jewelStanding.switchedOn = ['business_brain'];
 
-vi.mock('$lib/server/businessBrain/recordChatbotQuestion', async () => (await import('./businessBrainChatbotTrailFixtures')).trailWriters(trail));
-vi.mock('$lib/server/businessBrain/recordChatbotReading', () => ({
-	recordChatbotReading: async (_supabase: unknown, _place: unknown, made: Record<string, unknown>) => {
-		trail.readings.push(made);
-	}
-}));
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, organisationId: string) =>
-		organisationId === 'jewel' ? { id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' } : null
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => brain.switchedOn }));
 vi.mock('$lib/server/businessBrain/readBusinessBrainChatbots', async () => {
 	const { siteTeam: chatbot } = await import('./businessBrainChatbotFixtures');
 	return { readBusinessBrainChatbots: async (_supabase: unknown, _organisationId: string, id: string | null) => (id === null || id === chatbot.chatbotId ? [chatbot] : []) };
@@ -45,11 +37,11 @@ const readings = ['read_chatbot_index', 'search_chatbot', 'read_chatbot_page'];
 
 describe('who may read through a chatbot', () => {
 	beforeEach(() => {
-		brain.switchedOn = ['business_brain'];
+		jewelStanding.switchedOn = ['business_brain'];
 		brain.members = [stuartOnSiteTeam];
 		brain.forgetReadings();
-		trail.questions.splice(0);
-		trail.readings.splice(0);
+		chatbotTrail.questions.splice(0);
+		chatbotTrail.readings.splice(0);
 	});
 
 	it('only reads, and every reading through a chatbot asks the chatbot rule first', () => {
@@ -60,7 +52,7 @@ describe('who may read through a chatbot', () => {
 	it('refuses a person the chatbot does not name, and reads nothing for them', async () => {
 		for (const name of readings) expect(await chatbotReading(name).run(nigel, throughSiteTeam)).toBe(notAChatbotYouUse);
 		expect(brain.readings).toEqual([]);
-		expect(trail.readings.map((made) => (made.reading as { outcome: string }).outcome)).toEqual(['refused', 'refused', 'refused']);
+		expect(chatbotTrail.readings.map((made) => (made.reading as { outcome: string }).outcome)).toEqual(['refused', 'refused', 'refused']);
 	});
 
 	it('refuses a person taken off the chatbot', async () => {
@@ -70,7 +62,7 @@ describe('who may read through a chatbot', () => {
 	});
 
 	it('refuses everyone while Your Business Brain is off for the organisation', async () => {
-		brain.switchedOn = ['books'];
+		jewelStanding.switchedOn = ['books'];
 		expect(await chatbotReading('search_chatbot').run(stuart, throughSiteTeam)).toBe(notAChatbotYouUse);
 		expect(await chatbotReading('list_my_chatbots').run(stuart, {})).toContain('You may use no chatbot');
 	});

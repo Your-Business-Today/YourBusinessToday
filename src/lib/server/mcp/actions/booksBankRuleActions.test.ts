@@ -1,14 +1,10 @@
+import './booksYourBusinessTodayStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
 import { journalsOfKind, postedLines } from './booksInvoicePostingWorld.fixture';
 import { runOnTheBankLines as run } from './booksBankLineDatabase.fixture';
 import { bankId, heldLine, holdBooksWithAStatement, lineIds, loanId, softwareId } from './booksBankMatchWorld.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: ['books'] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const nigelLoanId = '00000000-0000-4000-8000-000000002310';
 const adobeIsSoftware = { counterparty: 'ADOBE', direction: 'out', cost: { expenseAccountId: softwareId, description: 'Creative Cloud' } };
@@ -28,7 +24,7 @@ const lineFrom = (counterparty: string) => (ledgerTables.books_bank_lines ?? [])
 
 describe('the books remember who is always what', () => {
 	beforeEach(async () => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		await holdBooksWithAStatement();
 		const nigelLoan = { id: nigelLoanId, code: '2310', name: 'Loan account: Nigel', account_type: 'liability', is_system: false, is_archived: false };
 		ledgerTables.books_ledger_accounts.push(nigelLoan);

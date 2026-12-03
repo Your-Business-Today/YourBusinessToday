@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CostShareMembersBy, liveProjectStatuses } from '$lib/data/books/sharing/costShareMembersBy';
 import { organisationExportTables } from '$lib/server/organisationExport/organisationExportTables';
 import { projectStatusChangesTable } from './costShareStatusMembers';
+import { expectOnlyAdditions } from '$lib/server/testing/migrationExpectations';
 
 const migration = readFileSync('migrations/0292_cost_shares_by_project_status.sql', 'utf8');
 const statements = migration.replace(/^--.*$/gm, '');
@@ -27,9 +28,7 @@ describe('migration 0292, shared costs kept by rule and the history of each proj
 	});
 
 	it('only adds: it drops no table or column, deletes or updates no row and gives up on a lock in seconds', () => {
-		expect(statements).not.toMatch(/\bdrop (table|column)\b/);
-		expect(statements).not.toMatch(/\bdelete from\b/);
-		expect(statements).not.toMatch(/\bupdate public\./);
+		expectOnlyAdditions(statements);
 		expect(statements).toContain("set local lock_timeout = '10s';");
 	});
 });

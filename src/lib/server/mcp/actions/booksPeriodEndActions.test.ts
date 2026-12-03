@@ -1,26 +1,22 @@
+import './booksJewelStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import { accountIdOfCode, journalsOfKind, postedLines, runOnTheLedger as run, writesTo } from './booksInvoicePostingWorld.fixture';
 import { holdChartForCosts, prepaymentsId, projectsId, softwareId } from './booksExpenseWorld.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const auditFee = { monthKey: '2026-11', amount: 450, description: 'Audit fee', expenseAccountId: softwareId };
 const insurance = { firstMonthKey: '2026-11', monthCount: 3, totalAmount: 100, description: 'Insurance', expenseAccountId: softwareId };
 
 describe('closing a month', () => {
 	beforeEach(() => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		holdChartForCosts();
 	});
 
 	it('changes nothing for an organisation without Books', async () => {
-		standing.switchedOn = [];
+		booksStanding.switchedOn = [];
 		expect(await run('create_accrual', auditFee)).toBe(moduleNotSwitchedOn('books'));
 		expect(await run('create_prepayment_release', insurance)).toBe(moduleNotSwitchedOn('books'));
 		expect(ledgerWrites).toEqual([]);

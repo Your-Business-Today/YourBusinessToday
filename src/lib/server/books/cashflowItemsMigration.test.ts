@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CashflowItemLimits, cashflowDirectionNames, cashflowRepeatNames } from '$lib/data/books/cashflow/cashflowItem';
 import { tablesKeptByOrganisation } from '$lib/server/organisationExport/tablesKeptByOrganisation';
 import { cashflowItemsTable, toCashflowItemColumns } from './cashflowItems';
+import { expectOnlyAdditions } from '$lib/server/testing/migrationExpectations';
 
 const migration = readFileSync('migrations/0283_books_cashflow_items.sql', 'utf8');
 const statements = migration.replace(/^--.*$/gm, '');
@@ -32,9 +33,7 @@ describe('migration 0284, the items of the cashflow forecast, and the limits the
 	});
 
 	it('only adds: it drops no table or column, deletes or updates no row and gives up on a lock in seconds', () => {
-		expect(statements).not.toMatch(/\bdrop (table|column)\b/);
-		expect(statements).not.toMatch(/\bdelete from\b/);
-		expect(statements).not.toMatch(/\bupdate public\./);
+		expectOnlyAdditions(statements);
 		expect(statements).toContain("set local lock_timeout = '10s';");
 		expect(statements).toContain(`create table if not exists public.${cashflowItemsTable}`);
 	});

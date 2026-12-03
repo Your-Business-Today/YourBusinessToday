@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { LoanBudgetLimits } from '$lib/data/books/loanBudget/loanBudget';
 import { tablesKeptByOrganisation } from '$lib/server/organisationExport/tablesKeptByOrganisation';
 import { loanSpendColumns, loanSpendsTable } from './loanSpendRecord';
+import { expectOnlyAdditions } from '$lib/server/testing/migrationExpectations';
 
 const migration = readFileSync('migrations/0285_books_loan_spends.sql', 'utf8');
 const statements = migration.replace(/^--.*$/gm, '');
@@ -24,9 +25,7 @@ describe('migration 0285, the spends from a ring-fenced loan, and the limits the
 	});
 
 	it('only adds: it drops no table or column, deletes or updates no row and gives up on a lock in seconds', () => {
-		expect(statements).not.toMatch(/\bdrop (table|column)\b/);
-		expect(statements).not.toMatch(/\bdelete from\b/);
-		expect(statements).not.toMatch(/\bupdate public\./);
+		expectOnlyAdditions(statements);
 		expect(statements).toContain("set local lock_timeout = '10s';");
 		expect(statements).toContain(`create table if not exists public.${loanSpendsTable}`);
 	});

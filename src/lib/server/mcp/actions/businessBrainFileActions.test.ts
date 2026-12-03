@@ -1,23 +1,21 @@
+import './jewelOrganisationMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { businessBrainFileActions } from './businessBrainFileActions';
 import { byteCountRefusal } from '$lib/data/businessBrainFileRules';
 import { fileNotArrived, linkLapsedUnused, noSuchBusinessBrainFile } from './businessBrainFileAnswers';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import type { McpCaller } from '../resolveMcpCaller';
+import { jewelStanding } from './jewelStanding.fixture';
 
 const brain = vi.hoisted(() => ({
-	switchedOn: ['business_brain'] as string[],
 	fileFound: null as Record<string, unknown> | null,
 	recording: { status: 'recorded', byteCount: 2048 } as Record<string, unknown>,
 	grantUpload: vi.fn(),
 	findFile: vi.fn()
 }));
 
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, organisationId: string) =>
-		organisationId === 'jewel' ? { id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' } : null
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => brain.switchedOn }));
+jewelStanding.switchedOn = ['business_brain'];
+
 vi.mock('$lib/server/businessBrain/grantBusinessBrainFileUpload', () => ({
 	grantBusinessBrainFileUpload: (...given: unknown[]) => {
 		brain.grantUpload(...given);
@@ -47,14 +45,14 @@ const aGrantedFile = { id: theFileId, organisationId: 'jewel', filename: 'handbo
 
 describe("sending a source file into Your Business Brain", () => {
 	beforeEach(() => {
-		brain.switchedOn = ['business_brain'];
+		jewelStanding.switchedOn = ['business_brain'];
 		brain.fileFound = aGrantedFile;
 		brain.recording = { status: 'recorded', byteCount: 2048 };
 		vi.clearAllMocks();
 	});
 
 	it('grants no link while Your Business Brain is off for the organisation', async () => {
-		brain.switchedOn = ['books'];
+		jewelStanding.switchedOn = ['books'];
 		expect(await grantAction.run(nigelOnJewel, aFile)).toBe(moduleNotSwitchedOn('business_brain'));
 		expect(brain.grantUpload).not.toHaveBeenCalled();
 	});
