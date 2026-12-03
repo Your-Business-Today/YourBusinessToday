@@ -1,4 +1,6 @@
+import './booksJewelStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import {
@@ -6,22 +8,16 @@ import {
 	runOnTheLedger as run, salesId, writesTo
 } from './booksInvoicePostingWorld.fixture';
 
-const standing = vi.hoisted(() => ({ switchedOn: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
-
 const movingNames = ['issue_invoice', 'record_invoice_payment', 'void_invoice', 'delete_invoice'];
 
 describe('issuing, voiding and deleting an invoice', () => {
 	beforeEach(() => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		holdDraftInvoice();
 	});
 
 	it('change nothing for an organisation without Books', async () => {
-		standing.switchedOn = [];
+		booksStanding.switchedOn = [];
 		for (const name of movingNames) expect(await run(name, { invoiceId, paidOn: '2026-11-20', amount: 10 })).toBe(moduleNotSwitchedOn('books'));
 		expect(ledgerWrites).toEqual([]);
 	});

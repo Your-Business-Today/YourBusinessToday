@@ -1,12 +1,8 @@
+import './booksJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import { runOnTheLedger as run } from './booksInvoicePostingWorld.fixture';
 import { holdChartForCosts, prepaymentsId, softwareId } from './booksExpenseWorld.fixture';
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 type Row = Record<string, unknown>;
 

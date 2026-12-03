@@ -1,4 +1,6 @@
+import './booksJewelStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { booksActions } from './booksActions';
 import { isGatedByModuleRule, moduleNotSwitchedOn } from '../organisationModuleGate';
 import {
@@ -8,17 +10,11 @@ import {
 
 const invoiceNames = ['create_invoice', 'update_draft_invoice', 'read_invoice', 'list_invoices'];
 
-const standing = vi.hoisted(() => ({ switchedOn: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
-
 const writesTo = (table: string) => invoiceWrites.filter((write) => write.table === table);
 
 describe('the invoice actions', () => {
 	beforeEach(() => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		holdOneDraftInvoice();
 	});
 
@@ -26,7 +22,7 @@ describe('the invoice actions', () => {
 		const invoiceActions = booksActions.filter((action) => invoiceNames.includes(action.name));
 		expect(invoiceActions.filter((action) => !isGatedByModuleRule(action) || action.module !== 'books')).toEqual([]);
 		expect(invoiceActions).toHaveLength(invoiceNames.length);
-		standing.switchedOn = [];
+		booksStanding.switchedOn = [];
 		for (const name of invoiceNames) expect(await run(name, { invoiceId: draftId, customerId, lines: [websiteBuild] })).toBe(moduleNotSwitchedOn('books'));
 		expect(invoiceWrites).toEqual([]);
 	});

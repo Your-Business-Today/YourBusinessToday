@@ -1,12 +1,8 @@
+import './booksYourBusinessTodayStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { beforeBankLinesDelete, heldBankLines, runOnTheBankLines as run } from './booksBankLineDatabase.fixture';
 import { holdReconciledBooks, keyedJournalIds, statementLines } from './booksBankReconciliationWorld.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const mistakes = [
 	{ date: '2026-11-09', counterparty: 'COSTA COFFEE', reference: '', kind: 'CONTACTLESS', amount: -3.45 },
@@ -17,7 +13,7 @@ const unmatchedIds = () => heldBankLines().filter((line) => line.matched_journal
 
 describe('taking statement lines brought in by mistake out of the books', () => {
 	beforeEach(async () => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		await holdReconciledBooks();
 		await run('import_bank_lines', { applyRules: false, lines: [...statementLines, ...mistakes] });
 	});

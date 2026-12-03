@@ -1,12 +1,8 @@
+import './booksJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import { databaseStepStanding, standDatabaseStepsDown } from './booksLedgerCalls.fixture';
 import { heldInvoice, holdDraftInvoice, invoiceId, journalsOfKind, runOnTheLedger as run, salesId } from './booksInvoicePostingWorld.fixture';
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 const fetchFailed = { message: 'TypeError: fetch failed' };
 const readFirst = 'read it before asking again, so nothing is posted twice.';

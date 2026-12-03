@@ -1,27 +1,23 @@
+import './booksYourBusinessTodayStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { clearLedgerTables, ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import { heldBankLines, runOnTheBankLines as run } from './booksBankLineDatabase.fixture';
 import { seventyEightLineStatement, withoutBalances } from './booksBankStatement.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const bankId = '00000000-0000-4000-8000-000000001200';
 const coffee = { date: '2026-11-05', counterparty: 'COSTA COFFEE', kind: 'CONTACTLESS', amount: -3.45 };
 
 describe('bringing a bank statement into the books', () => {
 	beforeEach(() => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		clearLedgerTables();
 		ledgerTables.books_ledger_accounts = [{ id: bankId, code: '1200', name: 'Bank', account_type: 'asset', is_system: true, is_archived: false }];
 	});
 
 	it('keeps nothing and reads nothing for an organisation without Books', async () => {
-		standing.switchedOn = [];
+		booksStanding.switchedOn = [];
 		expect(await run('import_bank_lines', { applyRules: false, lines: [coffee] })).toBe(moduleNotSwitchedOn('books'));
 		expect(await run('list_bank_lines', {})).toBe(moduleNotSwitchedOn('books'));
 		expect(ledgerWrites).toEqual([]);

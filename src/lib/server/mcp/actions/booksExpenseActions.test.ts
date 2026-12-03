@@ -1,26 +1,22 @@
+import './booksJewelStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import { accountIdOfCode, journalsOfKind, postedLines, runOnTheLedger as run, writesTo } from './booksInvoicePostingWorld.fixture';
 import { holdChartForCosts, prepaymentsId, projectsId, salesId, softwareId } from './booksExpenseWorld.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const adobe = { expenseDate: '2026-11-05', supplier: 'Adobe', description: 'Creative Cloud', amount: 84.99, expenseAccountId: softwareId };
 const costNames = ['record_expense', 'pay_expense', 'delete_expense', 'list_expenses'];
 
 describe('recording a supplier cost', () => {
 	beforeEach(() => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		holdChartForCosts();
 	});
 
 	it('changes nothing and reads nothing for an organisation without Books', async () => {
-		standing.switchedOn = [];
+		booksStanding.switchedOn = [];
 		for (const name of costNames) expect(await run(name, { ...adobe, paidOn: '2026-11-20' })).toBe(moduleNotSwitchedOn('books'));
 		expect(ledgerWrites).toEqual([]);
 	});
