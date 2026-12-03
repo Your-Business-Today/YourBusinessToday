@@ -26,7 +26,7 @@
 	{/snippet}
 	<div class="flex flex-col gap-4">
 		{#each serviceEnding.confirmations as confirmation (confirmation.id)}
-			<ServiceEndConfirmationCard {confirmation} />
+			<ServiceEndConfirmationCard {confirmation} steps={serviceEnding.steps} />
 		{/each}
 	</div>
 </DashboardPanel>
