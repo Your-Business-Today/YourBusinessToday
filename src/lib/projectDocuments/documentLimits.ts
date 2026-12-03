@@ -13,7 +13,8 @@ export const DocumentLimits = {
 	highestVersion: 9999,
 	longestQuestion: 2000,
 	longestAnswer: 10000,
-	mostDocumentsListed: 200
+	mostDocumentsListed: 200,
+	mostReachableDocumentsListed: 1000
 } as const;
 
 /** The type a document written in Markdown is kept and downloaded as. */
