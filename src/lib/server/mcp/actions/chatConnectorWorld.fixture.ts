@@ -20,6 +20,8 @@ export const general = room('00000000-0000-4000-8000-000000000001', 'General', {
 export const finance = room('00000000-0000-4000-8000-000000000002', 'Finance');
 export const oldRoom = room('00000000-0000-4000-8000-000000000003', 'Old', { isArchived: true });
 export const jewelRooms = [general, finance, oldRoom];
+/** The modules the organisation has switched on, set by each test. */
+export const chatModules = { switchedOn: [] as string[] };
 export const messageId = '00000000-0000-4000-8000-0000000000b1';
 
 /** What the actions wrote and called through the caller's database, kept for each test to read. */
