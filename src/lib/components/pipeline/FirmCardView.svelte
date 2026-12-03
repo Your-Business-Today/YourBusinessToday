@@ -2,12 +2,18 @@
 	import CardContext from './CardContext.svelte';
 	import CardEmail from './CardEmail.svelte';
 	import CardFindings from './CardFindings.svelte';
+	import CardHistory from './CardHistory.svelte';
 	import CardPeople from './CardPeople.svelte';
-	import { pipelineStageLabels } from '$lib/data/pipeline/pipelineStages';
+	import ReplyForm from './ReplyForm.svelte';
+	import { pipelineStageLabels, pipelineStages } from '$lib/data/pipeline/pipelineStages';
 	import type { FirmCard } from '$lib/data/pipeline/firmCard';
 	import type { Snippet } from 'svelte';
 
 	let { card, footer }: { card: FirmCard; footer?: Snippet } = $props();
+
+	const history = $derived(card.history);
+	const hasHistory = $derived(history.length > 0);
+	const awaitingReply = $derived(card.stage === pipelineStages.sent ? card.approach : null);
 </script>
 
 <div class="flex flex-col bg-night">
@@ -23,6 +29,14 @@
 		<CardPeople people={card.people} />
 		<CardContext companyNumber={card.companyNumber} context={card.context} />
 	</div>
+	{#if hasHistory}
+		<div class="grid grid-cols-1 divide-y divide-hairline border-t border-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
+			<CardHistory {history} leadHref={card.leadHref} meetingHref={card.meetingHref} />
+			{#if awaitingReply !== null}
+				<ReplyForm companyNumber={card.companyNumber} toEmail={awaitingReply.toEmail} />
+			{/if}
+		</div>
+	{/if}
 	{#if footer}
 		<div class="flex flex-wrap items-center justify-between gap-3 border-t border-hairline px-6 py-4">
 			{@render footer()}

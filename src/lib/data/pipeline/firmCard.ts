@@ -1,3 +1,4 @@
+import type { HistoryStep } from './firmHistory';
 import type { ContextItem } from '../prospectContext/contextItem';
 import type { PickedFirmDirector } from '../pickedProspects/pickedFirmDirector';
 import type { PipelineStage } from './pipelineStages';
@@ -16,6 +17,9 @@ export type FirmCard = {
 	people: PickedFirmDirector[];
 	context: ContextItem[];
 	hasContextSinceEmail: boolean;
+	history: HistoryStep[];
+	leadHref: string | null;
+	meetingHref: string | null;
 	route: RouteShown | null;
 	approach: ProspectApproach | null;
 };

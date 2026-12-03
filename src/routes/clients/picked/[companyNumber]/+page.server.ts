@@ -5,6 +5,7 @@ import { holdDirectorFormActions } from '$lib/server/pickedProspects/holdDirecto
 import { loadPickedFirm } from '$lib/server/pickedProspects/loadPickedFirm';
 import { pickedProspectFormActions } from '$lib/server/pickedProspects/pickedProspectFormActions';
 import { readPickedProspect } from '$lib/server/pickedProspects/readPickedProspects';
+import { replyFormActions } from '$lib/server/preOnboarding/replyFormActions';
 import { requireStaff } from '$lib/server/auth/requireStaff';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -18,4 +19,4 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	return loadPickedFirm(locals.supabase, prospect);
 };
 
-export const actions: Actions = { ...approachFormActions, ...contextFormActions, ...pickedProspectFormActions, ...holdDirectorFormActions };
+export const actions: Actions = { ...approachFormActions, ...contextFormActions, ...replyFormActions, ...pickedProspectFormActions, ...holdDirectorFormActions };
