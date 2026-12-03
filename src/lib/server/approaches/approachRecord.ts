@@ -1,5 +1,6 @@
 import type { ApproachBatch, ApproachSending, ProspectApproach } from '$lib/data/approaches/approach';
 import type { ApproachState, BatchOutcome } from '$lib/data/approaches/approachRules';
+import type { ParagraphFinding } from '$lib/data/prospectResearch/researchTopics';
 
 export const approachTables = {
 	batches: 'approach_batches',
@@ -9,7 +10,7 @@ export const approachTables = {
 	suppressed: 'suppressed_companies'
 } as const;
 
-export const approachColumns = 'id, batch_id, company_number, to_email, subject, body, state, drafted_at, drafted_by, sent_at, opted_out_at, opt_out_token, redraft_asked_at, redraft_note';
+export const approachColumns = 'id, batch_id, company_number, to_email, subject, body, state, drafted_at, drafted_by, sent_at, opted_out_at, opt_out_token, redraft_asked_at, redraft_note, paragraph_findings';
 
 export const batchColumns = 'id, opened_at, outcome, reviewed_at, is_sent_automatically';
 
@@ -30,6 +31,7 @@ export function parseApproachRow(row: Record<string, unknown>): ProspectApproach
 		optOutToken: row.opt_out_token as string,
 		redraftAskedAt: (row.redraft_asked_at ?? null) as string | null,
 		redraftNote: (row.redraft_note ?? null) as string | null,
+		paragraphFindings: (row.paragraph_findings ?? null) as ParagraphFinding[] | null,
 		firmName: ''
 	};
 }

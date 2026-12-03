@@ -19,7 +19,8 @@ function approachTo(companyNumber: string, id: string, state: ProspectApproach['
 		optedOutAt: null,
 		optOutToken: 'token',
 		redraftAskedAt: null,
-		redraftNote: null
+		redraftNote: null,
+		paragraphFindings: null
 	};
 }
 

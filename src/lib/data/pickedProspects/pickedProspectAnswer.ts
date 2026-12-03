@@ -2,6 +2,7 @@ import { describeEmailFinding, pickedReason, type PickedProspect } from './picke
 import { prospectPicking } from './pickedProspectRules';
 import { pickedListings, type PickedListing } from './pickedListing';
 import { formatPounds } from '../filedFigures';
+import { researchProgress } from '../prospectResearch/prospectFinding';
 
 /** The band every firm on the list was picked by, as a Claude and the page both say it. */
 export const pickingBand = `active limited companies in any trade with at least ${formatPounds(prospectPicking.leastCash)} cash at bank and ${prospectPicking.fewestEmployees} to ${prospectPicking.mostEmployees} staff on their latest accounts`;
@@ -17,14 +18,19 @@ export function describePickedProspect(prospect: PickedProspect): string {
 	const name = prospect.name === '' ? 'Name not on the register' : prospect.name;
 	const address = prospect.registeredAddress === '' ? '' : `, registered at ${prospect.registeredAddress}`;
 	const client = prospect.clientId === null ? '' : ` Already on the clients register as client ${prospect.clientId}.`;
-	return `- ${name} (${prospect.companyNumber})${address}. ${pickedReason(prospect)}${client} Email: ${describeEmailFinding(prospect)}.`;
+	const research = `Research: ${researchProgress(prospect.findingCount)}.`;
+	return `- ${name} (${prospect.companyNumber})${address}. ${pickedReason(prospect)}${client} Email: ${describeEmailFinding(prospect)}. ${research}`;
 }
 
-export const nothingReadyToApproach = 'No picked firm is waiting for an approach: each has been drafted for already, has no email yet, or asked to be left alone.';
+export const nothingReadyToApproach =
+	'No picked firm is waiting for an approach: each has been drafted for already, is still being researched, has no email yet, or asked to be left alone.';
+
+export const nothingNeedingResearch = 'Every picked firm not yet sent an approach has all five findings kept.';
 
 const nothingListed: Record<PickedListing, string> = {
 	[pickedListings.all]: nothingPicked,
 	[pickedListings.needingEmail]: nothingNeedingEmail,
+	[pickedListings.needingResearch]: nothingNeedingResearch,
 	[pickedListings.readyToApproach]: nothingReadyToApproach
 };
 

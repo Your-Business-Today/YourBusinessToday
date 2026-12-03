@@ -9,7 +9,7 @@ export type EmailFinding = { email: string; emailSourceUrl: string; emailSearche
 
 /**
  * A firm YBT picked by itself, as the list shows it: the register's name and address, the client it already is, if
- * any, and whether it is waiting for an approach to be drafted.
+ * any, whether it is waiting for an approach to be drafted, and how many of its five research findings are kept.
  */
 export type PickedProspect = PickedFigures &
 	EmailFinding & {
@@ -19,6 +19,7 @@ export type PickedProspect = PickedFigures &
 		pickedAt: string;
 		clientId: string | null;
 		isReadyToApproach: boolean;
+		findingCount: number;
 	};
 
 /** Why the firm was picked, in one sentence: "£250k cash at bank and 22 staff on its accounts to 31 Mar 2026." */

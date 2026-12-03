@@ -53,6 +53,15 @@ export function readOptionalFlag(input: Record<string, unknown>, field: string):
 	return null;
 }
 
+/** A list of words that may be left out, read as empty; null when what was sent is not a list of words. */
+export function readTextList(input: Record<string, unknown>, field: string): string[] | null {
+	const answer = input[field];
+	if (answer === undefined) return [];
+	const isListOfWords = Array.isArray(answer) && answer.every((item) => typeof item === 'string');
+	if (!isListOfWords) return null;
+	return answer.map((item: string) => item.trim());
+}
+
 export function objectSchema(
 	properties: Record<string, unknown>,
 	required: string[] = []

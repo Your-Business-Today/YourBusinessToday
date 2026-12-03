@@ -1,19 +1,36 @@
 import { approachLimits } from '$lib/data/approaches/approachRules';
 import { normaliseCompanyNumber, validateCompanyNumber } from '$lib/data/prospectRules';
+import { readParagraphFindings } from '$lib/data/approaches/paragraphFindings';
+import type { ParagraphFinding } from '$lib/data/prospectResearch/researchTopics';
 
-/** What a Claude sends to draft an approach, before the firm's address is read from the picked list. */
-export type ApproachWording = { companyNumber: string; subject: string; body: string };
+/** The words of an email and the finding each of its paragraphs used. */
+export type ApproachText = { subject: string; body: string; paragraphFindings: ParagraphFinding[] };
+
+/** What a Claude or a staff member sends to draft an approach, before the firm's address is read from the picked list. */
+export type ApproachWording = ApproachText & { companyNumber: string };
+
+/** The email's fields as they arrive from the form or the connector, nothing checked yet. */
+export type ApproachTextFields = { subject: string; body: string; paragraphFindings: string[] };
 
 /** The wording as sent, the company number in its register form; or the refusal naming the field and its limit. */
-export function readApproachWording(companyNumber: string, subject: string, body: string): ApproachWording | string {
+export function readApproachWording(companyNumber: string, fields: ApproachTextFields): ApproachWording | string {
 	const number = normaliseCompanyNumber(companyNumber);
 	const numberRefusal = validateCompanyNumber(number);
 	if (numberRefusal !== null) return numberRefusal;
-	const subjectRefusal = lengthRefusal('subject', subject, approachLimits.longestSubject);
+	const text = readApproachText(fields);
+	if (typeof text === 'string') return text;
+	return { companyNumber: number, ...text };
+}
+
+/** The subject, the body and the finding behind each paragraph, each within its limit; or the refusal. */
+export function readApproachText(fields: ApproachTextFields): ApproachText | string {
+	const subjectRefusal = lengthRefusal('subject', fields.subject, approachLimits.longestSubject);
 	if (subjectRefusal !== null) return subjectRefusal;
-	const bodyRefusal = lengthRefusal('body', body, approachLimits.longestBody);
+	const bodyRefusal = lengthRefusal('body', fields.body, approachLimits.longestBody);
 	if (bodyRefusal !== null) return bodyRefusal;
-	return { companyNumber: number, subject, body };
+	const paragraphFindings = readParagraphFindings(fields.body, fields.paragraphFindings);
+	if (typeof paragraphFindings === 'string') return paragraphFindings;
+	return { subject: fields.subject, body: fields.body, paragraphFindings };
 }
 
 export function lengthRefusal(field: string, value: string, longest: number): string | null {

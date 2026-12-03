@@ -10,8 +10,12 @@ import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
 const needingEmailField = { type: 'boolean', description: 'True for only the firms nobody has looked for an email for yet, the longest waiting first' };
-const readyToApproachField = { type: 'boolean', description: 'True for only the firms with an email that have never been drafted an approach and have not asked to be left alone, the longest waiting first' };
-const flagRefusal = 'needingEmail and readyToApproach are each true or false, or left out, and at most one is true. Nothing was read.';
+const needingResearchField = { type: 'boolean', description: 'True for only the firms not yet sent an approach whose five research findings are not all kept, a waiting draft to be redrafted from them, the longest waiting first' };
+const readyToApproachField = {
+	type: 'boolean',
+	description: 'True for only the firms with all five findings and an email that have never been drafted an approach and have not asked to be left alone, the longest waiting first'
+};
+const flagRefusal = 'needingEmail, needingResearch and readyToApproach are each true or false, or left out, and at most one is true. Nothing was read.';
 
 /** The firms YBT picks by itself, and the email a scheduled Claude finds for each on the firm's own pages. */
 export const pickedProspectActions: McpAction[] = [
@@ -20,13 +24,16 @@ export const pickedProspectActions: McpAction[] = [
 		area: 'clients',
 		audience: 'staff',
 		isWrite: false,
-		summary: `the firms YBT picked by itself to approach — ${pickingBand} — the newest first, each with why it was picked, whether it is a client already, and its email`,
+		summary: `the firms YBT picked by itself to approach — ${pickingBand} — the newest first, each with why it was picked, whether it is a client already, its email and how much of its research is kept`,
 		guidance:
-			'Run on a schedule with needingEmail true to find their emails: for each firm, find its own website from its name and ' +
-			'registered address, read its public pages (contact, about, the footer) and keep one business email address with the page ' +
-			'it was read on, with record_prospect_email. When its own pages give none, record that, with the page looked at. ' +
-			'Run it with readyToApproach true to draft approaches: draft_prospect_approach for each firm listed.',
-		inputSchema: objectSchema({ needingEmail: needingEmailField, readyToApproach: readyToApproachField }),
+			'The weekday run works in this order. First, with needingEmail true: for each firm, find its own website from its name ' +
+			'and registered address, read its public pages (contact, about, the footer) and keep one business email address with the ' +
+			'page it was read on, with record_prospect_email; when its own pages give none, record that, with the page looked at. ' +
+			'Second, with needingResearch true: for each firm, read_prospect_research says which of the five findings are missing, ' +
+			'and each is read from its own page and kept with save_prospect_finding. Research before any email: no draft is taken ' +
+			'until all five are kept. Third, with readyToApproach true: read_prospect_research again, then draft_prospect_approach ' +
+			'written from the findings for each firm listed.',
+		inputSchema: objectSchema({ needingEmail: needingEmailField, needingResearch: needingResearchField, readyToApproach: readyToApproachField }),
 		run: async (caller, input) => listPicked(caller, input)
 	},
 	{
@@ -58,14 +65,20 @@ async function listPicked(caller: McpCaller, input: Record<string, unknown>): Pr
 	return describePickedList(prospects, listing);
 }
 
-/** The listing the flags ask for, or null when either is not a yes or no, or both are yes. */
+const listingFlags: [string, PickedListing][] = [
+	['needingEmail', pickedListings.needingEmail],
+	['needingResearch', pickedListings.needingResearch],
+	['readyToApproach', pickedListings.readyToApproach]
+];
+
+/** The listing the flags ask for, or null when any is not a yes or no, or more than one is yes. */
 function readListing(input: Record<string, unknown>): PickedListing | null {
-	const isNeedingEmailOnly = readOptionalFlag(input, 'needingEmail');
-	const isReadyToApproachOnly = readOptionalFlag(input, 'readyToApproach');
-	const isEitherUnread = isNeedingEmailOnly === null || isReadyToApproachOnly === null;
-	if (isEitherUnread || (isNeedingEmailOnly && isReadyToApproachOnly)) return null;
-	if (isNeedingEmailOnly) return pickedListings.needingEmail;
-	return isReadyToApproachOnly ? pickedListings.readyToApproach : pickedListings.all;
+	const answers = listingFlags.map(([field, listing]) => ({ isAsked: readOptionalFlag(input, field), listing }));
+	const isAnyUnread = answers.some(({ isAsked }) => isAsked === null);
+	const asked = answers.filter(({ isAsked }) => isAsked === true);
+	if (isAnyUnread || asked.length > 1) return null;
+	const [only] = asked;
+	return only === undefined ? pickedListings.all : only.listing;
 }
 
 async function recordEmail(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
