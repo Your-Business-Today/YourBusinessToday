@@ -14,8 +14,12 @@ export async function readAzureClientCosts(supabase: SupabaseClient, organisatio
 	return splitAzureCostsByClient(rows, sources, currencyOf(rows));
 }
 
+const oneCurrency = 1;
+
 function currencyOf(rows: AzureCostRow[]): string {
 	const currencies = [...new Set(rows.map((row) => row.currency).filter((currency) => currency !== ''))];
-	if (currencies.length > 1) throw new BooksRefusal(`The subscriptions bill in more than one currency (${currencies.join(', ')}), so their costs cannot be added together.`);
+	const isBilledInSeveralCurrencies = currencies.length > oneCurrency;
+	const refusal = `The subscriptions bill in more than one currency (${currencies.join(', ')}), so their costs cannot be added together.`;
+	if (isBilledInSeveralCurrencies) throw new BooksRefusal(refusal);
 	return currencies[0] ?? '';
 }

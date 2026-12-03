@@ -17,7 +17,8 @@ export async function queryAzureMonthCosts(token: string, subscriptionId: string
 	for (let page = 0; address !== null && page < mostPages; page += 1) {
 		const answer = await postQuery(token, address, body, subscriptionId);
 		rows.push(...rowsOfAnswer(answer));
-		address = answer.properties?.nextLink ?? null;
+		const properties = answer.properties ?? {};
+		address = properties.nextLink ?? null;
 	}
 	return rows;
 }
@@ -43,5 +44,6 @@ async function postQuery(token: string, address: string, body: string, subscript
 	const response = await fetch(address, { method: 'POST', headers, body });
 	const answer = (await response.json()) as CostQueryAnswer;
 	if (response.ok) return answer;
-	throw new Error(`Azure refused the cost reading of subscription ${subscriptionId}: ${answer.error?.message ?? response.statusText}`);
+	const refusal = answer.error ?? {};
+	throw new Error(`Azure refused the cost reading of subscription ${subscriptionId}: ${refusal.message ?? response.statusText}`);
 }

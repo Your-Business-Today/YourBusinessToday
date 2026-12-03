@@ -36,9 +36,9 @@ async function runAzureClientCosts(supabase: SupabaseClient): Promise<WatchOutco
 /** One month of one organisation's bill; a refusal, such as a month the books have closed, is named and the run goes on. */
 async function recordMonth(supabase: SupabaseClient, share: AzureCostShare, month: MonthKey): Promise<{ text: string; isKept: boolean }> {
 	try {
-		const recorded = await recordAzureClientCosts(supabase, share, month);
-		const lineCount = recorded.costs.lines.length;
-		return { text: `${share.organisationId} ${month}: ${lineCount} client line(s) kept. ${recorded.notes.join(' ')}`.trim(), isKept: true };
+		const { costs, notes } = await recordAzureClientCosts(supabase, share, month);
+		const { lines } = costs;
+		return { text: `${share.organisationId} ${month}: ${lines.length} client line(s) kept. ${notes.join(' ')}`.trim(), isKept: true };
 	} catch (failure) {
 		return { text: `${share.organisationId} ${month}: not kept, ${messageOf(failure)}.`, isKept: false };
 	}

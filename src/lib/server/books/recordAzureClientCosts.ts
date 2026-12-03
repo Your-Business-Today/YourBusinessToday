@@ -45,8 +45,10 @@ async function bringMembersIn(supabase: SupabaseClient, share: AzureCostShare, m
 /** Adds the cost centre to the Azure shared cost from the month when it has never shared it; a note when it shares it but not that month. */
 async function bringMemberIn(supabase: SupabaseClient, share: AzureCostShare, month: MonthKey, members: CostShareMember[], costCentreId: string): Promise<string | null> {
 	const spells = members.filter((member) => member.costCentreId === costCentreId);
-	if (spells.some((spell) => isSharingIn(spell, month))) return null;
-	if (spells.length > 0) return `Cost centre ${costCentreId} does not share the Azure cost in ${month}, so its reading takes no part that month.`;
+	const isSharingThatMonth = spells.some((spell) => isSharingIn(spell, month));
+	if (isSharingThatMonth) return null;
+	const hasSharedItBefore = spells.length > 0;
+	if (hasSharedItBefore) return `Cost centre ${costCentreId} does not share the Azure cost in ${month}, so its reading takes no part that month.`;
 	await addCostCentreMember(supabase, share.organisationId, { costCentreId: share.costCentreId, memberCostCentreId: costCentreId, joinedMonth: month });
 	return null;
 }

@@ -21,7 +21,12 @@ describe('the month’s Azure cost split by client', () => {
 	});
 
 	it('keeps a resource group mapped to a client against it when the resources carry no tag', () => {
-		const groupSource: AzureCostSource = { matchKind: AzureCostMatchKinds.resourceGroup, matchValue: 'rg-jpms-prod', costCentreId: 'centre-bb', costCentreName: 'Jewel BB' };
+		const groupSource: AzureCostSource = {
+			matchKind: AzureCostMatchKinds.resourceGroup,
+			matchValue: 'rg-jpms-prod',
+			costCentreId: 'centre-bb',
+			costCentreName: 'Jewel BB'
+		};
 		const split = splitAzureCostsByClient([row(80, '', 'RG-JPMS-PROD'), row(3, '', 'rg-other')], [groupSource], pounds);
 		expect(split.lines.map((line) => [line.label, line.cost])).toEqual([
 			['Jewel BB', 80],
