@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CapturesSection from '$lib/components/captures/CapturesSection.svelte';
 	import ClientObservations from '$lib/components/clients/ClientObservations.svelte';
 	import CompanyJobAdverts from '$lib/components/clients/CompanyJobAdverts.svelte';
 	import ClientHeader from '$lib/components/clients/ClientHeader.svelte';
@@ -54,6 +55,8 @@
 	</section>
 
 	<ClientPeopleSection people={data.people} canImportOfficers={data.canImportOfficers} />
+
+	<CapturesSection captures={data.captures} />
 
 	<LeadConversationsSection conversations={data.conversations} people={data.people} staffMembers={data.staffMembers} viewerId={data.viewerId} />
 
