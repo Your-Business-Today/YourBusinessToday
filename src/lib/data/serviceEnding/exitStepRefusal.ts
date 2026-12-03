@@ -42,7 +42,8 @@ const detailNeeded: Record<ExitStepKind, string | null> = {
 };
 
 function deletionRefusal(dates: ServiceEndDates, ask: ExitStepAsk): string | null {
-	const isExportDelivered = takenStep(ask.steps, ask.confirmation.id, kinds.finalExport) !== null;
+	const { confirmation, steps } = ask;
+	const isExportDelivered = takenStep(steps, confirmation.id, kinds.finalExport) !== null;
 	if (!isExportDelivered) return 'The final export has not been recorded as delivered, so the data is not deleted yet.';
 	if (ask.today < dates.deletionOn) return `The client was told its data is deleted on ${dayInWords(dates.deletionOn)} and may ask us to keep it until then.`;
 	return null;

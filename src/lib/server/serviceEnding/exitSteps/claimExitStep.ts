@@ -35,8 +35,9 @@ export async function deliverExitStep(service: SupabaseClient, step: ExitStep): 
 }
 
 function sendStepEmail(step: ExitStepEmailed): Promise<EmailDelivery> {
-	const html = renderServiceEndEmail(step.email);
-	return sendTransactionalEmail({ to: step.recipientEmail, subject: step.email.subject, html, bcc: consultingMailbox, replyTo: consultingMailbox });
+	const email = step.email;
+	const html = renderServiceEndEmail(email);
+	return sendTransactionalEmail({ to: step.recipientEmail, subject: email.subject, html, bcc: consultingMailbox, replyTo: consultingMailbox });
 }
 
 async function releaseStep(service: SupabaseClient, step: ExitStep, reason: string): Promise<ExitStepTaking> {

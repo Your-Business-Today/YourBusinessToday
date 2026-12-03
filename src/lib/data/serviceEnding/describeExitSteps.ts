@@ -25,6 +25,13 @@ function describeOne(kind: ExitStepKind, dates: ServiceEndDates, taken: ExitStep
 	return `${due}, done ${dayInWords(taken.doneOn)}.${detail}`;
 }
 
+/** The step just taken as a person reads it: its day, the email it sent, if any, and what was recorded. */
+export function describeTakenStep(step: ExitStep): string {
+	const email = step.email;
+	const emailed = email === null ? '' : ` Emailed ${step.recipientEmail}, copied to consulting@: ${email.subject}.`;
+	return `Done on ${dayInWords(step.doneOn)}.${emailed} ${step.detail}`.trim();
+}
+
 /** A sentence for each step of each exit that has come due and is not done, for the daily run's note. */
 export function describeExitStepsDue(confirmations: ServiceEndConfirmation[], steps: ExitStep[], today: string): string[] {
 	return confirmations.flatMap((confirmation) => dueSentencesOf(confirmation, steps, today));

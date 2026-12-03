@@ -11,6 +11,7 @@
 	let { confirmationId, row }: { confirmationId: string; row: ExitStepRow } = $props();
 
 	const tracker = new FormTracker();
+	const taken = $derived(row.taken);
 	const detailPrompt = $derived(detailPrompts[row.kind] ?? '');
 </script>
 
@@ -19,10 +20,10 @@
 		<span>{row.label}</span>
 		<span class="text-chalk-muted">due {row.dueDay}</span>
 	</div>
-	{#if row.taken !== null}
-		<p class="text-chalk-subtle">Done {dayInWords(row.taken.doneOn)}. {row.taken.detail}</p>
-		{#if row.taken.email !== null && row.taken.recipientEmail !== null}
-			<ServiceEndEmailPreview email={row.taken.email} to={row.taken.recipientEmail} />
+	{#if taken !== null}
+		<p class="text-chalk-subtle">Done {dayInWords(taken.doneOn)}. {taken.detail}</p>
+		{#if taken.email !== null && taken.recipientEmail !== null}
+			<ServiceEndEmailPreview email={taken.email} to={taken.recipientEmail} />
 		{/if}
 	{:else}
 		<form method="POST" action="?/takeServiceEndStep" class="flex flex-wrap items-end gap-2" use:enhance={tracker.submit()}>

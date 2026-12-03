@@ -1,5 +1,5 @@
 import { validateRecordId } from '$lib/data/isUuid';
-import { describeExitSteps } from '$lib/data/serviceEnding/describeExitSteps';
+import { describeExitSteps, describeTakenStep } from '$lib/data/serviceEnding/describeExitSteps';
 import { exitStepOrder, isExitStepKind } from '$lib/data/serviceEnding/exitSteps';
 import type { ServiceEndConfirmation } from '$lib/data/serviceEnding/serviceEndConfirmation';
 import { ukClockAt } from '$lib/data/ukClock';
@@ -74,6 +74,5 @@ async function takeStep(caller: McpCaller, input: Record<string, unknown>): Prom
 	const order = { confirmationId, kind, detail: readText(input, 'detail'), takenBy: caller.accountId, today: ukClockAt(new Date()).date };
 	const taking = await takeExitStep(supabaseServiceClient(), order);
 	if (!taking.isTaken) return `Not done. ${taking.reason}`;
-	const emailed = taking.step.email === null ? '' : ` Emailed ${taking.step.recipientEmail}, copied to consulting@: ${taking.step.email.subject}.`;
-	return `Done on ${taking.step.doneOn}.${emailed} ${taking.step.detail}`.trim();
+	return describeTakenStep(taking.step);
 }

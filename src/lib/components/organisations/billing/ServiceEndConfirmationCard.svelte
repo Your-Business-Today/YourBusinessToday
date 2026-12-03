@@ -10,12 +10,14 @@
 	import ServiceEndExitSteps from './ServiceEndExitSteps.svelte';
 	import { serviceEndDateRows } from './serviceEndDateRows';
 	import { serviceEndStateBadges } from './serviceEndStateBadges';
+	import { recipientLineOf } from './recipientLine';
 
 	let { confirmation, steps }: { confirmation: ServiceEndConfirmation; steps: ExitStep[] } = $props();
 
 	const tracker = new FormTracker();
 	const badge = $derived(serviceEndStateBadges[confirmation.state]);
 	const isHeld = $derived(confirmation.state === serviceEndConfirmationStates.held);
+	const recipientLine = $derived(recipientLineOf(confirmation.recipient));
 	const isSent = $derived(confirmation.state === serviceEndConfirmationStates.sent);
 	const dateRows = $derived(confirmation.dates === null ? [] : serviceEndDateRows(confirmation.dates));
 </script>
@@ -35,8 +37,8 @@
 			{/each}
 		</dl>
 	{/if}
-	{#if confirmation.email !== null && confirmation.recipient !== null}
-		<ServiceEndEmailPreview email={confirmation.email} to={`${confirmation.recipient.name} <${confirmation.recipient.email}>`} />
+	{#if confirmation.email !== null && recipientLine !== null}
+		<ServiceEndEmailPreview email={confirmation.email} to={recipientLine} />
 	{/if}
 	{#if isSent}
 		<ServiceEndExitSteps {confirmation} {steps} />

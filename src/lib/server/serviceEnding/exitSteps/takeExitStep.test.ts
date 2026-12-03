@@ -14,16 +14,22 @@ vi.mock('./exitSteps', () => ({ readExitStepsOf: async () => [] }));
 
 const { takeExitStep } = await import('./takeExitStep');
 
+function rowWithId(id: string): Record<string, unknown> {
+	const rows = world.rows;
+	return rows.find((row) => row.id === id) ?? {};
+}
+
 function stepsService(): SupabaseClient {
 	const table = {
 		insert: (row: Record<string, unknown>) => {
-			const isTaken = world.rows.some((kept) => kept.kind === row.kind);
-			const kept = { id: `step-${world.rows.length + 1}`, sent_at: null, ...row };
-			if (!isTaken) world.rows.push(kept);
+			const rows = world.rows;
+			const isTaken = rows.some((kept) => kept.kind === row.kind);
+			const kept = { id: `step-${rows.length + 1}`, sent_at: null, ...row };
+			if (!isTaken) rows.push(kept);
 			const answer = isTaken ? { data: null, error: { code: '23505' } } : { data: kept, error: null };
 			return { select: () => ({ single: async () => answer }) };
 		},
-		update: (changes: Record<string, unknown>) => ({ eq: async (_column: string, id: string) => (Object.assign(world.rows.find((row) => row.id === id) ?? {}, changes), { error: null }) }),
+		update: (changes: Record<string, unknown>) => ({ eq: async (_column: string, id: string) => (Object.assign(rowWithId(id), changes), { error: null }) }),
 		delete: () => ({ eq: async (_column: string, id: string) => ((world.rows = world.rows.filter((row) => row.id !== id)), { error: null }) })
 	};
 	return { from: () => table } as unknown as SupabaseClient;
