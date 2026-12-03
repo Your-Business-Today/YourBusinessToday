@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { capturesTable } from './captureRecord';
-import { heldUploadsTable, type ArrivedUpload } from '$lib/server/heldUploads/heldUploadRecord';
+import { markHeldUploadFiled } from '$lib/server/heldUploads/markHeldUploadFiled';
+import type { ArrivedUpload } from '$lib/server/heldUploads/heldUploadRecord';
 import type { CaptureFiling } from '$lib/data/captureRules';
 
 /**
@@ -27,14 +28,5 @@ export async function fileHeldUploadAsCapture(
 		supplied_by: upload.heldFor
 	});
 	if (error) throw error;
-	await markFiled(supabase, upload.id);
-}
-
-async function markFiled(supabase: SupabaseClient, uploadId: string): Promise<void> {
-	const { error } = await supabase
-		.from(heldUploadsTable)
-		.update({ filed_at: new Date().toISOString() })
-		.eq('id', uploadId)
-		.is('filed_at', null);
-	if (error) throw error;
+	await markHeldUploadFiled(supabase, upload.id);
 }

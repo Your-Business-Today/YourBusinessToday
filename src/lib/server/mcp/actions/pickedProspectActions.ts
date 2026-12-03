@@ -30,9 +30,12 @@ export const pickedProspectActions: McpAction[] = [
 			'and registered address, read its public pages (contact, about, the footer) and keep one business email address with the ' +
 			'page it was read on, with record_prospect_email; when its own pages give none, record that, with the page looked at. ' +
 			'Second, with needingResearch true: for each firm, read_prospect_research says which of the five findings are missing, ' +
-			'and each is read from its own page and kept with save_prospect_finding. Research before any email: no draft is taken ' +
+			'and each is read from its own page and kept with save_prospect_finding; read_pipeline for the firm lists what was added ' +
+			'by hand not read yet, which is read first and marked with mark_prospect_context_read once filed, and each director not on ' +
+			'the People register is added with add_officer_as_person. Research before any email: no draft is taken ' +
 			'until all five are kept. Third, with readyToApproach true: read_prospect_research again, then draft_prospect_approach ' +
-			'written from the findings for each firm listed.',
+			'written from the findings for each firm listed. A firm at Researching whose email was written before the research, or ' +
+			'before something was added, is rewritten from the findings with redraft_prospect_approach.',
 		inputSchema: objectSchema({ needingEmail: needingEmailField, needingResearch: needingResearchField, readyToApproach: readyToApproachField }),
 		run: async (caller, input) => listPicked(caller, input)
 	},

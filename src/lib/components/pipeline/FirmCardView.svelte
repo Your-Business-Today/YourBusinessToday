@@ -1,6 +1,8 @@
 <script lang="ts">
+	import CardContext from './CardContext.svelte';
 	import CardEmail from './CardEmail.svelte';
 	import CardFindings from './CardFindings.svelte';
+	import CardPeople from './CardPeople.svelte';
 	import { pipelineStageLabels } from '$lib/data/pipeline/pipelineStages';
 	import type { FirmCard } from '$lib/data/pipeline/firmCard';
 	import type { Snippet } from 'svelte';
@@ -10,9 +12,16 @@
 
 <div class="flex flex-col bg-night">
 	<p class="px-6 pt-4 text-xs text-chalk-subtle">{pipelineStageLabels[card.stage]} · {card.line}</p>
+	{#if card.hasContextSinceEmail}
+		<p class="px-6 pt-1 text-xs text-caution">Something was added after this email was written, so it may not use it.</p>
+	{/if}
 	<div class="grid grid-cols-1 divide-y divide-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
 		<CardFindings {card} />
 		<CardEmail approach={card.approach} />
+	</div>
+	<div class="grid grid-cols-1 divide-y divide-hairline border-t border-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
+		<CardPeople people={card.people} />
+		<CardContext companyNumber={card.companyNumber} context={card.context} />
 	</div>
 	{#if footer}
 		<div class="flex flex-wrap items-center justify-between gap-3 border-t border-hairline px-6 py-4">

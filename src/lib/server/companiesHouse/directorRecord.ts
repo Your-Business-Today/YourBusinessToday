@@ -2,8 +2,8 @@ import { displayNameFromRegisterName } from './officerName';
 import { isDirectorRole } from './directorRole';
 import { officerIdFromAppointmentsLink } from './officerLinks';
 
-/** A current director as the officers list names them, with the month and year of birth held in memory only, to match a significant-control entry. */
-export type Director = { officerId: string; name: string; surname: string; forename: string; birthMonth: number; birthYear: number };
+/** A current director as the officers list names them, with their role and the day they were appointed, with the month and year of birth held in memory only, to match a significant-control entry. */
+export type Director = { officerId: string; name: string; role: string; appointedOn: string | null; surname: string; forename: string; birthMonth: number; birthYear: number };
 
 const surnameFirstSeparator = ', ';
 
@@ -29,6 +29,8 @@ function parseDirector(item: Record<string, unknown>): Director {
 	return {
 		officerId: officerIdFromAppointmentsLink(String(officerLinks.appointments ?? '')),
 		name: displayNameFromRegisterName(registerName),
+		role: String(item.officer_role ?? ''),
+		appointedOn: (item.appointed_on as string | undefined) ?? null,
 		surname: surname.trim().toLowerCase(),
 		forename: forename.toLowerCase(),
 		birthMonth: Number(birth.month ?? 0),
