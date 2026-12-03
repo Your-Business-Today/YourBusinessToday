@@ -1,4 +1,5 @@
 import { longestPickSeconds, pickMoreFormActions } from '$lib/server/pickedProspects/pickMoreFormAction';
+import { pickedProspectFormActions } from '$lib/server/pickedProspects/pickedProspectFormActions';
 import { mostPickedListed, readPickedProspects } from '$lib/server/pickedProspects/readPickedProspects';
 import { pickedListings } from '$lib/data/pickedProspects/pickedListing';
 import { requireStaff } from '$lib/server/auth/requireStaff';
@@ -12,4 +13,4 @@ export const load: PageServerLoad = async ({ locals }) => {
 	return { prospects };
 };
 
-export const actions: Actions = { ...pickMoreFormActions };
+export const actions: Actions = { ...pickMoreFormActions, ...pickedProspectFormActions };
