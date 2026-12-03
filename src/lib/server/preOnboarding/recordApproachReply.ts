@@ -3,13 +3,13 @@ import { approachTables } from '$lib/server/approaches/approachRecord';
 import { findClientByCompanyNumber } from '$lib/server/clients/findClientByNumber';
 import { invitationsTable } from './preOnboardingRecord';
 import { logLeadConversation } from '$lib/server/leadConversations/logLeadConversation';
+import { declinedReason } from '$lib/data/approaches/approachRules';
 import { replyInterest, type ReplyInterest } from '$lib/data/preOnboarding/preOnboardingRules';
 import { ukClockAt } from '$lib/data/ukClock';
 import type { ProspectApproach } from '$lib/data/approaches/approach';
 
 const uniqueViolation = '23505';
 const emailChannel = 'email';
-const declinedReason = 'Replied to an approach from Your Business Today that it did not want to hear more';
 
 /** A reply as a Claude read it: who sent it, whether they want to hear more, and what they said in a line. */
 export type ApproachReply = { fromEmail: string; interest: ReplyInterest; summary: string };

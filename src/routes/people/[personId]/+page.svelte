@@ -3,7 +3,6 @@
 	import AskClaudeToResearchPerson from '$lib/components/people/AskClaudeToResearchPerson.svelte';
 	import PersonProfileFacts from '$lib/components/people/profile/PersonProfileFacts.svelte';
 	import PersonNetworkData from '$lib/components/people/PersonNetworkData.svelte';
-	import NetworkSection from '$lib/components/network/NetworkSection.svelte';
 	import CapturesSection from '$lib/components/captures/CapturesSection.svelte';
 	import AskClaudeToDraftApproach from '$lib/components/people/AskClaudeToDraftApproach.svelte';
 	import DangerConfirmModal from '$lib/components/site/DangerConfirmModal.svelte';
@@ -13,7 +12,9 @@
 	import PersonEventLedger from '$lib/components/people/PersonEventLedger.svelte';
 	import PersonFieldsForm from '$lib/components/people/PersonFieldsForm.svelte';
 	import PersonHeader from '$lib/components/people/PersonHeader.svelte';
-	import PersonLinkList from '$lib/components/people/PersonLinkList.svelte';
+	import PersonAddAnything from '$lib/components/people/PersonAddAnything.svelte';
+	import PersonLinksSection from '$lib/components/people/PersonLinksSection.svelte';
+	import PersonNetwork from '$lib/components/people/PersonNetwork.svelte';
 	import PersonNoteTimeline from '$lib/components/people/PersonNoteTimeline.svelte';
 	import { suggestedGroupNameFor } from '$lib/data/personName';
 
@@ -43,12 +44,11 @@
 	/>
 	<FormErrorNote message={form?.message ?? null} />
 
+	<PersonAddAnything personId={person.id} />
+
 	<PersonProfileFacts facts={data.profileFacts} captures={data.captures} />
 
-	<section class="flex flex-col gap-4">
-		<h2 class="font-display text-xl">Links</h2>
-		<PersonLinkList personId={person.id} links={person.links} />
-	</section>
+	<PersonLinksSection personId={person.id} links={person.links} />
 
 	{#if data.pendingAppointments !== null}
 		<AppointmentImportForm appointments={data.pendingAppointments} {suggestedGroupName} />
@@ -60,7 +60,7 @@
 		canImport={person.officerId !== null && data.pendingAppointments === null}
 	/>
 
-	<NetworkSection connections={data.connections} subjectId={person.id} route={{ shown: data.route, subjectName: person.name }} />
+	<PersonNetwork personId={person.id} personName={person.name} connections={data.connections} route={data.route} />
 
 	<CapturesSection captures={data.captures} />
 

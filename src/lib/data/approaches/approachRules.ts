@@ -26,5 +26,11 @@ export const batchOutcomes = { approved: 'approved', rejected: 'rejected' } as c
 
 export type BatchOutcome = (typeof batchOutcomes)[keyof typeof batchOutcomes];
 
+/** Why a company is on suppressed_companies when it replied to an approach that it did not want to hear more. */
+export const declinedReason = 'Replied to an approach from Your Business Today that it did not want to hear more';
+
+/** Why a company is on suppressed_companies when someone skipped it on the Pipeline. */
+export const skippedReason = 'Skipped on the Pipeline';
+
 /** Why a company is on suppressed_companies when it was the firm itself that asked. */
 export const optedOutReason = 'Asked to stop approach emails from Your Business Today';

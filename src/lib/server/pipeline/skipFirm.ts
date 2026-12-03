@@ -1,12 +1,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachTables } from '$lib/server/approaches/approachRecord';
+import { skippedReason } from '$lib/data/approaches/approachRules';
 import { getPickedProspect } from '$lib/server/pickedProspects/pickedProspectWriter';
 import { noSuchPickedFirm } from '$lib/data/pickedProspects/pickedProspectAnswer';
 import { normaliseCompanyNumber, validateCompanyNumber } from '$lib/data/prospectRules';
 import { takeOutFirmDrafts } from '$lib/server/approaches/approachWriter';
-
-/** Why a firm is on suppressed_companies when someone skipped it on the Pipeline. */
-export const skippedReason = 'Skipped on the Pipeline';
 
 /** What a skip did: the firm it took off the list and how many unsent emails to it went with it. */
 export type Skipped = { companyNumber: string; draftsTakenOut: number };

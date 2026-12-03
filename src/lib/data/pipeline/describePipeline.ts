@@ -1,5 +1,7 @@
 import { describeCounts, pipelineSummary, type PipelineCounts } from './pipelineCounts';
 import { pipelineStageLabels } from './pipelineStages';
+import { describeContext, describePeople } from './describeFirmPeople';
+import { formatBritishDate } from '../britishDate';
 import { describeFindings } from '../prospectResearch/describeResearch';
 import { findingNumberOf } from './findingNumbers';
 import { paragraphsWithFindings } from '../approaches/paragraphFindings';
@@ -24,7 +26,16 @@ function countsLine(counts: PipelineCounts): string {
 export function describeFirmCardText(card: Omit<FirmCard, 'route'>): string {
 	const kept = card.research.flatMap(({ kept: finding }) => (finding === null ? [] : [finding])) as ProspectFinding[];
 	const stage = `${card.name} (${card.companyNumber}) is at ${pipelineStageLabels[card.stage]}: ${card.line}`;
-	return [stage, '', describeFindings(card.name, kept), '', describeEmail(card)].join('\n');
+	const staleness = card.hasContextSinceEmail ? ['Something was added after this email was written, so it may not use it.', ''] : [];
+	const about = [describeFindings(card.name, kept), describePeople(card.people), describeContext(card.context)].join('\n\n');
+	return [stage, '', about, '', ...staleness, describeEmail(card), ...describeHistory(card)].join('\n');
+}
+
+function describeHistory({ history, leadHref, meetingHref }: Omit<FirmCard, 'route'>): string[] {
+	if (history.length === 0) return [];
+	const steps = history.map((step) => `- ${formatBritishDate(step.at)}: ${step.said}`);
+	const links = [leadHref === null ? null : `The lead: ${leadHref}`, meetingHref === null ? null : `The meeting: ${meetingHref}`];
+	return ['', 'Since the email:', ...steps, ...links.filter((link): link is string => link !== null)];
 }
 
 function describeEmail(card: Omit<FirmCard, 'route'>): string {

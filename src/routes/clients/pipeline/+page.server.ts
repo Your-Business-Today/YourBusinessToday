@@ -1,8 +1,10 @@
 import { approachFormActions } from '$lib/server/approaches/approachFormActions';
+import { contextFormActions } from '$lib/server/prospectContext/contextFormActions';
 import { getProfileFlags } from '$lib/server/auth/getProfileFlags';
 import { loadPipelinePage } from '$lib/server/pipeline/loadPipelinePage';
 import { longestPickSeconds, pickMoreFormActions } from '$lib/server/pickedProspects/pickMoreFormAction';
 import { pickedProspectFormActions } from '$lib/server/pickedProspects/pickedProspectFormActions';
+import { replyFormActions } from '$lib/server/preOnboarding/replyFormActions';
 import { requireStaff } from '$lib/server/auth/requireStaff';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -15,4 +17,4 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	return { ...page, isAdmin: flags.isAdmin };
 };
 
-export const actions: Actions = { ...approachFormActions, ...pickMoreFormActions, ...pickedProspectFormActions };
+export const actions: Actions = { ...approachFormActions, ...contextFormActions, ...replyFormActions, ...pickMoreFormActions, ...pickedProspectFormActions };

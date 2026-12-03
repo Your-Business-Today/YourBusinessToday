@@ -3,14 +3,14 @@ import type { ConnectionHow } from '$lib/data/networkConnectionRules';
 /** One end of a kept connection, named: a person or an organisation, and the lead it is where it is one. */
 export type NamedEnd = { kind: 'person' | 'organisation'; id: string; name: string; clientId: string | null };
 
-/** A kept connection with both ends named, and the capture it was read from. */
+/** A kept connection with both ends named, and the capture it was read from, or none when a person added it by hand. */
 export type HeldConnection = {
 	id: string;
 	from: NamedEnd;
 	to: NamedEnd;
 	how: ConnectionHow;
 	since: string | null;
-	captureId: string;
+	captureId: string | null;
 };
 
 export const connectionColumns =
@@ -26,7 +26,7 @@ export function parseConnectionRecord(row: Record<string, unknown>): HeldConnect
 		to: namedEnd(row.to_person, row.to_organisation),
 		how: row.how as ConnectionHow,
 		since: (row.since as string | null) ?? null,
-		captureId: row.capture_id as string
+		captureId: (row.capture_id as string | null) ?? null
 	};
 }
 
