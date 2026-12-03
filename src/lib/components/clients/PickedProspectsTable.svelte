@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Badge from '$lib/components/site/Badge.svelte';
+	import PickedProspectActions from './PickedProspectActions.svelte';
 	import RecordsCell from '$lib/components/workspace/RecordsCell.svelte';
 	import RecordsTable from '$lib/components/workspace/RecordsTable.svelte';
 	import { emailStateLabels, emailStateOf, emailStates, pickedReason, type EmailState, type PickedProspect } from '$lib/data/pickedProspects/pickedProspect';
@@ -17,7 +18,8 @@
 		{ key: 'cash', label: 'Cash at bank', isFigure: true, sortValue: (prospect) => prospect.cash },
 		{ key: 'staff', label: 'Staff', isFigure: true, sortValue: (prospect) => prospect.averageEmployees },
 		{ key: 'email', label: 'Email' },
-		{ key: 'picked', label: 'Picked', sortValue: (prospect) => prospect.pickedAt }
+		{ key: 'picked', label: 'Picked', sortValue: (prospect) => prospect.pickedAt },
+		{ key: 'actions', label: 'Next' }
 	];
 
 	const emailTones: Record<EmailState, BadgeTone> = {
@@ -30,8 +32,9 @@
 <RecordsTable label="Firms picked by YBT" {columns} rows={prospects} keyOf={(prospect) => prospect.companyNumber} {emptyMessage}>
 	{#snippet cells(prospect)}
 		{@const emailState = emailStateOf(prospect)}
+		{@const firmName = prospect.name === '' ? prospect.companyNumber : prospect.name}
 		<RecordsCell>
-			{prospect.name === '' ? prospect.companyNumber : prospect.name}
+			{firmName}
 			{#if prospect.clientId !== null}
 				<a href={`/clients/${prospect.clientId}`} class="ml-2 text-xs text-go hover:underline">on the register</a>
 			{/if}
@@ -48,5 +51,6 @@
 			{/if}
 		</RecordsCell>
 		<RecordsCell>{formatBritishDate(prospect.pickedAt.slice(0, 10))}</RecordsCell>
+		<RecordsCell><PickedProspectActions {prospect} {firmName} /></RecordsCell>
 	{/snippet}
 </RecordsTable>

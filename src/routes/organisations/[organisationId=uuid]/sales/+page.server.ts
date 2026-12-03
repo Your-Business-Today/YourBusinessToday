@@ -1,6 +1,7 @@
 import { approachFormActions } from '$lib/server/approaches/approachFormActions';
 import { getProfileFlags } from '$lib/server/auth/getProfileFlags';
 import { longestPickSeconds, pickMoreFormActions } from '$lib/server/pickedProspects/pickMoreFormAction';
+import { pickedProspectFormActions } from '$lib/server/pickedProspects/pickedProspectFormActions';
 import { loadProspectingPage } from '$lib/server/prospecting/loadProspectingPage';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -14,4 +15,4 @@ export const load: PageServerLoad = async ({ locals }) => {
 	return { pipeline: await loadProspectingPage(locals.supabase), isAdmin: flags.isAdmin };
 };
 
-export const actions: Actions = { ...approachFormActions, ...pickMoreFormActions };
+export const actions: Actions = { ...approachFormActions, ...pickMoreFormActions, ...pickedProspectFormActions };
