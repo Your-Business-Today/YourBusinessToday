@@ -51,6 +51,8 @@ export class MemoryArchives {
 	}
 
 	recordArrivals(archive: LegacyArchive): number {
+		const isFinished = this.read(archive.id)!.completedAt !== null;
+		if (isFinished) throw new Error('That legacy archive is finished, and nothing adds to it');
 		const hasArrived = (piece: MemoryPiece) => this.bucket.get(piece.storagePath) === piece.byteCount;
 		const arrived = this.waitingOf(archive).filter(hasArrived);
 		for (const piece of arrived) piece.arrivedAt = now;

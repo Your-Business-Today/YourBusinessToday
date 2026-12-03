@@ -1,4 +1,4 @@
--- 0307: a project keeps a shut-down client system's whole export, read and never changed.
+-- 0309: a project keeps a shut-down client system's whole export, read and never changed.
 --
 -- When a client system is shut down (Jewel Bespoke Build first, James, 3 Dec
 -- 2026), the export every portal built on the template makes is kept in YBT:

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { LegacyArchiveLimits, administratorsOnlySqlFile, keptSqlFileNames } from '$lib/legacyArchives/legacyArchiveLimits';
 import { legacyArchiveBucket } from './legacyArchiveBucket';
 
-const migration = readFileSync('migrations/0307_legacy_archives.sql', 'utf8');
+const migration = readFileSync('migrations/0309_legacy_archives.sql', 'utf8');
 const statements = migration.replace(/--.*$/gm, '');
 const archiveTables = ['legacy_archives', 'legacy_archive_tables', 'legacy_archive_files', 'legacy_archive_sql_files'];
 const serverOnlyFunctions = ['writable_legacy_archive', 'lay_out_legacy_archive', 'record_legacy_archive_arrivals', 'complete_legacy_archive'];

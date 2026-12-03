@@ -8,7 +8,6 @@ const memory = vi.hoisted(() => ({ current: null as unknown as MemoryArchives })
 vi.mock('$lib/server/legacyArchives/legacyArchiveStoreFor', () => ({ legacyArchiveStoreFor: () => currentStore() }));
 vi.mock('$lib/server/projects/getProject', () => ({ getProject: async (_supabase: unknown, id: string) => ({ id, name: 'Harbour' }) }));
 
-
 function currentStore() {
 	const { current } = memory;
 	return current.store;
@@ -66,6 +65,7 @@ describe('taking a portal’s export into a project’s legacy archive', () => {
 		const again = await run('start_legacy_archive', exportNamed);
 		expect(again).toContain('begun before, so nothing new was added');
 		expect(await run('grant_legacy_archive_uploads', { archiveId })).toContain('Every piece has arrived');
+		expect(await run('record_legacy_archive_arrivals', { archiveId })).toContain('0 pieces recorded now');
 		const { archives, pieces } = memory.current;
 		expect(archives).toHaveLength(1);
 		expect(pieces).toHaveLength(8);

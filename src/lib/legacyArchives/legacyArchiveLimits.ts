@@ -1,6 +1,6 @@
 const gigabyte = 1024 * 1024 * 1024;
 
-/** The limits of a legacy archive's own columns and of its bucket (migration 0307), read by every door that writes one. */
+/** The limits of a legacy archive's own columns and of its bucket (migration 0309), read by every door that writes one. */
 export const LegacyArchiveLimits = {
 	longestSourceSystem: 120,
 	longestExportReference: 200,

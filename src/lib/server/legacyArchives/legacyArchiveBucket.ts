@@ -1,6 +1,6 @@
 import type { LegacyArchive } from './legacyArchiveRecord';
 
-/** The private bucket a project's legacy archives are kept in (migration 0307). */
+/** The private bucket a project's legacy archives are kept in (migration 0309). */
 export const legacyArchiveBucket = 'legacy-archives';
 
 const folders = { manifests: 'manifests', sending: 'sending' } as const;
