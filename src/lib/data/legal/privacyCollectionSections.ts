@@ -1,4 +1,5 @@
 import { companyDetails } from '$lib/data/companyDetails';
+import { kindsOfNetworkData } from '$lib/data/networkPrivacy';
 import type { LegalSection } from '$lib/data/legalDocument';
 
 export const privacyCollectionSections: LegalSection[] = [
@@ -15,6 +16,7 @@ export const privacyCollectionSections: LegalSection[] = [
 		listItems: [
 			'Account details — the email address we invited, a display name, and the password you set.',
 			'Client register records — the businesses we work with or hope to, the people named as contacts, their role and contact details, and the history of our dealings with them.',
+			kindsOfNetworkData,
 			'Enquiries — the name, email address, company, website and message sent through the contact page, which becomes a lead in that register.',
 			'The record of our work for your business — the projects, goals and tasks we run for it, the requests your people raise and the messages on each thread.',
 			'YBT Weekly — when you sign up for the newsletter, we keep your email address, when and where you signed up and the words you agreed to, and which issues we sent you. You can leave with the link at the foot of every issue, and we keep the date you left so we never write again.',

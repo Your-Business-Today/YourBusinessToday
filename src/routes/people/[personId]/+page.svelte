@@ -2,6 +2,7 @@
 	import AppointmentImportForm from '$lib/components/people/AppointmentImportForm.svelte';
 	import AskClaudeToResearchPerson from '$lib/components/people/AskClaudeToResearchPerson.svelte';
 	import PersonProfileFacts from '$lib/components/people/profile/PersonProfileFacts.svelte';
+	import PersonNetworkData from '$lib/components/people/PersonNetworkData.svelte';
 	import NetworkSection from '$lib/components/network/NetworkSection.svelte';
 	import CapturesSection from '$lib/components/captures/CapturesSection.svelte';
 	import AskClaudeToDraftApproach from '$lib/components/people/AskClaudeToDraftApproach.svelte';
@@ -72,6 +73,8 @@
 		<h2 class="font-display text-xl">History</h2>
 		<PersonEventLedger events={data.events} />
 	</section>
+
+	<PersonNetworkData person={{ id: person.id, name: person.name }} mark={data.neverApproach} />
 </div>
 
 <Modal title="Edit person" bind:isOpen={isEditModalOpen} maxWidthClass="max-w-2xl">
