@@ -14,6 +14,7 @@ const approach: ProspectApproach = {
 	body: 'Hello Brightwell,\n\nWe take quoting <off> your team.',
 	state: approachStates.drafted,
 	draftedAt: '2026-12-01T10:00:00Z',
+	draftedBy: null,
 	sentAt: null,
 	optedOutAt: null,
 	optOutToken: token
