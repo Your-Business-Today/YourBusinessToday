@@ -4,6 +4,7 @@ export type ProjectStatus =
 	| 'testing'
 	| 'maintenance'
 	| 'complete'
+	| 'closed'
 	| 'on_hold';
 
 export const projectStatusLabels: Record<ProjectStatus, string> = {
@@ -12,6 +13,7 @@ export const projectStatusLabels: Record<ProjectStatus, string> = {
 	testing: 'Testing',
 	maintenance: 'Maintenance',
 	complete: 'Complete',
+	closed: 'Closed',
 	on_hold: 'On hold'
 };
 
@@ -21,10 +23,21 @@ export const projectStatusOrder: ProjectStatus[] = [
 	'testing',
 	'maintenance',
 	'complete',
+	'closed',
 	'on_hold'
 ];
 
 export const onHoldProjectStatus: ProjectStatus = 'on_hold';
+
+/** A project whose system has been shut down and whose service has ended: kept on record, never worked or deployed. */
+export const closedProjectStatus: ProjectStatus = 'closed';
+
+/** The statuses whose open tasks no AI builds: put on hold for now, or closed for good. */
+export const unworkedProjectStatuses: readonly ProjectStatus[] = [onHoldProjectStatus, closedProjectStatus];
+
+export function isProjectClosed(project: { status: ProjectStatus }): boolean {
+	return project.status === closedProjectStatus;
+}
 
 const statusForNewProject: ProjectStatus = 'scoping';
 

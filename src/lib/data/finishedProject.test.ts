@@ -17,4 +17,8 @@ describe('isFinishedProject', () => {
 	it('is not finished while still building, however empty', () => {
 		expect(isFinishedProject({ status: 'building', openTaskCount: 0 })).toBe(false);
 	});
+
+	it('is finished when closed, even while it still holds open tasks', () => {
+		expect(isFinishedProject({ status: 'closed', openTaskCount: 4 })).toBe(true);
+	});
 });

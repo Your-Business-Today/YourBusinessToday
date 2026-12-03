@@ -7,6 +7,7 @@ import { raiseFailedRunTask } from './raiseFailedRunTask';
 import { recordMainRun } from './recordMainRun';
 import { branchRunTables } from './branchRunTables';
 import { isStagingBranch } from '$lib/data/stagingBranch';
+import { isProjectClosed } from '$lib/data/projectStatus';
 import type { Project } from '$lib/server/projects/projectRecord';
 
 export type FinishedRunOutcome =
@@ -18,7 +19,7 @@ type RecordedRun = { projectId: string; isNew: boolean; fixTaskId: string | null
 
 /**
  * A finished run on a project's default branch becomes its latest for that check. A failure on a task's merge is
- * told on that task; any other new failure raises a FIX. A run on staging is kept as staging's latest for its
+ * told on that task; any other new failure raises a FIX, unless the project is closed. A run on staging is kept as staging's latest for its
  * check, for the project header, and raises nothing: the work is not live yet.
  */
 export async function handleFinishedRun(
@@ -40,7 +41,8 @@ async function recordAndRaise(supabase: SupabaseClient, project: Project, run: F
 	const isNew = await recordMainRun(supabase, branchRunTables.main, project.id, run);
 	const isMergeFailure = await handleCommitCheck(supabase, project, run);
 	const isNewFailure = isNew && run.outcome === mainRunOutcomes.failed && !isMergeFailure;
-	const fixTaskId = isNewFailure ? await raiseFailedRunTask(supabase, project, run) : null;
+	const shouldRaiseFix = isNewFailure && !isProjectClosed(project);
+	const fixTaskId = shouldRaiseFix ? await raiseFailedRunTask(supabase, project, run) : null;
 	return { projectId: project.id, isNew, fixTaskId };
 }
 
