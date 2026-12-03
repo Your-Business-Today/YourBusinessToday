@@ -2,6 +2,11 @@ import { personNoteTitles } from '$lib/data/personNoteKind';
 import { describePersonInFull, noSuchPerson } from './describePerson';
 import { getCompaniesForPerson } from '$lib/server/people/getCompaniesForPerson';
 import { getPerson } from '$lib/server/people/getPerson';
+import { getProfileFacts } from '$lib/server/network/getProfileFacts';
+import { describeProfileFacts } from './describeProfileFacts';
+import { describePersonNetwork } from './networkActions';
+import { describeNeverApproach } from './describeNeverApproach';
+import { getNeverApproachMark } from '$lib/server/network/getNeverApproachMark';
 import { getPersonEventsForClients } from '$lib/server/people/getPersonEventsForClients';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { exampleLinkLabel, personResearchLimits } from '$lib/data/personResearchRules';
@@ -73,7 +78,10 @@ async function readPersonInFull(caller: McpCaller, personId: string): Promise<st
 	if (person === null) return noSuchPerson;
 	const companies = await getCompaniesForPerson(caller.supabase, person.id);
 	const events = await getPersonEventsForClients(caller.supabase, companies.map((company) => company.id));
-	return describePersonInFull(person, companies, events);
+	const facts = await getProfileFacts(caller.supabase, person.id);
+	const network = await describePersonNetwork(caller, person.id);
+	const mark = await getNeverApproachMark(caller.supabase, person.id);
+	return [describeNeverApproach(mark), describePersonInFull(person, companies, events), describeProfileFacts(facts), network].join('\n\n');
 }
 
 async function saveResearchOnPerson(caller: McpCaller, input: Record<string, unknown>): Promise<string> {

@@ -1,35 +1,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { newsletterConsentWording } from '$lib/data/newsletterSignUp';
+import { signedUpFromWebsite } from '$lib/data/newsletter/newsletterIssueRules';
 
-const signUpsTable = 'newsletter_sign_ups';
-const mostForwardedAtOnce = 50;
+export const signUpsTable = 'newsletter_sign_ups';
 
-/** Keeps the address, once: signing up again changes nothing. */
-export async function recordNewsletterSignUp(
-	supabase: SupabaseClient,
-	email: string
-): Promise<void> {
-	const { error } = await supabase
-		.from(signUpsTable)
-		.upsert({ email }, { onConflict: 'email', ignoreDuplicates: true });
-	if (error) throw error;
-}
-
-/** The addresses the newsletter has not taken yet, the earliest first. */
-export async function findWaitingSignUps(supabase: SupabaseClient): Promise<string[]> {
-	const { data, error } = await supabase
-		.from(signUpsTable)
-		.select('email')
-		.is('forwarded_to_newsletter_at', null)
-		.order('signed_up_at')
-		.limit(mostForwardedAtOnce);
-	if (error) throw error;
-	return data.map((signUp) => signUp.email);
-}
-
-export async function markSignUpForwarded(supabase: SupabaseClient, email: string): Promise<void> {
-	const { error } = await supabase
-		.from(signUpsTable)
-		.update({ forwarded_to_newsletter_at: new Date().toISOString() })
-		.eq('email', email);
+/** Keeps the address once, with the words it agreed to; someone who left and signs up again is back on the list. */
+export async function recordNewsletterSignUp(serviceSupabase: SupabaseClient, email: string): Promise<void> {
+	const signUp = { email, consent_wording: newsletterConsentWording, signed_up_from: signedUpFromWebsite, unsubscribed_at: null };
+	const { error } = await serviceSupabase.from(signUpsTable).upsert(signUp, { onConflict: 'email' });
 	if (error) throw error;
 }

@@ -59,6 +59,14 @@ export async function getReadyToApproach(supabase: SupabaseClient, companyNumber
 	return data === null ? null : parsePickedProspectRow(data);
 }
 
+/** Which of the firms named are waiting for an approach: an email kept, never drafted for, not asked to be left alone. */
+export async function readReadyToApproachNumbers(supabase: SupabaseClient, companyNumbers: string[]): Promise<Set<string>> {
+	if (companyNumbers.length === 0) return new Set();
+	const { data, error } = await supabase.from(readyToApproachView).select('company_number').in('company_number', companyNumbers);
+	if (error) throw error;
+	return new Set(data.map((row) => row.company_number as string));
+}
+
 export type EmailFindingSeed = { email: string; emailSourceUrl: string };
 
 /** Keeps what a Claude found on the firm's own pages: the address and its page, or no address and the page looked at. */

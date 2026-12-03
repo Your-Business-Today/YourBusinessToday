@@ -1,6 +1,10 @@
 <script lang="ts">
 	import AppointmentImportForm from '$lib/components/people/AppointmentImportForm.svelte';
 	import AskClaudeToResearchPerson from '$lib/components/people/AskClaudeToResearchPerson.svelte';
+	import PersonProfileFacts from '$lib/components/people/profile/PersonProfileFacts.svelte';
+	import PersonNetworkData from '$lib/components/people/PersonNetworkData.svelte';
+	import NetworkSection from '$lib/components/network/NetworkSection.svelte';
+	import CapturesSection from '$lib/components/captures/CapturesSection.svelte';
 	import AskClaudeToDraftApproach from '$lib/components/people/AskClaudeToDraftApproach.svelte';
 	import DangerConfirmModal from '$lib/components/site/DangerConfirmModal.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
@@ -39,6 +43,8 @@
 	/>
 	<FormErrorNote message={form?.message ?? null} />
 
+	<PersonProfileFacts facts={data.profileFacts} captures={data.captures} />
+
 	<section class="flex flex-col gap-4">
 		<h2 class="font-display text-xl">Links</h2>
 		<PersonLinkList personId={person.id} links={person.links} />
@@ -54,6 +60,10 @@
 		canImport={person.officerId !== null && data.pendingAppointments === null}
 	/>
 
+	<NetworkSection connections={data.connections} subjectId={person.id} />
+
+	<CapturesSection captures={data.captures} />
+
 	<section class="flex flex-col gap-4">
 		<h2 class="font-display text-xl">Notes</h2>
 		<PersonNoteTimeline personId={person.id} notes={person.notes} />
@@ -63,6 +73,8 @@
 		<h2 class="font-display text-xl">History</h2>
 		<PersonEventLedger events={data.events} />
 	</section>
+
+	<PersonNetworkData person={{ id: person.id, name: person.name }} mark={data.neverApproach} />
 </div>
 
 <Modal title="Edit person" bind:isOpen={isEditModalOpen} maxWidthClass="max-w-2xl">

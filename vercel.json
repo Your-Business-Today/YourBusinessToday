@@ -96,6 +96,10 @@
 			"schedule": "0 7 * * 0"
 		},
 		{
+			"path": "/api/watch/azure_client_costs",
+			"schedule": "15 5 * * *"
+		},
+		{
 			"path": "/api/watch/billing_schedules",
 			"schedule": "5 6 * * *"
 		},

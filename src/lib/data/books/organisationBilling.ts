@@ -1,3 +1,4 @@
+import type { BilledAzureCost } from './azure/azureCostAgainstFee';
 import type { InvoiceStatus } from './invoiceStatuses';
 import type { BillingScheduleSettings } from './billingSchedule';
 import type { InvoiceLineInput } from './invoiceLineRules';
@@ -30,6 +31,7 @@ export type OrganisationBilling = {
 	incomeAccounts: BillingChoice[];
 	costCentres: BillingChoice[];
 	today: string;
+	azureCost: BilledAzureCost | null;
 };
 
 /** How many schedules bill the organisation, for the Billing tab's count, or null where the tab is not shown. */

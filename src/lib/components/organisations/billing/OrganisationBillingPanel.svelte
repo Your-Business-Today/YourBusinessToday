@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BilledAzureCostSection from './BilledAzureCostSection.svelte';
 	import BilledInvoicesTable from './BilledInvoicesTable.svelte';
 	import BillingScheduleForm from './BillingScheduleForm.svelte';
 	import BillingScheduleSection from './BillingScheduleSection.svelte';
@@ -40,6 +41,9 @@
 	{:else}
 		<EmptyState message="Nothing is billed by itself yet. Set up billing to invoice this organisation again and again." />
 	{/each}
+	{#if billing.azureCost !== null}
+		<BilledAzureCostSection azureCost={billing.azureCost} />
+	{/if}
 	{#if serviceEnding !== null && hasServiceEndConfirmations(serviceEnding)}
 		<ServiceEndConfirmationsSection {serviceEnding} />
 	{/if}

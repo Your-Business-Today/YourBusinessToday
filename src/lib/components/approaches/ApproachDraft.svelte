@@ -1,8 +1,16 @@
 <script lang="ts">
+	import ApproachRerunForm from './ApproachRerunForm.svelte';
 	import Button from '$lib/components/site/Button.svelte';
+	import CopyTextButton from '$lib/components/site/CopyTextButton.svelte';
+	import { redraftPromptFor } from '$lib/data/approaches/redraftPrompt';
 	import type { ProspectApproach } from '$lib/data/approaches/approach';
 
 	let { approach }: { approach: ProspectApproach } = $props();
+
+	let isAskingForRedraft = $state(false);
+
+	const isWaitingForRedraft = $derived(approach.redraftAskedAt !== null);
+	const redraftPrompt = $derived(redraftPromptFor(approach));
 </script>
 
 <article class="flex flex-col gap-3 border-b border-hairline px-6 py-5 last:border-b-0">
@@ -11,11 +19,21 @@
 			<h3 class="font-display text-base font-semibold text-chalk">{approach.firmName}</h3>
 			<p class="text-xs text-chalk-subtle">{approach.companyNumber} · to {approach.toEmail}</p>
 		</div>
-		<form method="POST" action="?/remove">
-			<input type="hidden" name="approachId" value={approach.id} />
-			<Button type="submit" look="ghost" isDestructive>Take out</Button>
-		</form>
+		<div class="flex flex-wrap items-center gap-2">
+			<CopyTextButton text={redraftPrompt} label="Copy prompt" />
+			<Button look="ghost" onclick={() => (isAskingForRedraft = true)}>Rerun</Button>
+			<form method="POST" action="?/remove">
+				<input type="hidden" name="approachId" value={approach.id} />
+				<Button type="submit" look="ghost" isDestructive>Take out</Button>
+			</form>
+		</div>
 	</div>
+	{#if isAskingForRedraft}
+		<ApproachRerunForm approachId={approach.id} onclose={() => (isAskingForRedraft = false)} />
+	{/if}
+	{#if isWaitingForRedraft}
+		<p class="text-xs text-chalk/60">Waiting for a redraft{approach.redraftNote === null ? '' : `: ${approach.redraftNote}`}</p>
+	{/if}
 	<p class="font-display text-sm font-medium text-chalk">{approach.subject}</p>
 	<p class="text-sm whitespace-pre-line text-chalk/80">{approach.body}</p>
 </article>

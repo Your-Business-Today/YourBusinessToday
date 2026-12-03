@@ -24,6 +24,12 @@ export async function findConfirmationsWaiting(service: SupabaseClient): Promise
 	return readRows(await query.order('recorded_at', { ascending: true }));
 }
 
+/** Every confirmation sent to its client, across every organisation, the oldest first: the exits under way. */
+export async function findConfirmationsSent(service: SupabaseClient): Promise<ServiceEndConfirmation[]> {
+	const query = service.from(serviceEndTables.confirmations).select(confirmationColumns).eq('state', serviceEndConfirmationStates.sent);
+	return readRows(await query.order('recorded_at', { ascending: true }));
+}
+
 function readRows({ data, error }: { data: unknown; error: { code?: string; message?: string } | null }): ServiceEndConfirmation[] {
 	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;

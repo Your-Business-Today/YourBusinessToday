@@ -1,4 +1,5 @@
 <script lang="ts">
+	import AccountClosuresSection from './accountClosure/AccountClosuresSection.svelte';
 	import Button from '$lib/components/site/Button.svelte';
 	import DangerConfirmModal from '$lib/components/site/DangerConfirmModal.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
@@ -11,14 +12,17 @@
 	import type { Organisation } from '$lib/server/organisations/organisationRecord';
 	import type { OrganisationMember } from '$lib/server/organisations/organisationMemberRecord';
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
+	import type { AccountClosureConfirmation } from '$lib/data/accountClosure/accountClosureConfirmation';
 
 	let {
 		organisation,
 		members,
+		accountClosures = [],
 		canManage
 	}: {
 		organisation: Organisation;
 		members: OrganisationMember[];
+		accountClosures?: AccountClosureConfirmation[];
 		canManage: boolean;
 	} = $props();
 
@@ -60,6 +64,10 @@
 		{/snippet}
 	</RecordsTable>
 </DashboardPanel>
+
+{#if accountClosures.length > 0}
+	<AccountClosuresSection confirmations={accountClosures} />
+{/if}
 
 <Modal title={`Invite someone to ${organisation.name}`} bind:isOpen={isInviteModalOpen}>
 	<InviteMemberForm organisationName={organisation.name} onInvited={() => (isInviteModalOpen = false)} />

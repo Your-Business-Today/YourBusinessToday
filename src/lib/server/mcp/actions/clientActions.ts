@@ -4,6 +4,7 @@ import { clientDocumentActions } from './clientDocumentActions';
 import { contractPackActions } from './contractPackActions';
 import { contractPackSendingActions } from './contractPackSendingActions';
 import { serviceEndConfirmationActions } from './serviceEndConfirmationActions';
+import { serviceEndStepActions } from './serviceEndStepActions';
 import { contractPackCountersigningActions } from './contractPackCountersigningActions';
 import { companyResearchActions } from './companyResearchActions';
 import { emailOwnerActions } from './emailOwnerActions';
@@ -13,6 +14,11 @@ import { peopleRegisterActions } from './peopleRegisterActions';
 import { personApproachActions } from './personApproachActions';
 import { personLinkActions } from './personLinkActions';
 import { personResearchActions } from './personResearchActions';
+import { captureActions } from './captureActions';
+import { profileFactActions } from './profileFactActions';
+import { connectionActions } from './connectionActions';
+import { networkActions } from './networkActions';
+import { neverApproachActions } from './neverApproachActions';
 import { personUpdateActions } from './personUpdateActions';
 import { clientDetailActions } from './clientDetailActions';
 import { clientGroupActions } from './clientGroupActions';
@@ -34,6 +40,7 @@ import { leadFromEmailActions } from './leadFromEmailActions';
 import { officerActions } from './officerActions';
 import { officerAppointmentActions } from './officerAppointmentActions';
 import { salesLeaderboardActions } from './salesLeaderboardActions';
+import { newsletterActions } from './newsletterActions';
 import type { McpAction } from '../actionTypes';
 
 export const clientActions: McpAction[] = [
@@ -64,6 +71,11 @@ export const clientActions: McpAction[] = [
 	...officerActions,
 	...officerAppointmentActions,
 	...personResearchActions,
+	...captureActions,
+	...profileFactActions,
+	...connectionActions,
+	...networkActions,
+	...neverApproachActions,
 	...personApproachActions,
 	...clientProjectActions,
 	...clientRemovalActions,
@@ -71,6 +83,8 @@ export const clientActions: McpAction[] = [
 	...contractPackActions,
 	...contractPackSendingActions,
 	...serviceEndConfirmationActions,
+	...serviceEndStepActions,
 	...contractPackCountersigningActions,
-	...areaMapActions
+	...areaMapActions,
+	...newsletterActions
 ];

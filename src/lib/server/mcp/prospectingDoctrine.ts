@@ -46,5 +46,8 @@ export const prospectingDoctrine = [
 	'   pre-onboarding questions and a way to book a meeting by the daily run, with one reminder,',
 	'   and its answers and the time it chose sit on its lead; one that says no is never approached again.',
 	'   Business-contact data only, never LinkedIn, X, Facebook or Instagram, nothing behind a login:',
-	'   the server refuses those pages whatever the doctrine says.'
+	'   the server refuses those pages whatever the doctrine says. LinkedIn comes in only as a',
+	'   screenshot a staff member supplies: keep it on the person or lead with record_capture.',
+	'   A person who says no, or asks what we hold or for it to be deleted: export_person_network',
+	'   gives it all, and forget_person_network deletes it and marks them never to be approached.'
 ];
