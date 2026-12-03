@@ -1,6 +1,7 @@
 import { caseStudyPath } from '$lib/data/caseStudies';
 import { companyDetails } from '$lib/data/companyDetails';
-import { buildTimeline, whatWeDoLabel, whatWeDoPath } from '$lib/data/consultancyOffer';
+import { whatWeDoLabel, whatWeDoPath } from '$lib/data/consultancyOffer';
+import { heroHeadline } from '$lib/data/home/heroCopy';
 import { discoveryCallLabel, discoveryCallPath } from '$lib/data/discoveryCall';
 import { newsletterPath, newsletterSignUpLabel } from '$lib/data/newsletterSignUp';
 import { taxCalculatorLabel, taxCalculatorPath } from '$lib/data/taxCalculator/taxCalculatorPath';
@@ -9,7 +10,7 @@ import type { LinkPage } from './linkPage';
 export const ybtLinkPage: LinkPage = {
 	path: '/links',
 	title: companyDetails.tradingName,
-	introduction: `We build your business app or platform in ${buildTimeline}.`,
+	introduction: `${heroHeadline}.`,
 	links: [
 		{ label: discoveryCallLabel, address: discoveryCallPath, kind: 'website' },
 		{ label: whatWeDoLabel, address: whatWeDoPath, kind: 'website' },

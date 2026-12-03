@@ -3,7 +3,8 @@
 	import NewsletterFooterSignUp from '$lib/components/newsletter/NewsletterFooterSignUp.svelte';
 	import { caseStudyPath } from '$lib/data/caseStudies';
 	import { companyDetails } from '$lib/data/companyDetails';
-	import { buildTimeline, whatWeDoLabel, whatWeDoPath } from '$lib/data/consultancyOffer';
+	import { whatWeDoLabel, whatWeDoPath } from '$lib/data/consultancyOffer';
+	import { heroHeadline } from '$lib/data/home/heroCopy';
 	import { discoveryCallPath, discoveryCallShortLabel } from '$lib/data/discoveryCall';
 	import { newsletterName, newsletterPath } from '$lib/data/newsletterSignUp';
 	import { taxCalculatorLabel, taxCalculatorPath } from '$lib/data/taxCalculator/taxCalculatorPath';
@@ -16,7 +17,7 @@
 			<div class="flex items-center gap-3">
 				<BrandWordmark fontSize={18} />
 				<p class="text-sm text-chalk/60">
-					Your Business Today. We build your business app or platform in {buildTimeline}.
+					{companyDetails.tradingName}. {heroHeadline}.
 				</p>
 			</div>
 			<a
