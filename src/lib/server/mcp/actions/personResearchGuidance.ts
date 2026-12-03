@@ -4,7 +4,8 @@ import { exampleLinkLabel } from '$lib/data/personResearchRules';
 const publicBusinessPresenceOnly =
 	"Find the person's public business presence only: their companies' websites, press coverage, " +
 	'trade directories, awards, talks, projects and public bios. Read public pages only, nothing behind ' +
-	'a login, and never LinkedIn, X, Facebook or Instagram: the server refuses those pages. Never record ' +
+	'a login, and never LinkedIn, X, Facebook or Instagram: the server refuses those pages. LinkedIn ' +
+	'comes in only as a screenshot the staff member supplies, kept with record_capture. Never record ' +
 	'their private life, family, health or politics, or anything outside their business capacity, and ' +
 	'never guess. Use what the register holds (their companies, officer id and links) to tell them apart ' +
 	'from namesakes, and leave out any page you cannot be sure is about the same person.';

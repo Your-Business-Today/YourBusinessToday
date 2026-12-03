@@ -7,7 +7,8 @@ export const companyResearchGuidance =
 	'company itself owns: a directory, a review or listings site, a Companies House record or a ' +
 	'social profile is never its website, and is refused as one. Read public business pages only, ' +
 	'nothing behind a login, and never LinkedIn, X, Facebook or Instagram: the server refuses those ' +
-	'pages. Record only what the pages say or clearly imply, never a guessed fact, person or role; ' +
+	'pages. LinkedIn comes in only as a screenshot the staff member supplies, kept with ' +
+	'record_capture. Record only what the pages say or clearly imply, never a guessed fact, person or role; ' +
 	'name people only where a page names them in a business capacity, each with the page they are ' +
 	'named on. Give sourceUrl as the page the profile was read from. Show the staff member what you ' +
 	'found before you save it. Saving updates a client already listed (clientId) without blanking ' +
