@@ -7,5 +7,5 @@
 </script>
 
 <form method="POST" action="?/pickMore" use:enhance={tracker.submit()}>
-	<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Reading accounts and picking…">Pick more now</Button>
+	<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Reading Companies House accounts…">Pick more now</Button>
 </form>

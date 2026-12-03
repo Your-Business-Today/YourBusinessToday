@@ -1,13 +1,21 @@
 <script lang="ts">
 	import CaptureSourceLink from '$lib/components/people/profile/CaptureSourceLink.svelte';
+	import WarmestRouteSection from './WarmestRouteSection.svelte';
+	import type { RouteShown } from '$lib/data/routeDisplay';
 	import { connectionPhrase, endPage, otherEnd } from '$lib/data/connectionDisplay';
 	import type { HeldConnection } from '$lib/server/network/connectionRecord';
 
 	let {
 		connections,
 		subjectId,
-		captureNames = new Map()
-	}: { connections: HeldConnection[]; subjectId: string; captureNames?: Map<string, string> } = $props();
+		captureNames = new Map(),
+		route
+	}: {
+		connections: HeldConnection[];
+		subjectId: string;
+		captureNames?: Map<string, string>;
+		route?: { shown: RouteShown | null; subjectName: string };
+	} = $props();
 
 	const shown = $derived(connections.map((connection) => ({ connection, other: otherEnd(connection, subjectId) })));
 </script>
@@ -34,3 +42,7 @@
 		{/each}
 	</ul>
 </section>
+
+{#if route !== undefined}
+	<WarmestRouteSection route={route.shown} subjectName={route.subjectName} />
+{/if}

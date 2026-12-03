@@ -60,7 +60,7 @@
 		canImport={person.officerId !== null && data.pendingAppointments === null}
 	/>
 
-	<NetworkSection connections={data.connections} subjectId={person.id} />
+	<NetworkSection connections={data.connections} subjectId={person.id} route={{ shown: data.route, subjectName: person.name }} />
 
 	<CapturesSection captures={data.captures} />
 
