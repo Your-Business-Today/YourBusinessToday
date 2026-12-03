@@ -17,7 +17,8 @@ type Sending = { supabase: SupabaseClient; actorId: string; suppressed: Set<stri
 
 /**
  * Sends the batch's drafts, as many as today's cap still allows, from YBT's own address; a firm that asked to be left
- * alone is withheld. Each email that goes is logged on its lead. Drafts the cap held back stay drafts for the next day.
+ * alone is withheld. Each email that goes is logged on its lead in the name of whoever drafted it, or of the approver when
+ * nobody is recorded as its drafter. Drafts the cap held back stay drafts for the next day.
  */
 export async function sendApproachBatch(supabase: SupabaseClient, batchId: string, actorId: string): Promise<BatchSending> {
 	const drafts = (await readBatchApproaches(supabase, batchId)).filter((approach) => approach.state === approachStates.drafted);
@@ -43,7 +44,9 @@ async function sendOne(sending: Sending, draft: ProspectApproach): Promise<void>
 	await markApproach(supabase, draft.id, approachStates.sent);
 	tally.sent++;
 	const company = companies.get(draft.companyNumber);
-	if (company !== undefined) await recordApproachOnLead(supabase, draft, company, sending.actorId);
+	if (company === undefined) return;
+	const creditedTo = draft.draftedBy ?? sending.actorId;
+	await recordApproachOnLead(supabase, draft, company, creditedTo);
 }
 
 async function withhold(supabase: SupabaseClient, draft: ProspectApproach, tally: BatchSending): Promise<void> {

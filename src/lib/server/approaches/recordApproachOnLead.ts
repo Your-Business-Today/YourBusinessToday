@@ -14,7 +14,7 @@ export function approachSummary(approach: ProspectApproach): string {
 
 /**
  * Puts the firm on the clients register as a lead, or finds it there, and logs the approach on it as an email
- * conversation held by whoever approved the batch or switched automatic sending on.
+ * conversation held by the person it is credited to: whoever drafted it, whoever approved or switched on its sending.
  */
 export async function recordApproachOnLead(supabase: SupabaseClient, approach: ProspectApproach, company: RegisterCompany, actorId: string): Promise<void> {
 	const seed = { name: company.name, companyNumber: company.companyNumber, address: company.registeredAddress, postcode: company.postcode };
