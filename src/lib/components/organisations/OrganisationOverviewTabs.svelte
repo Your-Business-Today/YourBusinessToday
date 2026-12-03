@@ -14,10 +14,12 @@
 	import type { OrganisationModule } from '$lib/data/organisationModules';
 	import { billingScheduleCountOf, type OrganisationBilling } from '$lib/data/books/organisationBilling';
 	import type { OrganisationServiceEnding } from '$lib/data/serviceEnding/organisationServiceEnding';
+	import type { AccountClosureConfirmation } from '$lib/data/accountClosure/accountClosureConfirmation';
 
 	let {
 		organisation,
 		members,
+		accountClosures = [],
 		modules,
 		directors,
 		billing,
@@ -29,6 +31,7 @@
 	}: {
 		organisation: Organisation;
 		members: OrganisationMember[];
+		accountClosures?: AccountClosureConfirmation[];
 		modules: OrganisationModule[];
 		directors: BoardroomDirector[];
 		billing: OrganisationBilling | null;
@@ -60,7 +63,7 @@
 </nav>
 
 {#if shownTab === organisationOverviewTabs.people}
-	<OrganisationPeoplePanel {organisation} {members} {canManage} />
+	<OrganisationPeoplePanel {organisation} {members} {accountClosures} {canManage} />
 {:else if shownTab === organisationOverviewTabs.details}
 	<OrganisationDetailsPanel {organisation} {canManage} />
 {:else if shownTab === organisationOverviewTabs.modules}

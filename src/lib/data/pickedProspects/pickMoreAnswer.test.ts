@@ -14,7 +14,8 @@ const firm: PickedProspect = {
 	email: '',
 	emailSourceUrl: '',
 	emailSearchedAt: null,
-	clientId: null
+	clientId: null,
+	isReadyToApproach: false
 };
 
 function reportOf(changes: Partial<PickMoreReport>): PickMoreReport {

@@ -2,8 +2,9 @@ import { findOrganisationMember, getMembersOfOrganisation } from '$lib/server/or
 import { manageableOrganisation, notAnOrganisationManager } from '../organisationAccess';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { organisationIdField } from './organisationDetailsFields';
-import { removeOrganisationMember } from '$lib/server/organisations/removeOrganisationMember';
+import { takeMemberOff } from '$lib/server/accountClosure/takeMemberOff';
 import { setOrganisationManager } from '$lib/server/organisations/setOrganisationManager';
+import { emailSenders, sendsEmailFrom } from '../sendsEmail';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
@@ -32,7 +33,10 @@ export const organisationPeopleActions: McpAction[] = [
 		area: 'organisations',
 		audience: 'everyone',
 		isWrite: true,
-		summary: 'take someone off an organisation you manage — the projects it gave them go with it, at once',
+		summary: sendsEmailFrom(
+			emailSenders.yourBusinessToday,
+			'take someone off an organisation you manage — the projects it gave them go with it, at once, and its other managers are emailed the day their access ended'
+		),
 		inputSchema: objectSchema({ organisationId: organisationIdField, member: memberField }, ['organisationId', 'member']),
 		run: async (caller, input) => {
 			const organisation = await manageableOrganisation(caller, readText(input, 'organisationId'));
@@ -40,8 +44,7 @@ export const organisationPeopleActions: McpAction[] = [
 			const members = await getMembersOfOrganisation(caller.supabase, organisation.id);
 			const member = findOrganisationMember(members, readText(input, 'member'));
 			if (member === null) return nobodyOfThatName;
-			await removeOrganisationMember(caller.supabase, organisation.id, member.id);
-			return `${member.name} is no longer on ${organisation.name}.`;
+			return takeMemberOff(caller.supabase, { organisation, closed: member, membersBefore: members, closedBy: caller.accountId });
 		}
 	}
 ];
