@@ -16,7 +16,7 @@ export function readApproachWording(companyNumber: string, subject: string, body
 	return { companyNumber: number, subject, body };
 }
 
-function lengthRefusal(field: string, value: string, longest: number): string | null {
+export function lengthRefusal(field: string, value: string, longest: number): string | null {
 	const isEmpty = value === '';
 	if (isEmpty) return `${field} is needed: the email cannot go without one. Nothing was drafted.`;
 	const isTooLong = value.length > longest;
