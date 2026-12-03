@@ -19,6 +19,7 @@ import { booksCostShareLoanActions } from './booksCostShareLoanActions';
 import { booksCostShareRuleActions } from './booksCostShareRuleActions';
 import { booksCostShareSyncActions } from './booksCostShareSyncActions';
 import { booksCostShareUsageActions } from './booksCostShareUsageActions';
+import { booksAzureCostActions } from './booksAzureCostActions';
 import { booksCostShareWeightActions } from './booksCostShareWeightActions';
 import { booksCustomerActions } from './booksCustomerActions';
 import { booksInvoiceActions } from './booksInvoiceActions';
@@ -62,6 +63,7 @@ export const booksActions: McpAction[] = [
 	...booksCostShareRuleActions,
 	...booksCostShareSyncActions,
 	...booksCostShareUsageActions,
+	...booksAzureCostActions,
 	...booksCostShareWeightActions,
 	...booksCustomerActions,
 	...booksInvoiceActions,

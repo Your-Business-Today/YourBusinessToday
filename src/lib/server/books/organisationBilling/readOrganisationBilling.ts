@@ -10,6 +10,7 @@ import { findBooksSettings } from '../booksSettings';
 import { findBilledCustomer, findBillerBooks, type BillerBooks } from '../billerBooks';
 import { findBilledOrganisationInvoices } from './billedOrganisationInvoices';
 import { findBillingChoices } from './billingChoices';
+import { readBilledAzureCost } from './billedAzureCost';
 
 /**
  * What the books of the organisation that bills this one bill it: its schedules and the invoices raised to it, with
@@ -35,7 +36,7 @@ async function readBillingInBooks(service: SupabaseClient, books: BillerBooks, o
 		findBillingChoices(service, books)
 	]);
 	const today = ukClockAt(new Date()).date;
-	if (customer === null) return { schedules: [], invoices: [], ...choices, today };
+	if (customer === null) return { schedules: [], invoices: [], ...choices, today, azureCost: null };
 	const invoicePrefix = settings?.invoicePrefix ?? invoiceSettingDefaults.invoicePrefix;
 	const paymentTermsDays = settings?.paymentTermsDays ?? invoiceSettingDefaults.paymentTermsDays;
 	const [schedules, invoices] = await Promise.all([
@@ -43,5 +44,6 @@ async function readBillingInBooks(service: SupabaseClient, books: BillerBooks, o
 		findBilledOrganisationInvoices(service, books, { id: customer.id, invoicePrefix })
 	]);
 	const billedSchedules: BilledSchedule[] = schedules.map((schedule) => ({ ...schedule, summary: summariseBillingSchedule(schedule, paymentTermsDays) }));
-	return { schedules: billedSchedules, invoices, ...choices, today };
+	const azureCost = await readBilledAzureCost(service, books, billedSchedules, today);
+	return { schedules: billedSchedules, invoices, ...choices, today, azureCost };
 }
