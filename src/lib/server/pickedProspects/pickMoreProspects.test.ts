@@ -46,7 +46,7 @@ describe('pickMoreProspects', () => {
 		expect(fake.pickerRuns).toBe(1);
 		expect(report.newlyPickedCount).toBe(3);
 		expect(fake.listedMost).toEqual([3]);
-		expect(report.screenRead?.territoryName).toBe('Surbiton');
+		expect(report.screenRead).toMatchObject({ territoryName: 'Surbiton' });
 	});
 
 	it('still picks from readings already kept when no screen waits, and lists nothing when nothing is new', async () => {
