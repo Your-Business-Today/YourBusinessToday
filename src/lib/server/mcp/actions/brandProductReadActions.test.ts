@@ -1,18 +1,12 @@
 import '$lib/server/testing/supabaseEnvironmentMocks';
+import './brandKitReadMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { adoptedDecision } from '$lib/brand/testing/decisionFixture';
 import { brandKitReadActions } from './brandKitReadActions';
 import { builtInTraits } from '$lib/brand/traits/traitCatalogue';
 import type { BrandKit } from '$lib/server/brandKits/loadBrandKit';
 import type { McpCaller } from '../resolveMcpCaller';
-
-const world = vi.hoisted(() => ({ switchedOn: [] as string[], kit: { catalogue: [], decisions: [] } as unknown }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, organisationId: string) =>
-		organisationId === 'jewel' ? { id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' } : null
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => world.switchedOn }));
-vi.mock('$lib/server/brandKits/loadBrandKit', () => ({ loadBrandKit: async () => world.kit }));
+import { brandKitWorld } from './brandKitWorld.fixture';
 
 const nigelOnTheProducts = {
 	accountId: 'nigel',
@@ -34,9 +28,9 @@ vi.mock('$lib/server/projects/getProject', () => ({
 
 describe('reading a product’s own brand kit', () => {
 	beforeEach(() => {
-		world.switchedOn = ['brand'];
+		brandKitWorld.switchedOn = ['brand'];
 		const decisions = [adoptedDecision('voice.tone', 'all', 'warm and plain')];
-		world.kit = { catalogue: builtInTraits, decisions } satisfies BrandKit;
+		brandKitWorld.kit = { catalogue: builtInTraits, decisions } satisfies BrandKit;
 	});
 
 	it('names the product as the brand, read over its organisation’s', async () => {
