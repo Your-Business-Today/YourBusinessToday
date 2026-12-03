@@ -1,19 +1,15 @@
+import './booksYourBusinessTodayStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
 import { heldInvoice, invoiceId, journalsOfKind, postedLines, runOnTheLedger } from './booksInvoicePostingWorld.fixture';
 import { bankId, heldLine, holdBooksWithAStatement, keyedJournalId, lineIds, loanId, match, softwareId } from './booksBankMatchWorld.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: ['books'] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const nigel = '00000000-0000-4000-8000-0000000a0001';
 
 describe('matching a bank line to what it was', () => {
 	beforeEach(async () => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		await holdBooksWithAStatement();
 	});
 

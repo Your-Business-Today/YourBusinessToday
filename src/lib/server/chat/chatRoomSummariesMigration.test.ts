@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { chatSummaryLimits } from '$lib/data/chat/chatSummaryRules';
 import { postedViaChannels } from '$lib/data/conversationTurn';
 import { chatSummariesTable, chatSummaryColumns } from './chatSummaryRecord';
+import { expectOnlyAdditions } from '$lib/server/testing/migrationExpectations';
 
 const migration = readFileSync('migrations/0276_chat_room_catch_up_summaries.sql', 'utf8');
 const statements = migration.replace(/^--.*$/gm, '');
@@ -27,9 +28,7 @@ describe('migration 0276, the catch-ups of a room, and the limits the site check
 	});
 
 	it('only adds: it drops no table or column, deletes or updates no row and gives up on a lock in seconds', () => {
-		expect(statements).not.toMatch(/\bdrop (table|column)\b/);
-		expect(statements).not.toMatch(/\bdelete from\b/);
-		expect(statements).not.toMatch(/\bupdate public\./);
+		expectOnlyAdditions(statements);
 		expect(statements).toContain("set local lock_timeout = '5s';");
 		expect(statements).toContain(`create table if not exists public.${chatSummariesTable}`);
 	});

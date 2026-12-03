@@ -4,6 +4,7 @@ import { chatDecisionLimits, chatDecisionStatuses } from '$lib/data/chat/chatDec
 import { postedViaChannels } from '$lib/data/conversationTurn';
 import { tablesKeptByOrganisation } from '$lib/server/organisationExport/tablesKeptByOrganisation';
 import { chatDecisionColumns, chatDecisionsTable } from './chatDecisionRecord';
+import { expectOnlyAdditions } from '$lib/server/testing/migrationExpectations';
 
 const migration = readFileSync('migrations/0277_chat_room_decisions.sql', 'utf8');
 const statements = migration.replace(/^--.*$/gm, '');
@@ -38,9 +39,7 @@ describe('migration 0277, the decisions raised in a room, and the limits the sit
 	});
 
 	it('only adds: it drops no table or column, deletes or updates no row and gives up on a lock in seconds', () => {
-		expect(statements).not.toMatch(/\bdrop (table|column)\b/);
-		expect(statements).not.toMatch(/\bdelete from\b/);
-		expect(statements).not.toMatch(/\bupdate public\./);
+		expectOnlyAdditions(statements);
 		expect(statements).toContain("set local lock_timeout = '5s';");
 		expect(statements).toContain(`create table if not exists public.${chatDecisionsTable}`);
 	});

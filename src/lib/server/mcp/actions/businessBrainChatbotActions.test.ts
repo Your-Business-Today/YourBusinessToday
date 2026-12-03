@@ -1,3 +1,4 @@
+import './jewelOrganisationMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { businessBrainChatbotActions } from './businessBrainChatbotActions';
 import { chatbotWouldReadNothing, noSuchChatbot } from './describeBusinessBrainChatbots';
@@ -6,21 +7,18 @@ import { notAnOrganisationManager } from '../organisationAccess';
 import * as standings from './businessBrainChatbotFixtures';
 import { aChatbot, chatbotId, siteTeam } from './businessBrainChatbotFixtures';
 import type { McpCaller } from '../resolveMcpCaller';
+import { jewelStanding } from './jewelStanding.fixture';
 
 
 const brain = vi.hoisted(() => ({
-	switchedOn: ['business_brain'] as string[],
 	chatbots: [] as unknown[],
 	isNameTaken: false,
 	makings: [] as unknown[][],
 	changes: [] as unknown[][]
 }));
 
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, organisationId: string) =>
-		organisationId === 'jewel' ? { id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' } : null
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => brain.switchedOn }));
+jewelStanding.switchedOn = ['business_brain'];
+
 vi.mock('$lib/server/businessBrain/readBusinessBrainChatbots', () => ({ readBusinessBrainChatbots: async () => brain.chatbots }));
 vi.mock('$lib/server/businessBrain/makeBusinessBrainChatbot', () => ({
 	hasChatbotNamed: async () => brain.isNameTaken,
@@ -40,7 +38,7 @@ const [makeAction, changeAction, listAction] = businessBrainChatbotActions;
 
 describe('a manager makes and changes a chatbot onto Your Business Brain', () => {
 	beforeEach(() => {
-		brain.switchedOn = ['business_brain'];
+		jewelStanding.switchedOn = ['business_brain'];
 		brain.chatbots = [];
 		brain.isNameTaken = false;
 		brain.makings = [];
@@ -49,7 +47,7 @@ describe('a manager makes and changes a chatbot onto Your Business Brain', () =>
 
 	it('asks the one module rule for every action', async () => {
 		expect(businessBrainChatbotActions.every(isGatedByModuleRule)).toBe(true);
-		brain.switchedOn = ['books'];
+		jewelStanding.switchedOn = ['books'];
 		expect(await makeAction.run(nigelManagingJewel, aChatbot)).toBe(moduleNotSwitchedOn('business_brain'));
 		expect(brain.makings).toEqual([]);
 	});

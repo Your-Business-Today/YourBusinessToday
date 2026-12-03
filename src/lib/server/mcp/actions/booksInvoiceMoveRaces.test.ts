@@ -1,12 +1,8 @@
+import './booksJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
 import { meanwhile, standDatabaseStepsDown } from './booksLedgerCalls.fixture';
 import { heldInvoice, holdDraftInvoice, invoiceId, journalsOfKind, runOnTheLedger as run, salesId } from './booksInvoicePostingWorld.fixture';
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 const pay = (amount: number) => run('record_invoice_payment', { invoiceId, paidOn: '2026-11-20', amount });
 const newLines = [{ description: 'Website build', quantity: 3, unitPrice: 500, incomeAccountId: salesId }];

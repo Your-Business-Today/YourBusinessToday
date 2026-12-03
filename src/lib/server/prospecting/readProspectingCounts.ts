@@ -39,6 +39,11 @@ export function readAwaitingReviewCount(supabase: SupabaseClient): Promise<numbe
 	return countOf(countApproaches(supabase).eq('state', approachStates.drafted));
 }
 
+/** How many approach emails have gone, the Outbox's count. */
+export function readSentCount(supabase: SupabaseClient): Promise<number> {
+	return countOf(countApproaches(supabase).eq('state', approachStates.sent));
+}
+
 /** The line of counts across the top of Prospecting, read in one go. */
 export async function readProspectingCounts(supabase: SupabaseClient): Promise<ProspectingCounts> {
 	const [pickedCount, emailsFoundCount, draftedCount, awaitingReviewCount, sentCount, repliedCount, bookedCount] = await Promise.all([
@@ -46,7 +51,7 @@ export async function readProspectingCounts(supabase: SupabaseClient): Promise<P
 		countOf(countPicked(supabase).neq('email', noEmail)),
 		countOf(countApproaches(supabase).neq('state', approachStates.removed)),
 		readAwaitingReviewCount(supabase),
-		countOf(countApproaches(supabase).eq('state', approachStates.sent)),
+		readSentCount(supabase),
 		countOf(countReplies(supabase)),
 		countOf(countReplies(supabase).not('meeting_at', 'is', null))
 	]);

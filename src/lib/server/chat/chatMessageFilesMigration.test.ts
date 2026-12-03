@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { chatFileLimits, chatFileRefusals, chatFileTypes } from '$lib/data/chat/chatFileRules';
 import { chatMessageLimits } from '$lib/data/chat/chatMessageRules';
 import { chatFilesBucket } from './chatFileBucket';
+import { expectOnlyAdditions } from '$lib/server/testing/migrationExpectations';
 
 const migration = readFileSync('migrations/0275_chat_message_files.sql', 'utf8');
 const statements = migration.replace(/^--.*$/gm, '');
@@ -48,9 +49,7 @@ describe('migration 0275, the photos and files a message carries, and the limits
 	});
 
 	it('only adds: it drops no table or column, deletes no row and gives up on a lock in seconds', () => {
-		expect(statements).not.toMatch(/\bdrop (table|column)\b/);
-		expect(statements).not.toMatch(/\bdelete from\b/);
-		expect(statements).not.toMatch(/\bupdate public\./);
+		expectOnlyAdditions(statements);
 		expect(statements).toContain("set local lock_timeout = '5s';");
 		expect(statements).toContain('create table if not exists public.chat_message_files');
 	});

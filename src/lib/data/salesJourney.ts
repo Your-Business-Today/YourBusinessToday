@@ -4,6 +4,7 @@ import { clientsLink, leadsLink, type NavigationLink } from '$lib/components/sit
 export type SalesJourneyCounts = {
 	pickedCount: number;
 	awaitingReviewCount: number;
+	sentCount: number;
 	openLeadCount: number;
 	clientCount: number;
 };
@@ -41,6 +42,14 @@ export const salesJourneySteps: SalesJourneyStep[] = [
 	},
 	{
 		number: 3,
+		href: '/clients/outbox',
+		label: 'Outbox',
+		purpose: 'Every approach email that has gone, who it went to, when, and whether the firm has replied.',
+		countName: 'sentCount',
+		waitingCountName: null
+	},
+	{
+		number: 4,
 		href: leadsLink.href,
 		label: leadsLink.label,
 		purpose: 'Everyone we hope to work for, until they sign.',
@@ -48,7 +57,7 @@ export const salesJourneySteps: SalesJourneyStep[] = [
 		waitingCountName: null
 	},
 	{
-		number: 4,
+		number: 5,
 		href: clientsLink.href,
 		label: clientsLink.label,
 		purpose: 'Everyone who has signed, and works with us now or has before.',

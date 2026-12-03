@@ -1,14 +1,10 @@
+import './booksJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import { databaseStepStanding, standDatabaseStepsDown } from './booksLedgerCalls.fixture';
 import { journalRefusal } from './booksStepJournal.fixture';
 import { journalsOfKind, runOnTheLedger as run } from './booksInvoicePostingWorld.fixture';
 import { holdChartForCosts, softwareId } from './booksExpenseWorld.fixture';
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 const auditFee = { monthKey: '2026-11', amount: 450, description: 'Audit fee', expenseAccountId: softwareId };
 const insurance = { firstMonthKey: '2026-11', monthCount: 3, totalAmount: 100, description: 'Insurance', expenseAccountId: softwareId };

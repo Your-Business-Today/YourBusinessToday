@@ -71,3 +71,14 @@ function holdPartnersChart(): void {
 	ledgerTables.books_settings = [{ organisation_id: loanOrganisationId, financial_year_start_month: 8 }];
 	ledgerTables.books_loan_accounts = [];
 }
+
+export const startUpLoan = {
+	title: 'Start Up Loan',
+	loanAmount: 20000,
+	repaidTo: 'Jeremy Ferendinos',
+	monthlyRepayment: 400.76,
+	firstRepaymentMonth: '2026-12',
+	repaymentMonths: 60
+};
+
+export const laptops = { purpose: 'Laptops', amount: 3000, expectedReturn: 'Two more builds a month' };

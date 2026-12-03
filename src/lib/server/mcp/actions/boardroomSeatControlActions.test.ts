@@ -1,3 +1,4 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { boardroomSeatControlActions } from './boardroomSeatControlActions';
 import { notADirector } from '../boardroomGate';
@@ -7,10 +8,6 @@ import type { McpCaller } from '../resolveMcpCaller';
 
 const heldId = '77777777-7777-4777-8777-777777777777';
 const ybt = { id: 'ybt', name: 'Your Business Today' };
-
-vi.mock('$env/static/public', () => ({ PUBLIC_SUPABASE_URL: 'https://files.example/', PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key' }));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 const { board, steering, changing, answering } = vi.hoisted(() => ({
 	board: { switchedOn: [] as string[], directors: [] as BoardroomDirector[] },

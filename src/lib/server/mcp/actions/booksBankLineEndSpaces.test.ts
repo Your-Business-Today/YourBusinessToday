@@ -1,12 +1,8 @@
+import './booksYourBusinessTodayStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { clearLedgerTables, ledgerTables } from './booksLedgerDatabase.fixture';
 import { heldBankLines, runOnTheBankLines as run } from './booksBankLineDatabase.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const bankId = '00000000-0000-4000-8000-000000001200';
 const annys = { date: '2026-10-24', counterparty: 'ANNYS', reference: 'ANNYS     ', kind: 'CARD PAYMENT', amount: -24.99 };
@@ -15,7 +11,7 @@ const coffee = { date: '2026-11-05', counterparty: 'COSTA COFFEE', kind: 'CONTAC
 
 describe('bringing the same statement in again, whatever its end spaces', () => {
 	beforeEach(() => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		clearLedgerTables();
 		ledgerTables.books_ledger_accounts = [{ id: bankId, code: '1200', name: 'Bank', account_type: 'asset', is_system: true, is_archived: false }];
 	});

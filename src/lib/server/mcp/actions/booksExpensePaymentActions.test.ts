@@ -1,19 +1,15 @@
+import './booksJewelStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
 import { accountIdOfCode, journalsOfKind, postedLines, runOnTheLedger as run } from './booksInvoicePostingWorld.fixture';
 import { heldExpense, holdUnpaidHosting, softwareId } from './booksExpenseWorld.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const adobe = { expenseDate: '2026-11-05', supplier: 'Adobe', description: 'Creative Cloud', amount: 84.99, expenseAccountId: softwareId };
 
 describe('paying, listing and deleting a supplier cost', () => {
 	beforeEach(() => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		holdUnpaidHosting();
 	});
 

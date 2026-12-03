@@ -1,4 +1,4 @@
-import type { ChatRoom } from '$lib/data/chat/chatRoomRules';
+import { room } from '$lib/data/chat/chatRoom.fixture';
 
 type WrittenRow = { table: string; row: Record<string, unknown> };
 type Called = { name: string; args: Record<string, unknown> };
@@ -6,20 +6,12 @@ type Called = { name: string; args: Record<string, unknown> };
 export const jewel = { id: '00000000-0000-4000-8000-00000000000a', name: 'Jewel' };
 export const elsewhereRoomId = '00000000-0000-4000-8000-0000000000ff';
 
-const room = (id: string, name: string, extra: Partial<ChatRoom> = {}): ChatRoom => ({
-	id,
-	name,
-	purpose: '',
-	parentRoomId: null,
-	isGeneral: false,
-	isArchived: false,
-	...extra
-});
-
 export const general = room('00000000-0000-4000-8000-000000000001', 'General', { isGeneral: true });
 export const finance = room('00000000-0000-4000-8000-000000000002', 'Finance');
 export const oldRoom = room('00000000-0000-4000-8000-000000000003', 'Old', { isArchived: true });
 export const jewelRooms = [general, finance, oldRoom];
+/** The modules the organisation has switched on, set by each test. */
+export const chatModules = { switchedOn: [] as string[] };
 export const messageId = '00000000-0000-4000-8000-0000000000b1';
 
 /** What the actions wrote and called through the caller's database, kept for each test to read. */

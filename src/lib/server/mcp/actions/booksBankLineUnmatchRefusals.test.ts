@@ -1,4 +1,6 @@
+import './booksYourBusinessTodayStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import { databaseStepStanding, meanwhile } from './booksLedgerCalls.fixture';
@@ -7,24 +9,18 @@ import { heldInvoice, invoiceId, journalsOfKind } from './booksInvoicePostingWor
 import { heldLine, holdBooksWithAStatement, lineIds, loanId, match, trialBalance, unmatch } from './booksBankMatchWorld.fixture';
 import { runOnTheBankLines } from './booksBankLineDatabase.fixture';
 
-const standing = vi.hoisted(() => ({ switchedOn: ['books'] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
-
 const loan = { account: { accountId: loanId, description: 'Loan from James' } };
 const stepCalls = () => ledgerWrites.filter((write) => write.kind === 'rpc');
 
 describe('what taking a match off refuses, and the races', () => {
 	beforeEach(async () => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		await holdBooksWithAStatement();
 	});
 
 	it('changes nothing for an organisation without Books', async () => {
 		await match(lineIds.james, loan);
-		standing.switchedOn = [];
+		booksStanding.switchedOn = [];
 		ledgerWrites.length = 0;
 		expect(await unmatch(lineIds.james)).toBe(moduleNotSwitchedOn('books'));
 		expect(stepCalls()).toEqual([]);

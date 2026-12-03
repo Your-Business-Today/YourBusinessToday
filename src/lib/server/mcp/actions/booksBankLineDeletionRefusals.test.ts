@@ -1,14 +1,10 @@
+import './booksYourBusinessTodayStandingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { ledgerWrites } from './booksLedgerDatabase.fixture';
 import { heldBankLines, runOnTheBankLines as run } from './booksBankLineDatabase.fixture';
 import { holdKeyedBooks, statementLines } from './booksBankReconciliationWorld.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const strangerId = '00000000-0000-4000-8000-0000000000ff';
 const deletions = () => ledgerWrites.filter((write) => write.kind === 'delete');
@@ -16,13 +12,13 @@ const heldIds = () => heldBankLines().map((line) => String(line.id));
 
 describe('what taking statement lines out refuses', () => {
 	beforeEach(async () => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		holdKeyedBooks();
 		await run('import_bank_lines', { applyRules: false, lines: statementLines });
 	});
 
 	it('takes nothing out for an organisation without Books', async () => {
-		standing.switchedOn = [];
+		booksStanding.switchedOn = [];
 		expect(await run('delete_bank_lines', { bankLineIds: heldIds() })).toBe(moduleNotSwitchedOn('books'));
 		expect(heldBankLines()).toHaveLength(statementLines.length);
 	});

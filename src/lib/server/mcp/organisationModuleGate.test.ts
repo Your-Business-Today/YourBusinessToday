@@ -1,3 +1,4 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { actionsFor } from './actionRegistry';
 import { isGatedByModuleRule, moduleAction, moduleNotSwitchedOn, moduleOrganisationField } from './organisationModuleGate';
@@ -5,13 +6,6 @@ import { objectSchema, type McpAction } from './actionTypes';
 import { organisationModules, type OrganisationModule } from '$lib/data/organisationModules';
 import type { AccountStanding } from './resolveAccountStanding';
 import type { McpCaller } from './resolveMcpCaller';
-
-vi.mock('$env/static/public', () => ({
-	PUBLIC_SUPABASE_URL: 'https://files.example/',
-	PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key'
-}));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 const switchedOnModules = vi.hoisted(() => ({ current: [] as string[] }));
 vi.mock('$lib/server/organisations/getOrganisation', () => ({

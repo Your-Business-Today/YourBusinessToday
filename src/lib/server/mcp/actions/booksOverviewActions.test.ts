@@ -1,13 +1,9 @@
+import './booksJewelStandingMocks';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { booksStanding } from './booksStanding.fixture';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
 import { heldInvoice, holdDraftInvoice, invoiceId, runOnTheLedger as run } from './booksInvoicePostingWorld.fixture';
-
-const standing = vi.hoisted(() => ({ switchedOn: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => standing.switchedOn }));
 
 const accounts = {
 	bank: { code: '1200', name: 'Bank', account_type: 'asset' },
@@ -61,14 +57,14 @@ const novemberOverview = [
 
 describe('reading how the books stand', () => {
 	beforeEach(() => {
-		standing.switchedOn = ['books'];
+		booksStanding.switchedOn = ['books'];
 		holdNovemberBooks();
 	});
 
 	afterEach(() => vi.useRealTimers());
 
 	it('reads nothing for an organisation without Books', async () => {
-		standing.switchedOn = [];
+		booksStanding.switchedOn = [];
 		expect(await run('read_books_overview', { monthKey: '2026-11' })).toBe(moduleNotSwitchedOn('books'));
 	});
 

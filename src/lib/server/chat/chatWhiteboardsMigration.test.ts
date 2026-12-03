@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { chatWhiteboardLimits } from '$lib/data/chat/chatWhiteboardRules';
 import { tablesKeptByOrganisation } from '$lib/server/organisationExport/tablesKeptByOrganisation';
 import { chatWhiteboardsTable, openedWhiteboardColumns } from './chatWhiteboardRecord';
+import { expectOnlyAdditions } from '$lib/server/testing/migrationExpectations';
 
 const migration = readFileSync('migrations/0278_chat_room_whiteboards.sql', 'utf8');
 const statements = migration.replace(/^--.*$/gm, '');
@@ -29,9 +30,7 @@ describe('migration 0278, the whiteboards of a room, and the limits the site che
 	});
 
 	it('only adds: it drops no table or column, deletes or updates no row and gives up on a lock in seconds', () => {
-		expect(statements).not.toMatch(/\bdrop (table|column)\b/);
-		expect(statements).not.toMatch(/\bdelete from\b/);
-		expect(statements).not.toMatch(/\bupdate public\./);
+		expectOnlyAdditions(statements);
 		expect(statements).toContain("set local lock_timeout = '5s';");
 		expect(statements).toContain(`create table if not exists public.${chatWhiteboardsTable}`);
 	});

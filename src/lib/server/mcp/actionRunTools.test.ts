@@ -1,16 +1,10 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { describe, expect, it, vi } from 'vitest';
 import { objectSchema } from './actionTypes';
 import { readActionToolName, writeActionToolName } from './actionToolNames';
 import { describeMcpTools, findMcpTool } from './mcpTools';
 import type { McpAction } from './actionTypes';
 import type { McpCaller } from './resolveMcpCaller';
-
-vi.mock('$env/static/public', () => ({
-	PUBLIC_SUPABASE_URL: 'https://files.example/',
-	PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key'
-}));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 const readsAnswer = 'the task, read';
 const writesAnswer = 'the task, renamed';

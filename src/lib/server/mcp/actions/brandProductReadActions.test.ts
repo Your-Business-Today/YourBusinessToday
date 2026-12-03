@@ -1,24 +1,13 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
+import './brandKitReadMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { adoptedDecision } from '$lib/brand/testing/decisionFixture';
 import { brandKitReadActions } from './brandKitReadActions';
 import { builtInTraits } from '$lib/brand/traits/traitCatalogue';
 import type { BrandKit } from '$lib/server/brandKits/loadBrandKit';
 import type { McpCaller } from '../resolveMcpCaller';
-
-vi.mock('$env/static/public', () => ({
-	PUBLIC_SUPABASE_URL: 'https://files.example/',
-	PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key'
-}));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
-
-const world = vi.hoisted(() => ({ switchedOn: [] as string[], kit: { catalogue: [], decisions: [] } as unknown }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, organisationId: string) =>
-		organisationId === 'jewel' ? { id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' } : null
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => world.switchedOn }));
-vi.mock('$lib/server/brandKits/loadBrandKit', () => ({ loadBrandKit: async () => world.kit }));
+import { brandKitWorld } from './brandKitWorld.fixture';
+import { jewelStanding } from './jewelStanding.fixture';
 
 const nigelOnTheProducts = {
 	accountId: 'nigel',
@@ -40,9 +29,9 @@ vi.mock('$lib/server/projects/getProject', () => ({
 
 describe('reading a product’s own brand kit', () => {
 	beforeEach(() => {
-		world.switchedOn = ['brand'];
+		jewelStanding.switchedOn = ['brand'];
 		const decisions = [adoptedDecision('voice.tone', 'all', 'warm and plain')];
-		world.kit = { catalogue: builtInTraits, decisions } satisfies BrandKit;
+		brandKitWorld.kit = { catalogue: builtInTraits, decisions } satisfies BrandKit;
 	});
 
 	it('names the product as the brand, read over its organisation’s', async () => {
