@@ -2,14 +2,18 @@ import { approachesPerDay } from '$lib/data/approaches/approachRules';
 import { aiFirstMessage, jamesVoice } from './aiFirstMessage';
 
 const whenItRuns =
-	'Run on a schedule after list_picked_prospects with readyToApproach true. For each firm, read its own public pages ' +
-	'and what list_picked_prospects says of it before writing a word.';
+	'Run on a schedule after list_picked_prospects with readyToApproach true. For each firm, read_prospect_research ' +
+	'before writing a word: the email is written from its five findings, each kept with the page it came from, and is ' +
+	'refused until all five are kept. Every specific thing the email says about the firm comes from a finding, and ' +
+	'paragraphFindings names, paragraph by paragraph, the finding each was written from (none for the greeting, how we ' +
+	'do it and the sign-off); at least two different findings must be used. Where the warmest way in names someone, ' +
+	'say so.';
 
 const shapeOfTheEmail =
 	'The email runs in this order. Greet the person its pages name as running it, by first name, or the firm when ' +
 	'they name nobody. Say who James is and the message in two sentences, and that he would love this firm to be the ' +
-	'next. Then show you have looked: two or three specific things from its own pages, the rooms, the services, the ' +
-	'way customers enquire, and the work behind them that somebody does by hand today. Then the three benefits, a ' +
+	'next. Then show you have looked: two or three specific things from the findings, the rooms, the services, the ' +
+	'way customers enquire, the numbers or the news, and the work behind them that somebody does by hand today. Then the three benefits, a ' +
 	'line each, every one worded for this firm and never left general. Then how we do it differently. Close keen to ' +
 	'start, on one ask: a short visit or call to be shown how one piece of their work travels from start to finish, ' +
 	'after which James comes back with what we would automate first. Sign it "James Beadle" and "Your Business ' +

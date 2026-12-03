@@ -1,7 +1,8 @@
 import type { ApproachState, BatchOutcome } from './approachRules';
+import type { ParagraphFinding } from '../prospectResearch/researchTopics';
 
-/** One approach email as a Claude drafted it for a picked firm. */
-export type ApproachDraft = { companyNumber: string; toEmail: string; subject: string; body: string };
+/** One approach email as a Claude drafted it for a picked firm, with the finding each paragraph used; null on drafts from before research. */
+export type ApproachDraft = { companyNumber: string; toEmail: string; subject: string; body: string; paragraphFindings: ParagraphFinding[] | null };
 
 /** An approach email in a batch, with the firm's name from the register and where it has got to. */
 export type ProspectApproach = ApproachDraft & {

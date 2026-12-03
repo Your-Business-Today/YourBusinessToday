@@ -2,6 +2,7 @@
 	import ApproachDraft from '$lib/components/approaches/ApproachDraft.svelte';
 	import CopyTextButton from '$lib/components/site/CopyTextButton.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
+	import FirmResearchPanel from '$lib/components/prospectResearch/FirmResearchPanel.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import PickedFirmDirectorsTable from '$lib/components/clients/PickedFirmDirectorsTable.svelte';
@@ -12,7 +13,7 @@
 
 	let { data, form } = $props();
 
-	const { prospect, directors, unreadReason, route, drafts } = $derived(data);
+	const { prospect, directors, unreadReason, route, drafts, research } = $derived(data);
 	const firmName = $derived(prospect.name === '' ? prospect.companyNumber : prospect.name);
 	const contextPrompt = $derived(pickedFirmContextPrompt({ firmName, companyNumber: prospect.companyNumber, directors }));
 	const noDirectors = $derived(unreadReason ?? 'Companies House lists no current directors.');
@@ -36,6 +37,8 @@
 		</div>
 	</div>
 	<FormErrorNote message={form?.message ?? null} />
+
+	<FirmResearchPanel companyNumber={prospect.companyNumber} {research} />
 
 	<DashboardPanel title="Add context" isPadded>
 		<div class="flex flex-col gap-3 text-sm text-chalk/70">

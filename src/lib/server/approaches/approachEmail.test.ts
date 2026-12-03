@@ -19,7 +19,8 @@ const approach: ProspectApproach = {
 	optedOutAt: null,
 	optOutToken: token,
 	redraftAskedAt: null,
-	redraftNote: null
+	redraftNote: null,
+	paragraphFindings: null
 };
 
 describe('an approach email as it leaves', () => {

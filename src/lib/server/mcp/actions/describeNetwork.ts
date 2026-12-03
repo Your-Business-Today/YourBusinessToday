@@ -19,7 +19,7 @@ function describeConnections(subjectId: string, connections: HeldConnection[]): 
 	return ['Connected to:', ...lines].join('\n');
 }
 
-function describeRoute(name: string, route: NamedRoute | null): string {
+export function describeRoute(name: string, route: NamedRoute | null): string {
 	if (route === null) {
 		return (
 			`Warmest way in: no route yet from one of our own people to ${name}. A screenshot of their mutual ` +

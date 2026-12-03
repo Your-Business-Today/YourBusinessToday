@@ -9,6 +9,7 @@ const firm: PickedProspect = {
 	pickedAt: '2026-12-03T09:00:00Z',
 	clientId: null,
 	isReadyToApproach: false,
+	findingCount: 5,
 	cash: 495000,
 	averageEmployees: 27,
 	accountsMadeUpTo: '2025-12-31',
@@ -25,6 +26,11 @@ describe('pickedApproachStandingOf', () => {
 
 	it('says a firm with an email that is not waiting has been approached', () => {
 		expect(pickedApproachStandingOf(withEmail)).toBe(pickedApproachStandings.approached);
+	});
+
+	it('reads as researching until all five findings are kept', () => {
+		expect(pickedApproachStandingOf({ ...withEmail, findingCount: 4 })).toBe(pickedApproachStandings.researching);
+		expect(pickedApproachStandingOf({ ...firm, findingCount: 0 })).toBe(pickedApproachStandings.researching);
 	});
 
 	it('asks for an email when its pages gave none or nobody has looked', () => {

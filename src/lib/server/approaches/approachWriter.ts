@@ -5,7 +5,15 @@ import type { ApproachDraft, ProspectApproach } from '$lib/data/approaches/appro
 
 /** Keeps a drafted approach in the batch named; the database refuses a second approach to a firm not taken out. */
 export async function insertApproach(supabase: SupabaseClient, batchId: string, draft: ApproachDraft, draftedBy: string): Promise<void> {
-	const row = { batch_id: batchId, company_number: draft.companyNumber, to_email: draft.toEmail, subject: draft.subject, body: draft.body, drafted_by: draftedBy };
+	const row = {
+		batch_id: batchId,
+		company_number: draft.companyNumber,
+		to_email: draft.toEmail,
+		subject: draft.subject,
+		body: draft.body,
+		paragraph_findings: draft.paragraphFindings,
+		drafted_by: draftedBy
+	};
 	const { error } = await supabase.from(approachTables.approaches).insert(row);
 	if (error) throw error;
 }
