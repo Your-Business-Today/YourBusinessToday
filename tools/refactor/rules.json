@@ -382,6 +382,7 @@
       "src/lib/server/mcp/actions/amendWorkflowMapFields.ts",
       "src/lib/server/mcp/actions/journeyMapFields.ts",
       "src/lib/server/mcp/actions/booksFields.ts",
+      "src/lib/server/mcp/actions/booksAzureCostFields.ts",
       "src/lib/server/mcp/actions/booksCustomerFields.ts",
       "src/lib/server/mcp/actions/booksInvoiceFields.ts",
       "src/lib/server/mcp/actions/profileFactSchema.ts",
