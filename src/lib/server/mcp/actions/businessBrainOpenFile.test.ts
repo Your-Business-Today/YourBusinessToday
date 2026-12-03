@@ -1,21 +1,19 @@
+import './jewelOrganisationMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { noSuchKeptFile } from './businessBrainFileAnswers';
 import { brainAction as action, nigelOnJewel } from './businessBrainReadingFixtures';
 import { handbookFileId, keptHandbook } from './businessBrainKeptFileFixtures';
+import { jewelStanding } from './jewelStanding.fixture';
 
 const brain = vi.hoisted(() => ({
-	switchedOn: ['business_brain'] as string[],
 	keptFile: null as Record<string, unknown> | null,
 	findKeptFile: vi.fn(),
 	signLink: vi.fn()
 }));
 
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, organisationId: string) =>
-		organisationId === 'jewel' ? { id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' } : null
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => brain.switchedOn }));
+jewelStanding.switchedOn = ['business_brain'];
+
 vi.mock('$lib/server/businessBrain/findBusinessBrainFiles', () => ({
 	findKeptFile: (...given: unknown[]) => brain.findKeptFile(...given) ?? Promise.resolve(brain.keptFile)
 }));
@@ -29,7 +27,7 @@ const openFile = (input: Record<string, unknown>) => action('open_business_brain
 describe('opening a file kept in Your Business Brain', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		brain.switchedOn = ['business_brain'];
+		jewelStanding.switchedOn = ['business_brain'];
 		brain.keptFile = keptHandbook;
 	});
 
@@ -54,9 +52,9 @@ describe('opening a file kept in Your Business Brain', () => {
 	});
 
 	it('opens nothing where the caller may not use the brain', async () => {
-		brain.switchedOn = ['books'];
+		jewelStanding.switchedOn = ['books'];
 		expect(await openFile({ fileId: handbookFileId })).toBe(moduleNotSwitchedOn('business_brain'));
-		brain.switchedOn = ['business_brain'];
+		jewelStanding.switchedOn = ['business_brain'];
 		expect(await openFile({ organisationId: 'elsewhere', fileId: handbookFileId })).toBe(moduleNotSwitchedOn('business_brain'));
 		expect(brain.findKeptFile).not.toHaveBeenCalled();
 	});

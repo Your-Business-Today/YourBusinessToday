@@ -7,6 +7,7 @@ import { builtInTraits } from '$lib/brand/traits/traitCatalogue';
 import type { BrandKit } from '$lib/server/brandKits/loadBrandKit';
 import type { McpCaller } from '../resolveMcpCaller';
 import { brandKitWorld } from './brandKitWorld.fixture';
+import { jewelStanding } from './jewelStanding.fixture';
 
 const nigelOnTheProducts = {
 	accountId: 'nigel',
@@ -28,7 +29,7 @@ vi.mock('$lib/server/projects/getProject', () => ({
 
 describe('reading a product’s own brand kit', () => {
 	beforeEach(() => {
-		brandKitWorld.switchedOn = ['brand'];
+		jewelStanding.switchedOn = ['brand'];
 		const decisions = [adoptedDecision('voice.tone', 'all', 'warm and plain')];
 		brandKitWorld.kit = { catalogue: builtInTraits, decisions } satisfies BrandKit;
 	});

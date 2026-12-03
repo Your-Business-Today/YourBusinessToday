@@ -8,6 +8,7 @@ import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import type { BrandKit } from '$lib/server/brandKits/loadBrandKit';
 import type { McpCaller } from '../resolveMcpCaller';
 import { brandKitWorld } from './brandKitWorld.fixture';
+import { jewelStanding } from './jewelStanding.fixture';
 
 const nigelOnJewel = {
 	accountId: 'nigel',
@@ -25,12 +26,12 @@ function kitOf(decisions: BrandKit['decisions']): BrandKit {
 
 describe('reading an organisation’s brand kit', () => {
 	beforeEach(() => {
-		brandKitWorld.switchedOn = ['brand'];
+		jewelStanding.switchedOn = ['brand'];
 		brandKitWorld.kit = kitOf([]);
 	});
 
 	it('is refused while Brand is off for the organisation', async () => {
-		brandKitWorld.switchedOn = [];
+		jewelStanding.switchedOn = [];
 		expect(await actionNamed('read_brand').run(nigelOnJewel, { organisationId: 'jewel' })).toBe(moduleNotSwitchedOn('brand'));
 	});
 

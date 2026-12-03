@@ -1,11 +1,12 @@
+import './jewelOrganisationMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { businessBrainActions } from './businessBrainActions';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { nothingNewToFile, noSuchSource } from './businessBrainAnswers';
 import type { McpCaller } from '../resolveMcpCaller';
+import { jewelStanding } from './jewelStanding.fixture';
 
 const brain = vi.hoisted(() => ({
-	switchedOn: ['business_brain'] as string[],
 	pageAlreadyFiled: null as { pageId: string; title: string } | null,
 	sourceFound: 'source-1' as string | null,
 	fileSource: vi.fn(),
@@ -13,11 +14,8 @@ const brain = vi.hoisted(() => ({
 	revisePage: vi.fn()
 }));
 
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, organisationId: string) =>
-		organisationId === 'jewel' ? { id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' } : null
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => brain.switchedOn }));
+jewelStanding.switchedOn = ['business_brain'];
+
 vi.mock('$lib/server/businessBrain/ensureBusinessBrainPart', () => ({ ensureBusinessBrainPart: async () => 'part-1' }));
 vi.mock('$lib/server/businessBrain/fileBusinessBrainSource', () => ({
 	fileBusinessBrainSource: (...given: unknown[]) => brain.fileSource(...given) ?? Promise.resolve(brain.sourceFound)
@@ -42,14 +40,14 @@ const aRevision = { organisationId: 'jewel', pageId: '00000000-0000-0000-0000-00
 
 describe('filing into Your Business Brain', () => {
 	beforeEach(() => {
-		brain.switchedOn = ['business_brain'];
+		jewelStanding.switchedOn = ['business_brain'];
 		brain.pageAlreadyFiled = null;
 		brain.sourceFound = 'source-1';
 		vi.clearAllMocks();
 	});
 
 	it('is refused while Your Business Brain is off for the organisation', async () => {
-		brain.switchedOn = ['books'];
+		jewelStanding.switchedOn = ['books'];
 		expect(await filePageAction.run(nigelOnJewel, aPage)).toBe(moduleNotSwitchedOn('business_brain'));
 		expect(brain.filePage).not.toHaveBeenCalled();
 	});
