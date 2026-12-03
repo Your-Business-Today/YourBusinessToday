@@ -13,3 +13,8 @@ export const newsletterPromise =
 export const newsletterEmailLimit = 254;
 
 export const newsletterHoneypotField = 'nickname';
+
+/** The words a sign-up agrees to, kept on its row as the record of its consent. */
+export const newsletterConsentWording = `${newsletterName}: ${newsletterPromise}`;
+
+export const newsletterUnsubscribePath = `${newsletterPath}/unsubscribe`;

@@ -1,5 +1,6 @@
 import { inboxCommand } from './ybtInboxCommand';
 import { salesCommands } from './ybtSalesCommands';
+import { newsletterCommand } from './ybtNewsletterCommand';
 import { showEverythingRequest } from '$lib/data/personRequests';
 import type { YbtCommand } from './ybtCommand';
 
@@ -71,7 +72,8 @@ const namedCommands: YbtCommand[] = [
 			'will, and tell me the chat can be archived, saying what is still left on the task, if anything.'
 	},
 	inboxCommand,
-	...salesCommands
+	...salesCommands,
+	newsletterCommand
 ];
 
 /** Each command as the context and the help command list it: the tag, then what it does. */
