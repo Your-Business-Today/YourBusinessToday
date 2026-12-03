@@ -2,6 +2,7 @@
 	import AppointmentImportForm from '$lib/components/people/AppointmentImportForm.svelte';
 	import AskClaudeToResearchPerson from '$lib/components/people/AskClaudeToResearchPerson.svelte';
 	import PersonProfileFacts from '$lib/components/people/profile/PersonProfileFacts.svelte';
+	import NetworkSection from '$lib/components/network/NetworkSection.svelte';
 	import CapturesSection from '$lib/components/captures/CapturesSection.svelte';
 	import AskClaudeToDraftApproach from '$lib/components/people/AskClaudeToDraftApproach.svelte';
 	import DangerConfirmModal from '$lib/components/site/DangerConfirmModal.svelte';
@@ -57,6 +58,8 @@
 		parents={data.parents}
 		canImport={person.officerId !== null && data.pendingAppointments === null}
 	/>
+
+	<NetworkSection connections={data.connections} subjectId={person.id} />
 
 	<CapturesSection captures={data.captures} />
 

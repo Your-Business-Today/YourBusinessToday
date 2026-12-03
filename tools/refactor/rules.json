@@ -385,6 +385,7 @@
       "src/lib/server/mcp/actions/booksCustomerFields.ts",
       "src/lib/server/mcp/actions/booksInvoiceFields.ts",
       "src/lib/server/mcp/actions/profileFactSchema.ts",
+      "src/lib/server/mcp/actions/connectionSchema.ts",
       "src/lib/server/mcp/actions/booksBillingScheduleFields.ts",
       "src/lib/server/mcp/actions/booksExpenseFields.ts",
       "src/lib/server/mcp/actions/booksPeriodEndFields.ts",
