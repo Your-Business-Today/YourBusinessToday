@@ -1,16 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { archiveRefusal, changeRefusal, chatRoomPlacementRefusals as refusals, parentRefusal } from './chatRoomPlacement';
 import type { ChatRoom, ChatRoomFields } from './chatRoomRules';
-
-const room = (id: string, name: string, extra: Partial<ChatRoom> = {}): ChatRoom => ({
-	id,
-	name,
-	purpose: '',
-	parentRoomId: null,
-	isGeneral: false,
-	isArchived: false,
-	...extra
-});
+import { room } from './chatRoom.fixture';
 
 const rooms: ChatRoom[] = [
 	room('general', 'General', { isGeneral: true }),
