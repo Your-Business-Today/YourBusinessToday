@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { findRegisterStanding } from '$lib/server/clients/area/findRegisterStanding';
-import { readPickedRows, readReadyToApproachNumbers } from './pickedProspectWriter';
+import { getPickedProspect, readPickedRows, readReadyToApproachNumbers } from './pickedProspectWriter';
+import type { PickedProspectRow } from './pickedProspectRecord';
 import type { PickedListing } from '$lib/data/pickedProspects/pickedListing';
 import { readRegisterCompaniesByNumber } from '$lib/server/register/readRegisterCompaniesByNumber';
 import type { PickedProspect } from '$lib/data/pickedProspects/pickedProspect';
@@ -14,7 +15,18 @@ export const mostPickedListed = 200;
  * whether each is waiting for an approach.
  */
 export async function readPickedProspects(supabase: SupabaseClient, listing: PickedListing, most: number): Promise<PickedProspect[]> {
-	const rows = await readPickedRows(supabase, listing, most);
+	return withRegisterStanding(supabase, await readPickedRows(supabase, listing, most));
+}
+
+/** One picked firm as the list shows it, or null when YBT never picked it. */
+export async function readPickedProspect(supabase: SupabaseClient, companyNumber: string): Promise<PickedProspect | null> {
+	const row = await getPickedProspect(supabase, companyNumber);
+	if (row === null) return null;
+	const [prospect] = await withRegisterStanding(supabase, [row]);
+	return prospect;
+}
+
+async function withRegisterStanding(supabase: SupabaseClient, rows: PickedProspectRow[]): Promise<PickedProspect[]> {
 	const companyNumbers = rows.map((row) => row.companyNumber);
 	const [companies, standings, readyNumbers] = await Promise.all([
 		readRegisterCompaniesByNumber(supabase, companyNumbers),

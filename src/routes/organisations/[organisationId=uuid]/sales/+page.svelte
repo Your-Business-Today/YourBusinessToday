@@ -3,17 +3,14 @@
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import ProspectingPipeline from '$lib/components/sales/ProspectingPipeline.svelte';
 	import SalesJourneyTable from '$lib/components/sales/SalesJourneyTable.svelte';
-	import SalesToolsTable from '$lib/components/sales/SalesToolsTable.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { salesJourneySteps } from '$lib/data/salesJourney';
-	import { salesTools } from '$lib/data/salesTools';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data, form } = $props();
 
 	const prospectingTitle = 'Prospecting';
 	const journeyTitle = 'The sales journey';
-	const toolsTitle = 'Tools';
 	const { salesOrganisation: organisation, salesJourneyCounts } = $derived(data);
 </script>
 
@@ -35,9 +32,6 @@
 		</DashboardPanel>
 	{/if}
 	{#if data.pipeline !== null}
-		<ProspectingPipeline pipeline={data.pipeline} isAdmin={data.isAdmin} />
+		<ProspectingPipeline pipeline={data.pipeline} />
 	{/if}
-	<DashboardPanel title={toolsTitle} count={salesTools.length}>
-		<SalesToolsTable tools={salesTools} />
-	</DashboardPanel>
 </div>

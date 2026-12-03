@@ -15,6 +15,6 @@
 		aria-label="What should change"
 		class={`min-w-0 flex-1 ${inputClasses}`}
 	/>
-	<Button type="submit" look="primary">Ask for a redraft</Button>
+	<Button type="submit" look="primary">Queue the redraft</Button>
 	<Button look="ghost" onclick={onclose}>Cancel</Button>
 </form>
