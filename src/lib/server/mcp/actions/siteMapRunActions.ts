@@ -30,7 +30,8 @@ export const siteMapRunActions: McpAction[] = [
 		area: 'projects',
 		audience: 'everyone',
 		isWrite: false,
-		summary: "list one folder of a product's own repository, at the head of its default branch or at a commit: its files, and its folders marked with a /",
+		summary:
+			"list one folder of a product's own repository, at the head of its default branch or at a commit: its files, and its folders marked with a /. Use it, with the file reader, to answer how a product works from its latest code",
 		guidance: `${doorGuidance} A folder of more than ${limits.mostFolderEntries} items lists the first ${limits.mostFolderEntries}.`,
 		inputSchema: objectSchema({ projectId: projectIdField, path: pathOf('The folder; leave out for the root'), commit: commitField }, ['projectId']),
 		run: listFolderOfRepository
@@ -40,7 +41,8 @@ export const siteMapRunActions: McpAction[] = [
 		area: 'projects',
 		audience: 'everyone',
 		isWrite: false,
-		summary: "read one file of a product's own repository as text, at the head of its default branch or at a commit",
+		summary:
+			"read one file of a product's own repository as text, at the head of its default branch or at a commit: how a product works is answered from its latest code this way",
 		guidance: `${doorGuidance} A file longer than ${limits.mostFileCharacters} characters gives its first ${limits.mostFileCharacters} and says so.`,
 		inputSchema: objectSchema({ projectId: projectIdField, path: pathOf('The file'), commit: commitField }, ['projectId', 'path']),
 		run: readFileOfRepository
