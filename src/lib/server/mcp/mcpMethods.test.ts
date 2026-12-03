@@ -1,3 +1,4 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { describe, expect, it, vi } from 'vitest';
 import { answerMcpRequest } from './mcpMethods';
 import { McpErrorCode } from './mcpErrors';
@@ -8,13 +9,6 @@ import {
 	uploadBoxStepToolName
 } from './uploadBox/uploadBoxNames';
 import type { McpCaller } from './resolveMcpCaller';
-
-vi.mock('$env/static/public', () => ({
-	PUBLIC_SUPABASE_URL: 'https://files.example/',
-	PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key'
-}));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 type Described = Record<string, any>;
 type Answered = { result?: Described; error?: { code: number } };

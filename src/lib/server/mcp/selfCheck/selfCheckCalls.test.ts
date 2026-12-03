@@ -1,15 +1,9 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { describe, expect, it, vi } from 'vitest';
 import { findAction } from '../actionRegistry';
 import { findMcpTool, type McpTool } from '../mcpTools';
 import { readsOfAProject, readsOfTheAccount, selfCheckCalls } from './selfCheckCalls';
 import type { AccountStanding } from '../resolveAccountStanding';
-
-vi.mock('$env/static/public', () => ({
-	PUBLIC_SUPABASE_URL: 'https://files.example/',
-	PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key'
-}));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 const anAdministrator = { isAdmin: true, isStaff: true } as AccountStanding;
 const aProjectId = '121925ec-bf29-46a2-bd62-374f3ca05648';

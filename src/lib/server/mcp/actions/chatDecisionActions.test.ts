@@ -1,13 +1,10 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { chatDecisionActions } from './chatDecisionActions';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { chatDecisionLimits, chatDecisionListingRefusals, chatDecisionRefusals } from '$lib/data/chat/chatDecisionRules';
 import { closedByNigel, waitingOnJames, waitingOnNigel } from '$lib/server/chat/chatDecisionsListed.fixture';
 import type { McpCaller } from '../resolveMcpCaller';
-
-vi.mock('$env/static/public', () => ({ PUBLIC_SUPABASE_URL: 'https://files.example/', PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key' }));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 const { chat, raising, closing } = vi.hoisted(() => ({ chat: { switchedOn: [] as string[] }, raising: vi.fn(), closing: vi.fn() }));
 vi.mock('$lib/server/organisations/getOrganisation', () => ({

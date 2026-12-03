@@ -1,16 +1,10 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { adoptedDecision } from '$lib/brand/testing/decisionFixture';
 import { brandSheetAction, notAProjectOf } from './brandSheetAction';
 import { builtInTraits } from '$lib/brand/traits/traitCatalogue';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import type { McpCaller } from '../resolveMcpCaller';
-
-vi.mock('$env/static/public', () => ({
-	PUBLIC_SUPABASE_URL: 'https://files.example/',
-	PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key'
-}));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 const world = vi.hoisted(() => ({
 	switchedOn: [] as string[],

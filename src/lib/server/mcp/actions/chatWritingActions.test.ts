@@ -1,3 +1,4 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { chatWritingActions } from './chatWritingActions';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
@@ -5,10 +6,6 @@ import type { McpCaller } from '../resolveMcpCaller';
 import { chatMessageLimits, chatMessageRefusals } from '$lib/data/chat/chatMessageRules';
 import { chatMoveRefusals } from '$lib/data/chat/chatMoveRules';
 import { chatDatabase, elsewhereRoomId, finance, forgetWhatWasWritten, general, jewel, messageId, nigelOnTheConnector, oldRoom } from './chatConnectorWorld.fixture';
-
-vi.mock('$env/static/public', () => ({ PUBLIC_SUPABASE_URL: 'https://files.example/', PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-publishable-key' }));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
 
 const { chat } = vi.hoisted(() => ({ chat: { switchedOn: [] as string[] } }));
 vi.mock('$lib/server/organisations/getOrganisation', async () => {
