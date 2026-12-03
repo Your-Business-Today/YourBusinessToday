@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { isPipelineStage, openingStage, type PipelineStage } from '$lib/data/pipeline/pipelineStages';
-import { loadApproachesPage } from '$lib/server/approaches/loadApproachesPage';
+import { readSendingStanding } from '$lib/server/approaches/readSendingStanding';
 import { normaliseCompanyNumber } from '$lib/data/prospectRules';
 import { readFirmCard } from './readFirmCard';
 import { readPickedProspect } from '$lib/server/pickedProspects/readPickedProspects';
@@ -18,7 +18,7 @@ export function stageAsked(url: URL): PipelineStage {
 export async function loadPipelinePage(supabase: SupabaseClient, url: URL) {
 	const stage = stageAsked(url);
 	const openFirm = url.searchParams.get('firm');
-	const [view, card, sending] = await Promise.all([readPipeline(supabase, stage), openCard(supabase, openFirm), loadApproachesPage(supabase)]);
+	const [view, card, sending] = await Promise.all([readPipeline(supabase, stage), openCard(supabase, openFirm), readSendingStanding(supabase)]);
 	return { view, card, sending };
 }
 

@@ -1,7 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachEmailOf } from './approachEmail';
 import { approachesPerDay, approachStates } from '$lib/data/approaches/approachRules';
-import { countSentSince, markApproach, readBatchApproaches } from './approachWriter';
+import { countSentSince, markApproach } from './approachWriter';
+import { noneSent, type SendingTally } from '$lib/data/approaches/describeSending';
 import { emailDeliveries } from '$lib/data/emailDelivery';
 import { readRegisterCompaniesByNumber } from '$lib/server/register/readRegisterCompaniesByNumber';
 import { readSuppressedCompanies } from '$lib/server/register/registerWriter';
@@ -10,27 +11,37 @@ import { sendTransactionalEmail } from '$lib/server/email/sendTransactionalEmail
 import { startOfUkDay } from '$lib/data/ukDayBounds';
 import { ukClockAt } from '$lib/data/ukClock';
 import type { ProspectApproach } from '$lib/data/approaches/approach';
-import type { BatchSending } from '$lib/data/approaches/describeBatchSending';
 import type { RegisterCompany } from '$lib/server/register/registerCompanyRecord';
 
-type Sending = { supabase: SupabaseClient; actorId: string; suppressed: Set<string>; companies: Map<string, RegisterCompany>; room: number; tally: BatchSending };
+type Sending = { supabase: SupabaseClient; actorId: string; suppressed: Set<string>; companies: Map<string, RegisterCompany>; room: number; tally: SendingTally };
 
 /**
- * Sends the batch's drafts, as many as today's cap still allows, from YBT's own address; a firm that asked to be left
- * alone is withheld. Each email that goes is logged on its lead in the name of whoever drafted it, or of the approver when
- * nobody is recorded as its drafter. Drafts the cap held back stay drafts for the next day.
+ * Sends the emails given, as many as today's cap still allows, from YBT's own address. Only an email written from its
+ * firm's research goes, one to a firm; a firm that asked to be left alone is withheld. Each email that goes is logged
+ * on its lead in the name of whoever drafted it, or of whoever sent it when nobody is recorded as its drafter. Emails the
+ * cap held back stay ready for another day.
  */
-export async function sendApproachBatch(supabase: SupabaseClient, batchId: string, actorId: string): Promise<BatchSending> {
-	const drafts = (await readBatchApproaches(supabase, batchId)).filter((approach) => approach.state === approachStates.drafted);
+export async function sendApproaches(supabase: SupabaseClient, drafts: ProspectApproach[], actorId: string): Promise<SendingTally> {
+	const sendable = latestToEachFirm(drafts.filter(isWrittenFromResearch));
 	const [sentToday, suppressed, companies] = await Promise.all([
 		countSentSince(supabase, startOfUkDay(ukClockAt(new Date()).date)),
 		readSuppressedCompanies(supabase),
-		readRegisterCompaniesByNumber(supabase, drafts.map((draft) => draft.companyNumber))
+		readRegisterCompaniesByNumber(supabase, sendable.map((draft) => draft.companyNumber))
 	]);
-	const tally = { sent: 0, withheld: 0, failed: 0, leftForLater: 0, isEmailUnconfigured: false };
+	const tally = { ...noneSent };
 	const sending = { supabase, actorId, suppressed, companies, room: approachesPerDay - sentToday, tally };
-	for (const draft of drafts) await sendOne(sending, draft);
+	for (const draft of sendable) await sendOne(sending, draft);
 	return tally;
+}
+
+function isWrittenFromResearch(draft: ProspectApproach): boolean {
+	const isWaiting = draft.state === approachStates.drafted || draft.state === approachStates.failed;
+	return isWaiting && draft.paragraphFindings !== null;
+}
+
+function latestToEachFirm(drafts: ProspectApproach[]): ProspectApproach[] {
+	const byFirm = new Map(drafts.map((draft) => [draft.companyNumber, draft]));
+	return [...byFirm.values()];
 }
 
 async function sendOne(sending: Sending, draft: ProspectApproach): Promise<void> {
@@ -49,21 +60,21 @@ async function sendOne(sending: Sending, draft: ProspectApproach): Promise<void>
 	await recordApproachOnLead(supabase, draft, company, creditedTo);
 }
 
-async function withhold(supabase: SupabaseClient, draft: ProspectApproach, tally: BatchSending): Promise<void> {
+async function withhold(supabase: SupabaseClient, draft: ProspectApproach, tally: SendingTally): Promise<void> {
 	await markApproach(supabase, draft.id, approachStates.withheld);
 	tally.withheld++;
 }
 
-async function failed(supabase: SupabaseClient, draft: ProspectApproach, tally: BatchSending): Promise<void> {
+async function failed(supabase: SupabaseClient, draft: ProspectApproach, tally: SendingTally): Promise<void> {
 	await markApproach(supabase, draft.id, approachStates.failed);
 	tally.failed++;
 }
 
-function holdForLater(tally: BatchSending): void {
+function holdForLater(tally: SendingTally): void {
 	tally.leftForLater++;
 }
 
-function markUnconfigured(tally: BatchSending): void {
+function markUnconfigured(tally: SendingTally): void {
 	tally.isEmailUnconfigured = true;
 	holdForLater(tally);
 }

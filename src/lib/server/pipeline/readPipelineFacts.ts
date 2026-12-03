@@ -6,7 +6,7 @@ import { nothingYet, type PipelineFacts } from '$lib/data/pipeline/pipelineFacts
 import { readEveryRow } from './readEveryRow';
 import { readSuppressedCompanies } from '$lib/server/register/registerWriter';
 
-type ApproachFacts = Pick<PipelineFacts, 'approachState' | 'subject' | 'sentAt'>;
+type ApproachFacts = Pick<PipelineFacts, 'approachState' | 'isWrittenFromResearch' | 'subject' | 'sentAt'>;
 type ReplyFacts = Pick<PipelineFacts, 'hasReplied' | 'replySummary' | 'meetingAt'>;
 
 /** Every picked firm with what is known of its way through the pipeline, the newest picked first. */
@@ -28,7 +28,8 @@ export async function readPipelineFacts(supabase: SupabaseClient): Promise<Pipel
 
 /** Each firm's latest approach that was not taken out. */
 export function approachFactsOf(row: Record<string, unknown>): ApproachFacts {
-	return { approachState: row.state as ApproachState, subject: row.subject as string, sentAt: (row.sent_at ?? null) as string | null };
+	const isWrittenFromResearch = (row.paragraph_findings ?? null) !== null;
+	return { approachState: row.state as ApproachState, isWrittenFromResearch, subject: row.subject as string, sentAt: (row.sent_at ?? null) as string | null };
 }
 
 export function replyFactsOf(row: Record<string, unknown>): ReplyFacts {
@@ -36,7 +37,7 @@ export function replyFactsOf(row: Record<string, unknown>): ReplyFacts {
 }
 
 async function readLatestApproaches(supabase: SupabaseClient): Promise<Map<string, ApproachFacts>> {
-	const columns = 'company_number, state, subject, sent_at';
+	const columns = 'company_number, state, subject, sent_at, paragraph_findings';
 	const rows = await readEveryRow((first, last) =>
 		supabase.from(approachTables.approaches).select(columns).neq('state', approachStates.removed).order('drafted_at').range(first, last)
 	);

@@ -1,3 +1,4 @@
+import type { PickedFirmDirector } from '../pickedProspects/pickedFirmDirector';
 import type { PipelineStage } from './pipelineStages';
 import type { ProspectApproach } from '../approaches/approach';
 import type { ProspectFinding } from '../prospectResearch/prospectFinding';
@@ -11,6 +12,7 @@ export type FirmCard = {
 	stage: PipelineStage;
 	line: string;
 	research: { topic: ResearchTopic; kept: ProspectFinding | null }[];
+	people: PickedFirmDirector[];
 	route: RouteShown | null;
 	approach: ProspectApproach | null;
 };

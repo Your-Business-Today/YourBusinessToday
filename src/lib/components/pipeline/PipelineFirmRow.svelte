@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FirmActions from './FirmActions.svelte';
 	import FirmCardView from './FirmCardView.svelte';
 	import { pickedFirmPage } from '$lib/data/pickedProspects/pickedFirmPage';
 	import { pipelineHref } from '$lib/data/pipeline/pipelineStages';
@@ -27,6 +28,7 @@
 	{#if card !== null}
 		<FirmCardView {card}>
 			{#snippet footer()}
+				<FirmActions {card} />
 				<a href={pickedFirmPage(card.companyNumber)} class="text-sm text-go hover:underline">Open the firm's own page</a>
 			{/snippet}
 		</FirmCardView>
