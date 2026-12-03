@@ -39,8 +39,3 @@ export function describePickedList(prospects: PickedProspect[], listing: PickedL
 	if (isNothingListed) return nothingListed[listing];
 	return prospects.map(describePickedProspect).join('\n');
 }
-
-/** What Pick more now does, in plain words: it reads the public register and uses no AI, so it costs no credits. */
-export const pickMoreExplained =
-	`Pick more now uses no AI and no credits: it reads more filed accounts from Companies House, the free public register, and keeps ${pickingBand}. ` +
-	"A Claude finds each firm's email and drafts its approach afterwards, on the weekday run or when you ask yours.";

@@ -21,7 +21,7 @@ const noPicks: FramePicks = { organisations: [], pickedOrganisationId: null, pro
 const salesModuleLink: FrameLink = { href: '/organisations/harbour/sales', label: 'Prospecting', icon: 'compass', group: 'sales' };
 const salesSwitchedOn: FramePicks = { ...noPicks, pickedOrganisationId: 'harbour', moduleLinks: [salesModuleLink] };
 
-const salesJourneyLabels = ['Picked firms', 'Approaches to review', 'Outbox', 'Leads', 'Clients', 'Monday scoreboard', 'Territories', 'Territory feed', 'People', 'Leaderboard'];
+const salesJourneyLabels = ['Pipeline', 'Leads', 'Clients', 'Monday scoreboard', 'Territories', 'Territory feed', 'People', 'Leaderboard'];
 
 const siteUrl = (path: string) => new URL(path, 'https://yourbusiness.today');
 const viewAt = (access: FrameAccess, path: string) => frameViewFor(access, siteUrl(path), null);
