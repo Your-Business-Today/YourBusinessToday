@@ -3,6 +3,8 @@ import { approachColumns, approachTables, parseApproachRow } from './approachRec
 import { approachStates, type ApproachState } from '$lib/data/approaches/approachRules';
 import type { ApproachDraft, ProspectApproach } from '$lib/data/approaches/approach';
 
+const waitingToGo = [approachStates.drafted, approachStates.failed];
+
 /** Keeps a drafted approach in the batch named; the database refuses a second approach to a firm not taken out. */
 export async function insertApproach(supabase: SupabaseClient, batchId: string, draft: ApproachDraft, draftedBy: string): Promise<void> {
 	const row = {
@@ -25,20 +27,21 @@ export async function readBatchApproaches(supabase: SupabaseClient, batchId: str
 	return data.map(parseApproachRow);
 }
 
-/** Moves the batch's emails that are still drafts on to the state given, and answers how many moved. */
-export async function moveBatchDrafts(supabase: SupabaseClient, batchId: string, state: ApproachState): Promise<number> {
-	const query = supabase.from(approachTables.approaches).update({ state }).eq('batch_id', batchId);
-	const { data, error } = await query.eq('state', approachStates.drafted).select('id');
+/** The emails waiting to go: drafted, or failed on an earlier try, and written from the firm's research; the oldest first. */
+export async function readSendableDrafts(supabase: SupabaseClient, companyNumber: string | null): Promise<ProspectApproach[]> {
+	const waiting = supabase.from(approachTables.approaches).select(approachColumns).in('state', waitingToGo).not('paragraph_findings', 'is', null);
+	const query = companyNumber === null ? waiting : waiting.eq('company_number', companyNumber);
+	const { data, error } = await query.order('drafted_at');
 	if (error) throw error;
-	return data.length;
+	return data.map(parseApproachRow);
 }
 
-/** Takes one draft out of the open batch it sits in; one already sent, or in a reviewed batch, is left as it is. */
-export async function removeDraft(supabase: SupabaseClient, approachId: string, openBatchId: string): Promise<boolean> {
-	const query = supabase.from(approachTables.approaches).update({ state: approachStates.removed }).eq('id', approachId);
-	const { data, error } = await query.eq('batch_id', openBatchId).eq('state', approachStates.drafted).select('id');
+/** Takes out every email to the firm that has not gone, and answers how many. */
+export async function takeOutFirmDrafts(supabase: SupabaseClient, companyNumber: string): Promise<number> {
+	const query = supabase.from(approachTables.approaches).update({ state: approachStates.removed }).eq('company_number', companyNumber);
+	const { data, error } = await query.in('state', waitingToGo).select('id');
 	if (error) throw error;
-	return data.length > 0;
+	return data.length;
 }
 
 /** Records where one email got to when its send was tried. */

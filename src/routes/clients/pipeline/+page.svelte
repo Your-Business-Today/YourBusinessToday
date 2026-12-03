@@ -5,7 +5,7 @@
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import PickMoreProspectsForm from '$lib/components/clients/PickMoreProspectsForm.svelte';
 	import PipelineFirmRow from '$lib/components/pipeline/PipelineFirmRow.svelte';
-	import SendTheBatch from '$lib/components/pipeline/SendTheBatch.svelte';
+	import SendAllReady from '$lib/components/pipeline/SendAllReady.svelte';
 	import StageChips from '$lib/components/pipeline/StageChips.svelte';
 	import { pipelineStageLabels, pipelineStages } from '$lib/data/pipeline/pipelineStages';
 	import { pipelineSummary } from '$lib/data/pipeline/pipelineCounts';
@@ -36,7 +36,7 @@
 	<DashboardPanel>
 		<StageChips current={stage} byStage={counts.byStage} />
 		{#if isReadyStage}
-			<SendTheBatch {sending} readyCount={countAtStage} {isAdmin} />
+			<SendAllReady {sending} readyCount={countAtStage} {isAdmin} />
 		{/if}
 		{#if rows.length === 0}
 			<EmptyState message={`No firm is at ${pipelineStageLabels[stage]} now.`} />

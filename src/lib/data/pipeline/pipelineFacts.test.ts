@@ -5,7 +5,7 @@ import { countMeetingsThisWeek, countStages, pipelineSummary } from './pipelineC
 
 const picked: PipelineFacts = { companyNumber: '01234567', pickedAt: '2026-12-01T08:00:00Z', hasEmail: true, ...nothingYet };
 const researched = { ...picked, findingCount: 5 };
-const drafted = { ...researched, approachState: 'drafted' as const, subject: 'Making Harlow an AI-first joinery' };
+const drafted = { ...researched, approachState: 'drafted' as const, isWrittenFromResearch: true, subject: 'Making Harlow an AI-first joinery' };
 const sent = { ...researched, approachState: 'sent' as const, subject: 'x', sentAt: '2026-12-02T09:00:00Z' };
 const replied = { ...sent, hasReplied: true, replySummary: 'Happy to hear more.' };
 
@@ -19,6 +19,12 @@ describe('the stage a firm is at', () => {
 	it('is ready to send with a researched draft, or a failed send', () => {
 		expect(stageOf(drafted)).toBe('ready_to_send');
 		expect(stageOf({ ...drafted, approachState: 'failed' })).toBe('ready_to_send');
+	});
+
+	it('keeps an email written before the research at researching, to be written again', () => {
+		const writtenBefore = { ...drafted, isWrittenFromResearch: false };
+		expect(stageOf(writtenBefore)).toBe('researching');
+		expect(pipelineLineOf(writtenBefore, 'researching')).toBe('Drafted before the research: to be written again from it.');
 	});
 
 	it('moves on to sent, replied and meeting booked', () => {
