@@ -1,17 +1,9 @@
+import './chatbotTrailMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { noSuchPageThroughChatbot, partOutsideChatbot } from './describeChatbotReading';
 import { chatbotId, chatbotReading, ladderRule, membersDatabase, payrollContacts, peoplePageId, personSignedInAs, processPageId, siteTeam, stuartOnSiteTeam } from './chatbotReadingFixtures';
 
 const brain = vi.hoisted(() => ({ page: null as unknown, partsListed: [] as unknown[], partsSearched: [] as unknown[] }));
-
-const trail = vi.hoisted(() => ({ questions: [] as { questionId: string; askedBy: string; question: string }[], readings: [] as Record<string, unknown>[] }));
-
-vi.mock('$lib/server/businessBrain/recordChatbotQuestion', async () => (await import('./businessBrainChatbotTrailFixtures')).trailWriters(trail));
-vi.mock('$lib/server/businessBrain/recordChatbotReading', () => ({
-	recordChatbotReading: async (_supabase: unknown, _place: unknown, made: Record<string, unknown>) => {
-		trail.readings.push(made);
-	}
-}));
 
 vi.mock('$lib/server/organisations/getOrganisation', () => ({
 	getOrganisation: async () => ({ id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' })

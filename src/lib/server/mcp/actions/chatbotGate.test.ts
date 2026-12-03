@@ -1,7 +1,9 @@
+import './chatbotTrailMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { chatbotReadingActions } from './chatbotReadingActions';
 import { isGatedByChatbotRule, notAChatbotYouUse } from '../chatbotGate';
 import { chatbotId, chatbotReading, membersDatabase, personSignedInAs, siteTeam, stuartOnSiteTeam, type MemberRow } from './chatbotReadingFixtures';
+import { chatbotTrail } from './businessBrainChatbotTrailFixtures';
 
 const brain = vi.hoisted(() => {
 	const readings: string[] = [];
@@ -12,15 +14,6 @@ const brain = vi.hoisted(() => {
 	const forgetReadings = () => readings.splice(0);
 	return { switchedOn: ['business_brain'] as string[], members: [] as unknown[], readings, record, forgetReadings };
 });
-
-const trail = vi.hoisted(() => ({ questions: [] as { questionId: string; askedBy: string; question: string }[], readings: [] as Record<string, unknown>[] }));
-
-vi.mock('$lib/server/businessBrain/recordChatbotQuestion', async () => (await import('./businessBrainChatbotTrailFixtures')).trailWriters(trail));
-vi.mock('$lib/server/businessBrain/recordChatbotReading', () => ({
-	recordChatbotReading: async (_supabase: unknown, _place: unknown, made: Record<string, unknown>) => {
-		trail.readings.push(made);
-	}
-}));
 
 vi.mock('$lib/server/organisations/getOrganisation', () => ({
 	getOrganisation: async (_supabase: unknown, organisationId: string) =>
@@ -48,8 +41,8 @@ describe('who may read through a chatbot', () => {
 		brain.switchedOn = ['business_brain'];
 		brain.members = [stuartOnSiteTeam];
 		brain.forgetReadings();
-		trail.questions.splice(0);
-		trail.readings.splice(0);
+		chatbotTrail.questions.splice(0);
+		chatbotTrail.readings.splice(0);
 	});
 
 	it('only reads, and every reading through a chatbot asks the chatbot rule first', () => {
@@ -60,7 +53,7 @@ describe('who may read through a chatbot', () => {
 	it('refuses a person the chatbot does not name, and reads nothing for them', async () => {
 		for (const name of readings) expect(await chatbotReading(name).run(nigel, throughSiteTeam)).toBe(notAChatbotYouUse);
 		expect(brain.readings).toEqual([]);
-		expect(trail.readings.map((made) => (made.reading as { outcome: string }).outcome)).toEqual(['refused', 'refused', 'refused']);
+		expect(chatbotTrail.readings.map((made) => (made.reading as { outcome: string }).outcome)).toEqual(['refused', 'refused', 'refused']);
 	});
 
 	it('refuses a person taken off the chatbot', async () => {
