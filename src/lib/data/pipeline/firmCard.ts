@@ -1,0 +1,16 @@
+import type { PipelineStage } from './pipelineStages';
+import type { ProspectApproach } from '../approaches/approach';
+import type { ProspectFinding } from '../prospectResearch/prospectFinding';
+import type { ResearchTopic } from '../prospectResearch/researchTopics';
+import type { RouteShown } from '../routeDisplay';
+
+/** One firm opened on the Pipeline: what we found on one side, the email written from it on the other. */
+export type FirmCard = {
+	companyNumber: string;
+	name: string;
+	stage: PipelineStage;
+	line: string;
+	research: { topic: ResearchTopic; kept: ProspectFinding | null }[];
+	route: RouteShown | null;
+	approach: ProspectApproach | null;
+};
