@@ -20,6 +20,7 @@
 			A Claude drafts an approach for each firm YBT picked. Read the batch, take out any email that should not go, then approve or
 			reject it as a whole. Every email carries a line to stop us writing again, and each one sent is logged on its lead.
 		</p>
+		<p class="text-chalk/70">Emails that have gone are in the <a href="/clients/outbox" class="text-chalk underline">Outbox</a>.</p>
 	</div>
 	<FormErrorNote message={form?.message ?? null} />
 	<OpenBatchPanel batch={data.openBatch} approaches={data.approaches} />
