@@ -12,14 +12,10 @@ export type HeroPromise = {
 
 export const heroAudience = 'For UK business owners & MDs';
 
-export const heroChecklist = [
-	'Process mapping.',
-	'Design.',
-	'Engineering.',
-	'AI connector.',
-	'Security.',
-	'Hosting.'
-];
+export const heroHeadline = 'We turn your business into an AI-first company';
+
+export const heroIntroduction =
+	'We map how your business runs, automate the way information moves through it, and build you software you change by asking.';
 
 export const heroPromises: HeroPromise[] = [
 	{
