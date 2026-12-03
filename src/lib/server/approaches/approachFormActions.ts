@@ -1,8 +1,11 @@
 import { fail } from '@sveltejs/kit';
 import { approveBatch, rejectBatch } from './reviewApproachBatch';
 import { describeBatchSending } from '$lib/data/approaches/describeBatchSending';
+import { isUuid } from '$lib/data/isUuid';
 import { getProfileFlags } from '$lib/server/auth/getProfileFlags';
 import { readOpenBatch } from './approachBatchWriter';
+import { askForRedraft } from './approachRedraftWriter';
+import { readRedraftNote } from './validateApproachRedraft';
 import { removeDraft } from './approachWriter';
 import { requireStaff } from '$lib/server/auth/requireStaff';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
@@ -11,7 +14,7 @@ import type { RequestEvent } from '@sveltejs/kit';
 
 const badRequest = 400;
 const forbidden = 403;
-const notInOpenBatch = 'That email is not a draft in the open batch any more, so nothing was taken out.';
+const notInOpenBatch = 'That email is not a draft in the open batch any more, so nothing was changed.';
 const onlyAdministrators = 'Only an administrator turns automatic sending on or off.';
 const switchedOn = 'on';
 
@@ -29,6 +32,18 @@ export const approachFormActions = {
 		const isRemoved = open !== null && (await removeDraft(locals.supabase, await readField(request, 'approachId'), open.id));
 		if (!isRemoved) return fail(badRequest, { message: notInOpenBatch });
 		return { message: 'Taken out of the batch. Its firm can be drafted for again.' };
+	},
+	rerun: async ({ locals, request }: FormEvent) => {
+		await requireStaff(locals);
+		const form = await request.formData();
+		const note = readRedraftNote(String(form.get('note') ?? ''));
+		if (note !== null && typeof note === 'object') return fail(badRequest, { message: note.refusal });
+		const approachId = String(form.get('approachId') ?? '');
+		if (!isUuid(approachId)) return fail(badRequest, { message: notInOpenBatch });
+		const open = await readOpenBatch(locals.supabase);
+		const isAsked = open !== null && (await askForRedraft(locals.supabase, approachId, open.id, note));
+		if (!isAsked) return fail(badRequest, { message: notInOpenBatch });
+		return { message: 'Asked for a redraft. The next drafting run writes it again, or paste its prompt into your Claude now.' };
 	},
 	approve: async ({ locals, request }: FormEvent) => {
 		const reviewer = await requireStaff(locals);

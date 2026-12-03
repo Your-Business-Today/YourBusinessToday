@@ -14,6 +14,8 @@ export type ProspectApproach = ApproachDraft & {
 	sentAt: string | null;
 	optedOutAt: string | null;
 	optOutToken: string;
+	redraftAskedAt: string | null;
+	redraftNote: string | null;
 };
 
 /** A batch of approaches: the open one being drafted into, or one reviewed, with how many of its emails went. */
