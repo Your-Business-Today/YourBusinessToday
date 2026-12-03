@@ -9,7 +9,7 @@ const refusals = {
 	longBody: `Keep the body to ${newsletterIssueLimits.longestBody} characters.`
 };
 
-/** The issue's words, or the one thing wrong with them, checked against the columns of migration 0307 before anything is written. */
+/** The issue's words, or the one thing wrong with them, checked against the columns of migration 0309 before anything is written. */
 export function validateNewsletterIssue(wording: NewsletterIssueWording): NewsletterIssueWording | string {
 	const { subject, previewText, body } = wording;
 	if (subject === '') return refusals.noSubject;

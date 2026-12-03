@@ -16,7 +16,7 @@ const membersByField = {
 
 const ruleGuidance =
 	'Use live_projects for a cost every live project uses, such as a hosting plan, so the split follows the projects without anyone changing the shared cost: ' +
-	'a project put on hold or completed shares the month it happened and leaves from the month after, and one moved into building joins that month. ' +
+	'a project put on hold or completed shares the month it happened and leaves from the month after, a project closed leaves from the month it closed, and one moved into building joins that month. ' +
 	"A project's status is kept month by month from 25 Nov 2026; the months before are read with the status it had then.";
 
 const answers = {

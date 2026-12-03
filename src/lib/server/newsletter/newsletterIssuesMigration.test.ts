@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { newsletterIssueLimits } from '$lib/data/newsletter/newsletterIssueRules';
 
-const migration = readFileSync('migrations/0307_newsletter_issues.sql', 'utf8');
+const migration = readFileSync('migrations/0309_newsletter_issues.sql', 'utf8');
 const statements = migration.replace(/--.*$/gm, '');
 const destructiveStatement = /\b(?:drop table|drop column|delete from|truncate|alter column|rename|drop constraint)\b/i;
 

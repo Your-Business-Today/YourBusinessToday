@@ -1,4 +1,4 @@
--- 0307: YBT Weekly written over the connector, approved, and sent by YBT itself to the mailing list.
+-- 0309: YBT Weekly written over the connector, approved, and sent by YBT itself to the mailing list.
 --
 -- James, 3 Dec 2026 (task 748a1418): "add a newsletter and signup ... so we can write the
 -- newsletter with mcp and send it out to the mailing list and people can sign up etc". On his

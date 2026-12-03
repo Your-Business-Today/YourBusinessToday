@@ -2,7 +2,7 @@
  * The column limits of prospect_approaches (0301), stated once for the door, the review page and the migration.
  * The email limit is emailAddressLimits.longestAddress, read where the address is checked.
  */
-export const approachLimits = { longestSubject: 200, longestBody: 5000 } as const;
+export const approachLimits = { longestSubject: 200, longestBody: 5000, longestRedraftNote: 1000 } as const;
 
 /**
  * The most approach emails YBT sends in one UK day, reviewed or automatic. A new sending address that mails hundreds

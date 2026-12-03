@@ -41,6 +41,10 @@ describe('validateProjectDetails', () => {
 		}
 	});
 
+	it('takes Closed as a status of its own, as the site picker and update_project_details both send it', () => {
+		expect(validateProjectDetails({ ...claim, status: 'closed' })).toEqual({ ...held, status: 'closed' });
+	});
+
 	it('refuses a status or database kind the check constraints do not list', () => {
 		expect(validateProjectDetails({ ...claim, status: 'active' })).toBe(wrongStatus);
 		expect(validateProjectDetails({ ...claim, database: { ...claim.database, kind: 'mysql' } })).toBe(wrongDatabaseKind);

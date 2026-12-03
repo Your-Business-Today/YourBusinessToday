@@ -1,4 +1,4 @@
-/** The limits an issue of YBT Weekly is held to: the connector checks them first, and migration 0307 states them again. */
+/** The limits an issue of YBT Weekly is held to: the connector checks them first, and migration 0309 states them again. */
 export const newsletterIssueLimits = {
 	longestSubject: 150,
 	longestPreview: 200,

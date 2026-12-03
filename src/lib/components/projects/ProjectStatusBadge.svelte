@@ -11,6 +11,7 @@
 		testing: 'warning',
 		maintenance: 'progress',
 		complete: 'neutral',
+		closed: 'neutral',
 		on_hold: 'negative'
 	};
 </script>

@@ -3,20 +3,24 @@ import { describeRefactorCadence, isRefactorRoundDue } from './isRefactorRoundDu
 
 describe('isRefactorRoundDue', () => {
 	it('is due at the cadence and beyond it', () => {
-		expect(isRefactorRoundDue({ refactorEveryDeploys: 10, deploysSinceRefactor: 10, hasOpenRound: false })).toBe(true);
-		expect(isRefactorRoundDue({ refactorEveryDeploys: 10, deploysSinceRefactor: 14, hasOpenRound: false })).toBe(true);
+		expect(isRefactorRoundDue({ refactorEveryDeploys: 10, deploysSinceRefactor: 10, hasOpenRound: false, isProjectClosed: false })).toBe(true);
+		expect(isRefactorRoundDue({ refactorEveryDeploys: 10, deploysSinceRefactor: 14, hasOpenRound: false, isProjectClosed: false })).toBe(true);
 	});
 
 	it('is not due before the cadence is reached', () => {
-		expect(isRefactorRoundDue({ refactorEveryDeploys: 10, deploysSinceRefactor: 9, hasOpenRound: false })).toBe(false);
+		expect(isRefactorRoundDue({ refactorEveryDeploys: 10, deploysSinceRefactor: 9, hasOpenRound: false, isProjectClosed: false })).toBe(false);
 	});
 
 	it('never raises a second round while one is open', () => {
-		expect(isRefactorRoundDue({ refactorEveryDeploys: 10, deploysSinceRefactor: 30, hasOpenRound: true })).toBe(false);
+		expect(isRefactorRoundDue({ refactorEveryDeploys: 10, deploysSinceRefactor: 30, hasOpenRound: true, isProjectClosed: false })).toBe(false);
 	});
 
 	it('is never due when the cadence is off', () => {
-		expect(isRefactorRoundDue({ refactorEveryDeploys: 0, deploysSinceRefactor: 100, hasOpenRound: false })).toBe(false);
+		expect(isRefactorRoundDue({ refactorEveryDeploys: 0, deploysSinceRefactor: 100, hasOpenRound: false, isProjectClosed: false })).toBe(false);
+	});
+
+	it('is never due on a closed project, however many deploys have landed', () => {
+		expect(isRefactorRoundDue({ refactorEveryDeploys: 10, deploysSinceRefactor: 30, hasOpenRound: false, isProjectClosed: true })).toBe(false);
 	});
 
 	it('reads as a sentence on the project', () => {

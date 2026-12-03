@@ -4,6 +4,7 @@ import { clientDocumentActions } from './clientDocumentActions';
 import { contractPackActions } from './contractPackActions';
 import { contractPackSendingActions } from './contractPackSendingActions';
 import { serviceEndConfirmationActions } from './serviceEndConfirmationActions';
+import { serviceEndStepActions } from './serviceEndStepActions';
 import { contractPackCountersigningActions } from './contractPackCountersigningActions';
 import { companyResearchActions } from './companyResearchActions';
 import { emailOwnerActions } from './emailOwnerActions';
@@ -13,6 +14,7 @@ import { peopleRegisterActions } from './peopleRegisterActions';
 import { personApproachActions } from './personApproachActions';
 import { personLinkActions } from './personLinkActions';
 import { personResearchActions } from './personResearchActions';
+import { captureActions } from './captureActions';
 import { personUpdateActions } from './personUpdateActions';
 import { clientDetailActions } from './clientDetailActions';
 import { clientGroupActions } from './clientGroupActions';
@@ -65,6 +67,7 @@ export const clientActions: McpAction[] = [
 	...officerActions,
 	...officerAppointmentActions,
 	...personResearchActions,
+	...captureActions,
 	...personApproachActions,
 	...clientProjectActions,
 	...clientRemovalActions,
@@ -72,6 +75,7 @@ export const clientActions: McpAction[] = [
 	...contractPackActions,
 	...contractPackSendingActions,
 	...serviceEndConfirmationActions,
+	...serviceEndStepActions,
 	...contractPackCountersigningActions,
 	...areaMapActions,
 	...newsletterActions

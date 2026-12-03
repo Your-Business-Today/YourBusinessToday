@@ -1,6 +1,7 @@
 <script lang="ts">
 	import AppointmentImportForm from '$lib/components/people/AppointmentImportForm.svelte';
 	import AskClaudeToResearchPerson from '$lib/components/people/AskClaudeToResearchPerson.svelte';
+	import CapturesSection from '$lib/components/captures/CapturesSection.svelte';
 	import AskClaudeToDraftApproach from '$lib/components/people/AskClaudeToDraftApproach.svelte';
 	import DangerConfirmModal from '$lib/components/site/DangerConfirmModal.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
@@ -53,6 +54,8 @@
 		parents={data.parents}
 		canImport={person.officerId !== null && data.pendingAppointments === null}
 	/>
+
+	<CapturesSection captures={data.captures} />
 
 	<section class="flex flex-col gap-4">
 		<h2 class="font-display text-xl">Notes</h2>
