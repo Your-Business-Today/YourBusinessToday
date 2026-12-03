@@ -11,6 +11,11 @@ describe('the project status filter', () => {
 		expect(matchesProjectStatusFilter('on_hold', 'all')).toBe(true);
 	});
 
+	it('gives Closed a tab of its own, apart from Complete', () => {
+		expect(matchesProjectStatusFilter('closed', 'closed')).toBe(true);
+		expect(matchesProjectStatusFilter('closed', 'complete')).toBe(false);
+	});
+
 	it('keeps only its own status under a status tab', () => {
 		expect(matchesProjectStatusFilter('on_hold', 'on_hold')).toBe(true);
 		expect(matchesProjectStatusFilter('building', 'on_hold')).toBe(false);
@@ -24,6 +29,7 @@ describe('the project status filter', () => {
 			'testing',
 			'maintenance',
 			'complete',
+			'closed',
 			'on_hold',
 			'all'
 		]);
@@ -32,5 +38,6 @@ describe('the project status filter', () => {
 	it('labels each tab in plain words', () => {
 		expect(projectStatusFilterLabel('all')).toBe('All');
 		expect(projectStatusFilterLabel('on_hold')).toBe('On hold');
+		expect(projectStatusFilterLabel('closed')).toBe('Closed');
 	});
 });

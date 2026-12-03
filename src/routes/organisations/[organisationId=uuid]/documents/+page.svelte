@@ -1,13 +1,17 @@
 <script lang="ts">
+	import ClientDocumentList from '$lib/components/admin/documents/ClientDocumentList.svelte';
 	import DocumentAddForm from '$lib/components/projects/documents/DocumentAddForm.svelte';
 	import DocumentShelf from '$lib/components/projects/documents/DocumentShelf.svelte';
+	import ReachableDocuments from '$lib/components/projects/documents/ReachableDocuments.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { dashboardGridClasses, workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data } = $props();
 
 	const documentsTitle = 'Documents';
-	const { pageOwner, documents } = $derived(data);
+	const contractTemplatesHeading = 'Contract templates';
+	const contractTemplatesDescription = 'The contract stack a client signs, to read online or download as Word and fill in.';
+	const { pageOwner, documents, holdings, contractTemplates } = $derived(data);
 	const ownerName = $derived(pageOwner.name);
 </script>
 
@@ -17,7 +21,8 @@
 
 <WorkspaceHeader crumbs={[]} title={documentsTitle}>
 	<p class="text-sm text-chalk-subtle">
-		{ownerName}’s own documents, outputs first. Every change is kept as a version, and your Claude can ask someone on the team for their input.
+		{ownerName}’s own documents, outputs first, then every other organisation’s and project’s you can reach. Every change is kept as a version,
+		and your Claude can ask someone on the team for their input.
 	</p>
 </WorkspaceHeader>
 
@@ -26,4 +31,8 @@
 		<DocumentShelf {documents} {ownerName} />
 		<DocumentAddForm />
 	</div>
+	<ReachableDocuments {holdings} />
+	{#if contractTemplates.length > 0}
+		<ClientDocumentList heading={contractTemplatesHeading} description={contractTemplatesDescription} entries={contractTemplates} />
+	{/if}
 </div>

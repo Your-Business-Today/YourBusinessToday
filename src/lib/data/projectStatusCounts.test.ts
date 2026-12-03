@@ -4,7 +4,8 @@ import { countByStatusFilter } from './projectStatusCounts';
 const projects = [
 	{ name: 'Carp Mania', status: 'building' as const, openTaskCount: 3 },
 	{ name: 'Cod Mania', status: 'on_hold' as const, openTaskCount: 1 },
-	{ name: 'Portal Template', status: 'maintenance' as const, openTaskCount: 0 }
+	{ name: 'Portal Template', status: 'maintenance' as const, openTaskCount: 0 },
+	{ name: 'Jewel Bespoke Build', status: 'closed' as const, openTaskCount: 2 }
 ];
 
 describe('counting projects for each status tab', () => {
@@ -21,5 +22,12 @@ describe('counting projects for each status tab', () => {
 		const shown = countByStatusFilter(projects, { status: 'all', searchText: '', isShowingFinished: true });
 		expect(hidden.get('maintenance')).toBe(0);
 		expect(shown.get('maintenance')).toBe(1);
+	});
+
+	it('counts a closed project with the finished ones, even while it holds open tasks', () => {
+		const hidden = countByStatusFilter(projects, { status: 'all', searchText: '', isShowingFinished: false });
+		const shown = countByStatusFilter(projects, { status: 'all', searchText: '', isShowingFinished: true });
+		expect(hidden.get('closed')).toBe(0);
+		expect(shown.get('closed')).toBe(1);
 	});
 });

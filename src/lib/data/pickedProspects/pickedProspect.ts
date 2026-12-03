@@ -7,7 +7,10 @@ export type PickedFigures = { cash: number; averageEmployees: number; accountsMa
 /** What a scheduled Claude found when it looked for the firm's email: an address and its page, or nothing yet. */
 export type EmailFinding = { email: string; emailSourceUrl: string; emailSearchedAt: string | null };
 
-/** A firm YBT picked by itself, as the list shows it: the register's name and address, and the client it already is, if any. */
+/**
+ * A firm YBT picked by itself, as the list shows it: the register's name and address, the client it already is, if
+ * any, and whether it is waiting for an approach to be drafted.
+ */
 export type PickedProspect = PickedFigures &
 	EmailFinding & {
 		companyNumber: string;
@@ -15,6 +18,7 @@ export type PickedProspect = PickedFigures &
 		registeredAddress: string;
 		pickedAt: string;
 		clientId: string | null;
+		isReadyToApproach: boolean;
 	};
 
 /** Why the firm was picked, in one sentence: "£250k cash at bank and 22 staff on its accounts to 31 Mar 2026." */

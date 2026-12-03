@@ -4,6 +4,7 @@ import { getTasksForProject } from '$lib/server/projects/getTasksForProject';
 import { isRefactorRoundDue } from './isRefactorRoundDue';
 import { nextRoundNumber, openRefactorRound } from './refactorRoundTitle';
 import { raiseRefactorRound } from './raiseRefactorRound';
+import { isProjectClosed } from '$lib/data/projectStatus';
 import type { Project } from '$lib/server/projects/projectRecord';
 
 export type RoundOutcome = 'not_due' | 'raised';
@@ -18,7 +19,8 @@ export async function raiseRefactorRoundIfDue(
 	const reading = {
 		refactorEveryDeploys: project.refactorEveryDeploys,
 		deploysSinceRefactor,
-		hasOpenRound: openRefactorRound(tasks) !== null
+		hasOpenRound: openRefactorRound(tasks) !== null,
+		isProjectClosed: isProjectClosed(project)
 	};
 	if (!isRefactorRoundDue(reading)) return 'not_due';
 	await raiseRefactorRound(supabase, project, nextRoundNumber(tasks), deploysSinceRefactor);
