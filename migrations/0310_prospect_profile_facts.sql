@@ -1,4 +1,4 @@
--- 0309: prospect profile facts — what a staff member's Claude reads from a screenshot of
+-- 0310: prospect profile facts — what a staff member's Claude reads from a screenshot of
 -- someone's profile (0308's captures), kept on the person, each fact pointing at the
 -- capture it came from.
 --
@@ -66,7 +66,7 @@ create index if not exists network_organisations_name on public.network_organisa
 create table if not exists public.person_positions (
 	id uuid primary key default gen_random_uuid(),
 	person_id uuid not null references public.people (id) on delete cascade,
-	organisation_id uuid not null references public.network_organisations (id) on delete cascade,
+	network_organisation_id uuid not null references public.network_organisations (id) on delete cascade,
 	kind text not null,
 	title text,
 	started_on text,
@@ -90,7 +90,7 @@ alter table public.person_positions add constraint person_positions_dates_shape
 	);
 
 create index if not exists person_positions_person on public.person_positions (person_id);
-create index if not exists person_positions_organisation on public.person_positions (organisation_id);
+create index if not exists person_positions_organisation on public.person_positions (network_organisation_id);
 create index if not exists person_positions_capture on public.person_positions (capture_id);
 
 create table if not exists public.person_credentials (

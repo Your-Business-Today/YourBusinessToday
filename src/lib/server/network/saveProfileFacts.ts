@@ -20,7 +20,7 @@ async function positionRowsOf(supabase: SupabaseClient, facts: ProfileFactsRead)
 		const organisationId = await keepNetworkOrganisation(supabase, position.organisation, facts.captureId);
 		rows.push({
 			person_id: facts.personId,
-			organisation_id: organisationId,
+			network_organisation_id: organisationId,
 			kind: position.kind,
 			title: position.title,
 			started_on: position.startedOn,

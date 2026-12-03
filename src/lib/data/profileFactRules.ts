@@ -24,7 +24,7 @@ export const credentialKindLabels: Record<CredentialKind, string> = {
 	talk: 'Talk'
 };
 
-/** The limits migration 0309 puts on the profile facts' columns, stated once for the action and the page. */
+/** The limits migration 0310 puts on the profile facts' columns, stated once for the action and the page. */
 export const profileFactLimits = {
 	longestHeadline: 220,
 	longestLocation: 100,

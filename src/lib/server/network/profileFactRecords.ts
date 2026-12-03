@@ -35,7 +35,7 @@ export function parsePositionRecord(row: Record<string, unknown>): HeldPosition 
 	const organisation = (row.network_organisations ?? {}) as Record<string, unknown>;
 	return {
 		id: row.id as string,
-		organisationId: row.organisation_id as string,
+		organisationId: row.network_organisation_id as string,
 		organisationName: (organisation.name ?? '') as string,
 		kind: row.kind as PositionKind,
 		title: (row.title as string | null) ?? null,
