@@ -12,6 +12,7 @@ import { forgetNetwork } from '$lib/server/people/forgetNetworkFormAction';
 import { getCompaniesForPerson } from '$lib/server/people/getCompaniesForPerson';
 import { getPersonEventsForClients } from '$lib/server/people/getPersonEventsForClients';
 import { importActions, pendingAppointmentsFor } from './importActions';
+import { personAnythingFormActions } from '$lib/server/people/personAnythingFormActions';
 import { personFormActions } from '$lib/server/people/personFormActions';
 import { requireStaff } from '$lib/server/auth/requireStaff';
 import type { Actions, PageServerLoad } from './$types';
@@ -40,6 +41,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 
 export const actions: Actions = {
 	...personFormActions,
+	...personAnythingFormActions,
 	...importActions,
 	forgetNetwork,
 	deletePerson: async ({ locals, params }) => {

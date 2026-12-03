@@ -37,7 +37,9 @@
 					<a href={page} class="text-chalk hover:text-signal">{other.name}</a>
 				{/if}
 				<span>{connectionPhrase(connection)}</span>
-				<CaptureSourceLink captureId={connection.captureId} {captureNames} />
+				{#if connection.captureId !== null}
+					<CaptureSourceLink captureId={connection.captureId} {captureNames} />
+				{/if}
 			</li>
 		{/each}
 	</ul>

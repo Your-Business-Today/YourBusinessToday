@@ -4,6 +4,8 @@ import { approachStates } from '$lib/data/approaches/approachRules';
 import { findingsInOrder } from '$lib/data/prospectResearch/prospectFinding';
 import { invitationsTable } from '$lib/server/preOnboarding/preOnboardingRecord';
 import { pipelineLineOf } from '$lib/data/pipeline/pipelineLine';
+import { isAddedSince } from '$lib/data/prospectContext/contextItem';
+import { readFirmContext } from '$lib/server/prospectContext/contextWriter';
 import { readFindings } from '$lib/server/prospectResearch/findingWriter';
 import { readWayIn } from '$lib/server/pickedProspects/readWayIn';
 import { replyFactsOf } from './readPipelineFacts';
@@ -19,19 +21,22 @@ export type FirmCardReading = Omit<FirmCard, 'route'> & { namedRoute: NamedRoute
 /** Everything one firm's card shows: its stage, its five findings, the warmest way in and its latest email. */
 export async function readFirmCard(supabase: SupabaseClient, prospect: PickedProspect): Promise<FirmCardReading> {
 	const { companyNumber } = prospect;
-	const [findings, approach, reply, isSuppressed, wayIn] = await Promise.all([
+	const [findings, approach, reply, isSuppressed, wayIn, context] = await Promise.all([
 		readFindings(supabase, companyNumber),
 		readLatestApproach(supabase, companyNumber),
 		readReply(supabase, companyNumber),
 		isFirmSuppressed(supabase, companyNumber),
-		readWayIn(supabase, prospect)
+		readWayIn(supabase, prospect),
+		readFirmContext(supabase, companyNumber)
 	]);
 	const approachFacts = approach === null ? {} : approachFactsOfDraft(approach);
 	const firm = { companyNumber, pickedAt: prospect.pickedAt, hasEmail: prospect.email !== '' };
 	const facts = { ...firm, ...nothingYet, findingCount: findings.length, isSuppressed, ...approachFacts, ...reply };
 	const stage = stageOf(facts);
 	const name = prospect.name === '' ? companyNumber : prospect.name;
-	return { companyNumber, name, stage, line: pipelineLineOf(facts, stage), research: findingsInOrder(findings), people: wayIn.directors, namedRoute: wayIn.route, approach };
+	const hasContextSinceEmail = approach !== null && approach.sentAt === null && isAddedSince(context, approach.draftedAt);
+	const shown = { line: pipelineLineOf(facts, stage), research: findingsInOrder(findings), people: wayIn.directors, context, hasContextSinceEmail };
+	return { companyNumber, name, stage, ...shown, namedRoute: wayIn.route, approach };
 }
 
 function approachFactsOfDraft(approach: ProspectApproach) {

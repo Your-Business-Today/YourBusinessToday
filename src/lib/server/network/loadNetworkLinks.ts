@@ -53,7 +53,7 @@ function connectionLink(row: Row, organisationKey: (id: string) => string): Netw
 	const phrase = since === null ? how : `${how} since ${spokenProfileDate(since)}`;
 	const from = endKey(row.from_person_id, row.from_network_organisation_id, organisationKey);
 	const to = endKey(row.to_person_id, row.to_network_organisation_id, organisationKey);
-	return { from, to, phrase, captureId: row.capture_id as string };
+	return { from, to, phrase, captureId: (row.capture_id as string | null) ?? null };
 }
 
 function positionLink(row: Row, organisationKey: (id: string) => string): NetworkLink {

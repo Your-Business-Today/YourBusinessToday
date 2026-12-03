@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { approachFormActions } from '$lib/server/approaches/approachFormActions';
+import { contextFormActions } from '$lib/server/prospectContext/contextFormActions';
 import { holdDirectorFormActions } from '$lib/server/pickedProspects/holdDirectorFormAction';
 import { loadPickedFirm } from '$lib/server/pickedProspects/loadPickedFirm';
 import { pickedProspectFormActions } from '$lib/server/pickedProspects/pickedProspectFormActions';
@@ -17,4 +18,4 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	return loadPickedFirm(locals.supabase, prospect);
 };
 
-export const actions: Actions = { ...approachFormActions, ...pickedProspectFormActions, ...holdDirectorFormActions };
+export const actions: Actions = { ...approachFormActions, ...contextFormActions, ...pickedProspectFormActions, ...holdDirectorFormActions };

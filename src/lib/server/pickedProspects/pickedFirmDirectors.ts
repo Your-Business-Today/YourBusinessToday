@@ -11,8 +11,12 @@ export async function readPickedFirmDirectors(supabase: SupabaseClient, companyN
 	if (!isCompaniesHouseConfigured()) return { directors: [], unreadReason: directorsUnread.notConfigured };
 	const found = await getDirectors(companyNumber).catch(() => null);
 	if (found === null) return { directors: [], unreadReason: directorsUnread.failed };
-	const directors = await Promise.all(found.map(async (director) => ({ officerId: director.officerId, name: director.name, held: await heldRecordOf(supabase, director) })));
+	const directors = await Promise.all(found.map(async (director) => ({ ...directorShown(director), held: await heldRecordOf(supabase, director) })));
 	return { directors, unreadReason: null };
+}
+
+function directorShown({ officerId, name, role, appointedOn }: Director) {
+	return { officerId, name, role, appointedOn };
 }
 
 async function heldRecordOf(supabase: SupabaseClient, director: Director): Promise<HeldDirector | null> {

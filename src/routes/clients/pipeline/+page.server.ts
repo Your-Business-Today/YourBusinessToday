@@ -1,4 +1,5 @@
 import { approachFormActions } from '$lib/server/approaches/approachFormActions';
+import { contextFormActions } from '$lib/server/prospectContext/contextFormActions';
 import { getProfileFlags } from '$lib/server/auth/getProfileFlags';
 import { loadPipelinePage } from '$lib/server/pipeline/loadPipelinePage';
 import { longestPickSeconds, pickMoreFormActions } from '$lib/server/pickedProspects/pickMoreFormAction';
@@ -15,4 +16,4 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	return { ...page, isAdmin: flags.isAdmin };
 };
 
-export const actions: Actions = { ...approachFormActions, ...pickMoreFormActions, ...pickedProspectFormActions };
+export const actions: Actions = { ...approachFormActions, ...contextFormActions, ...pickMoreFormActions, ...pickedProspectFormActions };
