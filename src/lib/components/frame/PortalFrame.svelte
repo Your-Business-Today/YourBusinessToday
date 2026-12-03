@@ -54,7 +54,7 @@
 {/if}
 
 <div class="flex min-h-screen flex-col md:pl-64 print:pl-0">
-	<FrameTopBar {view} {signedInAs} {unreadNotificationCount} onOpenMenu={openDrawer}>
+	<FrameTopBar {view} {signedInAs} {unreadNotificationCount} outboxSentCount={salesJourneyCounts?.sentCount ?? null} onOpenMenu={openDrawer}>
 		{#if openProject !== null}
 			<ProjectSwitcher project={openProject} projects={picks?.projects ?? []} address={url} />
 		{/if}
