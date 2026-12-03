@@ -32,6 +32,17 @@ describe('liveSpellsOf', () => {
 	});
 });
 
+describe('a project closed', () => {
+	it('takes no share from the month it closed, where a project completed shares that month', () => {
+		expect(liveSpellsOf([starting('maintenance'), change('closed', '2026-12')])).toEqual([{ joinedMonth: beforeTheHistoryBegan, leftMonth: '2026-11' }]);
+		expect(liveSpellsOf([starting('maintenance'), change('complete', '2026-12')])).toEqual([{ joinedMonth: beforeTheHistoryBegan, leftMonth: '2026-12' }]);
+	});
+
+	it('takes no share at all when it went live and closed in the same month', () => {
+		expect(liveSpellsOf([starting('scoping'), change('building', '2027-02'), change('closed', '2027-02')])).toEqual([]);
+	});
+});
+
 describe('membersByStatus', () => {
 	it('gives every live spell of every project a member of its own, and none to a project never live', () => {
 		const histories = new Map([
