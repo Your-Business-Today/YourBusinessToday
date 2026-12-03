@@ -32,6 +32,7 @@
 	<OrganisationOverviewTabs
 		{organisation}
 		members={data.members}
+		accountClosures={data.accountClosures ?? []}
 		modules={data.modules}
 		directors={data.directors}
 		billing={data.billing}
