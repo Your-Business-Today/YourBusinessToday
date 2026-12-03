@@ -38,7 +38,8 @@ export function validatePosition(value: unknown, field: string): PositionRead | 
 	return { organisation, kind, title, startedOn, endedOn, isCurrent: given.isCurrent === true };
 }
 
-function validateOrganisation(given: Record<string, unknown>, field: string): OrganisationNamed | Refusal {
+/** The organisation named, matched to a lead or a company where it is one, or the refusal naming the field. */
+export function validateOrganisation(given: Record<string, unknown>, field: string): OrganisationNamed | Refusal {
 	const name = requiredFactText(given.organisation, `${field}.organisation`, longestOrganisationName);
 	if (isRefusal(name)) return name;
 	const kind = factChoice(given.organisationKind ?? 'company', `${field}.organisationKind`, networkOrganisationKinds);

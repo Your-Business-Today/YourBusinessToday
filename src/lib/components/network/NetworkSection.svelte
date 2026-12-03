@@ -1,0 +1,36 @@
+<script lang="ts">
+	import CaptureSourceLink from '$lib/components/people/profile/CaptureSourceLink.svelte';
+	import { connectionPhrase, endPage, otherEnd } from '$lib/data/connectionDisplay';
+	import type { HeldConnection } from '$lib/server/network/connectionRecord';
+
+	let {
+		connections,
+		subjectId,
+		captureNames = new Map()
+	}: { connections: HeldConnection[]; subjectId: string; captureNames?: Map<string, string> } = $props();
+
+	const shown = $derived(connections.map((connection) => ({ connection, other: otherEnd(connection, subjectId) })));
+</script>
+
+<section class="flex flex-col gap-4">
+	<h2 class="font-display text-xl">Network</h2>
+	{#if shown.length === 0}
+		<p class="text-sm text-chalk/50">
+			Nobody yet. Hand your Claude a screenshot of mutual connections, a team page or recommendations and it records who they know.
+		</p>
+	{/if}
+	<ul class="flex flex-col gap-2 text-sm">
+		{#each shown as { connection, other } (connection.id)}
+			{@const page = endPage(other)}
+			<li class="flex flex-wrap gap-x-3 text-chalk/60">
+				{#if page === null}
+					<span class="text-chalk">{other.name}</span>
+				{:else}
+					<a href={page} class="text-chalk hover:text-signal">{other.name}</a>
+				{/if}
+				<span>{connectionPhrase(connection)}</span>
+				<CaptureSourceLink captureId={connection.captureId} {captureNames} />
+			</li>
+		{/each}
+	</ul>
+</section>

@@ -4,7 +4,7 @@ import { companyNumberOf, hasCompanyNumber } from '$lib/server/clients/clientRec
 import { getChildrenOfClient } from '$lib/server/clients/getChildrenOfClient';
 import { getEventsForClient } from '$lib/server/clients/getEventsForClient';
 import { getPeopleForClient } from '$lib/server/clients/getPeopleForClient';
-import { getCaptures } from '$lib/server/captures/getCaptures';
+import { networkOfLead } from '$lib/server/network/networkOfLead';
 import { getPremisesForClient } from '$lib/server/premises/getPremisesForClient';
 import { getProjectsForClient } from '$lib/server/clients/getProjectsForClient';
 import { getRegisterCompany } from '$lib/server/register/getRegisterCompany';
@@ -42,7 +42,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 	if (client === null) error(404, 'That company could not be found');
 	await requireSalesSwitchedOn(locals, client.keptByOrganisationId);
 	keepOnItsRegister(url, params.register, client.stage);
-	const [people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, registerCompany, jobAdverts, conversations, staffMembers, premises, emails, organisationId, preOnboarding, captures] =
+	const [people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, registerCompany, jobAdverts, conversations, staffMembers, premises, emails, organisationId, preOnboarding, network] =
 		await Promise.all([
 			getPeopleForClient(locals.supabase, client.id),
 			getProjectsForClient(locals.supabase, client.id),
@@ -61,10 +61,10 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 			getEmailsForClient(locals.supabase, client.id),
 			findOrganisationOfClient(locals.supabase, client.id),
 			getPreOnboardingForClient(locals.supabase, client.id),
-			getCaptures(locals.supabase, { column: 'client_id', id: client.id })
+			networkOfLead(locals.supabase, client.id)
 		]);
 	const approval = (await describeApprovalsOf(locals.supabase, [client])).get(client.id) ?? '';
-	return { client, approval, people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, ...filedStandingOf(registerCompany), canImportOfficers: canImportOfficersOf(client), jobAdverts, conversations, emails, staffMembers, premises, organisationId, preOnboarding, captures, viewerId: viewer.id };
+	return { client, approval, people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, ...filedStandingOf(registerCompany), canImportOfficers: canImportOfficersOf(client), jobAdverts, conversations, emails, staffMembers, premises, organisationId, preOnboarding, ...network, viewerId: viewer.id };
 };
 
 function canImportOfficersOf(client: NonNullable<Awaited<ReturnType<typeof getClient>>>): boolean {

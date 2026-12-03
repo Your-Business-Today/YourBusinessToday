@@ -1,4 +1,4 @@
-export type LeadSource = 'staff' | 'website' | 'research' | 'companies_house' | 'sighting' | 'food_hygiene' | 'places_dataset' | 'sign_up';
+export type LeadSource = 'staff' | 'website' | 'research' | 'companies_house' | 'sighting' | 'food_hygiene' | 'places_dataset' | 'sign_up' | 'network';
 
 export const leadSourceOrder: LeadSource[] = [
 	'staff',
@@ -8,7 +8,8 @@ export const leadSourceOrder: LeadSource[] = [
 	'sighting',
 	'food_hygiene',
 	'places_dataset',
-	'sign_up'
+	'sign_up',
+	'network'
 ];
 
 export const leadSourceLabels: Record<LeadSource, string> = {
@@ -19,7 +20,8 @@ export const leadSourceLabels: Record<LeadSource, string> = {
 	sighting: 'Sighted on the web',
 	food_hygiene: 'From the Food Standards Agency',
 	places_dataset: 'From a places dataset',
-	sign_up: 'Signed up on the website'
+	sign_up: 'Signed up on the website',
+	network: 'Met through a network'
 };
 
 export function parseLeadSource(value: unknown): LeadSource {
