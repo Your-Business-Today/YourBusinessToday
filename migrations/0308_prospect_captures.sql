@@ -1,4 +1,4 @@
--- 0307: prospect captures — the screenshots a staff member hands their Claude about a
+-- 0308: prospect captures — the screenshots a staff member hands their Claude about a
 -- person or a company (a LinkedIn profile, a company page, a web page), each kept on the
 -- record it is about, so that every fact later read from it can say where it came from.
 --

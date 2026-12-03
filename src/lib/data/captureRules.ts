@@ -14,7 +14,7 @@ export const capturePageKindLabels: Record<CapturePageKind, string> = {
 	other: 'Other page'
 };
 
-/** The limits migration 0307 puts on a capture's columns, stated once for the action and the page. */
+/** The limits migration 0308 puts on a capture's columns, stated once for the action and the page. */
 export const captureLimits = { longestPageAddress: 2000, longestWhatItShows: 500 } as const;
 
 /** Screenshots, or a page saved as a PDF: what a capture's file may be. */
