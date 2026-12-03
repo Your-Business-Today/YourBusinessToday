@@ -22,7 +22,7 @@ function isShownBy(item: TeamWorkItem, filter: TeamWorkFilter): boolean {
 	return isWithAskedPerson && isOnAskedProduct && isAtAskedStatus;
 }
 
-function isAsked(value: string, asked: string | null): boolean {
+function isAsked(value: string | null, asked: string | null): boolean {
 	return asked === null || value === asked;
 }
 

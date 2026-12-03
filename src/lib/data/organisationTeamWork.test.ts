@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { teamWorkAcross, teamWorkGroups } from './organisationTeamWork';
+import { documentInputItemsOf, taskItemsOf } from './teamWorkItems';
 import { departments } from './department';
+import { documentInputArea } from './teamWorkArea';
 import { taskStatuses } from './taskStatus';
 
 const harbour = { id: 'harbour', name: 'Harbour site' };
@@ -10,14 +12,18 @@ function taskOf(id: string, projectId: string, department: (typeof departments)[
 	return { id, projectId, department, title: id, status: taskStatuses.backlog, dueDate };
 }
 
+const contractPack = { id: 'request', documentTitle: 'Contract pack', askedOf: 'nigel', placeId: meadow.id, placeName: meadow.name, href: '/projects/meadow/documents/pack' };
+
 describe('teamWorkGroups', () => {
 	const groups = teamWorkGroups(
-		[
-			taskOf('insurance', harbour.id, departments.administration, null),
-			taskOf('accounts', meadow.id, departments.administration, '2026-11-20'),
-			taskOf('pitch', meadow.id, departments.sales, '2026-11-12')
-		],
-		[harbour, meadow]
+		taskItemsOf(
+			[
+				taskOf('insurance', harbour.id, departments.administration, null),
+				taskOf('accounts', meadow.id, departments.administration, '2026-11-20'),
+				taskOf('pitch', meadow.id, departments.sales, '2026-11-12')
+			],
+			[harbour, meadow]
+		)
 	);
 
 	it('groups every product’s jobs by department, Administration, Sales, then Marketing', () => {
@@ -38,10 +44,37 @@ describe('teamWorkGroups', () => {
 	});
 
 	it('lists every department’s jobs as one, the soonest due first, each keeping its department', () => {
-		expect(teamWorkAcross(groups).map(({ id, department }) => [id, department])).toEqual([
+		expect(teamWorkAcross(groups).map(({ id, area }) => [id, area])).toEqual([
 			['pitch', departments.sales],
 			['accounts', departments.administration],
 			['insurance', departments.administration]
 		]);
+	});
+
+	it('adds Development and Documents after the team’s departments only when a question or a review waits there', () => {
+		const questionOnBuild = taskItemsOf([taskOf('exit-email', harbour.id, departments.development, null)], [harbour]);
+		const withAsks = teamWorkGroups([...questionOnBuild, ...documentInputItemsOf([contractPack])]);
+		expect(withAsks.map(({ label, items }) => [label, items.length])).toEqual([
+			['Administration', 0],
+			['Sales', 0],
+			['Marketing', 0],
+			['Development', 1],
+			['Documents', 1]
+		]);
+	});
+});
+
+describe('documentInputItemsOf', () => {
+	it('gives the person asked the review and the next move, and opens the document', () => {
+		const [review] = documentInputItemsOf([contractPack]);
+		expect(review).toMatchObject({
+			title: 'Input asked on Contract pack',
+			area: documentInputArea,
+			status: null,
+			productName: 'Meadow app',
+			assigneeIds: ['nigel'],
+			nextActionIds: ['nigel'],
+			href: '/projects/meadow/documents/pack'
+		});
 	});
 });
