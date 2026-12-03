@@ -1,0 +1,32 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { isPipelineStage, openingStage, type PipelineStage } from '$lib/data/pipeline/pipelineStages';
+import { loadApproachesPage } from '$lib/server/approaches/loadApproachesPage';
+import { normaliseCompanyNumber } from '$lib/data/prospectRules';
+import { readFirmCard } from './readFirmCard';
+import { readPickedProspect } from '$lib/server/pickedProspects/readPickedProspects';
+import { readPipeline } from './readPipeline';
+import { showRoute } from '$lib/data/routeDisplay';
+import type { FirmCard } from '$lib/data/pipeline/firmCard';
+
+/** The stage the address asks for, or the stage the Pipeline opens on. */
+export function stageAsked(url: URL): PipelineStage {
+	const asked = url.searchParams.get('stage') ?? '';
+	return isPipelineStage(asked) ? asked : openingStage;
+}
+
+/** Everything the Pipeline shows: the stage's firms and counts, the open firm's card, and how sending stands. */
+export async function loadPipelinePage(supabase: SupabaseClient, url: URL) {
+	const stage = stageAsked(url);
+	const openFirm = url.searchParams.get('firm');
+	const [view, card, sending] = await Promise.all([readPipeline(supabase, stage), openCard(supabase, openFirm), loadApproachesPage(supabase)]);
+	return { view, card, sending };
+}
+
+/** The card of the firm the address opens, shown as the page draws it; null when none is open or YBT never picked it. */
+export async function openCard(supabase: SupabaseClient, companyNumber: string | null): Promise<FirmCard | null> {
+	if (companyNumber === null) return null;
+	const prospect = await readPickedProspect(supabase, normaliseCompanyNumber(companyNumber));
+	if (prospect === null) return null;
+	const { namedRoute, ...card } = await readFirmCard(supabase, prospect);
+	return { ...card, route: namedRoute === null ? null : showRoute(namedRoute) };
+}

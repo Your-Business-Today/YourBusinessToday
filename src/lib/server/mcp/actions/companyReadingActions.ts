@@ -6,9 +6,10 @@ import { pickedProspectActions } from './pickedProspectActions';
 import { pickMoreProspectsAction } from './pickMoreProspectsAction';
 import { approachActions } from './approachActions';
 import { prospectResearchActions } from './prospectResearchActions';
+import { pipelineActions } from './pipelineActions';
 import { approachRedraftActions } from './approachRedraftActions';
 import { approachReplyActions } from './approachReplyActions';
 import type { McpAction } from '../actionTypes';
 
 /** What staff read about any company before an approach: its cash from the accounts, who is behind it, a whole territory screened for cash, and the firms YBT picked by itself. */
-export const companyReadingActions: McpAction[] = [...accountsReadingActions, ...companyConnectionActions, ...cashScreenActions, ...cashScreenReadingActions, ...pickedProspectActions, ...prospectResearchActions, pickMoreProspectsAction, ...approachActions, ...approachRedraftActions, ...approachReplyActions];
+export const companyReadingActions: McpAction[] = [...accountsReadingActions, ...companyConnectionActions, ...cashScreenActions, ...cashScreenReadingActions, ...pickedProspectActions, ...prospectResearchActions, ...pipelineActions, pickMoreProspectsAction, ...approachActions, ...approachRedraftActions, ...approachReplyActions];

@@ -10,12 +10,6 @@ export function draftsByFirm(approaches: ProspectApproach[]): Map<string, Prospe
 	return byFirm;
 }
 
-/** The drafts for firms the list does not show, so none waiting for review is hidden. */
-export function draftsForFirmsNotListed(approaches: ProspectApproach[], listedNumbers: string[]): ProspectApproach[] {
-	const listed = new Set(listedNumbers);
-	return approaches.filter((approach) => isWaitingForReview(approach) && !listed.has(approach.companyNumber));
-}
-
 function isWaitingForReview(approach: ProspectApproach): boolean {
 	return approach.state === approachStates.drafted;
 }

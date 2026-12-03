@@ -2,30 +2,30 @@
 	import ApproachDraft from '$lib/components/approaches/ApproachDraft.svelte';
 	import CopyTextButton from '$lib/components/site/CopyTextButton.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
-	import FirmResearchPanel from '$lib/components/prospectResearch/FirmResearchPanel.svelte';
+	import FirmCardView from '$lib/components/pipeline/FirmCardView.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import PickedFirmDirectorsTable from '$lib/components/clients/PickedFirmDirectorsTable.svelte';
 	import PickedProspectActions from '$lib/components/clients/PickedProspectActions.svelte';
-	import WarmestRouteSection from '$lib/components/network/WarmestRouteSection.svelte';
 	import { describeEmailFinding, pickedReason } from '$lib/data/pickedProspects/pickedProspect';
 	import { pickedFirmContextPrompt } from '$lib/data/pickedProspects/pickedFirmContextPrompt';
+	import { pipelineHref } from '$lib/data/pipeline/pipelineStages';
 
 	let { data, form } = $props();
 
-	const { prospect, directors, unreadReason, route, drafts, research } = $derived(data);
+	const { prospect, card, directors, unreadReason, drafts } = $derived(data);
 	const firmName = $derived(prospect.name === '' ? prospect.companyNumber : prospect.name);
 	const contextPrompt = $derived(pickedFirmContextPrompt({ firmName, companyNumber: prospect.companyNumber, directors }));
 	const noDirectors = $derived(unreadReason ?? 'Companies House lists no current directors.');
 </script>
 
 <svelte:head>
-	<title>{firmName} — Picked by YBT</title>
+	<title>{firmName} — Pipeline</title>
 </svelte:head>
 
-<div class="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-16">
+<div class="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-16">
 	<div class="flex flex-col gap-2">
-		<a href="/clients/picked" class="font-display text-sm text-chalk/50 hover:text-chalk">← Picked by YBT</a>
+		<a href={card === null ? '/clients/pipeline' : pipelineHref(card.stage)} class="font-display text-sm text-chalk/50 hover:text-chalk">← Pipeline</a>
 		<PageTitle>{firmName}</PageTitle>
 		<p class="text-sm text-chalk-subtle">{prospect.companyNumber} · {prospect.registeredAddress}</p>
 		<p class="text-chalk/70">{pickedReason(prospect)} Email: {describeEmailFinding(prospect)}.</p>
@@ -38,7 +38,11 @@
 	</div>
 	<FormErrorNote message={form?.message ?? null} />
 
-	<FirmResearchPanel companyNumber={prospect.companyNumber} {research} />
+	{#if card !== null}
+		<DashboardPanel>
+			<FirmCardView {card} />
+		</DashboardPanel>
+	{/if}
 
 	<DashboardPanel title="Add context" isPadded>
 		<div class="flex flex-col gap-3 text-sm text-chalk/70">
@@ -54,10 +58,8 @@
 		<PickedFirmDirectorsTable {directors} emptyMessage={noDirectors} />
 	</DashboardPanel>
 
-	<WarmestRouteSection {route} subjectName={firmName} />
-
 	{#if drafts.length > 0}
-		<DashboardPanel title="Drafts waiting for review" count={drafts.length}>
+		<DashboardPanel title="Drafts waiting to send" count={drafts.length}>
 			{#each drafts as draft (draft.id)}
 				<ApproachDraft approach={draft} />
 			{/each}

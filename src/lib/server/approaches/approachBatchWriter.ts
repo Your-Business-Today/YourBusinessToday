@@ -23,14 +23,6 @@ export async function openBatchId(supabase: SupabaseClient): Promise<string> {
 	return data.id as string;
 }
 
-/** The batches reviewed, the latest first. */
-export async function readReviewedBatches(supabase: SupabaseClient, most: number): Promise<ApproachBatch[]> {
-	const query = supabase.from(approachTables.batches).select(batchColumns).not('outcome', 'is', null);
-	const { data, error } = await query.order('reviewed_at', { ascending: false }).limit(most);
-	if (error) throw error;
-	return data.map(parseBatchRow);
-}
-
 /** An approved batch the daily cap held drafts back from, with who approved it, or null when they have since gone. */
 export type ApprovedBatchWithDrafts = { batchId: string; reviewedBy: string | null };
 

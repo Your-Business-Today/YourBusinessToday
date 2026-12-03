@@ -1,0 +1,38 @@
+import { describeCounts, pipelineSummary, type PipelineCounts } from './pipelineCounts';
+import { pipelineStageLabels } from './pipelineStages';
+import { describeFindings } from '../prospectResearch/describeResearch';
+import { findingNumberOf } from './findingNumbers';
+import { paragraphsWithFindings } from '../approaches/paragraphFindings';
+import type { FirmCard } from './firmCard';
+import type { PipelineView } from './pipelineView';
+import type { ProspectFinding } from '../prospectResearch/prospectFinding';
+
+/** The Pipeline at one stage as a Claude reads it: the summary, the counts, then each firm on a line. */
+export function describePipelineView({ stage, counts, rows, countAtStage }: PipelineView): string {
+	const isCut = rows.length < countAtStage;
+	const cut = isCut ? `, the newest ${rows.length} listed` : '';
+	const heading = `${pipelineStageLabels[stage]}: ${countAtStage} firm(s)${cut}.`;
+	const lines = rows.map((row) => `- ${row.name} (${row.companyNumber}): ${row.line}`);
+	return [pipelineSummary(counts), `By stage: ${countsLine(counts)}`, '', heading, ...lines].join('\n');
+}
+
+function countsLine(counts: PipelineCounts): string {
+	return describeCounts(counts, pipelineStageLabels);
+}
+
+/** One firm's card as a Claude reads it: its stage, the five findings with their pages, and the email with the finding behind each paragraph. */
+export function describeFirmCardText(card: Omit<FirmCard, 'route'>): string {
+	const kept = card.research.flatMap(({ kept: finding }) => (finding === null ? [] : [finding])) as ProspectFinding[];
+	const stage = `${card.name} (${card.companyNumber}) is at ${pipelineStageLabels[card.stage]}: ${card.line}`;
+	return [stage, '', describeFindings(card.name, kept), '', describeEmail(card)].join('\n');
+}
+
+function describeEmail(card: Omit<FirmCard, 'route'>): string {
+	const { approach } = card;
+	if (approach === null) return 'The email: not written yet.';
+	const lines = paragraphsWithFindings(approach.body, approach.paragraphFindings).map(({ paragraph, finding }) => {
+		const number = findingNumberOf(finding);
+		return number === null ? paragraph : `${paragraph} [${number}: ${finding}]`;
+	});
+	return [`The email (${approach.state}, approach ${approach.id}), to ${approach.toEmail}:`, `Subject: ${approach.subject}`, '', ...lines].join('\n');
+}

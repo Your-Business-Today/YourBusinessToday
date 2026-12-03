@@ -2,8 +2,7 @@ import { clientsLink, leadsLink, type NavigationLink } from '$lib/components/sit
 
 /** How many sit at each step of the sales journey, as the step's own page counts them. */
 export type SalesJourneyCounts = {
-	pickedCount: number;
-	awaitingReviewCount: number;
+	readyToSendCount: number;
 	sentCount: number;
 	openLeadCount: number;
 	clientCount: number;
@@ -22,34 +21,18 @@ export type SalesJourneyStep = NavigationLink & {
 	waitingCountName: CountName | null;
 };
 
-/** The sales journey, in the order a sale moves. A later step of the pipeline is added here when it is built. */
+/** The sales journey, in the order a sale moves: every picked firm on one Pipeline, then the leads and the clients. */
 export const salesJourneySteps: SalesJourneyStep[] = [
 	{
 		number: 1,
-		href: '/clients/picked',
-		label: 'Picked firms',
-		purpose: 'Every firm YBT has picked to approach, in any trade, with the email found for each.',
-		countName: 'pickedCount',
-		waitingCountName: null
+		href: '/clients/pipeline',
+		label: 'Pipeline',
+		purpose: 'Every firm YBT picked, by stage: researching, ready to send, sent, replied and meeting booked.',
+		countName: 'readyToSendCount',
+		waitingCountName: 'readyToSendCount'
 	},
 	{
 		number: 2,
-		href: '/clients/approaches',
-		label: 'Approaches to review',
-		purpose: 'The batch of approaches drafted for those firms, to approve and send, and the switch for sending by itself.',
-		countName: 'awaitingReviewCount',
-		waitingCountName: 'awaitingReviewCount'
-	},
-	{
-		number: 3,
-		href: '/clients/outbox',
-		label: 'Outbox',
-		purpose: 'Every approach email that has gone, who it went to, when, and whether the firm has replied.',
-		countName: 'sentCount',
-		waitingCountName: null
-	},
-	{
-		number: 4,
 		href: leadsLink.href,
 		label: leadsLink.label,
 		purpose: 'Everyone we hope to work for, until they sign.',
@@ -57,7 +40,7 @@ export const salesJourneySteps: SalesJourneyStep[] = [
 		waitingCountName: null
 	},
 	{
-		number: 5,
+		number: 3,
 		href: clientsLink.href,
 		label: clientsLink.label,
 		purpose: 'Everyone who has signed, and works with us now or has before.',

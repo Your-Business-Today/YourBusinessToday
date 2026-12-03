@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { approachStates } from './approachRules';
-import { draftsByFirm, draftsForFirmsNotListed } from './draftsByFirm';
+import { draftsByFirm } from './draftsByFirm';
 import type { ProspectApproach } from './approach';
 
 function approachTo(companyNumber: string, id: string, state: ProspectApproach['state'] = approachStates.drafted): ProspectApproach {
@@ -31,9 +31,5 @@ describe('drafts sitting under their firm', () => {
 		const byFirm = draftsByFirm(approaches);
 		expect(byFirm.get('001')?.map((draft) => draft.id)).toEqual(['a', 'b']);
 		expect(byFirm.has('003')).toBe(false);
-	});
-
-	it('keeps the drafts for firms the list does not show', () => {
-		expect(draftsForFirmsNotListed(approaches, ['001']).map((draft) => draft.id)).toEqual(['c']);
 	});
 });
