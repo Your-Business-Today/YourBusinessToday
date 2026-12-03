@@ -17,6 +17,7 @@ import { personResearchActions } from './personResearchActions';
 import { captureActions } from './captureActions';
 import { profileFactActions } from './profileFactActions';
 import { connectionActions } from './connectionActions';
+import { networkActions } from './networkActions';
 import { personUpdateActions } from './personUpdateActions';
 import { clientDetailActions } from './clientDetailActions';
 import { clientGroupActions } from './clientGroupActions';
@@ -72,6 +73,7 @@ export const clientActions: McpAction[] = [
 	...captureActions,
 	...profileFactActions,
 	...connectionActions,
+	...networkActions,
 	...personApproachActions,
 	...clientProjectActions,
 	...clientRemovalActions,

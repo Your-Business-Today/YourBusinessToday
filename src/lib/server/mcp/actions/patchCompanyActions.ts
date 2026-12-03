@@ -1,4 +1,5 @@
 import { describePatchCompany } from './describePatchCompany';
+import { describeLeadNetwork } from './describeLeadNetwork';
 import { describeRegisterCompanies, noSuchRegisterCompany } from './describeRegisterCompany';
 import { filterRegisterCompanies, type RegisterFilters } from '$lib/server/register/filterRegisterCompanies';
 import { getPatch } from '$lib/server/patches/getPatch';
@@ -74,5 +75,5 @@ async function readOne(caller: McpCaller, input: Record<string, unknown>): Promi
 	if (patch === null) return noSuchPatch;
 	const reading = await readCompanyInPatch(caller.supabase, patch, readText(input, 'companyNumber').toUpperCase());
 	if (reading === null) return noSuchRegisterCompany;
-	return describePatchCompany(reading);
+	return [describePatchCompany(reading), await describeLeadNetwork(caller, reading.standing)].join('\n\n');
 }

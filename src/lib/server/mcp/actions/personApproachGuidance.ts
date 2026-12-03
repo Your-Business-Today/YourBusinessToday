@@ -1,6 +1,7 @@
 import { personNoteTitles } from '$lib/data/personNoteKind';
 import { personApproachLimits } from '$lib/data/personApproachRules';
 import { aiFirstMessage, jamesVoice } from './aiFirstMessage';
+import { approachNetworkSentence } from './networkGuidance';
 
 const { longestOpeningMessage, longestCallPlan } = personApproachLimits;
 
@@ -15,7 +16,8 @@ const whoWeAreAndHowWeWrite =
 	' ' +
 	aiFirstMessage +
 	' Open with who James is and the message, tie what we know of their business to the benefits that fit it, and ' +
-	'ask for a short conversation. Address the person by first name.';
+	'ask for a short conversation. Address the person by first name. ' +
+	approachNetworkSentence;
 
 /** How a staff member's Claude drafts an approach and saves it on the person. */
 export const savePersonApproachGuidance =
