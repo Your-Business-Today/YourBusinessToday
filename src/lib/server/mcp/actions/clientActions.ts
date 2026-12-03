@@ -38,6 +38,7 @@ import { leadFromEmailActions } from './leadFromEmailActions';
 import { officerActions } from './officerActions';
 import { officerAppointmentActions } from './officerAppointmentActions';
 import { salesLeaderboardActions } from './salesLeaderboardActions';
+import { newsletterActions } from './newsletterActions';
 import type { McpAction } from '../actionTypes';
 
 export const clientActions: McpAction[] = [
@@ -80,5 +81,6 @@ export const clientActions: McpAction[] = [
 	...serviceEndConfirmationActions,
 	...serviceEndStepActions,
 	...contractPackCountersigningActions,
-	...areaMapActions
+	...areaMapActions,
+	...newsletterActions
 ];
