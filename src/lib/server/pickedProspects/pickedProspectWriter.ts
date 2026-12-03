@@ -11,6 +11,13 @@ export async function insertPickedProspects(supabase: SupabaseClient, rows: Reco
 	if (error) throw error;
 }
 
+/** How many firms have ever been picked: a firm is picked once, so the count only grows. */
+export async function countPickedProspects(supabase: SupabaseClient): Promise<number> {
+	const { count, error } = await supabase.from(pickedTable).select('company_number', { count: 'exact', head: true });
+	if (error) throw error;
+	return count ?? 0;
+}
+
 export async function getPickedProspect(supabase: SupabaseClient, companyNumber: string): Promise<PickedProspectRow | null> {
 	const { data, error } = await supabase.from(pickedTable).select(pickedProspectColumns).eq('company_number', companyNumber).maybeSingle();
 	if (error) throw error;
