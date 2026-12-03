@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { doneTaskStatus, isTaskDone, parseTaskStatus } from '$lib/data/taskStatus';
-import { onHoldProjectStatus } from '$lib/data/projectStatus';
+import { unworkedProjectStatusList } from '$lib/server/projects/unworkedProjects';
 import { departments } from '$lib/data/department';
 import { isBugTitle } from '$lib/data/developmentKind';
 import { parseTaskRecord, type ProjectTask } from '$lib/server/projects/taskRecord';
@@ -25,7 +25,7 @@ export type BuildCandidate = {
 };
 
 /**
- * Every open buildable development task on the projects not on hold, in the order the queue will take them; a task
+ * Every open buildable development task on the projects neither on hold nor closed, in the order the queue will take them; a task
  * that changes the design and has not been approved by YBT is never one of them, nor any task of a goal holding one.
  */
 export async function readBuildCandidates(
@@ -40,7 +40,7 @@ export async function readBuildCandidates(
 		.eq('is_buildable', true)
 		.eq('department', departments.development)
 		.neq('status', doneTaskStatus)
-		.neq('project.status', onHoldProjectStatus)
+		.not('project.status', 'in', unworkedProjectStatusList)
 		.order('priority', { ascending: true })
 		.limit(candidatesRead);
 	if (error) throw error;

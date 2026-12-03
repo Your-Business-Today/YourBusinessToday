@@ -22,7 +22,7 @@ function buildableRow(id: string, designReviewState: string | null): Record<stri
 function databaseHolding(rows: Record<string, unknown>[]): SupabaseClient {
 	const answer = { data: rows, error: null };
 	const query: Record<string, unknown> = {};
-	for (const step of ['select', 'in', 'eq', 'neq', 'order']) query[step] = () => query;
+	for (const step of ['select', 'in', 'eq', 'neq', 'not', 'order']) query[step] = () => query;
 	query.limit = () => Promise.resolve(answer);
 	return { from: () => query } as unknown as SupabaseClient;
 }
@@ -56,7 +56,7 @@ function databaseWithHeldGoals(rows: Record<string, unknown>[], heldGoalIds: str
 	const from = () => {
 		const answer = answers.shift();
 		const query: Record<string, unknown> = { then: (resolve: (value: unknown) => void) => resolve(answer) };
-		for (const step of ['select', 'in', 'eq', 'neq', 'order']) query[step] = () => query;
+		for (const step of ['select', 'in', 'eq', 'neq', 'not', 'order']) query[step] = () => query;
 		query.limit = () => Promise.resolve(answer);
 		return query;
 	};
