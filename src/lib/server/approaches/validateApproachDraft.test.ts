@@ -2,18 +2,30 @@ import { describe, expect, it } from 'vitest';
 import { approachLimits } from '$lib/data/approaches/approachRules';
 import { readApproachWording } from './validateApproachDraft';
 
-describe('an approach a Claude drafts', () => {
-	it('keeps the wording with the company number in its register form', () => {
-		expect(readApproachWording('1234567', 'Your quotes', 'Hello.')).toEqual({ companyNumber: '01234567', subject: 'Your quotes', body: 'Hello.' });
+const body = 'Hi Faye,\n\nYou run weddings.\n\nForty staff.';
+const paragraphFindings = ['none', 'what_they_do', 'the_numbers'];
+
+describe('reading an approach draft', () => {
+	it('keeps the wording, the number in register form and the finding behind each paragraph', () => {
+		expect(readApproachWording('1234567', { subject: 'Your quotes', body, paragraphFindings })).toEqual({
+			companyNumber: '01234567',
+			subject: 'Your quotes',
+			body,
+			paragraphFindings
+		});
 	});
 
-	it('refuses an empty subject or body, naming the field', () => {
-		expect(readApproachWording('01234567', '', 'Hello.')).toContain('subject is needed');
-		expect(readApproachWording('01234567', 'Your quotes', '')).toContain('body is needed');
+	it('refuses an empty subject or body', () => {
+		expect(readApproachWording('01234567', { subject: '', body, paragraphFindings })).toContain('subject is needed');
+		expect(readApproachWording('01234567', { subject: 'Your quotes', body: '', paragraphFindings })).toContain('body is needed');
 	});
 
-	it('refuses words longer than the column holds rather than cutting them', () => {
+	it('refuses a body over its limit', () => {
 		const longBody = 'a'.repeat(approachLimits.longestBody + 1);
-		expect(readApproachWording('01234567', 'Your quotes', longBody)).toContain(`at most ${approachLimits.longestBody}`);
+		expect(readApproachWording('01234567', { subject: 'Your quotes', body: longBody, paragraphFindings })).toContain(`at most ${approachLimits.longestBody}`);
+	});
+
+	it('refuses an email that does not say which finding each paragraph used', () => {
+		expect(readApproachWording('01234567', { subject: 'Your quotes', body, paragraphFindings: [] })).toContain('the body has 3');
 	});
 });

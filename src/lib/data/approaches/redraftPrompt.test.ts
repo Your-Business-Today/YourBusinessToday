@@ -18,7 +18,8 @@ const approach: ProspectApproach = {
 	optedOutAt: null,
 	optOutToken: 'token',
 	redraftAskedAt: null,
-	redraftNote: null
+	redraftNote: null,
+	paragraphFindings: null
 };
 
 describe('the prompt a reviewer copies to redraft one approach', () => {

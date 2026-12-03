@@ -25,10 +25,12 @@ export async function getPickedProspect(supabase: SupabaseClient, companyNumber:
 }
 
 const readyToApproachView = 'picked_prospects_ready_to_approach';
+const needingResearchView = 'picked_prospects_needing_research';
 
 /**
- * The firms picked, the newest first; or those nobody has looked for an email for yet, the longest waiting first; or
- * those with an email, never approached and not asked to be left alone, the longest waiting first.
+ * The firms picked, the newest first; or, the longest waiting first, those nobody has looked for an email for yet,
+ * those not yet sent an approach whose five findings are not all kept, or those researched, with an email, never approached
+ * and not asked to be left alone.
  */
 export async function readPickedRows(supabase: SupabaseClient, listing: PickedListing, most: number): Promise<PickedProspectRow[]> {
 	const { data, error } = await pickedQuery(supabase, listing).limit(most);
@@ -45,6 +47,7 @@ function allPicked(supabase: SupabaseClient) {
 const pickedQueries: Record<PickedListing, PickedQueryBuilder> = {
 	[pickedListings.all]: allPicked,
 	[pickedListings.needingEmail]: (supabase) => supabase.from(pickedTable).select(pickedProspectColumns).is('email_searched_at', null).order('picked_at'),
+	[pickedListings.needingResearch]: (supabase) => supabase.from(needingResearchView).select(pickedProspectColumns).order('picked_at'),
 	[pickedListings.readyToApproach]: (supabase) => supabase.from(readyToApproachView).select(pickedProspectColumns).order('picked_at')
 };
 
@@ -52,7 +55,7 @@ function pickedQuery(supabase: SupabaseClient, listing: PickedListing) {
 	return pickedQueries[listing](supabase);
 }
 
-/** The picked firm, when it has an email, has never been approached and has not asked to be left alone; otherwise null. */
+/** The picked firm, when it is researched, has an email, has never been approached and has not asked to be left alone; otherwise null. */
 export async function getReadyToApproach(supabase: SupabaseClient, companyNumber: string): Promise<PickedProspectRow | null> {
 	const { data, error } = await supabase.from(readyToApproachView).select(pickedProspectColumns).eq('company_number', companyNumber).maybeSingle();
 	if (error) throw error;

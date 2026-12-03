@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { findRegisterStanding } from '$lib/server/clients/area/findRegisterStanding';
+import { countFindings } from '$lib/server/prospectResearch/findingWriter';
 import { getPickedProspect, readPickedRows, readReadyToApproachNumbers } from './pickedProspectWriter';
 import type { PickedProspectRow } from './pickedProspectRecord';
 import type { PickedListing } from '$lib/data/pickedProspects/pickedListing';
@@ -12,7 +13,7 @@ export const mostPickedListed = 200;
 
 /**
  * The picked firms with the register's name and address, the client each already is on the register, if any, and
- * whether each is waiting for an approach.
+ * whether each is waiting for an approach, and how many of its five findings are kept.
  */
 export async function readPickedProspects(supabase: SupabaseClient, listing: PickedListing, most: number): Promise<PickedProspect[]> {
 	return withRegisterStanding(supabase, await readPickedRows(supabase, listing, most));
@@ -28,15 +29,17 @@ export async function readPickedProspect(supabase: SupabaseClient, companyNumber
 
 async function withRegisterStanding(supabase: SupabaseClient, rows: PickedProspectRow[]): Promise<PickedProspect[]> {
 	const companyNumbers = rows.map((row) => row.companyNumber);
-	const [companies, standings, readyNumbers] = await Promise.all([
+	const [companies, standings, readyNumbers, findingCounts] = await Promise.all([
 		readRegisterCompaniesByNumber(supabase, companyNumbers),
 		findRegisterStanding(supabase, companyNumbers),
-		readReadyToApproachNumbers(supabase, companyNumbers)
+		readReadyToApproachNumbers(supabase, companyNumbers),
+		countFindings(supabase, companyNumbers)
 	]);
 	return rows.map((row) => {
 		const standing = standings.get(row.companyNumber) ?? null;
 		const isReadyToApproach = readyNumbers.has(row.companyNumber);
-		return { ...row, ...namedBy(companies.get(row.companyNumber)), clientId: standing?.clientId ?? null, isReadyToApproach };
+		const findingCount = findingCounts.get(row.companyNumber) ?? 0;
+		return { ...row, ...namedBy(companies.get(row.companyNumber)), clientId: standing?.clientId ?? null, isReadyToApproach, findingCount };
 	});
 }
 

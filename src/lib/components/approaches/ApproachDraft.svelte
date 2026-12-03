@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ApproachParagraphs from '$lib/components/prospectResearch/ApproachParagraphs.svelte';
 	import ApproachRerunForm from './ApproachRerunForm.svelte';
 	import Button from '$lib/components/site/Button.svelte';
 	import CopyTextButton from '$lib/components/site/CopyTextButton.svelte';
@@ -35,5 +36,5 @@
 		<p class="text-xs text-chalk/60">Waiting for a redraft{approach.redraftNote === null ? '' : `: ${approach.redraftNote}`}</p>
 	{/if}
 	<p class="font-display text-sm font-medium text-chalk">{approach.subject}</p>
-	<p class="text-sm whitespace-pre-line text-chalk/80">{approach.body}</p>
+	<ApproachParagraphs body={approach.body} paragraphFindings={approach.paragraphFindings} />
 </article>
