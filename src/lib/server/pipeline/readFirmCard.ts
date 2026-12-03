@@ -6,7 +6,7 @@ import { invitationsTable } from '$lib/server/preOnboarding/preOnboardingRecord'
 import { pipelineLineOf } from '$lib/data/pipeline/pipelineLine';
 import { readFindings } from '$lib/server/prospectResearch/findingWriter';
 import { readWayIn } from '$lib/server/pickedProspects/readWayIn';
-import { approachFactsOf, replyFactsOf } from './readPipelineFacts';
+import { replyFactsOf } from './readPipelineFacts';
 import { nothingYet, stageOf } from '$lib/data/pipeline/pipelineFacts';
 import type { FirmCard } from '$lib/data/pipeline/firmCard';
 import type { NamedRoute } from '$lib/server/network/readNetwork';
@@ -26,12 +26,17 @@ export async function readFirmCard(supabase: SupabaseClient, prospect: PickedPro
 		isFirmSuppressed(supabase, companyNumber),
 		readWayIn(supabase, prospect)
 	]);
-	const approachFacts = approach === null ? {} : { approachState: approach.state, subject: approach.subject, sentAt: approach.sentAt };
+	const approachFacts = approach === null ? {} : approachFactsOfDraft(approach);
 	const firm = { companyNumber, pickedAt: prospect.pickedAt, hasEmail: prospect.email !== '' };
 	const facts = { ...firm, ...nothingYet, findingCount: findings.length, isSuppressed, ...approachFacts, ...reply };
 	const stage = stageOf(facts);
 	const name = prospect.name === '' ? companyNumber : prospect.name;
-	return { companyNumber, name, stage, line: pipelineLineOf(facts, stage), research: findingsInOrder(findings), namedRoute: wayIn.route, approach };
+	return { companyNumber, name, stage, line: pipelineLineOf(facts, stage), research: findingsInOrder(findings), people: wayIn.directors, namedRoute: wayIn.route, approach };
+}
+
+function approachFactsOfDraft(approach: ProspectApproach) {
+	const isWrittenFromResearch = approach.paragraphFindings !== null;
+	return { approachState: approach.state, isWrittenFromResearch, subject: approach.subject, sentAt: approach.sentAt };
 }
 
 async function readLatestApproach(supabase: SupabaseClient, companyNumber: string): Promise<ProspectApproach | null> {
