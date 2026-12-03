@@ -43,7 +43,7 @@ export const approachFormActions = {
 		const open = await readOpenBatch(locals.supabase);
 		const isAsked = open !== null && (await askForRedraft(locals.supabase, approachId, open.id, note));
 		if (!isAsked) return fail(badRequest, { message: notInOpenBatch });
-		return { message: 'Asked for a redraft. The next drafting run writes it again, or paste its prompt into your Claude now.' };
+		return { message: 'Queued. The next weekday drafting run writes it again; to have it now, use Copy prompt to add context and paste it into your Claude.' };
 	},
 	approve: async ({ locals, request }: FormEvent) => {
 		const reviewer = await requireStaff(locals);

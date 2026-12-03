@@ -20,8 +20,8 @@
 			<p class="text-xs text-chalk-subtle">{approach.companyNumber} · to {approach.toEmail}</p>
 		</div>
 		<div class="flex flex-wrap items-center gap-2">
-			<CopyTextButton text={redraftPrompt} label="Copy prompt" />
-			<Button look="ghost" onclick={() => (isAskingForRedraft = true)}>Rerun</Button>
+			<CopyTextButton text={redraftPrompt} label="Copy prompt to add context" />
+			<Button look="ghost" onclick={() => (isAskingForRedraft = true)}>Ask the next run to redraft</Button>
 			<form method="POST" action="?/remove">
 				<input type="hidden" name="approachId" value={approach.id} />
 				<Button type="submit" look="ghost" isDestructive>Take out</Button>
