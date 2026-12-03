@@ -2,7 +2,6 @@ import { fail } from '@sveltejs/kit';
 import { addressRateLimit } from '$lib/server/http/addressRateLimit';
 import { readNewsletterSignUp } from '$lib/server/newsletter/readNewsletterSignUp';
 import { recordNewsletterSignUp } from '$lib/server/newsletter/newsletterSignUps';
-import { forwardSignUpsToNewsletter } from '$lib/server/newsletter/forwardSignUpsToNewsletter';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { companyDetails } from '$lib/data/companyDetails';
 import type { Actions } from './$types';
@@ -26,15 +25,6 @@ export const actions: Actions = {
 		} catch {
 			return fail(500, { message: recordingFailedMessage });
 		}
-		await forwardKeepingTheSignUp();
 		return { isSignedUp: true };
 	}
 };
-
-async function forwardKeepingTheSignUp(): Promise<void> {
-	try {
-		await forwardSignUpsToNewsletter(supabaseServiceClient());
-	} catch (error) {
-		console.warn('Newsletter sign-up kept but not yet handed to beehiiv:', error);
-	}
-}
