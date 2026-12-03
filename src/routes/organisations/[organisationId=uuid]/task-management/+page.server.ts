@@ -7,7 +7,7 @@ import type { TeamPerson } from '$lib/data/teamPeople';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const { user, organisation } = await requireOrganisationAccess(locals, params.organisationId);
-	const { groups, peopleByProduct } = await loadTeamWork(locals.supabase, user.id, organisation.id);
+	const { groups, peopleByProduct } = await loadTeamWork(locals.supabase, user.id, organisation);
 	return { organisation, groups, peopleByProduct: namesOnly(peopleByProduct), viewerId: user.id };
 };
 

@@ -1,13 +1,18 @@
-import { departmentLabels, type Department } from './department';
 import { internalDepartments } from './boardSide';
+import { teamWorkAreaLabels, teamWorkAreaOrder, type TeamWorkArea } from './teamWorkArea';
+import type { Department } from './department';
 import type { TaskStatus } from './taskStatus';
 
-/** One of the team's jobs as the organisation's Tasks page lists it: what it is, whose department does it, on which product, who has it, whose move it is, and when it is due. */
+/**
+ * One item on the organisation's Tasks page: a team job, a question waiting on someone on build work, or input asked on a
+ * document. It says what it is, where it sits, on which product, who has it, whose move it is, when it is due and where it opens.
+ * Input asked on a document has no status, and its owner is the person asked.
+ */
 export type TeamWorkItem = {
 	id: string;
 	title: string;
-	department: Department;
-	status: TaskStatus;
+	area: TeamWorkArea;
+	status: TaskStatus | null;
 	dueDate: string | null;
 	productId: string;
 	productName: string;
@@ -16,46 +21,34 @@ export type TeamWorkItem = {
 	href: string;
 };
 
-export type TeamWorkGroup = { department: Department; label: string; items: TeamWorkItem[] };
-
-type TeamTask = { id: string; projectId: string; department: Department; title: string; status: TaskStatus; dueDate: string | null };
-
-type Product = { id: string; name: string };
-
-/** Who is on each job and whose move each job is, by the next-action rule. */
-export type PeopleOnJobs = { assigneeIdsByTask: Map<string, string[]>; nextActionIdsByTask: Map<string, string[]> };
-
-type PeopleOnJob = { assigneeIds: string[]; nextActionIds: string[] };
-
-const noPeopleOnJobs: PeopleOnJobs = { assigneeIdsByTask: new Map(), nextActionIdsByTask: new Map() };
+export type TeamWorkGroup = { area: TeamWorkArea; label: string; items: TeamWorkItem[] };
 
 const undatedLast = '9999-12-31';
 
-/** The team's open jobs across the organisation's products, a group per department, the soonest due first, each with the people assigned to it. */
-export function teamWorkGroups(tasks: TeamTask[], products: Product[], people: PeopleOnJobs = noPeopleOnJobs): TeamWorkGroup[] {
-	const productNames = new Map(products.map((product) => [product.id, product.name]));
-	const itemOf = (task: TeamTask) => teamWorkItemOf(task, productNames.get(task.projectId) ?? '', peopleOn(task.id, people));
-	return internalDepartments.map((department) => {
-		const departmentTasks = tasks.filter((task) => task.department === department);
-		return { department, label: departmentLabels[department], items: departmentTasks.map(itemOf).sort(bySoonestDue) };
+/**
+ * The items an area at a time, the soonest due first. The team's own departments are always listed; the questions on build work
+ * and the input asked on documents only when there is some, so the page grows a tab only for what waits on someone.
+ */
+export function teamWorkGroups(items: TeamWorkItem[]): TeamWorkGroup[] {
+	const groups = teamWorkAreaOrder.map((area) => {
+		const areaItems = items.filter((item) => item.area === area).sort(bySoonestDue);
+		return { area, label: teamWorkAreaLabels[area], items: areaItems };
 	});
+	return groups.filter(isListed);
 }
 
-/** Every department's jobs as one list, the soonest due first. */
+/** Every area's items as one list, the soonest due first. */
 export function teamWorkAcross(groups: TeamWorkGroup[]): TeamWorkItem[] {
 	return groups.flatMap(({ items }) => items).sort(bySoonestDue);
 }
 
-function teamWorkItemOf(task: TeamTask, productName: string, onJob: PeopleOnJob): TeamWorkItem {
-	const { id, title, department, status, dueDate, projectId } = task;
-	const href = `/projects/${projectId}/tasks/${id}`;
-	return { id, title, department, status, dueDate, productId: projectId, productName, ...onJob, href };
+/** Whether the next move on an item is simply with the people who have it, so nobody else needs naming. */
+export function isNextMoveWithOwners(item: TeamWorkItem): boolean {
+	return item.nextActionIds.every((accountId) => item.assigneeIds.includes(accountId));
 }
 
-function peopleOn(taskId: string, people: PeopleOnJobs): PeopleOnJob {
-	const assigneeIds = people.assigneeIdsByTask.get(taskId) ?? [];
-	const nextActionIds = people.nextActionIdsByTask.get(taskId) ?? assigneeIds;
-	return { assigneeIds, nextActionIds };
+function isListed({ area, items }: TeamWorkGroup): boolean {
+	return internalDepartments.includes(area as Department) || items.length > 0;
 }
 
 function bySoonestDue(first: TeamWorkItem, second: TeamWorkItem): number {

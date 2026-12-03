@@ -4,13 +4,15 @@
 	import RecordsCell from '$lib/components/workspace/RecordsCell.svelte';
 	import RecordsTable from '$lib/components/workspace/RecordsTable.svelte';
 	import { formatBritishDate } from '$lib/data/britishDate';
-	import { departmentDotClasses, taskStatusTones } from '$lib/components/projects/internalWork/internalWorkStyles';
-	import { departmentLabels } from '$lib/data/department';
+	import { taskStatusTones } from '$lib/components/projects/internalWork/internalWorkStyles';
+	import { inputAskedStatusTone, teamWorkAreaDotClasses } from './teamWorkAreaStyles';
+	import { documentInputArea, inputAskedStatusLabel, teamWorkAreaLabels } from '$lib/data/teamWorkArea';
 	import { internalStatusLabels } from '$lib/data/internalStatus';
 	import { isPastDue } from '$lib/data/dueDate';
+	import type { BadgeTone } from '$lib/components/site/badgeTones';
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
 	import type { TeamPerson } from '$lib/data/teamPeople';
-	import type { TeamWorkItem } from '$lib/data/organisationTeamWork';
+	import { isNextMoveWithOwners, type TeamWorkItem } from '$lib/data/organisationTeamWork';
 
 	let { items, peopleByProduct }: { items: TeamWorkItem[]; peopleByProduct: Record<string, TeamPerson[]> } = $props();
 
@@ -20,9 +22,18 @@
 		return owners.map((owner) => owner.name).join(', ');
 	}
 
+	function statusLabelOf(item: TeamWorkItem): string {
+		if (item.status === null) return inputAskedStatusLabel;
+		return internalStatusLabels[item.status];
+	}
+
+	function statusToneOf(item: TeamWorkItem): BadgeTone {
+		if (item.status === null) return inputAskedStatusTone;
+		return taskStatusTones[item.status];
+	}
+
 	function nextMoveNoteOf(item: TeamWorkItem): string | null {
-		const isWithOwners = item.nextActionIds.every((accountId) => item.assigneeIds.includes(accountId));
-		if (isWithOwners) return null;
+		if (isNextMoveWithOwners(item)) return null;
 		const people = peopleByProduct[item.productId] ?? [];
 		const movers = people.filter((person) => item.nextActionIds.includes(person.id));
 		return `Next move: ${movers.map((mover) => mover.name).join(', ')}`;
@@ -30,17 +41,17 @@
 
 	const columns: RecordsColumn<TeamWorkItem>[] = [
 		{ key: 'item', label: 'Item', sortValue: (item) => item.title },
-		{ key: 'department', label: 'Department', sortValue: (item) => departmentLabels[item.department] },
+		{ key: 'area', label: 'Department', sortValue: (item) => teamWorkAreaLabels[item.area] },
 		{ key: 'product', label: 'Product', sortValue: (item) => item.productName },
 		{ key: 'owner', label: 'Owner', sortValue: ownerNamesOf },
-		{ key: 'status', label: 'Status', sortValue: (item) => internalStatusLabels[item.status] },
+		{ key: 'status', label: 'Status', sortValue: statusLabelOf },
 		{ key: 'dueDate', label: 'Due date', sortValue: (item) => item.dueDate ?? '' }
 	];
 	const noDueDate = '—';
 </script>
 
 <RecordsTable
-	label="The team's open jobs"
+	label="Everything open across the team"
 	{columns}
 	rows={items}
 	keyOf={(item) => item.id}
@@ -53,19 +64,23 @@
 		<RecordsCell kind="link" href={item.href}>{item.title}</RecordsCell>
 		<RecordsCell label="Department">
 			<span class="inline-flex items-center gap-2">
-				<span class={['h-2 w-2 shrink-0 rounded-full', departmentDotClasses[item.department]]} aria-hidden="true"></span>
-				{departmentLabels[item.department]}
+				<span class={['h-2 w-2 shrink-0 rounded-full', teamWorkAreaDotClasses[item.area]]} aria-hidden="true"></span>
+				{teamWorkAreaLabels[item.area]}
 			</span>
 		</RecordsCell>
 		<RecordsCell label="Product">{item.productName}</RecordsCell>
 		<RecordsCell label="Owner">
 			{@const nextMoveNote = nextMoveNoteOf(item)}
-			<OwnerPicker taskId={item.id} ownerIds={item.assigneeIds} people={peopleByProduct[item.productId] ?? []} isNamesShown />
+			{#if item.area === documentInputArea}
+				{ownerNamesOf(item)}
+			{:else}
+				<OwnerPicker taskId={item.id} ownerIds={item.assigneeIds} people={peopleByProduct[item.productId] ?? []} isNamesShown />
+			{/if}
 			{#if nextMoveNote !== null}
 				<span class="block text-xs text-caution">{nextMoveNote}</span>
 			{/if}
 		</RecordsCell>
-		<RecordsCell kind="status" label="Status"><Badge label={internalStatusLabels[item.status]} tone={taskStatusTones[item.status]} /></RecordsCell>
+		<RecordsCell kind="status" label="Status"><Badge label={statusLabelOf(item)} tone={statusToneOf(item)} /></RecordsCell>
 		<RecordsCell label="Due date" tone={isLate ? 'negative' : 'plain'}>
 			{item.dueDate === null ? noDueDate : formatBritishDate(item.dueDate)}
 		</RecordsCell>

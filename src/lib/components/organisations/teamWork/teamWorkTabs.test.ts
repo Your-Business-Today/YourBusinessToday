@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { everyDepartmentTab, teamWorkOnTab, teamWorkTabsFor } from './teamWorkTabs';
 import { teamWorkGroups } from '$lib/data/organisationTeamWork';
+import { taskItemsOf } from '$lib/data/teamWorkItems';
 import { departments } from '$lib/data/department';
 import { taskStatuses } from '$lib/data/taskStatus';
 
@@ -11,12 +12,14 @@ function taskOf(id: string, department: (typeof departments)[keyof typeof depart
 }
 
 const groups = teamWorkGroups(
-	[
-		taskOf('insurance', departments.administration, '2026-11-20'),
-		taskOf('accounts', departments.administration, null),
-		taskOf('pitch', departments.sales, '2026-11-12')
-	],
-	[harbour]
+	taskItemsOf(
+		[
+			taskOf('insurance', departments.administration, '2026-11-20'),
+			taskOf('accounts', departments.administration, null),
+			taskOf('pitch', departments.sales, '2026-11-12')
+		],
+		[harbour]
+	)
 );
 
 describe('teamWorkTabsFor', () => {

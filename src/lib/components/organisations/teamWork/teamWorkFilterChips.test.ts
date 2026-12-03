@@ -12,9 +12,9 @@ const people = [
 ];
 
 function jobOf(id: string, productName: string, assigneeIds: string[]): TeamWorkItem {
-	const department = departments.administration;
+	const area = departments.administration;
 	const status = taskStatuses.backlog;
-	return { id, title: id, department, status, dueDate: null, productId: productName, productName, assigneeIds, nextActionIds: assigneeIds, href: `/${id}` };
+	return { id, title: id, area, status, dueDate: null, productId: productName, productName, assigneeIds, nextActionIds: assigneeIds, href: `/${id}` };
 }
 
 const tabJobs = [jobOf('insurance', 'YBT', ['james']), jobOf('stripe', 'YBT', ['jeremy']), jobOf('listing', 'Carp Mania', [])];
