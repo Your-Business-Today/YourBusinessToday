@@ -5,15 +5,18 @@
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { dayInWords } from '$lib/data/serviceEnding/dayInWords';
 	import { isReadyToSend, serviceEndConfirmationStates, type ServiceEndConfirmation } from '$lib/data/serviceEnding/serviceEndConfirmation';
+	import type { ExitStep } from '$lib/data/serviceEnding/exitSteps';
 	import ServiceEndEmailPreview from './ServiceEndEmailPreview.svelte';
+	import ServiceEndExitSteps from './ServiceEndExitSteps.svelte';
 	import { serviceEndDateRows } from './serviceEndDateRows';
 	import { serviceEndStateBadges } from './serviceEndStateBadges';
 
-	let { confirmation }: { confirmation: ServiceEndConfirmation } = $props();
+	let { confirmation, steps }: { confirmation: ServiceEndConfirmation; steps: ExitStep[] } = $props();
 
 	const tracker = new FormTracker();
 	const badge = $derived(serviceEndStateBadges[confirmation.state]);
 	const isHeld = $derived(confirmation.state === serviceEndConfirmationStates.held);
+	const isSent = $derived(confirmation.state === serviceEndConfirmationStates.sent);
 	const dateRows = $derived(confirmation.dates === null ? [] : serviceEndDateRows(confirmation.dates));
 </script>
 
@@ -33,7 +36,10 @@
 		</dl>
 	{/if}
 	{#if confirmation.email !== null && confirmation.recipient !== null}
-		<ServiceEndEmailPreview email={confirmation.email} recipient={confirmation.recipient} />
+		<ServiceEndEmailPreview email={confirmation.email} to={`${confirmation.recipient.name} <${confirmation.recipient.email}>`} />
+	{/if}
+	{#if isSent}
+		<ServiceEndExitSteps {confirmation} {steps} />
 	{/if}
 	{#if isReadyToSend(confirmation)}
 		<form method="POST" action="?/sendServiceEndConfirmation" use:enhance={tracker.submit()}>
