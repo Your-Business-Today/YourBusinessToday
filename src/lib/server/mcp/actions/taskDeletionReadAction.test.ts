@@ -1,21 +1,8 @@
+import './taskDeletionMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { noSuchTaskDeletion, taskDeletionActions } from './taskDeletionActions';
 import * as theWorld from './taskDeletionWorld.fixture';
 import type { McpCaller } from '../resolveMcpCaller';
-
-vi.mock('$lib/server/projects/getProject', async () => (await import('./taskDeletionWorld.fixture')).projectsDouble);
-vi.mock(
-	'$lib/server/accounts/getAccountsById',
-	async () => (await import('./taskDeletionWorld.fixture')).accountsDouble
-);
-vi.mock(
-	'$lib/server/projects/taskDeletionReading',
-	async () => (await import('./taskDeletionWorld.fixture')).readingDouble
-);
-vi.mock(
-	'$lib/server/projects/taskDeletionSurroundings',
-	async () => (await import('./taskDeletionWorld.fixture')).surroundingsDouble
-);
 
 const { carpMania } = theWorld;
 const caller = theWorld.caller as unknown as McpCaller;

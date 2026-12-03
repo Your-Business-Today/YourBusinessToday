@@ -1,21 +1,10 @@
 import './booksYourBusinessTodayMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
-import { holdThreePartnersLoans, loanOrganisationId } from './booksLoanWorld.fixture';
+import { holdThreePartnersLoans, laptops, loanOrganisationId, startUpLoan } from './booksLoanWorld.fixture';
 import { idOf, runOnTheLoans as run } from './booksLoanSteps.fixture';
 
 vi.mock('$lib/data/ukClock', () => ({ ukClockAt: () => ({ date: '2026-11-25', time: '18:00' }) }));
-
-const startUpLoan = {
-	title: 'Start Up Loan',
-	loanAmount: 20000,
-	repaidTo: 'Jeremy Ferendinos',
-	monthlyRepayment: 400.76,
-	firstRepaymentMonth: '2026-12',
-	repaymentMonths: 60
-};
-
-const laptops = { purpose: 'Laptops', amount: 3000, expectedReturn: 'Two more builds a month' };
 
 const oneLaptop = { spentOn: '2026-12-03', amount: 1200, description: 'One laptop' };
 
