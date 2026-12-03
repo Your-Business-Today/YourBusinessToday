@@ -1,6 +1,7 @@
 <script lang="ts">
 	import MobileMenuButton from '$lib/components/site/MobileMenuButton.svelte';
 	import NotificationsBell from '$lib/components/site/NotificationsBell.svelte';
+	import OutboxMailIcon from '$lib/components/site/OutboxMailIcon.svelte';
 	import FrameMenu from './FrameMenu.svelte';
 	import type { FrameView } from './frameView';
 	import type { Snippet } from 'svelte';
@@ -9,12 +10,14 @@
 		view,
 		signedInAs,
 		unreadNotificationCount,
+		outboxSentCount = null,
 		onOpenMenu,
 		children
 	}: {
 		view: FrameView;
 		signedInAs: string;
 		unreadNotificationCount: number;
+		outboxSentCount?: number | null;
 		onOpenMenu: () => void;
 		children?: Snippet;
 	} = $props();
@@ -41,6 +44,9 @@
 		{/if}
 		{@render children?.()}
 	</nav>
+	{#if outboxSentCount !== null}
+		<OutboxMailIcon sentCount={outboxSentCount} />
+	{/if}
 	<NotificationsBell unreadCount={unreadNotificationCount} />
 	<FrameMenu links={view.menuLinks} {signedInAs} signOutPath={view.signOutPath} />
 </header>
