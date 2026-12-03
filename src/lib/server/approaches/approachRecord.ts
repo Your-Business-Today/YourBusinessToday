@@ -9,7 +9,7 @@ export const approachTables = {
 	suppressed: 'suppressed_companies'
 } as const;
 
-export const approachColumns = 'id, batch_id, company_number, to_email, subject, body, state, drafted_at, sent_at, opted_out_at, opt_out_token';
+export const approachColumns = 'id, batch_id, company_number, to_email, subject, body, state, drafted_at, drafted_by, sent_at, opted_out_at, opt_out_token';
 
 export const batchColumns = 'id, opened_at, outcome, reviewed_at, is_sent_automatically';
 
@@ -24,6 +24,7 @@ export function parseApproachRow(row: Record<string, unknown>): ProspectApproach
 		body: row.body as string,
 		state: row.state as ApproachState,
 		draftedAt: row.drafted_at as string,
+		draftedBy: (row.drafted_by ?? null) as string | null,
 		sentAt: (row.sent_at ?? null) as string | null,
 		optedOutAt: (row.opted_out_at ?? null) as string | null,
 		optOutToken: row.opt_out_token as string,

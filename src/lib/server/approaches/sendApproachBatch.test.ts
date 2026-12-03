@@ -10,7 +10,8 @@ const fake = vi.hoisted(() => ({
 	delivery: 'sent' as 'sent' | 'failed' | 'skipped',
 	marked: [] as [string, string][],
 	emailed: [] as string[],
-	logged: [] as string[]
+	logged: [] as string[],
+	credited: [] as string[]
 }));
 
 vi.mock('./approachWriter', () => ({
@@ -28,7 +29,12 @@ vi.mock('$lib/server/email/sendTransactionalEmail', () => ({
 		return fake.delivery;
 	}
 }));
-vi.mock('./recordApproachOnLead', () => ({ recordApproachOnLead: async (_supabase: unknown, approach: ProspectApproach) => fake.logged.push(approach.companyNumber) }));
+vi.mock('./recordApproachOnLead', () => ({
+	recordApproachOnLead: async (_supabase: unknown, approach: ProspectApproach, _company: unknown, creditedTo: string) => {
+		fake.logged.push(approach.companyNumber);
+		fake.credited.push(creditedTo);
+	}
+}));
 
 const { sendApproachBatch } = await import('./sendApproachBatch');
 
@@ -36,12 +42,12 @@ const supabase = {} as SupabaseClient;
 
 function draftFor(companyNumber: string): ProspectApproach {
 	const draft = { companyNumber, toEmail: `office@firm-${companyNumber}.co.uk`, subject: 'A thought', body: 'Hello.' };
-	return { ...draft, id: `approach-${companyNumber}`, batchId: 'batch-1', firmName: '', state: approachStates.drafted, draftedAt: '', sentAt: null, optedOutAt: null, optOutToken: 'token' };
+	return { ...draft, id: `approach-${companyNumber}`, batchId: 'batch-1', firmName: '', state: approachStates.drafted, draftedAt: '', draftedBy: null, sentAt: null, optedOutAt: null, optOutToken: 'token' };
 }
 
 beforeEach(() => {
 	fake.drafts = ['01111111', '02222222', '03333333'].map(draftFor);
-	Object.assign(fake, { sentToday: 0, suppressed: new Set(), delivery: 'sent', marked: [], emailed: [], logged: [] });
+	Object.assign(fake, { sentToday: 0, suppressed: new Set(), delivery: 'sent', marked: [], emailed: [], logged: [], credited: [] });
 });
 
 describe('sending a reviewed batch of approaches', () => {
@@ -49,6 +55,12 @@ describe('sending a reviewed batch of approaches', () => {
 		const sending = await sendApproachBatch(supabase, 'batch-1', 'james');
 		expect(sending).toMatchObject({ sent: 3, withheld: 0, leftForLater: 0 });
 		expect(fake.logged).toEqual(['01111111', '02222222', '03333333']);
+	});
+
+	it('credits each email on its lead to whoever drafted it, and to the approver only when no drafter is known', async () => {
+		fake.drafts = [{ ...draftFor('01111111'), draftedBy: 'james' }, draftFor('02222222')];
+		await sendApproachBatch(supabase, 'batch-1', 'nigel');
+		expect(fake.credited).toEqual(['james', 'nigel']);
 	});
 
 	it('never emails a firm that asked to be left alone', async () => {

@@ -10,6 +10,7 @@ export type ProspectApproach = ApproachDraft & {
 	firmName: string;
 	state: ApproachState;
 	draftedAt: string;
+	draftedBy: string | null;
 	sentAt: string | null;
 	optedOutAt: string | null;
 	optOutToken: string;

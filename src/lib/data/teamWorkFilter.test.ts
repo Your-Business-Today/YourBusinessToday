@@ -8,8 +8,8 @@ const james = 'james';
 const jeremy = 'jeremy';
 
 function jobOf(id: string, productId: string, status: TeamWorkItem['status'], assigneeIds: string[]): TeamWorkItem {
-	const department = departments.administration;
-	return { id, title: id, department, status, dueDate: null, productId, productName: productId, assigneeIds, nextActionIds: assigneeIds, href: `/${id}` };
+	const area = departments.administration;
+	return { id, title: id, area, status, dueDate: null, productId, productName: productId, assigneeIds, nextActionIds: assigneeIds, href: `/${id}` };
 }
 
 const jobs = [
