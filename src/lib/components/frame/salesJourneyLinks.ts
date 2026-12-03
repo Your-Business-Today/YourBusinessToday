@@ -5,7 +5,7 @@ import type { LineIconKind } from '$lib/components/site/lineIcons';
 
 const salesGroup = 'sales';
 
-const stepIcons: Record<number, LineIconKind> = { 1: 'listChecks', 2: 'mail', 3: 'target', 4: 'building' };
+const stepIcons: Record<number, LineIconKind> = { 1: 'listChecks', 2: 'mail', 3: 'messagesSquare', 4: 'target', 5: 'building' };
 
 const toolIcons: Record<string, LineIconKind> = {
 	'/clients/scoreboard': 'chartColumn',
