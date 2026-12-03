@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CostShareLimits } from '$lib/data/books/sharing/costShare';
-import { tablesKeptByOrganisation } from '$lib/server/organisationExport/tablesKeptByOrganisation';
 import { CostShareTables, costShareColumns, costShareMemberColumns } from './costShares';
+import { expectOnlyAdditions, expectServerOnlyAndExported } from '$lib/server/testing/migrationExpectations';
 
 const migration = readFileSync('migrations/0291_books_cost_shares.sql', 'utf8');
 const statements = migration.replace(/^--.*$/gm, '');
@@ -24,17 +24,11 @@ describe('migration 0291, the shared costs and the projects that share them, and
 	});
 
 	it('is read by the server alone and goes out with the organisation’s data', () => {
-		for (const table of Object.values(CostShareTables)) {
-			expect(statements).toContain(`alter table public.${table} enable row level security;`);
-			expect(tablesKeptByOrganisation).toContain(table);
-		}
-		expect(statements).not.toMatch(/create policy/);
+		expectServerOnlyAndExported(statements, Object.values(CostShareTables));
 	});
 
 	it('only adds: it drops no table or column, deletes or updates no row and gives up on a lock in seconds', () => {
-		expect(statements).not.toMatch(/\bdrop (table|column)\b/);
-		expect(statements).not.toMatch(/\bdelete from\b/);
-		expect(statements).not.toMatch(/\bupdate public\./);
+		expectOnlyAdditions(statements);
 		expect(statements).toContain("set local lock_timeout = '10s';");
 	});
 });
