@@ -1,38 +1,10 @@
+import './leadFromEmailMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { leadFromEmailActions } from './leadFromEmailActions';
-import { clientId, enquiry, personId, staff, standUpEmptyRegister } from '$lib/server/leadsFromEmail/leadEnquiry.fixture';
+import { addLead, expectNothingWritten } from './leadFromEmailSteps.fixture';
+import { register } from '$lib/server/leadsFromEmail/leadRegister.fixture';
+import { clientId, enquiry, personId, standUpEmptyRegister } from '$lib/server/leadsFromEmail/leadEnquiry.fixture';
 import { leadFromEmailRefusals } from '$lib/server/leadsFromEmail/validateLeadFromEmail';
 import { notOneStaffMember } from './salesLeaderboardActions';
-
-const register = vi.hoisted(() => ({
-	findingOwners: vi.fn(),
-	findingByNumber: vi.fn(),
-	findingByName: vi.fn(),
-	resolvingStaff: vi.fn(),
-	creatingClient: vi.fn(),
-	addingContact: vi.fn(),
-	findingPerson: vi.fn(),
-	filing: vi.fn(),
-	recordingEvent: vi.fn(),
-	gettingClient: vi.fn()
-}));
-vi.mock('$lib/server/filedEmails/findRecordsForEmail', () => ({ findRecordsForEmail: register.findingOwners }));
-vi.mock('$lib/server/clients/findClientByNumber', () => ({
-	findClientByCompanyNumber: register.findingByNumber,
-	findNumberlessClientByName: register.findingByName
-}));
-vi.mock('$lib/server/projects/resolveStaffMember', () => ({ resolveStaffMember: register.resolvingStaff }));
-vi.mock('$lib/server/clients/createClient', () => ({ createClient: register.creatingClient }));
-vi.mock('$lib/server/clients/addClientContact', () => ({ addClientContact: register.addingContact }));
-vi.mock('$lib/server/people/findPerson', () => ({ findPersonByEmail: register.findingPerson }));
-vi.mock('$lib/server/filedEmails/fileEmail', () => ({ fileEmail: register.filing }));
-vi.mock('$lib/server/clients/recordClientEvent', () => ({ recordClientEvent: register.recordingEvent }));
-vi.mock('$lib/server/clients/getClient', () => ({ getClient: register.gettingClient }));
-
-const [addLeadFromEmailAction] = leadFromEmailActions;
-const addLead = (input: Record<string, unknown>) => addLeadFromEmailAction.run(staff, input);
-const writes = [register.creatingClient, register.addingContact, register.filing, register.recordingEvent];
-const expectNothingWritten = () => writes.forEach((write) => expect(write).not.toHaveBeenCalled());
 
 beforeEach(() => {
 	vi.clearAllMocks();
