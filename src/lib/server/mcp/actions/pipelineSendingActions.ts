@@ -1,5 +1,6 @@
 import { describeSending } from '$lib/data/approaches/describeSending';
 import { describeSkip } from '$lib/data/pipeline/describeSkip';
+import { emailSenders, sendsEmailFrom } from '../sendsEmail';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { sendAllReady, sendFirmApproach } from '$lib/server/approaches/sendReadyApproaches';
 import { skipFirm } from '$lib/server/pipeline/skipFirm';
@@ -16,7 +17,7 @@ export const pipelineSendingActions: McpAction[] = [
 		area: 'clients',
 		audience: 'staff',
 		isWrite: true,
-		summary: 'SENDS EMAIL: sends the one email ready for a firm on the Pipeline now, as its Send does; refused unless the firm is at Ready to send',
+		summary: sendsEmailFrom(emailSenders.yourBusinessToday, 'sends the one email ready for a firm on the Pipeline now, as its Send does; refused unless the firm is at Ready to send'),
 		guidance: onlyWhenAsked,
 		inputSchema: objectSchema({ companyNumber: companyNumberField }, ['companyNumber']),
 		run: async (caller, input) => sendFirm(caller, input)
@@ -26,7 +27,7 @@ export const pipelineSendingActions: McpAction[] = [
 		area: 'clients',
 		audience: 'staff',
 		isWrite: true,
-		summary: 'SENDS EMAIL: sends every email at Ready to send on the Pipeline, as its Send all does, up to the daily limit',
+		summary: sendsEmailFrom(emailSenders.yourBusinessToday, 'sends every email at Ready to send on the Pipeline, as its Send all does, up to the daily limit'),
 		guidance: onlyWhenAsked,
 		inputSchema: objectSchema({}),
 		run: async (caller) => describeSending(await sendAllReady(caller.supabase, caller.accountId))

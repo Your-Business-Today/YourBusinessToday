@@ -20,13 +20,6 @@ export async function insertApproach(supabase: SupabaseClient, batchId: string, 
 	if (error) throw error;
 }
 
-/** Every approach in the batch, in the order it was drafted. */
-export async function readBatchApproaches(supabase: SupabaseClient, batchId: string): Promise<ProspectApproach[]> {
-	const { data, error } = await supabase.from(approachTables.approaches).select(approachColumns).eq('batch_id', batchId).order('drafted_at');
-	if (error) throw error;
-	return data.map(parseApproachRow);
-}
-
 /** The emails waiting to go: drafted, or failed on an earlier try, and written from the firm's research; the oldest first. */
 export async function readSendableDrafts(supabase: SupabaseClient, companyNumber: string | null): Promise<ProspectApproach[]> {
 	const waiting = supabase.from(approachTables.approaches).select(approachColumns).in('state', waitingToGo).not('paragraph_findings', 'is', null);

@@ -28,11 +28,13 @@ function peopleLines(people: PickedFirmDirector[]): string[] {
 	return people.map(({ name, officerId, held }) => (held === null ? `- ${name} (officer id ${officerId}, not on the People register yet)` : `- ${name} (person ${held.personId})`));
 }
 
+function rewriteStep({ approach, companyNumber }: CardForPrompt): string {
+	if (approach === null) return `4. Write the email from the findings with draft_prospect_approach for ${companyNumber}, naming the finding behind each paragraph.`;
+	return `4. Rewrite the email from the findings with redraft_prospect_approach (approachId ${approach.id}), naming the finding behind each paragraph.`;
+}
+
 function whatToDo(card: CardForPrompt): string[] {
-	const rewrite =
-		card.approach === null
-			? `4. Write the email from the findings with draft_prospect_approach for ${card.companyNumber}, naming the finding behind each paragraph.`
-			: `4. Rewrite the email from the findings with redraft_prospect_approach (approachId ${card.approach.id}), naming the finding behind each paragraph.`;
+	const rewrite = rewriteStep(card);
 	return [
 		`1. read_pipeline with companyNumber ${card.companyNumber} for the card as it stands now.`,
 		'2. Take in what I add. For screenshots, open the upload box with show_chat_upload_box. Add any director not on the People register with add_officer_as_person, keep each screenshot with record_capture on the person it shows, read profile facts into save_profile_facts and who they know into record_connections, showing me what you read before anything is saved.',
