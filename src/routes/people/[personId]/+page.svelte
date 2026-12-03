@@ -1,6 +1,7 @@
 <script lang="ts">
 	import AppointmentImportForm from '$lib/components/people/AppointmentImportForm.svelte';
 	import AskClaudeToResearchPerson from '$lib/components/people/AskClaudeToResearchPerson.svelte';
+	import PersonProfileFacts from '$lib/components/people/profile/PersonProfileFacts.svelte';
 	import CapturesSection from '$lib/components/captures/CapturesSection.svelte';
 	import AskClaudeToDraftApproach from '$lib/components/people/AskClaudeToDraftApproach.svelte';
 	import DangerConfirmModal from '$lib/components/site/DangerConfirmModal.svelte';
@@ -39,6 +40,8 @@
 		onDelete={() => (isDeleteModalOpen = true)}
 	/>
 	<FormErrorNote message={form?.message ?? null} />
+
+	<PersonProfileFacts facts={data.profileFacts} captures={data.captures} />
 
 	<section class="flex flex-col gap-4">
 		<h2 class="font-display text-xl">Links</h2>
