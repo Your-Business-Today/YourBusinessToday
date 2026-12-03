@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { findOrganisationOfClient } from '$lib/server/onboarding/organisationForClient';
+import { findOrganisationOfClient } from '$lib/server/onboarding/findOrganisationOfClient';
 import { getSwitchedOnModules } from '$lib/server/organisations/getSwitchedOnModules';
 import { requirePortalVisitor } from './requirePortalVisitor';
 import { requireUser } from '$lib/server/auth/requireUser';

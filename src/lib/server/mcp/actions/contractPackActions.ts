@@ -23,7 +23,7 @@ const fields = {
 	organisationId: textField("The client organisation's id, as list_organisations gives it"),
 	packId: textField('A pack id, as read_contract_pack gives it; leave out for the latest pack'),
 	documents: slugList(
-		'The contract documents in the pack, by slug, in the order they are read; leave out for all of them (list_client_documents)'
+		'The contract documents in the pack, by slug, in the order they are read; leave out for every contract but the mutual NDA, which is sent on its own as a pack of one (list_client_documents)'
 	),
 	clauses: slugList(
 		'The optional clauses chosen, by slug; leave out for the ones chosen unless left out (read_client_document lists each)'

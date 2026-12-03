@@ -1,6 +1,6 @@
 import { findConfirmedMapVersion } from './readConfirmedMapVersions';
 import { findLatestMapVersion, newerVersionFiled } from './findLatestMapVersion';
-import { findOrganisationOfClient } from '$lib/server/onboarding/organisationForClient';
+import { findOrganisationOfClient } from '$lib/server/onboarding/findOrganisationOfClient';
 import { mapStageNames } from '$lib/data/workflowMap/workflowMapWords';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import type { MapStage } from '$lib/data/workflowMap/workflowMap';

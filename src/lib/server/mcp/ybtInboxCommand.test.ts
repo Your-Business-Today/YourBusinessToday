@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { emailOwnerActions } from './actions/emailOwnerActions';
 import { filedEmailActions } from './actions/filedEmailActions';
 import { inboxTriageActions } from './actions/inboxTriageActions';
+import { approachReplyActions } from './actions/approachReplyActions';
 import { getMcpPrompt } from './mcpPrompts';
 import { inboxCommand } from './ybtInboxCommand';
 
 const actionName = /\b[a-z]+(?:_[a-z]+)+\b/g;
-const triageInOrder = ['read_inbox_triage', 'find_records_for_email', 'file_email_to_client', 'list_actions', 'record_triage_decision'];
+const triageInOrder = ['read_inbox_triage', 'find_records_for_email', 'file_email_to_client', 'record_approach_reply', 'list_actions', 'record_triage_decision'];
 const connectorTools = ['list_actions'];
 
 describe('/ybt-inbox', () => {
@@ -23,7 +24,7 @@ describe('/ybt-inbox', () => {
 	});
 
 	it('names only actions the connector offers', () => {
-		const offered = [...inboxTriageActions, ...emailOwnerActions, ...filedEmailActions].map((action) => action.name);
+		const offered = [...inboxTriageActions, ...emailOwnerActions, ...filedEmailActions, ...approachReplyActions].map((action) => action.name);
 		const actions = triageInOrder.filter((name) => !connectorTools.includes(name));
 		for (const name of actions) expect(offered, name).toContain(name);
 	});

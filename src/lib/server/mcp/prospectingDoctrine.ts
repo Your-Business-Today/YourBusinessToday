@@ -39,6 +39,10 @@ export const prospectingDoctrine = [
 	'   takes list_picked_prospects with needingEmail true and, for each firm, keeps one business',
 	'   email address from its own public pages with record_prospect_email, with the page it was',
 	'   read on, or records that its pages give none.',
+	'   A reply to one of the approach emails YBT sends is recorded with record_approach_reply while',
+	'   the consulting inbox is worked: a firm that wants to hear more is then emailed the',
+	'   pre-onboarding questions and a way to book a meeting by the daily run, with one reminder,',
+	'   and its answers and the time it chose sit on its lead; one that says no is never approached again.',
 	'   Business-contact data only, never LinkedIn, X, Facebook or Instagram, nothing behind a login:',
 	'   the server refuses those pages whatever the doctrine says.'
 ];

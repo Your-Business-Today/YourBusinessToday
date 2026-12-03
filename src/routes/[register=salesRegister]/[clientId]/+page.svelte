@@ -8,6 +8,7 @@
 	import ClientDeletion from '$lib/components/clients/ClientDeletion.svelte';
 	import ClientContinuityCopySection from '$lib/components/clients/ClientContinuityCopySection.svelte';
 	import LeadConversationsSection from '$lib/components/clients/conversations/LeadConversationsSection.svelte';
+	import PreOnboardingSection from '$lib/components/clients/PreOnboardingSection.svelte';
 	import FiledEmailsSection from '$lib/components/clients/emails/FiledEmailsSection.svelte';
 	import CompanyProfileForm from '$lib/components/clients/CompanyProfileForm.svelte';
 	import LeadTabs from '$lib/components/clients/leadTabs/LeadTabs.svelte';
@@ -55,6 +56,8 @@
 	<ClientPeopleSection people={data.people} canImportOfficers={data.canImportOfficers} />
 
 	<LeadConversationsSection conversations={data.conversations} people={data.people} staffMembers={data.staffMembers} viewerId={data.viewerId} />
+
+	<PreOnboardingSection invitations={data.preOnboarding} />
 
 	<FiledEmailsSection emails={data.emails} />
 

@@ -60,12 +60,32 @@
 			"schedule": "30 9 * * 1-5"
 		},
 		{
+			"path": "/api/watch/service_end_confirmations",
+			"schedule": "40 9 * * *"
+		},
+		{
+			"path": "/api/watch/pre_onboarding",
+			"schedule": "40 9 * * 1-5"
+		},
+		{
 			"path": "/api/watch/chatbot_record_keeping",
 			"schedule": "15 3 * * *"
 		},
 		{
 			"path": "/api/watch/gazette_notices",
 			"schedule": "30 4 * * *"
+		},
+		{
+			"path": "/api/watch/gov_uk_news",
+			"schedule": "50 4 * * *"
+		},
+		{
+			"path": "/api/watch/public_tenders",
+			"schedule": "55 4 * * *"
+		},
+		{
+			"path": "/api/watch/watched_company_filings",
+			"schedule": "5 5 * * *"
 		},
 		{
 			"path": "/api/watch/register",
@@ -182,6 +202,18 @@
 		{
 			"path": "/api/watch/deploy_windows",
 			"schedule": "1 23 * * *"
+		},
+		{
+			"path": "/api/watch/sales_scoreboard",
+			"schedule": "15 6 * * 1"
+		},
+		{
+			"path": "/api/watch/sales_scoreboard",
+			"schedule": "15 7 * * 1"
+		},
+		{
+			"path": "/api/watch/sales_scoreboard",
+			"schedule": "15 8 * * 1"
 		}
 	],
 	"git": {

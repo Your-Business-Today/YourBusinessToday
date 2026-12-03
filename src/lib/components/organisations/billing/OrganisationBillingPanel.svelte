@@ -2,14 +2,16 @@
 	import BilledInvoicesTable from './BilledInvoicesTable.svelte';
 	import BillingScheduleForm from './BillingScheduleForm.svelte';
 	import BillingScheduleSection from './BillingScheduleSection.svelte';
+	import ServiceEndConfirmationsSection from './ServiceEndConfirmationsSection.svelte';
 	import Button from '$lib/components/site/Button.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import Modal from '$lib/components/site/Modal.svelte';
 	import { blankScheduleDraft, draftOfSchedule, type BillingScheduleDraft } from '$lib/data/books/billingScheduleDraft';
 	import { paneToolbarClasses } from '$lib/components/workspace/workspaceStyles';
 	import type { BilledSchedule, OrganisationBilling } from '$lib/data/books/organisationBilling';
+	import { hasServiceEndConfirmations, type OrganisationServiceEnding } from '$lib/data/serviceEnding/organisationServiceEnding';
 
-	let { billing }: { billing: OrganisationBilling } = $props();
+	let { billing, serviceEnding }: { billing: OrganisationBilling; serviceEnding: OrganisationServiceEnding | null } = $props();
 
 	type OpenForm = { title: string; draft: BillingScheduleDraft; scheduleId: string | null };
 
@@ -38,6 +40,9 @@
 	{:else}
 		<EmptyState message="Nothing is billed by itself yet. Set up billing to invoice this organisation again and again." />
 	{/each}
+	{#if serviceEnding !== null && hasServiceEndConfirmations(serviceEnding)}
+		<ServiceEndConfirmationsSection {serviceEnding} />
+	{/if}
 	<BilledInvoicesTable invoices={billing.invoices} />
 </div>
 

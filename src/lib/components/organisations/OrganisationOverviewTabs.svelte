@@ -13,6 +13,7 @@
 	import type { OrganisationExportRecord } from '$lib/server/organisationExport/organisationExportRecord';
 	import type { OrganisationModule } from '$lib/data/organisationModules';
 	import { billingScheduleCountOf, type OrganisationBilling } from '$lib/data/books/organisationBilling';
+	import type { OrganisationServiceEnding } from '$lib/data/serviceEnding/organisationServiceEnding';
 
 	let {
 		organisation,
@@ -20,6 +21,7 @@
 		modules,
 		directors,
 		billing,
+		serviceEnding = null,
 		exports,
 		exportLinks,
 		canManage,
@@ -30,6 +32,7 @@
 		modules: OrganisationModule[];
 		directors: BoardroomDirector[];
 		billing: OrganisationBilling | null;
+		serviceEnding?: OrganisationServiceEnding | null;
 		exports: OrganisationExportRecord[] | null;
 		exportLinks: string[];
 		canManage: boolean;
@@ -65,7 +68,7 @@
 {:else if shownTab === organisationOverviewTabs.directors}
 	<OrganisationDirectorsPanel {directors} {members} canName={isStaff} />
 {:else if shownTab === organisationOverviewTabs.billing && billing !== null}
-	<OrganisationBillingPanel {billing} />
+	<OrganisationBillingPanel {billing} {serviceEnding} />
 {:else if shownTab === organisationOverviewTabs.data && exports !== null}
 	<OrganisationDataPanel organisationName={organisation.name} {exports} {members} {exportLinks} />
 {/if}

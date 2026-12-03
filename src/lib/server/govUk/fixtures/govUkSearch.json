@@ -1,0 +1,30 @@
+{
+	"results": [
+		{
+			"title": "HSE publishes new guidance on fire doors in flats",
+			"description": "Responsible persons must check fire doors every three months.",
+			"link": "/government/news/hse-fire-doors",
+			"public_timestamp": "2026-12-01T10:15:00.000+00:00",
+			"content_purpose_supergroup": "news_and_communications",
+			"organisations": [{ "slug": "health-and-safety-executive", "title": "Health and Safety Executive", "acronym": "HSE" }],
+			"topical_events": []
+		},
+		{
+			"title": "Consultation on building safety levies",
+			"description": "Have your say on the levy for new residential buildings.",
+			"link": "/government/consultations/building-safety-levy",
+			"public_timestamp": "2026-12-01T16:00:00.000+00:00",
+			"content_purpose_supergroup": "policy_and_engagement",
+			"organisations": [{ "slug": "ministry-of-housing-communities-local-government", "title": "Ministry of Housing, Communities and Local Government" }],
+			"topical_events": ["building-safety"]
+		},
+		{
+			"title": "Published after midnight, kept for the next day",
+			"link": "/guidance/next-day",
+			"public_timestamp": "2026-12-02T00:05:00.000+00:00",
+			"content_purpose_supergroup": "guidance_and_regulation",
+			"organisations": []
+		},
+		{ "title": "", "link": "/guidance/no-title", "public_timestamp": "2026-12-01T09:00:00.000+00:00" }
+	]
+}

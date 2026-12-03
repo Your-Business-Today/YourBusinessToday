@@ -36,6 +36,7 @@
 		signedInAs={data.userEmail ?? data.personName}
 		unreadNotificationCount={data.unreadNotificationCount}
 		picks={data.framePicks}
+		salesJourneyCounts={data.salesJourneyCounts}
 	>
 		{@render pageView()}
 	</PortalFrame>

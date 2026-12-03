@@ -26,10 +26,11 @@ import { loadOrganisationSalespeople } from '$lib/server/salesPeople/loadOrganis
 import { requireSalesSwitchedOn } from '$lib/server/salesPeople/requireSalesSwitchedOn';
 import { leadConversationActions } from './leadConversationActions';
 import { getEmailsForClient } from '$lib/server/filedEmails/getFiledEmails';
+import { getPreOnboardingForClient } from '$lib/server/preOnboarding/getPreOnboardingForClient';
 import { filedEmailActions } from './filedEmailActions';
 import { broughtInByActions } from './broughtInByActions';
 import { leadOrganisationActions } from './leadOrganisationActions';
-import { findOrganisationOfClient } from '$lib/server/onboarding/organisationForClient';
+import { findOrganisationOfClient } from '$lib/server/onboarding/findOrganisationOfClient';
 import { describeApprovalsOf } from '$lib/server/clients/describeApprovalsOf';
 import { keepOnItsRegister } from '$lib/server/salesRegisters/keepOnItsRegister';
 import type { Actions, PageServerLoad } from './$types';
@@ -40,7 +41,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 	if (client === null) error(404, 'That company could not be found');
 	await requireSalesSwitchedOn(locals, client.keptByOrganisationId);
 	keepOnItsRegister(url, params.register, client.stage);
-	const [people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, registerCompany, jobAdverts, conversations, staffMembers, premises, emails, organisationId] =
+	const [people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, registerCompany, jobAdverts, conversations, staffMembers, premises, emails, organisationId, preOnboarding] =
 		await Promise.all([
 			getPeopleForClient(locals.supabase, client.id),
 			getProjectsForClient(locals.supabase, client.id),
@@ -57,13 +58,17 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 			loadOrganisationSalespeople(locals.supabase, client.keptByOrganisationId, [client.ownerId]),
 			getPremisesForClient(locals.supabase, client.id),
 			getEmailsForClient(locals.supabase, client.id),
-			findOrganisationOfClient(locals.supabase, client.id)
+			findOrganisationOfClient(locals.supabase, client.id),
+			getPreOnboardingForClient(locals.supabase, client.id)
 		]);
 	const approval = (await describeApprovalsOf(locals.supabase, [client])).get(client.id) ?? '';
-	const canImportOfficers = hasCompanyNumber(client) && isCompaniesHouseConfigured();
 	const { figures, standing } = filedStandingOf(registerCompany);
-	return { client, approval, people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, figures, standing, canImportOfficers, jobAdverts, conversations, emails, staffMembers, premises, organisationId, viewerId: viewer.id };
+	return { client, approval, people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, figures, standing, canImportOfficers: canImportOfficersOf(client), jobAdverts, conversations, emails, staffMembers, premises, organisationId, preOnboarding, viewerId: viewer.id };
 };
+
+function canImportOfficersOf(client: NonNullable<Awaited<ReturnType<typeof getClient>>>): boolean {
+	return hasCompanyNumber(client) && isCompaniesHouseConfigured();
+}
 
 function filedStandingOf(registerCompany: Awaited<ReturnType<typeof getRegisterCompany>>) {
 	if (registerCompany === null) return { figures: null, standing: '' };

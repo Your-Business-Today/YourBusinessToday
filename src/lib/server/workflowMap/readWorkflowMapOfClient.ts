@@ -1,5 +1,5 @@
 import { confirmationsOfMaps } from '$lib/data/workflowMap/mapConfirmationsOf';
-import { findOrganisationOfClient } from '$lib/server/onboarding/organisationForClient';
+import { findOrganisationOfClient } from '$lib/server/onboarding/findOrganisationOfClient';
 import { readMapStandings } from './readMapStandings';
 import { readConfirmedMapVersions } from './readConfirmedMapVersions';
 import { readOrganisationWorkflowMaps } from './readOrganisationWorkflowMaps';

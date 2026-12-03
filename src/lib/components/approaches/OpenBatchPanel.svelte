@@ -5,19 +5,21 @@
 	import { approachStates } from '$lib/data/approaches/approachRules';
 	import type { ApproachBatch, ProspectApproach } from '$lib/data/approaches/approach';
 
+	const batchTitle = 'The batch to review';
 	const nothingToReview = 'Nothing waiting for review. A Claude on a schedule drafts approaches here for the firms YBT picked.';
 
 	let {
 		batch,
 		approaches,
-		emptyMessage = nothingToReview
-	}: { batch: ApproachBatch | null; approaches: ProspectApproach[]; emptyMessage?: string } = $props();
+		emptyMessage = nothingToReview,
+		title = batchTitle
+	}: { batch: ApproachBatch | null; approaches: ProspectApproach[]; emptyMessage?: string; title?: string } = $props();
 
 	const drafts = $derived(approaches.filter((approach) => approach.state === approachStates.drafted));
 	const hasDrafts = $derived(drafts.length > 0);
 </script>
 
-<DashboardPanel title="The batch to review" count={drafts.length}>
+<DashboardPanel {title} count={drafts.length}>
 	{#snippet actions()}
 		{#if batch !== null && hasDrafts}
 			<form method="POST" action="?/reject">

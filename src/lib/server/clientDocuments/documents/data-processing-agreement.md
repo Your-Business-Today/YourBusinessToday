@@ -1,6 +1,6 @@
 # Schedule 1 — Data Processing Agreement
 
-**Version 1.4 — 17 November 2026**
+**Version 1.5 — 2 December 2026**
 
 This schedule forms part of the Master Services Agreement between Your Business Today Ltd ("**YBT**") and [Client legal name] (the "**Client**"). It is the contract required by Article 28(3) of the UK GDPR. Where it conflicts with anything else in the agreement about personal data, this schedule wins. In this schedule, "**data protection law**" means the UK GDPR and the Data Protection Act 2018, as amended or replaced from time to time, and any other law on the processing of personal data that applies to the services; other words have the meaning given in the Master Services Agreement.
 
@@ -84,6 +84,7 @@ YBT will:
 7. **Staff.** Everyone with access is bound by confidentiality and briefed on this schedule and the breach procedure.
 8. **Breach notification content.** A notification under section 2.7 will describe, as far as known: the nature of the breach, the categories and approximate number of individuals and records concerned, the likely consequences, the measures taken or proposed to deal with it, and a contact at YBT. Further information will follow as it becomes available.
 9. **AI.** The Solution and YBT's Platform send nothing to an AI model themselves. YBT's people build and support with Claude sessions, which can read the Client Data the work needs, with no more access than the person using them; and with a model YBT runs on its own computer, which sends nothing to an outside AI service. Where the Client's own users connect their AI assistant to the Solution or the Platform through YBT's connector, it works under that user's own sign-in and the Client's own account with its AI provider, which is the Client's supplier, not YBT's sub-processor.
+10. **No model training.** YBT's people work on Client Data only in Claude accounts where model training is switched off, so nothing they read or write there is used to train a model.
 
 ## Annex C — Sub-processor register
 
