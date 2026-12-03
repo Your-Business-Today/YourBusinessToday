@@ -3,7 +3,7 @@ import { paragraphBreak } from '../serviceEndConfirmationRecord';
 
 export const exitStepTable = 'service_end_steps';
 
-/** The limits of migration 0307's columns, stated once for the check before each write. */
+/** The limits of migration 0308's columns, stated once for the check before each write. */
 export const exitStepLimits = { longestDetail: 4000, longestEmail: 254, longestSubject: 200, longestBody: 5000 } as const;
 
 export const exitStepColumns = 'id, confirmation_id, kind, done_on, done_by, detail, recipient_email, subject, body, sent_at';

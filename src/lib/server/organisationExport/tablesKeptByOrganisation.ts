@@ -75,5 +75,6 @@ export const tablesKeptByOrganisation = [
 	'project_documents',
 	'contract_packs',
 	'service_end_confirmations',
+	'account_closure_confirmations',
 	'service_end_steps'
 ];

@@ -1,4 +1,4 @@
--- 0307: what follows a client's end-of-service confirmation, each step kept on the day it was taken.
+-- 0308: what follows a client's end-of-service confirmation, each step kept on the day it was taken.
 --
 -- Task ff711483 (follows f06a2c44, 0306): once a client has been sent its confirmation, YBT reminds it 10 days
 -- before the self-service export closes, records the final export delivered (and emails where to find it), records
