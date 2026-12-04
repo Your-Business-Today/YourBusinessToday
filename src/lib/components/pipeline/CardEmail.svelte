@@ -1,9 +1,11 @@
 <script lang="ts">
+	import AddAnythingBox from '$lib/components/addAnything/AddAnythingBox.svelte';
+	import { firmContextActions } from '$lib/data/prospectContext/firmContextActions';
 	import { findingNumberOf } from '$lib/data/pipeline/findingNumbers';
 	import { paragraphsWithFindings } from '$lib/data/approaches/paragraphFindings';
 	import type { ProspectApproach } from '$lib/data/approaches/approach';
 
-	let { approach }: { approach: ProspectApproach | null } = $props();
+	let { approach, companyNumber }: { approach: ProspectApproach | null; companyNumber: string } = $props();
 
 	const paragraphs = $derived(approach === null ? [] : paragraphsWithFindings(approach.body, approach.paragraphFindings));
 	const lines = $derived(paragraphs.map(({ paragraph, finding }) => ({ paragraph, number: findingNumberOf(finding) })));
@@ -13,6 +15,7 @@
 	{#if approach === null}
 		<h3 class="font-display text-xs font-semibold tracking-widest text-chalk-subtle uppercase">The email</h3>
 		<p class="text-sm text-chalk/50">Not written yet. It is written from the findings once all five are kept.</p>
+		<AddAnythingBox actions={firmContextActions(companyNumber)} />
 	{:else}
 		<h3 class="font-display text-xs font-semibold tracking-widest text-chalk-subtle uppercase">The email, to {approach.toEmail}</h3>
 		<p class="font-display text-sm font-semibold text-chalk">{approach.subject}</p>
