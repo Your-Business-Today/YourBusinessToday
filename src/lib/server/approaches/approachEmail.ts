@@ -1,4 +1,5 @@
 import { companyDetails } from '$lib/data/companyDetails';
+import { approachSender } from './approachSender';
 import { escapeHtml } from '$lib/data/escapeHtml';
 import type { ProspectApproach } from '$lib/data/approaches/approach';
 import type { TransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
@@ -15,6 +16,7 @@ export function optOutAddress(optOutToken: string): string {
 export function approachEmailOf(approach: ProspectApproach): TransactionalEmail {
 	const stopAddress = optOutAddress(approach.optOutToken);
 	return {
+		from: approachSender,
 		to: approach.toEmail,
 		subject: approach.subject,
 		html: `${paragraphsOf(approach.body)}${footerHtml(stopAddress)}`,

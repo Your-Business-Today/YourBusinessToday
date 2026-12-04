@@ -17,7 +17,7 @@ export const pipelineSendingActions: McpAction[] = [
 		area: 'clients',
 		audience: 'staff',
 		isWrite: true,
-		summary: sendsEmailFrom(emailSenders.yourBusinessToday, 'sends the one email ready for a firm on the Pipeline now, as its Send does; refused unless the firm is at Ready to send'),
+		summary: sendsEmailFrom(emailSenders.approachesFromTheMeetingHost, 'sends the one email ready for a firm on the Pipeline now, as its Send does; refused unless the firm is at Ready to send'),
 		guidance: onlyWhenAsked,
 		inputSchema: objectSchema({ companyNumber: companyNumberField }, ['companyNumber']),
 		run: async (caller, input) => sendFirm(caller, input)
@@ -27,7 +27,7 @@ export const pipelineSendingActions: McpAction[] = [
 		area: 'clients',
 		audience: 'staff',
 		isWrite: true,
-		summary: sendsEmailFrom(emailSenders.yourBusinessToday, 'sends every email at Ready to send on the Pipeline, as its Send all does, up to the daily limit'),
+		summary: sendsEmailFrom(emailSenders.approachesFromTheMeetingHost, 'sends every email at Ready to send on the Pipeline, as its Send all does, up to the daily limit'),
 		guidance: onlyWhenAsked,
 		inputSchema: objectSchema({}),
 		run: async (caller) => describeSending(await sendAllReady(caller.supabase, caller.accountId))

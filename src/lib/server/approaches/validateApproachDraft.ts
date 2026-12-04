@@ -1,4 +1,5 @@
 import { approachLimits } from '$lib/data/approaches/approachRules';
+import { approachStyleRefusal } from '$lib/data/approaches/approachStyle';
 import { normaliseCompanyNumber, validateCompanyNumber } from '$lib/data/prospectRules';
 import { readParagraphFindings } from '$lib/data/approaches/paragraphFindings';
 import type { ParagraphFinding } from '$lib/data/prospectResearch/researchTopics';
@@ -28,6 +29,8 @@ export function readApproachText(fields: ApproachTextFields): ApproachText | str
 	if (subjectRefusal !== null) return subjectRefusal;
 	const bodyRefusal = lengthRefusal('body', fields.body, approachLimits.longestBody);
 	if (bodyRefusal !== null) return bodyRefusal;
+	const styleRefusal = approachStyleRefusal(fields.subject, fields.body);
+	if (styleRefusal !== null) return styleRefusal;
 	const paragraphFindings = readParagraphFindings(fields.body, fields.paragraphFindings);
 	if (typeof paragraphFindings === 'string') return paragraphFindings;
 	return { subject: fields.subject, body: fields.body, paragraphFindings };

@@ -1,0 +1,23 @@
+import { describe, expect, it } from 'vitest';
+import { draftProspectApproachGuidance } from './approachGuidance';
+import { savePersonApproachGuidance } from './personApproachGuidance';
+
+describe('who an approach is written as', () => {
+	it('has every approach written and signed by Nigel, who takes the meeting', () => {
+		expect(draftProspectApproachGuidance).toContain('Sign it "Nigel Reilly"');
+		expect(draftProspectApproachGuidance).toContain("I'm Nigel from Your Business Today");
+		expect(draftProspectApproachGuidance).not.toContain("I'm James");
+		expect(savePersonApproachGuidance).toContain('signed off as Nigel Reilly');
+		expect(savePersonApproachGuidance).not.toContain('James Beadle');
+	});
+});
+
+describe('the pattern every approach is written to', () => {
+	it('reads as an approach must: short sentences, no ", and", no dash, no James', async () => {
+		const { approachStyleRefusal } = await import('$lib/data/approaches/approachStyle');
+		const [, pattern] = draftProspectApproachGuidance.split('never its sentences: "');
+		const [email] = pattern.split('"');
+		expect(approachStyleRefusal('Making Glenmore House an AI-first venue', email)).toBeNull();
+		expect(draftProspectApproachGuidance).toContain('said as a guess');
+	});
+});
