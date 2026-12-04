@@ -1,6 +1,7 @@
 import { personNoteTitles } from '$lib/data/personNoteKind';
 import { personApproachLimits } from '$lib/data/personApproachRules';
-import { aiFirstMessage, jamesVoice } from './aiFirstMessage';
+import { aiFirstMessage, senderVoice } from './aiFirstMessage';
+import { salesMeetingHost } from '$lib/data/preOnboarding/salesMeetingHost';
 import { approachNetworkSentence } from './networkGuidance';
 
 const { longestOpeningMessage, longestCallPlan } = personApproachLimits;
@@ -12,10 +13,11 @@ const whoWeAreAndHowWeWrite =
 	'each company, their seniority, their links, and the notes and research our staff have saved. Where they hold ' +
 	'several companies, speak to the whole business rather than one company. If the notes are thin, keep the ' +
 	'message general and say so in the call plan. ' +
-	jamesVoice +
+	senderVoice +
 	' ' +
 	aiFirstMessage +
-	' Open with who James is and the message, tie what we know of their business to the benefits that fit it, and ' +
+	` Open with who ${salesMeetingHost.name} is and the message,` +
+	' tie what we know of their business to the benefits that fit it, and ' +
 	'ask for a short conversation. Address the person by first name. ' +
 	approachNetworkSentence;
 
@@ -25,7 +27,7 @@ export const savePersonApproachGuidance =
 	'it. ' +
 	whoWeAreAndHowWeWrite +
 	` The openingMessage is a short first email or message, in plain British English, no ` +
-	`subject line, signed off as James Beadle (at most ${longestOpeningMessage} characters). ` +
+	`subject line, signed off as ${salesMeetingHost.name} (at most ${longestOpeningMessage} characters). ` +
 	'The callPlan is short lines: the one-sentence reason for the call, three questions to ask, the likely ' +
 	`objection and how to answer it, and the ask to close on (at most ${longestCallPlan} characters). Show the ` +
 	'staff member the draft and save it only on their yes; they may edit it first. Saving adds it to the ' +
