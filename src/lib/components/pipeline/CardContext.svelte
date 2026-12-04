@@ -6,7 +6,7 @@
 	import { formatBritishDate } from '$lib/data/britishDate';
 	import type { ContextItem } from '$lib/data/prospectContext/contextItem';
 
-	let { companyNumber, context }: { companyNumber: string; context: ContextItem[] } = $props();
+	let { companyNumber, context, hasBox }: { companyNumber: string; context: ContextItem[]; hasBox: boolean } = $props();
 
 	const actions = $derived(firmContextActions(companyNumber));
 </script>
@@ -30,5 +30,7 @@
 			</li>
 		{/each}
 	</ul>
-	<AddAnythingBox {actions} />
+	{#if hasBox}
+		<AddAnythingBox {actions} />
+	{/if}
 </div>

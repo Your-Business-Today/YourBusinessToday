@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BatchResearchPrompt from '$lib/components/pipeline/BatchResearchPrompt.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
@@ -16,6 +17,7 @@
 	const { stage, counts, rows, countAtStage } = $derived(view);
 	const openCompanyNumber = $derived(card?.companyNumber ?? null);
 	const isReadyStage = $derived(stage === pipelineStages.readyToSend);
+	const isResearchingStage = $derived(stage === pipelineStages.researching);
 	const isListCut = $derived(rows.length < countAtStage);
 </script>
 
@@ -37,6 +39,9 @@
 		<StageChips current={stage} byStage={counts.byStage} />
 		{#if isReadyStage}
 			<SendAllReady {sending} readyCount={countAtStage} {isAdmin} />
+		{/if}
+		{#if isResearchingStage}
+			<BatchResearchPrompt {rows} />
 		{/if}
 		{#if rows.length === 0}
 			<EmptyState message={`No firm is at ${pipelineStageLabels[stage]} now.`} />
