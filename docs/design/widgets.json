@@ -3,14 +3,11 @@
   "brandSources": [
     "src/app.css",
     "src/lib/client/motion.ts",
-    "Your-Business-Today/jewel-portal: jpms/DESIGN-SYSTEM.md",
-    "Your-Business-Today/jewel-portal: docs/ui/open-book-design-rules.md",
-    "Your-Business-Today/jewel-portal: jpms/Styles/app.tailwind.css",
-    "Your-Business-Today/jewel-portal: jpms/Layout/"
+    "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)"
   ],
   "brandCheckedAt": "",
   "widgets": {
-    "PortalFrame": { "design": ["Your-Business-Today/jewel-portal: jpms/Layout/"], "sheet": "docs/design/widgets/PortalFrame.md", "checkedAt": "", "checkedAgainst": "" },
+    "PortalFrame": { "design": ["Your-Business-Today/jewel-portal: jpms/Layout/"], "sheet": "docs/design/widgets/PortalFrame.md", "checkedAt": "2026-12-04", "checkedAgainst": "" },
     "DashboardPanel": { "design": ["Your-Business-Today/jewel-portal: jpms/Styles/app.tailwind.css .panel"], "sheet": "docs/design/widgets/DashboardPanel.md", "checkedAt": "2026-11-10", "checkedAgainst": "d9cdd3b" },
     "RecordsTable": { "design": ["Your-Business-Today/jewel-portal: jpms/Styles/app.tailwind.css .data-table"], "sheet": "docs/design/widgets/RecordsTable.md", "checkedAt": "2026-11-10", "checkedAgainst": "d9cdd3b" },
     "FormField": { "design": ["Your-Business-Today/jewel-portal: jpms/Styles/app.tailwind.css .field"], "sheet": "docs/design/widgets/FormField.md", "checkedAt": "2026-11-10", "checkedAgainst": "d9cdd3b" },

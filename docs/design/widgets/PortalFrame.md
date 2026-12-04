@@ -1,4 +1,6 @@
 # PortalFrame — design
+Brand: Head Office (`docs/design/brand.md`), chosen by James on 4 Dec 2026; the tokens below are its, and the anatomy and behaviour are as they were.
+
 Source: the Jewel Bespoke Build portal's frame, read only in `Your-Business-Today/jewel-portal` (`jpms/Layout/MainLayout.razor`, `NavigationDrawer.razor`, `SideNav*.razor`, `SideNavProjectPicker.razor`, `jpms/Styles/app.tailwind.css`), and James's portal journey of 10 Nov 2026; read 10 Nov 2026. Read from code: values are the Jewel portal's classes, mapped to YBT's tokens.
 
 The frame every signed-in person sees round every page: the side bar, the top bar and the page. It is a container widget: it draws the side bar's and the top bar's boxes and nothing inside the page. The next task ("Everyone signed in sees one portal") builds it.
@@ -15,26 +17,28 @@ The frame every signed-in person sees round every page: the side bar, the top ba
 - **On a phone**, the side bar is a drawer over a scrim.
 
 ## Tokens
-- Side bar: `bg-carriage`, `border-r border-hairline`; `w-64` (256) expanded, `w-16` (64) as a rail of icons; padding `px-4 py-6`, `gap-6` between the mark, the pickers and the navigation.
-- Picker toggle (the organisation, as a field): `w-full rounded border border-hairline bg-carriage-raised px-3 py-2`, hover `border-hairline-strong`; the picked name `text-sm font-semibold text-chalk` truncated, a caption above it `text-xs text-chalk-subtle`; the selector mark (up and down) 16, `text-chalk-faint`.
-- Picker toggle (the project, as a crumb): no border and no fill, `rounded px-1.5 py-1.5`, hover `bg-carriage-raised`; the name `font-display text-sm font-medium text-chalk` truncated; the same selector mark; its caption is for screen readers only. Its list is `w-72`, from the toggle's left edge.
-- Picker list: `rounded-lg border border-hairline-strong bg-carriage`, as wide as its toggle, `max-h-80` scrolling; group labels ("Recent", "All projects") `text-sm font-medium text-chalk-subtle px-3 pt-2 pb-1`; an item `px-3 py-2 text-sm text-chalk-muted`, hover `text-chalk bg-carriage-raised`; the picked item `bg-carriage-raised text-chalk font-semibold`; a `border-t border-hairline` between groups.
-- Navigation link: `flex items-center gap-3 rounded px-3 py-3.5 md:py-2 text-sm font-medium text-chalk-subtle`, icon 20; hover `text-chalk bg-carriage-raised`; the current page `text-chalk font-semibold`.
-- Folder: a row the size and type of a link, its name on the left and its chevron (16) on the right (`justify-between`); `text-chalk-subtle`, and `text-chalk` while it holds the current page. Its pages sit under it, inset along a guide: `ml-3 border-l border-hairline pl-2`, `gap-1`. A folder is never smaller or fainter than the pages it holds.
-- Who is signed in: `border-t border-hairline pt-4`, name `text-sm font-medium text-chalk-subtle`, Sign out a ghost button.
-- Top bar: `sticky top-0 z-30 h-14` (56), `bg-night/80 backdrop-blur border-b border-hairline`, `px-4 sm:px-6` so the trail starts where the page's title does.
-- Trail: `font-display text-sm`, `gap-2`; a crumb `text-chalk-faint`, hover `text-chalk`; the separator `/` in `hairline-strong`; the page's own heading `font-medium text-chalk` truncated.
-- Page: offset `md:pl-64` (or `md:pl-16` as a rail); gutter `px-4 md:px-8`, `py-6`.
-- Drawer (below `md`): `w-72 max-w-[85vw]`, `bg-carriage border-r border-hairline`, `fixed inset-y-0 left-0 z-40`; scrim `fixed inset-0 z-40 bg-night/70`; padded for the phone's home bar (`env(safe-area-inset-bottom)`).
+- Side bar: `bg-surface`, `border-r border-line`; `w-64` (256); padding `px-4 pb-6`, `gap-6` between the mark, the pickers and the navigation.
+- The mark's cell: across the top of the side bar, edge to edge, `h-14 bg-band`, as tall as the top bar so the band runs unbroken across the screen. The wordmark is `BrandWordmark` with `isOnBand` (letters `band-ink`, full stop `mark-on-band`); "Your Business Today" beside it is `text-sm font-medium text-band-muted`.
+- Picker toggle (the organisation, as a field): `w-full rounded border border-line-strong bg-surface px-3 py-2`, hover `border-ink`; the picked name `text-sm font-semibold text-ink` truncated, a caption above it `text-xs text-ink-subtle`; the selector mark (up and down) 16, `text-ink-faint`.
+- Picker toggle (the project, as a crumb on the band): no border and no fill, `rounded px-1.5 py-1.5`, hover `bg-band-raised`; the name `font-display text-sm font-semibold text-band-ink` truncated; the selector mark `text-band-muted`; its caption is for screen readers only. Its list is `w-72`, from the toggle's left edge.
+- Picker list: `rounded-lg border border-line-strong bg-surface`, as wide as its toggle, `max-h-80` scrolling; an item `px-3 py-2 text-sm text-ink-muted`, hover `text-ink bg-raised`; the picked item `bg-raised text-ink font-semibold`.
+- Navigation link: `flex items-center gap-3 rounded border-l-[3px] border-transparent px-3 py-3.5 md:py-2 text-sm font-medium text-ink-subtle`, icon 16; hover `text-ink bg-raised`; the current page `border-action bg-page text-ink font-semibold`.
+- Folder: a row the size and type of a link, its name on the left and its chevron (16) on the right (`justify-between`); `text-ink-subtle`, and `text-ink` while it holds the current page. Its pages sit under it, inset along a guide: `ml-3 border-l border-line pl-2`, `gap-1`. A folder is never smaller or fainter than the pages it holds.
+- Who is signed in: `border-t border-line pt-4`, name `text-sm font-medium text-ink-subtle`.
+- Top bar: `sticky top-0 z-30 h-14` (56), `bg-band text-band-ink`, solid, with no rule under it; `px-4 sm:px-6` so the trail starts where the page's title does. Its icons (the menu button, the bell, the sent mail, the account menu) take the bar's colour at 80%, and 100% under the pointer; the bell's unread count is `bg-mark text-action-ink`.
+- Trail: `font-display text-sm`, `gap-2`; a crumb and the separator `/` in `text-band-muted`, a crumb `text-band-ink` on hover; the page's own heading `font-semibold text-band-ink` truncated.
+- The account menu's list: `rounded-lg border border-line-strong bg-surface text-ink`, no shadow.
+- Page: offset `md:pl-64`; gutter `px-4 md:px-8`, `py-6`.
+- Drawer (below `md`): `w-72 max-w-[85vw]`, `bg-surface border-r border-line`, `fixed inset-y-0 left-0 z-40`; scrim `fixed inset-0 z-40 bg-scrim/60`; its X sits on the mark's cell, `text-band-muted`, `band-ink` on hover; padded for the phone's home bar (`env(safe-area-inset-bottom)`).
 
 ## States
 - default: expanded side bar from `md` up; drawer closed below `md`.
-- hover: link and picker item take `carriage-raised`; toggle border to `hairline-strong`.
-- active/selected: the current page's link `chalk` semibold; the picked organisation and project shown in their toggles and marked in their lists (`aria-selected`).
+- hover: link and picker item take `raised`; the field toggle's border to `ink`; the crumb toggle takes `band-raised`.
+- active/selected: the current page's link `ink` semibold on `page`, with a bar of `action` down its left edge; the picked organisation and project shown in their toggles and marked in their lists (`aria-selected`).
 - collapsed: the rail shows icons alone, each named by its title on hover; the pickers show the organisation's initials and the project's reference.
-- disabled: a link the person cannot open is `chalk-faint` and does nothing.
+- disabled: a link the person cannot open is `ink-faint` and does nothing.
 - loading: the pickers keep the last pick shown while the lists load.
-- empty: an organisation with no project shows "No projects yet" in the project toggle, `chalk-faint`; a person with one organisation still sees the organisation picker, holding one.
+- empty: an organisation with no project shows "No projects yet" in the project toggle, `band-muted`; a person with one organisation still sees the organisation picker, holding one.
 - error: not shown.
 
 ## Variants

@@ -20,8 +20,8 @@
 	} = $props();
 
 	function optionClasses(option: FramePickOption): string {
-		if (option.id === pickedId) return 'bg-carriage-raised font-semibold text-chalk';
-		return 'text-chalk-muted hover:bg-carriage-raised hover:text-chalk';
+		if (option.id === pickedId) return 'bg-raised font-semibold text-ink';
+		return 'text-ink-muted hover:bg-raised hover:text-ink';
 	}
 </script>
 
@@ -31,7 +31,7 @@
 	aria-label={caption}
 	transition:fly={menuDrop}
 	class={`absolute top-full z-40 mt-1 flex max-h-80 flex-col overflow-y-auto rounded-lg border
-		border-hairline-strong bg-carriage py-1 ${placementClasses}`}
+		border-line-strong bg-surface py-1 ${placementClasses}`}
 >
 	{#each options as option (option.id)}
 		<button
