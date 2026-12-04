@@ -53,6 +53,12 @@ export function holdsSalesModule(moduleLinks: FrameLink[]): boolean {
 	return moduleLinks.some((link) => link.group === group);
 }
 
+/** The module pages the side bar lists: all but Sales's own, since its folder opens straight onto the journey's steps. */
+export function listedModuleLinks(moduleLinks: FrameLink[]): FrameLink[] {
+	const { group } = moduleFolders[salesModule];
+	return moduleLinks.filter((link) => link.group !== group);
+}
+
 /** A module's page as the side bar lists it, in its folder. */
 export function moduleFrameLink(module: OrganisationModule, href: string): FrameLink {
 	return { href, ...moduleFolders[module] };
