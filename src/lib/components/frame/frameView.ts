@@ -1,5 +1,5 @@
 import { frameLinksFor, frameMenuLinksFor, salesHeadingsFor, type FrameAccess } from './frameNavigation';
-import { holdsSalesModule } from './moduleFolders';
+import { holdsSalesModule, listedModuleLinks } from './moduleFolders';
 import { deepestLinkAt } from './deepestLink';
 import { frameSectionsOf, type FrameLink, type FrameSection } from './frameGroups';
 import { frameTrailTo, type FrameTrail, type OpenProject } from './frameTrail';
@@ -37,7 +37,7 @@ export function frameViewFor(
 ): FrameView {
 	const { pathname } = url;
 	const moduleLinks = picks?.moduleLinks ?? [];
-	const pickedLinks = picks === null ? [] : [...picks.organisationLinks, ...moduleLinks];
+	const pickedLinks = picks === null ? [] : [...picks.organisationLinks, ...listedModuleLinks(moduleLinks)];
 	const links = eachHrefOnce([...pickedLinks, ...frameLinksFor(access, holdsSalesModule(moduleLinks), salesJourneyCounts)]);
 	const menuLinks = frameMenuLinksFor(access);
 	const headingsOutsideTheSideBar = [...menuLinks, ...salesHeadingsFor(access), notificationsHeading];

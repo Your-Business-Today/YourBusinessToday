@@ -1,3 +1,4 @@
+import { countFirmsOnThePipeline } from '$lib/server/pipeline/countFirmsOnThePipeline';
 import { countOf, readReadyToSendCount, readSentCount } from '$lib/server/prospecting/readProspectingCounts';
 import { clientsRegister, leadsRegister } from '$lib/data/salesRegisters';
 import { holdsSalesModule } from '$lib/components/frame/moduleFolders';
@@ -25,13 +26,14 @@ export async function readSalesJourneyCountsFor(
 	const { pickedOrganisationId, moduleLinks } = picks;
 	const isSalesSwitchedOn = holdsSalesModule(moduleLinks);
 	if (!isStaff || pickedOrganisationId === null || !isSalesSwitchedOn) return null;
-	const [readyToSendCount, sentCount, openLeadCount, clientCount] = await Promise.all([
+	const [pipelineFirmCount, readyToSendCount, sentCount, openLeadCount, clientCount] = await Promise.all([
+		countFirmsOnThePipeline(supabase),
 		readReadyToSendCount(supabase),
 		readSentCount(supabase),
 		countRegisterRecords(supabase, pickedOrganisationId, openLeadStages),
 		countRegisterRecords(supabase, pickedOrganisationId, clientsRegister.stages)
 	]);
-	return { readyToSendCount, sentCount, openLeadCount, clientCount };
+	return { pipelineFirmCount, readyToSendCount, sentCount, openLeadCount, clientCount };
 }
 
 function countRegisterRecords(supabase: SupabaseClient, organisationId: string, stages: ClientStage[]): Promise<number> {

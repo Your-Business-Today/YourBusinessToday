@@ -2,6 +2,7 @@ import { clientsLink, leadsLink, type NavigationLink } from '$lib/components/sit
 
 /** How many sit at each step of the sales journey, as the step's own page counts them. */
 export type SalesJourneyCounts = {
+	pipelineFirmCount: number;
 	readyToSendCount: number;
 	sentCount: number;
 	openLeadCount: number;
@@ -28,7 +29,7 @@ export const salesJourneySteps: SalesJourneyStep[] = [
 		href: '/clients/pipeline',
 		label: 'Pipeline',
 		purpose: 'Every firm YBT picked, by stage: researching, ready to send, sent, replied and meeting booked.',
-		countName: 'readyToSendCount',
+		countName: 'pipelineFirmCount',
 		waitingCountName: 'readyToSendCount'
 	},
 	{
