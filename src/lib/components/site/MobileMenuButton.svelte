@@ -5,7 +5,7 @@
 <button
 	type="button"
 	aria-label="Open menu"
-	class="text-chalk/80 transition hover:text-chalk"
+	class="opacity-80 transition hover:opacity-100"
 	onclick={onOpen}
 >
 	<svg

@@ -14,10 +14,10 @@
 	}: { view: FrameView; signedInAs: string; picks: FramePicks | null } = $props();
 </script>
 
-<div class="flex h-full flex-col gap-6 px-4 py-6">
-	<a href={view.homePath} class="flex items-center gap-3 pr-10 md:pr-0">
-		<BrandWordmark fontSize={22} />
-		<span class="truncate text-sm font-medium text-chalk-subtle">Your Business Today</span>
+<div class="flex h-full flex-col gap-6 px-4 pb-6">
+	<a href={view.homePath} class="-mx-4 flex h-14 shrink-0 items-center gap-3 bg-band pr-14 pl-4 md:pr-4">
+		<BrandWordmark fontSize={22} isOnBand />
+		<span class="truncate text-sm font-medium text-band-muted">Your Business Today</span>
 	</a>
 	{#if hasOrganisationsToPick(picks)}
 		<div class="flex flex-col gap-2"><FramePickers {picks} /></div>

@@ -4,7 +4,7 @@
 
 <p
 	title={signedInAs}
-	class="truncate border-t border-hairline pt-4 text-center text-sm font-medium text-chalk-subtle"
+	class="truncate border-t border-line pt-4 text-center text-sm font-medium text-ink-subtle"
 >
 	{signedInAs}
 </p>

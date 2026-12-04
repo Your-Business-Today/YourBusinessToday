@@ -1,32 +1,56 @@
 @import 'tailwindcss';
 
 @theme static {
-	--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-	--font-display: 'Space Grotesk', 'Inter', ui-sans-serif, sans-serif;
+	--font-sans: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif;
+	--font-figures: 'IBM Plex Mono', ui-monospace, monospace;
 
-	--color-night: #0b0e16;
-	--color-carriage: #141927;
-	--color-carriage-raised: #1f2638;
-	--color-hairline: #242c40;
-	--color-hairline-strong: #323b50;
-	--color-chalk: #eef1f8;
-	--color-chalk-muted: #c2c6ce;
-	--color-chalk-subtle: #adb0b9;
-	--color-chalk-faint: #8c909a;
-	--color-signal: #ff4d5e;
-	--color-go: #2fd48a;
-	--color-caution: #ffc861;
+	--color-page: #eef1f4;
+	--color-surface: #ffffff;
+	--color-raised: #f4f6f8;
+	--color-line: #d5dbe1;
+	--color-line-strong: #98a3af;
+	--color-ink: #111b26;
+	--color-ink-muted: #364250;
+	--color-ink-subtle: #586472;
+	--color-ink-faint: #6b7682;
+	--color-action: #1a5fb4;
+	--color-action-ink: #ffffff;
+	--color-band: #10294a;
+	--color-band-raised: #1d3a5f;
+	--color-band-ink: #ffffff;
+	--color-band-muted: #b4c2d3;
+	--color-positive: #1b7a4e;
+	--color-negative: #b3261e;
+	--color-caution: #7d5700;
+	--color-information: #1a5fb4;
+	--color-mark: #d6402f;
+	--color-mark-on-band: #ff6b5e;
+	--color-focus: #ffd43b;
+	--color-scrim: #111b26;
 
-	--color-daylight: #d3dee6;
-	--color-platform: #eef4f8;
-	--color-etch: #a9bac7;
-	--color-slate: #2f4358;
+	--color-night: var(--color-page);
+	--color-carriage: var(--color-surface);
+	--color-carriage-raised: var(--color-raised);
+	--color-hairline: var(--color-line);
+	--color-hairline-strong: var(--color-line-strong);
+	--color-chalk: var(--color-ink);
+	--color-chalk-muted: var(--color-ink-muted);
+	--color-chalk-subtle: var(--color-ink-subtle);
+	--color-chalk-faint: var(--color-ink-faint);
+	--color-signal: var(--color-negative);
+	--color-go: var(--color-positive);
 
-	--color-lilac: #b9a8ff;
-	--color-sky: #7cc6ff;
-	--color-teal: #56d1c4;
-	--color-peach: #ffab7a;
-	--color-rose: #f29bcb;
+	--color-daylight: #1a5fb4;
+	--color-platform: #6b7f93;
+	--color-etch: #586472;
+	--color-slate: #c5ced8;
+
+	--color-lilac: #6c56c9;
+	--color-sky: #2b7fc4;
+	--color-teal: #14857a;
+	--color-peach: #c2622a;
+	--color-rose: #b8468a;
 
 	--color-map-paper: #fbfbf7;
 	--color-map-ink: #1c1c1b;
@@ -59,8 +83,8 @@
 }
 
 body {
-	background-color: var(--color-night);
-	color: var(--color-chalk);
+	background-color: var(--color-page);
+	color: var(--color-ink);
 	font-family: var(--font-sans);
 }
 

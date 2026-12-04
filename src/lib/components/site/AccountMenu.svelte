@@ -32,7 +32,7 @@
 		type="button"
 		aria-label="Open menu"
 		aria-expanded={isOpen}
-		class="text-chalk/80 transition hover:text-chalk"
+		class="opacity-80 transition hover:opacity-100"
 		onclick={toggleMenu}
 	>
 		<svg
@@ -61,8 +61,8 @@
 		<nav
 			aria-label="Account menu"
 			transition:fly={menuDrop}
-			class="absolute right-0 z-50 mt-3 w-56 rounded-2xl border border-hairline bg-carriage p-2
-				shadow-2xl"
+			class="absolute right-0 z-50 mt-3 w-56 rounded-lg border border-line-strong bg-surface p-2
+				text-ink"
 		>
 			{@render heading?.()}
 			{#each menuGroups as menuGroup, groupIndex (menuGroup.label)}

@@ -29,7 +29,7 @@
 	const picked = $derived(options.find((option) => option.id === pickedId));
 	const hasOptions = $derived(options.length > 0);
 	const pickedName = $derived(picked?.name ?? emptyLabel);
-	const pickedNameTone = $derived(picked === undefined ? 'text-chalk-faint' : 'text-chalk');
+	const pickedNameTone = $derived(picked === undefined ? classes.emptyName : classes.pickedName);
 
 	function closeOnOutsidePress(event: PointerEvent): void {
 		if (!isOpen || pickerElement?.contains(event.target as Node)) return;
@@ -65,7 +65,7 @@
 			<span class={classes.caption}>{caption}</span>
 			<span class={`truncate ${classes.name} ${pickedNameTone}`}>{pickedName}</span>
 		</span>
-		<LineIcon kind="selector" class="h-4 w-4 shrink-0 text-chalk-faint" />
+		<LineIcon kind="selector" class={`h-4 w-4 shrink-0 ${classes.selector}`} />
 	</button>
 	{#if isOpen}
 		<FramePickerList {listId} {caption} {options} {pickedId} placementClasses={classes.list} onChoose={choose} />

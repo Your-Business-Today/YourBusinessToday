@@ -1,7 +1,7 @@
 <script lang="ts">
 	let { number, isStartHere }: { number: number; isStartHere: boolean } = $props();
 
-	const toneClasses = $derived(isStartHere ? 'border-caution bg-caution/10 text-caution' : 'border-hairline text-chalk-subtle');
+	const toneClasses = $derived(isStartHere ? 'border-caution bg-caution/10 text-caution' : 'border-line text-ink-subtle');
 </script>
 
 <span
