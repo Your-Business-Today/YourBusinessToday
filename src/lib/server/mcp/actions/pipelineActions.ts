@@ -1,11 +1,9 @@
 import { describeFirmCardText, describePipelineView } from '$lib/data/pipeline/describePipeline';
 import { describeRoute } from './describeNetwork';
 import { isPipelineStage, openingStage, shownStages } from '$lib/data/pipeline/pipelineStages';
-import { noSuchPickedFirm } from '$lib/data/pickedProspects/pickedProspectAnswer';
-import { normaliseCompanyNumber, validateCompanyNumber } from '$lib/data/prospectRules';
+import { googleSearchesOf } from '$lib/data/pipeline/googleSearches';
 import { objectSchema, readText, textField } from '../actionTypes';
-import { readFirmCard } from '$lib/server/pipeline/readFirmCard';
-import { readPickedProspect } from '$lib/server/pickedProspects/readPickedProspects';
+import { findFirmCard } from '$lib/server/pipeline/findFirmCard';
 import { readPipeline } from '$lib/server/pipeline/readPipeline';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -40,11 +38,9 @@ async function readPipelineAnswer(caller: McpCaller, input: Record<string, unkno
 }
 
 async function readCard(caller: McpCaller, written: string): Promise<string> {
-	const companyNumber = normaliseCompanyNumber(written);
-	const numberRefusal = validateCompanyNumber(companyNumber);
-	if (numberRefusal !== null) return numberRefusal;
-	const prospect = await readPickedProspect(caller.supabase, companyNumber);
-	if (prospect === null) return noSuchPickedFirm;
-	const { namedRoute, ...card } = await readFirmCard(caller.supabase, prospect);
-	return [describeFirmCardText(card), '', describeRoute(card.name, namedRoute)].join('\n');
+	const read = await findFirmCard(caller.supabase, written);
+	if (typeof read === 'string') return read;
+	const { namedRoute, ...card } = read;
+	const searches = googleSearchesOf(card).map(({ label, href }) => `- ${label}: ${href}`);
+	return [describeFirmCardText(card), '', describeRoute(card.name, namedRoute), '', 'Google searches a person opens from the card:', ...searches].join('\n');
 }

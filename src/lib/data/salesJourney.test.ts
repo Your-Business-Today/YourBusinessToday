@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { numberedStepTitle, salesJourneySteps, startingStepOf, type SalesJourneyCounts } from './salesJourney';
 
-const quiet: SalesJourneyCounts = { readyToSendCount: 0, sentCount: 9, openLeadCount: 4, clientCount: 2 };
+const quiet: SalesJourneyCounts = { pipelineFirmCount: 82, readyToSendCount: 0, sentCount: 9, openLeadCount: 4, clientCount: 2 };
 
 describe('the sales journey', () => {
 	it('runs in the order a sale moves, each step numbered', () => {
