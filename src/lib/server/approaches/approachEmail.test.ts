@@ -28,6 +28,7 @@ describe('an approach email as it leaves', () => {
 
 	it('goes to the firm with its own subject, and replies come to consulting', () => {
 		expect(email).toMatchObject({ to: approach.toEmail, subject: approach.subject, replyTo: 'consulting@yourbusiness.today' });
+		expect(email.from).toBe('Nigel Reilly at Your Business Today <hello@yourbusiness.today>');
 	});
 
 	it('keeps the drafted paragraphs, escaped, and carries a stop link of its own', () => {
