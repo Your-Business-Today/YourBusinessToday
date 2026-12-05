@@ -5,6 +5,8 @@ import type { FadeParams, FlyParams, SlideParams } from 'svelte/transition';
 /** How the site's surfaces move: quick enough never to wait for, slow enough to read as a change of place. */
 export const backdropFade: FadeParams = { duration: 150 };
 
+export const progressLineEnd: FadeParams = { duration: 240 };
+
 export const dialogRise: FlyParams = { y: 12, duration: 200, easing: cubicOut };
 
 export const sheetSlide: FlyParams = { x: 64, duration: 240, easing: cubicOut };

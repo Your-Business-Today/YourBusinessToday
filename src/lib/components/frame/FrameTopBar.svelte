@@ -1,5 +1,6 @@
 <script lang="ts">
 	import MobileMenuButton from '$lib/components/site/MobileMenuButton.svelte';
+	import NavigationProgressLine from '$lib/components/site/NavigationProgressLine.svelte';
 	import NotificationsBell from '$lib/components/site/NotificationsBell.svelte';
 	import OutboxMailIcon from '$lib/components/site/OutboxMailIcon.svelte';
 	import FrameMenu from './FrameMenu.svelte';
@@ -49,4 +50,5 @@
 	{/if}
 	<NotificationsBell unreadCount={unreadNotificationCount} />
 	<FrameMenu links={view.menuLinks} {signedInAs} signOutPath={view.signOutPath} />
+	<NavigationProgressLine />
 </header>
