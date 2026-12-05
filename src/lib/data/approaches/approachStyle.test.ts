@@ -35,6 +35,10 @@ describe('how an approach must read', () => {
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nI will come back with what we would automate first.')).toContain('automate one thing first');
 	});
 
+	it('refuses a count of our clients that reads as only two', () => {
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nThe two businesses we already run this way save more.')).toContain('only two clients');
+	});
+
 	it('refuses a guess instead of an inference', () => {
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nMy guess is each job starts as a call.')).toContain('guesses');
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nI imagine the paperwork takes time.')).toContain('guesses');
