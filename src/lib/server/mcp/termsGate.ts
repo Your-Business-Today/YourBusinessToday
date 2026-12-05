@@ -1,14 +1,11 @@
 import { currentTermsVersion, termsAddresses, termsVersionPublishedOn } from '$lib/data/termsVersion';
 import { hasAcceptedTerms } from '$lib/server/termsAcceptance/termsAcceptances';
-import { toolResultOf } from './mcpContent';
-import { jsonRpcVersion } from './mcpErrors';
+import { refusedToolCall, toolCallMethod } from './toolCallRefusal';
 import type { AccountStanding } from './resolveAccountStanding';
 import type { McpRequest } from './readMcpRequest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 type TermsGateCaller = Pick<AccountStanding, 'accountId' | 'email'> & { supabase: SupabaseClient };
-
-const toolCallMethod = 'tools/call';
 
 /**
  * The connector runs nothing for an account that has not accepted the terms in force, as the site shows it nothing
@@ -25,8 +22,7 @@ export async function refusalUntilTermsAccepted(
 		termsVersion: currentTermsVersion
 	});
 	if (isAccepted) return null;
-	const refusal = toolResultOf(termsRefusalSentence(caller, origin));
-	return { jsonrpc: jsonRpcVersion, id: request.id, result: { resultType: 'complete', ...refusal, isError: true } };
+	return refusedToolCall(request, termsRefusalSentence(caller, origin));
 }
 
 function termsRefusalSentence(caller: TermsGateCaller, origin: string): string {
