@@ -4,28 +4,31 @@ import { BooksRefusal } from '$lib/server/books/booksRefusal';
 import { findInvoiceInFull } from '$lib/server/books/invoices';
 import { findInvoiceNamings } from '$lib/server/books/invoiceNamings';
 import { findInvoiceSendings } from '$lib/server/books/invoiceSendings';
+import { findInvoiceDateChanges } from '$lib/server/books/invoiceDateChanges';
 import { findInvoicePaymentTakeBacks } from '$lib/server/books/invoicePaymentTakeBacks';
 import { findScheduledInvoices, findScheduleTitles } from '$lib/server/books/scheduledInvoices';
 import { describeInvoiceInFull } from './describeInvoices';
 import { describeSendings } from './describeInvoiceSendings';
+import { describeDateChanges } from './describeInvoiceDateChanges';
 import { describeInvoiceOrigin } from './describeScheduledInvoices';
 import { describeTakeBacks } from './describeInvoiceTakeBacks';
 
 /**
- * The invoice in full as the person knows it, with any payment taken back off it, every time it was emailed and the
- * address it opens at as a document, or a refusal when the organisation's books hold none with that id.
+ * The invoice in full as the person knows it, with any payment taken back off it, every change of its date, every time
+ * it was emailed and the address it opens at as a document, or a refusal when the organisation's books hold none with that id.
  */
 export async function readInvoiceInFull(supabase: SupabaseClient, organisationId: string, invoiceId: string): Promise<string> {
-	const [invoice, namings, sendings, origin, takeBacks] = await Promise.all([
+	const [invoice, namings, sendings, origin, takeBacks, dateChanges] = await Promise.all([
 		findInvoiceInFull(supabase, organisationId, invoiceId),
 		findInvoiceNamings(supabase, organisationId),
 		findInvoiceSendings(supabase, organisationId, invoiceId),
 		findOrigin(supabase, organisationId, invoiceId),
-		findInvoicePaymentTakeBacks(supabase, organisationId, invoiceId)
+		findInvoicePaymentTakeBacks(supabase, organisationId, invoiceId),
+		findInvoiceDateChanges(supabase, organisationId, invoiceId)
 	]);
 	if (invoice === null) throw new BooksRefusal(`No invoice ${invoiceId} is in this organisation's books; list_invoices lists them.`);
 	const document = `Opens as a document at ${booksInvoiceAddressOf(organisationId, invoiceId)}`;
-	const described = [describeInvoiceInFull(invoice, namings), ...describeTakeBacks(takeBacks), ...origin];
+	const described = [describeInvoiceInFull(invoice, namings), ...describeTakeBacks(takeBacks), ...origin, ...describeDateChanges(dateChanges)];
 	return [...described, ...describeSendings(invoice.status, sendings), document].join('\n');
 }
 

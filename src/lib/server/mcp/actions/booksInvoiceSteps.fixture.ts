@@ -35,6 +35,24 @@ export function voidInvoiceStep(args: Row): boolean {
 	return true;
 }
 
+const isEmailed = (args: Row) => ofInvoice('books_invoice_sendings', args).some((sending) => sending.delivery === 'sent');
+
+/** 0328's re-date step: an issued invoice still on the date and journal read, unpaid and never emailed, has its sale moved and the change kept. */
+export function redateInvoiceStep(args: Row): boolean {
+	const invoice = invoiceOf(args);
+	const isAsRead = invoice?.status === InvoiceStatuses.issued && invoice.issue_date === args.expected_issue_date && invoice.issued_journal_id === args.expected_issued_journal_id;
+	const isPaidOn = ofInvoice('books_invoice_payments', args).length > 0;
+	if (!isAsRead || isPaidOn || isEmailed(args)) return false;
+	const [reversal, reissue] = [args.reversal_journal as Row, args.reissue_journal as Row];
+	postJournalOf(args, reversal);
+	postJournalOf(args, reissue);
+	const change = { invoice_id: invoice.id, previous_issue_date: invoice.issue_date, new_issue_date: args.new_issue_date, previous_due_date: invoice.due_date, new_due_date: args.new_due_date };
+	const kept = { ...change, changed_by_account_id: args.changed_by_account_id, changed_by_name: args.changed_by_name, changed_at: '2026-12-05T10:30:00Z' };
+	ledgerTables.books_invoice_date_changes = [...rowsOf('books_invoice_date_changes'), { id: `change-${reissue.id}`, ...kept }];
+	Object.assign(invoice, { issue_date: args.new_issue_date, due_date: args.new_due_date, issued_journal_id: reissue.id });
+	return true;
+}
+
 const tradeDebtorsCode = '1100';
 
 const isOnTradeDebtors = (line: Row) => rowsOf('books_ledger_accounts').some((account) => account.id === line.account_id && account.code === tradeDebtorsCode);

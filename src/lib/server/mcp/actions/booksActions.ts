@@ -25,6 +25,7 @@ import { booksCustomerActions } from './booksCustomerActions';
 import { booksInvoiceActions } from './booksInvoiceActions';
 import { booksInvoiceReadActions } from './booksInvoiceReadActions';
 import { booksInvoicePostingActions } from './booksInvoicePostingActions';
+import { booksInvoiceRedatingActions } from './booksInvoiceRedatingActions';
 import { booksInvoiceSendingActions } from './booksInvoiceSendingActions';
 import { booksBillingScheduleActions } from './booksBillingScheduleActions';
 import { booksBillingRunActions } from './booksBillingRunActions';
@@ -69,6 +70,7 @@ export const booksActions: McpAction[] = [
 	...booksInvoiceActions,
 	...booksInvoiceReadActions,
 	...booksInvoicePostingActions,
+	...booksInvoiceRedatingActions,
 	...booksInvoiceSendingActions,
 	...booksBillingScheduleActions,
 	...booksBillingRunActions,
