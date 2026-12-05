@@ -6,7 +6,7 @@
 	let { rows, openCompanyNumber }: { rows: PipelineRow[]; openCompanyNumber: string | null } = $props();
 </script>
 
-<ul class="flex max-h-[70vh] flex-col overflow-y-auto">
+<ul class="flex max-h-[70vh] flex-col overflow-y-auto md:h-full md:max-h-none">
 	{#each rows as row (row.companyNumber)}
 		{@const isOpen = row.companyNumber === openCompanyNumber}
 		<li use:showWhenOpen={isOpen} class="border-b border-hairline last:border-b-0">

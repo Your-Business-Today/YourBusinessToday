@@ -9,7 +9,7 @@ export const trendLabels: Record<Trend, string> = {
 	[trends.rising]: 'Rising',
 	[trends.steady]: 'Steady',
 	[trends.falling]: 'Falling',
-	[trends.notKnown]: 'Not known'
+	[trends.notKnown]: 'Trend not known'
 };
 
 export function isTrend(value: string): value is Trend {

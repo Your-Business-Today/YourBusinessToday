@@ -17,13 +17,13 @@
 	{#if isReady}
 		<form method="POST" action="?/send" use:enhance={sendTracker.submit()}>
 			<input type="hidden" name="companyNumber" value={card.companyNumber} />
-			<Button type="submit" look="primary" isSaving={sendTracker.isSaving} savingLabel="Sending…">Send now</Button>
+			<Button type="submit" look="secondary" isSaving={sendTracker.isSaving} savingLabel="Sending…">Send now</Button>
 		</form>
 	{/if}
 	{#if canSkip}
 		<form method="POST" action="?/skip" use:enhance={skipTracker.submit()}>
 			<input type="hidden" name="companyNumber" value={card.companyNumber} />
-			<Button type="submit" look="ghost" isSaving={skipTracker.isSaving} savingLabel="Skipping…">Skip</Button>
+			<Button type="submit" look="secondary" isSaving={skipTracker.isSaving} savingLabel="Skipping…">Skip</Button>
 		</form>
 	{/if}
 </div>
