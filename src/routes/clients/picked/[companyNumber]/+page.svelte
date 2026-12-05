@@ -5,7 +5,8 @@
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import PickedFirmDirectorsTable from '$lib/components/clients/PickedFirmDirectorsTable.svelte';
-	import { describeEmailFinding, pickedReason } from '$lib/data/pickedProspects/pickedProspect';
+	import { describeEmailFinding } from '$lib/data/pickedProspects/pickedProspect';
+	import { whyPicked } from '$lib/data/pickedProspects/whyPicked';
 	import { pipelineHref } from '$lib/data/pipeline/pipelineStages';
 
 	let { data, form } = $props();
@@ -24,7 +25,7 @@
 		<a href={card === null ? '/clients/pipeline' : pipelineHref(card.stage)} class="font-display text-sm text-chalk/50 hover:text-chalk">← Pipeline</a>
 		<PageTitle>{firmName}</PageTitle>
 		<p class="text-sm text-chalk-subtle">{prospect.companyNumber} · {prospect.registeredAddress}</p>
-		<p class="text-chalk/70">{pickedReason(prospect)} Email: {describeEmailFinding(prospect)}.</p>
+		<p class="text-chalk/70">{whyPicked(prospect)} Email: {describeEmailFinding(prospect)}.</p>
 		{#if prospect.clientId !== null}
 			<a href={`/clients/${prospect.clientId}`} class="text-sm text-go hover:underline">Open it on the register</a>
 		{/if}

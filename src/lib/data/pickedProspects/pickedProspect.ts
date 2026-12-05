@@ -1,5 +1,6 @@
 import { formatBritishDate } from '../britishDate';
 import { formatPounds } from '../filedFigures';
+import type { PickedGround } from './whyPicked';
 
 /** The figures a firm was picked on, as its accounts gave them on the day it was picked. */
 export type PickedFigures = { cash: number; averageEmployees: number; accountsMadeUpTo: string | null };
@@ -8,7 +9,7 @@ export type PickedFigures = { cash: number; averageEmployees: number; accountsMa
 export type EmailFinding = { email: string; emailSourceUrl: string; emailSearchedAt: string | null };
 
 /**
- * A firm YBT picked by itself, as the list shows it: the register's name and address, the client it already is, if
+ * A firm YBT picked by itself, as the list shows it: the register's name and address, the ground it was picked from, the client it already is, if
  * any, whether it is waiting for an approach to be drafted, and how many of its five research findings are kept.
  */
 export type PickedProspect = PickedFigures &
@@ -16,6 +17,7 @@ export type PickedProspect = PickedFigures &
 		companyNumber: string;
 		name: string;
 		registeredAddress: string;
+		ground: PickedGround;
 		pickedAt: string;
 		clientId: string | null;
 		isReadyToApproach: boolean;

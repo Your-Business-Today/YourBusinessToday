@@ -1,4 +1,5 @@
-import { describeEmailFinding, pickedReason, type PickedProspect } from './pickedProspect';
+import { describeEmailFinding, type PickedProspect } from './pickedProspect';
+import { whyPicked } from './whyPicked';
 import { prospectPicking } from './pickedProspectRules';
 import { pickedListings, type PickedListing } from './pickedListing';
 import { formatPounds } from '../filedFigures';
@@ -19,7 +20,7 @@ export function describePickedProspect(prospect: PickedProspect): string {
 	const address = prospect.registeredAddress === '' ? '' : `, registered at ${prospect.registeredAddress}`;
 	const client = prospect.clientId === null ? '' : ` Already on the clients register as client ${prospect.clientId}.`;
 	const research = `Research: ${researchProgress(prospect.findingCount)}.`;
-	return `- ${name} (${prospect.companyNumber})${address}. ${pickedReason(prospect)}${client} Email: ${describeEmailFinding(prospect)}. ${research}`;
+	return `- ${name} (${prospect.companyNumber})${address}. ${whyPicked(prospect)}${client} Email: ${describeEmailFinding(prospect)}. ${research}`;
 }
 
 export const nothingReadyToApproach =

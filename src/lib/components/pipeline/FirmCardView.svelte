@@ -28,6 +28,7 @@
 		<p class="text-xs text-chalk-subtle">{pipelineStageLabels[card.stage]} · {card.line}</p>
 		<ResearchTools {card} />
 	</div>
+	<p class="px-6 pt-1 text-xs text-chalk-subtle">{card.whyPicked}</p>
 	{#if card.hasContextSinceEmail}
 		<p class="px-6 pt-1 text-xs text-caution">Something was added after this email was written, so it may not use it.</p>
 	{/if}

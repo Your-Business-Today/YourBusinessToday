@@ -17,6 +17,7 @@ export type FirmCard = {
 	name: string;
 	stage: PipelineStage;
 	line: string;
+	whyPicked: string;
 	financials: KeyFinancials;
 	summary: ProspectSummary | null;
 	research: { topic: ResearchTopic; kept: ProspectFinding | null }[];
