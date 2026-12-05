@@ -19,7 +19,9 @@ export const sendingStatuses = {
 	drafted: { label: 'Drafted', tone: 'neutral' }
 } as const;
 
-export function sendingStatusOf({ isLinedUp }: ReadyRanking) {
+export type SendingStatus = (typeof sendingStatuses)[keyof typeof sendingStatuses];
+
+export function sendingStatusOf({ isLinedUp }: ReadyRanking): SendingStatus {
 	return isLinedUp ? sendingStatuses.linedUp : sendingStatuses.drafted;
 }
 
