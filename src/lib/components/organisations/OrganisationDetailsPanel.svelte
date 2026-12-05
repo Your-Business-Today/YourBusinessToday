@@ -2,13 +2,18 @@
 	import Button from '$lib/components/site/Button.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import Modal from '$lib/components/site/Modal.svelte';
+	import OrganisationConnectorPanel from './OrganisationConnectorPanel.svelte';
 	import OrganisationDetailList from './OrganisationDetailList.svelte';
 	import OrganisationDetailsForm from './OrganisationDetailsForm.svelte';
 	import { organisationDetailGroups } from '$lib/data/organisationDetailGroups';
 	import { paneToolbarClasses } from '$lib/components/workspace/workspaceStyles';
 	import type { Organisation } from '$lib/server/organisations/organisationRecord';
 
-	let { organisation, canManage }: { organisation: Organisation; canManage: boolean } = $props();
+	let {
+		organisation,
+		connectorAddress,
+		canManage
+	}: { organisation: Organisation; connectorAddress: string; canManage: boolean } = $props();
 
 	let isEditModalOpen = $state(false);
 </script>
@@ -25,6 +30,7 @@
 			<OrganisationDetailList fields={group.fields} details={organisation} />
 		</DashboardPanel>
 	{/each}
+	<OrganisationConnectorPanel organisationName={organisation.name} address={connectorAddress} />
 </div>
 
 <Modal title={`Edit ${organisation.name}`} maxWidthClass="max-w-2xl" bind:isOpen={isEditModalOpen}>

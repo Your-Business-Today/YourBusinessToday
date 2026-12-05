@@ -18,6 +18,7 @@
 
 	let {
 		organisation,
+		connectorAddress,
 		members,
 		accountClosures = [],
 		modules,
@@ -30,6 +31,7 @@
 		isStaff
 	}: {
 		organisation: Organisation;
+		connectorAddress: string;
 		members: OrganisationMember[];
 		accountClosures?: AccountClosureConfirmation[];
 		modules: OrganisationModule[];
@@ -65,7 +67,7 @@
 {#if shownTab === organisationOverviewTabs.people}
 	<OrganisationPeoplePanel {organisation} {members} {accountClosures} {canManage} />
 {:else if shownTab === organisationOverviewTabs.details}
-	<OrganisationDetailsPanel {organisation} {canManage} />
+	<OrganisationDetailsPanel {organisation} {connectorAddress} {canManage} />
 {:else if shownTab === organisationOverviewTabs.modules}
 	<OrganisationModulesPanel {modules} canSwitch={isStaff} />
 {:else if shownTab === organisationOverviewTabs.directors}
