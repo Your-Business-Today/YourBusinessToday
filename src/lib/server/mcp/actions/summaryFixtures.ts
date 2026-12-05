@@ -40,6 +40,8 @@ const insuranceTodo = {
 	id: 'todo-1',
 	ownerAccountId: jeremy,
 	projectId: propertyServe.id,
+	organisationId: null,
+	organisationName: null,
 	taskId: 'site',
 	taskTitle: 'Get the website presentable',
 	projectName: propertyServe.name,

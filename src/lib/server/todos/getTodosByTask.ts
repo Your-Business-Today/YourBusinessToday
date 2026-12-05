@@ -1,7 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { idBatches } from '$lib/server/schema/idBatches';
 import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
-import { parseTodoRecord, todoColumns, type Todo } from './todoRecord';
+import { parseTodoRecord, type Todo } from './todoRecord';
+import { withTodoColumns } from './withTodoColumns';
 
 /** The to-dos under each of these tasks, oldest first, keyed by the task they serve. */
 export async function getTodosByTask(supabase: SupabaseClient, taskIds: string[]): Promise<Record<string, Todo[]>> {
@@ -10,11 +11,12 @@ export async function getTodosByTask(supabase: SupabaseClient, taskIds: string[]
 }
 
 async function readTodosUnder(supabase: SupabaseClient, taskIds: string[]): Promise<Todo[]> {
-	const query = supabase.from('todos').select(todoColumns).in('task_id', taskIds);
-	const { data, error } = await query.order('created_at', { ascending: true });
+	const { data, error } = await withTodoColumns((columns) =>
+		supabase.from('todos').select(columns).in('task_id', taskIds).order('created_at', { ascending: true })
+	);
 	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
-	return (data ?? []).map((row) => parseTodoRecord(row as unknown as Record<string, unknown>));
+	return ((data ?? []) as Record<string, unknown>[]).map(parseTodoRecord);
 }
 
 function todosKeyedByTask(todos: Todo[]): Record<string, Todo[]> {
