@@ -13,8 +13,14 @@ function hourOf({ time }: UkClock): number {
 	return Number(time.slice(0, 2));
 }
 
-function isWorkingDay({ date }: UkClock): boolean {
-	const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
+/** The day of the week a UK date falls on, Sunday as 0. */
+export function weekdayOf({ date }: UkClock): number {
+	return new Date(`${date}T12:00:00Z`).getUTCDay();
+}
+
+/** Whether approach emails go on this day: Monday to Friday. */
+export function isWorkingDay(clock: UkClock): boolean {
+	const weekday = weekdayOf(clock);
 	return weekday !== saturday && weekday !== sunday;
 }
 

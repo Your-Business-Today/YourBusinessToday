@@ -16,3 +16,14 @@ export function describeLineUp({ linedUp, stoodDown }: LineUpOutcome): string {
 	if (linedUp === 0) return 'Nothing more was lined up: it was lined up already, or today has no room left.';
 	return `${linedUp} lined up. ${whenLinedUpGoes}`;
 }
+
+/** How the hourly sending stands at Ready to send: what is lined up, whether the rest follows, and when the next sending is. */
+export type LinedUpStanding = { linedUpCount: number; isAutomatic: boolean; nextSending: string };
+
+/** What will go and when, in a sentence above the list, so nobody has to guess what a button would send. */
+export function describeLinedUpStanding({ linedUpCount, isAutomatic, nextSending }: LinedUpStanding): string {
+	const hourly = `The next sending is ${nextSending}; they go out hourly in ranked order, within the day's limit.`;
+	if (isAutomatic) return `Automatic sending is on, so every email here goes out without being lined up, the lined up ones first. ${hourly}`;
+	if (linedUpCount === 0) return 'Nothing is lined up, so nothing will be sent. Line up the emails you are happy with and they go out hourly.';
+	return `Only the ${linedUpCount} lined up will be sent; the drafted ones wait until a person lines them up. ${hourly}`;
+}

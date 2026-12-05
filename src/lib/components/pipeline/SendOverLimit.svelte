@@ -1,5 +1,7 @@
 <script lang="ts">
+	import Button from '$lib/components/site/Button.svelte';
 	import DangerConfirmModal from '$lib/components/site/DangerConfirmModal.svelte';
+	import SendingOptionRow from './SendingOptionRow.svelte';
 	import { describeOverLimitRisk } from '$lib/data/approaches/describeDailyLimit';
 	import { sendingLimitChoices } from '$lib/data/approaches/sendingWarmUp';
 
@@ -11,13 +13,9 @@
 	const overrideFields = { limit: sendingLimitChoices.overridden };
 </script>
 
-<aside role="note" class="flex flex-col gap-2 rounded-2xl border border-caution/40 bg-caution/5 px-5 py-4 text-sm text-chalk/75">
-	<h3 class="font-display text-sm text-caution">Sending all {readyCount} today would hurt our sender reputation</h3>
-	<p>{risk}</p>
-	<button type="button" onclick={() => (isConfirming = true)} class="self-start font-display text-sm text-caution underline">
-		Send all {readyCount} anyway
-	</button>
-</aside>
+<SendingOptionRow title={`Send all ${readyCount} today, over the limit`} description={risk}>
+	<Button look="secondary" isDestructive onclick={() => (isConfirming = true)}>Send all {readyCount}…</Button>
+</SendingOptionRow>
 
 <DangerConfirmModal
 	bind:isOpen={isConfirming}

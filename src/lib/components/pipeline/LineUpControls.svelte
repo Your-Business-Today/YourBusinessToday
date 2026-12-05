@@ -2,9 +2,8 @@
 	import { enhance } from '$app/forms';
 	import Button from '$lib/components/site/Button.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
-	import { sendingHoursInWords } from '$lib/data/approaches/sendingHours';
 
-	let { companyNumber, isLinedUp }: { companyNumber: string; isLinedUp: boolean } = $props();
+	let { companyNumber, isLinedUp, nextSending }: { companyNumber: string; isLinedUp: boolean; nextSending: string } = $props();
 
 	const tracker = new FormTracker();
 	const action = $derived(isLinedUp ? '?/standDown' : '?/lineUp');
@@ -13,9 +12,9 @@
 <form method="POST" {action} use:enhance={tracker.submit()} class="flex flex-wrap items-center gap-3">
 	<input type="hidden" name="companyNumber" value={companyNumber} />
 	{#if isLinedUp}
-		<span class="text-sm text-go" title={`It goes out in the hourly sending, ${sendingHoursInWords}.`}>Lined up to go</span>
 		<Button type="submit" look="secondary" isSaving={tracker.isSaving} savingLabel="Standing down…">Stand down</Button>
+		<span class="text-xs text-go">Lined up: it goes in the next sending, {nextSending}.</span>
 	{:else}
-		<Button type="submit" look="secondary" isSaving={tracker.isSaving} savingLabel="Lining up…">Line up to send</Button>
+		<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Lining up…">Line up to send</Button>
 	{/if}
 </form>
