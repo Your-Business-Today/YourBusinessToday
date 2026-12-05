@@ -25,6 +25,7 @@ function isDailyAtMost(schedule: string): boolean {
 	return oneMinuteOrHour.test(minute) && oneMinuteOrHour.test(hour);
 }
 
+const filingsSourceName = 'filings';
 const coveringSourceName = 'cash_screens';
 const coveringKnockHours = [21, 22, 23, 0, 1, 2, 3, 4];
 const hoursInADay = 24;
@@ -78,6 +79,11 @@ describe("Vercel's crons", () => {
 	it('knock the covering of districts at twenty to each hour from nine at night to four in the morning UTC, so the ground is read through the night with nobody starting it', () => {
 		const coveringKnocks = crons.filter((cron) => cron.path === `${cronDoor}${coveringSourceName}`).map((cron) => cron.schedule);
 		expect(coveringKnocks).toEqual(coveringKnockHours.map((hour) => `40 ${hour} * * *`));
+	});
+
+	it('knock the check of followed firms at seven UTC every day, so the Pipeline, the leads and the clients are checked daily', () => {
+		const filingKnocks = crons.filter((cron) => cron.path === `${cronDoor}${filingsSourceName}`).map((cron) => cron.schedule);
+		expect(filingKnocks).toEqual(['0 7 * * *']);
 	});
 
 	it('knock the loading of trading places at ten to three, four and five UTC, half an hour after each territory is filled, so three load in a night', () => {

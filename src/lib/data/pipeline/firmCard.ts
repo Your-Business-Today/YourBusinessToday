@@ -1,6 +1,7 @@
 import type { HistoryStep } from './firmHistory';
 import type { LinkedFirm } from '../prospectLinks/linkedFirm';
 import type { DiscussionMessage } from '../approachDiscussion/discussionMessage';
+import type { RecordedChange } from '../changes/recordedChange';
 import type { ContextItem } from '../prospectContext/contextItem';
 import type { KeyFinancials } from '../prospectSummary/keyFinancials';
 import type { PickedFirmDirector } from '../pickedProspects/pickedFirmDirector';
@@ -26,6 +27,7 @@ export type FirmCard = {
 	context: ContextItem[];
 	hasContextSinceEmail: boolean;
 	history: HistoryStep[];
+	changes: RecordedChange[];
 	leadHref: string | null;
 	meetingHref: string | null;
 	route: RouteShown | null;

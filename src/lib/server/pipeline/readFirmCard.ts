@@ -3,6 +3,7 @@ import { emailedElsewhere, pipelineLineOf, sharedLine } from '$lib/data/pipeline
 import { findingsInOrder } from '$lib/data/prospectResearch/prospectFinding';
 import { historyOf } from '$lib/data/pipeline/firmHistory';
 import { isAddedSince } from '$lib/data/prospectContext/contextItem';
+import { changesKeptFor } from '$lib/server/changes/changesKeptFor';
 import { readDiscussion } from '$lib/server/approachDiscussion/readDiscussion';
 import { readFindings } from '$lib/server/prospectResearch/findingWriter';
 import { readFirmContext } from '$lib/server/prospectContext/contextWriter';
@@ -29,12 +30,13 @@ export type FirmCardReading = Omit<FirmCard, 'route'> & { namedRoute: NamedRoute
 export async function readFirmCard(supabase: SupabaseClient, prospect: PickedProspect): Promise<FirmCardReading> {
 	const { companyNumber } = prospect;
 	const linked = await readLinkedFirms(supabase, companyNumber);
-	const [findings, standing, wayIn, context, ranked] = await Promise.all([
+	const [findings, standing, wayIn, context, ranked, changes] = await Promise.all([
 		readFindings(supabase, companyNumber),
 		readFirmStanding(supabase, prospect, linked),
 		readWayIn(supabase, prospect),
 		readFirmContext(supabase, companyNumber),
-		readRankedOn(supabase, prospect)
+		readRankedOn(supabase, prospect),
+		changesKeptFor(supabase, companyNumber)
 	]);
 	const { facts, approach, after } = standing;
 	const stage = stageOf(facts);
@@ -44,7 +46,7 @@ export async function readFirmCard(supabase: SupabaseClient, prospect: PickedPro
 	const { invitation } = after;
 	const links = { leadHref: prospect.clientId === null ? null : `/clients/${prospect.clientId}`, meetingHref: invitation === null ? null : `/clients/meetings/${invitation.id}` };
 	const discussion = await readDiscussion(supabase, approach?.id ?? null);
-	return { companyNumber, name, stage, ...ranked, ...shown, history: historyOf({ ...after, approach }), ...links, namedRoute: wayIn.route, approach, discussion };
+	return { companyNumber, name, stage, ...ranked, ...shown, history: historyOf({ ...after, approach }), changes, ...links, namedRoute: wayIn.route, approach, discussion };
 }
 
 /** What the firm is ranked on: its key financials and the summary kept of its findings. */

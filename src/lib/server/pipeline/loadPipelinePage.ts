@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { checkCompanyOnOpening } from '$lib/server/changes/checkCompanyOnOpening';
 import { describeNextSending } from '$lib/data/approaches/nextSending';
 import { ukClockAt } from '$lib/data/ukClock';
 import { isPipelineStage, openingStage, type PipelineStage } from '$lib/data/pipeline/pipelineStages';
@@ -25,11 +26,12 @@ export async function loadPipelinePage(supabase: SupabaseClient, url: URL) {
 	return { view, card, sending, nextSending: describeNextSending(ukClockAt(new Date())) };
 }
 
-/** The card of the firm the address opens, shown as the page draws it; null when none is open or YBT never picked it. */
+/** The card of the firm the address opens, checked for changes as it is opened and shown as the page draws it; null when none is open or YBT never picked it. */
 export async function openCard(supabase: SupabaseClient, companyNumber: string | null): Promise<FirmCard | null> {
 	if (companyNumber === null) return null;
 	const prospect = await readPickedProspect(supabase, normaliseCompanyNumber(companyNumber));
 	if (prospect === null) return null;
+	await checkCompanyOnOpening(prospect.companyNumber);
 	const { namedRoute, ...card } = await readFirmCard(supabase, prospect);
 	return { ...card, route: namedRoute === null ? null : showRoute(namedRoute) };
 }

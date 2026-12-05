@@ -161,7 +161,7 @@
 		},
 		{
 			"path": "/api/watch/filings",
-			"schedule": "0 7 * * 0"
+			"schedule": "0 7 * * *"
 		},
 		{
 			"path": "/api/watch/azure_client_costs",

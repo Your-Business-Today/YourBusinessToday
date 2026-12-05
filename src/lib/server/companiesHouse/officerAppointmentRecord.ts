@@ -1,5 +1,6 @@
 import { describeRegisteredAddress } from './registeredAddress';
 import { displayNameFromRegisterName } from './officerName';
+import type { OfficerSeat } from '$lib/data/changes/officerChanges';
 
 export type OfficerAppointment = {
 	companyNumber: string;
@@ -36,4 +37,15 @@ function parseAppointment(item: Record<string, unknown>): OfficerAppointment {
 		appointedOn: String(item.appointed_on ?? ''),
 		address: describeRegisteredAddress(item.address)
 	};
+}
+
+/** Every seat the officer has held, past and present, at companies of any standing. */
+export function parseOfficerSeats(body: Record<string, unknown>): OfficerSeat[] {
+	const items = Array.isArray(body.items) ? (body.items as Record<string, unknown>[]) : [];
+	return items.map(parseSeat);
+}
+
+function parseSeat(item: Record<string, unknown>): OfficerSeat {
+	const { companyNumber, companyName, officerRole, appointedOn } = parseAppointment(item);
+	return { companyNumber, companyName, officerRole, appointedOn, resignedOn: String(item.resigned_on ?? '') };
 }
