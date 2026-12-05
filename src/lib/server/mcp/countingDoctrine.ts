@@ -7,6 +7,7 @@ export const countingDoctrine = [
 	`  is answered with ${openWorkToolName}: the real count across every project, every department and`,
 	'  status, each item listed. A count is never read off the one-item turn, a filtered list or the',
 	'  team’s internal jobs list, and nobody is said to have none without it.',
+	'  For one company’s work alone, give its organisationId, as the list for that company is given.',
 	'- Whose move a task is follows one rule everywhere: everyone an open ask on it waits on; else a',
 	'  build is Claude\u2019s, never a person\u2019s; else whoever asked, once their ask is answered and',
 	'  until they speak again; else everyone assigned; else whoever raised it. A question for someone',
