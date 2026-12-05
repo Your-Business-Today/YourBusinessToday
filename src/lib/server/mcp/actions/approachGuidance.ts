@@ -32,13 +32,13 @@ const shapeOfTheEmail =
 
 const approvedPattern =
 	'This one, to a wedding and events venue that is also a masonic centre, is the pattern. Take its shape and its ' +
-	`voice, never its sentences: "Hi Faye,\n\nI'm ${senderFirstName} from Your Business Today. We are just down the road in ` +
-	'Sutton. We turn businesses into AI-first companies. I would love Glenmore House to be the next one. From your ' +
+	`voice, never its sentences: "Hi Faye,\n\nI'm ${senderFirstName} from Your Business Today. We are based in south ` +
+	'London. We turn businesses into AI-first companies. I would love Glenmore House to be the next one. From your ' +
 	'website you have a lot going on. Weddings and conferences in the Elizabethan Suite. The Sunday carvery. Lodges ' +
 	'using the temples. My guess is most of it starts as an enquiry that someone checks, prices and chases.\n\n' +
 	'Every business is now in a race to become AI-first. Over time the ones that get there lead their industry. ' +
 	'Whoever does it first tends to win, because the gains of AI compound. They can also price below everyone else. ' +
-	'I would like that to be Glenmore House among the venues around Sutton.\n\nAn AI-first business costs less to run. Once ' +
+	'I would like that to be Glenmore House among the venues around Surbiton.\n\nAn AI-first business costs less to run. Once ' +
 	'everything runs through one harness, the enquiries, the diary and the quotes stop being held together by hand. ' +
 	'Often some of the software you pay for can go. The two businesses we already run this way save more than they ' +
 	'spend with us, before staff costs are counted. On staff, the cost comes down to the people needed to keep a ' +
