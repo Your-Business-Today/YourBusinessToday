@@ -20,4 +20,9 @@ describe('the pattern every approach is written to', () => {
 		expect(approachStyleRefusal('Making Glenmore House an AI-first venue', email)).toBeNull();
 		expect(draftProspectApproachGuidance).toContain('said as a guess');
 	});
+
+	it('makes the case in three prose paragraphs: the race, the savings, the growth', () => {
+		expect(draftProspectApproachGuidance).toContain('the race, the savings, the growth');
+		expect(draftProspectApproachGuidance).not.toContain('take away. Efficiency.');
+	});
 });

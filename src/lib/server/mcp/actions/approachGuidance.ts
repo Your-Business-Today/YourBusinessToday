@@ -9,38 +9,43 @@ const whenItRuns =
 	'Run on a schedule after list_picked_prospects with readyToApproach true. For each firm, read_prospect_research ' +
 	'before writing a word: the email is written from its five findings, each kept with the page it came from, and is ' +
 	'refused until all five are kept. Every specific thing the email says about the firm comes from a finding, and ' +
-	'paragraphFindings names, paragraph by paragraph, the finding each was written from (none for the greeting, how we ' +
-	'do it and the sign-off); at least two different findings must be used. Where the warmest way in names someone, ' +
+	'paragraphFindings names, paragraph by paragraph, the finding each was written from (none for the greeting and the ' +
+	'sign-off); at least two different findings must be used. Where the warmest way in names someone, ' +
 	'say so.';
 
 const shapeOfTheEmail =
 	'The email runs in this order. Greet the person its pages name as running it, by first name, or the firm when ' +
-	`they name nobody. Say who ${senderFirstName} is and the message in two sentences, and that he would love this firm to be the ` +
-	'next. Then show you have looked: two or three specific things from the findings, the rooms, the services, the ' +
-	'way customers enquire, the numbers or the news. Then the work we expect sits behind them, said as a guess and never ' +
-	'as who does it. Then the three benefits, a ' +
-	'line each, every one worded for this firm and never left general. Then how we do it differently. Close keen to ' +
-	'start, on one ask: a short visit or call to be shown how one piece of their work travels from start to finish, ' +
-	`after which ${senderFirstName} comes back with what we would automate first. Sign it "${sender}" and "Your Business ` +
+	`they name nobody. Open with one paragraph: who ${senderFirstName} is, the message, and that he would love this firm ` +
+	'to be the next. Show you have looked in the same paragraph: two or three specific things from the findings, and ' +
+	'the work we expect sits behind them, said as a guess and never as who does it. Then the three parts of the case, ' +
+	'one paragraph each, in this order: the race, the savings, the growth. Each is three to five short sentences of ' +
+	'plain prose worded for this firm and its trade, never left general. Never open a paragraph with a heading or a ' +
+	'one-word label such as "Efficiency." or "The savings:": the first sentence says the point itself. Close keen to ' +
+	'start, in one paragraph: we start from how the firm really runs and build its own software on top of that, then ' +
+	'one ask, a short visit or call to be shown how one piece of their work travels from start to finish, after ' +
+	`which ${senderFirstName} comes back with what we would automate first. Sign it "${sender}" and "Your Business ` +
 	'Today" on the line below. Never write as James or sign as James: every approach is from ' +
 	`${sender}, who takes the meeting. About 250 words. The subject names the firm and what it becomes, such as "Making ` +
 	'Glenmore House an AI-first venue".';
 
 const approvedPattern =
 	'This one, to a wedding and events venue that is also a masonic centre, is the pattern. Take its shape and its ' +
-	`voice, never its sentences: "Hi Faye, I'm ${senderFirstName} from Your Business Today. We are just down the road in ` +
+	`voice, never its sentences: "Hi Faye,\n\nI'm ${senderFirstName} from Your Business Today. We are just down the road in ` +
 	'Sutton. We turn businesses into AI-first companies. I would love Glenmore House to be the next one. From your ' +
-	'website you have a lot going on. Weddings and conferences in the Elizabethan Suite. The Sunday carvery. Two ' +
-	'bars. Lodges and chapters using the temples. I expect most of it starts as an enquiry form or a phone call. My ' +
-	'guess is someone then checks the dates, works out a quote per head and chases it. That is the kind of work we ' +
-	'take away. Efficiency. An enquiry comes in. The date is checked. The quote is drafted. Nobody types it twice. ' +
-	'Overheads. We look at where the hours and the software subscriptions go. Then we replace what we can with AI at ' +
-	'a fraction of the cost. Sales and marketing. Every enquiry gets a quick answer. Every one is chased the same way. ' +
-	'You finally see where your customers come from. We work differently from a software house. We start with how ' +
-	'Glenmore House really runs. We build your own software on top of that. What you know about the venue lives in ' +
-	'something you own. You change it by asking our connector to Claude. You watch it being built. I am keen to get ' +
-	'started. Could I come to The Crescent for half an hour? You could show me how a wedding enquiry travels from the ' +
-	'form to the day. I will come back with what we would automate first."';
+	'website you have a lot going on. Weddings and conferences in the Elizabethan Suite. The Sunday carvery. Lodges ' +
+	'using the temples. My guess is most of it starts as an enquiry that someone checks, prices and chases.\n\n' +
+	'Every business is now in a race to become AI-first. Over time the ones that get there lead their industry. ' +
+	'Whoever does it first tends to win, because the gains of AI compound. They can also price below everyone else. ' +
+	'I would like that to be Glenmore House among the venues around Sutton.\n\nThen there are the savings. Once ' +
+	'everything runs through one harness, the enquiries, the diary and the quotes stop being held together by hand. ' +
+	'Often some of the software you pay for can go. The two businesses we already run this way save more than they ' +
+	'spend with us, before staff costs are counted. On staff, the cost comes down to the people needed to keep a ' +
+	'human in the loop.\n\nThat is where the growth comes from. The people you have now are freed from the typing ' +
+	'and the chasing. They do what Glenmore House does today at a bigger scale. They do it to a higher standard too. ' +
+	'More weddings and more lodge nights, run better, by the same team.\n\nWe start with how Glenmore House really ' +
+	'runs. Then we build your own software on top of it. I am keen to get started. Could I come to The Crescent for ' +
+	'half an hour? You could show me how a wedding enquiry travels from the form to the day. I will come back with ' +
+	`what we would automate first.\n\n${sender}\nYour Business Today"`;
 
 const whatTheSiteAdds =
 	'No attachments and no links: the site adds who we are and the opt-out line beneath every email. This only ' +
