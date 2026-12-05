@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Badge from '$lib/components/site/Badge.svelte';
+	import CardFit from './CardFit.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import FirmActions from './FirmActions.svelte';
 	import FirmCardView from './FirmCardView.svelte';
@@ -33,6 +34,9 @@
 		</div>
 		{#if ranking !== null}
 			<RankControls companyNumber={card.companyNumber} {ranking} />
+		{/if}
+		{#if card.summary !== null}
+			<CardFit summary={card.summary} />
 		{/if}
 		<FirmCardView {card}>
 			{#snippet footer()}
