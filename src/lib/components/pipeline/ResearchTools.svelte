@@ -12,7 +12,7 @@
 	const isResearching = $derived(card.stage === pipelineStages.researching);
 </script>
 
-<div class="flex flex-wrap items-center gap-3 px-6 pt-4">
+<div class="flex flex-wrap items-center gap-2">
 	<GoogleSearchMenu searches={googleSearchesOf(card)} />
 	{#if isResearching}
 		<CopyTextButton text={researchPromptOf(card)} label="Copy prompt to research it" />

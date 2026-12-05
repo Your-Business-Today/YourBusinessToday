@@ -6,16 +6,16 @@ import type { RegisterCompany } from '$lib/server/register/registerCompanyRecord
 
 const picked = { cash: 786000, averageEmployees: 26, accountsMadeUpTo: '2025-08-31' };
 const reading = { cash: 790000, netAssets: 960000, currentAssets: 1500000, creditors: -410000, averageEmployees: null, madeUpTo: '2025-08-31' } as AccountsReading;
-const company = { incorporatedOn: '2002-08-16', sector: 'Construction' } as RegisterCompany;
+const company = { incorporatedOn: '2002-08-16', sicCodes: ['43210'] } as RegisterCompany;
 
 describe('a firm’s key financials', () => {
-	it('reads the accounts as last read, with its age and sector from the register', () => {
+	it('reads the accounts as last read, with its age and SIC codes from the register', () => {
 		const financials = keyFinancialsOf(picked, reading, company);
-		expect(financials).toMatchObject({ cash: 790000, netAssets: 960000, averageEmployees: 26, incorporatedOn: '2002-08-16', sector: 'Construction' });
+		expect(financials).toMatchObject({ cash: 790000, netAssets: 960000, averageEmployees: 26, incorporatedOn: '2002-08-16', sicCodes: ['43210'] });
 	});
 
 	it('falls back on the figures it was picked on when no reading is kept', () => {
-		expect(keyFinancialsOf(picked, null, undefined)).toMatchObject({ cash: 786000, netAssets: null, averageEmployees: 26, sector: '' });
+		expect(keyFinancialsOf(picked, null, undefined)).toMatchObject({ cash: 786000, netAssets: null, averageEmployees: 26, sicCodes: [] });
 	});
 
 	it('says each figure the same way, and creditors as what is owed', () => {

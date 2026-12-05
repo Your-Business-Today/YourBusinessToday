@@ -14,6 +14,7 @@
 	import StageChips from '$lib/components/pipeline/StageChips.svelte';
 	import { pipelineStageLabels, pipelineStages } from '$lib/data/pipeline/pipelineStages';
 	import { pipelineSummary } from '$lib/data/pipeline/pipelineCounts';
+	import { fillWindowBelow } from '$lib/client/fillWindowBelow';
 	import { roomLeftToday } from '$lib/data/approaches/sendingWarmUp';
 	import { steppingAt, type FirmStepping } from '$lib/data/pipeline/pipelineStepping';
 
@@ -40,7 +41,7 @@
 	<title>Pipeline — Your Business Today</title>
 </svelte:head>
 
-<div class="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-16">
+<div class="mx-auto flex w-full max-w-[100rem] flex-col gap-4 px-6 py-6">
 	<div class="flex flex-wrap items-end justify-between gap-4">
 		<div class="flex flex-col gap-2">
 			<PageTitle>Pipeline</PageTitle>
@@ -53,9 +54,11 @@
 	<DashboardPanel>
 		<StageChips current={stage} byStage={counts.byStage} />
 		{#if isReadyStage}
-			<SendAllReady {sending} readyCount={countAtStage} {isAdmin} />
-			<LineUpTodays {linedUpCount} readyCount={countAtStage} {roomToday} />
-			<SummariseReadyPrompt {rows} />
+			<div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-hairline px-6 py-3">
+				<SendAllReady {sending} readyCount={countAtStage} {isAdmin} />
+				<LineUpTodays {linedUpCount} readyCount={countAtStage} {roomToday} />
+				<SummariseReadyPrompt {rows} />
+			</div>
 		{/if}
 		{#if isResearchingStage}
 			<BatchResearchPrompt {rows} />
@@ -63,7 +66,7 @@
 		{#if rows.length === 0}
 			<EmptyState message={`No firm is at ${pipelineStageLabels[stage]} now.`} />
 		{:else}
-			<div class={['grid grid-cols-1 divide-y divide-hairline border-t border-hairline md:divide-x md:divide-y-0', listWidth]}>
+			<div use:fillWindowBelow class={['grid grid-cols-1 divide-y divide-hairline md:grid-rows-[minmax(0,1fr)] md:divide-x md:divide-y-0', listWidth]}>
 				{#if isReadyStage}
 					<ReadyRankingList {rows} {openCompanyNumber} {roomToday} />
 				{:else}

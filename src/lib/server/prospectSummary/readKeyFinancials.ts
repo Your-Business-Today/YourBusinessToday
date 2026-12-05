@@ -16,9 +16,9 @@ export async function readKeyFinancials(supabase: SupabaseClient, firm: PickedFi
 	return keyFinancialsOf(firm, reading, companies.get(companyNumber));
 }
 
-/** One firm's figures: its accounts as last read, else the figures it was picked on, with its age and sector from the register. */
+/** One firm's figures: its accounts as last read, else the figures it was picked on, with its age and SIC codes from the register. */
 export function keyFinancialsOf(picked: PickedFigures, reading: AccountsReading | null, company: RegisterCompany | undefined): KeyFinancials {
-	const registered = { incorporatedOn: company?.incorporatedOn ?? '', sector: company?.sector ?? '' };
+	const registered = { incorporatedOn: company?.incorporatedOn ?? '', sicCodes: company?.sicCodes ?? [] };
 	if (reading === null) return { ...pickedFiguresAlone(picked), ...registered };
 	return {
 		cash: reading.cash ?? picked.cash,

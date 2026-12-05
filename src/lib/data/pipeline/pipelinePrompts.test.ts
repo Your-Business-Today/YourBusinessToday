@@ -12,7 +12,7 @@ const card = {
 	name: 'ACTIVE CONNECT LTD',
 	stage: pipelineStages.researching,
 	line: '0 of 5 found',
-	financials: { cash: 786000, netAssets: null, currentAssets: null, creditors: null, averageEmployees: 26, accountsMadeUpTo: '2025-08-31', incorporatedOn: '2002-08-16', sector: 'Construction' },
+	financials: { cash: 786000, netAssets: null, currentAssets: null, creditors: null, averageEmployees: 26, accountsMadeUpTo: '2025-08-31', incorporatedOn: '2002-08-16', sicCodes: ['43210'] },
 	summary: null,
 	research: researchTopicOrder.map((topic) => ({ topic, kept: null })),
 	people: [],

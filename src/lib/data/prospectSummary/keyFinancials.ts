@@ -14,7 +14,7 @@ export type KeyFinancials = {
 	averageEmployees: number | null;
 	accountsMadeUpTo: string | null;
 	incorporatedOn: string;
-	sector: string;
+	sicCodes: string[];
 };
 
 const notStated = 'Not stated';
@@ -38,6 +38,7 @@ function dateOrNotStated(isoDate: string | null): string {
 
 /** The figures in the order the card and a Claude read them, each said as "£786k" or "Not stated". */
 export function financialPointsOf(financials: KeyFinancials): SummaryPoint[] {
+	const { sicCodes } = financials;
 	return [
 		{ label: 'Cash at bank', value: pounds(financials.cash) },
 		{ label: 'Net assets', value: pounds(financials.netAssets) },
@@ -46,7 +47,7 @@ export function financialPointsOf(financials: KeyFinancials): SummaryPoint[] {
 		{ label: 'Staff', value: headcount(financials.averageEmployees) },
 		{ label: 'Accounts made up to', value: dateOrNotStated(financials.accountsMadeUpTo) },
 		{ label: 'Incorporated', value: dateOrNotStated(financials.incorporatedOn) },
-		{ label: 'Sector', value: financials.sector === '' ? notStated : financials.sector }
+		{ label: 'SIC codes', value: sicCodes.length === 0 ? notStated : sicCodes.join(', ') }
 	];
 }
 

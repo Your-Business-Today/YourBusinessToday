@@ -29,8 +29,8 @@ export function summaryPointsOf(summary: ProspectSummary): SummaryPoint[] {
 		{ label: 'Kind of business', value: summary.kindOfBusiness },
 		{ label: 'Who decides', value: summary.decisionMaker },
 		{ label: 'Automate first', value: summary.automateFirst },
-		{ label: 'Cash', value: trendLabels[summary.cashTrend] },
-		{ label: 'Staff', value: trendLabels[summary.staffTrend] },
+		{ label: 'Cash is', value: trendLabels[summary.cashTrend] },
+		{ label: 'Staff count is', value: trendLabels[summary.staffTrend] },
 		{ label: describeFit(summary.fit), value: summary.fitReason }
 	];
 }
