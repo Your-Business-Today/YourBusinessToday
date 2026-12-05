@@ -29,9 +29,10 @@ export const senderVoice =
 	'saving, and never make a claim we cannot prove. Never quote a ' +
 	'number unless it is exact and on the record: an average, an estimate or a rounded count reads as careless, so ' +
 	'say it in general terms instead, "a team your size", "a busy office", never "around 26 people". Any trade. ' +
-	'Be humble about what we know. We have only read their pages, so how their work runs inside is what we expect, ' +
-	'said as a guess: "I expect", "my guess is", "I imagine". Never name a member of their staff or say who does what ' +
-	'today: people leave, go on leave or change jobs. Being wrong is fine when it is said as a guess, and they will ' +
-	`be impressed by how much we worked out. Keep every sentence short and clear, one idea each, at most ${approachStyle.longestSentenceWords} ` +
+	'We have only read their pages, so how their work runs inside is inferred from what they publish, said with ' +
+	'professional confidence: "From your website it looks like", "Firms like yours usually", "That tends to mean". ' +
+	'Never "my guess", "I expect", "I imagine" or "I suspect": it sounds unprofessional. Never name a member of their ' +
+	'staff or say who does what today: people leave, go on leave or change jobs. An inference framed as read from ' +
+	`their pages may be wrong, and they will be impressed by how much we worked out. Keep every sentence short and clear, one idea each, at most ${approachStyle.longestSentenceWords} ` +
 	'words. Never write ", and": make it two sentences. Never use a dash of any kind. No long runs of "and". It should ' +
 	'read like a person talking.';

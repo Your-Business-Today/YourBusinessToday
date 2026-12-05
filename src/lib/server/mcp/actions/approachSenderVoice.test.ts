@@ -18,7 +18,8 @@ describe('the pattern every approach is written to', () => {
 		const [, pattern] = draftProspectApproachGuidance.split('never its sentences: "');
 		const [email] = pattern.split('"');
 		expect(approachStyleRefusal('Making Glenmore House an AI-first venue', email)).toBeNull();
-		expect(draftProspectApproachGuidance).toContain('said as a guess');
+		expect(draftProspectApproachGuidance).toContain('inferred from what they publish');
+		expect(draftProspectApproachGuidance).not.toContain('My guess is');
 	});
 
 	it('makes the case in three prose paragraphs: the race, the savings, the growth', () => {
