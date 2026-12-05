@@ -5,7 +5,7 @@ import type { PipelineRow } from './pipelineView';
 
 function rowAt(place: number, isLinedUp: boolean): PipelineRow {
 	const ranking = { place, outOf: 4, kindOfBusiness: null, cash: null, averageEmployees: null, fit: null, hasNoteWaiting: false, isLinedUp };
-	return { companyNumber: `0000000${place}`, name: `Firm ${place}`, stage: pipelineStages.readyToSend, line: '', ranking };
+	return { companyNumber: `0000000${place}`, name: `Firm ${place}`, stage: pipelineStages.readyToSend, line: '', pickedFrom: '', ranking };
 }
 
 const rows = [rowAt(1, false), rowAt(2, true), rowAt(3, false), rowAt(4, true)];

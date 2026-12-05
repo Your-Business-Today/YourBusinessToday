@@ -4,6 +4,7 @@
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
+	import PickedFromNote from '$lib/components/pipeline/PickedFromNote.svelte';
 	import PickMoreProspectsForm from '$lib/components/clients/PickMoreProspectsForm.svelte';
 	import PipelineFirmList from '$lib/components/pipeline/PipelineFirmList.svelte';
 	import PipelineReadingPanel from '$lib/components/pipeline/PipelineReadingPanel.svelte';
@@ -22,16 +23,17 @@
 	let { data, form } = $props();
 
 	const { view, card, sending, nextSending, isAdmin } = $derived(data);
-	const { stage, counts, countAtStage } = $derived(view);
+	const { stage, counts, countAtStage, narrowing } = $derived(view);
 	const rows = $derived(stage === pipelineStages.readyToSend ? linedUpFirst(view.rows) : view.rows);
 	const openCompanyNumber = $derived(card?.companyNumber ?? null);
 	const isReadyStage = $derived(stage === pipelineStages.readyToSend);
+	const isRankedList = $derived(isReadyStage && narrowing === null);
 	const isResearchingStage = $derived(stage === pipelineStages.researching);
 	const isListCut = $derived(rows.length < countAtStage);
 	const roomToday = $derived(roomLeftToday(sending.limit, sending.sentToday));
 	const openRanking = $derived(rows.find((row) => row.companyNumber === openCompanyNumber)?.ranking ?? null);
 	const linedUpCount = $derived(rows.filter(({ ranking }) => ranking !== null && ranking.isLinedUp).length);
-	const listWidth = $derived(isReadyStage ? 'md:grid-cols-[22rem_minmax(0,1fr)]' : 'md:grid-cols-[16rem_minmax(0,1fr)]');
+	const listWidth = $derived(isRankedList ? 'md:grid-cols-[22rem_minmax(0,1fr)]' : 'md:grid-cols-[16rem_minmax(0,1fr)]');
 	let steppingBefore: FirmStepping | null = null;
 	const stepping = $derived.by(() => {
 		steppingBefore = openCompanyNumber === null ? null : steppingAt(rows, openCompanyNumber, steppingBefore);
@@ -55,6 +57,9 @@
 	<FormErrorNote message={form?.message ?? null} />
 
 	<DashboardPanel>
+		{#if narrowing !== null}
+			<PickedFromNote {narrowing} {stage} />
+		{/if}
 		<StageChips current={stage} byStage={counts.byStage} />
 		{#if isReadyStage}
 			<SendingStrip {sending} readyCount={countAtStage} {linedUpCount} {nextSending} {isAdmin} />
@@ -67,7 +72,7 @@
 			<EmptyState message={`No firm is at ${pipelineStageLabels[stage]} now.`} />
 		{:else}
 			<div use:fillWindowBelow class={['grid grid-cols-1 divide-y divide-hairline md:grid-rows-[minmax(0,1fr)] md:divide-x md:divide-y-0', listWidth]}>
-				{#if isReadyStage}
+				{#if isRankedList}
 					<ReadyRankingList {rows} {openCompanyNumber} {roomToday} {nextSending} />
 				{:else}
 					<PipelineFirmList {rows} {openCompanyNumber} />

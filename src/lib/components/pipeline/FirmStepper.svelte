@@ -1,13 +1,15 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import { isTypingTarget } from '$lib/client/isTypingTarget';
 	import { keyboardKeys } from '$lib/client/keyboardKeys';
-	import { pipelineHref } from '$lib/data/pipeline/pipelineStages';
+	import { districtsAsked, pipelineHref } from '$lib/data/pipeline/pipelineStages';
 	import type { FirmStepping } from '$lib/data/pipeline/pipelineStepping';
 	import type { PipelineRow } from '$lib/data/pipeline/pipelineView';
 
 	let { stepping }: { stepping: FirmStepping } = $props();
 
+	const districts = $derived(districtsAsked(page.url));
 	const previousHref = $derived(hrefOf(stepping.previous));
 	const nextHref = $derived(hrefOf(stepping.next));
 	const stepClasses = 'rounded-full border border-hairline px-3 py-1.5 font-display text-sm text-chalk transition hover:border-chalk/40';
@@ -15,7 +17,7 @@
 	const stepEnds = 'rounded-full border border-hairline px-3 py-1.5 font-display text-sm text-chalk/30';
 
 	function hrefOf(row: PipelineRow | null): string | null {
-		return row === null ? null : pipelineHref(row.stage, row.companyNumber);
+		return row === null ? null : pipelineHref(row.stage, row.companyNumber, districts);
 	}
 
 	function stepOnArrow(event: KeyboardEvent) {

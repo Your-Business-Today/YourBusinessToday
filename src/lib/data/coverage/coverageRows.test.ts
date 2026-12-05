@@ -35,6 +35,14 @@ describe('coverageRowsOf', () => {
 		expect(rows.map((row) => row.lastCovered)).toEqual(['In progress', 'In progress', 'In progress', 'In progress', 'Not started', 'Not started']);
 	});
 
+	it('opens the firms picked from a district or a territory on the Pipeline, and nothing where none was picked', () => {
+		const [territory, district, sector, , emptyDistrict] = rows;
+		expect(territory.pickedHref).toBe('/clients/pipeline?stage=researching&from=KT2,KT10');
+		expect(district.pickedHref).toBe('/clients/pipeline?stage=researching&from=KT2');
+		expect(sector.pickedHref).toBeNull();
+		expect(emptyDistrict.pickedHref).toBeNull();
+	});
+
 	it('says the day a territory was covered once every district is', () => {
 		const covered = { ...kingston, districts: kingston.districts.map((district) => ({ ...district, coveredAt: '2026-12-14T03:00:00Z' })) };
 		expect(coverageRowsOf([covered], sectors)[0]?.lastCovered).toBe('Covered 14 Dec 2026');

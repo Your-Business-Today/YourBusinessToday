@@ -60,3 +60,9 @@ export function emailedElsewhere({ emailedCompanyNumber, companyNumber }: Pipeli
 export function sharedLine(emailedName: string, line: string): string {
 	return `One email with ${emailedName}: ${line}`;
 }
+
+/** Where a firm came from and when, beneath its name: "KT1 · picked 3 Dec 2026"; the day alone for a firm the register does not place. */
+export function pickedFromLine(outcode: string, pickedAt: string): string {
+	const pickedOn = formatBritishDate(pickedAt);
+	return outcode === '' ? `Picked ${pickedOn}` : `${outcode} · picked ${pickedOn}`;
+}
