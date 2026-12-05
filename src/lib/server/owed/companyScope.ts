@@ -1,6 +1,9 @@
 /** The organisation a list is narrowed to; an id of null stands for the projects under no organisation. */
 export type ScopedOrganisation = { id: string | null; name: string };
 
+/** One company by its organisation id and name, such as the one a connector address is fixed to. */
+export type NamedCompany = { id: string; name: string };
+
 /**
  * Whose work a list shows: the projects it reads over, and the one organisation they belong to, or
  * null when the list runs across every organisation the person works for.

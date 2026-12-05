@@ -58,7 +58,7 @@ describe('portalPageInsteadOf', () => {
 	});
 
 	it('keeps the public pages and the outside doors on the main site', () => {
-		const kept = ['/', '/what-we-do', '/api/mcp', '/oauth/authorize?x=1', '/.well-known/oauth-authorization-server', '/upload/t1', '/demo/t1', '/auth/callback', '/_app/immutable/x.js', '/accounting'];
+		const kept = ['/', '/what-we-do', '/api/mcp', '/api/mcp/organisations/6f1c2d3e-0000-4000-8000-000000000001', '/oauth/authorize?x=1', '/.well-known/oauth-authorization-server', '/upload/t1', '/demo/t1', '/auth/callback', '/_app/immutable/x.js', '/accounting'];
 		const answers = kept.map((path) => portalPageInsteadOf(new URL(`https://www.yourbusiness.today${path}`)));
 		expect(answers.every((answer) => answer === null)).toBe(true);
 	});
