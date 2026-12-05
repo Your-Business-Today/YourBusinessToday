@@ -47,10 +47,10 @@ describe('the whole YBT summary, narrowed to one company', () => {
 		const answer = String(await readSummary.run(caller, { showEverything: true }));
 		const harbourAt = answer.indexOf(`# ${harbourview.name}`);
 		const ledgerAt = answer.indexOf(`# ${ledgerline.name}`);
-		expect(answer).toContain('Your work spans 2 companies');
+		expect(answer).toContain('Your work spans 3 companies');
 		expect(answer.indexOf('Order the flour')).toBeGreaterThan(harbourAt);
 		expect(answer.indexOf('Order the flour')).toBeLessThan(ledgerAt);
-		expect(answer.indexOf('Book the dentist')).toBeGreaterThan(answer.indexOf('# To-dos on no company’s project'));
+		expect(answer.indexOf('Book the dentist')).toBeGreaterThan(answer.indexOf('# To-dos with no company'));
 	});
 
 	it('refuses a company the caller is not on', async () => {

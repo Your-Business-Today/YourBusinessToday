@@ -3,7 +3,7 @@ import { describeWaitingOnMe } from './describeWaitingOnMe';
 import { organisationsAsking } from './describeInputWaiting';
 import { readCompanyScope } from '../companyScopeAccess';
 import { readWaitingOnMe } from './waitingOnMe';
-import { splitByCompany } from '$lib/server/owed/companyGroups';
+import { companiesOfTodos, splitByCompany } from '$lib/server/owed/companyGroups';
 import { objectSchema, readOptionalText, textField } from '../actionTypes';
 import type { McpAction } from '../actionTypes';
 
@@ -39,7 +39,8 @@ export const waitingActions: McpAction[] = [
 			const scope = await readCompanyScope(caller, input);
 			if (typeof scope === 'string') return scope;
 			const whole = await readWaitingOnMe(caller, readOptionalText(input, 'name'), scope);
-			const groups = await splitByCompany(caller.supabase, scope, organisationsAsking(whole.documentInput));
+			const otherCompanies = [...organisationsAsking(whole.documentInput), ...companiesOfTodos(whole.todos)];
+			const groups = await splitByCompany(caller.supabase, scope, otherCompanies);
 			return describeWaitingOnMe(whole, groups, scope, caller.accountId);
 		}
 	}

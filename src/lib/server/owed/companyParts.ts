@@ -1,4 +1,4 @@
-import { isOnScopeProjects, type CompanyScope, type ScopedOrganisation } from './companyScope';
+import { isTodoOfScopeCompany, type CompanyScope, type ScopedOrganisation, type TodoCompanyPlace } from './companyScope';
 
 /** One company's share of a list: the company, and the part of the list that is its work. */
 export type CompanyPart<Share> = { organisation: ScopedOrganisation; share: Share };
@@ -17,9 +17,9 @@ export function companyParts<Share>(
 	});
 }
 
-/** The to-dos on no project of any of the companies: the ones on no project at all, among them. */
-export function todosOnNoCompany<Todo extends { projectId: string | null }>(todos: Todo[], groups: CompanyScope[]): Todo[] {
-	return todos.filter((todo) => !groups.some((group) => isOnScopeProjects(todo, group)));
+/** The to-dos that are none of the companies': the ones with neither a project nor a company, among them. */
+export function todosOnNoCompany<Todo extends TodoCompanyPlace>(todos: Todo[], groups: CompanyScope[]): Todo[] {
+	return todos.filter((todo) => !groups.some((group) => isTodoOfScopeCompany(todo, group)));
 }
 
 const fewestCompaniesToGroup = 2;

@@ -10,6 +10,8 @@ const insurance: Todo = {
 	id: 'todo-1',
 	ownerAccountId: jeremy,
 	projectId: 'ybt',
+	organisationId: null,
+	organisationName: null,
 	taskId: 'site-task',
 	taskTitle: 'Get the website presentable',
 	projectName: 'YourBusinessToday',
@@ -28,6 +30,15 @@ describe('to-dos as the connector reads them', () => {
 		expect(line).toContain('Put insurance in place — To do, due 7 Nov 2026');
 		expect(line).toContain('for "Get the website presentable" on YourBusinessToday (task id: site-task)');
 		expect(line).toContain('(to-do id: todo-1)');
+	});
+
+	it('names the company a to-do on no project carries, and none for one on a project', () => {
+		const onNoProject = { ...insurance, projectId: null, taskId: null, taskTitle: null, projectName: null };
+		const kilnworks = { organisationId: '6f1c2d3e-0000-4000-8000-000000000003', organisationName: 'Kilnworks Pottery' };
+		const [carried] = describeTodos([{ ...onNoProject, ...kilnworks }]);
+		const [onProject] = describeTodos([insurance]);
+		expect(carried).toContain('Put insurance in place — To do, due 7 Nov 2026, at Kilnworks Pottery (to-do id: todo-1)');
+		expect(onProject).not.toContain(' at ');
 	});
 
 	it('says so when there are none', () => {

@@ -1,7 +1,7 @@
 import { companyScopeFields } from './companyScopeField';
 import { describeOpenWorkByCompany } from './describeOpenWorkByCompany';
 import { readCompanyScope } from '../companyScopeAccess';
-import { splitByCompany } from '$lib/server/owed/companyGroups';
+import { companiesOfTodos, splitByCompany } from '$lib/server/owed/companyGroups';
 import { findPersonAsked, type PersonAsked } from '$lib/server/owed/personAsked';
 import { getWhatPersonOwes } from '$lib/server/owed/whatPersonOwes';
 import { reachableProjectIds } from '../projectAccess';
@@ -49,9 +49,10 @@ async function readOpenWork(caller: McpCaller, words: string | null, scope: Comp
 	if (found === null) return whichPerson(words ?? '', candidates);
 	const { person, isCaller } = found;
 	const { projectIds, organisation } = scope;
-	const [owes, groups] = await Promise.all([getWhatPersonOwes(caller.supabase, person, scope), splitByCompany(caller.supabase, scope)]);
+	const owes = await getWhatPersonOwes(caller.supabase, person, scope);
 	const everyTodo = owes.todos;
 	const todos = isCaller ? everyTodo : everyTodo.filter((todo) => isPromisedOn(todo, projectIds));
+	const groups = await splitByCompany(caller.supabase, scope, companiesOfTodos(todos));
 	const work = { ...owes, todos, name: nameOf(found), isCaller, organisation, projectCount: projectIds.length };
 	return describeOpenWorkByCompany(work, groups);
 }

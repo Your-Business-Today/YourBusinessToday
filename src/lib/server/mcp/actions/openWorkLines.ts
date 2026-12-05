@@ -2,6 +2,7 @@ import { departmentLabels, type Department } from '$lib/data/department';
 import { taskStatusLabels, type TaskStatus } from '$lib/data/taskStatus';
 import type { GlobalTask } from '$lib/server/projects/getGlobalTaskPage';
 import type { OpenWorkCount } from '$lib/data/openWorkCount';
+import { companyNote } from './describeTodos';
 import type { Todo } from '$lib/server/todos/todoRecord';
 import type { WaitingQuestion } from '$lib/server/conversations/waitingQuestion';
 
@@ -39,7 +40,7 @@ export function listedWork(work: ListedWork): string[] {
 
 export function openTodoLine(todo: Todo): string {
 	const where = todo.taskTitle === null ? '' : `, on "${todo.taskTitle}"`;
-	return `${todo.title}${where} (id: ${todo.id})`;
+	return `${todo.title}${where}${companyNote(todo)} (id: ${todo.id})`;
 }
 
 function listed(heading: string, lines: string[]): string[] {

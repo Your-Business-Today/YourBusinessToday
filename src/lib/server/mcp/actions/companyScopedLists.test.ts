@@ -40,8 +40,8 @@ describe('what is waiting on me, narrowed to one company', () => {
 		const answer = String(await listWaitingOnMe.run(caller, {}));
 		const harbourAt = answer.indexOf(`# ${harbourview.name}`);
 		const ledgerAt = answer.indexOf(`# ${ledgerline.name}`);
-		const unplacedAt = answer.indexOf('# To-dos on no company’s project (1)');
-		expect(answer).toContain('Your work spans 2 companies');
+		const unplacedAt = answer.indexOf('# To-dos with no company (1)');
+		expect(answer).toContain('Your work spans 3 companies');
 		expect(harbourAt).toBeGreaterThan(0);
 		expect(answer.indexOf('Service the oven')).toBeGreaterThan(harbourAt);
 		expect(answer.indexOf('Service the oven')).toBeLessThan(ledgerAt);
@@ -60,7 +60,7 @@ describe('what is waiting on me, narrowed to one company', () => {
 describe('the count of open work, narrowed to one company', () => {
 	it('counts only that company’s work, the same items the list shows', async () => {
 		const counted = await readOpenWork.run(caller, { organisationId: harbourview.id });
-		expect(counted).toContain('# You have 2 open items at Harbourview Bakery');
+		expect(counted).toContain('# You have 3 open items at Harbourview Bakery');
 		expect(counted).toContain('Renew the shop lease');
 		expect(counted).toContain('Service the oven');
 		expect(counted).not.toContain('Choose the timber supplier');
@@ -72,9 +72,9 @@ describe('the count of open work, narrowed to one company', () => {
 
 	it('gives the total, then the count company by company, when no company is given', async () => {
 		const counted = String(await readOpenWork.run(caller, {}));
-		expect(counted).toContain('# You have 5 open items in all');
-		expect(counted).toContain('# You have 2 open items at Harbourview Bakery');
+		expect(counted).toContain('# You have 7 open items in all');
+		expect(counted).toContain('# You have 3 open items at Harbourview Bakery');
 		expect(counted).toContain('# You have 2 open items at Ledgerline Joinery');
-		expect(counted).toContain('# To-dos on no company’s project (1)');
+		expect(counted).toContain('# To-dos with no company (1)');
 	});
 });
