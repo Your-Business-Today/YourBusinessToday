@@ -13,6 +13,7 @@ const card = {
 	line: '0 of 5 found',
 	research: researchTopicOrder.map((topic) => ({ topic, kept: null })),
 	people: [],
+	linked: [],
 	context: [],
 	hasContextSinceEmail: false,
 	history: [],

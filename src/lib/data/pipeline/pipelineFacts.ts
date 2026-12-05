@@ -2,7 +2,11 @@ import { approachStates, type ApproachState } from '../approaches/approachRules'
 import { pipelineStages, type PipelineStage } from './pipelineStages';
 import { researchTopicOrder } from '../prospectResearch/researchTopics';
 
-/** What is known of one picked firm's way through the pipeline: its research, its latest approach and any reply. */
+/**
+ * What is known of one picked firm's way through the pipeline: its research, its latest approach and any reply. A
+ * firm linked with others carries the group's email: the firm it is addressed to, and whether it is regarding
+ * exactly the firms linked now.
+ */
 export type PipelineFacts = {
 	companyNumber: string;
 	pickedAt: string;
@@ -13,13 +17,31 @@ export type PipelineFacts = {
 	isWrittenFromResearch: boolean;
 	subject: string;
 	sentAt: string | null;
+	draftedAt: string | null;
+	emailedCompanyNumber: string | null;
+	coveredCompanyNumbers: string[];
+	isWrittenForLinkedFirms: boolean;
 	hasReplied: boolean;
 	replySummary: string;
 	meetingAt: string | null;
 };
 
 /** The facts of a firm picked and nothing more, for the reader to fill in from what it found. */
-export const nothingYet = { findingCount: 0, isSuppressed: false, approachState: null, isWrittenFromResearch: false, subject: '', sentAt: null, hasReplied: false, replySummary: '', meetingAt: null };
+export const nothingYet = {
+	findingCount: 0,
+	isSuppressed: false,
+	approachState: null,
+	isWrittenFromResearch: false,
+	subject: '',
+	sentAt: null,
+	draftedAt: null,
+	emailedCompanyNumber: null,
+	coveredCompanyNumbers: [],
+	isWrittenForLinkedFirms: true,
+	hasReplied: false,
+	replySummary: '',
+	meetingAt: null
+};
 
 /** The stage the facts put a firm at, the latest step it has reached deciding. */
 export function stageOf(facts: PipelineFacts): PipelineStage {
@@ -31,6 +53,7 @@ export function stageOf(facts: PipelineFacts): PipelineStage {
 	if (state === approachStates.withheld) return pipelineStages.skipped;
 	const isResearched = facts.findingCount >= researchTopicOrder.length;
 	const isWaitingToGo = state === approachStates.drafted || state === approachStates.failed;
-	if (isResearched && isWaitingToGo && facts.isWrittenFromResearch) return pipelineStages.readyToSend;
+	const isWrittenFromWhatIsKept = facts.isWrittenFromResearch && facts.isWrittenForLinkedFirms;
+	if (isResearched && isWaitingToGo && isWrittenFromWhatIsKept) return pipelineStages.readyToSend;
 	return pipelineStages.researching;
 }

@@ -10,9 +10,14 @@ type LineWriter = (facts: PipelineFacts) => string;
 function researchingLine(facts: PipelineFacts): string {
 	const isStillResearching = facts.findingCount < researchTopicOrder.length;
 	if (isStillResearching) return researchProgress(facts.findingCount);
+	if (facts.approachState !== null) return draftedLine(facts);
 	if (!facts.hasEmail) return 'Researched. No email on its own pages yet.';
-	if (facts.approachState !== null) return 'Drafted before the research: to be written again from it.';
 	return 'Researched. The email is written next.';
+}
+
+function draftedLine(facts: PipelineFacts): string {
+	if (!facts.isWrittenFromResearch) return 'Drafted before the research: to be written again from it.';
+	return 'Its linked companies changed after the email was written: to be written again regarding them all.';
 }
 
 function readyLine(facts: PipelineFacts): string {
@@ -43,4 +48,15 @@ const lineWriters: Record<PipelineStage, LineWriter> = {
 /** The one line a firm's row says beside its name: what is happening to it at its stage. */
 export function pipelineLineOf(facts: PipelineFacts, stage: PipelineStage): string {
 	return lineWriters[stage](facts);
+}
+
+/** The firm, other than this one, that the group's email is addressed to; null when the email is its own or there is none. */
+export function emailedElsewhere({ emailedCompanyNumber, companyNumber }: PipelineFacts): string | null {
+	const isItsOwn = emailedCompanyNumber === null || emailedCompanyNumber === companyNumber;
+	return isItsOwn ? null : emailedCompanyNumber;
+}
+
+/** The line of a firm whose email is addressed to a firm it is linked with: "One email with Craggy Island: …". */
+export function sharedLine(emailedName: string, line: string): string {
+	return `One email with ${emailedName}: ${line}`;
 }

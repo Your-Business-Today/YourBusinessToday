@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { countMeetingsThisWeek, countStages } from '$lib/data/pipeline/pipelineCounts';
 import { mostRowsShown, type PipelineRow, type PipelineView } from '$lib/data/pipeline/pipelineView';
-import { pipelineLineOf } from '$lib/data/pipeline/pipelineLine';
+import { emailedElsewhere, pipelineLineOf, sharedLine } from '$lib/data/pipeline/pipelineLine';
 import { readPipelineFacts } from './readPipelineFacts';
 import { readRegisterCompaniesByNumber } from '$lib/server/register/readRegisterCompaniesByNumber';
 import { stageOf, type PipelineFacts } from '$lib/data/pipeline/pipelineFacts';
@@ -18,10 +18,14 @@ export async function readPipeline(supabase: SupabaseClient, stage: PipelineStag
 }
 
 async function namedRows(supabase: SupabaseClient, firms: PipelineFacts[], stage: PipelineStage): Promise<PipelineRow[]> {
-	const companies = await readRegisterCompaniesByNumber(supabase, firms.map((facts) => facts.companyNumber));
+	const emailedElsewhereNumbers = firms.flatMap((facts) => emailedElsewhere(facts) ?? []);
+	const companies = await readRegisterCompaniesByNumber(supabase, [...firms.map((facts) => facts.companyNumber), ...emailedElsewhereNumbers]);
+	const nameOf = (companyNumber: string) => companies.get(companyNumber)?.name ?? companyNumber;
 	return firms.map((facts) => {
-		const name = companies.get(facts.companyNumber)?.name ?? facts.companyNumber;
-		return { companyNumber: facts.companyNumber, name, stage, line: pipelineLineOf(facts, stage) };
+		const emailed = emailedElsewhere(facts);
+		const ownLine = pipelineLineOf(facts, stage);
+		const line = emailed === null ? ownLine : sharedLine(nameOf(emailed), ownLine);
+		return { companyNumber: facts.companyNumber, name: nameOf(facts.companyNumber), stage, line };
 	});
 }
 

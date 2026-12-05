@@ -1,3 +1,4 @@
+import { describeCoverage } from '$lib/data/prospectLinks/describeCoverage';
 import { draftApproach } from '$lib/server/approaches/draftApproach';
 import { draftProspectApproachGuidance } from './approachGuidance';
 import { approachTextProperties, approachTextRequired, paragraphFindingsNotAList, emailFieldsSent } from './approachTextInput';
@@ -14,7 +15,8 @@ export const approachActions: McpAction[] = [
 		audience: 'staff',
 		isWrite: true,
 		summary:
-			'draft the approach email to a firm YBT picked, written from its five research findings and naming the one each paragraph used; ' +
+			'draft the approach email to a firm YBT picked, written from its five research findings and naming the one each paragraph used, ' +
+			'one email regarding every firm it is linked with; ' +
 			'it then waits at Ready to send on the Pipeline; refused until all five are kept; it sends nothing',
 		guidance: draftProspectApproachGuidance,
 		inputSchema: objectSchema(
@@ -32,5 +34,5 @@ async function draft(caller: McpCaller, input: Record<string, unknown>): Promise
 	if (typeof wording === 'string') return wording;
 	const drafted = await draftApproach(caller.supabase, wording, caller.accountId);
 	if (typeof drafted === 'string') return drafted;
-	return `Drafted to ${drafted.toEmail} for ${wording.companyNumber}, with the finding behind each paragraph. It waits at Ready to send: nothing goes until Send on the Pipeline, send_prospect_approach, or the weekday run when automatic sending is on.`;
+	return `Drafted to ${drafted.toEmail} for ${wording.companyNumber}${describeCoverage(drafted)}, with the finding behind each paragraph. It waits at Ready to send: nothing goes until Send on the Pipeline, send_prospect_approach, or the weekday run when automatic sending is on.`;
 }

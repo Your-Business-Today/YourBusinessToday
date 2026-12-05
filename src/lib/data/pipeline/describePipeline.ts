@@ -2,6 +2,7 @@ import { describeCounts, pipelineSummary, type PipelineCounts } from './pipeline
 import { pipelineStageLabels } from './pipelineStages';
 import { describeContext, describePeople } from './describeFirmPeople';
 import { formatBritishDate } from '../britishDate';
+import { describeLinkedFirms, describeRegarding, regardedNames } from '../prospectLinks/linkedFirm';
 import { describeFindings } from '../prospectResearch/describeResearch';
 import { findingNumberOf } from './findingNumbers';
 import { paragraphsWithFindings } from '../approaches/paragraphFindings';
@@ -27,7 +28,7 @@ export function describeFirmCardText(card: Omit<FirmCard, 'route'>): string {
 	const kept = card.research.flatMap(({ kept: finding }) => (finding === null ? [] : [finding])) as ProspectFinding[];
 	const stage = `${card.name} (${card.companyNumber}) is at ${pipelineStageLabels[card.stage]}: ${card.line}`;
 	const staleness = card.hasContextSinceEmail ? ['Something was added after this email was written, so it may not use it.', ''] : [];
-	const about = [describeFindings(card.name, kept), describePeople(card.people), describeContext(card.context)].join('\n\n');
+	const about = [describeFindings(card.name, kept), describePeople(card.people), describeLinkedFirms(card.linked), describeContext(card.context)].join('\n\n');
 	return [stage, '', about, '', ...staleness, describeEmail(card), ...describeHistory(card)].join('\n');
 }
 
@@ -45,5 +46,7 @@ function describeEmail(card: Omit<FirmCard, 'route'>): string {
 		const number = findingNumberOf(finding);
 		return number === null ? paragraph : `${paragraph} [${number}: ${finding}]`;
 	});
-	return [`The email (${approach.state}, approach ${approach.id}), to ${approach.toEmail}:`, `Subject: ${approach.subject}`, '', ...lines].join('\n');
+	const regarding = describeRegarding(regardedNames(card, card.linked, approach));
+	const heading = `The email (${approach.state}, approach ${approach.id}), to ${approach.toEmail}${regarding}:`;
+	return [heading, `Subject: ${approach.subject}`, '', ...lines].join('\n');
 }
