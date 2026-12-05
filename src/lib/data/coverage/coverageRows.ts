@@ -1,5 +1,6 @@
+import { askOfDistrict, askOfTerritory, describeDistrictCover, type CoverAsk } from './coverAsk';
 import { compareDistricts } from '$lib/data/postcodeDistricts';
-import { describeStanding, standingOfDistrict, standingOfTerritory, type CoverageStanding, type DistrictCover } from './coverageStanding';
+import { describeStanding, standingOfDistrict, standingOfTerritory, type DistrictCover } from './coverageStanding';
 import { sumCoverage, type CoverageCounts } from './coverageCounts';
 
 /** A territory as the coverage table reads it: its name and the districts it holds, each with where its read stands. */
@@ -22,6 +23,7 @@ export type CoverageRow = CoverageCounts & {
 	lastCovered: string;
 	ancestorKeys: string[];
 	isOpenable: boolean;
+	ask: CoverAsk | null;
 };
 
 const noPostcodeSector = 'No postcode';
@@ -38,16 +40,18 @@ function rowsOfTerritory(territory: TerritoryGround, sectors: SectorCoverage[]):
 	const counts = sumCoverage(districtRows.flatMap(([districtRow]) => (districtRow === undefined ? [] : [districtRow])));
 	const detail = districts.map((district) => district.outcode).join(', ');
 	const head = { key: territory.id, level: coverageLevels.territory, label: territory.name, detail, href: `/clients/patches/${territory.id}`, ancestorKeys: [] };
-	return [{ ...counts, ...head, lastCovered: describeStanding(standing), isOpenable: districts.length > 0 }, ...districtRows.flat()];
+	const ask = askOfTerritory(territory.id, districts);
+	return [{ ...counts, ...head, lastCovered: describeStanding(standing), isOpenable: districts.length > 0, ask }, ...districtRows.flat()];
 }
 
 function rowsOfDistrict(district: DistrictGround, territoryId: string, sectors: SectorCoverage[]): CoverageRow[] {
 	const { outcode } = district;
 	const own = sectors.filter((sector) => sector.outcode === outcode).sort((first, second) => first.sector.localeCompare(second.sector));
 	const ancestorKeys = [territoryId, outcode];
-	const sectorRows = own.map((sector) => rowOfSector(sector, ancestorKeys, describeStandingOf(district)));
+	const lastCovered = describeDistrictCover(district);
+	const sectorRows = own.map((sector) => rowOfSector(sector, ancestorKeys, lastCovered));
 	const head = { key: outcode, level: coverageLevels.district, label: outcode, detail: '', href: null, ancestorKeys: [territoryId] };
-	return [{ ...sumCoverage(own), ...head, lastCovered: describeStandingOf(district), isOpenable: own.length > 0 }, ...sectorRows];
+	return [{ ...sumCoverage(own), ...head, lastCovered, isOpenable: own.length > 0, ask: askOfDistrict(territoryId, district) }, ...sectorRows];
 }
 
 /** A sector is read with its district, so it stands where its district stands. */
@@ -55,11 +59,7 @@ function rowOfSector(sector: SectorCoverage, ancestorKeys: string[], districtSta
 	const label = sector.sector === '' ? noPostcodeSector : sector.sector;
 	const { companyCount, accountsReadCount, pickedCount } = sector;
 	const head = { key: `${sector.outcode}:${sector.sector}`, level: coverageLevels.sector, label, detail: '', href: null, ancestorKeys };
-	return { companyCount, accountsReadCount, pickedCount, ...head, lastCovered: districtStanding, isOpenable: false };
-}
-
-function describeStandingOf(cover: DistrictCover): string {
-	return describeStanding(standingOfDistrict(cover));
+	return { companyCount, accountsReadCount, pickedCount, ...head, lastCovered: districtStanding, isOpenable: false, ask: null };
 }
 
 /** The rows that show: a territory always, a district once its territory is open, a sector once its district is too. */

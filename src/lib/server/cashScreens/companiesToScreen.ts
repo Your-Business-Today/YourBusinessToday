@@ -9,7 +9,9 @@ export async function companiesToScreen(supabase: SupabaseClient, screen: CashSc
 	const companies = await readRegisterForPatch(supabase, screen.patchId);
 	const filters = { sicCode: screen.sicCode, status: '', incorporatedSince: '', arrivedSince: '', shouldIncludeHubs: false, shouldIncludeNonTrading: false };
 	const isInSector = (company: LocatedRegisterCompany) => screen.sector === '' || company.sector === screen.sector;
+	const isInDistrict = (company: LocatedRegisterCompany) => screen.outcode === '' || company.outcode === screen.outcode;
 	return filterRegisterCompanies(companies, filters)
+		.filter(isInDistrict)
 		.filter(isInSector)
 		.sort((first, second) => first.companyNumber.localeCompare(second.companyNumber));
 }

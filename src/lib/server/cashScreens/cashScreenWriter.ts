@@ -15,6 +15,19 @@ export async function startCashScreen(supabase: SupabaseClient, patchId: string,
 	return parseCashScreen(data);
 }
 
+/** A screen of one district for every trade, started by the covering run rather than by a person. */
+export async function startDistrictScreen(supabase: SupabaseClient, patchId: string, outcode: string, leastCash: number): Promise<CashScreen> {
+	const { data, error } = await supabase.from(screensTable).insert({ patch_id: patchId, outcode, least_cash: leastCash }).select(cashScreenColumns).single();
+	if (error) throw error;
+	return parseCashScreen(data);
+}
+
+export async function readUnfinishedScreenOfDistrict(supabase: SupabaseClient, outcode: string): Promise<CashScreen | null> {
+	const { data, error } = await supabase.from(screensTable).select(cashScreenColumns).eq('outcode', outcode).is('finished_at', null).order('started_at').limit(1).maybeSingle();
+	if (error) throw error;
+	return data === null ? null : parseCashScreen(data);
+}
+
 export async function getCashScreen(supabase: SupabaseClient, screenId: string): Promise<CashScreen | null> {
 	if (!isUuid(screenId)) return null;
 	const { data, error } = await supabase.from(screensTable).select(cashScreenColumns).eq('id', screenId).maybeSingle();

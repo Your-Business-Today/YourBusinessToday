@@ -52,6 +52,38 @@
 			"schedule": "20 6 * * 2-6"
 		},
 		{
+			"path": "/api/watch/cash_screens",
+			"schedule": "40 21 * * *"
+		},
+		{
+			"path": "/api/watch/cash_screens",
+			"schedule": "40 22 * * *"
+		},
+		{
+			"path": "/api/watch/cash_screens",
+			"schedule": "40 23 * * *"
+		},
+		{
+			"path": "/api/watch/cash_screens",
+			"schedule": "40 0 * * *"
+		},
+		{
+			"path": "/api/watch/cash_screens",
+			"schedule": "40 1 * * *"
+		},
+		{
+			"path": "/api/watch/cash_screens",
+			"schedule": "40 2 * * *"
+		},
+		{
+			"path": "/api/watch/cash_screens",
+			"schedule": "40 3 * * *"
+		},
+		{
+			"path": "/api/watch/cash_screens",
+			"schedule": "40 4 * * *"
+		},
+		{
 			"path": "/api/watch/prospect_picking",
 			"schedule": "45 6 * * *"
 		},

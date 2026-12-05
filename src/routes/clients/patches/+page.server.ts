@@ -1,3 +1,4 @@
+import { coverFormActions } from '$lib/server/coverage/coverFormActions';
 import { parseRadiusMiles } from '$lib/data/mapRadii';
 import { patchFormActions } from '$lib/server/patches/patchFormActions';
 import { readTerritoryCoverage } from '$lib/server/coverage/readTerritoryCoverage';
@@ -26,4 +27,4 @@ async function suggestOrNull(supabase: App.Locals['supabase'], search: DistrictS
 	}
 }
 
-export const actions: Actions = { ...patchFormActions };
+export const actions: Actions = { ...patchFormActions, ...coverFormActions };

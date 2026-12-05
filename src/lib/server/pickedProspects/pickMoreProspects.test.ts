@@ -12,7 +12,7 @@ const fake = vi.hoisted(() => ({
 
 vi.mock('./pickedProspectWriter', () => ({ countPickedProspects: async () => fake.pickedCounts.shift() ?? 0 }));
 vi.mock('$lib/server/companiesHouse/companiesHouseRequest', () => ({ isCompaniesHouseConfigured: () => fake.isConfigured }));
-vi.mock('$lib/server/cashScreens/cashScreenWriter', () => ({ readOldestUnfinishedScreen: async () => fake.screen }));
+vi.mock('$lib/server/coverage/screenToCarryOn', () => ({ screenToCarryOn: async () => fake.screen }));
 vi.mock('$lib/server/patches/getPatch', () => ({ getPatch: async () => ({ name: 'Surbiton' }) }));
 vi.mock('$lib/server/cashScreens/carryOnCashScreen', () => ({
 	carryOnCashScreen: async () => {

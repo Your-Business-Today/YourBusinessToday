@@ -7,6 +7,7 @@ const companyNumbers = ['00000001', '00000002', '00000003'];
 const suppressedCompany = '00000009';
 const marks: string[] = [];
 const finished: string[] = [];
+const covered: string[] = [];
 let failures: Record<string, Error> = {};
 
 vi.mock('./companiesToScreen', () => ({ companiesToScreen: async () => [...companyNumbers, suppressedCompany].map((companyNumber) => ({ companyNumber })) }));
@@ -17,6 +18,11 @@ vi.mock('./cashScreenWriter', () => ({
 	},
 	finishCashScreen: async (_supabase: unknown, finishedScreenId: string) => {
 		finished.push(finishedScreenId);
+	}
+}));
+vi.mock('$lib/server/coverage/districtCoverWriter', () => ({
+	markCovered: async (_supabase: unknown, screen: { id: string }) => {
+		covered.push(screen.id);
 	}
 }));
 vi.mock('./screenOneCompany', () => ({
@@ -39,6 +45,7 @@ describe('one turn at a cash screen', () => {
 	beforeEach(() => {
 		marks.length = 0;
 		finished.length = 0;
+		covered.length = 0;
 		failures = {};
 	});
 
@@ -51,6 +58,7 @@ describe('one turn at a cash screen', () => {
 		expect(marks).toEqual(['00000001:1', '00000002:2', '00000003:3']);
 		expect(told).toEqual(marks);
 		expect(finished).toEqual([screenId]);
+		expect(covered).toEqual([screenId]);
 	});
 
 	it('leaves whole the company Companies House allowed no more calls for, and says how long the next turn has to wait', async () => {
@@ -61,6 +69,7 @@ describe('one turn at a cash screen', () => {
 		expect(report.secondsUntilMoreCalls).toBeGreaterThan(190);
 		expect(marks).toEqual(['00000002:2']);
 		expect(finished).toEqual([]);
+		expect(covered).toEqual([]);
 	});
 
 	it('stops when its time is up, with nothing to wait for while Companies House still allows calls', async () => {

@@ -1,7 +1,7 @@
 import { formatBritishDate } from '$lib/data/britishDate';
 
-/** When a district's full read of accounts began and when it finished; null for what has not happened yet. */
-export type DistrictCover = { coverStartedAt: string | null; coveredAt: string | null };
+/** When a district's full read of accounts began, finished and was last asked for; null for what has not happened yet. */
+export type DistrictCover = { coverStartedAt: string | null; coveredAt: string | null; coverAskedAt: string | null };
 
 export const coverageStandings = { notStarted: 'not_started', inProgress: 'in_progress', covered: 'covered' } as const;
 
