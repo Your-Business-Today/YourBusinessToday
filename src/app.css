@@ -5,29 +5,35 @@
 	--font-display: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif;
 	--font-figures: 'IBM Plex Mono', ui-monospace, monospace;
 
-	--color-page: #eef1f4;
-	--color-surface: #ffffff;
-	--color-raised: #f4f6f8;
-	--color-line: #d5dbe1;
-	--color-line-strong: #98a3af;
-	--color-ink: #111b26;
-	--color-ink-muted: #364250;
-	--color-ink-subtle: #586472;
-	--color-ink-faint: #6b7682;
-	--color-action: #1a5fb4;
-	--color-action-ink: #ffffff;
-	--color-band: #10294a;
-	--color-band-raised: #1d3a5f;
+	--color-page: light-dark(#eef1f4, #0d1622);
+	--color-surface: light-dark(#ffffff, #15202e);
+	--color-raised: light-dark(#f4f6f8, #1c2a3a);
+	--color-line: light-dark(#d5dbe1, #2a3a4d);
+	--color-line-strong: light-dark(#98a3af, #52647a);
+	--color-ink: light-dark(#111b26, #eef2f6);
+	--color-ink-muted: light-dark(#364250, #c3ccd6);
+	--color-ink-subtle: light-dark(#586472, #9aa7b5);
+	--color-ink-faint: light-dark(#6b7682, #7f8c9b);
+	--color-action: light-dark(#1a5fb4, #7db4f5);
+	--color-action-ink: light-dark(#ffffff, #0d1622);
+	--color-band: light-dark(#10294a, #0a1e38);
+	--color-band-raised: light-dark(#1d3a5f, #17304f);
 	--color-band-ink: #ffffff;
 	--color-band-muted: #b4c2d3;
-	--color-positive: #1b7a4e;
-	--color-negative: #b3261e;
-	--color-caution: #7d5700;
-	--color-information: #1a5fb4;
-	--color-mark: #d6402f;
+	--color-positive: light-dark(#1b7a4e, #4cc38a);
+	--color-negative: light-dark(#b3261e, #f0766b);
+	--color-caution: light-dark(#7d5700, #e6b450);
+	--color-information: light-dark(#1a5fb4, #7db4f5);
+	--color-mark: light-dark(#d6402f, #ff6b5e);
 	--color-mark-on-band: #ff6b5e;
 	--color-focus: #ffd43b;
-	--color-scrim: #111b26;
+	--color-scrim: light-dark(#111b26, #000000);
+	--color-band-edge: light-dark(#10294a, #2a3a4d);
+	--color-focus-gap: light-dark(#111b26, #0d1622);
+	--color-positive-ground: light-dark(#dff1e7, #12301f);
+	--color-caution-ground: light-dark(#fbefcf, #33280d);
+	--color-negative-ground: light-dark(#f9dfdc, #3a1815);
+	--color-information-ground: light-dark(#e0ebf8, #14283f);
 
 	--color-night: var(--color-page);
 	--color-carriage: var(--color-surface);
@@ -41,16 +47,16 @@
 	--color-signal: var(--color-negative);
 	--color-go: var(--color-positive);
 
-	--color-daylight: #1a5fb4;
-	--color-platform: #6b7f93;
-	--color-etch: #586472;
-	--color-slate: #c5ced8;
+	--color-daylight: light-dark(#1a5fb4, #d3dee6);
+	--color-platform: light-dark(#6b7f93, #eef4f8);
+	--color-etch: light-dark(#586472, #a9bac7);
+	--color-slate: light-dark(#c5ced8, #2f4358);
 
-	--color-lilac: #6c56c9;
-	--color-sky: #2b7fc4;
-	--color-teal: #14857a;
-	--color-peach: #c2622a;
-	--color-rose: #b8468a;
+	--color-lilac: light-dark(#6c56c9, #b9a8ff);
+	--color-sky: light-dark(#2b7fc4, #7cc6ff);
+	--color-teal: light-dark(#14857a, #56d1c4);
+	--color-peach: light-dark(#c2622a, #ffab7a);
+	--color-rose: light-dark(#b8468a, #f29bcb);
 
 	--color-map-paper: #fbfbf7;
 	--color-map-ink: #1c1c1b;
@@ -83,12 +89,37 @@
 
 :root {
 	--site-header-height: 3.5rem;
+	color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+@media print {
+	:root,
+	:root[data-theme] {
+		color-scheme: light;
+	}
 }
 
 @utility scrollbar-hidden {
 	scrollbar-width: none;
 	&::-webkit-scrollbar {
 		display: none;
+	}
+}
+
+@layer base {
+	:focus-visible {
+		outline: none;
+		box-shadow:
+			0 0 0 2px var(--color-focus-gap),
+			0 0 0 5px var(--color-focus);
 	}
 }
 

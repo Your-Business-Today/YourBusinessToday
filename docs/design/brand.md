@@ -42,7 +42,7 @@ From Companies House: a solid band across the top, near-square corners, rules in
 | `information` | `#1a5fb4` | A status further along than neutral and not yet done; the information badge on `#e0ebf8` | An action's fill |
 | `mark` | `#d6402f` | The full stop in the YBT mark on a light ground; the unread count | A status, an error |
 | `mark-on-band` | `#ff6b5e` | The full stop in the YBT mark on the band | Anything else |
-| `focus` | `#ffd43b` | The focus ring: `0 0 0 2px ink, 0 0 0 5px focus` round whatever holds the keyboard's focus | Decoration, a warning |
+| `focus` | `#ffd43b` | The focus ring: `0 0 0 2px focus-gap, 0 0 0 5px focus` round whatever holds the keyboard's focus, drawn for every element in `app.css` | Decoration, a warning |
 | `scrim` | `#111b26` | Behind a dialog, a sheet or the phone drawer, at 60% | A fill |
 | `daylight`, `etch`, `slate`, `platform` | | The map's pins and the spinner's track, deepened to read on a light ground | Text in the portal |
 | `sky`, `lilac`, `teal`, `peach`, `rose` | | A line map's lines and the tax calculator's figure series, the same hues deepened to read on a light ground | A status, an action |
@@ -53,6 +53,46 @@ From Companies House: a solid band across the top, near-square corners, rules in
 **The old names still resolve, and no new code uses them.** `night`, `carriage`, `carriage-raised`, `hairline`, `hairline-strong`, `chalk`, `chalk-muted`, `chalk-subtle`, `chalk-faint`, `signal` and `go` are kept in the theme as other names for `page`, `surface`, `raised`, `line`, `line-strong`, `ink`, `ink-muted`, `ink-subtle`, `ink-faint`, `negative` and `positive`, so every page turned light in one change. A file that is touched moves to the new names; the frame (`src/lib/components/frame`) already has. `go` was both the action and the positive tone: it resolves to `positive`, and a primary action moves to `action`.
 
 **Line map colours.** A line map colours its lines from six tokens only: `sky`, `lilac`, `teal`, `peach`, `rose` and `daylight`. `positive`, `caution` and `negative` are a station's states and are never a line.
+
+## Dark
+
+Head Office is light by default. Its dark variant, *Head Office with the lights off*, was drawn on the comparison page and asked for by James on 4 Dec 2026. Every role token in `src/app.css` holds both values as `light-dark(light, dark)`, so the band, corners, type and spacing are the same in both and only the colours change. A token is never given a dark value anywhere else.
+
+| Token | Light | Dark |
+|---|---|---|
+| `page` | `#eef1f4` | `#0d1622` |
+| `surface` | `#ffffff` | `#15202e` |
+| `raised` | `#f4f6f8` | `#1c2a3a` |
+| `line` | `#d5dbe1` | `#2a3a4d` |
+| `line-strong` | `#98a3af` | `#52647a` |
+| `ink` | `#111b26` | `#eef2f6` |
+| `ink-muted` | `#364250` | `#c3ccd6` |
+| `ink-subtle` | `#586472` | `#9aa7b5` |
+| `ink-faint` | `#6b7682` | `#7f8c9b` |
+| `action` | `#1a5fb4` | `#7db4f5` |
+| `action-ink` | `#ffffff` | `#0d1622` |
+| `band` | `#10294a` | `#0a1e38` |
+| `band-raised` | `#1d3a5f` | `#17304f` |
+| `band-edge` | the band itself | `#2a3a4d`, the `line` under the band so it parts from the page |
+| `band-ink`, `band-muted` | unchanged | unchanged |
+| `positive` on `positive-ground` | `#1b7a4e` on `#dff1e7` | `#4cc38a` on `#12301f` |
+| `caution` on `caution-ground` | `#7d5700` on `#fbefcf` | `#e6b450` on `#33280d` |
+| `negative` on `negative-ground` | `#b3261e` on `#f9dfdc` | `#f0766b` on `#3a1815` |
+| `information` on `information-ground` | `#1a5fb4` on `#e0ebf8` | `#7db4f5` on `#14283f` |
+| `mark` | `#d6402f` | `#ff6b5e`, as on the band |
+| `focus-gap` | `#111b26` | `#0d1622`: the ring is `0 0 0 2px focus-gap, 0 0 0 5px focus` in both |
+| `scrim` | `#111b26` | `#000000`, at 60% in both |
+| `daylight`, `platform`, `etch`, `slate` | deepened | their light tints: `#d3dee6`, `#eef4f8`, `#a9bac7`, `#2f4358` |
+| `sky`, `lilac`, `teal`, `peach`, `rose` | deepened | their light tints: `#7cc6ff`, `#b9a8ff`, `#56d1c4`, `#ffab7a`, `#f29bcb` |
+| `map-paper`, `map-ink`, `map-grid` | unchanged | unchanged: a map and the whiteboard are paper in both |
+
+The badges are the tone on its ground (`badgeTones.ts`). In both themes `ink`, `ink-muted`, `ink-subtle`, `action`, every badge and the button labels meet 4.5:1 on `page`, `surface` and `raised`, and the focus ring stands out from the page by more than 12:1. `ink-faint` is kept to placeholders and disabled actions, as in the light theme, where it sits near 4.3:1 on `raised`.
+
+Printing is always light, whatever the screen shows.
+
+Code that needs a token as a colour outside CSS (a canvas, a 3D scene) reads it with `themeColourAt` (`src/lib/client/themeColour.ts`), which settles `light-dark()` at the element; `getPropertyValue` would hand back the unsettled pair.
+
+**The toggle.** The account menu at the top right of the portal, and the public pages' menu, end with *Theme*: Light, Dark or Match my device. Light is the theme of anyone who has never chosen. The choice is kept on the device in the `ybt-theme` cookie (`src/lib/theme/themeChoice.ts`), not in the database, so it outlives signing out. The server reads it and writes `data-theme="light"` or `data-theme="dark"` on the root element as the page is sent (`hooks.server.ts`), so a page arrives in its theme with no flash of the other. Match my device writes none, and `color-scheme: light dark` follows the device's `prefers-color-scheme`.
 
 ## Type
 
@@ -115,7 +155,7 @@ What never animates: a figure changing, a colour flashing, anything bouncing or 
 
 The story "YBT looks like a plain, professional business system" is built in five chunks. This sheet and the frame are the first. Until the others land, these stand as they were, drawn in the new colours through the old names:
 
-- **The shared widgets** (`Button`, `Badge`, `FormField`, `Modal`, `TabStrip`, `DashboardPanel`, `RecordsTable`, `StatTile`) and their sheets in `docs/design/widgets`: the primary button is still `go`, so it is green until it moves to `action`; no control shows the focus ring yet; tints are still opacities.
+- **The shared widgets** (`Button`, `Badge`, `FormField`, `Modal`, `TabStrip`, `DashboardPanel`, `RecordsTable`, `StatTile`) and their sheets in `docs/design/widgets`: the primary button is still `go`, so it is green until it moves to `action`; tints other than the badges' are still opacities.
 - **The signed-in pages**: opacities of `chalk` as tones, corners larger than the brand's, capitalised labels and `signal` filled buttons.
 - **The public pages**: their header is not yet the band, and their accents are still `signal`.
 - **Emails and the favicon**: still the dark look.

@@ -27,7 +27,7 @@
 </script>
 
 <header
-	class="sticky top-0 z-30 flex h-14 items-center gap-3 bg-band px-4 text-band-ink sm:px-6
+	class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-band-edge bg-band px-4 text-band-ink sm:px-6
 		print:hidden"
 >
 	<div class="flex md:hidden">
