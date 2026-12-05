@@ -23,7 +23,7 @@ const shapeOfTheEmail =
 	'The email runs in this order. Greet the person its pages name as running it, by first name, or the firm when ' +
 	`they name nobody. Open with one paragraph: who ${senderFirstName} is, the message, and that he would love this firm ` +
 	'to be the next. Show you have looked in the same paragraph: two or three specific things from the findings, and ' +
-	'the work we expect sits behind them, said as a guess and never as who does it. Then the three parts of the case, ' +
+	'the work that usually sits behind them, inferred from what they publish and never as who does it. Then the three parts of the case, ' +
 	'one paragraph each, in this order: the race, the savings, the growth. Each is three to five short sentences of ' +
 	'plain prose worded for this firm and its trade, never left general. Each opens with a strong sentence that ' +
 	'carries its idea on its own, such as "An AI-first business costs less to run." Never open one with a heading or ' +
@@ -41,7 +41,7 @@ const approvedPattern =
 	`voice, never its sentences: "Hi Faye,\n\nI'm ${senderFirstName} from Your Business Today. We are based in south ` +
 	'London. We turn businesses into AI-first companies. I would love Glenmore House to be the next one. From your ' +
 	'website you have a lot going on. Weddings and conferences in the Elizabethan Suite. The Sunday carvery. Lodges ' +
-	'using the temples. My guess is most of it starts as an enquiry that someone checks, prices and chases.\n\n' +
+	'using the temples. Venues like yours usually check, price and chase every enquiry by hand.\n\n' +
 	'Every business is now in a race to become AI-first. Over time the ones that get there lead their industry. ' +
 	'Whoever does it first tends to win, because the gains of AI compound. They can also price below everyone else. ' +
 	'I would like that to be Glenmore House among the venues around Surbiton.\n\nAn AI-first business costs less to run. Once ' +

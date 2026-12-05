@@ -15,6 +15,7 @@ const sentenceEnd = /[.!?]\s+|\n+/;
 const nothingDrafted = ' Nothing was drafted.';
 const oneWordSentence = /^[^\s.:!?]+\.\s+\S/;
 const roughFigure = /\b(around|about|roughly|approximately|nearly|almost|some)\s+£?\d/i;
+const guessing = /\b(my guess|I expect|I imagine|I suspect|I would guess|I'd guess)\b/i;
 const fillerOpening = /^(then|also|next|plus|and|so|that is where)\b/i;
 const shortLabel = new RegExp(`^(\\S+\\s+){0,${approachStyle.longestLabelWords - 1}}\\S+:\\s+\\S`);
 
@@ -39,6 +40,8 @@ export function approachStyleRefusal(subject: string, body: string): string | nu
 	if (labelled !== null) return `A paragraph opens with a label: "${labelled.slice(0, 40)}". Open it with a sentence that makes the point.${nothingDrafted}`;
 	const filler = paragraphsOf(body).find((paragraph) => fillerOpening.test(paragraph));
 	if (filler !== undefined) return `A paragraph opens with a filler: "${filler.slice(0, 40)}". Open it with a strong sentence that carries its idea.${nothingDrafted}`;
+	const guess = guessing.exec(text);
+	if (guess !== null) return `The email guesses: "${guess[0]}". Say it as read from their pages, such as "From your website it looks like".${nothingDrafted}`;
 	const rough = roughFigure.exec(text);
 	if (rough !== null) return `The email quotes a rough figure: "${rough[0]}". Say it in general terms, or give the exact figure on the record.${nothingDrafted}`;
 	const longSentence = longestSentenceIn(body);
