@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { cashScreenColumns, parseCashScreen, type CashScreen } from './cashScreenRecord';
+import { cashScreenColumns, isNarrowedScreen, parseCashScreen, type CashScreen } from './cashScreenRecord';
 import { isUuid } from '$lib/data/isUuid';
 import type { CashScreenNarrowing } from '$lib/data/cashScreenRules';
 
@@ -42,11 +42,11 @@ export async function readScreensOfPatch(supabase: SupabaseClient, patchId: stri
 	return (data ?? []).map(parseCashScreen);
 }
 
-/** The screen started longest ago that is not finished: screens are worked through one at a time, in the order they were asked for. */
-export async function readOldestUnfinishedScreen(supabase: SupabaseClient): Promise<CashScreen | null> {
-	const { data, error } = await supabase.from(screensTable).select(cashScreenColumns).is('finished_at', null).order('started_at').limit(1).maybeSingle();
+/** The narrowed screen started longest ago that is not finished: these are read before the districts, in the order they were asked for. */
+export async function readOldestNarrowedScreen(supabase: SupabaseClient): Promise<CashScreen | null> {
+	const { data, error } = await supabase.from(screensTable).select(cashScreenColumns).is('finished_at', null).order('started_at');
 	if (error) throw error;
-	return data === null ? null : parseCashScreen(data);
+	return (data ?? []).map(parseCashScreen).find(isNarrowedScreen) ?? null;
 }
 
 /**

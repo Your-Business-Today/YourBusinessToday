@@ -5,7 +5,8 @@ import { sumCoverage, type CoverageCounts } from './coverageCounts';
 
 /** A territory as the coverage table reads it: its name and the districts it holds, each with where its read stands. */
 export type TerritoryGround = { id: string; name: string; districts: DistrictGround[] };
-export type DistrictGround = DistrictCover & { outcode: string };
+/** A district's read and the place it holds in the reading order; no place once it is covered. */
+export type DistrictGround = DistrictCover & { outcode: string; place: number | null };
 
 /** The count of one sector of one district, as the database counts it. */
 export type SectorCoverage = CoverageCounts & { outcode: string; sector: string };
@@ -47,7 +48,7 @@ function rowsOfDistrict(district: DistrictGround, territoryId: string, sectors: 
 	const { outcode } = district;
 	const own = sectors.filter((sector) => sector.outcode === outcode).sort((first, second) => first.sector.localeCompare(second.sector));
 	const ancestorKeys = [territoryId, outcode];
-	const lastCovered = describeDistrictCover(district);
+	const lastCovered = describeDistrictCover(district, district.place);
 	const sectorRows = own.map((sector) => rowOfSector(sector, ancestorKeys, lastCovered));
 	const head = { key: outcode, level: coverageLevels.district, label: outcode, detail: '', ancestorKeys: [territoryId] };
 	return [{ ...sumCoverage(own), ...head, lastCovered, isOpenable: own.length > 0, ask: askOfDistrict(territoryId, district) }, ...sectorRows];

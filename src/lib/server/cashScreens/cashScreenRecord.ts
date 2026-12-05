@@ -30,3 +30,8 @@ export function parseCashScreen(row: Record<string, unknown>): CashScreen {
 		finishedAt: (row.finished_at ?? null) as string | null
 	};
 }
+
+/** A screen someone narrowed to a sector or a trade: a short read asked for by name, not a read of whole ground. */
+export function isNarrowedScreen(screen: CashScreen): boolean {
+	return screen.sector !== '' || screen.sicCode !== '';
+}
