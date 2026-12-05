@@ -1,5 +1,6 @@
 <script lang="ts">
 	import AccountMenuGroup from './AccountMenuGroup.svelte';
+	import ThemeChooser from './ThemeChooser.svelte';
 	import { fly } from 'svelte/transition';
 	import type { NavigationGroup } from './siteNavigation';
 	import type { Snippet } from 'svelte';
@@ -68,6 +69,7 @@
 			{#each menuGroups as menuGroup, groupIndex (menuGroup.label)}
 				<AccountMenuGroup {menuGroup} isFirst={groupIndex === 0} onNavigate={closeMenu} />
 			{/each}
+			<ThemeChooser />
 			{@render children?.()}
 		</nav>
 	{/if}

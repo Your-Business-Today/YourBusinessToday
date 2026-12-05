@@ -8,8 +8,9 @@ const item = (key: string, fields: Partial<AgendaItem>): AgendaItem => ({
 	taskPriority: null, storyPoints: null, ...fields
 });
 
-const everyFocus = { projectId: null, isBugsOnly: false };
 const active = ['ybt', 'pfp', 'carp', 'jbb'];
+const everyCompany = { projectIds: active, organisation: null };
+const everyFocus = { projectId: null, isBugsOnly: false, companyScope: everyCompany };
 const items = [
 	item('chase-nigel', { kind: 'chase', projectId: null }),
 	item('task-export', { kind: 'task' }),
@@ -36,8 +37,14 @@ describe('the order the agent raises things', () => {
 	});
 
 	it('keeps to one project, or to bugs alone, when asked', () => {
-		expect(orderAgenda(items, { projectId: 'pfp', isBugsOnly: false }, new Set(), active)).toHaveLength(1);
-		expect(orderAgenda(items, { projectId: null, isBugsOnly: true }, new Set(), active)).toHaveLength(1);
+		expect(orderAgenda(items, { ...everyFocus, projectId: 'pfp' }, new Set(), active)).toHaveLength(1);
+		expect(orderAgenda(items, { ...everyFocus, isBugsOnly: true }, new Set(), active)).toHaveLength(1);
+	});
+
+	it('never raises work on a project outside the company the conversation is about', () => {
+		const ledgerline = { projectIds: ['pfp'], organisation: { id: 'ledgerline', name: 'Ledgerline Joinery' } };
+		const keys = keysOf(orderAgenda(items, { ...everyFocus, companyScope: ledgerline }, new Set(), active));
+		expect(keys).toEqual(['bug-task', 'chase-nigel']);
 	});
 
 	it('leaves out a promise made on a task that was put off', () => {

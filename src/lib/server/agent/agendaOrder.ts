@@ -1,12 +1,13 @@
 import { agendaKey, agendaKindOrder, agendaKinds, owedKinds, quickAnswerKinds, type AgendaItem } from './agendaItem';
 import { byBlendedScore } from './blendedScore';
+import { isProjectWithinScope, type CompanyScope } from '$lib/server/owed/companyScope';
 import { longTermGoalHorizon } from '$lib/data/goalHorizon';
 
 const undatedLast = '￿';
 const focusProjectCount = 3;
 
-/** What narrows a conversation: one project, or bugs alone. */
-export type AgendaFocus = { projectId: string | null; isBugsOnly: boolean };
+/** What narrows a conversation: one company, one project, or bugs alone. */
+export type AgendaFocus = { projectId: string | null; isBugsOnly: boolean; companyScope: CompanyScope };
 
 /**
  * The agenda in the order the agent raises it. What the person owes themselves (their asks, jobs,
@@ -60,8 +61,14 @@ function isPutOff(item: AgendaItem, snoozedKeys: Set<string>): boolean {
 
 function isInFocus(item: AgendaItem, focus: AgendaFocus): boolean {
 	if (focus.isBugsOnly && !item.isBug) return false;
+	if (!isInCompany(item, focus.companyScope)) return false;
 	if (focus.projectId === null) return true;
 	return item.projectId === focus.projectId;
+}
+
+function isInCompany(item: AgendaItem, companyScope: CompanyScope): boolean {
+	if (item.projectId === null) return true;
+	return isProjectWithinScope(item.projectId, companyScope);
 }
 
 function byAgendaOrder(left: AgendaItem, right: AgendaItem): number {

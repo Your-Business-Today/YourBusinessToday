@@ -2,6 +2,7 @@
 	import { fade, fly } from 'svelte/transition';
 	import MobileNavGroup from './MobileNavGroup.svelte';
 	import PortalLink from './PortalLink.svelte';
+	import ThemeChooser from './ThemeChooser.svelte';
 	import type { NavigationGroup } from './siteNavigation';
 	import { keyboardKeys } from '$lib/client/keyboardKeys';
 
@@ -66,4 +67,5 @@
 	{/each}
 	<div class="my-2 border-t border-hairline"></div>
 	<PortalLink class="rounded-lg px-3 py-2 hover:bg-night/60" />
+	<ThemeChooser />
 </nav>

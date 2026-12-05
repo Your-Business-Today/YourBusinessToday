@@ -7,10 +7,10 @@ export type BadgeTone =
   | "neutral";
 
 export const badgeToneClasses: Record<BadgeTone, string> = {
-  positive: "bg-go/10 text-go",
-  warning: "bg-caution/10 text-caution",
-  negative: "bg-signal/10 text-signal",
-  progress: "bg-daylight/10 text-daylight",
+  positive: "bg-positive-ground text-positive",
+  warning: "bg-caution-ground text-caution",
+  negative: "bg-negative-ground text-negative",
+  progress: "bg-information-ground text-information",
   notStarted: "bg-etch/10 text-etch",
   neutral: "bg-carriage-raised text-chalk-subtle",
 };

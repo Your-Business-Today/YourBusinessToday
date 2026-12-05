@@ -10,6 +10,7 @@ import { readRememberedPicks } from '$lib/server/frame/rememberedPicks';
 import { fetchWithDeadline } from '$lib/server/supabase/fetchWithDeadline';
 import { sendAwaitingAccountsToContact } from '$lib/server/admission/sendAwaitingAccountsToContact';
 import { sendUnacceptedAccountsToTerms } from '$lib/server/termsAcceptance/sendUnacceptedAccountsToTerms';
+import { themeAttributeFor, themeChoiceFrom, themeCookieName, themePlaceholder } from '$lib/theme/themeChoice';
 import type { Cookies, Handle } from '@sveltejs/kit';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -31,7 +32,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 	locals.safeGetSession = onceForThisRequest(() => readSession(locals));
 	await sendAwaitingAccountsToContact(locals, event.url);
 	await sendUnacceptedAccountsToTerms(locals, event.url);
+	const themeAttribute = themeAttributeFor(themeChoiceFrom(event.cookies.get(themeCookieName)));
 	return resolve(event, {
+		transformPageChunk: ({ html }) => html.replace(themePlaceholder, themeAttribute),
 		filterSerializedResponseHeaders: (headerName) =>
 			headerName === 'content-range' || headerName === 'x-supabase-api-version'
 	});

@@ -1,0 +1,56 @@
+import { getOrganisationsOfProjects } from '$lib/server/organisations/getOrganisationsOfProjects';
+import type { CompanyScope, ScopedOrganisation } from './companyScope';
+import type { NamedOrganisation } from '$lib/data/organisationNames';
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+export const underNoCompany = 'Projects under no company';
+
+const noOrganisation: ScopedOrganisation = { id: null, name: underNoCompany };
+
+/**
+ * The scope split company by company, by the organisation each of its projects sits under, with
+ * any other organisations named whose work reaches the list without a project; a scope already
+ * narrowed to one company is its own single group.
+ */
+export async function splitByCompany(
+	supabase: SupabaseClient,
+	scope: CompanyScope,
+	otherOrganisations: NamedOrganisation[] = []
+): Promise<CompanyScope[]> {
+	if (scope.organisation !== null) return [scope];
+	const organisationByProject = await getOrganisationsOfProjects(supabase, scope.projectIds);
+	const groups = groupsOf(scope.projectIds, organisationByProject);
+	return withOrganisations(groups, otherOrganisations).sort(byName);
+}
+
+function groupsOf(projectIds: string[], organisationByProject: Map<string, NamedOrganisation | null>): CompanyScope[] {
+	const organisations = projectIds.map((projectId) => organisationByProject.get(projectId) ?? noOrganisation);
+	const distinct = [...new Map(organisations.map((organisation) => [organisation.id, organisation])).values()];
+	return distinct.map((organisation) => ({
+		organisation,
+		projectIds: projectIds.filter((_, index) => organisations[index] === organisation)
+	}));
+}
+
+function withOrganisations(groups: CompanyScope[], organisations: NamedOrganisation[]): CompanyScope[] {
+	const groupedIds = new Set(groups.map(organisationIdOf));
+	const others = organisations.filter((organisation) => !groupedIds.has(organisation.id));
+	const distinct = [...new Map(others.map((organisation) => [organisation.id, organisation])).values()];
+	return [...groups, ...distinct.map((organisation) => ({ organisation, projectIds: [] }))];
+}
+
+function byName(left: CompanyScope, right: CompanyScope): number {
+	const unnamedLast = Number(left.organisation === noOrganisation) - Number(right.organisation === noOrganisation);
+	if (unnamedLast !== 0) return unnamedLast;
+	return nameOf(left).localeCompare(nameOf(right));
+}
+
+function organisationIdOf(group: CompanyScope): string | null {
+	const { organisation } = group;
+	return organisation?.id ?? null;
+}
+
+function nameOf(group: CompanyScope): string {
+	const { organisation } = group;
+	return organisation?.name ?? '';
+}

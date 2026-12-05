@@ -6,6 +6,7 @@ import { runAction } from './runAction';
 import { openWorkActionName, personAskedField } from './actions/openWorkActions';
 import { openWorkToolName } from './openWorkToolName';
 import { showEverythingField } from './actions/showEverythingField';
+import { companyScopeFields } from './actions/companyScopeField';
 import type { McpTool } from './mcpTools';
 
 const summaryActionName = 'read_ybt_summary';
@@ -24,11 +25,13 @@ export const outstandingTools: McpTool[] = [
 			'see everything at once, give showEverything true for the whole list: one read-only answer ' +
 			'across every project they are on: the information they need to give, the things to set up and their to-dos, each in a section of its own, and ' +
 			'who to chase, person by person (onlyWhatIAskedFor narrows it to what they asked for). Bugs ' +
-			'come first. The answer opens with how to walk them through it.',
+			'come first, and work across several companies is shown company by company; organisationId keeps it ' +
+			'to one. The answer opens with how to walk them through it.',
 		inputSchema: objectSchema({
 			name: titleNameField,
 			onlyWhatIAskedFor: onlyWhatIAskedForField,
-			showEverything: showEverythingField
+			showEverything: showEverythingField,
+			...companyScopeFields
 		}),
 		annotations: { readOnlyHint: true },
 		run: async (caller, argumentValues) => runAction(caller, summaryActionName, argumentValues)
@@ -48,8 +51,9 @@ export const openWorkTools: McpTool[] = [
 			'plate, or whether they have anything open — about themselves or anyone on their projects. It is ' +
 			'the real count across every project the asker can see, every department and status, with each ' +
 			'item listed: nothing is ranked away. Never answer such a question from what_do_i_need_to_do, ' +
-			'which gives one item, or from the team’s internal jobs list, and never say "none" without it.',
-		inputSchema: objectSchema({ person: personAskedField }),
+			'which gives one item, or from the team’s internal jobs list, and never say "none" without it. ' +
+			'organisationId counts one company’s work alone.',
+		inputSchema: objectSchema({ person: personAskedField, ...companyScopeFields }),
 		annotations: { readOnlyHint: true },
 		run: async (caller, argumentValues) => runAction(caller, openWorkActionName, argumentValues)
 	}

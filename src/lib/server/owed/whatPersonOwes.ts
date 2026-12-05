@@ -6,6 +6,7 @@ import { getTasksToFollowUp } from '$lib/server/projects/getTasksToFollowUp';
 import { getTasksAtTheirMove } from './tasksAtTheirMove';
 import { getTodosOwnedBy } from '$lib/server/todos/getTodos';
 import { isTodoOpen } from '$lib/data/todo';
+import { isOnScopeProjects, isTodoInScope, type CompanyScope } from './companyScope';
 import type { GlobalTask } from '$lib/server/projects/getGlobalTaskPage';
 import type { OwingPerson } from './owingPerson';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -16,7 +17,7 @@ import type { WaitingQuestion } from '$lib/server/conversations/waitingQuestion'
  * Everything one person owes on a set of projects, bugs first in each part: the asks waiting on
  * them, the open tasks assigned to them whose next move is theirs, the tasks that came back to
  * them (an answered ask of theirs, a job they raised that nobody took), the open tasks whose
- * title names them, and their open to-dos. Whose move a task is follows the next-action rule. The YBT summary, the list of what waits on someone and who to chase all read this one
+ * title names them, and their open to-dos, each to-do following its project's organisation. Whose move a task is follows the next-action rule. The YBT summary, the list of what waits on someone and who to chase all read this one
  * answer, so they never disagree about what a person owes.
  */
 export type WhatPersonOwes = {
@@ -31,9 +32,10 @@ export type WhatPersonOwes = {
 export async function getWhatPersonOwes(
 	supabase: SupabaseClient,
 	person: OwingPerson,
-	projectIds: string[]
+	scope: CompanyScope
 ): Promise<WhatPersonOwes> {
-	const isOnTheseProjects = (projectId: string | null) => projectIds.includes(projectId ?? '');
+	const isOnTheseProjects = (record: { projectId: string | null }) => isOnScopeProjects(record, scope);
+	const { projectIds } = scope;
 	const { accountIds } = person;
 	const [everyQuestion, everyAssigned, everyToFollowUp, everyNamed, everyTodo] = await Promise.all([
 		readAcrossLogins(accountIds, (accountId) => getQuestionsWaitingOn(supabase, accountId)),
@@ -42,8 +44,8 @@ export async function getWhatPersonOwes(
 		getTasksNamedFor(supabase, projectIds, person),
 		readAcrossLogins(accountIds, (accountId) => getTodosOwnedBy(supabase, accountId))
 	]);
-	const questions = everyQuestion.filter((question) => isOnTheseProjects(question.projectId));
-	const everyAssignedHere = everyAssigned.filter((task) => isOnTheseProjects(task.projectId));
+	const questions = everyQuestion.filter(isOnTheseProjects);
+	const everyAssignedHere = everyAssigned.filter(isOnTheseProjects);
 	const { assigned, followUps } = await getTasksAtTheirMove(supabase, person, everyAssignedHere, everyToFollowUp);
 	const listedIds = new Set([...everyAssignedHere, ...followUps].map((task) => task.id));
 	const named = everyNamed.filter((task) => !listedIds.has(task.id));
@@ -53,7 +55,7 @@ export async function getWhatPersonOwes(
 		assigned: bugsFirst(assigned, taskTitle),
 		followUps: bugsFirst(followUps, taskTitle),
 		named: bugsFirst(named, taskTitle),
-		todos: everyTodo.filter((todo) => isTodoOpen(todo.status))
+		todos: everyTodo.filter((todo) => isTodoOpen(todo.status) && isTodoInScope(todo, scope))
 	};
 }
 
