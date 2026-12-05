@@ -5,6 +5,7 @@ import { getActiveProjectIds } from './activeProjects';
 import { getChaseList } from '$lib/server/mcp/actions/chaseList';
 import { getConversationRecord, type ConversationRecord } from './conversationRecord';
 import { getWhatCallerOwes } from '$lib/server/owed/callerOwes';
+import { isProjectWithinScope } from '$lib/server/owed/companyScope';
 import { boardOnProjects, loadAgendaBoard } from './agendaBoard';
 import { orderAgenda, type AgendaFocus } from './agendaOrder';
 import { placeOnBoard } from './boardPlacement';
@@ -22,18 +23,21 @@ export type Agenda = { items: AgendaItem[]; record: ConversationRecord };
  * who they chase and, once nothing current is open, the long term goals to make current, on their
  * active projects. Never work to build: building is Claude's, never the person's; all placed on their goals and tasks so the order
  * can weigh them. Work that
- * waits on someone else, directly or through a task it follows, is left out.
+ * waits on someone else, directly or through a task it follows, is left out. A focus on one
+ * company reads all of it from that company's projects alone.
  */
 export async function buildAgenda(caller: McpCaller, focus: AgendaFocus, now: Date): Promise<Agenda> {
-	const owes = await getWhatCallerOwes(caller, null);
+	const { companyScope } = focus;
+	const owes = await getWhatCallerOwes(caller, null, companyScope);
 	const { person } = owes;
 	const { ownedProjectIds } = caller;
 	const isManager = ownedProjectIds.length > 0;
-	const [chase, record, activeProjectIds] = await Promise.all([
-		isManager ? getChaseList(caller, false) : null,
+	const [chase, record, everyActiveProjectId] = await Promise.all([
+		isManager ? getChaseList(caller, false, companyScope) : null,
 		getConversationRecord(caller.supabase, person.accountIds, dayOf(now.getTime())),
 		getActiveProjectIds(caller.supabase, caller.accountId)
 	]);
+	const activeProjectIds = everyActiveProjectId.filter((projectId) => isProjectWithinScope(projectId, companyScope));
 	const owedItems = agendaFromOwes(owes);
 	const board = await loadAgendaBoard(caller.supabase, projectIdsToLoad(activeProjectIds, owedItems));
 	const activeBoard = boardOnProjects(board, activeProjectIds);

@@ -1,5 +1,6 @@
 import { nextTurnText } from '$lib/server/agent/nextTurnText';
 import { readOptionalFlag } from '../actionTypes';
+import type { CompanyScope } from '$lib/server/owed/companyScope';
 import type { McpCaller } from '../resolveMcpCaller';
 
 /** Whether the person asked to see everything at once; otherwise the summary goes one item at a time. */
@@ -9,8 +10,6 @@ export const showEverythingField = {
 		'True only when the person has asked in so many words to see everything at once, the whole list. ' +
 		'Left out, the answer is the one item to raise now, as what_do_i_need_to_do gives it'
 };
-
-const everyFocus = { projectId: null, isBugsOnly: false };
 
 const oneItemNote =
 	'One item at a time: put this one item to the person in a sentence or two and never list the rest. ' +
@@ -24,7 +23,8 @@ export function validateShowEverything(input: Record<string, unknown>): boolean 
 	return readOptionalFlag(input, 'showEverything') ?? showEverythingRefusal;
 }
 
-/** The summary as the YBT agent gives it by default: the one item to raise now. */
-export async function oneItemAtATime(caller: McpCaller): Promise<string> {
-	return [oneItemNote, '', await nextTurnText(caller, everyFocus, new Date())].join('\n');
+/** The summary as the YBT agent gives it by default: the one item to raise now, within its scope. */
+export async function oneItemAtATime(caller: McpCaller, companyScope: CompanyScope): Promise<string> {
+	const focus = { projectId: null, isBugsOnly: false, companyScope };
+	return [oneItemNote, '', await nextTurnText(caller, focus, new Date())].join('\n');
 }

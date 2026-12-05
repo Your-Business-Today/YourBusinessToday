@@ -12,6 +12,7 @@ const exportGoal = { kind: 'goal' as const, id: 'export', title: 'Clients hold t
 
 const insuranceAnswer: ChaseItem = {
 	personId: nigel.id,
+	projectId: 'ybt',
 	subject: insuranceTask,
 	reason: 'answer',
 	askKind: 'information',
@@ -24,6 +25,7 @@ const exportTest: ChaseItem = { ...insuranceAnswer, subject: exportGoal, askKind
 
 const termsWork: ChaseItem = {
 	personId: scarlett.id,
+	projectId: 'pfp',
 	subject: termsTask,
 	reason: 'work',
 	askKind: null,

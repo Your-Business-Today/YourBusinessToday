@@ -27,6 +27,7 @@ function answerItem(personId: string, question: WaitingQuestion): ChaseItem {
 	const { subjectKind: kind, subjectId: id, subjectTitle: title, projectName } = question;
 	return {
 		personId,
+		projectId: question.projectId,
 		subject: { kind, id, title, projectName },
 		reason: 'answer',
 		askKind: question.askKind,
@@ -37,9 +38,9 @@ function answerItem(personId: string, question: WaitingQuestion): ChaseItem {
 }
 
 function workItem(personId: string, task: GlobalTask): ChaseItem {
-	const { id, title, projectName } = task;
+	const { id, title, projectName, projectId } = task;
 	const subject = { kind: 'task' as const, id, title, projectName };
-	return { personId, subject, reason: 'work', askKind: null, askedById: task.requestedBy, question: null, since: null };
+	return { personId, projectId, subject, reason: 'work', askKind: null, askedById: task.requestedBy, question: null, since: null };
 }
 
 function isPromiseOnProjects(todo: Todo, projectIds: string[]): boolean {
@@ -49,5 +50,6 @@ function isPromiseOnProjects(todo: Todo, projectIds: string[]): boolean {
 
 function promiseItem(personId: string, todo: Todo): ChaseItem {
 	const subject = { kind: 'task' as const, id: todo.taskId ?? '', title: todo.taskTitle ?? '', projectName: todo.projectName ?? '' };
-	return { personId, subject, reason: 'promise', askKind: null, askedById: null, question: todo.title, since: todo.createdAt };
+	const { projectId } = todo;
+	return { personId, projectId, subject, reason: 'promise', askKind: null, askedById: null, question: todo.title, since: todo.createdAt };
 }
