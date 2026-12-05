@@ -23,7 +23,7 @@
 	type="button"
 	aria-label="Close menu"
 	tabindex="-1"
-	class="fixed inset-0 z-40 bg-night/70 md:hidden"
+	class="fixed inset-0 z-40 bg-scrim/60 md:hidden"
 	transition:fade={backdropFade}
 	onclick={onClose}
 ></button>
@@ -33,7 +33,7 @@
 	aria-modal="true"
 	aria-label="Menu"
 	data-sveltekit-replacestate
-	class="fixed inset-y-0 left-0 z-40 w-72 max-w-[85vw] border-r border-hairline bg-carriage
+	class="fixed inset-y-0 left-0 z-40 w-72 max-w-[85vw] border-r border-line bg-surface
 		pb-[env(safe-area-inset-bottom)] md:hidden"
 	transition:fly={drawerSlide}
 >
@@ -41,7 +41,7 @@
 		bind:this={closeButton}
 		type="button"
 		aria-label="Close menu"
-		class="absolute top-5 right-3 rounded p-1 text-chalk-muted transition hover:text-chalk"
+		class="absolute top-3 right-3 rounded p-1 text-band-muted transition hover:text-band-ink"
 		onclick={onClose}
 	>
 		<svg

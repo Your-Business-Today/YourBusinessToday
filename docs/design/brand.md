@@ -1,66 +1,76 @@
 # Brand
 
-Sources: YBT's theme (`src/app.css`, `@theme`), YBT's motion (`src/lib/client/motion.ts`) and its shared widgets (`src/lib/components/site`, `src/lib/components/workspace`); the Jewel portals' design system, read only, in `Your-Business-Today/jewel-portal` (`jpms/DESIGN-SYSTEM.md`, `docs/ui/open-book-design-rules.md`, `jpms/Styles/app.tailwind.css`, `jpms/Layout/`). Read 10 Nov 2026.
+The brand is **Head Office**, chosen by James on 4 Dec 2026 from four directions drawn on YBT's own widgets (https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c). His brief: away from the dark look "other people are basically using", towards "where businesses are used to going to do their business things. So sort of like the blandness of Company's House mixed with the professional and cleanness of LinkedIn".
 
-The colours and the type are YBT's own. The rules for using them are the Jewel portals', written in YBT's token names, because James asked for the YBT portal to look like the Jewel portals with YBT's branding (10 Nov 2026). Five tokens were added to the theme to give those rules a name in YBT's palette: `carriage-raised`, `hairline-strong`, `chalk-muted`, `chalk-subtle` and `chalk-faint`. Each is a value YBT already showed as an opacity of an existing token, flattened so it has one name.
+Sources: YBT's theme (`src/app.css`, `@theme`), YBT's motion (`src/lib/client/motion.ts`) and its shared widgets (`src/lib/components/site`, `src/lib/components/workspace`, `src/lib/components/frame`). The Jewel portals keep their own look; this sheet no longer follows theirs.
+
+From Companies House: a solid band across the top, near-square corners, rules instead of shadows, bold plain headings and a focus ring nobody can miss. From LinkedIn: white panels on a quiet grey page and one blue for every link and action. From a set of accounts: figures in a fixed-width face, so columns line up.
 
 ## The eight rules
 
-1. **Three fills, by depth.** The page is `night`. The chrome, the panels and the table bodies are `carriage`. Fields, and a row under the pointer or selected, are `carriage-raised`. A table's header drops back to `night`. Nothing is lighter than `carriage-raised` except a `go` button.
-2. **Two borders.** `hairline` goes round the chrome and the panels, and on small buttons. `hairline-strong` goes round anything shaped like a row or a field: table cells, inputs, checkboxes, the dialog, large buttons.
-3. **Four text tones, in order.** `chalk` for titles, values, button labels and table headers. `chalk-muted` for table text. `chalk-subtle` for labels and captions. `chalk-faint` for inactive links, placeholders and muted actions. Never an opacity of `chalk` (`text-chalk/60`) for a tone.
-4. **One primary action in a view or a dialog, and it is `go`.** Every other action is the outlined secondary button. `signal` is for negative figures, errors and the destructive action's text, and never fills a button. Links in data are `chalk`, never a colour of their own.
-5. **Type is sized by role and ranked by weight**, with no capitals and no letter spacing, and nothing under 12px.
-6. **Corners: `rounded` (4px) on controls, `rounded-lg` (8px) on the dialog, and none on anything else.** Panels, tables, the side bar, the top bar and the sheet are square. `rounded-full` only for what is round by nature: a radio, a person's initials, a spinner, a dot.
-7. **No shadow but the dialog's and the sheet's, and no gradient.** Depth is fill and border.
+1. **Three fills, by depth, and one band.** The page is `page`. Panels, tables, the side bar and fields are `surface`. A table's header, and a row under the pointer or picked, are `raised`. The top bar and the cell behind the YBT mark are `band`, and nothing else is.
+2. **Two rules.** `line` goes round panels and between rows. `line-strong` goes round anything a person types in or presses: fields, checkboxes, secondary buttons, the dialog, a menu.
+3. **Four text tones, in order.** `ink` for titles, values, button labels and table headers. `ink-muted` for body copy and table text. `ink-subtle` for labels and captions. `ink-faint` for placeholders and disabled actions. Never an opacity of `ink` for a tone. On the band the tones are `band-ink` and `band-muted`.
+4. **One primary action in a view or a dialog, and it is `action`.** Every other action is the outlined secondary button. Links in data are `action` too. `positive` is for done, live, paid and money in, and is never a button. `negative` is for errors, overdue, money out and the destructive action's text, and never fills a button.
+5. **Type is sized by role and ranked by weight**, with no capitals and no letter spacing, and nothing under 12px. Figures in tables are `font-figures`.
+6. **Corners: `rounded` (4px) on controls and badges, `rounded-md` (6px) on panels and the dialog.** `rounded-full` only for what is round by nature: a radio, a person's initials, a spinner, a dot.
+7. **No shadow and no gradient.** Depth is fill and rule. A thing that floats over the page (a menu, the dialog, the sheet) is drawn with `line-strong`, over `scrim` where it takes the page away.
 8. **Spacing on the 4px grid.**
 
 ## Palette
 
-| Token | Brand name | Role — use for | Never for |
+| Token | Value | Role — use for | Never for |
 |---|---|---|---|
-| `night` | Night | The page; a table's header row; the dialog's panel; the scrim behind a dialog, a sheet or the phone drawer (`night/70`); the text on a `go` button | A panel or the chrome |
-| `carriage` | Carriage | The chrome (side bar, top bar), panels, table bodies, the sheet | The page, a field |
-| `carriage-raised` | Raised carriage | A field's fill; a row under the pointer or selected; the picked item in a list; a neutral badge's fill; a count beside a tab | A panel, a card, a button's fill |
-| `hairline` | Hairline | The border of the chrome and the panels, the line under a panel header and under a tab row, a small button's border | A table cell, a field, the dialog |
-| `hairline-strong` | Strong hairline | The border of anything row- or field-shaped: table cells, inputs, checkboxes, the dialog, large buttons; a secondary button's border on hover | The chrome, a panel |
-| `chalk` | Chalk | Titles, values, button labels, table headers, money, links in data, the picked item | A label or a caption |
-| `chalk-muted` | Muted chalk | Table text; ghost button labels | A title or a value |
-| `chalk-subtle` | Subtle chalk | Labels, captions, the neutral badge, a tab's count, a side bar link not picked | Body copy a user must read to act |
-| `chalk-faint` | Faint chalk | Placeholders, inactive tabs, muted and disabled actions, a field's hint | Anything a user must read |
-| `go` | Go | The one primary action in a view or a dialog footer; the focus border of a field; the picked tab's underline; positive figures and the positive badge | Decoration, links, a second action in the same view |
-| `signal` | Signal | The full stop in the YBT mark; negative figures; errors; the text of a destructive action; the negative badge | A button's fill, decoration |
-| `caution` | Caution | Something that needs a look: the warning badge, a warning notice | An error, an action |
-| `daylight` | Daylight | A status further along than neutral and not yet done (a project in maintenance); the map's food premises pins; a line on a line map | An action, a link |
-| `etch` | Etch | A status not started (a project in scoping); the map's unlisted pins | Text a user must read |
-| `slate` | Slate | The map's dormant pins; the spinner's track | Text, a fill in the portal |
-| `platform` | Platform | The map's trading place pins | The portal |
-| `lilac`, `sky` | Lilac, Sky | The tax calculator's figure series (income tax, student loan) and their card icons, beside `go` and `caution`; lines on a line map | A status, an action, text in the portal |
-| `teal`, `peach`, `rose` | Teal, Peach, Rose | Lines on a line map, beside `sky`, `lilac` and `daylight`: a workflow map's roles, a journey map's journeys (13 Nov 2026) | A status, an action, text in the portal |
-| `map-paper`, `map-ink`, `map-grid` | Map | The map's own paper | The portal |
-| `tube-*` | Tube lines | The promo film's palette | The portal |
-| `google-*` | Google | The Google sign-in button's mark, as Google requires | Anything else |
+| `page` | `#eef1f4` | The canvas behind everything | A panel, a field |
+| `surface` | `#ffffff` | Panels, table bodies, the side bar, fields, a menu, the dialog | The page |
+| `raised` | `#f4f6f8` | A table's header and foot; a row under the pointer or picked; the picked item in a list | A panel, a button's fill |
+| `line` | `#d5dbe1` | The edge of a panel, the rule between rows, the rule under a tab row | A field |
+| `line-strong` | `#98a3af` | The edge of a field, a checkbox, a secondary button, a menu, the dialog | A panel |
+| `ink` | `#111b26` | Titles, values, button labels, table headers, money | A label or a caption |
+| `ink-muted` | `#364250` | Body copy, table text, ghost button labels | A title or a value |
+| `ink-subtle` | `#586472` | Labels, captions, a side bar link not picked, the neutral badge | Body copy a user must read to act |
+| `ink-faint` | `#6b7682` | Placeholders, disabled actions, a field's hint | Anything a user must read |
+| `action` | `#1a5fb4` | The one primary action; links in data; the picked tab's underline; the bar beside the picked side bar link | Decoration, a status |
+| `action-ink` | `#ffffff` | The label on `action` | Anything else |
+| `band` | `#10294a` | The top bar; the cell behind the YBT mark; the public pages' header | A panel, a button |
+| `band-raised` | `#1d3a5f` | Something on the band under the pointer | Off the band |
+| `band-ink` | `#ffffff` | The page's heading and the icons on the band | Off the band |
+| `band-muted` | `#b4c2d3` | Crumbs, the name beside the mark | Off the band |
+| `positive` | `#1b7a4e` | Done, live, paid, money in, a positive delta; the positive badge on `#dff1e7` | An action |
+| `caution` | `#7d5700` | Something that needs a look; the warning badge and notice on `#fbefcf` | An error, an action |
+| `negative` | `#b3261e` | Errors, overdue, money out, the destructive action's text; the negative badge on `#f9dfdc` | A button's fill, decoration |
+| `information` | `#1a5fb4` | A status further along than neutral and not yet done; the information badge on `#e0ebf8` | An action's fill |
+| `mark` | `#d6402f` | The full stop in the YBT mark on a light ground; the unread count | A status, an error |
+| `mark-on-band` | `#ff6b5e` | The full stop in the YBT mark on the band | Anything else |
+| `focus` | `#ffd43b` | The focus ring: `0 0 0 2px ink, 0 0 0 5px focus` round whatever holds the keyboard's focus | Decoration, a warning |
+| `scrim` | `#111b26` | Behind a dialog, a sheet or the phone drawer, at 60% | A fill |
+| `daylight`, `etch`, `slate`, `platform` | | The map's pins and the spinner's track, deepened to read on a light ground | Text in the portal |
+| `sky`, `lilac`, `teal`, `peach`, `rose` | | A line map's lines and the tax calculator's figure series, the same hues deepened to read on a light ground | A status, an action |
+| `map-paper`, `map-ink`, `map-grid` | | The map's own paper | The portal |
+| `tube-*` | | The promo film's palette | The portal |
+| `google-*` | | The Google sign-in button's mark, as Google requires | Anything else |
 
-**Line map colours.** A line map (`LineMap`, drawn for a workflow map or a journey map) colours its lines from six tokens only: `sky`, `lilac`, `teal`, `peach`, `rose` and `daylight`. `go`, `caution` and `signal` are a station's states (done in one of our products, a warning, a hand-over that goes wrong) and are never a line.
+**The old names still resolve, and no new code uses them.** `night`, `carriage`, `carriage-raised`, `hairline`, `hairline-strong`, `chalk`, `chalk-muted`, `chalk-subtle`, `chalk-faint`, `signal` and `go` are kept in the theme as other names for `page`, `surface`, `raised`, `line`, `line-strong`, `ink`, `ink-muted`, `ink-subtle`, `ink-faint`, `negative` and `positive`, so every page turned light in one change. A file that is touched moves to the new names; the frame (`src/lib/components/frame`) already has. `go` was both the action and the positive tone: it resolves to `positive`, and a primary action moves to `action`.
+
+**Line map colours.** A line map colours its lines from six tokens only: `sky`, `lilac`, `teal`, `peach`, `rose` and `daylight`. `positive`, `caution` and `negative` are a station's states and are never a line.
 
 ## Type
 
-Two families, both YBT's own: **Space Grotesk** (`font-display`) for titles, figures, buttons, tabs, badges and the mark; **Inter** (`font-sans`, the body default) for everything a user reads or types: body copy, table text, labels, inputs, side bar links. Weight ranks within a size: Regular (400), Medium (500), Semibold (600). Tailwind's own leadings are kept.
+**Libre Franklin** for every word (`font-sans`, the body default, and `font-display`, kept as a name for titles, buttons, tabs and badges). It is from the Franklin Gothic family of business forms, letterheads and newspapers. **IBM Plex Mono** (`font-figures`) for figures in tables and money in columns. Weight ranks within a size: Regular (400), Medium (500), Semibold (600), Bold (700).
 
-| Token / class | Size · weight · line | Role |
+| Class | Size · weight · line | Role |
 |---|---|---|
-| `font-display text-2xl font-semibold` | 24 · 600 · 32 | The dialog's title |
-| `font-display text-2xl font-medium` | 24 · 500 · 32 | A headline figure |
-| `font-display text-xl font-medium` | 20 · 500 · 28 | The page's heading in the top bar; a card's figure |
-| `font-display text-lg font-semibold` | 18 · 600 · 28 | A panel's or a section's title; a section title inside a dialog |
-| `text-base font-medium` | 16 · 500 · 24 | Field values; the organisation and project names in the pickers |
-| `text-sm font-medium` | 14 · 500 · 20 | Labels; side bar links |
-| `font-display text-sm font-medium` | 14 · 500 · 20 | Small button labels; tabs |
-| `font-display text-base font-medium` | 16 · 500 · 24 | Large button labels |
-| `text-sm font-semibold` | 14 · 600 · 20 | Table headers; the picked side bar link |
+| `font-display text-[1.625rem] font-bold` | 26 · 700 · 32 | A page's title |
+| `font-display text-2xl font-bold` | 24 · 700 · 32 | The dialog's title; a headline figure |
+| `font-display text-lg font-bold` | 18 · 700 · 28 | A panel's or a section's title |
+| `text-base font-medium` | 16 · 500 · 24 | Field values; the organisation's name in its picker |
+| `text-sm font-semibold` | 14 · 600 · 20 | Labels, button labels, tabs, table headers, the picked side bar link, the page's heading on the band |
+| `text-sm font-medium` | 14 · 500 · 20 | Side bar links |
 | `text-sm` | 14 · 400 · 20 | Body copy; table text |
-| `text-xs font-medium` | 12 · 500 · 16 | Captions, hints, errors under a field; badges (`font-display`) |
-| `font-display text-4xl`–`text-6xl` | 36–60 | The public pages' headlines only, never in the portal |
+| `font-figures text-sm` | 14 · 400 · 20 | Figures in a table |
+| `text-xs font-semibold` | 12 · 600 · 16 | Badges |
+| `text-xs font-medium` | 12 · 500 · 16 | Captions, hints, errors under a field |
+| `font-display text-4xl`–`text-6xl font-bold` | 36–60 · 700 | The public pages' headlines only, never in the portal |
 
 No `uppercase`, no `tracking-*`, no `text-[…]` size below `text-xs`.
 
@@ -71,17 +81,19 @@ Tailwind's 4px scale. The steps in use and what each is for:
 | Step | Use |
 |---|---|
 | `1` (4) | Between a label and its control; inside a badge vertically (`py-0.5` is 2) |
-| `2` (8) | Between buttons; a small button's vertical padding; a side bar row's vertical padding |
-| `3` (12) | A table header cell's vertical padding; a field's vertical padding; a tab's padding |
-| `4` (16) | A table cell's vertical padding; a small button's and a field's horizontal padding; the page gutter on a phone; a panel header's vertical padding; between fields side by side |
-| `6` (24) | A panel's padding and its header's horizontal padding; a table cell's horizontal padding from `md`; between panels; the side bar's padding |
-| `8` (32) | The dialog's padding; a large button's horizontal padding; the page gutter from `md`; between groups of fields |
+| `2` (8) | Between buttons; a side bar row's vertical padding |
+| `3` (12) | A table cell's vertical padding (a row stands 44 tall); a tab's padding; a field's horizontal padding |
+| `4` (16) | A button's and a table cell's horizontal padding; the page gutter on a phone; between fields side by side |
+| `6` (24) | A panel's padding; between panels; the page's top and bottom |
+| `8` (32) | The dialog's padding; the page gutter from `md`; between groups of fields |
+
+A field stands 40 tall and a button 36 (44 on a phone, a thumb's target). The top bar and the cell behind the mark stand 56.
 
 ## Radius · Elevation · Motion
 
-**Radius.** `rounded` (4px): buttons, fields, checkboxes, badges, a tab's count, the pickers' toggles, a side bar row's hover fill. `rounded-lg` (8px): the dialog, a dropdown menu. `rounded-full`: radios, a person's initials, the spinner, a progress dot. Nothing else is rounded.
+**Radius.** `rounded` (4px): buttons, fields, checkboxes, badges, a side bar row. `rounded-md` (6px): panels, the dialog. `rounded-lg` (8px): a dropdown menu. `rounded-full`: radios, a person's initials, the spinner, a dot. Nothing else is rounded.
 
-**Elevation.** `shadow-2xl` on the dialog and on the sheet, which are the only things that float. Nothing else carries a shadow; a dropdown menu is drawn with `hairline-strong` on `carriage`.
+**Elevation.** None. A menu, the dialog and the sheet are drawn with `line-strong` on `surface`; the dialog and the sheet sit over `scrim/60`.
 
 **Motion.** The tokens are in `src/lib/client/motion.ts`, every one easing out (`cubicOut`):
 
@@ -99,12 +111,11 @@ Tailwind's 4px scale. The steps in use and what each is for:
 
 What never animates: a figure changing, a colour flashing, anything bouncing or looping except the spinner.
 
-## Unmapped
+## Still to move
 
-- **The primary button's hover has no token.** YBT brightens it (`hover:brightness-110`); the Jewel portal has its own darker shade. Proposed: keep `hover:brightness-110`.
-- **The Jewel portals' blue for links and neutral status has no YBT colour.** Proposed: no new colour; links in data are `chalk` with an underline on hover, and neutral status is the neutral badge.
-- **The Jewel portals' tighter line heights** (14/16, 16/20) are not taken: they would move every line of every page. Tailwind's own leadings stay.
-- **Opacities of `chalk` used as text tones** (`text-chalk/40` to `text-chalk/90`, about 600 places) map to the four tones: `/80` and `/90` are `chalk-muted`, `/70` is `chalk-subtle`, `/60` and below are `chalk-faint`. The widgets move first; the pages follow in the refactor rounds.
-- **Tints** (`bg-go/10`, `bg-signal/10`, `bg-caution/10`) are kept as the badge's and the notice's fills: a tint of a tone, not a new colour.
-- **The top bar's translucency** (`night/80` with a backdrop blur) is kept as the Jewel portal has it, so the page shows faintly as it scrolls under.
-- **The public pages** (home, offer, case study) keep their large display type and their rounded marketing cards until a page of their own is designed; the rules above hold for everything a signed-in person sees.
+The story "YBT looks like a plain, professional business system" is built in five chunks. This sheet and the frame are the first. Until the others land, these stand as they were, drawn in the new colours through the old names:
+
+- **The shared widgets** (`Button`, `Badge`, `FormField`, `Modal`, `TabStrip`, `DashboardPanel`, `RecordsTable`, `StatTile`) and their sheets in `docs/design/widgets`: the primary button is still `go`, so it is green until it moves to `action`; no control shows the focus ring yet; tints are still opacities.
+- **The signed-in pages**: opacities of `chalk` as tones, corners larger than the brand's, capitalised labels and `signal` filled buttons.
+- **The public pages**: their header is not yet the band, and their accents are still `signal`.
+- **Emails and the favicon**: still the dark look.

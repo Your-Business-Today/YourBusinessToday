@@ -12,6 +12,6 @@
 		<Badge label={startHereLabel} tone="warning" hasDot />
 	{/if}
 	{#if step.count !== null}
-		<span class="font-display text-xs text-chalk-subtle tabular-nums">{step.count}</span>
+		<span class="font-display text-xs text-ink-subtle tabular-nums">{step.count}</span>
 	{/if}
 </span>

@@ -20,7 +20,7 @@
 	const holdsCurrentPage = $derived([...links, ...tools].some((link) => link.href === currentHref));
 	const hasTools = $derived(tools.length > 0);
 	const toolsHeading = 'Tools';
-	const toneClasses = $derived(holdsCurrentPage ? 'text-chalk' : 'text-chalk-subtle');
+	const toneClasses = $derived(holdsCurrentPage ? 'text-ink' : 'text-ink-subtle');
 </script>
 
 <div class="flex flex-col gap-1">
@@ -30,7 +30,7 @@
 		aria-controls={folderId}
 		onclick={() => (isOpen = !isOpen)}
 		class={`flex items-center justify-between gap-3 rounded px-3 py-3.5 text-left text-sm font-medium transition
-			hover:bg-carriage-raised hover:text-chalk md:py-2 ${toneClasses}`}
+			hover:bg-raised hover:text-ink md:py-2 ${toneClasses}`}
 	>
 		<span class="flex min-w-0 items-center gap-3">
 			<LineIcon kind={folder.icon} class="h-4 w-4 shrink-0" />
@@ -39,7 +39,7 @@
 		<ChevronIcon {isOpen} />
 	</button>
 	{#if isOpen}
-		<div id={folderId} class="ml-3 flex flex-col gap-1 border-l border-hairline pl-2" transition:slide={foldOpen}>
+		<div id={folderId} class="ml-3 flex flex-col gap-1 border-l border-line pl-2" transition:slide={foldOpen}>
 			{#each links as link (link.href)}
 				<FrameNavLink {link} isCurrent={link.href === currentHref} />
 			{/each}

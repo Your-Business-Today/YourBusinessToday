@@ -43,7 +43,7 @@
 {/snippet}
 
 <aside
-	class="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-hairline bg-carriage md:block
+	class="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-line bg-surface md:block
 		print:hidden"
 >
 	{@render sideBar()}

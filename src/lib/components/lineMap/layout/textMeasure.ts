@@ -2,8 +2,8 @@ export type TextFont = { family: string; size: number; weight: number; lineHeigh
 export type MeasureText = (text: string, font: TextFont) => number;
 
 export const LabelFonts = {
-	station: { family: 'Inter', size: 12, weight: 500, lineHeight: 15, baseline: 11, averageCharacterWidth: 0.51 },
-	line: { family: 'Space Grotesk', size: 14, weight: 600, lineHeight: 17, baseline: 13, averageCharacterWidth: 0.52 }
+	station: { family: 'Libre Franklin', size: 12, weight: 500, lineHeight: 15, baseline: 11, averageCharacterWidth: 0.53 },
+	line: { family: 'Libre Franklin', size: 14, weight: 600, lineHeight: 17, baseline: 13, averageCharacterWidth: 0.56 }
 } satisfies Record<string, TextFont>;
 
 export const estimatedTextWidth: MeasureText = (text, font) => text.length * font.size * font.averageCharacterWidth;
