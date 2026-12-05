@@ -5,11 +5,10 @@ import { outcomeRefusal } from './turnOutcome';
 import { recordTurnSpoken, snoozeItem } from './conversationWrites';
 import { runAction } from '$lib/server/mcp/runAction';
 import { turnDelegation } from './turnDelegation';
+import type { CompanyScope } from '$lib/server/owed/companyScope';
 import type { McpCaller } from '$lib/server/mcp/resolveMcpCaller';
 import type { McpToolAnswer } from '$lib/server/mcp/mcpContent';
 import type { TurnAnswer } from './turnAnswer';
-
-const everything = { projectId: null, isBugsOnly: false };
 
 const notOnAgenda =
 	'That item is not on this person’s list now: it is done, put off, or the key is wrong. Nothing was recorded. ' +
@@ -17,10 +16,11 @@ const notOnAgenda =
 
 /**
  * Records the answer through the action that owns it, then puts the item off until the day given,
- * or tomorrow, so the next turn moves on rather than raising it again while it is in hand.
+ * or tomorrow, so the next turn moves on rather than raising it again while it is in hand. The item
+ * is looked for on the agenda of the company the turn was raised in.
  */
-export async function recordTurnAnswer(caller: McpCaller, answer: TurnAnswer, now: Date): Promise<string> {
-	const { items } = await buildAgenda(caller, everything, now);
+export async function recordTurnAnswer(caller: McpCaller, answer: TurnAnswer, companyScope: CompanyScope, now: Date): Promise<string> {
+	const { items } = await buildAgenda(caller, { projectId: null, isBugsOnly: false, companyScope }, now);
 	const item = items.find((candidate) => candidate.key === answer.itemKey);
 	if (item === undefined) return notOnAgenda;
 	const refusal = outcomeRefusal(item.kind, answer.outcome);

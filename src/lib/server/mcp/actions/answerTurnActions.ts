@@ -36,9 +36,9 @@ export const answerTurnActions: McpAction[] = [
 			const now = new Date();
 			const answer = validateTurnAnswer(input, dayOf(now.getTime()));
 			if (typeof answer === 'string') return answer;
-			const focus = readTurnFocus(caller, input);
+			const focus = await readTurnFocus(caller, input);
 			if (typeof focus === 'string') return focus;
-			const recorded = await recordTurnAnswer(caller, answer, now);
+			const recorded = await recordTurnAnswer(caller, answer, focus.companyScope, now);
 			const next = await nextTurnText(caller, focus, new Date());
 			return `${recorded}\n\n${next}`;
 		}

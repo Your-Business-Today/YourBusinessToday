@@ -17,11 +17,12 @@ export const nextTurnActions: McpAction[] = [
 			'on, or carries on a conversation about their work. Record their answer with answer_turn, which ' +
 			'hands back the next turn. It is worked out fresh from the board, so the same board gives the same ' +
 			'item however the chat started. Put that one item to the person in a sentence or two, never the ' +
-			'whole list. projectId or bugsOnly narrow it when they ask to talk about one project or only bugs. ' +
+			'whole list. projectId or bugsOnly narrow it when they ask to talk about one project or only bugs; ' +
+			'organisationId keeps it to one company’s work. ' +
 			`whats_outstanding_for_me is for "${showEverythingRequest}".`,
 		inputSchema: objectSchema(turnFocusFields),
 		run: async (caller, input) => {
-			const focus = readTurnFocus(caller, input);
+			const focus = await readTurnFocus(caller, input);
 			if (typeof focus === 'string') return focus;
 			return nextTurnText(caller, focus, new Date());
 		}

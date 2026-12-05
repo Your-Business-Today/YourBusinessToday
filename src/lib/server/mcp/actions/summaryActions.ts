@@ -1,18 +1,13 @@
 import { oneItemAtATime, validateShowEverything, showEverythingField } from './showEverythingField';
-import { describeChaseList } from './describeChaseList';
-import { describeSummary } from './describeSummary';
-import { getChaseList } from './chaseList';
-import { getOwedTasks } from './owedTasks';
-import { getWhatCallerOwes } from '$lib/server/owed/callerOwes';
-import { withAskers } from './waitingQuestionsFor';
+import { companyScopeFields } from './companyScopeField';
+import { describeYbtSummary } from './describeYbtSummary';
 import { objectSchema, readOptionalText } from '../actionTypes';
 import { onlyWhatIAskedForField, isNarrowedToOwnAsks } from './chaseScopeField';
-import { summaryWalkthrough } from './summaryWalkthrough';
+import { readCompanyScope } from '../companyScopeAccess';
+import { readYbtSummary } from './ybtSummary';
+import { splitByCompany } from '$lib/server/owed/companyGroups';
 import { titleNameField } from './waitingActions';
 import type { McpAction } from '../actionTypes';
-
-const summaryHeading =
-	'# What needs you\nYour YBT summary: the information and setup waiting on you, and your to-dos.';
 
 export const summaryActions: McpAction[] = [
 	{
@@ -30,25 +25,24 @@ export const summaryActions: McpAction[] = [
 			'then their tasks and to-dos, then who to chase. Building is never listed: it is ' +
 			'Claude’s. It holds what list_waiting_on_me holds, by kind, bugs first. Who to chase is read ' +
 			'from the same calculation for everyone else on their projects, so it lists exactly what each ' +
-			'person’s own summary lists; onlyWhatIAskedFor narrows it to what they asked for.',
+			'person’s own summary lists; onlyWhatIAskedFor narrows it to what they asked for. Work across ' +
+			'several companies is shown company by company; organisationId narrows it to one.',
 		inputSchema: objectSchema({
 			name: titleNameField,
 			onlyWhatIAskedFor: onlyWhatIAskedForField,
-			showEverything: showEverythingField
+			showEverything: showEverythingField,
+			...companyScopeFields
 		}),
 		run: async (caller, input) => {
 			const isShowingEverything = validateShowEverything(input);
 			if (typeof isShowingEverything === 'string') return isShowingEverything;
-			if (!isShowingEverything) return oneItemAtATime(caller);
-			const owes = await getWhatCallerOwes(caller, readOptionalText(input, 'name'));
-			const [waiting, owed, chaseList] = await Promise.all([
-				withAskers(caller.supabase, owes.questions),
-				getOwedTasks(caller, owes),
-				getChaseList(caller, isNarrowedToOwnAsks(input))
-			]);
-			const summary = describeSummary({ waiting, todos: owes.todos, owed, viewerId: caller.accountId });
-			const chase = describeChaseList(chaseList, caller.accountId);
-			return [summaryWalkthrough, '', summaryHeading, '', ...summary, '', ...chase].join('\n');
+			const scope = await readCompanyScope(caller, input);
+			if (typeof scope === 'string') return scope;
+			if (!isShowingEverything) return oneItemAtATime(caller, scope);
+			const request = { titleName: readOptionalText(input, 'name'), scope, isOnlyAskedByViewer: isNarrowedToOwnAsks(input) };
+			const whole = await readYbtSummary(caller, request);
+			const groups = await splitByCompany(caller.supabase, scope);
+			return describeYbtSummary(whole, groups, scope, caller.accountId);
 		}
 	}
 ];
