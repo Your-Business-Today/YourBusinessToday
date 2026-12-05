@@ -3,6 +3,8 @@ import { pipelineStageLabels } from './pipelineStages';
 import { describeContext, describePeople } from './describeFirmPeople';
 import { formatBritishDate } from '../britishDate';
 import { describeLinkedFirms, describeRegarding, regardedNames } from '../prospectLinks/linkedFirm';
+import { describeFinancials } from '../prospectSummary/keyFinancials';
+import { describeSummary } from '../prospectSummary/prospectSummary';
 import { describeFindings } from '../prospectResearch/describeResearch';
 import { findingNumberOf } from './findingNumbers';
 import { paragraphsWithFindings } from '../approaches/paragraphFindings';
@@ -23,12 +25,12 @@ function countsLine(counts: PipelineCounts): string {
 	return describeCounts(counts, pipelineStageLabels);
 }
 
-/** One firm's card as a Claude reads it: its stage, the five findings with their pages, and the email with the finding behind each paragraph. */
+/** One firm's card as a Claude reads it: its stage, its key financials and summary, the five findings with their pages, and the email with the finding behind each paragraph. */
 export function describeFirmCardText(card: Omit<FirmCard, 'route'>): string {
 	const kept = card.research.flatMap(({ kept: finding }) => (finding === null ? [] : [finding])) as ProspectFinding[];
 	const stage = `${card.name} (${card.companyNumber}) is at ${pipelineStageLabels[card.stage]}: ${card.line}`;
 	const staleness = card.hasContextSinceEmail ? ['Something was added after this email was written, so it may not use it.', ''] : [];
-	const about = [describeFindings(card.name, kept), describePeople(card.people), describeLinkedFirms(card.linked), describeContext(card.context)].join('\n\n');
+	const about = [describeFinancials(card.financials), describeSummary(card.summary), describeFindings(card.name, kept), describePeople(card.people), describeLinkedFirms(card.linked), describeContext(card.context)].join('\n\n');
 	return [stage, '', about, '', ...staleness, describeEmail(card), ...describeHistory(card)].join('\n');
 }
 

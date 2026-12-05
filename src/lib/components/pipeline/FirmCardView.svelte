@@ -5,6 +5,7 @@
 	import CardHistory from './CardHistory.svelte';
 	import CardLinks from './CardLinks.svelte';
 	import CardPeople from './CardPeople.svelte';
+	import CardSummary from './CardSummary.svelte';
 	import ReplyForm from './ReplyForm.svelte';
 	import ResearchTools from './ResearchTools.svelte';
 	import { regardedNames } from '$lib/data/prospectLinks/linkedFirm';
@@ -27,6 +28,9 @@
 	{#if card.hasContextSinceEmail}
 		<p class="px-6 pt-1 text-xs text-caution">Something was added after this email was written, so it may not use it.</p>
 	{/if}
+	<div class="mt-3 border-y border-hairline">
+		<CardSummary {card} />
+	</div>
 	<div class="grid grid-cols-1 divide-y divide-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
 		<CardFindings {card} />
 		<CardEmail approach={card.approach} companyNumber={card.companyNumber} regarding={regarding} />
