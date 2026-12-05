@@ -35,7 +35,7 @@ describe('what a bank line match refuses, and the races', () => {
 	it('refuses money moving the wrong way for the kind, or not one kind, posting nothing', async () => {
 		expect(await match(lineIds.adobe, { invoicePayment: { invoiceId } })).toBe('Nothing was posted. The line is money out (-£84.99); invoicePayment matches money in only.');
 		expect(await match(lineIds.james, { cost: { expenseAccountId: softwareId } })).toBe('Nothing was posted. The line is money in (£500.00); cost matches money out only.');
-		expect(await match(lineIds.james, {})).toContain('Give exactly one of invoicePayment, cost, account, existingJournal');
+		expect(await match(lineIds.james, {})).toContain('Give exactly one of invoicePayment, invoicePayments, cost, account, existingJournal');
 		expect(await match(lineIds.james, { ...loan, cost: {} })).toContain('2 were given.');
 		expect(await match(lineIds.james, { account: 'loan' })).toBe('Nothing was posted. account is an object holding what the line was; "loan" was given.');
 		expect(await match('line-1', loan)).toContain('The bank line must be an id');
