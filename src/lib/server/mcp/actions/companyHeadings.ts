@@ -17,8 +17,10 @@ export function companySpanLine(companyCount: number): string {
 	return `Your work spans ${companyCount} companies, so it is shown company by company. Give ${companyFieldName} to see one company alone.`;
 }
 
-/** The to-dos that belong to no company yet, under a heading of their own. */
+export const noCompanyTodoHeading = 'To-dos with no company';
+
+/** The to-dos on no company's project and carrying no company themselves, under a heading of their own. */
 export function noCompanyTodoSection<Todo>(todos: Todo[], line: (todo: Todo) => string): string[] {
 	if (todos.length === 0) return [];
-	return [`# To-dos on no company’s project (${todos.length})`, ...todos.map(line), ''];
+	return [`# ${noCompanyTodoHeading} (${todos.length})`, ...todos.map(line), ''];
 }

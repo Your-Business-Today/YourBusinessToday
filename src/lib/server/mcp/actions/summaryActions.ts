@@ -5,7 +5,7 @@ import { objectSchema, readOptionalText } from '../actionTypes';
 import { onlyWhatIAskedForField, isNarrowedToOwnAsks } from './chaseScopeField';
 import { readCompanyScope } from '../companyScopeAccess';
 import { readYbtSummary } from './ybtSummary';
-import { splitByCompany } from '$lib/server/owed/companyGroups';
+import { companiesOfTodos, splitByCompany } from '$lib/server/owed/companyGroups';
 import { titleNameField } from './waitingActions';
 import type { McpAction } from '../actionTypes';
 
@@ -41,7 +41,7 @@ export const summaryActions: McpAction[] = [
 			if (!isShowingEverything) return oneItemAtATime(caller, scope);
 			const request = { titleName: readOptionalText(input, 'name'), scope, isOnlyAskedByViewer: isNarrowedToOwnAsks(input) };
 			const whole = await readYbtSummary(caller, request);
-			const groups = await splitByCompany(caller.supabase, scope);
+			const groups = await splitByCompany(caller.supabase, scope, companiesOfTodos(whole.todos));
 			return describeYbtSummary(whole, groups, scope, caller.accountId);
 		}
 	}

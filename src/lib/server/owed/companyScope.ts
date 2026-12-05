@@ -9,15 +9,29 @@ export type CompanyScope = { projectIds: string[]; organisation: ScopedOrganisat
 
 type OnAProject = { projectId: string | null };
 
+/** Where a to-do belongs: its project, or, on no project, the company it carries itself. */
+export type TodoCompanyPlace = OnAProject & { organisationId: string | null };
+
 /** Whether something sits on one of the projects the list reads over. */
 export function isOnScopeProjects(record: OnAProject, scope: CompanyScope): boolean {
 	return scope.projectIds.includes(record.projectId ?? '');
 }
 
-/** A to-do follows its project's organisation; one on no project shows only when no organisation narrows the list. */
-export function isTodoInScope(todo: OnAProject, scope: CompanyScope): boolean {
+/**
+ * Whether a to-do is the scope's company's: one on a project when the project is one of the scope's,
+ * one on no project when the company it carries is the scope's. One on neither is no company's.
+ */
+export function isTodoOfScopeCompany(todo: TodoCompanyPlace, scope: CompanyScope): boolean {
+	if (todo.projectId !== null) return isOnScopeProjects(todo, scope);
+	const { organisation } = scope;
+	const companyId = organisation?.id ?? null;
+	return companyId !== null && todo.organisationId === companyId;
+}
+
+/** A to-do shows in every list no organisation narrows, and in a narrowed one only when it is that company's. */
+export function isTodoInScope(todo: TodoCompanyPlace, scope: CompanyScope): boolean {
 	if (scope.organisation === null) return true;
-	return isOnScopeProjects(todo, scope);
+	return isTodoOfScopeCompany(todo, scope);
 }
 
 /** Whether a project's work belongs in the list: every project's does when no organisation narrows it. */

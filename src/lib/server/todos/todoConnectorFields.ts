@@ -1,5 +1,6 @@
 import { textField, proseField } from '$lib/server/mcp/actionTypes';
 import { todoLimits, todoStatusOrder } from '$lib/data/todo';
+import { companyFieldName } from '$lib/server/mcp/companyScopeAccess';
 
 export const todoIdField = textField('The to-do, as list_my_todos gives it');
 
@@ -20,5 +21,15 @@ export const todoPlaceFields = {
 			'taskId it goes on their own list, for anyone you share a project or an organisation ' +
 			'with. Leave it out for the person you are with. Say "nobody" for one anyone on the ' +
 			'task’s project may take; that needs taskId'
+	)
+};
+
+/** The company a to-do on no project belongs to, as add_todo and update_todo take it. */
+export const todoCompanyFields = {
+	[companyFieldName]: textField(
+		'The company a to-do on no project belongs to: its organisation id, as list_organisations gives ' +
+			'it, one its owner is on. Give it when the job is one company’s, so it shows only in that ' +
+			'company’s lists. Never with a task or a to-do on a project: its project’s company is its own. ' +
+			'Empty for no company'
 	)
 };
