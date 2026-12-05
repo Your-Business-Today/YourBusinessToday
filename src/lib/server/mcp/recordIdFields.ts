@@ -7,7 +7,9 @@ export type NestedRecord = { name: string; schema: Record<string, unknown>; isLi
 const recordIdFieldName = /Ids?$/;
 const buildModelName = 'modelId';
 const gmailIdFields = ['messageId', 'threadId'];
-const idFieldsThatNameNoRecord = new Set([buildModelName, ...gmailIdFields]);
+const companiesHouseOfficerId = 'officerId';
+const stripeEventId = 'stripeEventId';
+const idFieldsThatNameNoRecord = new Set([buildModelName, ...gmailIdFields, companiesHouseOfficerId, stripeEventId]);
 const objectType = 'object';
 const listType = 'array';
 
