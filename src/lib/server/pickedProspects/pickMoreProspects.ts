@@ -6,12 +6,12 @@ import { isCompaniesHouseConfigured } from '$lib/server/companiesHouse/companies
 import { mostPickedListed, readPickedProspects } from './readPickedProspects';
 import { pickedListings } from '$lib/data/pickedProspects/pickedListing';
 import { prospectPickingSource } from '$lib/server/watch/prospectPickingSource';
-import { readOldestUnfinishedScreen } from '$lib/server/cashScreens/cashScreenWriter';
+import { screenToCarryOn } from '$lib/server/coverage/screenToCarryOn';
 import { runWatchSource } from '$lib/server/watch/runWatchSource';
 import type { PickMoreReport, ScreenReadForPicking } from '$lib/data/pickedProspects/pickMoreAnswer';
 
 /**
- * Picks more firms now rather than waiting for the morning: reads more of the cash screen waiting longest, so more accounts
+ * Picks more firms now rather than waiting for the morning: reads more of the screen whose turn it is in the covering order, so more accounts
  * are kept, then runs the morning's own picker from where it last stopped. A firm picked before is never picked again.
  */
 export async function pickMoreProspects(supabase: SupabaseClient, stopReadingAt: number): Promise<PickMoreReport> {
@@ -24,10 +24,10 @@ export async function pickMoreProspects(supabase: SupabaseClient, stopReadingAt:
 	return { screenRead, newlyPickedCount, newlyPicked, isCompaniesHouseConfigured: isCompaniesHouseConfigured() };
 }
 
-/** One turn at the screen waiting longest, or null when none waits or Companies House cannot be read. */
+/** One turn at the screen whose turn it is, or null when all the ground is covered or Companies House cannot be read. */
 async function readMoreOfWaitingScreen(supabase: SupabaseClient, stopReadingAt: number): Promise<ScreenReadForPicking | null> {
 	if (!isCompaniesHouseConfigured()) return null;
-	const screen = await readOldestUnfinishedScreen(supabase);
+	const screen = await screenToCarryOn(supabase);
 	if (screen === null) return null;
 	const territory = await getPatch(supabase, screen.patchId);
 	const turn = await carryOnCashScreen(supabase, screen, stopReadingAt);

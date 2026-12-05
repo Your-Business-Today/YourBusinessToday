@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CoverAskForm from './CoverAskForm.svelte';
 	import CoverageAreaCell from './CoverageAreaCell.svelte';
 	import RecordsCell from '$lib/components/workspace/RecordsCell.svelte';
 	import RecordsTable from '$lib/components/workspace/RecordsTable.svelte';
@@ -17,7 +18,8 @@
 		{ key: 'companies', label: 'Companies', isFigure: true },
 		{ key: 'accountsRead', label: 'Accounts read', isFigure: true },
 		{ key: 'picked', label: 'Picked', isFigure: true },
-		{ key: 'lastCovered', label: 'Last covered' }
+		{ key: 'lastCovered', label: 'Last covered' },
+		{ key: 'ask', label: '' }
 	];
 
 	const inBritishFigures = (count: number) => count.toLocaleString('en-GB');
@@ -32,5 +34,10 @@
 		<RecordsCell kind="figure" label="Accounts read">{accountsReadPercent(row)}%</RecordsCell>
 		<RecordsCell kind="figure" label="Picked">{inBritishFigures(row.pickedCount)}</RecordsCell>
 		<RecordsCell kind="status" label="Last covered">{row.lastCovered}</RecordsCell>
+		<RecordsCell kind="actions">
+			{#if row.ask !== null}
+				<CoverAskForm ask={row.ask} />
+			{/if}
+		</RecordsCell>
 	{/snippet}
 </RecordsTable>

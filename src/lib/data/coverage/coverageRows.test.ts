@@ -6,8 +6,8 @@ const kingston: TerritoryGround = {
 	id: 'kingston-id',
 	name: 'Kingston',
 	districts: [
-		{ outcode: 'KT10', coverStartedAt: null, coveredAt: null },
-		{ outcode: 'KT2', coverStartedAt: '2026-12-03T11:37:12Z', coveredAt: null }
+		{ outcode: 'KT10', coverStartedAt: null, coveredAt: null, coverAskedAt: null },
+		{ outcode: 'KT2', coverStartedAt: '2026-12-03T11:37:12Z', coveredAt: null, coverAskedAt: null }
 	]
 };
 
