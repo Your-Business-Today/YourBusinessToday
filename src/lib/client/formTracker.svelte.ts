@@ -2,6 +2,7 @@ import type { ActionResult, SubmitFunction } from '@sveltejs/kit';
 import { actionResultTypes } from './actionResultTypes';
 
 type FormUpdate = (options?: { reset?: boolean }) => Promise<void>;
+type SuccessStep = () => unknown;
 type SubmitOptions = { shouldKeepFields?: boolean };
 
 const fallbackErrorMessage = 'Something went wrong — please try again.';
@@ -23,10 +24,11 @@ export class FormTracker {
 
 	/**
 	 * Build the use:enhance submit function. onSuccess runs as soon as the save is
-	 * confirmed; shouldKeepFields leaves what was typed in place after the response,
-	 * for forms whose failure the user should be able to retry without retyping.
+	 * confirmed, and is awaited when it navigates; shouldKeepFields leaves what was
+	 * typed in place after the response, for forms whose failure the user should be
+	 * able to retry without retyping.
 	 */
-	submit(onSuccess?: () => void, options: SubmitOptions = {}): SubmitFunction {
+	submit(onSuccess?: SuccessStep, options: SubmitOptions = {}): SubmitFunction {
 		return ({ cancel }) => {
 			if (this.isSaving) {
 				cancel();
@@ -48,16 +50,18 @@ export class FormTracker {
 	 * onSuccess (usually "close the modal") runs BEFORE update(): update() resets the
 	 * form fields and then awaits a data refetch, so running it first flashed a
 	 * blanked-out form inside the still-open modal before the modal finally closed.
+	 * A step that navigates is awaited first: a refresh started while it is in flight
+	 * overtakes it, and SvelteKit then leaves the page showing it is still loading.
 	 */
 	private async settle(
 		result: ActionResult,
 		update: FormUpdate,
-		onSuccess: (() => void) | undefined,
+		onSuccess: SuccessStep | undefined,
 		options: SubmitOptions
 	): Promise<void> {
 		const succeeded =
 			result.type !== actionResultTypes.failure && result.type !== actionResultTypes.error;
-		if (succeeded) onSuccess?.();
+		if (succeeded) await onSuccess?.();
 		await update({ reset: options.shouldKeepFields !== true });
 		this.errorMessage = errorMessageFor(result);
 		this.failureData = failureDataOf(result);
