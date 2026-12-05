@@ -27,7 +27,7 @@ export const pipelineSendingActions: McpAction[] = [
 		area: 'clients',
 		audience: 'staff',
 		isWrite: true,
-		summary: sendsEmailFrom(emailSenders.approachesFromTheMeetingHost, 'sends every email at Ready to send on the Pipeline, as its Send all does, up to the daily limit'),
+		summary: sendsEmailFrom(emailSenders.approachesFromTheMeetingHost, 'sends every email at Ready to send on the Pipeline, as its Send all does, up to today\'s limit while the sending address warms up; the rest stay ready for another day'),
 		guidance: onlyWhenAsked,
 		inputSchema: objectSchema({}),
 		run: async (caller) => describeSending(await sendAllReady(caller.supabase, caller.accountId))

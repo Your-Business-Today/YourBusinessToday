@@ -1,6 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import { describeSending } from '$lib/data/approaches/describeSending';
 import { describeSkip } from '$lib/data/pipeline/describeSkip';
+import { isSendingLimitChoice, sendingLimitChoices } from '$lib/data/approaches/sendingWarmUp';
 import { getProfileFlags } from '$lib/server/auth/getProfileFlags';
 import { requireStaff } from '$lib/server/auth/requireStaff';
 import { sendAllReady, sendFirmApproach } from './sendReadyApproaches';
@@ -12,6 +13,7 @@ import type { RequestEvent } from '@sveltejs/kit';
 const badRequest = 400;
 const forbidden = 403;
 const onlyAdministrators = 'Only an administrator turns automatic sending on or off.';
+const unknownLimitChoice = 'Send all keeps to today\'s limit or goes over it on purpose; it was asked for neither, so nothing was sent.';
 const switchedOn = 'on';
 
 type FormEvent = Pick<RequestEvent, 'locals' | 'request'>;
@@ -28,9 +30,11 @@ export const approachFormActions = {
 		if (typeof outcome === 'string') return fail(badRequest, { message: outcome });
 		return { message: describeSending(outcome) };
 	},
-	sendAll: async ({ locals }: FormEvent) => {
+	sendAll: async ({ locals, request }: FormEvent) => {
 		const sender = await requireStaff(locals);
-		return { message: describeSending(await sendAllReady(locals.supabase, sender.id)) };
+		const limitChoice = (await readField(request, 'limit')) || sendingLimitChoices.safe;
+		if (!isSendingLimitChoice(limitChoice)) return fail(badRequest, { message: unknownLimitChoice });
+		return { message: describeSending(await sendAllReady(locals.supabase, sender.id, limitChoice)) };
 	},
 	skip: async ({ locals, request }: FormEvent) => {
 		await requireStaff(locals);
