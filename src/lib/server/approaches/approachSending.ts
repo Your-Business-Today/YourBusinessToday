@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachTables, parseSendingRow } from './approachRecord';
 import type { ApproachSending } from '$lib/data/approaches/approach';
 
-/** Whether the daily run sends the open batch without review, and who last moved the switch. */
+/** Whether the hourly sending takes every email ready, not only those a person lined up, and who last moved the switch. */
 export async function readApproachSending(supabase: SupabaseClient): Promise<ApproachSending> {
 	const { data, error } = await supabase.from(approachTables.sending).select('is_automatic, switched_by, switched_at').maybeSingle();
 	if (error) throw error;

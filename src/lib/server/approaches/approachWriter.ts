@@ -14,24 +14,31 @@ export async function insertApproach(supabase: SupabaseClient, batchId: string, 
 		subject: draft.subject,
 		body: draft.body,
 		paragraph_findings: draft.paragraphFindings,
+		covered_company_numbers: draft.coveredCompanyNumbers,
 		drafted_by: draftedBy
 	};
 	const { error } = await supabase.from(approachTables.approaches).insert(row);
 	if (error) throw error;
 }
 
-/** The emails waiting to go: drafted, or failed on an earlier try, and written from the firm's research; the oldest first. */
-export async function readSendableDrafts(supabase: SupabaseClient, companyNumber: string | null): Promise<ProspectApproach[]> {
+/** The emails waiting to go, to the firms named or to any: drafted, or failed on an earlier try, and written from the firm's research; in ranked order, the ones nobody has placed after them, the oldest first. */
+export async function readSendableDrafts(supabase: SupabaseClient, companyNumbers: string[] | null): Promise<ProspectApproach[]> {
 	const waiting = supabase.from(approachTables.approaches).select(approachColumns).in('state', waitingToGo).not('paragraph_findings', 'is', null);
-	const query = companyNumber === null ? waiting : waiting.eq('company_number', companyNumber);
-	const { data, error } = await query.order('drafted_at');
+	const query = companyNumbers === null ? waiting : waiting.in('company_number', companyNumbers);
+	const { data, error } = await query.order('ready_rank', { nullsFirst: false }).order('drafted_at');
 	if (error) throw error;
 	return data.map(parseApproachRow);
 }
 
 /** Takes out every email to the firm that has not gone, and answers how many. */
 export async function takeOutFirmDrafts(supabase: SupabaseClient, companyNumber: string): Promise<number> {
-	const query = supabase.from(approachTables.approaches).update({ state: approachStates.removed }).eq('company_number', companyNumber);
+	return takeOutDraftsTo(supabase, [companyNumber]);
+}
+
+/** Takes out every email to any of the firms named that has not gone, and answers how many. */
+export async function takeOutDraftsTo(supabase: SupabaseClient, companyNumbers: string[]): Promise<number> {
+	if (companyNumbers.length === 0) return 0;
+	const query = supabase.from(approachTables.approaches).update({ state: approachStates.removed }).in('company_number', companyNumbers);
 	const { data, error } = await query.in('state', waitingToGo).select('id');
 	if (error) throw error;
 	return data.length;
@@ -51,4 +58,12 @@ export async function countSentSince(supabase: SupabaseClient, since: string): P
 	const { count, error } = await query.eq('state', approachStates.sent).gte('sent_at', since);
 	if (error) throw error;
 	return count ?? 0;
+}
+
+/** When the first approach email of all went, which the sending address's warm-up counts from; null before any has. */
+export async function readFirstSentAt(supabase: SupabaseClient): Promise<string | null> {
+	const query = supabase.from(approachTables.approaches).select('sent_at').eq('state', approachStates.sent).not('sent_at', 'is', null);
+	const { data, error } = await query.order('sent_at').limit(1).maybeSingle();
+	if (error) throw error;
+	return (data?.sent_at as string | undefined) ?? null;
 }

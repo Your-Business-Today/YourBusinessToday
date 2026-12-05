@@ -20,7 +20,8 @@ const approach: ProspectApproach = {
 	optOutToken: token,
 	redraftAskedAt: null,
 	redraftNote: null,
-	paragraphFindings: null
+	paragraphFindings: null,
+	coveredCompanyNumbers: []
 };
 
 describe('an approach email as it leaves', () => {
@@ -31,10 +32,17 @@ describe('an approach email as it leaves', () => {
 		expect(email.from).toBe('Nigel Reilly at Your Business Today <hello@yourbusiness.today>');
 	});
 
-	it('keeps the drafted paragraphs, escaped, and carries a stop link of its own', () => {
-		expect(email.html).toContain('<p style="margin:0 0 14px;font-size:15px;line-height:1.6;">Hello Brightwell,</p>');
-		expect(email.html).toContain('quoting &lt;off&gt; your team');
-		expect(email.html).toContain(`https://yourbusiness.today/approach/stop/${token}`);
-		expect(email.headers).toEqual({ 'List-Unsubscribe': `<https://yourbusiness.today/approach/stop/${token}>` });
+	it('goes as plain text alone, with the drafted paragraphs as written and nothing hidden', () => {
+		expect(email.html).toBeUndefined();
+		expect(email.text).toContain('Hello Brightwell,\n\nWe take quoting <off> your team.');
+	});
+
+	it('says who we are and carries a stop line and one-click unsubscribe of its own', () => {
+		expect(email.text).toContain('Your Business Today');
+		expect(email.text).toContain(`Stop emails from us here and we will not write again: https://yourbusiness.today/approach/stop/${token}`);
+		expect(email.headers).toEqual({
+			'List-Unsubscribe': `<https://yourbusiness.today/approach/stop/${token}/one-click>`,
+			'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click'
+		});
 	});
 });

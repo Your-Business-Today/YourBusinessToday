@@ -6,13 +6,17 @@ import { pickedProspectActions } from './pickedProspectActions';
 import { pickMoreProspectsAction } from './pickMoreProspectsAction';
 import { approachActions } from './approachActions';
 import { prospectResearchActions } from './prospectResearchActions';
+import { prospectSummaryActions } from './prospectSummaryActions';
+import { approachDiscussionActions } from './approachDiscussionActions';
+import { approachRankingActions } from './approachRankingActions';
 import { pipelineActions } from './pipelineActions';
 import { pipelinePromptActions } from './pipelinePromptActions';
 import { pipelineSendingActions } from './pipelineSendingActions';
 import { prospectContextActions } from './prospectContextActions';
 import { approachRedraftActions } from './approachRedraftActions';
+import { prospectLinkActions } from './prospectLinkActions';
 import { approachReplyActions } from './approachReplyActions';
 import type { McpAction } from '../actionTypes';
 
 /** What staff read about any company before an approach: its cash from the accounts, who is behind it, a whole territory screened for cash, and the firms YBT picked by itself. */
-export const companyReadingActions: McpAction[] = [...accountsReadingActions, ...companyConnectionActions, ...cashScreenActions, ...cashScreenReadingActions, ...pickedProspectActions, ...prospectResearchActions, ...pipelineActions, ...pipelinePromptActions, ...pipelineSendingActions, ...prospectContextActions, pickMoreProspectsAction, ...approachActions, ...approachRedraftActions, ...approachReplyActions];
+export const companyReadingActions: McpAction[] = [...accountsReadingActions, ...companyConnectionActions, ...cashScreenActions, ...cashScreenReadingActions, ...pickedProspectActions, ...prospectResearchActions, ...prospectSummaryActions, ...approachRankingActions, ...approachDiscussionActions, ...pipelineActions, ...pipelinePromptActions, ...pipelineSendingActions, ...prospectContextActions, pickMoreProspectsAction, ...approachActions, ...approachRedraftActions, ...approachReplyActions, ...prospectLinkActions];

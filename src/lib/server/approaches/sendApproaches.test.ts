@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { approachStates, approachesPerDay } from '$lib/data/approaches/approachRules';
+import { approachStates } from '$lib/data/approaches/approachRules';
+import { sendingLimitChoices } from '$lib/data/approaches/sendingWarmUp';
 import type { ProspectApproach } from '$lib/data/approaches/approach';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -14,14 +15,14 @@ const fake = vi.hoisted(() => ({
 	credited: [] as string[]
 }));
 
-vi.mock('./approachWriter', () => ({
-	countSentSince: async () => fake.sentToday,
-	markApproach: async (_supabase: unknown, id: string, state: string) => fake.marked.push([id, state])
-}));
+const todaysLimit = 10;
+
+vi.mock('./readTodaysSending', () => ({ readTodaysSending: async () => ({ limit: todaysLimit, warmUpWeek: 1, sentToday: fake.sentToday }) }));
+vi.mock('./approachWriter', () => ({ markApproach: async (_supabase: unknown, id: string, state: string) => fake.marked.push([id, state]) }));
+vi.mock('$lib/server/prospectLinks/readLinkGroups', () => ({ readLinkGroups: async () => new Map() }));
 vi.mock('$lib/server/register/registerWriter', () => ({ readSuppressedCompanies: async () => fake.suppressed }));
-vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({
-	readRegisterCompaniesByNumber: async (_supabase: unknown, numbers: string[]) => new Map(numbers.map((number) => [number, { companyNumber: number }]))
-}));
+const asCompanies = (numbers: string[]) => new Map(numbers.map((number) => [number, { companyNumber: number }]));
+vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({ readRegisterCompaniesByNumber: async (_supabase: unknown, numbers: string[]) => asCompanies(numbers) }));
 vi.mock('$lib/server/email/sendTransactionalEmail', () => ({
 	sendTransactionalEmail: async (email: { to: string }) => {
 		fake.emailed.push(email.to);
@@ -41,7 +42,7 @@ const supabase = {} as SupabaseClient;
 
 function draftFor(companyNumber: string): ProspectApproach {
 	const draft = { companyNumber, toEmail: `office@firm-${companyNumber}.co.uk`, subject: 'A thought', body: 'Hello.' };
-	return { ...draft, id: `approach-${companyNumber}`, batchId: 'batch-1', firmName: '', state: approachStates.drafted, draftedAt: '', draftedBy: null, sentAt: null, optedOutAt: null, optOutToken: 'token', redraftAskedAt: null, redraftNote: null, paragraphFindings: ['none', 'what_they_do'] };
+	return { ...draft, id: `approach-${companyNumber}`, batchId: 'batch-1', firmName: '', state: approachStates.drafted, draftedAt: '', draftedBy: null, sentAt: null, optedOutAt: null, optOutToken: 'token', redraftAskedAt: null, redraftNote: null, paragraphFindings: ['none', 'what_they_do'], coveredCompanyNumbers: [] };
 }
 
 beforeEach(() => {
@@ -70,11 +71,17 @@ describe('sending the approaches ready on the Pipeline', () => {
 		expect(sending.withheld).toBe(1);
 	});
 
-	it('stops at the daily cap and leaves the rest ready for another day', async () => {
-		fake.sentToday = approachesPerDay - 1;
+	it('stops at today\'s limit and leaves the rest ready for another day', async () => {
+		fake.sentToday = todaysLimit - 1;
 		const sending = await sendApproaches(supabase, fake.drafts, 'james');
 		expect(sending).toMatchObject({ sent: 1, leftForLater: 2 });
 		expect(fake.emailed).toHaveLength(1);
+	});
+
+	it('sends every one ready when a person chose to go over today\'s limit', async () => {
+		fake.sentToday = todaysLimit;
+		const sending = await sendApproaches(supabase, fake.drafts, 'james', sendingLimitChoices.overridden);
+		expect(sending).toMatchObject({ sent: 3, leftForLater: 0 });
 	});
 
 	it('leaves every draft as it is when email is not configured', async () => {

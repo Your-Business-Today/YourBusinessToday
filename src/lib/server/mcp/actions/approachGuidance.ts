@@ -13,14 +13,22 @@ const whenItRuns =
 	'sign-off); at least two different findings must be used. Where the warmest way in names someone, ' +
 	'say so.';
 
+const linkedFirms =
+	'Where read_prospect_research names linked companies, they are the same business under more than one company: ' +
+	'write one email regarding them all, never one each. Read the research of each, name each company in the ' +
+	'opening paragraph and the subject as its own pages do, and word the case for the business as a whole. Draft ' +
+	'it once, for one of them: the others are then covered and are not drafted for.';
+
 const shapeOfTheEmail =
 	'The email runs in this order. Greet the person its pages name as running it, by first name, or the firm when ' +
 	`they name nobody. Open with one paragraph: who ${senderFirstName} is, the message, and that he would love this firm ` +
 	'to be the next. Show you have looked in the same paragraph: two or three specific things from the findings, and ' +
 	'the work we expect sits behind them, said as a guess and never as who does it. Then the three parts of the case, ' +
 	'one paragraph each, in this order: the race, the savings, the growth. Each is three to five short sentences of ' +
-	'plain prose worded for this firm and its trade, never left general. Never open a paragraph with a heading or a ' +
-	'one-word label such as "Efficiency." or "The savings:": the first sentence says the point itself. Close keen to ' +
+	'plain prose worded for this firm and its trade, never left general. Each opens with a strong sentence that ' +
+	'carries its idea on its own, such as "An AI-first business costs less to run." Never open one with a heading or ' +
+	'a one-word label such as "Efficiency." or "The savings:", nor with a filler that only leads in, such as "Then ' +
+	'there are the savings." or "That is where the growth comes from." Close keen to ' +
 	'start, in one paragraph: we start from how the firm really runs and build its own software on top of that, then ' +
 	'one ask, a short visit or call to be shown how one piece of their work travels from start to finish, after ' +
 	`which ${senderFirstName} comes back with what we would automate first. Sign it "${sender}" and "Your Business ` +
@@ -30,17 +38,17 @@ const shapeOfTheEmail =
 
 const approvedPattern =
 	'This one, to a wedding and events venue that is also a masonic centre, is the pattern. Take its shape and its ' +
-	`voice, never its sentences: "Hi Faye,\n\nI'm ${senderFirstName} from Your Business Today. We are just down the road in ` +
-	'Sutton. We turn businesses into AI-first companies. I would love Glenmore House to be the next one. From your ' +
+	`voice, never its sentences: "Hi Faye,\n\nI'm ${senderFirstName} from Your Business Today. We are based in south ` +
+	'London. We turn businesses into AI-first companies. I would love Glenmore House to be the next one. From your ' +
 	'website you have a lot going on. Weddings and conferences in the Elizabethan Suite. The Sunday carvery. Lodges ' +
 	'using the temples. My guess is most of it starts as an enquiry that someone checks, prices and chases.\n\n' +
 	'Every business is now in a race to become AI-first. Over time the ones that get there lead their industry. ' +
 	'Whoever does it first tends to win, because the gains of AI compound. They can also price below everyone else. ' +
-	'I would like that to be Glenmore House among the venues around Sutton.\n\nThen there are the savings. Once ' +
+	'I would like that to be Glenmore House among the venues around Surbiton.\n\nAn AI-first business costs less to run. Once ' +
 	'everything runs through one harness, the enquiries, the diary and the quotes stop being held together by hand. ' +
 	'Often some of the software you pay for can go. The two businesses we already run this way save more than they ' +
 	'spend with us, before staff costs are counted. On staff, the cost comes down to the people needed to keep a ' +
-	'human in the loop.\n\nThat is where the growth comes from. The people you have now are freed from the typing ' +
+	'human in the loop.\n\nThe real prize is growth. The people you have now are freed from the typing ' +
 	'and the chasing. They do what Glenmore House does today at a bigger scale. They do it to a higher standard too. ' +
 	'More weddings and more lodge nights, run better, by the same team.\n\nWe start with how Glenmore House really ' +
 	'runs. Then we build your own software on top of it. I am keen to get started. Could I come to The Crescent for ' +
@@ -50,7 +58,7 @@ const approvedPattern =
 const whatTheSiteAdds =
 	'No attachments and no links: the site adds who we are and the opt-out line beneath every email. This only ' +
 	'drafts: the email waits at Ready to send on the Pipeline for Send, or for the weekday run when automatic sending ' +
-	`is on, and at most ${approachesPerDay} go in a day.`;
+	`is on, and no more go in a day than the sending address can take: ten a day in its first week, rising to ${approachesPerDay}.`;
 
 /** How a scheduled Claude writes the approach email to a firm YBT picked: the meeting host selling the AI-first message to that firm. */
-export const draftProspectApproachGuidance = [whenItRuns, senderVoice, aiFirstMessage, shapeOfTheEmail, approvedPattern, whatTheSiteAdds].join(' ');
+export const draftProspectApproachGuidance = [whenItRuns, linkedFirms, senderVoice, aiFirstMessage, shapeOfTheEmail, approvedPattern, whatTheSiteAdds].join(' ');

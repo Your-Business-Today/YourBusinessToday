@@ -19,12 +19,13 @@ export type ReplyRecording = 'invited' | 'invitedAlready' | 'stopped';
 
 /**
  * Logs the reply on the firm's lead, then either queues the pre-onboarding questions for the daily run to send, or,
- * when the firm does not want to hear more, puts it on suppressed_companies so nothing is sent to it again.
+ * when the firm does not want to hear more, puts it and the linked firms its email was regarding on suppressed_companies
+ * so nothing is sent to any of them again.
  */
 export async function recordApproachReply(supabase: SupabaseClient, approach: ProspectApproach, reply: ApproachReply, actorId: string): Promise<ReplyRecording> {
 	const clientId = await findClientByCompanyNumber(supabase, approach.companyNumber);
 	if (clientId !== null) await logReplyOnLead(supabase, clientId, reply, actorId);
-	if (reply.interest === replyInterest.notInterested) return stopApproaching(supabase, approach.companyNumber);
+	if (reply.interest === replyInterest.notInterested) return stopApproaching(supabase, [approach.companyNumber, ...approach.coveredCompanyNumbers]);
 	const row = { approach_id: approach.id, company_number: approach.companyNumber, client_id: clientId, to_email: reply.fromEmail, reply_summary: reply.summary, recorded_by: actorId };
 	const { error } = await supabase.from(invitationsTable).insert(row);
 	if (error?.code === uniqueViolation) return 'invitedAlready';
@@ -40,9 +41,9 @@ async function logReplyOnLead(supabase: SupabaseClient, clientId: string, reply:
 	await logLeadConversation(supabase, conversation, actorId);
 }
 
-async function stopApproaching(supabase: SupabaseClient, companyNumber: string): Promise<ReplyRecording> {
-	const suppression = { company_number: companyNumber, reason: declinedReason };
-	const { error } = await supabase.from(approachTables.suppressed).upsert(suppression, { onConflict: 'company_number', ignoreDuplicates: true });
+async function stopApproaching(supabase: SupabaseClient, companyNumbers: string[]): Promise<ReplyRecording> {
+	const suppressions = companyNumbers.map((companyNumber) => ({ company_number: companyNumber, reason: declinedReason }));
+	const { error } = await supabase.from(approachTables.suppressed).upsert(suppressions, { onConflict: 'company_number', ignoreDuplicates: true });
 	if (error) throw error;
 	return 'stopped';
 }

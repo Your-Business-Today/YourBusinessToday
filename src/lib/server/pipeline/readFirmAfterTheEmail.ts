@@ -3,16 +3,16 @@ import { approachTables } from '$lib/server/approaches/approachRecord';
 import { invitationColumns, invitationsTable, parseInvitationRow } from '$lib/server/preOnboarding/preOnboardingRecord';
 import type { FirmAfterTheEmail } from '$lib/data/pipeline/firmHistory';
 
-type AfterTheEmail = Omit<FirmAfterTheEmail, 'approach'>;
+export type AfterTheEmail = Omit<FirmAfterTheEmail, 'approach'>;
 
-/** The firm's latest reply with what followed it, and why it is off the list when it is. */
-export async function readFirmAfterTheEmail(supabase: SupabaseClient, companyNumber: string): Promise<AfterTheEmail> {
-	const [reply, suppression] = await Promise.all([readLatestReply(supabase, companyNumber), readSuppression(supabase, companyNumber)]);
+/** The latest reply from the firm or a firm it is linked with, with what followed it, and why the firm is off the list when it is. */
+export async function readFirmAfterTheEmail(supabase: SupabaseClient, companyNumber: string, linkedNumbers: string[]): Promise<AfterTheEmail> {
+	const [reply, suppression] = await Promise.all([readLatestReply(supabase, [companyNumber, ...linkedNumbers]), readSuppression(supabase, companyNumber)]);
 	return { ...reply, suppression };
 }
 
-async function readLatestReply(supabase: SupabaseClient, companyNumber: string): Promise<Omit<AfterTheEmail, 'suppression'>> {
-	const query = supabase.from(invitationsTable).select(`${invitationColumns}, meeting_invite_sent_at`).eq('company_number', companyNumber);
+async function readLatestReply(supabase: SupabaseClient, companyNumbers: string[]): Promise<Omit<AfterTheEmail, 'suppression'>> {
+	const query = supabase.from(invitationsTable).select(`${invitationColumns}, meeting_invite_sent_at`).in('company_number', companyNumbers);
 	const { data, error } = await query.order('replied_at', { ascending: false }).limit(1).maybeSingle();
 	if (error) throw error;
 	if (data === null) return { invitation: null, inviteSentAt: null };
