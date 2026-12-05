@@ -5,6 +5,7 @@ import { invitationsTable } from '$lib/server/preOnboarding/preOnboardingRecord'
 import { nothingYet, type PipelineFacts } from '$lib/data/pipeline/pipelineFacts';
 import { shareGroupFacts } from '$lib/data/prospectLinks/groupFacts';
 import { readEveryRow } from './readEveryRow';
+import { readReadyRanks } from '$lib/server/approachRanking/rankWriter';
 import { readLinkGroups } from '$lib/server/prospectLinks/readLinkGroups';
 import { readSuppressedCompanies } from '$lib/server/register/registerWriter';
 
@@ -13,19 +14,20 @@ type ReplyFacts = Pick<PipelineFacts, 'hasReplied' | 'replySummary' | 'meetingAt
 
 /** Every picked firm with what is known of its way through the pipeline, linked firms sharing one email and one reply, the newest picked first. */
 export async function readPipelineFacts(supabase: SupabaseClient): Promise<PipelineFacts[]> {
-	const [picked, approaches, replies, findingCounts, suppressed, groups] = await Promise.all([
+	const [picked, approaches, replies, findingCounts, suppressed, groups, ranks] = await Promise.all([
 		readEveryRow((first, last) => supabase.from('picked_prospects').select('company_number, picked_at, email').order('picked_at', { ascending: false }).range(first, last)),
 		readLatestApproaches(supabase),
 		readReplies(supabase),
 		readFindingCounts(supabase),
 		readSuppressedCompanies(supabase),
-		readLinkGroups(supabase)
+		readLinkGroups(supabase),
+		readReadyRanks(supabase)
 	]);
 	const firms = picked.map((row) => {
 		const companyNumber = row.company_number as string;
 		const firm = { companyNumber, pickedAt: row.picked_at as string, hasEmail: (row.email ?? '') !== '' };
 		const kept = { findingCount: findingCounts.get(companyNumber) ?? 0, isSuppressed: suppressed.has(companyNumber) };
-		return { ...firm, ...nothingYet, ...kept, ...approaches.get(companyNumber), ...replies.get(companyNumber) };
+		return { ...firm, ...nothingYet, ...kept, ...approaches.get(companyNumber), readyRank: ranks.get(companyNumber) ?? null, ...replies.get(companyNumber) };
 	});
 	return shareGroupFacts(firms, groups);
 }

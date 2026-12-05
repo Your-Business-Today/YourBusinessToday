@@ -1,14 +1,9 @@
 <script lang="ts">
+	import { showWhenOpen } from '$lib/client/showWhenOpen';
 	import { pipelineHref } from '$lib/data/pipeline/pipelineStages';
 	import type { PipelineRow } from '$lib/data/pipeline/pipelineView';
 
 	let { rows, openCompanyNumber }: { rows: PipelineRow[]; openCompanyNumber: string | null } = $props();
-
-	function showWhenOpen(element: HTMLElement, isOpen: boolean) {
-		const reveal = (isShown: boolean) => isShown && element.scrollIntoView({ block: 'nearest' });
-		reveal(isOpen);
-		return { update: reveal };
-	}
 </script>
 
 <ul class="flex max-h-[70vh] flex-col overflow-y-auto">

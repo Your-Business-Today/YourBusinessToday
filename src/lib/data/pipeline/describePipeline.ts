@@ -9,16 +9,22 @@ import { describeFindings } from '../prospectResearch/describeResearch';
 import { findingNumberOf } from './findingNumbers';
 import { paragraphsWithFindings } from '../approaches/paragraphFindings';
 import type { FirmCard } from './firmCard';
-import type { PipelineView } from './pipelineView';
+import { describeRanking } from '../approachRanking/readyRanking';
+import type { PipelineRow, PipelineView } from './pipelineView';
 import type { ProspectFinding } from '../prospectResearch/prospectFinding';
 
 /** The Pipeline at one stage as a Claude reads it: the summary, the counts, then each firm on a line. */
 export function describePipelineView({ stage, counts, rows, countAtStage }: PipelineView): string {
 	const isCut = rows.length < countAtStage;
-	const cut = isCut ? `, the newest ${rows.length} listed` : '';
+	const cut = isCut ? `, the first ${rows.length} listed` : '';
 	const heading = `${pipelineStageLabels[stage]}: ${countAtStage} firm(s)${cut}.`;
-	const lines = rows.map((row) => `- ${row.name} (${row.companyNumber}): ${row.line}`);
+	const lines = rows.map(rowLine);
 	return [pipelineSummary(counts), `By stage: ${countsLine(counts)}`, '', heading, ...lines].join('\n');
+}
+
+function rowLine({ name, companyNumber, line, ranking }: PipelineRow): string {
+	const rankedOn = ranking === null ? '' : ` — ${describeRanking(ranking)}`;
+	return `- ${name} (${companyNumber}): ${line}${rankedOn}`;
 }
 
 function countsLine(counts: PipelineCounts): string {

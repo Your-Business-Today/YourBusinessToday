@@ -2,7 +2,7 @@ import { approachStates } from '../approaches/approachRules';
 import { firmsToCover, isRegardingFirms, type LinkGroups } from './linkGroups';
 import type { PipelineFacts } from '../pipeline/pipelineFacts';
 
-type ApproachOfGroup = Pick<PipelineFacts, 'approachState' | 'isWrittenFromResearch' | 'subject' | 'sentAt' | 'draftedAt' | 'coveredCompanyNumbers' | 'findingCount'>;
+type ApproachOfGroup = Pick<PipelineFacts, 'approachState' | 'isWrittenFromResearch' | 'subject' | 'sentAt' | 'draftedAt' | 'readyRank' | 'coveredCompanyNumbers' | 'findingCount'>;
 type ReplyOfGroup = Pick<PipelineFacts, 'hasReplied' | 'replySummary' | 'meetingAt'>;
 
 function hasGone(facts: PipelineFacts): boolean {
@@ -24,8 +24,8 @@ export function speakingFirm(members: PipelineFacts[]): PipelineFacts | null {
 }
 
 function approachOf(speaker: PipelineFacts): ApproachOfGroup {
-	const { approachState, isWrittenFromResearch, subject, sentAt, draftedAt, coveredCompanyNumbers, findingCount } = speaker;
-	return { approachState, isWrittenFromResearch, subject, sentAt, draftedAt, coveredCompanyNumbers, findingCount };
+	const { approachState, isWrittenFromResearch, subject, sentAt, draftedAt, readyRank, coveredCompanyNumbers, findingCount } = speaker;
+	return { approachState, isWrittenFromResearch, subject, sentAt, draftedAt, readyRank, coveredCompanyNumbers, findingCount };
 }
 
 function replyOf(members: PipelineFacts[]): ReplyOfGroup | null {

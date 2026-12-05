@@ -17,7 +17,7 @@ export function summaryPromptOf(firms: FirmToSummarise[]): string {
 		`3. Fit: ${fitMeaning}.`,
 		'4. Say each point the same way for every firm, in plain words, and never a figure that is not on the record.',
 		'',
-		'Then show me a table, the strongest fit first: the firm, the kind of business, who decides, cash, staff and fit. Do not write or send any email.',
+		'Then show me a table, the strongest fit first: the firm, the kind of business, who decides, cash, staff and fit. When I say which should go first, move each with rank_prospect_approach. Do not write or send any email.',
 		'',
 		'The firms:',
 		...firms.map((firm) => `- ${firm.name} (${firm.companyNumber})`)
