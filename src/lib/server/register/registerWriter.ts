@@ -4,9 +4,9 @@ import type { RegisterLoadSummary } from './registerFileLoader';
 
 export const registerFileSource = 'register_file';
 
-/** Every outcode any patch covers: the rows of the file worth keeping. */
+/** Every postcode district a territory holds: the rows of the file worth keeping. */
 export async function readOutcodesInUse(supabase: SupabaseClient): Promise<Set<string>> {
-	const { data, error } = await supabase.from('patch_outcodes').select('outcode');
+	const { data, error } = await supabase.from('territory_districts').select('outcode');
 	if (error) throw error;
 	return new Set(data.map((row: Record<string, unknown>) => row.outcode as string));
 }
