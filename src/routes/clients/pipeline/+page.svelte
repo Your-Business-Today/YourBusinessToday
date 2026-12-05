@@ -45,15 +45,13 @@
 	<title>Pipeline — Your Business Today</title>
 </svelte:head>
 
-<div class="mx-auto flex w-full max-w-[100rem] flex-col gap-4 px-6 py-6">
-	<div class="flex flex-wrap items-end justify-between gap-4">
-		<div class="flex flex-col gap-2">
-			<PageTitle>Pipeline</PageTitle>
-			<p class="text-chalk/70">{pipelineSummary(counts)}</p>
-		</div>
+<div class="mx-auto flex w-full max-w-[100rem] flex-col gap-3 px-6 py-4">
+	<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+		<PageTitle size="compact">Pipeline</PageTitle>
+		<p class="min-w-0 flex-1 text-sm text-chalk/70">{pipelineSummary(counts)}</p>
+		<div class="w-full sm:w-96"><SalesSearchBox /></div>
 		<PickMoreProspectsForm />
 	</div>
-	<SalesSearchBox />
 	<FormErrorNote message={form?.message ?? null} />
 
 	<DashboardPanel>
@@ -62,8 +60,11 @@
 		{/if}
 		<StageChips current={stage} byStage={counts.byStage} />
 		{#if isReadyStage}
-			<SendingStrip {sending} readyCount={countAtStage} {linedUpCount} {nextSending} {isAdmin} />
-			<SummariseReadyPrompt {rows} />
+			<SendingStrip {sending} readyCount={countAtStage} {linedUpCount} {nextSending} {isAdmin}>
+				{#snippet tools()}
+					<SummariseReadyPrompt {rows} />
+				{/snippet}
+			</SendingStrip>
 		{/if}
 		{#if isResearchingStage}
 			<BatchResearchPrompt {rows} />

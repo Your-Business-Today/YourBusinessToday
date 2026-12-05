@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import SkipFirmButton from './SkipFirmButton.svelte';
 	import Button from '$lib/components/site/Button.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { pipelineStages } from '$lib/data/pipeline/pipelineStages';
@@ -8,7 +9,6 @@
 	let { card }: { card: FirmCard } = $props();
 
 	const sendTracker = new FormTracker();
-	const skipTracker = new FormTracker();
 	const isReady = $derived(card.stage === pipelineStages.readyToSend);
 	const canSkip = $derived(card.stage === pipelineStages.researching || isReady);
 </script>
@@ -21,9 +21,6 @@
 		</form>
 	{/if}
 	{#if canSkip}
-		<form method="POST" action="?/skip" use:enhance={skipTracker.submit()}>
-			<input type="hidden" name="companyNumber" value={card.companyNumber} />
-			<Button type="submit" look="secondary" isSaving={skipTracker.isSaving} savingLabel="Skipping…">Skip</Button>
-		</form>
+		<SkipFirmButton companyNumber={card.companyNumber} name={card.name} />
 	{/if}
 </div>

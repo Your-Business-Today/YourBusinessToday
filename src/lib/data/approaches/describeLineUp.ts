@@ -27,3 +27,10 @@ export function describeLinedUpStanding({ linedUpCount, isAutomatic, nextSending
 	if (linedUpCount === 0) return 'Nothing is lined up, so nothing will be sent. Line up the emails you are happy with and they go out hourly.';
 	return `Only the ${linedUpCount} lined up will be sent; the drafted ones wait until a person lines them up. ${hourly}`;
 }
+
+/** The same in a few words, for the one line the sending bar has room for. */
+export function describeStandingBriefly({ linedUpCount, isAutomatic, nextSending }: LinedUpStanding): string {
+	if (isAutomatic) return `Automatic sending is on. Next sending ${nextSending}.`;
+	if (linedUpCount === 0) return 'Nothing is lined up, so nothing will be sent.';
+	return `Next sending ${nextSending}.`;
+}

@@ -1,7 +1,6 @@
 <script lang="ts">
-	import Badge from '$lib/components/site/Badge.svelte';
 	import { showWhenOpen } from '$lib/client/showWhenOpen';
-	import { describeFiguresAndFit, describeKind, sendingStatusOf, type ReadyRanking } from '$lib/data/approachRanking/readyRanking';
+	import { describeFiguresAndFit, describeKind, type ReadyRanking } from '$lib/data/approachRanking/readyRanking';
 	import { pipelineHref } from '$lib/data/pipeline/pipelineStages';
 	import type { DropSide } from '$lib/client/dragToPlace.svelte';
 	import type { PipelineRow } from '$lib/data/pipeline/pipelineView';
@@ -11,8 +10,6 @@
 	const dropShadows: Record<DropSide, string> = { above: 'shadow-[inset_0_3px_0_var(--color-go)]', below: 'shadow-[inset_0_-3px_0_var(--color-go)]' };
 
 	let { row, ranking, isOpen, dropSide, events }: { row: PipelineRow; ranking: ReadyRanking; isOpen: boolean; dropSide: DropSide | null; events: RowEvents } = $props();
-
-	const status = $derived(sendingStatusOf(ranking));
 </script>
 
 <li
@@ -37,10 +34,7 @@
 		<span class="cursor-grab text-chalk-faint select-none" title="Drag to move" aria-hidden="true">⠿</span>
 		<span class="font-display text-sm font-semibold text-chalk-subtle tabular-nums">{ranking.place}</span>
 		<span class="flex min-w-0 flex-col">
-			<span class="flex items-center justify-between gap-2">
-				<span class="truncate font-display text-sm font-semibold text-chalk">{row.name}</span>
-				<Badge label={status.label} tone={status.tone} hasDot={ranking.isLinedUp} />
-			</span>
+			<span class="truncate font-display text-sm font-semibold text-chalk">{row.name}</span>
 			<span class="truncate text-xs text-chalk/70">{describeKind(ranking)}</span>
 			<span class="text-xs text-chalk-subtle">{describeFiguresAndFit(ranking)}</span>
 			<span class="text-xs text-caution" hidden={!ranking.hasNoteWaiting}>A note waits for an answer</span>
