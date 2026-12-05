@@ -10,9 +10,9 @@
 	const roomToLineUp = $derived(Math.max(0, Math.min(roomToday, readyCount) - linedUpCount));
 </script>
 
-<form method="POST" action="?/lineUpTodays" use:enhance={tracker.submit()} class="flex flex-wrap items-center gap-3 px-6 pb-4">
+<form method="POST" action="?/lineUpTodays" use:enhance={tracker.submit()} class="flex flex-wrap items-center gap-3">
 	{#if roomToLineUp > 0}
 		<Button type="submit" look="secondary" isSaving={tracker.isSaving} savingLabel="Lining up…">Line up the top {roomToLineUp}</Button>
 	{/if}
-	<span class="text-xs text-chalk-subtle">{linedUpCount} lined up. {whenLinedUpGoes}</span>
+	<span class="text-xs text-chalk-subtle" title={whenLinedUpGoes}>{linedUpCount} lined up, going out hourly from 9am to 5pm on working days.</span>
 </form>

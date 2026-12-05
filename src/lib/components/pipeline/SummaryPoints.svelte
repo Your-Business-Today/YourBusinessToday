@@ -4,9 +4,11 @@
 	let { points }: { points: SummaryPoint[] } = $props();
 </script>
 
-<dl class="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
+<dl class="flex max-w-2xl flex-col text-sm">
 	{#each points as point (point.label)}
-		<dt class="text-chalk-subtle">{point.label}</dt>
-		<dd class="text-chalk/80">{point.value}</dd>
+		<div class="grid grid-cols-[minmax(0,11rem)_minmax(0,1fr)] gap-x-6 border-b border-hairline py-2.5 last:border-b-0">
+			<dt class="text-chalk-subtle">{point.label}</dt>
+			<dd class="font-medium text-chalk">{point.value}</dd>
+		</div>
 	{/each}
 </dl>

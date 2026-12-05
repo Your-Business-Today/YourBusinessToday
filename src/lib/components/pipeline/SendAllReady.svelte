@@ -14,11 +14,12 @@
 	const roomToday = $derived(roomLeftToday(sending.limit, sending.sentToday));
 	const goingToday = $derived(Math.min(readyCount, roomToday));
 	const isOverLimit = $derived(readyCount > roomToday);
+	const { isAutomatic } = $derived(sending.sending);
+	const automaticState = $derived(isAutomatic ? 'on' : 'off');
 	const limitToday = $derived(describeDailyLimit(sending, sending.sentToday));
 </script>
 
 {#if readyCount > 0}
-	<div class="flex flex-col gap-3 px-6 py-4">
 		<form method="POST" action="?/sendAll" use:enhance={tracker.submit()} class="flex flex-wrap items-center gap-3">
 			<input type="hidden" name="limit" value={sendingLimitChoices.safe} />
 			{#if goingToday > 0}
@@ -26,9 +27,13 @@
 			{/if}
 			<span class="text-xs text-chalk-subtle">{limitToday}</span>
 		</form>
+{/if}
+<details class="order-last text-sm open:basis-full">
+	<summary class="cursor-pointer text-xs text-chalk-subtle hover:text-chalk">Automatic sending is {automaticState} · more sending options</summary>
+	<div class="flex flex-col gap-3 pt-3">
 		{#if isOverLimit}
 			<SendOverLimit {readyCount} {roomToday} />
 		{/if}
+		<AutomaticSendingPanel {sending} {isAdmin} />
 	</div>
-{/if}
-<AutomaticSendingPanel {sending} {isAdmin} />
+</details>

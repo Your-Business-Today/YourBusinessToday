@@ -30,7 +30,7 @@
 
 <svelte:window onkeydown={stepOnArrow} />
 
-<nav aria-label="Step through the firms" class="flex items-center gap-3 px-6 pt-4">
+<nav aria-label="Step through the firms" class="flex shrink-0 items-center gap-3">
 	{#if previousHref === null}
 		<span class={stepEnds} aria-hidden="true">←</span>
 	{:else}

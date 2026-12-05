@@ -13,17 +13,19 @@
 	let { card, stepping, ranking }: { card: FirmCard | null; stepping: FirmStepping | null; ranking: ReadyRanking | null } = $props();
 </script>
 
-<div class="flex min-w-0 flex-col">
+<div class="flex min-h-0 min-w-0 flex-col">
 	{#if card === null}
 		<EmptyState message="Pick a firm on the left to read its email." />
 	{:else}
-		{#if stepping !== null}
-			<FirmStepper {stepping} />
-		{/if}
+		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 pt-4">
+			<h2 class="min-w-0 truncate font-display text-xl font-semibold text-chalk">{card.name}</h2>
+			{#if stepping !== null}
+				<FirmStepper {stepping} />
+			{/if}
+		</div>
 		{#if ranking !== null}
 			<RankControls companyNumber={card.companyNumber} {ranking} />
 		{/if}
-		<h2 class="px-6 pt-4 font-display text-lg font-semibold text-chalk">{card.name}</h2>
 		<FirmCardView {card}>
 			{#snippet footer()}
 				<FirmActions {card} />

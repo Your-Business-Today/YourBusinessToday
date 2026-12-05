@@ -1,0 +1,21 @@
+import type { FirmCard } from './firmCard';
+
+/** The sections a firm's card is read in, one at a time. */
+export const cardTabKeys = { email: 'email', financials: 'financials', summary: 'summary', references: 'references', peopleAndNotes: 'people_and_notes' } as const;
+
+/** One tab of the card: its key, its label and the count beside it, when it has one. */
+export type CardTab = { key: string; label: string; count: number | null };
+
+/** The card's tabs in reading order, with how much each holds: messages on the email, findings kept, people and notes added. */
+export function cardTabsOf(card: Pick<FirmCard, 'discussion' | 'research' | 'people' | 'context'>): CardTab[] {
+	const { research, discussion, people, context } = card;
+	const keptFindings = research.filter(({ kept }) => kept !== null);
+	const messageCount = discussion.length;
+	return [
+		{ key: cardTabKeys.email, label: 'Email', count: messageCount === 0 ? null : messageCount },
+		{ key: cardTabKeys.financials, label: 'Key financials', count: null },
+		{ key: cardTabKeys.summary, label: 'Summary', count: null },
+		{ key: cardTabKeys.references, label: 'References', count: keptFindings.length },
+		{ key: cardTabKeys.peopleAndNotes, label: 'People and notes', count: people.length + context.length }
+	];
+}
