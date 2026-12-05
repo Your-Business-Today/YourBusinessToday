@@ -11,8 +11,7 @@
 </script>
 
 {#if batch.length > 0}
-	<div class="flex flex-wrap items-center gap-3 border-b border-hairline px-6 py-3">
-		<CopyTextButton text={summaryPromptOf(batch)} label={`Copy prompt to summarise the first ${batch.length}`} />
-		<span class="text-xs text-chalk-subtle">{notSummedUp.length} listed here have no summary to rank on yet. Paste it into Claude and it keeps each one.</span>
-	</div>
+	<span title={`${notSummedUp.length} listed here have no summary to rank on yet. Paste the prompt into Claude and it keeps each one.`}>
+		<CopyTextButton text={summaryPromptOf(batch)} label={`Copy prompt to summarise ${batch.length}`} />
+	</span>
 {/if}

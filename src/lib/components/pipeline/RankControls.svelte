@@ -17,7 +17,7 @@
 	const stayOnFirm = () => goto(pipelineHref(pipelineStages.readyToSend, companyNumber), { noScroll: true, keepFocus: true });
 </script>
 
-<div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 pt-3">
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 pt-2">
 	<span class="font-display text-sm font-semibold text-chalk">Place {place} of {outOf}</span>
 	<form method="POST" action="?/rank" use:enhance={tracker.submit(stayOnFirm)} class="flex flex-wrap items-center gap-2">
 		<input type="hidden" name="companyNumber" value={companyNumber} />
@@ -26,5 +26,4 @@
 		<Button type="submit" look="secondary" name="place" value={String(place + 1)} disabled={isLast || tracker.isSaving}><ArrowIcon direction="down" /> Down</Button>
 		<Button type="submit" look="secondary" name="place" value={String(outOf)} disabled={isLast || tracker.isSaving}>To the bottom</Button>
 	</form>
-	<span class="text-xs text-chalk-subtle">Or drag its row in the list to the place it should hold.</span>
 </div>
