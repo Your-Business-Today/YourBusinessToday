@@ -1,15 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { InvoiceDateChange } from '$lib/data/books/invoiceDateChange';
 import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
-
-/** One change of an invoice's date, as its history keeps it: the dates before and after, who changed them and when. */
-export type InvoiceDateChange = {
-	previousIssueDate: string;
-	newIssueDate: string;
-	previousDueDate: string;
-	newDueDate: string;
-	changedByName: string;
-	changedAt: string;
-};
 
 type DateChangeRow = {
 	previous_issue_date: string;

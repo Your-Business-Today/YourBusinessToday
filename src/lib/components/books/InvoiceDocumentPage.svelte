@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import Badge from '$lib/components/site/Badge.svelte';
 	import Button from '$lib/components/site/Button.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
@@ -10,8 +11,13 @@
 	import InvoiceDocument from './InvoiceDocument.svelte';
 	import { invoiceStatusLabels, invoiceStatusTones } from './invoiceDocumentView';
 
-	let { crumbs, document, placeName, pdfHref }: { crumbs: Crumb[]; document: Document; placeName: string; pdfHref: string } =
-		$props();
+	let {
+		crumbs,
+		document,
+		placeName,
+		pdfHref,
+		besideTheDocument
+	}: { crumbs: Crumb[]; document: Document; placeName: string; pdfHref: string; besideTheDocument?: Snippet } = $props();
 
 	const title = $derived(`Invoice ${document.printedNumber}`);
 	const seller = $derived(document.seller);
@@ -40,6 +46,9 @@
 		<DashboardPanel isPadded class="mx-auto w-full max-w-4xl print:max-w-none print:border-0">
 			<InvoiceDocument {document} />
 		</DashboardPanel>
+		{#if besideTheDocument !== undefined}
+			<div class="mx-auto mt-6 w-full max-w-4xl print:hidden">{@render besideTheDocument()}</div>
+		{/if}
 	</div>
 </PrintOnPaper>
 

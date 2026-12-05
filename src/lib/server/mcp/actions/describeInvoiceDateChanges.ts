@@ -1,5 +1,5 @@
 import { formatBritishDate, formatUkDayAndTime } from '$lib/data/britishDate';
-import type { InvoiceDateChange } from '$lib/server/books/invoiceDateChanges';
+import type { InvoiceDateChange } from '$lib/data/books/invoiceDateChange';
 
 /** Every change of the invoice's date, the earliest first, each with the dates before and after and who made it when, or no lines. */
 export function describeDateChanges(changes: InvoiceDateChange[]): string[] {
