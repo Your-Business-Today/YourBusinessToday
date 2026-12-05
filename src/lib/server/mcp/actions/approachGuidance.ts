@@ -19,8 +19,10 @@ const shapeOfTheEmail =
 	'to be the next. Show you have looked in the same paragraph: two or three specific things from the findings, and ' +
 	'the work we expect sits behind them, said as a guess and never as who does it. Then the three parts of the case, ' +
 	'one paragraph each, in this order: the race, the savings, the growth. Each is three to five short sentences of ' +
-	'plain prose worded for this firm and its trade, never left general. Never open a paragraph with a heading or a ' +
-	'one-word label such as "Efficiency." or "The savings:": the first sentence says the point itself. Close keen to ' +
+	'plain prose worded for this firm and its trade, never left general. Each opens with a strong sentence that ' +
+	'carries its idea on its own, such as "An AI-first business costs less to run." Never open one with a heading or ' +
+	'a one-word label such as "Efficiency." or "The savings:", nor with a filler that only leads in, such as "Then ' +
+	'there are the savings." or "That is where the growth comes from." Close keen to ' +
 	'start, in one paragraph: we start from how the firm really runs and build its own software on top of that, then ' +
 	'one ask, a short visit or call to be shown how one piece of their work travels from start to finish, after ' +
 	`which ${senderFirstName} comes back with what we would automate first. Sign it "${sender}" and "Your Business ` +
@@ -36,11 +38,11 @@ const approvedPattern =
 	'using the temples. My guess is most of it starts as an enquiry that someone checks, prices and chases.\n\n' +
 	'Every business is now in a race to become AI-first. Over time the ones that get there lead their industry. ' +
 	'Whoever does it first tends to win, because the gains of AI compound. They can also price below everyone else. ' +
-	'I would like that to be Glenmore House among the venues around Sutton.\n\nThen there are the savings. Once ' +
+	'I would like that to be Glenmore House among the venues around Sutton.\n\nAn AI-first business costs less to run. Once ' +
 	'everything runs through one harness, the enquiries, the diary and the quotes stop being held together by hand. ' +
 	'Often some of the software you pay for can go. The two businesses we already run this way save more than they ' +
 	'spend with us, before staff costs are counted. On staff, the cost comes down to the people needed to keep a ' +
-	'human in the loop.\n\nThat is where the growth comes from. The people you have now are freed from the typing ' +
+	'human in the loop.\n\nThe real prize is growth. The people you have now are freed from the typing ' +
 	'and the chasing. They do what Glenmore House does today at a bigger scale. They do it to a higher standard too. ' +
 	'More weddings and more lodge nights, run better, by the same team.\n\nWe start with how Glenmore House really ' +
 	'runs. Then we build your own software on top of it. I am keen to get started. Could I come to The Crescent for ' +

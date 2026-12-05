@@ -20,7 +20,14 @@ describe('how an approach must read', () => {
 		const labelled = 'Hi Mark,\n\nEfficiency. An instruction comes in. Nobody types it twice.';
 		expect(approachStyleRefusal(subject, labelled)).toContain('opens with a label');
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nThe savings: software you can drop.')).toContain('opens with a label');
-		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nThen there are the savings. Often some software can go.')).toBeNull();
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nAn AI-first business costs less. Often some software can go.')).toBeNull();
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nThanks.\n\nNigel Reilly')).toBeNull();
+	});
+
+	it('refuses a filler opening and a rough figure', () => {
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nThen there are the savings. Often some software can go.')).toContain('filler');
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nThat is where the growth comes from.')).toContain('filler');
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nWith around 26 people, the cost comes down.')).toContain('rough figure');
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nAn AI-first business costs less to run. A team your size feels it.')).toBeNull();
 	});
 });
