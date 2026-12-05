@@ -1,9 +1,10 @@
+import type { Polygon } from 'geojson';
 import type { Coordinates } from '$lib/data/distance';
 
 /** A building as the map and the panel hold it: its footprint, its centre, how many places it holds, and its nearest postcode. */
 export type Building = Coordinates & {
 	id: string;
-	footprint: GeoJSON.Polygon;
+	footprint: Polygon;
 	areaSquareMetres: number;
 	uprnCount: number;
 	nearestPostcode: string;
@@ -17,7 +18,7 @@ export const buildingColumns =
 export function parseBuildingRecord(row: Record<string, unknown>): Building {
 	return {
 		id: row.id as string,
-		footprint: row.footprint as GeoJSON.Polygon,
+		footprint: row.footprint as Polygon,
 		latitude: Number(row.centre_latitude),
 		longitude: Number(row.centre_longitude),
 		areaSquareMetres: Number(row.area_square_metres ?? 0),

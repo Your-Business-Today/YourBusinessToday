@@ -35,6 +35,6 @@ export const patchFormActions = {
 		if (outcome === null) return fail(serviceUnavailable, { message: postcodesUnreachable });
 		const notCreated = refusalFor(outcome, seed);
 		if (outcome.kind !== patchOutcomes.created) return fail(400, { message: notCreated });
-		redirect(303, `${patchesPage}/${outcome.patchId}`);
+		redirect(303, patchesPage);
 	}
 };

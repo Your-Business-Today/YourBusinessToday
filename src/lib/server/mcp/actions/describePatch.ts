@@ -23,7 +23,6 @@ export function describePatchInFull(patch: Patch, ownerName: string): string {
 		`${patch.name} — id ${patch.id}`,
 		`Postcode districts: ${outcodes.join(', ')}`,
 		sicCodes.length === 0 ? 'Every SIC code' : `SIC codes: ${sicCodes.join(', ')}`,
-		`Worked by ${ownerName}, since ${formatBritishDate(patch.createdAt)}`,
-		`Map: /clients/patches/${patch.id}`
+		`Worked by ${ownerName}, since ${formatBritishDate(patch.createdAt)}`
 	].join('\n');
 }

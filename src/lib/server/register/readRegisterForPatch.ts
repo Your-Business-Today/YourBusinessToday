@@ -22,11 +22,3 @@ async function readPage(supabase: SupabaseClient, patchId: string, firstRowIndex
 	if (error) throw error;
 	return data.map(parseLocatedRegisterCompany);
 }
-
-/** How many live companies the register holds in the outcodes, whether or not their postcodes are placed on the map yet. */
-export async function countRegisterCompaniesIn(supabase: SupabaseClient, outcodes: string[]): Promise<number> {
-	if (outcodes.length === 0) return 0;
-	const { count, error } = await supabase.from('register_companies').select('company_number', { count: 'exact', head: true }).in('outcode', outcodes).eq('is_gone', false);
-	if (error) throw error;
-	return count ?? 0;
-}

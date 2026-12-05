@@ -1,3 +1,4 @@
+import type { MultiPolygon, Position } from 'geojson';
 import { clipCellToLand } from '$lib/data/clipCellToLand';
 import { sectorBoundarySources } from '$lib/data/sectorBoundarySources';
 import { sectorShapeRules } from '$lib/data/sectorShapeRules';
@@ -10,7 +11,7 @@ import type { PlanePoint, Ring } from '$lib/data/pointInPolygon';
 import type { SectorCentroid } from './sectorCentroids';
 
 /** A sector as the shapes loader writes it: its centroid as Code-Point Open gives it, and the shape drawn around it. */
-export type SectorShape = SectorCentroid & { boundary: GeoJSON.MultiPolygon | null; boundary_source: string };
+export type SectorShape = SectorCentroid & { boundary: MultiPolygon | null; boundary_source: string };
 
 type Boundary = Pick<SectorShape, 'boundary' | 'boundary_source'>;
 
@@ -44,6 +45,6 @@ function simplifiedLandOf(cell: Ring, land: LandTile[]): Ring[][] {
 	return polygons.filter((polygon) => polygon.length > 0);
 }
 
-function positionOnTheGround(point: PlanePoint): GeoJSON.Position {
+function positionOnTheGround(point: PlanePoint): Position {
 	return toLongitudeLatitude(point).map((degrees) => Math.round(degrees * placesFactor) / placesFactor);
 }

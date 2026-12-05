@@ -20,7 +20,7 @@ export const areaFeedActions: McpAction[] = [
 		isWrite: false,
 		summary: 'what changed on the ground of your territories, newest first: sectors searched, businesses sighted, leads added, and by whom',
 		guidance:
-			'The same rows the site shows at /clients/feed. Read it on a Monday to tell your person what ' +
+			'Read it on a Monday to tell your person what ' +
 			'changed since they last looked; narrow by territory, by kind, or by a date to start from.',
 		inputSchema: objectSchema({
 			patchId: textField('One territory to read — leave out for the territories you work, or every territory when you work none'),
