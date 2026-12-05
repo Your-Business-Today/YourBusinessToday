@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import { bankFeedsSourceName } from './bankFeedsSource';
 import { billingSchedulesSourceName } from './billingSchedulesSource';
 import { deployWindowsSourceName } from './deployWindowsSource';
 import { fillTerritoriesSourceName } from './fillTerritoriesSource';
@@ -47,6 +48,11 @@ describe("Vercel's crons", () => {
 	it('knock the billing run at five past six, seven and eight UTC, so one lands between 07:00 and 08:00 UK time all year', () => {
 		const billingKnocks = crons.filter((cron) => cron.path === `${cronDoor}${billingSchedulesSourceName}`).map((cron) => cron.schedule);
 		expect(billingKnocks).toEqual(['5 6 * * *', '5 7 * * *', '5 8 * * *']);
+	});
+
+	it('knock the bank feeds twice before five UTC, so Starling statements are in the books before 07:00 UK time all year', () => {
+		const feedKnocks = crons.filter((cron) => cron.path === `${cronDoor}${bankFeedsSourceName}`).map((cron) => cron.schedule);
+		expect(feedKnocks).toEqual(['35 3 * * *', '35 4 * * *']);
 	});
 
 	it('knock the deploy windows in every hour of the day, so a window set on the hour opens within that hour, whatever hour a project sets', () => {
