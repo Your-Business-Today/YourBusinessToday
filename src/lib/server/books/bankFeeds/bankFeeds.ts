@@ -64,7 +64,7 @@ export async function keepBankFeedToken(supabase: SupabaseClient, connection: Fe
 }
 
 /** The token, read from Vault for the nightly run alone, or null when the feed has gone. */
-export async function readBankFeedToken(supabase: SupabaseClient, organisationId: string): Promise<string | null> {
+export async function readFeedTokenFor(supabase: SupabaseClient, organisationId: string): Promise<string | null> {
 	const { data, error } = await supabase.rpc('read_bank_feed_token', { target_organisation: organisationId });
 	if (error !== null) throw new Error(`The token could not be read: ${error.message}`);
 	return (data as string | null) ?? null;

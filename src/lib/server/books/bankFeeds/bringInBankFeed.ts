@@ -4,7 +4,7 @@ import { statementLinesOf, statementsOf } from '$lib/data/books/bankFeeds/starli
 import type { BankLineInput } from '$lib/data/books/bankLineRules';
 import type { RulesApplied } from '../applyBankRules';
 import { importStatementApplyingRules } from '../bankRuleRuns';
-import { readBankFeedToken, type BankFeed } from './bankFeeds';
+import { readFeedTokenFor, type BankFeed } from './bankFeeds';
 import { readStarlingAccount, readStarlingFeed, StarlingRefusal } from './starlingApi';
 
 /** What one night brought in: the lines added, the lines the rules matched, and the last day now in the books. */
@@ -16,7 +16,7 @@ const nothingBroughtIn: FeedNight = { addedCount: 0, matchedCount: 0, broughtInT
 export async function bringInBankFeed(supabase: SupabaseClient, feed: BankFeed, today: string): Promise<FeedNight> {
 	const days = feedDaysOf({ startsOn: feed.startsOn, broughtInTo: feed.broughtInTo, today });
 	if (days === null) return { ...nothingBroughtIn, broughtInTo: feed.broughtInTo };
-	const token = await readBankFeedToken(supabase, feed.organisationId);
+	const token = await readFeedTokenFor(supabase, feed.organisationId);
 	if (token === null) throw new StarlingRefusal('The feed was taken off while it ran.');
 	const lines = await readSettledLines(token, days);
 	let night: FeedNight = { ...nothingBroughtIn, broughtInTo: days.to };

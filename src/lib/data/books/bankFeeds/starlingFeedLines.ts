@@ -46,7 +46,8 @@ function daysOf(lines: BankLineInput[]): BankLineInput[][] {
 
 function statementLineOf(item: StarlingFeedItem): BankLineInput {
 	const isMoneyIn = item.direction === StarlingWords.moneyIn;
-	const pounds = item.amount.minorUnits / penniesInAPound;
+	const { minorUnits } = item.amount;
+	const pounds = minorUnits / penniesInAPound;
 	const counterparty = item.counterPartyName ?? leftOut;
 	return {
 		date: ukClockAt(new Date(item.transactionTime)).date,

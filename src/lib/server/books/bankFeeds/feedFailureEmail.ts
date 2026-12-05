@@ -9,7 +9,8 @@ export type FeedFailure = { organisationId: string; organisationName: string; co
 /** Tells the person who connected the feed that last night's statement did not come in and why; skipped when nobody is named. */
 export async function tellFeedFailure(supabase: SupabaseClient, failure: FeedFailure): Promise<EmailDelivery> {
 	if (failure.connectedBy === null) return 'skipped';
-	const { data, error } = await supabase.auth.admin.getUserById(failure.connectedBy);
+	const { auth } = supabase;
+	const { data, error } = await auth.admin.getUserById(failure.connectedBy);
 	if (error !== null) return 'failed';
 	const { email } = data.user;
 	if (email === undefined) return 'skipped';

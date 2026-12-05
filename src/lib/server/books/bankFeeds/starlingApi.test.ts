@@ -16,7 +16,8 @@ describe("reading the token's account from Starling", () => {
 	it('sends the token as a bearer token and reads the first account', async () => {
 		const fetchStarling = answerWith(200, accountsAnswer);
 		expect(await readStarlingAccount(token)).toEqual({ accountUid: 'account-1', categoryUid: 'category-1', name: 'Business' });
-		const [, request] = fetchStarling.mock.calls[0] as unknown as [string, RequestInit];
+		const { calls } = fetchStarling.mock;
+		const [[, request]] = calls as unknown as [string, RequestInit][];
 		expect(request.headers).toMatchObject({ authorization: `Bearer ${token}` });
 	});
 
