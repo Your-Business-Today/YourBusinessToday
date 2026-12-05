@@ -7,6 +7,7 @@ export const booksTablesKeptByOrganisation = [
 	'books_invoices',
 	'books_invoice_lines',
 	'books_invoice_sendings',
+	'books_invoice_date_changes',
 	'books_invoice_payments',
 	'books_invoice_payment_takebacks',
 	'books_journals',

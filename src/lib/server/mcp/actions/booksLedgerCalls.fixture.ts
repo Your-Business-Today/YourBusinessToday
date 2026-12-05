@@ -1,6 +1,6 @@
 import { ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import { deleteCostKeepingRecord, deleteInvoiceKeepingRecord } from './booksDeletionSteps.fixture';
-import { issueInvoiceStep, recordPaymentStep, replaceLinesStep, voidInvoiceStep } from './booksInvoiceSteps.fixture';
+import { issueInvoiceStep, recordPaymentStep, redateInvoiceStep, replaceLinesStep, voidInvoiceStep } from './booksInvoiceSteps.fixture';
 import { payCostStep, postJournalSetStep, recordLoanPaidCostStep, recordCostStep } from './booksCostSteps.fixture';
 import { beginStep, journalRefusal } from './booksStepJournal.fixture';
 import { matchAsCostStep, matchAsInvoicePaymentStep, matchToAccountStep, tieBankLineStep } from './booksBankMatchSteps.fixture';
@@ -32,6 +32,7 @@ const databaseSteps: Record<string, (args: Row) => unknown> = {
 	delete_books_cost_keeping_record: deleteCostKeepingRecord,
 	issue_books_invoice: issueInvoiceStep,
 	void_books_invoice: voidInvoiceStep,
+	redate_books_invoice: redateInvoiceStep,
 	record_books_invoice_payment: recordPaymentStep,
 	replace_books_invoice_lines: replaceLinesStep,
 	record_books_expense: recordCostStep,
