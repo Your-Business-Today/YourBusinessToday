@@ -58,7 +58,7 @@ const approvedPattern =
 const whatTheSiteAdds =
 	'No attachments and no links: the site adds who we are and the opt-out line beneath every email. This only ' +
 	'drafts: the email waits at Ready to send on the Pipeline for Send, or for the weekday run when automatic sending ' +
-	`is on, and at most ${approachesPerDay} go in a day.`;
+	`is on, and no more go in a day than the sending address can take: ten a day in its first week, rising to ${approachesPerDay}.`;
 
 /** How a scheduled Claude writes the approach email to a firm YBT picked: the meeting host selling the AI-first message to that firm. */
 export const draftProspectApproachGuidance = [whenItRuns, linkedFirms, senderVoice, aiFirstMessage, shapeOfTheEmail, approvedPattern, whatTheSiteAdds].join(' ');

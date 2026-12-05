@@ -8,10 +8,12 @@ export type { EmailDelivery };
 /** A file sent with the email: its name, and its bytes in base64 as Resend takes them. */
 export type EmailAttachment = { filename: string; content: string };
 
+/** An email to send: its body as HTML, as plain text, or both; an email with plain text alone carries nothing hidden. */
 export type TransactionalEmail = {
 	to: string;
 	subject: string;
-	html: string;
+	html?: string;
+	text?: string;
 	attachments?: EmailAttachment[];
 	replyTo?: string;
 	bcc?: string;
@@ -41,6 +43,7 @@ async function deliverThroughResend(email: TransactionalEmail): Promise<EmailDel
 			to: [email.to],
 			subject: email.subject,
 			html: email.html,
+			text: email.text,
 			attachments: email.attachments,
 			reply_to: email.replyTo,
 			bcc: email.bcc,

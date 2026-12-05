@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { approachStates, approachesPerDay } from '$lib/data/approaches/approachRules';
+import { approachStates } from '$lib/data/approaches/approachRules';
+import { sendingLimitChoices } from '$lib/data/approaches/sendingWarmUp';
 import type { ProspectApproach } from '$lib/data/approaches/approach';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -14,8 +15,10 @@ const fake = vi.hoisted(() => ({
 	credited: [] as string[]
 }));
 
+const todaysLimit = 10;
+
+vi.mock('./readTodaysSending', () => ({ readTodaysSending: async () => ({ limit: todaysLimit, warmUpWeek: 1, sentToday: fake.sentToday }) }));
 vi.mock('./approachWriter', () => ({
-	countSentSince: async () => fake.sentToday,
 	markApproach: async (_supabase: unknown, id: string, state: string) => fake.marked.push([id, state])
 }));
 vi.mock('$lib/server/prospectLinks/readLinkGroups', () => ({ readLinkGroups: async () => new Map() }));
@@ -71,11 +74,17 @@ describe('sending the approaches ready on the Pipeline', () => {
 		expect(sending.withheld).toBe(1);
 	});
 
-	it('stops at the daily cap and leaves the rest ready for another day', async () => {
-		fake.sentToday = approachesPerDay - 1;
+	it('stops at today\'s limit and leaves the rest ready for another day', async () => {
+		fake.sentToday = todaysLimit - 1;
 		const sending = await sendApproaches(supabase, fake.drafts, 'james');
 		expect(sending).toMatchObject({ sent: 1, leftForLater: 2 });
 		expect(fake.emailed).toHaveLength(1);
+	});
+
+	it('sends every one ready when a person chose to go over today\'s limit', async () => {
+		fake.sentToday = todaysLimit;
+		const sending = await sendApproaches(supabase, fake.drafts, 'james', sendingLimitChoices.overridden);
+		expect(sending).toMatchObject({ sent: 3, leftForLater: 0 });
 	});
 
 	it('leaves every draft as it is when email is not configured', async () => {
