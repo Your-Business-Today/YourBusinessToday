@@ -22,10 +22,11 @@ export const aiFirstMessage =
  * approach comes from the director who takes the meetings (James, 4 Dec 2026: "all emails come from nigel not James").
  */
 export const senderVoice =
-	`Write as ${salesMeetingHost.name} of Your Business Today, in Sutton, in the first person, the way a person talks to ` +
+	`Write as ${salesMeetingHost.name} of Your Business Today, a south London business, in the first person, the way a person talks to ` +
 	'someone they would like to work with: plain British English, short sentences, warm, direct and keen to get ' +
 	'started. Never describe the firm back to itself: every fact about it is there to show what we would change. ' +
-	'Never invent a fact, never promise a figure for a saving, and never make a claim we cannot prove. Never quote a ' +
+	'Place us in south London, never in a town such as Sutton. Never invent a fact, never promise a figure for a ' +
+	'saving, and never make a claim we cannot prove. Never quote a ' +
 	'number unless it is exact and on the record: an average, an estimate or a rounded count reads as careless, so ' +
 	'say it in general terms instead, "a team your size", "a busy office", never "around 26 people". Any trade. ' +
 	'Be humble about what we know. We have only read their pages, so how their work runs inside is what we expect, ' +
