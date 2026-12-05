@@ -6,14 +6,14 @@
 
 	let { sending: standing, isAdmin }: { sending: SendingStanding; isAdmin: boolean } = $props();
 
-	const { sentToday, perDay, sending } = $derived(standing);
+	const { sentToday, limit, sending } = $derived(standing);
 	const switchState = $derived(sending.isAutomatic ? 'On: the weekday run sends every email ready.' : 'Off: every email waits for Send.');
 	const lastMoved = $derived(sending.switchedAt === null ? '' : ` Last moved ${formatUkDateTime(sending.switchedAt)}.`);
 </script>
 
 <DashboardPanel title="Sending" isPadded>
 	<div class="flex flex-col gap-4 text-sm text-chalk/80">
-		<p>{sentToday} of {perDay} sent today.</p>
+		<p>{sentToday} of {limit} sent today.</p>
 		<p>Automatic sending: {switchState}{lastMoved}</p>
 		{#if isAdmin}
 			<form method="POST" action="?/switch">

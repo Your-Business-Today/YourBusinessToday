@@ -6,6 +6,7 @@ import { researchGap } from '$lib/server/prospectResearch/researchGap';
 import { sendApproaches } from './sendApproaches';
 import type { ProspectApproach } from '$lib/data/approaches/approach';
 import type { SendingTally } from '$lib/data/approaches/describeSending';
+import type { SendingLimitChoice } from '$lib/data/approaches/sendingWarmUp';
 
 export const nothingReadyForFirm =
 	'That firm has no email ready to send: it is still being researched, its email was written before the research or ' +
@@ -32,8 +33,11 @@ function isNothingTried(tally: SendingTally): boolean {
 	return tally.sent + tally.failed + tally.withheld + tally.leftForLater === 0;
 }
 
-/** Sends every email that is ready, up to today's cap, the Pipeline's Send all and the weekday run when it sends by itself. */
-export async function sendAllReady(supabase: SupabaseClient, actorId: string): Promise<SendingTally> {
+/**
+ * Sends every email that is ready, up to today's limit unless a person chose to go over it: the Pipeline's Send all,
+ * and the weekday run when it sends by itself, which always keeps to the limit.
+ */
+export async function sendAllReady(supabase: SupabaseClient, actorId: string, limitChoice?: SendingLimitChoice): Promise<SendingTally> {
 	const drafts = await readSendableDrafts(supabase, null);
-	return sendApproaches(supabase, drafts, actorId);
+	return sendApproaches(supabase, drafts, actorId, limitChoice);
 }

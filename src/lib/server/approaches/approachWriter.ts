@@ -59,3 +59,11 @@ export async function countSentSince(supabase: SupabaseClient, since: string): P
 	if (error) throw error;
 	return count ?? 0;
 }
+
+/** When the first approach email of all went, which the sending address's warm-up counts from; null before any has. */
+export async function readFirstSentAt(supabase: SupabaseClient): Promise<string | null> {
+	const query = supabase.from(approachTables.approaches).select('sent_at').eq('state', approachStates.sent).not('sent_at', 'is', null);
+	const { data, error } = await query.order('sent_at').limit(1).maybeSingle();
+	if (error) throw error;
+	return (data?.sent_at as string | undefined) ?? null;
+}
