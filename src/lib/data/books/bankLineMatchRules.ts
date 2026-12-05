@@ -1,8 +1,9 @@
 import { formatPoundsAndPence } from './money';
 
-/** What a bank line can be matched as, as books_bank_lines.matched_as holds it (migration 0223). */
+/** What a bank line can be matched as, as books_bank_lines.matched_as holds it (migrations 0223 and 0318). */
 export const BankLineMatchKinds = {
 	invoicePayment: 'invoice_payment',
+	invoicePayments: 'invoice_payments',
 	cost: 'cost',
 	account: 'account',
 	existingJournal: 'existing_journal'
@@ -21,6 +22,7 @@ const MoneyDirections = { in: 'in', out: 'out', either: 'either' } as const;
 
 const directionOfKind: Record<BankLineMatchField, (typeof MoneyDirections)[keyof typeof MoneyDirections]> = {
 	invoicePayment: MoneyDirections.in,
+	invoicePayments: MoneyDirections.in,
 	cost: MoneyDirections.out,
 	account: MoneyDirections.either,
 	existingJournal: MoneyDirections.either

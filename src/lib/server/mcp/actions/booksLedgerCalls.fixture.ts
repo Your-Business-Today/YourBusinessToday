@@ -6,6 +6,8 @@ import { beginStep, journalRefusal } from './booksStepJournal.fixture';
 import { matchAsCostStep, matchAsInvoicePaymentStep, matchToAccountStep, tieBankLineStep } from './booksBankMatchSteps.fixture';
 import { takeBackPaymentStep, unmatchAccountStep, unmatchCostStep, unmatchInvoicePaymentStep, untieBankLineStep } from './booksBankUnmatchSteps.fixture';
 
+import { matchAsInvoicePaymentsStep, unmatchInvoicePaymentsStep } from './booksBankInvoicePaymentsSteps.fixture';
+
 type Row = Record<string, unknown>;
 
 export const nigelAccountId = '00000000-0000-4000-8000-0000000a0001';
@@ -38,11 +40,13 @@ const databaseSteps: Record<string, (args: Row) => unknown> = {
 	post_books_journal_set: postJournalSetStep,
 	tie_books_bank_line: tieBankLineStep,
 	match_books_bank_line_as_invoice_payment: matchAsInvoicePaymentStep,
+	match_books_bank_line_as_invoice_payments: matchAsInvoicePaymentsStep,
 	match_books_bank_line_as_cost: matchAsCostStep,
 	match_books_bank_line_to_account: matchToAccountStep,
 	untie_books_bank_line: untieBankLineStep,
 	take_back_books_invoice_payment: takeBackPaymentStep,
 	unmatch_books_bank_line_invoice_payment: unmatchInvoicePaymentStep,
+	unmatch_books_bank_line_invoice_payments: unmatchInvoicePaymentsStep,
 	unmatch_books_bank_line_cost: unmatchCostStep,
 	unmatch_books_bank_line_account: unmatchAccountStep
 };
