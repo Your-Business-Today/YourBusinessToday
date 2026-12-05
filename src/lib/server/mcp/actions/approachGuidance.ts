@@ -20,6 +20,10 @@ const linkedFirms =
 	'it once, for one of them: the others are then covered and are not drafted for.';
 
 const shapeOfTheEmail =
+	'Name the firm everywhere by the name it trades under, as its customers know it from its own website and ' +
+	'signage, such as "Elmfield House Dental". Never by its registered name with Ltd or Limited, and never by a ' +
+	'building, house name or address line from Companies House, such as "Elmfield House". When its pages give no ' +
+	'trading name, draft nothing and say so, for a person to find it. ' +
 	'The email runs in this order. Greet the person its pages name as running it, by first name, or the firm when ' +
 	`they name nobody. Open with one paragraph: who ${senderFirstName} is, the message, and that he would love this firm ` +
 	'to be the next. Show you have looked in the same paragraph: two or three specific things from the findings, and ' +
