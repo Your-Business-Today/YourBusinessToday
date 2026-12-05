@@ -9,7 +9,10 @@ export type ReadyRanking = {
 	cash: number | null;
 	averageEmployees: number | null;
 	fit: number | null;
+	hasNoteWaiting: boolean;
 };
+
+export const noteWaiting = 'a note waits for an answer';
 
 const noSummaryYet = 'No summary yet';
 
@@ -26,7 +29,8 @@ export function describeFiguresAndFit({ cash, averageEmployees, fit }: ReadyRank
 
 /** A firm's ranking as a Claude reads it at the end of its line. */
 export function describeRanking(ranking: ReadyRanking): string {
-	return [`place ${ranking.place} of ${ranking.outOf}`, describeKind(ranking), describeFiguresAndFit(ranking)].filter((part) => part !== '').join(' · ');
+	const note = ranking.hasNoteWaiting ? noteWaiting : '';
+	return [`place ${ranking.place} of ${ranking.outOf}`, describeKind(ranking), describeFiguresAndFit(ranking), note].filter((part) => part !== '').join(' · ');
 }
 
 /** How many of the emails ready can still go today, said under the last one that can. */

@@ -42,7 +42,7 @@ describe('the order of the emails at Ready to send', () => {
 });
 
 describe('what a row at Ready to send says', () => {
-	const ranking = { place: 3, outOf: 73, kindOfBusiness: 'Forecourt electrical contractor', cash: 786000, averageEmployees: 26, fit: 4 };
+	const ranking = { place: 3, outOf: 73, kindOfBusiness: 'Forecourt electrical contractor', cash: 786000, averageEmployees: 26, fit: 4, hasNoteWaiting: false };
 
 	it('sets the firm beside the others in the same points', () => {
 		expect(describeRanking(ranking)).toBe('place 3 of 73 · Forecourt electrical contractor · £786k cash · 26 staff · Fit 4 of 5');
@@ -50,6 +50,10 @@ describe('what a row at Ready to send says', () => {
 
 	it('says what is not known yet', () => {
 		expect(describeRanking({ ...ranking, kindOfBusiness: null, fit: null })).toBe('place 3 of 73 · No summary yet · £786k cash · 26 staff');
+	});
+
+	it('says when a person’s note on the email waits for an answer', () => {
+		expect(describeRanking({ ...ranking, hasNoteWaiting: true })).toContain('· a note waits for an answer');
 	});
 
 	it('marks where today’s limit falls', () => {

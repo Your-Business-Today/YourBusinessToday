@@ -1,5 +1,6 @@
 import { describeCounts, pipelineSummary, type PipelineCounts } from './pipelineCounts';
 import { pipelineStageLabels } from './pipelineStages';
+import { describeDiscussion } from '../approachDiscussion/discussionMessage';
 import { describeContext, describePeople } from './describeFirmPeople';
 import { formatBritishDate } from '../britishDate';
 import { describeLinkedFirms, describeRegarding, regardedNames } from '../prospectLinks/linkedFirm';
@@ -56,5 +57,5 @@ function describeEmail(card: Omit<FirmCard, 'route'>): string {
 	});
 	const regarding = describeRegarding(regardedNames(card, card.linked, approach));
 	const heading = `The email (${approach.state}, approach ${approach.id}), to ${approach.toEmail}${regarding}:`;
-	return [heading, `Subject: ${approach.subject}`, '', ...lines].join('\n');
+	return [heading, `Subject: ${approach.subject}`, '', ...lines, '', describeDiscussion(card.discussion)].join('\n');
 }

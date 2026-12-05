@@ -2,7 +2,9 @@ import { approachTextProperties, approachTextRequired, paragraphFindingsNotAList
 import { objectSchema, readText, textField } from '../actionTypes';
 import { readApproachRedraft } from '$lib/server/approaches/validateApproachRedraft';
 import { describeCoverage } from '$lib/data/prospectLinks/describeCoverage';
-import { redraftApproach } from '$lib/server/approaches/redraftApproach';
+import { discussionLimits } from '$lib/data/approachDiscussion/discussionRules';
+import { postedViaChannels } from '$lib/data/conversationTurn';
+import { redraftWithAccount } from '$lib/server/approachDiscussion/redraftWithAccount';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
@@ -21,11 +23,14 @@ export const approachRedraftActions: McpAction[] = [
 			'new email from the findings as draft_prospect_approach’s guidance says, taking in what the person added, and name ' +
 			'the finding each paragraph used. An email written before the research, or before its firm was linked with another, ' +
 			'is rewritten this way: read_pipeline for the firm names its linked companies, and the one email is regarding them ' +
-			'all, each named, written from the research of each. It then waits at Ready to send.',
+			'all, each named, written from the research of each. It then waits at Ready to send. The rewrite is kept in the ' +
+			'email’s discussion with the wording it replaced: say in whatChanged what you changed and why, in a sentence or two, ' +
+			'answering what was last said there.',
 		inputSchema: objectSchema(
 			{
 				approachId: textField('The email’s approach id, as read_pipeline for the firm or the prompt copied from its card gives it'),
-				...approachTextProperties
+				...approachTextProperties,
+				whatChanged: textField(`What this rewrite changed and why, for the email’s discussion, at most ${discussionLimits.longestBody} characters`)
 			},
 			['approachId', ...approachTextRequired]
 		),
@@ -38,7 +43,8 @@ async function redraft(caller: McpCaller, input: Record<string, unknown>): Promi
 	if (fields === null) return paragraphFindingsNotAList;
 	const wording = readApproachRedraft(readText(input, 'approachId'), fields);
 	if (typeof wording === 'string') return wording;
-	const redrafted = await redraftApproach(caller.supabase, wording, caller.accountId);
+	const speaker = { accountId: caller.accountId, postedVia: postedViaChannels.claude };
+	const redrafted = await redraftWithAccount(caller.supabase, wording, readText(input, 'whatChanged'), speaker);
 	if (typeof redrafted === 'string') return redrafted;
 	return `Rewritten${describeCoverage(redrafted)}. It waits at Ready to send on the Pipeline; nothing was sent.`;
 }

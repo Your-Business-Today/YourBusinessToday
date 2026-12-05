@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { countMeetingsThisWeek, countStages } from '$lib/data/pipeline/pipelineCounts';
-import { emailOrderOf, inRankedOrder, placesOf } from '$lib/data/approachRanking/readyOrder';
+import { emailOrderOf, emailedFirmOf, inRankedOrder, placesOf } from '$lib/data/approachRanking/readyOrder';
 import { mostRowsShown, type PipelineRow, type PipelineView } from '$lib/data/pipeline/pipelineView';
 import { emailedElsewhere, pipelineLineOf, sharedLine } from '$lib/data/pipeline/pipelineLine';
 import { pipelineStages, type PipelineStage } from '$lib/data/pipeline/pipelineStages';
@@ -27,7 +27,8 @@ async function withRanking(supabase: SupabaseClient, rows: PipelineRow[], atStag
 	if (stage !== pipelineStages.readyToSend) return rows;
 	const places = placesOf(atStage);
 	const outOf = emailOrderOf(atStage).length;
-	const placed = rows.map(({ companyNumber }) => ({ companyNumber, place: places.get(companyNumber) ?? outOf, outOf }));
+	const emailedFirms = new Map(atStage.map((facts) => [facts.companyNumber, emailedFirmOf(facts)]));
+	const placed = rows.map(({ companyNumber }) => ({ companyNumber, emailedFirm: emailedFirms.get(companyNumber) ?? companyNumber, place: places.get(companyNumber) ?? outOf, outOf }));
 	const rankings = await readRankedOn(supabase, placed);
 	return rows.map((row) => ({ ...row, ranking: rankings.get(row.companyNumber) ?? null }));
 }

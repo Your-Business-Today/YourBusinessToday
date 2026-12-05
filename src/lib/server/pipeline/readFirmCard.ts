@@ -3,6 +3,7 @@ import { emailedElsewhere, pipelineLineOf, sharedLine } from '$lib/data/pipeline
 import { findingsInOrder } from '$lib/data/prospectResearch/prospectFinding';
 import { historyOf } from '$lib/data/pipeline/firmHistory';
 import { isAddedSince } from '$lib/data/prospectContext/contextItem';
+import { readDiscussion } from '$lib/server/approachDiscussion/readDiscussion';
 import { readFindings } from '$lib/server/prospectResearch/findingWriter';
 import { readFirmContext } from '$lib/server/prospectContext/contextWriter';
 import { readFirmStanding } from './readFirmStanding';
@@ -22,7 +23,7 @@ export type FirmCardReading = Omit<FirmCard, 'route'> & { namedRoute: NamedRoute
 
 /**
  * Everything one firm's card shows: its stage, its key financials and summary, its five findings, the warmest way in, the firms it is linked with
- * and the latest email, which is the one written for them all.
+ * and the latest email, which is the one written for them all, with its discussion.
  */
 export async function readFirmCard(supabase: SupabaseClient, prospect: PickedProspect): Promise<FirmCardReading> {
 	const { companyNumber } = prospect;
@@ -41,7 +42,8 @@ export async function readFirmCard(supabase: SupabaseClient, prospect: PickedPro
 	const shown = { line: lineOf(facts, stage, linked), research: findingsInOrder(findings), people: wayIn.directors, linked, context, hasContextSinceEmail };
 	const { invitation } = after;
 	const links = { leadHref: prospect.clientId === null ? null : `/clients/${prospect.clientId}`, meetingHref: invitation === null ? null : `/clients/meetings/${invitation.id}` };
-	return { companyNumber, name, stage, ...ranked, ...shown, history: historyOf({ ...after, approach }), ...links, namedRoute: wayIn.route, approach };
+	const discussion = await readDiscussion(supabase, approach?.id ?? null);
+	return { companyNumber, name, stage, ...ranked, ...shown, history: historyOf({ ...after, approach }), ...links, namedRoute: wayIn.route, approach, discussion };
 }
 
 /** What the firm is ranked on: its key financials and the summary kept of its findings. */

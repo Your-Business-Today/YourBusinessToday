@@ -3,6 +3,8 @@ import { describeSending } from '$lib/data/approaches/describeSending';
 import { describeSkip } from '$lib/data/pipeline/describeSkip';
 import { isSendingLimitChoice, sendingLimitChoices } from '$lib/data/approaches/sendingWarmUp';
 import { getProfileFlags } from '$lib/server/auth/getProfileFlags';
+import { messagePosted, postApproachMessage } from '$lib/server/approachDiscussion/postApproachMessage';
+import { postedViaChannels } from '$lib/data/conversationTurn';
 import { describeRanked, rankFirmApproach } from '$lib/server/approachRanking/rankFirmApproach';
 import { requireStaff } from '$lib/server/auth/requireStaff';
 import { sendAllReady, sendFirmApproach } from './sendReadyApproaches';
@@ -23,7 +25,7 @@ async function readField(request: Request, field: string): Promise<string> {
 	return String((await request.formData()).get(field) ?? '');
 }
 
-/** The Pipeline's forms: Send one firm's email, Send all, Skip a firm, move its email to a place at Ready to send, and move the automatic switch. */
+/** The Pipeline's forms: Send one firm's email, Send all, Skip a firm, move its email to a place at Ready to send, say something in its discussion, and move the automatic switch. */
 export const approachFormActions = {
 	send: async ({ locals, request }: FormEvent) => {
 		const sender = await requireStaff(locals);
@@ -49,6 +51,14 @@ export const approachFormActions = {
 		const ranked = await rankFirmApproach(locals.supabase, String(form.get('companyNumber') ?? ''), Number(form.get('place')));
 		if (typeof ranked === 'string') return fail(badRequest, { message: ranked });
 		return { message: describeRanked(ranked) };
+	},
+	discuss: async ({ locals, request }: FormEvent) => {
+		const staff = await requireStaff(locals);
+		const form = await request.formData();
+		const speaker = { accountId: staff.id, postedVia: postedViaChannels.site };
+		const refusal = await postApproachMessage(locals.supabase, String(form.get('companyNumber') ?? ''), String(form.get('message') ?? ''), speaker);
+		if (refusal !== null) return fail(badRequest, { message: refusal });
+		return { message: messagePosted };
 	},
 	switch: async ({ locals, request }: FormEvent) => {
 		const user = await requireStaff(locals);

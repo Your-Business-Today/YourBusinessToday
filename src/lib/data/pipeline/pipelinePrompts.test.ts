@@ -22,7 +22,8 @@ const card = {
 	history: [],
 	leadHref: null,
 	meetingHref: null,
-	approach: null
+	approach: null,
+	discussion: []
 } as Omit<FirmCard, 'route'>;
 
 describe('the prompts the Pipeline hands to a Claude', () => {
