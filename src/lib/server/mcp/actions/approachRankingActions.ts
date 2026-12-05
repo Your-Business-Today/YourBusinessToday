@@ -15,8 +15,8 @@ export const approachRankingActions: McpAction[] = [
 			'move the email ready for a picked firm to a place among the emails at Ready to send, 1 the first to go; the others ' +
 			'close up around it, linked firms move as the one email they share, and it sends nothing',
 		guidance:
-			'Only so many approach emails can go each day, so the order decides who is written to first. read_pipeline at ' +
-			'ready_to_send lists the firms in ranked order, each with its place, its kind of business, cash, staff and fit; ' +
+			'Only so many approach emails can go each day, so the order decides who is written to first. read_pipeline for the Ready to send stage ' +
+			'lists the firms in ranked order, each with its place, its kind of business, cash, staff and fit; ' +
 			'read_pipeline for a firm gives its key financials and summary. Rank on the person’s word, or propose an order ' +
 			'with the reason for each move and make it on their yes.',
 		inputSchema: objectSchema(
