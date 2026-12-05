@@ -3,25 +3,26 @@
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
-	import LineUpTodays from '$lib/components/pipeline/LineUpTodays.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import PickMoreProspectsForm from '$lib/components/clients/PickMoreProspectsForm.svelte';
 	import PipelineFirmList from '$lib/components/pipeline/PipelineFirmList.svelte';
 	import PipelineReadingPanel from '$lib/components/pipeline/PipelineReadingPanel.svelte';
 	import ReadyRankingList from '$lib/components/pipeline/ReadyRankingList.svelte';
-	import SendAllReady from '$lib/components/pipeline/SendAllReady.svelte';
+	import SendingStrip from '$lib/components/pipeline/SendingStrip.svelte';
 	import SummariseReadyPrompt from '$lib/components/pipeline/SummariseReadyPrompt.svelte';
 	import StageChips from '$lib/components/pipeline/StageChips.svelte';
 	import { pipelineStageLabels, pipelineStages } from '$lib/data/pipeline/pipelineStages';
 	import { pipelineSummary } from '$lib/data/pipeline/pipelineCounts';
 	import { fillWindowBelow } from '$lib/client/fillWindowBelow';
 	import { roomLeftToday } from '$lib/data/approaches/sendingWarmUp';
+	import { linedUpFirst } from '$lib/data/pipeline/readySections';
 	import { steppingAt, type FirmStepping } from '$lib/data/pipeline/pipelineStepping';
 
 	let { data, form } = $props();
 
-	const { view, card, sending, isAdmin } = $derived(data);
-	const { stage, counts, rows, countAtStage } = $derived(view);
+	const { view, card, sending, nextSending, isAdmin } = $derived(data);
+	const { stage, counts, countAtStage } = $derived(view);
+	const rows = $derived(stage === pipelineStages.readyToSend ? linedUpFirst(view.rows) : view.rows);
 	const openCompanyNumber = $derived(card?.companyNumber ?? null);
 	const isReadyStage = $derived(stage === pipelineStages.readyToSend);
 	const isResearchingStage = $derived(stage === pipelineStages.researching);
@@ -54,11 +55,8 @@
 	<DashboardPanel>
 		<StageChips current={stage} byStage={counts.byStage} />
 		{#if isReadyStage}
-			<div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-hairline px-6 py-3">
-				<SendAllReady {sending} readyCount={countAtStage} {isAdmin} />
-				<LineUpTodays {linedUpCount} readyCount={countAtStage} {roomToday} />
-				<SummariseReadyPrompt {rows} />
-			</div>
+			<SendingStrip {sending} readyCount={countAtStage} {linedUpCount} {nextSending} {isAdmin} />
+			<SummariseReadyPrompt {rows} />
 		{/if}
 		{#if isResearchingStage}
 			<BatchResearchPrompt {rows} />
@@ -68,11 +66,11 @@
 		{:else}
 			<div use:fillWindowBelow class={['grid grid-cols-1 divide-y divide-hairline md:grid-rows-[minmax(0,1fr)] md:divide-x md:divide-y-0', listWidth]}>
 				{#if isReadyStage}
-					<ReadyRankingList {rows} {openCompanyNumber} {roomToday} />
+					<ReadyRankingList {rows} {openCompanyNumber} {roomToday} {nextSending} />
 				{:else}
 					<PipelineFirmList {rows} {openCompanyNumber} />
 				{/if}
-				<PipelineReadingPanel {card} {stepping} ranking={openRanking} />
+				<PipelineReadingPanel {card} {stepping} ranking={openRanking} {nextSending} />
 			</div>
 		{/if}
 		{#if isListCut}

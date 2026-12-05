@@ -13,6 +13,16 @@ export type ReadyRanking = {
 	isLinedUp: boolean;
 };
 
+/** How an email at Ready to send stands, as its row and its card say it: lined up to go in the hourly sending, or a draft waiting for a person. */
+export const sendingStatuses = {
+	linedUp: { label: 'Lined up', tone: 'positive' },
+	drafted: { label: 'Drafted', tone: 'neutral' }
+} as const;
+
+export function sendingStatusOf({ isLinedUp }: ReadyRanking) {
+	return isLinedUp ? sendingStatuses.linedUp : sendingStatuses.drafted;
+}
+
 export const linedUpToGo = 'lined up to go';
 
 export const noteWaiting = 'a note waits for an answer';
