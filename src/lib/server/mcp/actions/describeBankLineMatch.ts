@@ -6,6 +6,7 @@ import type { BankLineUnmatch } from '$lib/server/books/unmatchBankLine';
 
 const kindInWords: Record<BankLineMatchKind, string> = {
 	[BankLineMatchKinds.invoicePayment]: 'a payment on an invoice',
+	[BankLineMatchKinds.invoicePayments]: 'payments on several invoices',
 	[BankLineMatchKinds.cost]: 'a cost',
 	[BankLineMatchKinds.account]: 'money to or from another account',
 	[BankLineMatchKinds.existingJournal]: 'an entry already in the books'
