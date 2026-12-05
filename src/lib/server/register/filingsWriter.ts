@@ -10,6 +10,16 @@ export async function readCompaniesToCheck(supabase: SupabaseClient, pageSize: n
 	return data.map(parseCompanyToCheck);
 }
 
+const companyToCheckColumns =
+	'company_number, name, outcode, sector, source_url, last_filing_transaction_id, status_detail, last_accounts_type, is_accounts_overdue, is_confirmation_overdue, has_insolvency, has_charges, filings_checked_at';
+
+/** One live register company as the check picks it up, or null when the register does not hold it. */
+export async function readCompanyToCheck(supabase: SupabaseClient, companyNumber: string): Promise<CompanyToCheck | null> {
+	const { data, error } = await supabase.from('register_companies').select(companyToCheckColumns).eq('company_number', companyNumber).eq('is_gone', false).maybeSingle();
+	if (error) throw error;
+	return data === null ? null : parseCompanyToCheck(data);
+}
+
 /** The filings kept as read; one whose sentence does not fit its column is refused with its reason. */
 export async function storeFilings(supabase: SupabaseClient, companyNumber: string, filings: ClassifiedFiling[]): Promise<string | null> {
 	const refusal = filings.map((filing) => validateFilingSentence(filing.sentence)).find((reason) => reason !== null) ?? null;

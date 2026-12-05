@@ -21,6 +21,7 @@ const card = {
 	context: [],
 	hasContextSinceEmail: false,
 	history: [],
+	changes: [],
 	leadHref: null,
 	meetingHref: null,
 	approach: null,

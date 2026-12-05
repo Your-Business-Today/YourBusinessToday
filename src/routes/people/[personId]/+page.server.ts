@@ -4,6 +4,7 @@ import { deletePerson } from '$lib/server/people/deletePerson';
 import { getPerson } from '$lib/server/people/getPerson';
 import { getCaptures } from '$lib/server/captures/getCaptures';
 import { getProfileFacts } from '$lib/server/network/getProfileFacts';
+import { readOfficerChanges } from '$lib/server/changes/readOfficerChanges';
 import { readNetwork } from '$lib/server/network/readNetwork';
 import { showRoute } from '$lib/data/routeDisplay';
 import { placeKinds } from '$lib/data/networkPlaces';
@@ -25,18 +26,19 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 	if (person === null) error(404, 'That person could not be found');
 	const companies = await getCompaniesForPerson(locals.supabase, person.id);
 	const isImportRequested = url.searchParams.get('import') === importCompaniesRequest;
-	const [parents, events, pendingAppointments, captures, profileFacts, network, neverApproach] = await Promise.all([
+	const [parents, events, pendingAppointments, captures, profileFacts, network, neverApproach, officerChanges] = await Promise.all([
 		listGroupParents(locals.supabase),
 		getPersonEventsForClients(locals.supabase, companies.map((company) => company.id)),
 		isImportRequested ? pendingAppointmentsFor(person, companies) : null,
 		getCaptures(locals.supabase, { column: 'person_id', id: person.id }),
 		getProfileFacts(locals.supabase, person.id),
 		readNetwork(locals.supabase, { kind: placeKinds.person, id: person.id }),
-		getNeverApproachMark(locals.supabase, person.id)
+		getNeverApproachMark(locals.supabase, person.id),
+		readOfficerChanges(person.officerId)
 	]);
 	const { connections } = network;
 	const route = network.route === null ? null : showRoute(network.route);
-	return { person, companies, parents, events, pendingAppointments, captures, profileFacts, connections, route, neverApproach };
+	return { person, companies, parents, events, pendingAppointments, captures, profileFacts, connections, route, neverApproach, officerChanges };
 };
 
 export const actions: Actions = {

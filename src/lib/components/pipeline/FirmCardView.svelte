@@ -5,6 +5,7 @@
 	import CardFindings from './CardFindings.svelte';
 	import CardPeopleAndNotes from './CardPeopleAndNotes.svelte';
 	import CardSummary from './CardSummary.svelte';
+	import ChangesTable from '$lib/components/changes/ChangesTable.svelte';
 	import ResearchTools from './ResearchTools.svelte';
 	import TabStrip from '$lib/components/workspace/TabStrip.svelte';
 	import { cardTabKeys, cardTabsOf } from '$lib/data/pipeline/cardTabs';
@@ -49,6 +50,8 @@
 			<CardSummary {card} />
 		{:else if selectedKey === cardTabKeys.references}
 			<CardFindings {card} />
+		{:else if selectedKey === cardTabKeys.changes}
+			<ChangesTable changes={card.changes} emptyMessage="Nothing has been filed or flagged for this firm since it was first checked." />
 		{:else}
 			<CardPeopleAndNotes {card} />
 		{/if}
