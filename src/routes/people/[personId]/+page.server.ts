@@ -13,6 +13,7 @@ import { forgetNetwork } from '$lib/server/people/forgetNetworkFormAction';
 import { getCompaniesForPerson } from '$lib/server/people/getCompaniesForPerson';
 import { getPersonEventsForClients } from '$lib/server/people/getPersonEventsForClients';
 import { importActions, pendingAppointmentsFor } from './importActions';
+import { pipelineFirmsAmong } from '$lib/server/people/pipelineFirmsAmong';
 import { personAnythingFormActions } from '$lib/server/people/personAnythingFormActions';
 import { personFormActions } from '$lib/server/people/personFormActions';
 import { requireStaff } from '$lib/server/auth/requireStaff';
@@ -36,9 +37,10 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 		getNeverApproachMark(locals.supabase, person.id),
 		readOfficerChanges(person.officerId)
 	]);
+	const pipelineFirms = await pipelineFirmsAmong(locals.supabase, officerChanges.heldCompanyNumbers);
 	const { connections } = network;
 	const route = network.route === null ? null : showRoute(network.route);
-	return { person, companies, parents, events, pendingAppointments, captures, profileFacts, connections, route, neverApproach, officerChanges };
+	return { person, companies, parents, events, pendingAppointments, captures, profileFacts, connections, route, neverApproach, officerChanges, pipelineFirms };
 };
 
 export const actions: Actions = {
