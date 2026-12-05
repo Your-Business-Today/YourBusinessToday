@@ -34,8 +34,7 @@ function isNothingTried(tally: SendingTally): boolean {
 }
 
 /**
- * Sends every email that is ready, up to today's limit unless a person chose to go over it: the Pipeline's Send all,
- * and the weekday run when it sends by itself, which always keeps to the limit.
+ * Sends every email that is ready, up to today's limit unless a person chose to go over it: the Pipeline's Send all.
  */
 export async function sendAllReady(supabase: SupabaseClient, actorId: string, limitChoice?: SendingLimitChoice): Promise<SendingTally> {
 	const drafts = await readSendableDrafts(supabase, null);

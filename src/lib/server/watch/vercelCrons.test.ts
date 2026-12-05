@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import { approachSendingSourceName } from './approachSendingSource';
 import { bankFeedsSourceName } from './bankFeedsSource';
 import { billingSchedulesSourceName } from './billingSchedulesSource';
 import { deployWindowsSourceName } from './deployWindowsSource';
@@ -25,6 +26,8 @@ function isDailyAtMost(schedule: string): boolean {
 }
 
 const hoursInADay = 24;
+const firstSendingKnockHour = 8;
+const sendingKnocksEachDay = 10;
 const minutePastTheHour = 1;
 
 /** One daily cron for each hour of the day in UTC, a minute past it: together, a knock every hour. */
@@ -58,6 +61,11 @@ describe("Vercel's crons", () => {
 	it('knock the deploy windows in every hour of the day, so a window set on the hour opens within that hour, whatever hour a project sets', () => {
 		const windowKnocks = crons.filter((cron) => cron.path === `${cronDoor}${deployWindowsSourceName}`).map((cron) => cron.schedule);
 		expect(windowKnocks).toEqual(hourlyKnocks());
+	});
+
+	it('knock the approach sending at twenty-five past each hour from eight to five UTC on weekdays, so one lands in every UK hour from nine to five all year', () => {
+		const sendingKnocks = crons.filter((cron) => cron.path === `${cronDoor}${approachSendingSourceName}`).map((cron) => cron.schedule);
+		expect(sendingKnocks).toEqual(Array.from({ length: sendingKnocksEachDay }, (_, index) => `25 ${firstSendingKnockHour + index} * * 1-5`));
 	});
 
 	it('knock the filling of territories at twenty past two, three and four UTC, so three fill in a night before their postcodes are placed at five past six', () => {

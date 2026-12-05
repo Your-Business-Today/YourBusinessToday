@@ -57,7 +57,43 @@
 		},
 		{
 			"path": "/api/watch/approach_sending",
-			"schedule": "30 9 * * 1-5"
+			"schedule": "25 8 * * 1-5"
+		},
+		{
+			"path": "/api/watch/approach_sending",
+			"schedule": "25 9 * * 1-5"
+		},
+		{
+			"path": "/api/watch/approach_sending",
+			"schedule": "25 10 * * 1-5"
+		},
+		{
+			"path": "/api/watch/approach_sending",
+			"schedule": "25 11 * * 1-5"
+		},
+		{
+			"path": "/api/watch/approach_sending",
+			"schedule": "25 12 * * 1-5"
+		},
+		{
+			"path": "/api/watch/approach_sending",
+			"schedule": "25 13 * * 1-5"
+		},
+		{
+			"path": "/api/watch/approach_sending",
+			"schedule": "25 14 * * 1-5"
+		},
+		{
+			"path": "/api/watch/approach_sending",
+			"schedule": "25 15 * * 1-5"
+		},
+		{
+			"path": "/api/watch/approach_sending",
+			"schedule": "25 16 * * 1-5"
+		},
+		{
+			"path": "/api/watch/approach_sending",
+			"schedule": "25 17 * * 1-5"
 		},
 		{
 			"path": "/api/watch/service_end_confirmations",

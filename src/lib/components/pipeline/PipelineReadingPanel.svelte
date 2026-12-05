@@ -2,6 +2,7 @@
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import FirmActions from './FirmActions.svelte';
 	import FirmCardView from './FirmCardView.svelte';
+	import LineUpControls from './LineUpControls.svelte';
 	import FirmStepper from './FirmStepper.svelte';
 	import RankControls from './RankControls.svelte';
 	import { pickedFirmPage } from '$lib/data/pickedProspects/pickedFirmPage';
@@ -26,6 +27,9 @@
 		<FirmCardView {card}>
 			{#snippet footer()}
 				<FirmActions {card} />
+				{#if ranking !== null}
+					<LineUpControls companyNumber={card.companyNumber} isLinedUp={ranking.isLinedUp} />
+				{/if}
 				<a href={pickedFirmPage(card.companyNumber)} class="text-sm text-go hover:underline">Open the firm's own page</a>
 			{/snippet}
 		</FirmCardView>
