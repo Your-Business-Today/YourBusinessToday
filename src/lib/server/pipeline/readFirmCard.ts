@@ -6,6 +6,8 @@ import { isAddedSince } from '$lib/data/prospectContext/contextItem';
 import { readFindings } from '$lib/server/prospectResearch/findingWriter';
 import { readFirmContext } from '$lib/server/prospectContext/contextWriter';
 import { readFirmStanding } from './readFirmStanding';
+import { readKeyFinancials } from '$lib/server/prospectSummary/readKeyFinancials';
+import { readSummary } from '$lib/server/prospectSummary/summaryWriter';
 import { readLinkedFirms } from '$lib/server/prospectLinks/readLinkedFirms';
 import { readWayIn } from '$lib/server/pickedProspects/readWayIn';
 import { stageOf, type PipelineFacts } from '$lib/data/pipeline/pipelineFacts';
@@ -19,17 +21,18 @@ import type { PipelineStage } from '$lib/data/pipeline/pipelineStages';
 export type FirmCardReading = Omit<FirmCard, 'route'> & { namedRoute: NamedRoute | null };
 
 /**
- * Everything one firm's card shows: its stage, its five findings, the warmest way in, the firms it is linked with
+ * Everything one firm's card shows: its stage, its key financials and summary, its five findings, the warmest way in, the firms it is linked with
  * and the latest email, which is the one written for them all.
  */
 export async function readFirmCard(supabase: SupabaseClient, prospect: PickedProspect): Promise<FirmCardReading> {
 	const { companyNumber } = prospect;
 	const linked = await readLinkedFirms(supabase, companyNumber);
-	const [findings, standing, wayIn, context] = await Promise.all([
+	const [findings, standing, wayIn, context, ranked] = await Promise.all([
 		readFindings(supabase, companyNumber),
 		readFirmStanding(supabase, prospect, linked),
 		readWayIn(supabase, prospect),
-		readFirmContext(supabase, companyNumber)
+		readFirmContext(supabase, companyNumber),
+		readRankedOn(supabase, prospect)
 	]);
 	const { facts, approach, after } = standing;
 	const stage = stageOf(facts);
@@ -38,7 +41,13 @@ export async function readFirmCard(supabase: SupabaseClient, prospect: PickedPro
 	const shown = { line: lineOf(facts, stage, linked), research: findingsInOrder(findings), people: wayIn.directors, linked, context, hasContextSinceEmail };
 	const { invitation } = after;
 	const links = { leadHref: prospect.clientId === null ? null : `/clients/${prospect.clientId}`, meetingHref: invitation === null ? null : `/clients/meetings/${invitation.id}` };
-	return { companyNumber, name, stage, ...shown, history: historyOf({ ...after, approach }), ...links, namedRoute: wayIn.route, approach };
+	return { companyNumber, name, stage, ...ranked, ...shown, history: historyOf({ ...after, approach }), ...links, namedRoute: wayIn.route, approach };
+}
+
+/** What the firm is ranked on: its key financials and the summary kept of its findings. */
+async function readRankedOn(supabase: SupabaseClient, prospect: PickedProspect): Promise<Pick<FirmCard, 'financials' | 'summary'>> {
+	const [financials, summary] = await Promise.all([readKeyFinancials(supabase, prospect), readSummary(supabase, prospect.companyNumber)]);
+	return { financials, summary };
 }
 
 function lineOf(facts: PipelineFacts, stage: PipelineStage, linked: LinkedFirm[]): string {

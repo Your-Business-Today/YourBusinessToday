@@ -233,7 +233,8 @@
       "src/routes/organisations/[organisationId=uuid]/sales/+page.svelte",
       "src/lib/server/mcp/actions/businessBrainBatchActions.ts",
       "src/lib/server/mcp/actions/businessBrainBatchSchemas.ts",
-      "src/lib/server/businessBrain/businessBrainFieldActions.ts"
+      "src/lib/server/businessBrain/businessBrainFieldActions.ts",
+      "src/lib/server/pickedProspects/validateEmailSummary.ts"
     ]
   },
   "siteDefinition": {
