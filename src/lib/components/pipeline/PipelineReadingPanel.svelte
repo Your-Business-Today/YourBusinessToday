@@ -14,6 +14,7 @@
 
 	let { card, stepping, ranking, nextSending }: { card: FirmCard | null; stepping: FirmStepping | null; ranking: ReadyRanking | null; nextSending: string } = $props();
 
+	const kindOfBusiness = $derived(card?.summary?.kindOfBusiness ?? '');
 	const status = $derived(ranking === null ? null : sendingStatusOf(ranking));
 </script>
 
@@ -22,11 +23,14 @@
 		<EmptyState message="Pick a firm on the left to read its email." />
 	{:else}
 		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 pt-4">
-			<div class="flex min-w-0 items-center gap-3">
-				<h2 class="min-w-0 truncate font-display text-xl font-semibold text-chalk">{card.name}</h2>
-				{#if status !== null}
-					<Badge label={status.label} tone={status.tone} hasDot={status === sendingStatuses.linedUp} />
-				{/if}
+			<div class="flex min-w-0 flex-col">
+				<div class="flex min-w-0 items-center gap-3">
+					<h2 class="min-w-0 truncate font-display text-xl font-semibold text-chalk">{card.name}</h2>
+					{#if status !== null}
+						<Badge label={status.label} tone={status.tone} hasDot={status === sendingStatuses.linedUp} />
+					{/if}
+				</div>
+				<p class="text-xs text-chalk-subtle" hidden={kindOfBusiness === ''}>{kindOfBusiness}</p>
 			</div>
 			{#if stepping !== null}
 				<FirmStepper {stepping} />
