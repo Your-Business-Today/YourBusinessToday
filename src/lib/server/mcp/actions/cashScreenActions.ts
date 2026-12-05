@@ -25,7 +25,8 @@ export const cashScreenActions: McpAction[] = [
 		summary: "screen a territory's companies for cash at bank, in the background: each comes back as passes, passes through a connected company, maybe or fails",
 		guidance:
 			`Hubs and dormant companies are left out. Each company's latest accounts are read, and when its own cash falls short, who is behind it and their accounts. ` +
-			`The least cash is ${defaultLeastCash} unless you give another, in whole pounds. Call list_cash_screens first: a screen already run for the same trade and cash is read, not run again. ${howToCarryOn}`,
+			`The least cash is ${defaultLeastCash} unless you give another, in whole pounds. Call list_cash_screens first: a screen already run for the same trade and cash is read, not run again. ` +
+			`A screen with no sector and no SIC code is carried on only by you: the nightly run reads whole districts in the reading order on the Territories page. ${howToCarryOn}`,
 		inputSchema: objectSchema(
 			{
 				patchId: textField('The territory id, as given by list_patches'),

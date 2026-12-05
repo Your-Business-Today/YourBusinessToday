@@ -12,9 +12,9 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	await requireStaff(locals);
 	const place = (url.searchParams.get('around') ?? '').trim();
 	const search = { place, radiusMiles: parseRadiusMiles(url.searchParams.get('radius')) };
-	const [coverage, suggestion] = await Promise.all([readTerritoryCoverage(locals.supabase), place === '' ? null : suggestOrNull(locals.supabase, search)]);
+	const [ground, suggestion] = await Promise.all([readTerritoryCoverage(locals.supabase), place === '' ? null : suggestOrNull(locals.supabase, search)]);
 	const isPlaceUnknown = place !== '' && suggestion === null;
-	return { coverage, search, suggestion, notice: isPlaceUnknown ? placeNotFound : null };
+	return { ...ground, search, suggestion, notice: isPlaceUnknown ? placeNotFound : null };
 };
 
 /** postcodes.io being unreachable costs the suggestion, never the page. */
