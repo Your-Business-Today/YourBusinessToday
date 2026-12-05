@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { ResearchTopic } from '$lib/data/prospectResearch/researchTopics';
 import { getPickedProspect } from '$lib/server/pickedProspects/pickedProspectWriter';
 import { noSuchPickedFirm } from '$lib/data/pickedProspects/pickedProspectAnswer';
 import { readSummary, type SummaryFields, type SummarySeed } from './validateSummary';
@@ -16,11 +17,12 @@ export async function keepSummary(supabase: SupabaseClient, fields: SummaryField
 	const picked = await getPickedProspect(supabase, seed.companyNumber);
 	if (picked === null) return noSuchPickedFirm;
 	const missing = missingTopics(await readFindings(supabase, seed.companyNumber));
-	if (missing.length > 0) return stillResearching(seed.companyNumber, nameTopics(missing));
+	const isStillResearching = missing.length > 0;
+	if (isStillResearching) return stillResearching(seed.companyNumber, missing);
 	await saveSummary(supabase, seed, recordedBy);
 	return seed;
 }
 
-function stillResearching(companyNumber: string, missingNamed: string): string {
-	return `${companyNumber} is still being researched: ${missingNamed} not found yet. A summary sums up all five findings, so keep each with save_prospect_finding first. Nothing was kept.`;
+function stillResearching(companyNumber: string, missing: ResearchTopic[]): string {
+	return `${companyNumber} is still being researched: ${nameTopics(missing)} not found yet. A summary sums up all five findings, so keep each with save_prospect_finding first. Nothing was kept.`;
 }
