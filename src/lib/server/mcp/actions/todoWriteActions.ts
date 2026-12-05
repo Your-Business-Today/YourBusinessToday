@@ -5,7 +5,8 @@ import { validateTodoChanges } from '$lib/data/validateTodo';
 import { objectSchema, readOptionalText, textField } from '../actionTypes';
 import { chooseTodoOwner, type TodoOwnerChoice } from '$lib/server/todos/chooseTodoOwner';
 import { noSuchTodo, reachableTodo } from './todoAccess';
-import { todoFields, todoIdField, todoPlaceFields } from '$lib/server/todos/todoConnectorFields';
+import { todoCompanyFields, todoFields, todoIdField, todoPlaceFields } from '$lib/server/todos/todoConnectorFields';
+import { chooseTodoCompany } from '$lib/server/todos/todoCompany';
 import { todoLine } from './describeTodos';
 import { dayToDayDataRule } from '../ownerDoctrine';
 import type { McpAction } from '../actionTypes';
@@ -32,7 +33,7 @@ export const todoWriteActions: McpAction[] = [
 		isWrite: true,
 		summary: 'put a to-do on someone’s own list, or under a task for anyone to take',
 		guidance: todoGuidance,
-		inputSchema: objectSchema({ ...todoFields, ...todoPlaceFields }, ['title']),
+		inputSchema: objectSchema({ ...todoFields, ...todoPlaceFields, ...todoCompanyFields }, ['title']),
 		run: async (caller, input) => {
 			const todo = await addTodoFromInput(caller, input);
 			return typeof todo === 'string' ? todo : `Added:\n${todoLine(todo)}`;
@@ -43,9 +44,9 @@ export const todoWriteActions: McpAction[] = [
 		area: 'tasks',
 		audience: 'everyone',
 		isWrite: true,
-		summary: 'change a to-do’s title, notes, status, due date or owner, or take one nobody has yet',
+		summary: 'change a to-do’s title, notes, status, due date, owner or company, or take one nobody has yet',
 		guidance: `${todoGuidance} Give only the fields that change.`,
-		inputSchema: objectSchema({ todoId: todoIdField, ...todoFields, takeIt: takeItField, owner: ownerField }, ['todoId']),
+		inputSchema: objectSchema({ todoId: todoIdField, ...todoFields, takeIt: takeItField, owner: ownerField, ...todoCompanyFields }, ['todoId']),
 		run: async (caller, input) => {
 			const todo = await reachableTodo(caller, input);
 			if (todo === null) return noSuchTodo;
@@ -53,7 +54,9 @@ export const todoWriteActions: McpAction[] = [
 			if (typeof changes === 'string') return changes;
 			const owner = await ownerChange(caller, todo, input);
 			if (typeof owner === 'string') return owner;
-			const saved = await updateTodo(caller.supabase, todo.id, { ...changes, ...owner });
+			const company = await chooseTodoCompany(caller.supabase, todo, input);
+			if (typeof company === 'string') return company;
+			const saved = await updateTodo(caller.supabase, todo.id, { ...changes, ...owner, ...company });
 			return `Saved:\n${todoLine(saved)}`;
 		}
 	},
