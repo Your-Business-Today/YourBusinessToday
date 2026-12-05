@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { companyChangesOf } from './companyChanges';
-import { officerChangesOf } from './officerChanges';
+import { heldCompanyNumbersOf, officerChangesOf } from './officerChanges';
 
 describe("a company's changes", () => {
 	it('lists its filings and warning flags together, newest first, the flag without the company name', () => {
@@ -28,5 +28,6 @@ describe("a person's changes", () => {
 			'2024-01-15 Appointed: Corporate secretary of PAROCHIAL LTD (07654321)',
 			'2019-04-01 Appointed: Director of CRAGGY LTD (01234567)'
 		]);
+		expect(heldCompanyNumbersOf(seats)).toEqual(['07654321']);
 	});
 });

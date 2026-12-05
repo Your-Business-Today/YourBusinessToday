@@ -58,6 +58,7 @@
 	<PersonCompanyList
 		companies={data.companies}
 		parents={data.parents}
+		pipelineFirms={data.pipelineFirms}
 		canImport={person.officerId !== null && data.pendingAppointments === null}
 	/>
 
