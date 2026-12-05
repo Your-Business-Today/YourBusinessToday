@@ -3,9 +3,9 @@ import type { WatchSource } from './watchSource';
 
 export const approachSendingSourceName = 'approach_sending';
 
-/** Sends every email ready on the Pipeline when automatic sending is switched on, up to the daily cap. */
+/** The hourly sending: this hour's share of the approach emails a person lined up, and of every email ready when automatic sending is on, within the day's limit. */
 export const approachSendingSource: WatchSource = {
 	name: approachSendingSourceName,
-	summary: 'sends every approach email ready on the Pipeline when automatic sending is on, up to the daily cap',
+	summary: 'sends this hour\'s share of the approach emails lined up on the Pipeline, and of every email ready when automatic sending is on, within the day\'s limit',
 	run: (supabase) => sendDueApproaches(supabase)
 };

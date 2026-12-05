@@ -18,14 +18,11 @@ const fake = vi.hoisted(() => ({
 const todaysLimit = 10;
 
 vi.mock('./readTodaysSending', () => ({ readTodaysSending: async () => ({ limit: todaysLimit, warmUpWeek: 1, sentToday: fake.sentToday }) }));
-vi.mock('./approachWriter', () => ({
-	markApproach: async (_supabase: unknown, id: string, state: string) => fake.marked.push([id, state])
-}));
+vi.mock('./approachWriter', () => ({ markApproach: async (_supabase: unknown, id: string, state: string) => fake.marked.push([id, state]) }));
 vi.mock('$lib/server/prospectLinks/readLinkGroups', () => ({ readLinkGroups: async () => new Map() }));
 vi.mock('$lib/server/register/registerWriter', () => ({ readSuppressedCompanies: async () => fake.suppressed }));
-vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({
-	readRegisterCompaniesByNumber: async (_supabase: unknown, numbers: string[]) => new Map(numbers.map((number) => [number, { companyNumber: number }]))
-}));
+const asCompanies = (numbers: string[]) => new Map(numbers.map((number) => [number, { companyNumber: number }]));
+vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({ readRegisterCompaniesByNumber: async (_supabase: unknown, numbers: string[]) => asCompanies(numbers) }));
 vi.mock('$lib/server/email/sendTransactionalEmail', () => ({
 	sendTransactionalEmail: async (email: { to: string }) => {
 		fake.emailed.push(email.to);

@@ -33,6 +33,7 @@
 					<span class="truncate font-display text-sm font-semibold text-chalk">{row.name}</span>
 					<span class="truncate text-xs text-chalk/70">{describeKind(ranking)}</span>
 					<span class="text-xs text-chalk-subtle">{describeFiguresAndFit(ranking)}</span>
+					<span class="text-xs text-go" hidden={!ranking.isLinedUp}>Lined up</span>
 					<span class="text-xs text-caution" hidden={!ranking.hasNoteWaiting}>A note waits for an answer</span>
 				</span>
 			</a>

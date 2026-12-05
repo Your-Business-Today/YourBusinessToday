@@ -1,13 +1,14 @@
 <script lang="ts">
 	import Button from '$lib/components/site/Button.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
+	import { sendingHoursInWords } from '$lib/data/approaches/sendingHours';
 	import { formatUkDateTime } from '$lib/data/britishDate';
 	import type { SendingStanding } from '$lib/server/approaches/readSendingStanding';
 
 	let { sending: standing, isAdmin }: { sending: SendingStanding; isAdmin: boolean } = $props();
 
 	const { sentToday, limit, sending } = $derived(standing);
-	const switchState = $derived(sending.isAutomatic ? 'On: the weekday run sends every email ready.' : 'Off: every email waits for Send.');
+	const switchState = $derived(sending.isAutomatic ? `On: every email ready goes out ${sendingHoursInWords}, up to the day's limit.` : 'Off: only the emails a person lines up or sends go.');
 	const lastMoved = $derived(sending.switchedAt === null ? '' : ` Last moved ${formatUkDateTime(sending.switchedAt)}.`);
 </script>
 

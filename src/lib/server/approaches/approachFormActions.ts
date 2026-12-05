@@ -66,6 +66,6 @@ export const approachFormActions = {
 		if (!flags.isAdmin) return fail(forbidden, { message: onlyAdministrators });
 		const isAutomatic = (await readField(request, 'automatic')) === switchedOn;
 		await writeApproachSending(supabaseServiceClient(), isAutomatic, user.id);
-		return { message: isAutomatic ? 'Automatic sending is on: the weekday run sends every email ready.' : 'Automatic sending is off: every email waits for Send.' };
+		return { message: isAutomatic ? 'Automatic sending is on: every email ready goes out through the working day, up to the day\'s limit.' : 'Automatic sending is off: only the emails a person lines up or sends go.' };
 	}
 };

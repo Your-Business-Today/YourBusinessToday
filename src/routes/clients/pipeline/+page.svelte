@@ -3,6 +3,7 @@
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import LineUpTodays from '$lib/components/pipeline/LineUpTodays.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import PickMoreProspectsForm from '$lib/components/clients/PickMoreProspectsForm.svelte';
 	import PipelineFirmList from '$lib/components/pipeline/PipelineFirmList.svelte';
@@ -26,6 +27,7 @@
 	const isListCut = $derived(rows.length < countAtStage);
 	const roomToday = $derived(roomLeftToday(sending.limit, sending.sentToday));
 	const openRanking = $derived(rows.find((row) => row.companyNumber === openCompanyNumber)?.ranking ?? null);
+	const linedUpCount = $derived(rows.filter(({ ranking }) => ranking !== null && ranking.isLinedUp).length);
 	const listWidth = $derived(isReadyStage ? 'md:grid-cols-[22rem_minmax(0,1fr)]' : 'md:grid-cols-[16rem_minmax(0,1fr)]');
 	let steppingBefore: FirmStepping | null = null;
 	const stepping = $derived.by(() => {
@@ -52,6 +54,7 @@
 		<StageChips current={stage} byStage={counts.byStage} />
 		{#if isReadyStage}
 			<SendAllReady {sending} readyCount={countAtStage} {isAdmin} />
+			<LineUpTodays {linedUpCount} readyCount={countAtStage} {roomToday} />
 			<SummariseReadyPrompt {rows} />
 		{/if}
 		{#if isResearchingStage}
