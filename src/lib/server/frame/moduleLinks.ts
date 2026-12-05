@@ -12,12 +12,15 @@ import {
 import type { FrameLink } from '$lib/components/frame/frameGroups';
 import type { OrganisationVisitor } from '$lib/data/organisationAccess';
 
-const modulePageFiles = Object.keys(import.meta.glob('/src/routes/organisations/*/*/+page.svelte'));
-const modulePageSegmentPattern = /\/organisations\/[^/]+\/([^/]+)\/\+page\.svelte$/;
+const modulePageFiles = Object.keys(
+	import.meta.glob(['/src/routes/organisations/*/*/+page.svelte', '/src/routes/organisations/*/*/+page.server.ts'])
+);
+const modulePageSegmentPattern = /\/organisations\/[^/]+\/([^/]+)\/\+page(\.svelte|\.server\.ts)$/;
 
 /**
  * A module joins the side bar once its page is built: each module's page is its own task, and it
- * adds its route under /organisations/<id>/, never a line here, so no item leads nowhere.
+ * adds its route under /organisations/<id>/, never a line here, so no item leads nowhere. A page that
+ * only sends the person on, as Sales's opens the Pipeline, is still its page.
  */
 export const modulesWithPages: OrganisationModule[] = organisationModules.filter((module) =>
 	modulePageFiles.some((file) => modulePageSegmentOf(file) === organisationModuleRouteSegments[module])
