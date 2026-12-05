@@ -14,11 +14,12 @@ export function stageAsked(url: URL): PipelineStage {
 	return isPipelineStage(asked) ? asked : openingStage;
 }
 
-/** Everything the Pipeline shows: the stage's firms and counts, the open firm's card, and how sending stands. */
+/** Everything the Pipeline shows: the stage's firms and counts, the open firm's card, the first firm's when none is asked for, and how sending stands. */
 export async function loadPipelinePage(supabase: SupabaseClient, url: URL) {
 	const stage = stageAsked(url);
-	const openFirm = url.searchParams.get('firm');
-	const [view, card, sending] = await Promise.all([readPipeline(supabase, stage), openCard(supabase, openFirm), readSendingStanding(supabase)]);
+	const [view, sending] = await Promise.all([readPipeline(supabase, stage), readSendingStanding(supabase)]);
+	const firstFirm = view.rows[0]?.companyNumber ?? null;
+	const card = await openCard(supabase, url.searchParams.get('firm') ?? firstFirm);
 	return { view, card, sending };
 }
 
