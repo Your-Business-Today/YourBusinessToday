@@ -7,6 +7,7 @@ const firm: PickedProspect = {
 	companyNumber: '01234567',
 	name: 'FIRM LTD',
 	registeredAddress: '1 High Street, Surbiton',
+	ground: { outcode: 'KT6', territoryName: 'Surbiton' },
 	cash: 250_000,
 	averageEmployees: 22,
 	accountsMadeUpTo: null,

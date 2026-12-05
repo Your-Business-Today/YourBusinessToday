@@ -6,7 +6,6 @@ import { billingSchedulesSourceName } from './billingSchedulesSource';
 import { deployWindowsSourceName } from './deployWindowsSource';
 import { fillTerritoriesSourceName } from './fillTerritoriesSource';
 import { salesScoreboardSourceName } from './salesScoreboardSource';
-import { tradingPlacesSourceName } from './tradingPlacesSource';
 import { validateWatchSourceName } from './watchSources';
 
 vi.mock('$env/static/public', () => ({ PUBLIC_SUPABASE_URL: 'https://files.example/', PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-key' }));
@@ -25,6 +24,9 @@ function isDailyAtMost(schedule: string): boolean {
 	return oneMinuteOrHour.test(minute) && oneMinuteOrHour.test(hour);
 }
 
+const filingsSourceName = 'filings';
+const coveringSourceName = 'cash_screens';
+const coveringKnockHours = [21, 22, 23, 0, 1, 2, 3, 4];
 const hoursInADay = 24;
 const firstSendingKnockHour = 8;
 const sendingKnocksEachDay = 10;
@@ -68,14 +70,19 @@ describe("Vercel's crons", () => {
 		expect(sendingKnocks).toEqual(Array.from({ length: sendingKnocksEachDay }, (_, index) => `25 ${firstSendingKnockHour + index} * * 1-5`));
 	});
 
-	it('knock the filling of territories at twenty past two, three and four UTC, so three fill in a night before their postcodes are placed at five past six', () => {
+	it('knock the filling of territories at twenty past two, three and four UTC, so three fill in a night', () => {
 		const fillKnocks = crons.filter((cron) => cron.path === `${cronDoor}${fillTerritoriesSourceName}`).map((cron) => cron.schedule);
 		expect(fillKnocks).toEqual(['20 2 * * *', '20 3 * * *', '20 4 * * *']);
 	});
 
-	it('knock the loading of trading places at ten to three, four and five UTC, half an hour after each territory is filled, so three load in a night', () => {
-		const placesKnocks = crons.filter((cron) => cron.path === `${cronDoor}${tradingPlacesSourceName}`).map((cron) => cron.schedule);
-		expect(placesKnocks).toEqual(['50 2 * * *', '50 3 * * *', '50 4 * * *']);
+	it('knock the covering of districts at twenty to each hour from nine at night to four in the morning UTC, so the ground is read through the night with nobody starting it', () => {
+		const coveringKnocks = crons.filter((cron) => cron.path === `${cronDoor}${coveringSourceName}`).map((cron) => cron.schedule);
+		expect(coveringKnocks).toEqual(coveringKnockHours.map((hour) => `40 ${hour} * * *`));
+	});
+
+	it('knock the check of followed firms at seven UTC every day, so the Pipeline, the leads and the clients are checked daily', () => {
+		const filingKnocks = crons.filter((cron) => cron.path === `${cronDoor}${filingsSourceName}`).map((cron) => cron.schedule);
+		expect(filingKnocks).toEqual(['0 7 * * *']);
 	});
 
 	it('knock the sales scoreboard at a quarter past six, seven and eight UTC on Mondays, so one lands after 07:00 UK time all year', () => {

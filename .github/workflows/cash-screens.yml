@@ -1,8 +1,9 @@
 name: cash screens
 
 # Vercel's Hobby plan runs a cron once a day at most, so this workflow knocks on the site's cron door instead.
-# The door carries on the oldest screen of a territory for cash that staff have started, for four minutes at a
-# time, and answers at once when no screen is waiting. GitHub fires a five-minute schedule on this repository
+# The door carries on the screen whose turn it is in the covering of districts, for four minutes at a time,
+# starting the next district itself, and answers at once when all the ground is covered. Vercel's own crons
+# knock it through the night as well. GitHub fires a five-minute schedule on this repository
 # only a few times a day, so one run keeps knocking until the door says nothing is left waiting: a screen left
 # alone is finished the next time the schedule fires, and a staff member who is waiting for one carries it on
 # from their own Claude (carry_on_cash_screen). Companies House allows 600 calls every five minutes, so a knock

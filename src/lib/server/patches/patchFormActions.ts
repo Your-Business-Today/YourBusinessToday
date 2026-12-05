@@ -8,13 +8,11 @@ const patchesPage = '/clients/patches';
 const postcodesUnreachable = 'The postcode service could not be reached just now — try again in a moment.';
 const serviceUnavailable = 503;
 
+/** The districts typed and the suggested ones ticked arrive apart and are one list. */
 export function readPatchFields(formData: FormData): PatchFields {
-	return {
-		name: String(formData.get('name') ?? ''),
-		centrePostcode: String(formData.get('centrePostcode') ?? ''),
-		radiusMiles: String(formData.get('radiusMiles') ?? ''),
-		sicCodes: String(formData.get('sicCodes') ?? '')
-	};
+	const typed = String(formData.get('districts') ?? '');
+	const ticked = formData.getAll('district').map(String);
+	return { name: String(formData.get('name') ?? ''), districts: [typed, ...ticked].join(', ') };
 }
 
 /** The postcode service being down costs the save, never the page. */
@@ -37,6 +35,6 @@ export const patchFormActions = {
 		if (outcome === null) return fail(serviceUnavailable, { message: postcodesUnreachable });
 		const notCreated = refusalFor(outcome, seed);
 		if (outcome.kind !== patchOutcomes.created) return fail(400, { message: notCreated });
-		redirect(303, `${patchesPage}/${outcome.patchId}`);
+		redirect(303, patchesPage);
 	}
 };

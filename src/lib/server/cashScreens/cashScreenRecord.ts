@@ -4,6 +4,8 @@ import type { CashScreenNarrowing } from '$lib/data/cashScreenRules';
 export type CashScreen = CashScreenNarrowing & {
 	id: string;
 	patchId: string;
+	/** The one district a screen the covering run started reads; empty for a screen of a whole territory. */
+	outcode: string;
 	startedByAccountId: string | null;
 	startedAt: string;
 	resumeAfter: string;
@@ -11,12 +13,13 @@ export type CashScreen = CashScreenNarrowing & {
 	finishedAt: string | null;
 };
 
-export const cashScreenColumns = 'id, patch_id, sector, sic_code, least_cash, started_by_account_id, started_at, resume_after, companies_done, finished_at';
+export const cashScreenColumns = 'id, patch_id, outcode, sector, sic_code, least_cash, started_by_account_id, started_at, resume_after, companies_done, finished_at';
 
 export function parseCashScreen(row: Record<string, unknown>): CashScreen {
 	return {
 		id: row.id as string,
 		patchId: row.patch_id as string,
+		outcode: (row.outcode ?? '') as string,
 		sector: (row.sector ?? '') as string,
 		sicCode: (row.sic_code ?? '') as string,
 		leastCash: Number(row.least_cash),

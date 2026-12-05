@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { companiesToScreen } from './companiesToScreen';
 import { finishCashScreen, markScreenProgress } from './cashScreenWriter';
+import { markCovered } from '$lib/server/coverage/districtCoverWriter';
 import { millisecondsUntilCallsAllowed, RateBudgetSpent, stoppingCallsAt } from '$lib/server/companiesHouse/rateBudget';
 import { readSuppressedCompanies } from '$lib/server/register/registerWriter';
 import { screenInTurn } from './screenInTurn';
@@ -31,7 +32,7 @@ export async function carryOnCashScreen(supabase: SupabaseClient, screen: CashSc
 	const isOutOfTime = () => Date.now() > stopAtMilliseconds;
 	const turn = { companyNumbers, resumeAfter: screen.resumeAfter, companiesDone: screen.companiesDone, screenOne, markDone, isOutOfTime };
 	const result = await stoppingCallsAt(stopAtMilliseconds, () => screenInTurn(turn));
-	if (result.isFinished) await finishCashScreen(supabase, screen.id);
+	if (result.isFinished) await finishCovering(supabase, screen);
 	return {
 		lastDone: result.lastDone,
 		screenedThisTurn: result.screenedThisRun,
@@ -40,6 +41,11 @@ export async function carryOnCashScreen(supabase: SupabaseClient, screen: CashSc
 		isFinished: result.isFinished,
 		secondsUntilMoreCalls: Math.ceil(millisecondsUntilCallsAllowed() / millisecondsPerSecond)
 	};
+}
+
+async function finishCovering(supabase: SupabaseClient, screen: CashScreen): Promise<void> {
+	await finishCashScreen(supabase, screen.id);
+	await markCovered(supabase, screen);
 }
 
 /** A company Companies House allowed no more calls for inside the turn's time is not screened; any other failure is a fault. */

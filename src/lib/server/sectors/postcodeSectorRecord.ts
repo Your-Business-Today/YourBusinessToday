@@ -1,3 +1,4 @@
+import type { GeoJsonObject } from 'geojson';
 import type { Coordinates } from '$lib/data/distance';
 
 /** A postcode sector on the ground: its centroid, how many unit postcodes it holds, and a boundary when one has been drawn. */
@@ -5,7 +6,7 @@ export type PostcodeSector = Coordinates & {
 	sector: string;
 	outcode: string;
 	unitPostcodeCount: number;
-	boundary: GeoJSON.GeoJsonObject | null;
+	boundary: GeoJsonObject | null;
 	boundarySource: string;
 };
 
@@ -18,7 +19,7 @@ export function parsePostcodeSectorRecord(row: Record<string, unknown>): Postcod
 		latitude: Number(row.latitude),
 		longitude: Number(row.longitude),
 		unitPostcodeCount: Number(row.unit_postcode_count ?? 0),
-		boundary: (row.boundary ?? null) as GeoJSON.GeoJsonObject | null,
+		boundary: (row.boundary ?? null) as GeoJsonObject | null,
 		boundarySource: (row.boundary_source ?? '') as string
 	};
 }

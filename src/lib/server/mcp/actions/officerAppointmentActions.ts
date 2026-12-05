@@ -40,7 +40,7 @@ export const officerAppointmentActions: McpAction[] = [
 		guidance:
 			'Choose from what read_person_appointments listed, by company number. Each company goes on the register as a ' +
 			'lead with the person listed at it in their officer role; a group name puts them all under a new parent company ' +
-			`with the person as its owner (the People page suggests "<surname> group"). The name is at most ${companyResearchLimits.longestName} characters.`,
+			`with the person as its owner (the person's record suggests "<surname> group"). The name is at most ${companyResearchLimits.longestName} characters.`,
 		inputSchema: objectSchema(
 			{
 				personId: personIdField,

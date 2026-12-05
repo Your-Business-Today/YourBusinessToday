@@ -11,7 +11,7 @@ let turn: ScreenTurnReport;
 
 vi.mock('$lib/server/companiesHouse/companiesHouseRequest', () => ({ isCompaniesHouseConfigured: () => companiesHouse.isConfigured }));
 vi.mock('$lib/server/register/watchRegister', () => ({ companiesHouseNotConfigured: notConfigured }));
-vi.mock('./cashScreenWriter', () => ({ readOldestUnfinishedScreen: async () => screensWaiting[0] ?? null }));
+vi.mock('$lib/server/coverage/screenToCarryOn', () => ({ screenToCarryOn: async () => screensWaiting[0] ?? null }));
 vi.mock('./carryOnCashScreen', () => ({
 	carryOnCashScreen: async () => {
 		if (turn.isFinished) screensWaiting = screensWaiting.slice(1);

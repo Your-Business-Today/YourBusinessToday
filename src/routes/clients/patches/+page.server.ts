@@ -1,32 +1,30 @@
-import { listPatchesWithCentres } from '$lib/server/patches/listPatchesWithCentres';
+import { coverFormActions } from '$lib/server/coverage/coverFormActions';
+import { parseRadiusMiles } from '$lib/data/mapRadii';
 import { patchFormActions } from '$lib/server/patches/patchFormActions';
-import { describeNearQuery, readNearPoint } from '$lib/data/nearPoint';
+import { readTerritoryCoverage } from '$lib/server/coverage/readTerritoryCoverage';
 import { requireStaff } from '$lib/server/auth/requireStaff';
-import { reverseLookupPostcode } from '$lib/server/postcodes/reverseLookupPostcode';
-import type { Coordinates } from '$lib/data/distance';
+import { suggestDistricts, type DistrictSearch, type DistrictSuggestion } from '$lib/server/patches/suggestDistricts';
 import type { Actions, PageServerLoad } from './$types';
 
-const noPostcodeThere = 'No postcode lies within 20 km of where you clicked — zoom in and click on land, or type a postcode.';
+const placeNotFound = 'No town or postcode of that name was found — check it, or type the districts yourself.';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	await requireStaff(locals);
-	const near = readNearPoint(url.searchParams);
-	const [patches, suggestedPostcode] = await Promise.all([listPatchesWithCentres(locals.supabase), postcodeNear(near)]);
-	const isClickWithoutPostcode = near !== null && suggestedPostcode === '';
-	const notice = isClickWithoutPostcode ? noPostcodeThere : null;
-	return { patches, suggestedPostcode, notice, nearQuery: near === null ? '' : describeNearQuery(near) };
+	const place = (url.searchParams.get('around') ?? '').trim();
+	const search = { place, radiusMiles: parseRadiusMiles(url.searchParams.get('radius')) };
+	const [coverage, suggestion] = await Promise.all([readTerritoryCoverage(locals.supabase), place === '' ? null : suggestOrNull(locals.supabase, search)]);
+	const isPlaceUnknown = place !== '' && suggestion === null;
+	return { coverage, search, suggestion, notice: isPlaceUnknown ? placeNotFound : null };
 };
 
-/** The postcode under a map click prefills the form; postcodes.io being unreachable costs the suggestion, never the page. */
-async function postcodeNear(point: Coordinates | null): Promise<string> {
-	if (point === null) return '';
+/** postcodes.io being unreachable costs the suggestion, never the page. */
+async function suggestOrNull(supabase: App.Locals['supabase'], search: DistrictSearch): Promise<DistrictSuggestion | null> {
 	try {
-		const location = await reverseLookupPostcode(point);
-		return location?.postcode ?? '';
+		return await suggestDistricts(supabase, search);
 	} catch (failure) {
-		console.error('Reverse postcode lookup failed', failure);
-		return '';
+		console.error('District suggestion failed', failure);
+		return null;
 	}
 }
 
-export const actions: Actions = { ...patchFormActions };
+export const actions: Actions = { ...patchFormActions, ...coverFormActions };

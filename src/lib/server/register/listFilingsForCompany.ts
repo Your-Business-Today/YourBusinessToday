@@ -4,7 +4,7 @@ import type { ClassifiedFiling } from '$lib/server/companiesHouse/filingHistoryR
 
 const mostFilingsRead = 50;
 
-/** The filings the weekly sweep stored for a company, newest first. */
+/** The filings kept for a company, newest first. */
 export async function listFilingsForCompany(supabase: SupabaseClient, companyNumber: string): Promise<ClassifiedFiling[]> {
 	if (companyNumber === '') return [];
 	const { data, error } = await supabase

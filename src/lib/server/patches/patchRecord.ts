@@ -12,12 +12,12 @@ export type Patch = {
 };
 
 export const patchColumns =
-	'id, name, centre_postcode, radius_miles, sic_codes, owner_account_id, created_at, patch_outcodes(outcode)';
+	'id, name, centre_postcode, radius_miles, sic_codes, owner_account_id, created_at, territory_districts(outcode)';
 
 type OutcodeRow = { outcode: string };
 
 export function parsePatchRecord(row: Record<string, unknown>): Patch {
-	const outcodeRows = (row.patch_outcodes ?? []) as OutcodeRow[];
+	const outcodeRows = (row.territory_districts ?? []) as OutcodeRow[];
 	return {
 		id: row.id as string,
 		name: row.name as string,

@@ -8,6 +8,7 @@
 	import PipelineFirmList from '$lib/components/pipeline/PipelineFirmList.svelte';
 	import PipelineReadingPanel from '$lib/components/pipeline/PipelineReadingPanel.svelte';
 	import ReadyRankingList from '$lib/components/pipeline/ReadyRankingList.svelte';
+	import SalesSearchBox from '$lib/components/salesSearch/SalesSearchBox.svelte';
 	import SendingStrip from '$lib/components/pipeline/SendingStrip.svelte';
 	import SummariseReadyPrompt from '$lib/components/pipeline/SummariseReadyPrompt.svelte';
 	import StageChips from '$lib/components/pipeline/StageChips.svelte';
@@ -50,6 +51,7 @@
 		</div>
 		<PickMoreProspectsForm />
 	</div>
+	<SalesSearchBox />
 	<FormErrorNote message={form?.message ?? null} />
 
 	<DashboardPanel>

@@ -40,7 +40,3 @@ export function standingOfPin(pin: AreaPin): PinStanding {
 	if (pin.isNonTrading) return 'nonTrading';
 	return 'unlisted';
 }
-
-export function resolveColourToken(token: string): string {
-	return getComputedStyle(document.documentElement).getPropertyValue(token).trim();
-}

@@ -8,8 +8,9 @@
 	import DangerConfirmModal from '$lib/components/site/DangerConfirmModal.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import Modal from '$lib/components/site/Modal.svelte';
+	import PersonChangesPanel from '$lib/components/people/PersonChangesPanel.svelte';
 	import PersonCompanyList from '$lib/components/people/PersonCompanyList.svelte';
-	import PersonEventLedger from '$lib/components/people/PersonEventLedger.svelte';
+	import PersonHistorySection from '$lib/components/people/PersonHistorySection.svelte';
 	import PersonFieldsForm from '$lib/components/people/PersonFieldsForm.svelte';
 	import PersonHeader from '$lib/components/people/PersonHeader.svelte';
 	import PersonAddAnything from '$lib/components/people/PersonAddAnything.svelte';
@@ -57,8 +58,11 @@
 	<PersonCompanyList
 		companies={data.companies}
 		parents={data.parents}
+		pipelineFirms={data.pipelineFirms}
 		canImport={person.officerId !== null && data.pendingAppointments === null}
 	/>
+
+	<PersonChangesPanel reading={data.officerChanges} />
 
 	<PersonNetwork personId={person.id} personName={person.name} connections={data.connections} route={data.route} />
 
@@ -69,10 +73,7 @@
 		<PersonNoteTimeline personId={person.id} notes={person.notes} />
 	</section>
 
-	<section class="flex flex-col gap-4">
-		<h2 class="font-display text-xl">History</h2>
-		<PersonEventLedger events={data.events} />
-	</section>
+	<PersonHistorySection events={data.events} />
 
 	<PersonNetworkData person={{ id: person.id, name: person.name }} mark={data.neverApproach} />
 </div>

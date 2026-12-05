@@ -29,7 +29,7 @@
 </script>
 
 <div class="flex flex-col gap-3">
-	<a href="/people" class="font-display text-sm text-chalk/50 hover:text-chalk">← People</a>
+	<a href="/clients/search" class="font-display text-sm text-chalk/50 hover:text-chalk">← Search</a>
 	<div class="flex flex-wrap items-start justify-between gap-4">
 		<div class="flex flex-col gap-1">
 			<PageTitle>{person.name}</PageTitle>

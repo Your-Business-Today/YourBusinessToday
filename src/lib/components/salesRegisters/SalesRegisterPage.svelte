@@ -4,6 +4,7 @@
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import RegisterStageTabs from './RegisterStageTabs.svelte';
 	import PitchStepTabs from './PitchStepTabs.svelte';
+	import SalesSearchBox from '$lib/components/salesSearch/SalesSearchBox.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import type { SalesRegister } from '$lib/data/salesRegisters';
@@ -37,6 +38,7 @@
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
+	<SalesSearchBox />
 	<nav aria-label="Stages">
 		<RegisterStageTabs
 			{register}

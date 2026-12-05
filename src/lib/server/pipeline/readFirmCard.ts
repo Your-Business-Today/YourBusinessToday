@@ -3,6 +3,7 @@ import { emailedElsewhere, pipelineLineOf, sharedLine } from '$lib/data/pipeline
 import { findingsInOrder } from '$lib/data/prospectResearch/prospectFinding';
 import { historyOf } from '$lib/data/pipeline/firmHistory';
 import { isAddedSince } from '$lib/data/prospectContext/contextItem';
+import { changesKeptFor } from '$lib/server/changes/changesKeptFor';
 import { readDiscussion } from '$lib/server/approachDiscussion/readDiscussion';
 import { readFindings } from '$lib/server/prospectResearch/findingWriter';
 import { readFirmContext } from '$lib/server/prospectContext/contextWriter';
@@ -12,6 +13,7 @@ import { readSummary } from '$lib/server/prospectSummary/summaryWriter';
 import { readLinkedFirms } from '$lib/server/prospectLinks/readLinkedFirms';
 import { readWayIn } from '$lib/server/pickedProspects/readWayIn';
 import { stageOf, type PipelineFacts } from '$lib/data/pipeline/pipelineFacts';
+import { whyPicked } from '$lib/data/pickedProspects/whyPicked';
 import type { FirmCard } from '$lib/data/pipeline/firmCard';
 import type { LinkedFirm } from '$lib/data/prospectLinks/linkedFirm';
 import type { NamedRoute } from '$lib/server/network/readNetwork';
@@ -28,22 +30,23 @@ export type FirmCardReading = Omit<FirmCard, 'route'> & { namedRoute: NamedRoute
 export async function readFirmCard(supabase: SupabaseClient, prospect: PickedProspect): Promise<FirmCardReading> {
 	const { companyNumber } = prospect;
 	const linked = await readLinkedFirms(supabase, companyNumber);
-	const [findings, standing, wayIn, context, ranked] = await Promise.all([
+	const [findings, standing, wayIn, context, ranked, changes] = await Promise.all([
 		readFindings(supabase, companyNumber),
 		readFirmStanding(supabase, prospect, linked),
 		readWayIn(supabase, prospect),
 		readFirmContext(supabase, companyNumber),
-		readRankedOn(supabase, prospect)
+		readRankedOn(supabase, prospect),
+		changesKeptFor(supabase, companyNumber)
 	]);
 	const { facts, approach, after } = standing;
 	const stage = stageOf(facts);
 	const name = prospect.name === '' ? companyNumber : prospect.name;
 	const hasContextSinceEmail = approach !== null && approach.sentAt === null && isAddedSince(context, approach.draftedAt);
-	const shown = { line: lineOf(facts, stage, linked), research: findingsInOrder(findings), people: wayIn.directors, linked, context, hasContextSinceEmail };
+	const shown = { line: lineOf(facts, stage, linked), whyPicked: whyPicked(prospect), research: findingsInOrder(findings), people: wayIn.directors, linked, context, hasContextSinceEmail };
 	const { invitation } = after;
 	const links = { leadHref: prospect.clientId === null ? null : `/clients/${prospect.clientId}`, meetingHref: invitation === null ? null : `/clients/meetings/${invitation.id}` };
 	const discussion = await readDiscussion(supabase, approach?.id ?? null);
-	return { companyNumber, name, stage, ...ranked, ...shown, history: historyOf({ ...after, approach }), ...links, namedRoute: wayIn.route, approach, discussion };
+	return { companyNumber, name, stage, ...ranked, ...shown, history: historyOf({ ...after, approach }), changes, ...links, namedRoute: wayIn.route, approach, discussion };
 }
 
 /** What the firm is ranked on: its key financials and the summary kept of its findings. */
