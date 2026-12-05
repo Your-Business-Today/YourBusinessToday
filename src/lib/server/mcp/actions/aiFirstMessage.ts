@@ -8,8 +8,8 @@ export const aiFirstMessage =
 	'race to become AI-first, and over time the AI-first companies become the leaders of their industry. Whoever gets ' +
 	'there first is likely to win, because the gains of AI compound and it lets them undercut their competitors. The ' +
 	'savings: a harness makes everything more efficient, and it can let a firm drop software it is holding together. ' +
-	'The two businesses we already run this way save more than they spend with us, before a single staff cost is ' +
-	'counted. On staff, the cost comes down to only the people needed to keep a human in the loop. The growth: once ' +
+	'We already do this for a number of UK businesses. Each saves more than it spends with us, before a single ' +
+	'staff cost is counted. Never give how many, nor say "the two businesses": it reads as though we have only two. On staff, the cost comes down to only the people needed to keep a human in the loop. The growth: once ' +
 	'a firm is AI-first and everything is harnessed, the people it has are reallocated to do what it does today at ' +
 	'scale and to a higher quality. How we do it is ours alone, said in plain words: we start ' +
 	'from how the business really runs and build its own software on top of that, so what its people know lives in ' +

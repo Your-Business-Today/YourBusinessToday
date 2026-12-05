@@ -52,8 +52,8 @@ const approvedPattern =
 	'Whoever does it first tends to win, because the gains of AI compound. They can also price below everyone else. ' +
 	'I would like that to be Glenmore House among the venues around Surbiton.\n\nAn AI-first business costs less to run. Once ' +
 	'everything runs through one harness, the enquiries, the diary and the quotes stop being held together by hand. ' +
-	'Often some of the software you pay for can go. The two businesses we already run this way save more than they ' +
-	'spend with us, before staff costs are counted. On staff, the cost comes down to the people needed to keep a ' +
+	'Often some of the software you pay for can go. We already do this for a number of UK businesses. Each saves ' +
+	'more than it spends with us, before staff costs are counted. On staff, the cost comes down to the people needed to keep a ' +
 	'human in the loop.\n\nThe real prize is growth. The people you have now are freed from the typing ' +
 	'and the chasing. They do what Glenmore House does today at a bigger scale. They do it to a higher standard too. ' +
 	'More weddings and more lodge nights, run better, by the same team.\n\nWe start with how Glenmore House really ' +
