@@ -21,11 +21,11 @@ export async function insertApproach(supabase: SupabaseClient, batchId: string, 
 	if (error) throw error;
 }
 
-/** The emails waiting to go, to the firms named or to any: drafted, or failed on an earlier try, and written from the firm's research; the oldest first. */
+/** The emails waiting to go, to the firms named or to any: drafted, or failed on an earlier try, and written from the firm's research; in ranked order, the ones nobody has placed after them, the oldest first. */
 export async function readSendableDrafts(supabase: SupabaseClient, companyNumbers: string[] | null): Promise<ProspectApproach[]> {
 	const waiting = supabase.from(approachTables.approaches).select(approachColumns).in('state', waitingToGo).not('paragraph_findings', 'is', null);
 	const query = companyNumbers === null ? waiting : waiting.in('company_number', companyNumbers);
-	const { data, error } = await query.order('drafted_at');
+	const { data, error } = await query.order('ready_rank', { nullsFirst: false }).order('drafted_at');
 	if (error) throw error;
 	return data.map(parseApproachRow);
 }

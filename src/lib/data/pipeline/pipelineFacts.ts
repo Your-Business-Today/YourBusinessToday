@@ -5,7 +5,7 @@ import { researchTopicOrder } from '../prospectResearch/researchTopics';
 /**
  * What is known of one picked firm's way through the pipeline: its research, its latest approach and any reply. A
  * firm linked with others carries the group's email: the firm it is addressed to, and whether it is regarding
- * exactly the firms linked now.
+ * exactly the firms linked now, and the place it holds among the emails ready, when someone has given it one.
  */
 export type PipelineFacts = {
 	companyNumber: string;
@@ -18,6 +18,7 @@ export type PipelineFacts = {
 	subject: string;
 	sentAt: string | null;
 	draftedAt: string | null;
+	readyRank: number | null;
 	emailedCompanyNumber: string | null;
 	coveredCompanyNumbers: string[];
 	isWrittenForLinkedFirms: boolean;
@@ -35,6 +36,7 @@ export const nothingYet = {
 	subject: '',
 	sentAt: null,
 	draftedAt: null,
+	readyRank: null,
 	emailedCompanyNumber: null,
 	coveredCompanyNumbers: [],
 	isWrittenForLinkedFirms: true,

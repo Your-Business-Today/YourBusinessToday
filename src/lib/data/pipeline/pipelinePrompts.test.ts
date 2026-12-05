@@ -6,7 +6,7 @@ import { summaryPromptOf } from '../prospectSummary/summaryPrompt';
 import { researchTopicOrder, researchTopics } from '../prospectResearch/researchTopics';
 import type { FirmCard } from './firmCard';
 
-const rows = Array.from({ length: 12 }, (_, index) => ({ companyNumber: `0000000${index}`.slice(-8), name: `FIRM ${index} LTD`, stage: pipelineStages.researching, line: '0 of 5 found' }));
+const rows = Array.from({ length: 12 }, (_, index) => ({ companyNumber: `0000000${index}`.slice(-8), name: `FIRM ${index} LTD`, stage: pipelineStages.researching, line: '0 of 5 found', ranking: null }));
 const card = {
 	companyNumber: '04512966',
 	name: 'ACTIVE CONNECT LTD',

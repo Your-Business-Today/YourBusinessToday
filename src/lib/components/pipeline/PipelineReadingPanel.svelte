@@ -3,11 +3,13 @@
 	import FirmActions from './FirmActions.svelte';
 	import FirmCardView from './FirmCardView.svelte';
 	import FirmStepper from './FirmStepper.svelte';
+	import RankControls from './RankControls.svelte';
 	import { pickedFirmPage } from '$lib/data/pickedProspects/pickedFirmPage';
 	import type { FirmCard } from '$lib/data/pipeline/firmCard';
 	import type { FirmStepping } from '$lib/data/pipeline/pipelineStepping';
+	import type { ReadyRanking } from '$lib/data/approachRanking/readyRanking';
 
-	let { card, stepping }: { card: FirmCard | null; stepping: FirmStepping | null } = $props();
+	let { card, stepping, ranking }: { card: FirmCard | null; stepping: FirmStepping | null; ranking: ReadyRanking | null } = $props();
 </script>
 
 <div class="flex min-w-0 flex-col">
@@ -16,6 +18,9 @@
 	{:else}
 		{#if stepping !== null}
 			<FirmStepper {stepping} />
+		{/if}
+		{#if ranking !== null}
+			<RankControls companyNumber={card.companyNumber} {ranking} />
 		{/if}
 		<h2 class="px-6 pt-4 font-display text-lg font-semibold text-chalk">{card.name}</h2>
 		<FirmCardView {card}>

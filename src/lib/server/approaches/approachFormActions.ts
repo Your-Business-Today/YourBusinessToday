@@ -3,6 +3,7 @@ import { describeSending } from '$lib/data/approaches/describeSending';
 import { describeSkip } from '$lib/data/pipeline/describeSkip';
 import { isSendingLimitChoice, sendingLimitChoices } from '$lib/data/approaches/sendingWarmUp';
 import { getProfileFlags } from '$lib/server/auth/getProfileFlags';
+import { describeRanked, rankFirmApproach } from '$lib/server/approachRanking/rankFirmApproach';
 import { requireStaff } from '$lib/server/auth/requireStaff';
 import { sendAllReady, sendFirmApproach } from './sendReadyApproaches';
 import { skipFirm } from '$lib/server/pipeline/skipFirm';
@@ -22,7 +23,7 @@ async function readField(request: Request, field: string): Promise<string> {
 	return String((await request.formData()).get(field) ?? '');
 }
 
-/** The Pipeline's forms: Send one firm's email, Send all, Skip a firm, and move the automatic switch. */
+/** The Pipeline's forms: Send one firm's email, Send all, Skip a firm, move its email to a place at Ready to send, and move the automatic switch. */
 export const approachFormActions = {
 	send: async ({ locals, request }: FormEvent) => {
 		const sender = await requireStaff(locals);
@@ -41,6 +42,13 @@ export const approachFormActions = {
 		const skipped = await skipFirm(locals.supabase, await readField(request, 'companyNumber'));
 		if (typeof skipped === 'string') return fail(badRequest, { message: skipped });
 		return { message: describeSkip(skipped) };
+	},
+	rank: async ({ locals, request }: FormEvent) => {
+		await requireStaff(locals);
+		const form = await request.formData();
+		const ranked = await rankFirmApproach(locals.supabase, String(form.get('companyNumber') ?? ''), Number(form.get('place')));
+		if (typeof ranked === 'string') return fail(badRequest, { message: ranked });
+		return { message: describeRanked(ranked) };
 	},
 	switch: async ({ locals, request }: FormEvent) => {
 		const user = await requireStaff(locals);
