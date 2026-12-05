@@ -20,6 +20,7 @@ describe('the pattern every approach is written to', () => {
 		expect(approachStyleRefusal('Making Glenmore House an AI-first venue', email)).toBeNull();
 		expect(draftProspectApproachGuidance).toContain('inferred from what they publish');
 		expect(draftProspectApproachGuidance).not.toContain('My guess is');
+		expect(draftProspectApproachGuidance).toContain('whether we partner together to take Glenmore House AI-first');
 	});
 
 	it('makes the case in three prose paragraphs: the race, the savings, the growth', () => {

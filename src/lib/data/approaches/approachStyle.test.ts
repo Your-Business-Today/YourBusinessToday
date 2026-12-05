@@ -31,6 +31,10 @@ describe('how an approach must read', () => {
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nAn AI-first business costs less to run. A team your size feels it.')).toBeNull();
 	});
 
+	it('refuses a close that offers to automate one thing first', () => {
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nI will come back with what we would automate first.')).toContain('automate one thing first');
+	});
+
 	it('refuses a guess instead of an inference', () => {
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nMy guess is each job starts as a call.')).toContain('guesses');
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nI imagine the paperwork takes time.')).toContain('guesses');

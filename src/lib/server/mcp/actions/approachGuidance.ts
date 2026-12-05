@@ -29,9 +29,11 @@ const shapeOfTheEmail =
 	'carries its idea on its own, such as "An AI-first business costs less to run." Never open one with a heading or ' +
 	'a one-word label such as "Efficiency." or "The savings:", nor with a filler that only leads in, such as "Then ' +
 	'there are the savings." or "That is where the growth comes from." Close keen to ' +
-	'start, in one paragraph: we start from how the firm really runs and build its own software on top of that, then ' +
-	'one ask, a short visit or call to be shown how one piece of their work travels from start to finish, after ' +
-	`which ${senderFirstName} comes back with what we would automate first. Sign it "${sender}" and "Your Business ` +
+	'start, in one paragraph: we start from how the firm really runs and build its own software on top of that. ' +
+	'Becoming AI-first changes the whole business, so it is a partnership and never done one process at a time. ' +
+	'The one ask is a meeting, at their place where the findings give one, to discuss whether we partner together ' +
+	'to take the firm AI-first. Never offer to look at one process, nor to come back with what we would automate ' +
+	`first. Sign it "${sender}" and "Your Business ` +
 	'Today" on the line below. Never write as James or sign as James: every approach is from ' +
 	`${sender}, who takes the meeting. About 250 words. The subject names the firm and what it becomes, such as "Making ` +
 	'Glenmore House an AI-first venue".';
@@ -51,9 +53,9 @@ const approvedPattern =
 	'human in the loop.\n\nThe real prize is growth. The people you have now are freed from the typing ' +
 	'and the chasing. They do what Glenmore House does today at a bigger scale. They do it to a higher standard too. ' +
 	'More weddings and more lodge nights, run better, by the same team.\n\nWe start with how Glenmore House really ' +
-	'runs. Then we build your own software on top of it. I am keen to get started. Could I come to The Crescent for ' +
-	'half an hour? You could show me how a wedding enquiry travels from the form to the day. I will come back with ' +
-	`what we would automate first.\n\n${sender}\nYour Business Today"`;
+	'runs. Then we build your own software on top of it. Becoming AI-first changes the whole business. It is not ' +
+	'something done a little at a time. I would like to meet you to discuss whether we partner together to take ' +
+	`Glenmore House AI-first. Could I come to The Crescent next week?\n\n${sender}\nYour Business Today"`;
 
 const whatTheSiteAdds =
 	'No attachments and no links: the site adds who we are and the opt-out line beneath every email. This only ' +
