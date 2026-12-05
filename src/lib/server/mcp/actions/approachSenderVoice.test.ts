@@ -24,5 +24,7 @@ describe('the pattern every approach is written to', () => {
 	it('makes the case in three prose paragraphs: the race, the savings, the growth', () => {
 		expect(draftProspectApproachGuidance).toContain('the race, the savings, the growth');
 		expect(draftProspectApproachGuidance).not.toContain('take away. Efficiency.');
+		expect(draftProspectApproachGuidance).toContain('We are based in south London.');
+		expect(draftProspectApproachGuidance).not.toContain('down the road in Sutton');
 	});
 });
