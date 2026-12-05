@@ -4,7 +4,8 @@ import { paragraphsOf } from './paragraphFindings';
 /**
  * How an approach must read, checked before it is kept (James, 4 Dec 2026): short clear sentences, no ", and", no
  * dashes, and written as the meeting host, never as James. A draft that breaks one is refused, never mended. Each part
- * of the case is prose (James, 5 Dec 2026), so no paragraph opens with a label of up to three words.
+ * of the case is prose (James, 5 Dec 2026), so no paragraph opens with a label of up to three words. Becoming AI-first is a whole-business partnership,
+ * so the close never offers to automate one thing first (James, 5 Dec 2026).
  */
 export const approachStyle = { longestSentenceWords: 25, longestLabelWords: 3 } as const;
 
@@ -16,6 +17,7 @@ const nothingDrafted = ' Nothing was drafted.';
 const oneWordSentence = /^[^\s.:!?]+\.\s+\S/;
 const roughFigure = /\b(around|about|roughly|approximately|nearly|almost|some)\s+£?\d/i;
 const guessing = /\b(my guess|I expect|I imagine|I suspect|I would guess|I'd guess)\b/i;
+const piecemealClose = /\b(automate first|automate one|what we would automate)\b/i;
 const fillerOpening = /^(then|also|next|plus|and|so|that is where)\b/i;
 const shortLabel = new RegExp(`^(\\S+\\s+){0,${approachStyle.longestLabelWords - 1}}\\S+:\\s+\\S`);
 
@@ -42,6 +44,8 @@ export function approachStyleRefusal(subject: string, body: string): string | nu
 	if (filler !== undefined) return `A paragraph opens with a filler: "${filler.slice(0, 40)}". Open it with a strong sentence that carries its idea.${nothingDrafted}`;
 	const guess = guessing.exec(text);
 	if (guess !== null) return `The email guesses: "${guess[0]}". Say it as read from their pages, such as "From your website it looks like".${nothingDrafted}`;
+	const piecemeal = piecemealClose.exec(text);
+	if (piecemeal !== null) return `The email offers to automate one thing first: "${piecemeal[0]}". Ask for a meeting to discuss partnering to take the whole firm AI-first.${nothingDrafted}`;
 	const rough = roughFigure.exec(text);
 	if (rough !== null) return `The email quotes a rough figure: "${rough[0]}". Say it in general terms, or give the exact figure on the record.${nothingDrafted}`;
 	const longSentence = longestSentenceIn(body);
