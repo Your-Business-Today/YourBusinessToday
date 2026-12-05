@@ -18,6 +18,22 @@ export const bankLineMatchFields = {
 		{ invoiceId: textField('The invoice, by its id as list_invoices gives it') },
 		['invoiceId']
 	),
+	invoicePayments: matchDetails(
+		"Give when money in paid two or more issued invoices at once: each is paid its share, and the shares add up to the line's amount",
+		{
+			payments: {
+				type: 'array',
+				description: 'Each invoice the line paid and how much of the line went to it, in pounds',
+				items: {
+					type: 'object',
+					properties: { invoiceId: textField('The invoice, by its id as list_invoices gives it'), amount: { type: 'number', description: 'Its share of the line, such as 150.00' } },
+					required: ['invoiceId', 'amount'],
+					additionalProperties: false
+				}
+			}
+		},
+		['payments']
+	),
 	cost: matchDetails(
 		"Give when money out paid a cost: it is kept as a cost paid that day, for the line's amount, from the statement's account",
 		{

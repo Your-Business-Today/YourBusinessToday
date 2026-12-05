@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { BankLineMatchKinds, type BankLineMatchKind } from '$lib/data/books/bankLineMatchRules';
 import type { MatchedBankLine } from './heldBankLine';
 import { prepareCostUnmatch, prepareInvoicePaymentUnmatch } from './bankLinePostingUnmatches';
+import { prepareInvoicePaymentsUnmatch } from './bankLineInvoicePaymentsUnmatch';
 import { prepareAccountUnmatch, prepareExistingJournalUnmatch } from './bankLineJournalUnmatches';
 
 /**
@@ -27,6 +28,7 @@ type UnmatchPreparation = (
 /** How each kind of match is made ready to come off, by what the line was matched as. */
 export const unmatchPreparations: Record<BankLineMatchKind, UnmatchPreparation> = {
 	[BankLineMatchKinds.invoicePayment]: prepareInvoicePaymentUnmatch,
+	[BankLineMatchKinds.invoicePayments]: prepareInvoicePaymentsUnmatch,
 	[BankLineMatchKinds.cost]: prepareCostUnmatch,
 	[BankLineMatchKinds.account]: prepareAccountUnmatch,
 	[BankLineMatchKinds.existingJournal]: prepareExistingJournalUnmatch

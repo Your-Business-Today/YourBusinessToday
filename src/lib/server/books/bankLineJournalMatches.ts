@@ -10,8 +10,10 @@ import type { PreparedBankLineMatch } from './bankLineMatchSteps';
 import { journalArgument, prepareStepJournal } from './journalStep';
 import { findOrganisationRecords, unusableRecordRefusal, type BooksRecord } from './organisationRecords';
 import { findMatchableJournalDescription } from './existingJournalMatch';
+import { refuseDirectorMoneyAsIncome } from './directorMoney';
+import type { LedgerAccountType } from '$lib/data/books/ledgerAccountTypes';
 
-type NamedAccount = BooksRecord & { code: string; name: string };
+type NamedAccount = BooksRecord & { code: string; name: string; account_type: LedgerAccountType };
 
 const nothing = 0;
 
@@ -26,6 +28,7 @@ export async function prepareAccountMatch(
 	details: Record<string, unknown>
 ): Promise<PreparedBankLineMatch> {
 	const account = await findOtherAccount(supabase, organisationId, line, details.accountId);
+	await refuseDirectorMoneyAsIncome(supabase, organisationId, line, account.account_type);
 	const journal = await prepareStepJournal(supabase, organisationId, {
 		journalDate: line.date,
 		description: details.description,
@@ -63,7 +66,7 @@ export async function prepareExistingJournalMatch(
 async function findOtherAccount(supabase: SupabaseClient, organisationId: string, line: HeldBankLine, accountId: unknown): Promise<NamedAccount> {
 	refuseWhen(validateRecordId('account', String(accountId ?? '')));
 	const ids = [accountId as string];
-	const accounts = await findOrganisationRecords<NamedAccount>(supabase, 'books_ledger_accounts', organisationId, ids, 'id, is_archived, code, name');
+	const accounts = await findOrganisationRecords<NamedAccount>(supabase, 'books_ledger_accounts', organisationId, ids, 'id, is_archived, code, name, account_type');
 	refuseWhen(unusableRecordRefusal('account', ids, accounts));
 	const [account] = accounts;
 	const isStatementAccount = account.id === line.bankAccountId;

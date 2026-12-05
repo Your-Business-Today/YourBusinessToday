@@ -28,10 +28,14 @@ type PostedPaymentRow = InvoicePaymentRow & { invoice_id: string };
 
 /** The payment the journal posted, or null when no payment of the organisation is posted by it any more. */
 export async function findPaymentPostedBy(supabase: SupabaseClient, organisationId: string, journalId: string): Promise<PostedInvoicePayment | null> {
+	const [payment] = await findPaymentsPostedBy(supabase, organisationId, journalId);
+	return payment ?? null;
+}
+
+/** Every payment the journal posted: one, or several when one bank line paid several invoices. */
+export async function findPaymentsPostedBy(supabase: SupabaseClient, organisationId: string, journalId: string): Promise<PostedInvoicePayment[]> {
 	const query = supabase.from(invoicePaymentsTable).select('id, invoice_id, paid_on, amount').eq('organisation_id', organisationId);
-	const { data, error } = await query.eq('journal_id', journalId);
+	const { data, error } = await query.eq('journal_id', journalId).order('invoice_id');
 	if (error !== null) throw error;
-	const [row] = (data ?? []) as unknown as PostedPaymentRow[];
-	if (row === undefined) return null;
-	return { id: row.id, invoiceId: row.invoice_id, paidOn: row.paid_on, amount: Number(row.amount) };
+	return ((data ?? []) as unknown as PostedPaymentRow[]).map((row) => ({ id: row.id, invoiceId: row.invoice_id, paidOn: row.paid_on, amount: Number(row.amount) }));
 }

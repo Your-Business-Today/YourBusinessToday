@@ -9,7 +9,7 @@ import { describeBankLineMatch, describeBankLineUnmatch } from './describeBankLi
 import type { McpAction } from '../actionTypes';
 
 const sayWhatTheLineWas =
-	'Give exactly one of invoicePayment, cost, account or existingJournal, as the person says the line was; the amount and day ' +
+	'Give exactly one of invoicePayment, invoicePayments, cost, account or existingJournal, as the person says the line was; the amount and day ' +
 	'are always the line\'s own. A line already keyed by hand is matched with existingJournal, so nothing is posted twice: ' +
 	'find its journal with explain_account_balance on the bank account first.';
 
@@ -24,7 +24,7 @@ export const booksBankLineMatchActions: McpAction[] = [
 		area: 'books',
 		audience: 'everyone',
 		isWrite: true,
-		summary: "match one line of an organisation's bank statement to what it was: an invoice payment, a cost, another account, or an entry already in the books",
+		summary: "match one line of an organisation's bank statement to what it was: a payment on one invoice or several, a cost, another account, or an entry already in the books",
 		guidance: sayWhatTheLineWas,
 		inputSchema: objectSchema({ organisationId: booksOrganisationField, ...bankLineMatchFields }, ['organisationId', 'bankLineId']),
 		run: async (caller, input, organisation) =>
