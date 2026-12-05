@@ -38,10 +38,11 @@ export async function redateInvoice(supabase: SupabaseClient, organisationId: st
 		prepareRedateJournals(supabase, organisationId, invoice, newDates),
 		findChangerName(supabase, changedByAccountId)
 	]);
+	const { reissue } = journals;
 	const isRedated = await runBooksStep(supabase, {
 		name: redateStep,
 		inputs: { ...redateInputs(organisationId, invoice, newDates, journals), changed_by_account_id: changedByAccountId, changed_by_name: changedByName },
-		hasHappened: () => isJournalPosted(supabase, organisationId, journals.reissue.id),
+		hasHappened: () => isJournalPosted(supabase, organisationId, reissue.id),
 		...invoiceMoveWords(invoice.printedNumber, `dated ${formatBritishDate(newDates.issueDate)}`)
 	});
 	if (isRedated) return { invoice, newDates };

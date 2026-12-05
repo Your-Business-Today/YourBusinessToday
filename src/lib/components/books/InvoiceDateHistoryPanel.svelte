@@ -6,16 +6,18 @@
 	import type { InvoiceRedating } from '$lib/data/books/invoiceDateChange';
 
 	let { redating, issueDate, redateMessage }: { redating: InvoiceRedating; issueDate: string; redateMessage: string | undefined } = $props();
+
+	const { canChangeDate, earliestNewDate, dateChanges } = $derived(redating);
 </script>
 
-<DashboardPanel title="History" count={redating.dateChanges.length}>
-	{#if redating.canChangeDate || redateMessage !== undefined}
+<DashboardPanel title="History" count={dateChanges.length}>
+	{#if canChangeDate || redateMessage !== undefined}
 		<div class="flex flex-col gap-4 border-b border-hairline p-6">
 			<FlashMessage message={redateMessage} />
-			{#if redating.canChangeDate}
-				<InvoiceRedateForm {issueDate} earliestNewDate={redating.earliestNewDate} />
+			{#if canChangeDate}
+				<InvoiceRedateForm {issueDate} {earliestNewDate} />
 			{/if}
 		</div>
 	{/if}
-	<InvoiceDateChangesTable changes={redating.dateChanges} />
+	<InvoiceDateChangesTable changes={dateChanges} />
 </DashboardPanel>

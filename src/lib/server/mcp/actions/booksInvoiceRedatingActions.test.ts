@@ -8,7 +8,7 @@ import { nigelAccountId } from './booksLedgerCalls.fixture';
 
 const redate = (newIssueDate: unknown) => run('redate_invoice', { invoiceId, newIssueDate });
 
-async function holdIssuedInvoiceOfTheFifth(): Promise<void> {
+async function holdIssuedInvoice(): Promise<void> {
 	holdDraftInvoice();
 	Object.assign(heldInvoice(), { issue_date: '2026-12-05', due_date: '2026-12-19' });
 	await run('issue_invoice', { invoiceId });
@@ -18,7 +18,7 @@ async function holdIssuedInvoiceOfTheFifth(): Promise<void> {
 describe('changing the date of an issued invoice never emailed', () => {
 	beforeEach(async () => {
 		booksStanding.switchedOn = ['books'];
-		await holdIssuedInvoiceOfTheFifth();
+		await holdIssuedInvoice();
 	});
 
 	it('changes nothing for an organisation without Books', async () => {

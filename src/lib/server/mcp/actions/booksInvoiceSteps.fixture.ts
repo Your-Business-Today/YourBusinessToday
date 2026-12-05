@@ -41,7 +41,8 @@ const isEmailed = (args: Row) => ofInvoice('books_invoice_sendings', args).some(
 export function redateInvoiceStep(args: Row): boolean {
 	const invoice = invoiceOf(args);
 	const isAsRead = invoice?.status === InvoiceStatuses.issued && invoice.issue_date === args.expected_issue_date && invoice.issued_journal_id === args.expected_issued_journal_id;
-	if (!isAsRead || ofInvoice('books_invoice_payments', args).length > 0 || isEmailed(args)) return false;
+	const isPaidOn = ofInvoice('books_invoice_payments', args).length > 0;
+	if (!isAsRead || isPaidOn || isEmailed(args)) return false;
 	const [reversal, reissue] = [args.reversal_journal as Row, args.reissue_journal as Row];
 	postJournalOf(args, reversal);
 	postJournalOf(args, reissue);
