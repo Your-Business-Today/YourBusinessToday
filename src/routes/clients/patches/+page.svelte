@@ -29,9 +29,9 @@
 	</div>
 	<FormErrorNote message={form?.message ?? data.notice} />
 	<PatchesOverview {patches} />
-	<CreatePatchForm suggestedPostcode={data.suggestedPostcode} nearQuery={data.nearQuery} />
+	<CreatePatchForm search={data.search} suggestion={data.suggestion} />
 	{#if patches.length === 0}
-		<EmptyState message="No territories yet. Click the map where you work, or type a postcode above." />
+		<EmptyState message="No territories yet. Name one above and give it its postcode districts." />
 	{:else}
 		<PatchTable {patches} />
 	{/if}
