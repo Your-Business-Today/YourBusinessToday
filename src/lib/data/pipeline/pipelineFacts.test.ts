@@ -27,6 +27,12 @@ describe('the stage a firm is at', () => {
 		expect(pipelineLineOf(writtenBefore, 'researching')).toBe('Drafted before the research: to be written again from it.');
 	});
 
+	it('keeps an email not regarding the firms linked now at researching, to be written again', () => {
+		const writtenForOne = { ...drafted, isWrittenForLinkedFirms: false };
+		expect(stageOf(writtenForOne)).toBe('researching');
+		expect(pipelineLineOf(writtenForOne, 'researching')).toBe('Its linked companies changed after the email was written: to be written again regarding them all.');
+	});
+
 	it('moves on to sent, replied and meeting booked', () => {
 		expect(stageOf(sent)).toBe('sent');
 		expect(stageOf(replied)).toBe('replied');

@@ -13,6 +13,12 @@ const whenItRuns =
 	'sign-off); at least two different findings must be used. Where the warmest way in names someone, ' +
 	'say so.';
 
+const linkedFirms =
+	'Where read_prospect_research names linked companies, they are the same business under more than one company: ' +
+	'write one email regarding them all, never one each. Read the research of each, name each company in the ' +
+	'opening paragraph and the subject as its own pages do, and word the case for the business as a whole. Draft ' +
+	'it once, for one of them: the others are then covered and are not drafted for.';
+
 const shapeOfTheEmail =
 	'The email runs in this order. Greet the person its pages name as running it, by first name, or the firm when ' +
 	`they name nobody. Open with one paragraph: who ${senderFirstName} is, the message, and that he would love this firm ` +
@@ -55,4 +61,4 @@ const whatTheSiteAdds =
 	`is on, and at most ${approachesPerDay} go in a day.`;
 
 /** How a scheduled Claude writes the approach email to a firm YBT picked: the meeting host selling the AI-first message to that firm. */
-export const draftProspectApproachGuidance = [whenItRuns, senderVoice, aiFirstMessage, shapeOfTheEmail, approvedPattern, whatTheSiteAdds].join(' ');
+export const draftProspectApproachGuidance = [whenItRuns, linkedFirms, senderVoice, aiFirstMessage, shapeOfTheEmail, approvedPattern, whatTheSiteAdds].join(' ');

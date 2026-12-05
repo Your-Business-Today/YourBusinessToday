@@ -18,6 +18,7 @@ vi.mock('./approachWriter', () => ({
 	countSentSince: async () => fake.sentToday,
 	markApproach: async (_supabase: unknown, id: string, state: string) => fake.marked.push([id, state])
 }));
+vi.mock('$lib/server/prospectLinks/readLinkGroups', () => ({ readLinkGroups: async () => new Map() }));
 vi.mock('$lib/server/register/registerWriter', () => ({ readSuppressedCompanies: async () => fake.suppressed }));
 vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({
 	readRegisterCompaniesByNumber: async (_supabase: unknown, numbers: string[]) => new Map(numbers.map((number) => [number, { companyNumber: number }]))
@@ -41,7 +42,7 @@ const supabase = {} as SupabaseClient;
 
 function draftFor(companyNumber: string): ProspectApproach {
 	const draft = { companyNumber, toEmail: `office@firm-${companyNumber}.co.uk`, subject: 'A thought', body: 'Hello.' };
-	return { ...draft, id: `approach-${companyNumber}`, batchId: 'batch-1', firmName: '', state: approachStates.drafted, draftedAt: '', draftedBy: null, sentAt: null, optedOutAt: null, optOutToken: 'token', redraftAskedAt: null, redraftNote: null, paragraphFindings: ['none', 'what_they_do'] };
+	return { ...draft, id: `approach-${companyNumber}`, batchId: 'batch-1', firmName: '', state: approachStates.drafted, draftedAt: '', draftedBy: null, sentAt: null, optedOutAt: null, optOutToken: 'token', redraftAskedAt: null, redraftNote: null, paragraphFindings: ['none', 'what_they_do'], coveredCompanyNumbers: [] };
 }
 
 beforeEach(() => {

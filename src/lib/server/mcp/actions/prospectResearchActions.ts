@@ -1,9 +1,11 @@
+import { describeLinkedFirms } from '$lib/data/prospectLinks/linkedFirm';
 import { describeFindings } from '$lib/data/prospectResearch/describeResearch';
 import { describeRoute } from './describeNetwork';
 import { keepFinding } from '$lib/server/prospectResearch/keepFinding';
 import { noSuchPickedFirm } from '$lib/data/pickedProspects/pickedProspectAnswer';
 import { normaliseCompanyNumber, validateCompanyNumber } from '$lib/data/prospectRules';
 import { objectSchema, readText, textField } from '../actionTypes';
+import { readLinkedFirms } from '$lib/server/prospectLinks/readLinkedFirms';
 import { readFindings } from '$lib/server/prospectResearch/findingWriter';
 import { readPickedProspect } from '$lib/server/pickedProspects/readPickedProspects';
 import { readWayIn } from '$lib/server/pickedProspects/readWayIn';
@@ -22,8 +24,8 @@ export const prospectResearchActions: McpAction[] = [
 		area: 'clients',
 		audience: 'staff',
 		isWrite: false,
-		summary: 'a picked firm’s five research findings, each with the page it came from, what is still to find, and the warmest way in from the network kept',
-		guidance: 'Read before writing to the firm: the approach is written from these findings and nothing else.',
+		summary: 'a picked firm’s five research findings, each with the page it came from, what is still to find, the warmest way in from the network kept, and the firms it is linked with as the same business',
+		guidance: 'Read before writing to the firm: the approach is written from these findings and nothing else. Where it names linked companies, read each one’s research too: the one email is regarding them all.',
 		inputSchema: objectSchema({ companyNumber: companyNumberField }, ['companyNumber']),
 		run: async (caller, input) => readResearch(caller, input)
 	},
@@ -57,8 +59,8 @@ async function readResearch(caller: McpCaller, input: Record<string, unknown>): 
 	const prospect = await readPickedProspect(caller.supabase, companyNumber);
 	if (prospect === null) return noSuchPickedFirm;
 	const firmName = prospect.name === '' ? companyNumber : prospect.name;
-	const [findings, wayIn] = await Promise.all([readFindings(caller.supabase, companyNumber), readWayIn(caller.supabase, prospect)]);
-	return [describeFindings(firmName, findings), describeRoute(firmName, wayIn.route)].join('\n');
+	const [findings, wayIn, linked] = await Promise.all([readFindings(caller.supabase, companyNumber), readWayIn(caller.supabase, prospect), readLinkedFirms(caller.supabase, companyNumber)]);
+	return [describeFindings(firmName, findings), describeRoute(firmName, wayIn.route), describeLinkedFirms(linked)].join('\n');
 }
 
 async function saveFinding(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
