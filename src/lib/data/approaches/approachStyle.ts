@@ -1,16 +1,25 @@
 import { salesMeetingHost } from '../preOnboarding/salesMeetingHost';
+import { paragraphsOf } from './paragraphFindings';
 
 /**
  * How an approach must read, checked before it is kept (James, 4 Dec 2026): short clear sentences, no ", and", no
- * dashes, and written as the meeting host, never as James. A draft that breaks one is refused, never mended.
+ * dashes, and written as the meeting host, never as James. A draft that breaks one is refused, never mended. Each part
+ * of the case is prose (James, 5 Dec 2026), so no paragraph opens with a label of up to three words.
  */
-export const approachStyle = { longestSentenceWords: 25 } as const;
+export const approachStyle = { longestSentenceWords: 25, longestLabelWords: 3 } as const;
 
 const commaAnd = /,\s+and\b/i;
 const dash = /[–—]|\s-\s/;
 const writtenAsJames = /\bJames\b/;
 const sentenceEnd = /[.!?]\s+|\n+/;
 const nothingDrafted = ' Nothing was drafted.';
+const oneWordSentence = /^[^\s.:!?]+\.\s+\S/;
+const shortLabel = new RegExp(`^(\\S+\\s+){0,${approachStyle.longestLabelWords - 1}}\\S+:\\s+\\S`);
+
+function paragraphOpeningWithLabel(body: string): string | null {
+	const labelled = paragraphsOf(body).find((paragraph) => oneWordSentence.test(paragraph) || shortLabel.test(paragraph));
+	return labelled ?? null;
+}
 
 function longestSentenceIn(text: string): string | null {
 	const sentences = text.split(sentenceEnd);
@@ -24,6 +33,8 @@ export function approachStyleRefusal(subject: string, body: string): string | nu
 	if (commaAnd.test(text)) return `The email uses ", and". Make it two short sentences instead.${nothingDrafted}`;
 	if (dash.test(text)) return `The email uses a dash. Use a full stop instead.${nothingDrafted}`;
 	if (writtenAsJames.test(text)) return `The email names James. Every approach is written and signed by ${salesMeetingHost.name}.${nothingDrafted}`;
+	const labelled = paragraphOpeningWithLabel(body);
+	if (labelled !== null) return `A paragraph opens with a label: "${labelled.slice(0, 40)}". Open it with a sentence that makes the point.${nothingDrafted}`;
 	const longSentence = longestSentenceIn(body);
 	if (longSentence === null) return null;
 	return `This sentence is over ${approachStyle.longestSentenceWords} words: "${longSentence.trim()}". Split it.${nothingDrafted}`;

@@ -1,14 +1,17 @@
 import { approachStyle } from '$lib/data/approaches/approachStyle';
 import { salesMeetingHost } from '$lib/data/preOnboarding/salesMeetingHost';
 
-/** What Your Business Today sells, in James's words of 3 Dec 2026, stated once for every Claude that writes to a prospect. */
+/** What Your Business Today sells, in James's words of 5 Dec 2026, stated once for every Claude that writes to a prospect. */
 export const aiFirstMessage =
-	'The message is one sentence: we turn your business into an AI-first company. It brings three benefits, and ' +
-	'each is tied to something true about the firm. Efficiency: information moves through the business by itself, ' +
-	'with nothing typed twice, as it does for the businesses we have already built for. Overheads: staff hours and ' +
-	'software subscriptions are the first things we assess, and what is automated runs on AI at a fraction of the ' +
-	'cost. Sales and marketing: the right customers are found, every enquiry is answered and followed up the same ' +
-	'way every time, and the marketing runs consistently. How we do it is ours alone, said in plain words: we start ' +
+	'The message is one sentence: we turn your business into an AI-first company. The case for it is made in three ' +
+	'parts, always in this order, each tied to something true about the firm. The race: every business is now in a ' +
+	'race to become AI-first, and over time the AI-first companies become the leaders of their industry. Whoever gets ' +
+	'there first is likely to win, because the gains of AI compound and it lets them undercut their competitors. The ' +
+	'savings: a harness makes everything more efficient, and it can let a firm drop software it is holding together. ' +
+	'The two businesses we already run this way save more than they spend with us, before a single staff cost is ' +
+	'counted. On staff, the cost comes down to only the people needed to keep a human in the loop. The growth: once ' +
+	'a firm is AI-first and everything is harnessed, the people it has are reallocated to do what it does today at ' +
+	'scale and to a higher quality. How we do it is ours alone, said in plain words: we start ' +
 	'from how the business really runs and build its own software on top of that, so what its people know lives in ' +
 	'products it owns and is not lost inside one giant codebase; and it changes that software by asking, through ' +
 	'our connector to Claude, watching each change being built in near real time. Say "our connector to Claude", ' +

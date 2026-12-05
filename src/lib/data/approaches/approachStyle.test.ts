@@ -15,4 +15,12 @@ describe('how an approach must read', () => {
 		expect(approachStyleRefusal(subject, "I'm James from Your Business Today.")).toContain('Nigel Reilly');
 		expect(approachStyleRefusal(subject, `${'word '.repeat(30)}end.`)).toContain('over 25 words');
 	});
+
+	it('refuses a paragraph that opens with a label rather than a sentence', () => {
+		const labelled = 'Hi Mark,\n\nEfficiency. An instruction comes in. Nobody types it twice.';
+		expect(approachStyleRefusal(subject, labelled)).toContain('opens with a label');
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nThe savings: software you can drop.')).toContain('opens with a label');
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nThen there are the savings. Often some software can go.')).toBeNull();
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nThanks.\n\nNigel Reilly')).toBeNull();
+	});
 });
