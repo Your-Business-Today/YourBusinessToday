@@ -1,4 +1,5 @@
 import { Color } from 'three';
+import { themeColourAt } from '$lib/client/themeColour';
 
 export type PromoPalette = {
 	night: Color;
@@ -28,15 +29,13 @@ const lineTokens = [
 	'--color-tube-metropolitan'
 ];
 
-function tokenColour(styles: CSSStyleDeclaration, token: string): Color {
-	const value = styles.getPropertyValue(token);
-	return new Color(value.trim());
+function tokenColour(element: Element, token: string): Color {
+	return new Color(themeColourAt(element, token));
 }
 
 /** The brand's colours, read from the site's own theme tokens so the film and the site never drift apart. */
 export function readPromoPalette(element: Element): PromoPalette {
-	const styles = getComputedStyle(element);
-	const colourOf = (token: string) => tokenColour(styles, token);
+	const colourOf = (token: string) => tokenColour(element, token);
 	return {
 		night: colourOf(brandTokens.night),
 		carriage: colourOf(brandTokens.carriage),
