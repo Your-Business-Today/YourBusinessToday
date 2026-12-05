@@ -6,8 +6,8 @@ const kingston: TerritoryGround = {
 	id: 'kingston-id',
 	name: 'Kingston',
 	districts: [
-		{ outcode: 'KT10', coverStartedAt: null, coveredAt: null, coverAskedAt: null },
-		{ outcode: 'KT2', coverStartedAt: '2026-12-03T11:37:12Z', coveredAt: null, coverAskedAt: null }
+		{ outcode: 'KT10', coverStartedAt: null, coveredAt: null, coverAskedAt: null, place: null },
+		{ outcode: 'KT2', coverStartedAt: '2026-12-03T11:37:12Z', coveredAt: null, coverAskedAt: null, place: null }
 	]
 };
 
@@ -33,6 +33,14 @@ describe('coverageRowsOf', () => {
 
 	it('says where each stands: a territory is under way once any district has begun', () => {
 		expect(rows.map((row) => row.lastCovered)).toEqual(['In progress', 'In progress', 'In progress', 'In progress', 'Not started', 'Not started']);
+	});
+
+	it('opens the firms picked from a district or a territory on the Pipeline, and nothing where none was picked', () => {
+		const [territory, district, sector, , emptyDistrict] = rows;
+		expect(territory.pickedHref).toBe('/clients/pipeline?stage=researching&from=KT2,KT10');
+		expect(district.pickedHref).toBe('/clients/pipeline?stage=researching&from=KT2');
+		expect(sector.pickedHref).toBeNull();
+		expect(emptyDistrict.pickedHref).toBeNull();
 	});
 
 	it('says the day a territory was covered once every district is', () => {

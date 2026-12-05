@@ -4,8 +4,11 @@
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
+	import ReadingOrderTable from '$lib/components/clients/coverage/ReadingOrderTable.svelte';
 
 	let { data, form } = $props();
+
+	const { coverage, readingOrder } = $derived(data);
 </script>
 
 <svelte:head>
@@ -15,11 +18,14 @@
 <div class="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-16">
 	<div class="flex flex-col gap-2">
 		<PageTitle>Territories</PageTitle>
-		<p class="text-chalk/70">The ground being worked, by postcode district: how much of each has had its accounts read, and what was picked from it. The districts are read in turn each night; Cover next moves one to the front, and Redo reads a covered one again.</p>
+		<p class="text-chalk/70">The ground being worked, by postcode district: how much of each has had its accounts read, and what was picked from it. The districts are read one at a time, in the reading order below: move one up or down to change what is read next. Redo reads a covered district again.</p>
 	</div>
 	<FormErrorNote message={form?.message ?? data.notice} />
-	<DashboardPanel>
-		<CoverageTable rows={data.coverage} />
+	<DashboardPanel title="Reading order" count={readingOrder.length}>
+		<ReadingOrderTable rows={readingOrder} />
+	</DashboardPanel>
+	<DashboardPanel title="Coverage">
+		<CoverageTable rows={coverage} />
 	</DashboardPanel>
 	<CreatePatchForm search={data.search} suggestion={data.suggestion} />
 </div>

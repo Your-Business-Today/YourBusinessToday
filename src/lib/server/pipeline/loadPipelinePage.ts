@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { checkCompanyOnOpening } from '$lib/server/changes/checkCompanyOnOpening';
 import { describeNextSending } from '$lib/data/approaches/nextSending';
 import { ukClockAt } from '$lib/data/ukClock';
-import { isPipelineStage, openingStage, type PipelineStage } from '$lib/data/pipeline/pipelineStages';
+import { districtsAsked, isPipelineStage, openingStage, type PipelineStage } from '$lib/data/pipeline/pipelineStages';
 import { readSendingStanding } from '$lib/server/approaches/readSendingStanding';
 import { normaliseCompanyNumber } from '$lib/data/prospectRules';
 import { readFirmCard } from './readFirmCard';
@@ -20,7 +20,7 @@ export function stageAsked(url: URL): PipelineStage {
 /** Everything the Pipeline shows: the stage's firms and counts, the open firm's card, the first firm's when none is asked for, how sending stands, and when the next hourly sending is. */
 export async function loadPipelinePage(supabase: SupabaseClient, url: URL) {
 	const stage = stageAsked(url);
-	const [view, sending] = await Promise.all([readPipeline(supabase, stage), readSendingStanding(supabase)]);
+	const [view, sending] = await Promise.all([readPipeline(supabase, stage, districtsAsked(url)), readSendingStanding(supabase)]);
 	const firstFirm = view.rows[0]?.companyNumber ?? null;
 	const card = await openCard(supabase, url.searchParams.get('firm') ?? firstFirm);
 	return { view, card, sending, nextSending: describeNextSending(ukClockAt(new Date())) };

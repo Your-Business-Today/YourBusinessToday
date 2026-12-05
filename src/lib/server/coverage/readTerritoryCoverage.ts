@@ -1,26 +1,45 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { coverageRowsOf, type CoverageRow, type DistrictGround, type SectorCoverage, type TerritoryGround } from '$lib/data/coverage/coverageRows';
+import { companiesLeftByDistrict, placesIn, readingOrderOf, type ReadingOrderRow } from '$lib/data/coverage/readingOrder';
+import { coverageRowsOf, type CoverageRow, type SectorCoverage, type TerritoryGround } from '$lib/data/coverage/coverageRows';
+import { readCoveringPace } from './readCoveringPace';
+import { readingQueueOf, type QueuedDistrict } from '$lib/data/coverage/coverQueue';
 
-type DistrictRow = { outcode: string; cover_started_at: string | null; covered_at: string | null; cover_asked_at: string | null };
+type DistrictRow = { outcode: string; cover_started_at: string | null; covered_at: string | null; cover_asked_at: string | null; cover_position: number | null };
 type TerritoryRow = { id: string; name: string; territory_districts: DistrictRow[] | null };
 
-const territoryColumns = 'id, name, territory_districts(outcode, cover_started_at, covered_at, cover_asked_at)';
+/** What the Territories page reads: the coverage table's rows, and the districts still to read in the order they are read. */
+export type TerritoriesGround = { coverage: CoverageRow[]; readingOrder: ReadingOrderRow[] };
 
-/** Every territory, district and sector with what has been counted over it and where its read stands. */
-export async function readTerritoryCoverage(supabase: SupabaseClient): Promise<CoverageRow[]> {
-	const [territories, sectors] = await Promise.all([readTerritoryGrounds(supabase), readSectorCoverage(supabase)]);
-	return coverageRowsOf(territories, sectors);
+const territoryColumns = 'id, name, territory_districts(outcode, cover_started_at, covered_at, cover_asked_at, cover_position)';
+
+/** Every territory, district and sector with what has been counted over it and where its read stands, and the reading order. */
+export async function readTerritoryCoverage(supabase: SupabaseClient): Promise<TerritoriesGround> {
+	const [territories, sectors, companiesPerDay] = await Promise.all([readTerritoryRows(supabase), readSectorCoverage(supabase), readCoveringPace(supabase)]);
+	const queue = readingQueueOf(territories.flatMap(queuedDistrictsOf));
+	const places = placesIn(queue);
+	const grounds = territories.map((territory) => groundOf(territory, places));
+	const readingOrder = readingOrderOf(queue, companiesLeftByDistrict(sectors), companiesPerDay, new Date());
+	return { coverage: coverageRowsOf(grounds, sectors), readingOrder };
 }
 
-async function readTerritoryGrounds(supabase: SupabaseClient): Promise<TerritoryGround[]> {
+async function readTerritoryRows(supabase: SupabaseClient): Promise<TerritoryRow[]> {
 	const { data, error } = await supabase.from('patches').select(territoryColumns).order('name');
 	if (error) throw error;
-	const rows = data as unknown as TerritoryRow[];
-	return rows.map((row) => ({ id: row.id, name: row.name, districts: (row.territory_districts ?? []).map(parseDistrictGround) }));
+	return data as unknown as TerritoryRow[];
 }
 
-function parseDistrictGround(row: DistrictRow): DistrictGround {
-	return { outcode: row.outcode, coverStartedAt: row.cover_started_at, coveredAt: row.covered_at, coverAskedAt: row.cover_asked_at };
+function queuedDistrictsOf(territory: TerritoryRow): QueuedDistrict[] {
+	const districts = territory.territory_districts ?? [];
+	return districts.map((row) => ({ ...coverOf(row), outcode: row.outcode, coverPosition: row.cover_position, territoryId: territory.id, territoryName: territory.name }));
+}
+
+function groundOf(territory: TerritoryRow, places: Map<string, number>): TerritoryGround {
+	const districts = territory.territory_districts ?? [];
+	return { id: territory.id, name: territory.name, districts: districts.map((row) => ({ ...coverOf(row), outcode: row.outcode, place: places.get(row.outcode) ?? null })) };
+}
+
+function coverOf(row: DistrictRow) {
+	return { coverStartedAt: row.cover_started_at, coveredAt: row.covered_at, coverAskedAt: row.cover_asked_at };
 }
 
 async function readSectorCoverage(supabase: SupabaseClient): Promise<SectorCoverage[]> {

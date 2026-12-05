@@ -1,3 +1,5 @@
+import { isPostcodeDistrict } from '../postcodeDistricts';
+
 /** Where a picked firm is on its way from picked to a meeting, in order; skipped firms are off the list. */
 export const pipelineStages = {
 	researching: 'researching',
@@ -37,8 +39,18 @@ export function isPipelineStage(value: string): value is PipelineStage {
 	return everyStage.includes(value);
 }
 
-/** Where the Pipeline opens at a stage, and with one firm's card open when a company number is given. */
-export function pipelineHref(stage: PipelineStage, companyNumber: string | null = null): string {
+const narrowingParameter = 'from';
+const districtSeparator = ',';
+
+/** The districts the address narrows the Pipeline to; none when it names none, or names anything that is not a district. */
+export function districtsAsked(url: URL): string[] {
+	const asked = (url.searchParams.get(narrowingParameter) ?? '').split(districtSeparator).filter((district) => district !== '');
+	return asked.every(isPostcodeDistrict) ? asked : [];
+}
+
+/** Where the Pipeline opens at a stage, with one firm's card open when a company number is given, narrowed to the firms picked from the districts given. */
+export function pipelineHref(stage: PipelineStage, companyNumber: string | null = null, districts: string[] = []): string {
 	const firm = companyNumber === null ? '' : `&firm=${encodeURIComponent(companyNumber)}`;
-	return `/clients/pipeline?stage=${stage}${firm}`;
+	const narrowing = districts.length === 0 ? '' : `&${narrowingParameter}=${districts.join(districtSeparator)}`;
+	return `/clients/pipeline?stage=${stage}${firm}${narrowing}`;
 }

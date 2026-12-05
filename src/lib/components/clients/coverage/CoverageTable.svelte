@@ -32,7 +32,7 @@
 		</RecordsCell>
 		<RecordsCell kind="figure" label="Companies">{inBritishFigures(row.companyCount)}</RecordsCell>
 		<RecordsCell kind="figure" label="Accounts read">{accountsReadPercent(row)}%</RecordsCell>
-		<RecordsCell kind="figure" label="Picked">{inBritishFigures(row.pickedCount)}</RecordsCell>
+		<RecordsCell kind="figure" label="Picked" href={row.pickedHref ?? undefined}>{inBritishFigures(row.pickedCount)}</RecordsCell>
 		<RecordsCell kind="status" label="Last covered">{row.lastCovered}</RecordsCell>
 		<RecordsCell kind="actions">
 			{#if row.ask !== null}
