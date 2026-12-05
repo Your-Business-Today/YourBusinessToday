@@ -40,8 +40,10 @@ export const approachFormActions = {
 		return { message: describeSending(await sendAllReady(locals.supabase, sender.id, limitChoice)) };
 	},
 	skip: async ({ locals, request }: FormEvent) => {
-		await requireStaff(locals);
-		const skipped = await skipFirm(locals.supabase, await readField(request, 'companyNumber'));
+		const staff = await requireStaff(locals);
+		const form = await request.formData();
+		const asked = { why: String(form.get('why') ?? ''), skippedBy: staff.id };
+		const skipped = await skipFirm(locals.supabase, String(form.get('companyNumber') ?? ''), asked);
 		if (typeof skipped === 'string') return fail(badRequest, { message: skipped });
 		return { message: describeSkip(skipped) };
 	},

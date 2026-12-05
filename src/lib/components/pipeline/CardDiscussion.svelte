@@ -18,7 +18,7 @@
 <div class="flex min-w-0 flex-col gap-3 p-6">
 	<h3 class="font-display text-xs font-semibold tracking-widest text-chalk-subtle uppercase">Discussion on this email</h3>
 	{#if discussion.length === 0}
-		<p class="text-sm text-chalk/50">Nothing said yet. Say what you would change and Copy prompt hands it to your Claude, which answers here and rewrites the email.</p>
+		<p class="text-sm text-chalk/50">Nothing said yet. This is where you and the Claudes working on the email talk it over. Say what you would change and Copy prompt hands it to your Claude, which answers here and rewrites the email.</p>
 	{/if}
 	<ol class="flex flex-col gap-3">
 		{#each discussion as message (message.id)}
