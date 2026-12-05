@@ -7,12 +7,14 @@
 	import PickedFirmDirectorsTable from '$lib/components/clients/PickedFirmDirectorsTable.svelte';
 	import { describeEmailFinding } from '$lib/data/pickedProspects/pickedProspect';
 	import { whyPicked } from '$lib/data/pickedProspects/whyPicked';
+	import { mapSearchHref } from '$lib/data/mapSearch';
 	import { pipelineHref } from '$lib/data/pipeline/pipelineStages';
 
 	let { data, form } = $props();
 
 	const { prospect, card, directors, unreadReason } = $derived(data);
 	const firmName = $derived(prospect.name === '' ? prospect.companyNumber : prospect.name);
+	const mapHref = $derived(mapSearchHref(prospect.registeredAddress));
 	const noDirectors = $derived(unreadReason ?? 'Companies House lists no current directors.');
 </script>
 
@@ -24,7 +26,12 @@
 	<div class="flex flex-col gap-2">
 		<a href={card === null ? '/clients/pipeline' : pipelineHref(card.stage)} class="font-display text-sm text-chalk/50 hover:text-chalk">← Pipeline</a>
 		<PageTitle>{firmName}</PageTitle>
-		<p class="text-sm text-chalk-subtle">{prospect.companyNumber} · {prospect.registeredAddress}</p>
+		<p class="text-sm text-chalk-subtle">
+			{prospect.companyNumber} · {prospect.registeredAddress}
+			{#if mapHref !== null}
+				· <a href={mapHref} target="_blank" rel="noopener noreferrer" class="text-go hover:underline">Show on map</a>
+			{/if}
+		</p>
 		<p class="text-chalk/70">{whyPicked(prospect)} Email: {describeEmailFinding(prospect)}.</p>
 		{#if prospect.clientId !== null}
 			<a href={`/clients/${prospect.clientId}`} class="text-sm text-go hover:underline">Open it on the register</a>

@@ -23,7 +23,4 @@
 	{#if row.detail !== ''}
 		<span class="text-sm font-normal text-chalk-subtle">{row.detail}</span>
 	{/if}
-	{#if row.href !== null}
-		<a href={row.href} class="text-sm font-normal text-signal hover:underline">Open</a>
-	{/if}
 </div>

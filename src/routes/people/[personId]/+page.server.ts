@@ -1,4 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
+import { leadsLink } from '$lib/components/site/siteNavigation';
 import { listGroupParents } from '$lib/server/clients/listGroupParents';
 import { deletePerson } from '$lib/server/people/deletePerson';
 import { getPerson } from '$lib/server/people/getPerson';
@@ -51,6 +52,6 @@ export const actions: Actions = {
 	deletePerson: async ({ locals, params }) => {
 		await requireStaff(locals);
 		await deletePerson(locals.supabase, params.personId);
-		redirect(303, '/people');
+		redirect(303, leadsLink.href);
 	}
 };

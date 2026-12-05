@@ -19,7 +19,6 @@ export type CoverageRow = CoverageCounts & {
 	level: CoverageLevel;
 	label: string;
 	detail: string;
-	href: string | null;
 	lastCovered: string;
 	ancestorKeys: string[];
 	isOpenable: boolean;
@@ -39,7 +38,7 @@ function rowsOfTerritory(territory: TerritoryGround, sectors: SectorCoverage[]):
 	const standing = standingOfTerritory(districts.map(standingOfDistrict));
 	const counts = sumCoverage(districtRows.flatMap(([districtRow]) => (districtRow === undefined ? [] : [districtRow])));
 	const detail = districts.map((district) => district.outcode).join(', ');
-	const head = { key: territory.id, level: coverageLevels.territory, label: territory.name, detail, href: `/clients/patches/${territory.id}`, ancestorKeys: [] };
+	const head = { key: territory.id, level: coverageLevels.territory, label: territory.name, detail, ancestorKeys: [] };
 	const ask = askOfTerritory(territory.id, districts);
 	return [{ ...counts, ...head, lastCovered: describeStanding(standing), isOpenable: districts.length > 0, ask }, ...districtRows.flat()];
 }
@@ -50,7 +49,7 @@ function rowsOfDistrict(district: DistrictGround, territoryId: string, sectors: 
 	const ancestorKeys = [territoryId, outcode];
 	const lastCovered = describeDistrictCover(district);
 	const sectorRows = own.map((sector) => rowOfSector(sector, ancestorKeys, lastCovered));
-	const head = { key: outcode, level: coverageLevels.district, label: outcode, detail: '', href: null, ancestorKeys: [territoryId] };
+	const head = { key: outcode, level: coverageLevels.district, label: outcode, detail: '', ancestorKeys: [territoryId] };
 	return [{ ...sumCoverage(own), ...head, lastCovered, isOpenable: own.length > 0, ask: askOfDistrict(territoryId, district) }, ...sectorRows];
 }
 
@@ -58,7 +57,7 @@ function rowsOfDistrict(district: DistrictGround, territoryId: string, sectors: 
 function rowOfSector(sector: SectorCoverage, ancestorKeys: string[], districtStanding: string): CoverageRow {
 	const label = sector.sector === '' ? noPostcodeSector : sector.sector;
 	const { companyCount, accountsReadCount, pickedCount } = sector;
-	const head = { key: `${sector.outcode}:${sector.sector}`, level: coverageLevels.sector, label, detail: '', href: null, ancestorKeys };
+	const head = { key: `${sector.outcode}:${sector.sector}`, level: coverageLevels.sector, label, detail: '', ancestorKeys };
 	return { companyCount, accountsReadCount, pickedCount, ...head, lastCovered: districtStanding, isOpenable: false, ask: null };
 }
 

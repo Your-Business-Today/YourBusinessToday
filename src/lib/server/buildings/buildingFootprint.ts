@@ -1,3 +1,4 @@
+import type { Polygon } from 'geojson';
 import { areaOf, boundsOf, centroidOf, type PlaneBox } from '$lib/data/polygonMeasures';
 import { toCoordinates } from '$lib/data/britishNationalGrid';
 import { toLongitudeLatitude } from '$lib/data/longitudeLatitude';
@@ -11,7 +12,7 @@ export type Footprint = {
 	centre: PlanePoint;
 	centreOnGround: Coordinates;
 	areaSquareMetres: number;
-	geoJson: GeoJSON.Polygon;
+	geoJson: Polygon;
 };
 
 export function footprintOf(rings: Ring[]): Footprint {

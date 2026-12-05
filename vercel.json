@@ -24,28 +24,12 @@
 			"schedule": "20 4 * * *"
 		},
 		{
-			"path": "/api/watch/trading_places",
-			"schedule": "50 2 * * *"
-		},
-		{
-			"path": "/api/watch/trading_places",
-			"schedule": "50 3 * * *"
-		},
-		{
-			"path": "/api/watch/trading_places",
-			"schedule": "50 4 * * *"
-		},
-		{
 			"path": "/api/watch/website_checks",
 			"schedule": "35 3 * * *"
 		},
 		{
 			"path": "/api/watch/geocode_register",
 			"schedule": "5 6 * * *"
-		},
-		{
-			"path": "/api/watch/food_hygiene",
-			"schedule": "10 6 * * *"
 		},
 		{
 			"path": "/api/watch/accounts_filed",
