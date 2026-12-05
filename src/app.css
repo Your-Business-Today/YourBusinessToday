@@ -69,6 +69,16 @@
 	--color-google-green: #34a853;
 	--color-google-yellow: #fbbc05;
 	--color-google-red: #ea4335;
+
+	--animate-progress-line: progress-line 2.4s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+	@keyframes progress-line {
+		from {
+			width: 0;
+		}
+		to {
+			width: 82%;
+		}
+	}
 }
 
 :root {

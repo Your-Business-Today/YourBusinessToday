@@ -2,7 +2,7 @@
 	import '../app.css';
 	import { fly } from 'svelte/transition';
 	import { page } from '$app/state';
-	import NavigationSpinner from '$lib/components/site/NavigationSpinner.svelte';
+	import NavigationProgressLine from '$lib/components/site/NavigationProgressLine.svelte';
 	import PortalFrame from '$lib/components/frame/PortalFrame.svelte';
 	import PortalHeader from '$lib/components/portal/PortalHeader.svelte';
 	import SiteFooter from '$lib/components/site/SiteFooter.svelte';
@@ -19,8 +19,6 @@
 	const isPortal = $derived(isPortalPage(page.url));
 	const viewKey = $derived(viewKeyOf(page.route, page.params));
 </script>
-
-<NavigationSpinner />
 
 {#snippet pageView()}
 	{#key viewKey}
@@ -43,6 +41,9 @@
 {/if}
 
 {#if !isFramed}
+	<div class="fixed inset-x-0 top-0 z-40">
+		<NavigationProgressLine />
+	</div>
 	<div class="flex min-h-screen flex-col">
 		{#if isPortal}
 			<PortalHeader {isSignedIn} />
