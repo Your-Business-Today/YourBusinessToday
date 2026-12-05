@@ -2,21 +2,22 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { keyFinancialsOf } from '$lib/server/prospectSummary/readKeyFinancials';
 import { parsePickedProspectRow, pickedProspectColumns } from '$lib/server/pickedProspects/pickedProspectRecord';
 import { readAccountsReadings } from '$lib/server/register/accountsReadingWriter';
+import { readNotesWaiting } from '$lib/server/approachDiscussion/readNotesWaiting';
 import { readSummaries } from '$lib/server/prospectSummary/summaryWriter';
 import type { ReadyRanking } from '$lib/data/approachRanking/readyRanking';
 
-type Placed = { companyNumber: string; place: number; outOf: number };
+type Placed = { companyNumber: string; emailedFirm: string; place: number; outOf: number };
 
-/** What each firm at Ready to send is ranked on: its place, with its cash and staff from its accounts and its summary's kind and fit. */
+/** What each firm at Ready to send is ranked on: its place, with its cash and staff from its accounts and its summary's kind and fit, and whether a person's note on its email waits for an answer. */
 export async function readRankedOn(supabase: SupabaseClient, placed: Placed[]): Promise<Map<string, ReadyRanking>> {
 	const companyNumbers = placed.map((firm) => firm.companyNumber);
-	const [picked, readings, summaries] = await Promise.all([readPickedFigures(supabase, companyNumbers), readAccountsReadings(supabase, companyNumbers), readSummaries(supabase, companyNumbers)]);
-	const rankings = placed.flatMap(({ companyNumber, place, outOf }) => {
+	const [picked, readings, summaries, notesWaiting] = await Promise.all([readPickedFigures(supabase, companyNumbers), readAccountsReadings(supabase, companyNumbers), readSummaries(supabase, companyNumbers), readNotesWaiting(supabase)]);
+	const rankings = placed.flatMap(({ companyNumber, emailedFirm, place, outOf }) => {
 		const figures = picked.get(companyNumber);
 		if (figures === undefined) return [];
 		const { cash, averageEmployees } = keyFinancialsOf(figures, readings.get(companyNumber) ?? null, undefined);
 		const summary = summaries.get(companyNumber) ?? null;
-		const ranking: ReadyRanking = { place, outOf, cash, averageEmployees, kindOfBusiness: summary?.kindOfBusiness ?? null, fit: summary?.fit ?? null };
+		const ranking: ReadyRanking = { place, outOf, cash, averageEmployees, kindOfBusiness: summary?.kindOfBusiness ?? null, fit: summary?.fit ?? null, hasNoteWaiting: notesWaiting.has(emailedFirm) };
 		return [[companyNumber, ranking] as const];
 	});
 	return new Map(rankings);

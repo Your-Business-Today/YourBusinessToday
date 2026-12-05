@@ -21,6 +21,11 @@ export const approachStates = {
 
 export type ApproachState = (typeof approachStates)[keyof typeof approachStates];
 
+/** True while an email has not gone and has not been taken out: drafted, or failed on an earlier try. */
+export function isWaitingToGo(state: ApproachState): boolean {
+	return state === approachStates.drafted || state === approachStates.failed;
+}
+
 /** What the review of a batch decided; a batch with no outcome is the open one, still being drafted into. */
 export const batchOutcomes = { approved: 'approved', rejected: 'rejected' } as const;
 

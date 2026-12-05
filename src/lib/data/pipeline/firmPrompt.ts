@@ -21,7 +21,7 @@ export function firmPromptOf(card: CardForPrompt): string {
 
 function rewriteStep({ approach, companyNumber }: CardForPrompt): string {
 	if (approach === null) return `4. Write the email from the findings with draft_prospect_approach for ${companyNumber}, naming the finding behind each paragraph.`;
-	return `4. Rewrite the email from the findings with redraft_prospect_approach (approachId ${approach.id}), naming the finding behind each paragraph.`;
+	return `4. Read the discussion on the email and answer what was last said with post_approach_message. Where it asks for a change, or the findings do, rewrite the email with redraft_prospect_approach (approachId ${approach.id}), naming the finding behind each paragraph and saying in whatChanged what you changed.`;
 }
 
 function whatToDo(card: CardForPrompt): string[] {
