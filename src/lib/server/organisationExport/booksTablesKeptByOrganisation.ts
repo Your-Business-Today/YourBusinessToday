@@ -13,6 +13,7 @@ export const booksTablesKeptByOrganisation = [
 	'books_journal_lines',
 	'books_bank_lines',
 	'books_bank_rules',
+	'books_bank_feeds',
 	'books_expenses',
 	'books_loan_accounts',
 	'books_cashflow_items',

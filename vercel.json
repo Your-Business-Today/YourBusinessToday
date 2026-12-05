@@ -100,6 +100,14 @@
 			"schedule": "15 5 * * *"
 		},
 		{
+			"path": "/api/watch/bank_feeds",
+			"schedule": "35 3 * * *"
+		},
+		{
+			"path": "/api/watch/bank_feeds",
+			"schedule": "35 4 * * *"
+		},
+		{
 			"path": "/api/watch/billing_schedules",
 			"schedule": "5 6 * * *"
 		},
