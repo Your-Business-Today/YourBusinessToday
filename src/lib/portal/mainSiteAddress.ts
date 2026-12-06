@@ -15,7 +15,8 @@ export const sectionsServedOnlyAtThePortal = new Set([
 	'organisations',
 	'people',
 	'portal',
-	'projects'
+	'projects',
+	'waiting-on-you'
 ]);
 
 export function isAtMainSiteAddress(url: URL): boolean {
