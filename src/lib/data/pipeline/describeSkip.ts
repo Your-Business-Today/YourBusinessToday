@@ -4,5 +4,5 @@ import type { Skipped } from '$lib/server/pipeline/skipFirm';
 export function describeSkip(skipped: Skipped): string {
 	const takenOut = skipped.draftsTakenOut === 0 ? '' : ` Its unsent email was taken out.`;
 	const noteKept = skipped.isNoteKept ? ' The reason is kept on the firm as a note.' : '';
-	return `Skipped ${skipped.companyNumber}: it is off the Pipeline and is not researched or written to again.${takenOut}${noteKept}`;
+	return `Skipped ${skipped.name}: it is off the Pipeline and is not researched or written to again.${takenOut}${noteKept}`;
 }

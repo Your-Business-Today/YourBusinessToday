@@ -1,7 +1,7 @@
 <script lang="ts">
 	import FirstTermsAcceptanceForm from '$lib/components/leadFirstTerms/FirstTermsAcceptanceForm.svelte';
 	import FirstTermsWording from '$lib/components/leadFirstTerms/FirstTermsWording.svelte';
-	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import { companyDetails } from '$lib/data/companyDetails';
 	import { formatUkDayAndTime } from '$lib/data/britishDate';
@@ -37,7 +37,7 @@
 		<FirstTermsWording />
 	{/if}
 	{#if acceptance === null && data.isVersionInForce}
-		<FormErrorNote message={form?.message ?? null} />
+		<FormOutcomeNote message={form?.message} />
 		<FirstTermsAcceptanceForm {given} />
 	{:else if acceptance === null}
 		<p class="text-ink-muted">{firstTermsVersionChanged}</p>

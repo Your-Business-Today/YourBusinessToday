@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import BilledInvoicePanel from '$lib/components/billing/BilledInvoicePanel.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
@@ -28,9 +29,7 @@
 
 <div class={workspaceBodyClasses}>
 	<FlashMessage message={thanks} />
-	{#if form?.message}
-		<p role="alert" class="border border-negative bg-negative-ground px-4 py-3 text-sm text-negative">{form.message}</p>
-	{/if}
+	<FormOutcomeNote message={form?.message} />
 	{#if invoices.length === 0}
 		<EmptyState message={noInvoices} />
 	{:else}

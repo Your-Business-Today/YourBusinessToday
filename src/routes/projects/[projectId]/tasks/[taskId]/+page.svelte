@@ -2,7 +2,7 @@
 	import AcceptanceCriteriaSection from '$lib/components/projects/AcceptanceCriteriaSection.svelte';
 	import ChecklistSection from '$lib/components/projects/ChecklistSection.svelte';
 	import ConversationThread from '$lib/components/conversations/ConversationThread.svelte';
-	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import ResolveSupportTaskForm from '$lib/components/support/ResolveSupportTaskForm.svelte';
 	import SubtaskList from '$lib/components/projects/SubtaskList.svelte';
 	import TaskAttachmentsSection from '$lib/components/projects/TaskAttachmentsSection.svelte';
@@ -51,7 +51,7 @@
 />
 
 <div class={workspaceBodyClasses}>
-	<FlashMessage message={form?.message} />
+	<FormOutcomeNote message={form?.message} />
 	<div class={dashboardGridClasses}>
 		<div class="flex min-w-0 flex-col gap-4">
 			<TaskWaitingNote {task} sequence={data.sequence} {waitedForAssigneeNames} />

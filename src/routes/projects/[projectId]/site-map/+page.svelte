@@ -3,7 +3,7 @@
 	import { developmentPages } from '$lib/components/projects/developmentPages';
 	import BlueprintHeader from '$lib/components/blueprint/BlueprintHeader.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
-	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import JourneySiteMap from '$lib/components/blueprint/journeys/JourneySiteMap.svelte';
 	import ParitySummary from '$lib/components/blueprint/ParitySummary.svelte';
 	import { journeySiteMapMessages, journeysDrawnFrom } from '$lib/components/blueprint/journeys/journeySiteMapWords';
@@ -25,7 +25,7 @@
 
 <div class={workspaceBodyClasses}>
 	<DevelopmentTabs projectId={project.id} selected={developmentPages.siteMap} counts={data.developmentTabCounts} />
-	<FlashMessage message={form?.message} />
+	<FormOutcomeNote message={form?.message} />
 	{#if mcpMap !== null}
 		<ParitySummary {mcpMap} />
 	{/if}

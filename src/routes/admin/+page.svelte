@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import AdminUserRow from '$lib/components/admin/AdminUserRow.svelte';
 	import BuildModelsPanel from '$lib/components/admin/BuildModelsPanel.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
@@ -34,9 +35,7 @@
 			credits, restrict access, or delete an account, and every purchase made through Stripe.
 		</p>
 	</div>
-	{#if form?.message}
-		<p class="rounded-md border border-positive bg-positive-ground px-5 py-4 text-positive">{form.message}</p>
-	{/if}
+	<FormOutcomeNote message={form?.message} />
 	<BuildModelsPanel settings={data.buildModels} />
 	<ul class="flex flex-col divide-y divide-line rounded-md border border-line">
 		{#each data.users as user (user.email)}
