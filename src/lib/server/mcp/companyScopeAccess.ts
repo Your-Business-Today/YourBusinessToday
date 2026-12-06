@@ -1,4 +1,5 @@
-import { getProjectsUnderOrganisations } from '$lib/server/organisations/getProjectsUnderOrganisations';
+import { companyFieldName } from '$lib/data/companyFilter';
+import { companyScopeAmong, everyCompanyAmong } from '$lib/server/owed/companyProjects';
 import { noSuchOrganisation, reachableOrganisation } from './organisationAccess';
 import { plainAddressReachesEveryCompany } from './companyConnection';
 import { readOptionalText } from './actionTypes';
@@ -6,7 +7,7 @@ import { reachableProjectIds } from './projectAccess';
 import type { CompanyScope, NamedCompany } from '$lib/server/owed/companyScope';
 import type { McpCaller } from './resolveMcpCaller';
 
-export const companyFieldName = 'organisationId';
+export { companyFieldName };
 
 export const unreachableCompany = `${companyFieldName}: ${noSuchOrganisation} Nothing was read.`;
 
@@ -21,7 +22,7 @@ export function anotherCompanyThanFixed(fixedCompany: NamedCompany): string {
 
 /** Every project the caller can reach, across every organisation. */
 export function everyCompany(caller: McpCaller): CompanyScope {
-	return { projectIds: reachableProjectIds(caller), organisation: null };
+	return everyCompanyAmong(reachableProjectIds(caller));
 }
 
 /**
@@ -50,9 +51,6 @@ async function fixedCompanyScope(
 	return companyScopeOf(caller, fixedCompany);
 }
 
-async function companyScopeOf(caller: McpCaller, company: NamedCompany): Promise<CompanyScope> {
-	const projectsUnderIt = await getProjectsUnderOrganisations(caller.supabase, [company.id]);
-	const reachable = reachableProjectIds(caller);
-	const projectIds = projectsUnderIt.map((project) => project.id).filter((projectId) => reachable.includes(projectId));
-	return { projectIds, organisation: { id: company.id, name: company.name } };
+function companyScopeOf(caller: McpCaller, company: NamedCompany): Promise<CompanyScope> {
+	return companyScopeAmong(caller.supabase, reachableProjectIds(caller), company);
 }
