@@ -26,6 +26,6 @@
 		<textarea name="summary" rows="3" maxlength={preOnboardingLimits.longestReplySummary} required></textarea>
 	</FormField>
 	<div>
-		<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Recording…">Record the reply</Button>
+		<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Recording…">Record the reply</Button>
 	</div>
 </form>

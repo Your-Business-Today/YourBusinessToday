@@ -24,7 +24,7 @@
 				"
 		></textarea>
 		<SubmitButton
-			isSaving={tracker.isSaving}
+			isSaving={tracker.isSaving} isSaved={tracker.isSaved}
 			savingLabel="Resolving…"
 			class="self-end rounded border border-line-strong bg-surface px-6 py-2.5 font-display text-sm font-medium
 				text-negative transition hover:bg-raised"

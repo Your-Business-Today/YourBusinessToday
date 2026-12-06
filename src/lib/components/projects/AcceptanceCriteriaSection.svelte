@@ -16,7 +16,7 @@
 
 	const metCount = $derived(criteria.filter((criterion) => criterion.isMet).length);
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Criterion added' });
 
 	$effect(() => {
 		if (!isAddModalOpen) tracker.reset();
@@ -60,7 +60,7 @@
 		</SmallCapsField>
 		<FormErrorNote message={tracker.errorMessage} />
 		<SubmitButton
-			isSaving={tracker.isSaving}
+			isSaving={tracker.isSaving} isSaved={tracker.isSaved}
 			savingLabel="Adding…"
 			class="self-end rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink
 				transition hover:brightness-110"

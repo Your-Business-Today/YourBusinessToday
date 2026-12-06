@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import ProjectRow from './ProjectRow.svelte';
 	import ProjectTableHeader from './ProjectTableHeader.svelte';
 	import { projectColumns, projectRowClasses, projectTableClasses } from './projectTableStyles';
@@ -31,5 +32,7 @@
 		<li animate:flip={rowMove} use:rowLink={`/projects/${row.id}`} class={projectRowClasses}>
 			<ProjectRow {row} {latestKitVersion} {shownIds} {onEdit} {onDelete} {onSetPriority} />
 		</li>
+	{:else}
+		<li><EmptyState message="No projects match." /></li>
 	{/each}
 </ul>

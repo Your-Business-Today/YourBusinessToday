@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import type { LinkPageLink } from '$lib/data/linkPages/linkPage';
 	import { linkPageIcons } from './linkPageIcons';
@@ -23,5 +24,7 @@
 				<LineIcon kind="arrow" class="h-4 w-4 shrink-0 text-chalk-faint" />
 			</a>
 		</li>
+	{:else}
+		<li><EmptyState message="No links yet." /></li>
 	{/each}
 </ul>

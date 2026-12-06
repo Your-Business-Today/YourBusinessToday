@@ -27,7 +27,7 @@
 			Make them an administrator too
 		</label>
 		<FormErrorNote message={tracker.errorMessage} />
-		<SubmitButton isSaving={tracker.isSaving} savingLabel="Inviting…" class={`${confirmButtonClasses} self-start`}>
+		<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Inviting…" class={`${confirmButtonClasses} self-start`}>
 			Send invitation
 		</SubmitButton>
 	</form>

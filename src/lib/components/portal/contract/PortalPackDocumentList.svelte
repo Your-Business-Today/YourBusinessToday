@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import { formatBritishDate } from '$lib/data/britishDate';
 	import { portalContractDocumentPath } from '$lib/portal/portalPaths';
 	import type { ContractPackDocument } from '$lib/data/contractPack';
@@ -17,5 +18,7 @@
 			<a href={portalContractDocumentPath(document.documentId)} class="text-ink underline hover:text-negative">{document.title}</a>
 			<span class="text-ink-subtle">{standingOf(document)}</span>
 		</li>
+	{:else}
+		<li><EmptyState message="No documents to sign yet." /></li>
 	{/each}
 </ol>

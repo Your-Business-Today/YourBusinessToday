@@ -35,7 +35,7 @@
 		<p class="text-sm font-medium text-negative">{tracker.errorMessage}</p>
 	{/if}
 	<div class="flex justify-end">
-		<Button look="primary" type="submit" isSaving={tracker.isSaving}>
+		<Button look="primary" type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>
 			{hasBriefed ? 'Save as a new version' : 'Save my brief'}
 		</Button>
 	</div>

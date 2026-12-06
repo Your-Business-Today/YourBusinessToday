@@ -14,7 +14,7 @@
 <form method="POST" action="?/changeSetting" use:enhance={tracker.submit()} class="flex flex-col gap-1">
 	<input type="hidden" name={seatControlFields.setting} value={setting} />
 	<input type="hidden" name={seatControlFields.isOn} value={turnsOn} />
-	<Button type="submit" isSaving={tracker.isSaving}>{label}</Button>
+	<Button type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>{label}</Button>
 	{#if tracker.errorMessage !== null}
 		<p class="text-sm font-medium text-negative">{tracker.errorMessage}</p>
 	{/if}

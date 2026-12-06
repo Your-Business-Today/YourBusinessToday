@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import type { ClientDocumentEntry } from '$lib/data/clientDocumentCatalogue';
 	import ClientDocumentRow from './ClientDocumentRow.svelte';
 
@@ -17,6 +18,8 @@
 	<ul class="flex flex-col divide-y divide-line rounded-md border border-line">
 		{#each entries as entry (entry.slug)}
 			<ClientDocumentRow {entry} />
+		{:else}
+			<li><EmptyState message="No client documents yet." /></li>
 		{/each}
 	</ul>
 </section>

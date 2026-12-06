@@ -14,7 +14,7 @@
 		isOpen = $bindable()
 	}: { clientId: string; clientName: string; stage: ClientStage; isOpen: boolean } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Stage changed' });
 
 	let chosenStage = $state<ClientStage>('lead');
 
@@ -51,7 +51,7 @@
 			>
 				Cancel
 			</button>
-			<SubmitButton isSaving={tracker.isSaving} disabled={chosenStage === stage}>Save</SubmitButton>
+			<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} disabled={chosenStage === stage}>Save</SubmitButton>
 		</div>
 	</form>
 </Modal>

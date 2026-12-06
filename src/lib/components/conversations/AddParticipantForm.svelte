@@ -27,7 +27,7 @@
 			<option value={person.id}>{person.name}</option>
 		{/each}
 	</select>
-	<SubmitButton isSaving={tracker.isSaving} savingLabel="Adding…" class={panelButtonClasses}>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Adding…" class={panelButtonClasses}>
 		Add
 	</SubmitButton>
 </form>

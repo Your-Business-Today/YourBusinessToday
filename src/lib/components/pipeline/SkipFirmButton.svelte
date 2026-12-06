@@ -11,7 +11,7 @@
 
 	let isAsking = $state(false);
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Firm skipped' });
 	const reasonRows = 3;
 </script>
 
@@ -27,7 +27,7 @@
 		<FormErrorNote message={tracker.errorMessage} />
 		<div class="flex flex-wrap justify-end gap-2">
 			<Button look="ghost" onclick={() => (isAsking = false)}>Cancel</Button>
-			<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Skipping…">Skip this firm</Button>
+			<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Skipping…">Skip this firm</Button>
 		</div>
 	</form>
 </Modal>

@@ -82,7 +82,7 @@
 		<input name={enquiryHoneypotField} tabindex="-1" autocomplete="off" />
 	</label>
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} savingLabel="Sending…" class={primaryButtonClasses}>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Sending…" class={primaryButtonClasses}>
 		Request my call
 	</SubmitButton>
 </form>

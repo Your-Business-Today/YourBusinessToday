@@ -12,7 +12,7 @@
 	let { video }: { video: WatchableVideo } = $props();
 
 	const { longestTitle, longestDescription } = VideoLimits;
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Video details saved' });
 
 	let isChanging = $state(false);
 
@@ -32,6 +32,6 @@
 			<textarea name="description" rows="4" maxlength={longestDescription} value={video.description}></textarea>
 		</FormField>
 		<FormErrorNote message={tracker.errorMessage} />
-		<div class="flex justify-end"><SubmitButton isSaving={tracker.isSaving}>Save</SubmitButton></div>
+		<div class="flex justify-end"><SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Save</SubmitButton></div>
 	</form>
 </Modal>
