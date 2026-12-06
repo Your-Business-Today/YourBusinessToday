@@ -22,13 +22,13 @@
 	const footClasses = $derived(tabs === undefined ? 'pb-3 sm:pb-4' : '');
 </script>
 
-<header class="border-b border-hairline bg-carriage/50">
+<header class="border-b border-line bg-surface">
 	<div class={`${workspaceWidthClasses} flex flex-col gap-2 pt-3 sm:pt-4 ${footClasses}`}>
 		{#if crumbs.length > 0}
-			<nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-1.5 text-sm text-chalk-faint">
+			<nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-1.5 text-sm text-ink-subtle">
 				{#each crumbs as crumb (crumb.href)}
-					<a href={crumb.href} class="truncate font-display transition hover:text-chalk">{crumb.label}</a>
-					<span aria-hidden="true" class="text-hairline-strong">/</span>
+					<a href={crumb.href} class="truncate font-display transition hover:text-action">{crumb.label}</a>
+					<span aria-hidden="true" class="text-line-strong">/</span>
 				{/each}
 			</nav>
 		{/if}

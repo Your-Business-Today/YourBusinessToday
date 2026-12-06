@@ -1,4 +1,5 @@
 <script lang="ts" generics="Row">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import { headSectionClasses, headerCellClasses, wideOnlyCellClasses, checkboxClasses } from './recordsTableStyles';
 	import { isBoxTicked, sortDirections, type RecordsColumn, type RecordsSort, type SortDirection } from './recordsTable';
 
@@ -18,15 +19,13 @@
 		onSelectEverything: (isSelected: boolean) => void;
 	} = $props();
 
-	const sortArrows = { ascending: '↑', descending: '↓' };
+	const sortArrows = { ascending: 'arrowUp', descending: 'arrowDown' } as const;
 </script>
 
 {#snippet sortButton(column: RecordsColumn<Row>, direction: SortDirection | undefined)}
 	<button type="button" onclick={() => onSort(column.key)} class="inline-flex items-center gap-1 hover:underline">
 		{column.label}
-		<span aria-hidden="true" class={direction === undefined ? 'text-chalk-faint' : ''}>
-			{sortArrows[direction ?? sortDirections.ascending]}
-		</span>
+		<LineIcon kind={sortArrows[direction ?? sortDirections.ascending]} class={['h-3.5 w-3.5', direction === undefined ? 'text-ink-faint' : ''].join(' ')} />
 	</button>
 {/snippet}
 

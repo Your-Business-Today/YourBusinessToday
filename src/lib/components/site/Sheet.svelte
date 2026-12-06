@@ -4,6 +4,7 @@
 	import { backdropFade, sheetSlide } from '$lib/client/motion';
 	import type { Snippet } from 'svelte';
 	import Button from './Button.svelte';
+	import LineIcon from './LineIcon.svelte';
 
 	let {
 		label,
@@ -41,7 +42,7 @@
 		aria-label="Close"
 		onclick={onClose}
 		transition:fade={backdropFade}
-		class="absolute inset-0 bg-night/70 backdrop-blur-[2px]"
+		class="absolute inset-0 bg-scrim/60"
 	></button>
 	<div
 		bind:this={sheetElement}
@@ -49,11 +50,11 @@
 		aria-modal="true"
 		aria-label={label}
 		transition:fly={sheetSlide}
-		class="relative flex h-full w-full max-w-6xl flex-col overflow-y-auto border-l border-hairline bg-night shadow-2xl"
+		class="relative flex h-full w-full max-w-6xl flex-col overflow-y-auto border-l border-line-strong bg-page"
 	>
-		<div class="flex items-center justify-between gap-2 border-b border-hairline bg-carriage px-4 py-2 sm:px-6">
-			<Button onclick={onClose}>✕ Close</Button>
-			<Button href={fullPageHref}>Open full page ↗</Button>
+		<div class="flex items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2 sm:px-6">
+			<Button onclick={onClose}><LineIcon kind="close" class="h-4 w-4" />Close</Button>
+			<Button href={fullPageHref}>Open full page<LineIcon kind="arrowUpRight" class="h-4 w-4" /></Button>
 		</div>
 		{@render children()}
 	</div>

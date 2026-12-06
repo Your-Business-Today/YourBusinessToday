@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { backdropFade, drawerSlide } from '$lib/client/motion';
 	import { keyboardKeys } from '$lib/client/keyboardKeys';
@@ -44,20 +45,7 @@
 		class="absolute top-3 right-3 rounded p-1 text-band-muted transition hover:text-band-ink"
 		onclick={onClose}
 	>
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1.5"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-			class="h-6 w-6"
-			aria-hidden="true"
-		>
-			<path d="M18 6 6 18" />
-			<path d="m6 6 12 12" />
-		</svg>
+		<LineIcon kind="close" class="h-6 w-6" />
 	</button>
 	{@render children()}
 </div>
