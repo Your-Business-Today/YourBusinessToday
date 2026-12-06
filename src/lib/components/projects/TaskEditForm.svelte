@@ -44,7 +44,7 @@
 		onSaved: () => void;
 	} = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Task saved' });
 
 	const priorityScope = $derived(taskPriorityScope(parentTask?.id ?? null));
 </script>
@@ -76,8 +76,8 @@
 	<TeamPickerFieldset {people} {assigneeIds} {roles} />
 	<FormErrorNote message={tracker.errorMessage} />
 	<SubmitButton
-		isSaving={tracker.isSaving}
-		class="self-end rounded-full bg-go px-6 py-2.5 font-display text-sm font-medium text-night
+		isSaving={tracker.isSaving} isSaved={tracker.isSaved}
+		class="self-end rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink
 			transition hover:brightness-110"
 	>
 		Save

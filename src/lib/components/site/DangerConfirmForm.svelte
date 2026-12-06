@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
+	import { doneWordFor } from './doneWords';
 	import { enhance } from '$app/forms';
 	import FormErrorNote from './FormErrorNote.svelte';
 	import SubmitButton from './SubmitButton.svelte';
@@ -27,7 +29,7 @@
 
 	const isConfirmed = $derived(confirmWord === null || typedConfirmation === confirmWord);
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: untrack(() => doneWordFor(savingLabel)) });
 </script>
 
 <form method="POST" {action} use:enhance={tracker.submit(onClose)} class="mt-5 flex flex-col gap-4">
@@ -36,13 +38,13 @@
 	{/each}
 	{@render children?.()}
 	{#if confirmWord !== null}
-		<label class="flex flex-col gap-1 text-sm text-chalk/70">
-			Type <span class="font-display text-chalk">{confirmWord}</span> to confirm
+		<label class="flex flex-col gap-1 text-sm text-ink-muted">
+			Type <span class="font-display text-ink">{confirmWord}</span> to confirm
 			<input
 				bind:value={typedConfirmation}
 				placeholder={confirmWord}
-				class="rounded-xl border border-hairline bg-night px-4 py-2.5 text-chalk
-					outline-none focus:border-signal"
+				class="rounded-md border border-line bg-surface px-4 py-2.5 text-ink
+					outline-none focus:border-negative"
 			/>
 		</label>
 	{/if}
@@ -51,17 +53,17 @@
 		<button
 			type="button"
 			onclick={onClose}
-			class="rounded-full border border-hairline px-5 py-2 font-display text-sm
-				text-chalk/70 transition hover:border-chalk/40 hover:text-chalk"
+			class="rounded border border-line px-5 py-2 font-display text-sm
+				text-ink-muted transition hover:border-line-strong hover:text-ink"
 		>
 			Cancel
 		</button>
 		<SubmitButton
-			isSaving={tracker.isSaving}
+			isSaving={tracker.isSaving} isSaved={tracker.isSaved}
 			disabled={!isConfirmed}
 			{savingLabel}
-			class="rounded-full bg-signal px-5 py-2 font-display text-sm font-medium text-night
-				transition hover:brightness-110 disabled:opacity-40"
+			class="rounded border border-line-strong bg-surface px-5 py-2 font-display text-sm font-medium text-negative
+				transition disabled:opacity-40"
 		>
 			{submitLabel}
 		</SubmitButton>

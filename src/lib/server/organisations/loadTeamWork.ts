@@ -35,7 +35,7 @@ export async function loadTeamWork(supabase: SupabaseClient, viewerId: string, o
 	const tasksWaitingOnPeople = tasks.filter((task) => isWaitingOnPeople(task, nextActions.get(task.id)));
 	const nextActionIdsByTask = new Map([...nextActions].map(([taskId, nextAction]) => [taskId, nextAction.accountIds]));
 	const taskItems = taskItemsOf(tasksWaitingOnPeople, products, { assigneeIdsByTask, nextActionIdsByTask });
-	const items = [...taskItems, ...documentInputItemsOf(inputAsked)];
+	const items = [...taskItems, ...documentInputItemsOf(inputAsked, products)];
 	const peopleByProduct = await getPeopleByPlace(supabase, items, productIds);
 	return { groups: teamWorkGroups(items), peopleByProduct };
 }

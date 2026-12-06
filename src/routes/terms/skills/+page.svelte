@@ -15,17 +15,17 @@
 </svelte:head>
 
 <article class="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-16">
-	<p class="font-display text-sm tracking-widest text-signal uppercase">The small print</p>
+	<p class="font-display text-sm text-action">The small print</p>
 	<PageTitle>The skills</PageTitle>
-	<p class="text-chalk/80">
+	<p class="text-ink-muted">
 		When Claude works on the site for you, it follows these written instructions: what each thing
 		it can do does, and how it is to go about it. They are published here in full, exactly as your
 		Claude receives them, and you can read any of them at any time.
 	</p>
-	<p class="text-chalk/80">
+	<p class="text-ink-muted">
 		What the site generates is produced by the software from what you put in, not professional
 		advice, and you are responsible for checking it, as our
-		<a href={termsAddresses.terms} class="text-chalk underline underline-offset-4">terms</a> say.
+		<a href={termsAddresses.terms} class="text-ink underline underline-offset-4">terms</a> say.
 	</p>
 	{#each data.skillAreas as skillArea, position (skillArea.label)}
 		<SkillAreaList {skillArea} isOpen={position === 0} />

@@ -15,15 +15,15 @@
 		<LibraryPreview {item} />
 	{/each}
 	{#if isNoLongerPostable}
-		<span class="text-signal">{noLongerPostableExplained}</span>
+		<span class="text-negative">{noLongerPostableExplained}</span>
 	{/if}
 	{#if isWaiting}
-		<span class="text-chalk">Waiting on a picture: {pictures.needed}</span>
+		<span class="text-ink">Waiting on a picture: {pictures.needed}</span>
 		{#if pictures.expectedFrom !== null}
-			<span class="text-chalk-muted">Expected from {pictures.expectedFrom}</span>
+			<span class="text-ink-muted">Expected from {pictures.expectedFrom}</span>
 		{/if}
 	{/if}
 	{#if pictures.standing === PictureStandings.noneSaid}
-		<span class="text-chalk-subtle">{noPictureNeedSaid}</span>
+		<span class="text-ink-subtle">{noPictureNeedSaid}</span>
 	{/if}
 </div>

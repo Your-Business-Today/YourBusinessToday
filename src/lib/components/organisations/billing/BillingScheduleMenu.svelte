@@ -9,7 +9,7 @@
 
 	let isMenuOpen = $state(false);
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Billing schedule changed' });
 	const pauseState = $derived(schedule.isPaused ? pauseStates.resume : pauseStates.pause);
 
 	function openEdit() {

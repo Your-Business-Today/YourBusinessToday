@@ -18,5 +18,5 @@
 </script>
 
 <DangerConfirmModal {title} {description} action="?/putBack" {fields} submitLabel={title} savingLabel="Putting back…" bind:isOpen>
-	<p class="text-sm text-chalk/70">{placement}</p>
+	<p class="text-sm text-ink-muted">{placement}</p>
 </DangerConfirmModal>

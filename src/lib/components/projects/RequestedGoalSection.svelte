@@ -12,9 +12,9 @@
 	const approveLabel = $derived(goalId === null ? 'Approve these requests' : 'Approve the goal and its plan');
 </script>
 
-<section class="border-t border-hairline first:border-t-0">
+<section class="border-t border-line first:border-t-0">
 	<header class="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-		<h3 class="min-w-0 font-display text-sm text-chalk/90">{heading}</h3>
+		<h3 class="min-w-0 font-display text-sm text-ink">{heading}</h3>
 		{#if canAnswer}
 			<ApproveGoalPlanForm goalId={goalId ?? ''} label={approveLabel} />
 		{/if}

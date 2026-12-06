@@ -59,12 +59,12 @@
 </script>
 
 {#if hasNeurons}
-	<div bind:this={containerElement} class="relative h-full min-h-80 overflow-hidden bg-night">
+	<div bind:this={containerElement} class="relative h-full min-h-80 overflow-hidden bg-page">
 		<canvas bind:this={canvasElement} class="h-full w-full"></canvas>
 		<ConstellationOverlays {exploration} {pageHref} {glanceHref} {contexts} {pageIndex} {pageLinks} />
 	</div>
 {:else}
-	<div class="flex h-full min-h-80 items-center justify-center text-sm text-chalk/50">
+	<div class="flex h-full min-h-80 items-center justify-center text-sm text-ink-subtle">
 		Nothing is filed yet. Ask your Claude to file what the business knows, and watch the brain grow.
 	</div>
 {/if}

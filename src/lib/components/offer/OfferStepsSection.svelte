@@ -5,11 +5,11 @@
 </script>
 
 <section class="mx-auto max-w-6xl px-6 py-20 md:py-24">
-	<p class="font-display text-sm tracking-[0.3em] text-signal uppercase">Your Business Today</p>
-	<h1 class="mt-5 font-display text-4xl leading-tight font-semibold tracking-tight md:text-6xl">
-		What we do for<br />your business<span class="text-signal">.</span>
+	<p class="font-display text-sm text-action">Your Business Today</p>
+	<h1 class="mt-5 font-display text-4xl leading-tight font-semibold md:text-6xl">
+		What we do for<br />your business<span class="text-action">.</span>
 	</h1>
-	<p class="mt-5 text-lg text-chalk/60">From the first conversation to long after launch.</p>
+	<p class="mt-5 text-lg text-ink-subtle">From the first conversation to long after launch.</p>
 	<ol class="mt-12 grid gap-5 md:grid-cols-2">
 		{#each consultancyOfferSteps as step, index (step.id)}
 			<OfferStepCard {step} stepNumber={index + 1} />
@@ -20,7 +20,7 @@
 		<a
 			href={offerDocumentPath}
 			download
-			class="font-display text-sm text-chalk/50 underline-offset-4 transition hover:text-chalk
+			class="font-display text-sm text-ink-subtle underline-offset-4 transition hover:text-ink
 				hover:underline"
 		>
 			Download this as a PDF

@@ -15,7 +15,7 @@
 
 <ol id={panelId} transition:slide={foldOpen} class="flex flex-col gap-3 p-2 sm:p-3">
 	{#each tasks as task, taskIndex (task.id)}
-		<li animate:flip={rowMove} class="rounded-xl">
+		<li animate:flip={rowMove} class="rounded-md">
 			<TaskListRow
 				{task}
 				numberPath={`${task.priority}`}

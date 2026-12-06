@@ -11,7 +11,7 @@
 </script>
 
 <form method="POST" action="?/recordReply" use:enhance={tracker.submit()} class="flex flex-col gap-3 p-6">
-	<h3 class="font-display text-xs font-semibold tracking-widest text-chalk-subtle uppercase">They replied</h3>
+	<h3 class="font-display text-xs font-semibold text-ink-subtle">They replied</h3>
 	<input type="hidden" name="companyNumber" value={companyNumber} />
 	<FormField label="From">
 		<input type="email" name="fromEmail" value={toEmail} required />
@@ -26,6 +26,6 @@
 		<textarea name="summary" rows="3" maxlength={preOnboardingLimits.longestReplySummary} required></textarea>
 	</FormField>
 	<div>
-		<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Recording…">Record the reply</Button>
+		<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Recording…">Record the reply</Button>
 	</div>
 </form>

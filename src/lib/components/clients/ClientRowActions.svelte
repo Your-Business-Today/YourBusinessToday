@@ -12,7 +12,7 @@
 	let isDeleteOpen = $state(false);
 
 	const deleteItemClasses =
-		'w-full rounded px-3 py-2 text-left font-display text-sm text-signal/90 transition hover:bg-signal/10 hover:text-signal';
+		'w-full rounded px-3 py-2 text-left font-display text-sm text-negative transition hover:bg-negative-ground hover:text-negative';
 
 	function openStage() {
 		isMenuOpen = false;

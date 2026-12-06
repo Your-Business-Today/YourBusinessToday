@@ -12,7 +12,7 @@
 </script>
 
 <form method="POST" action="?/approve" use:enhance={tracker.submit()} class="flex flex-col gap-3">
-	<p class="text-sm text-chalk-muted">{approvalExplained}</p>
+	<p class="text-sm text-ink-muted">{approvalExplained}</p>
 	<input type="hidden" name="month" value={monthKey} />
 	{#each pieces as piece (piece.contentPieceId)}
 		<input type="hidden" name="contentPieceId" value={piece.contentPieceId} />
@@ -20,6 +20,6 @@
 	{/each}
 	<FormErrorNote message={tracker.errorMessage} />
 	<div class="flex justify-end">
-		<Button type="submit" look="primary" isSaving={tracker.isSaving}>{approveAllLabelOf(pieces.length)}</Button>
+		<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>{approveAllLabelOf(pieces.length)}</Button>
 	</div>
 </form>

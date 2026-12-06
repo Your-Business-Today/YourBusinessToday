@@ -7,14 +7,14 @@
 
 	let { room, onArchived }: { room: ChatRoom; onArchived: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Room archived' });
 </script>
 
-<form method="POST" action="?/archiveRoom" use:enhance={tracker.submit(onArchived)} class="mt-6 flex flex-col gap-3 border-t border-hairline pt-4">
+<form method="POST" action="?/archiveRoom" use:enhance={tracker.submit(onArchived)} class="mt-6 flex flex-col gap-3 border-t border-line pt-4">
 	<input type="hidden" name="roomId" value={room.id} />
-	<p class="text-sm text-chalk-subtle">
+	<p class="text-sm text-ink-subtle">
 		Archiving takes {room.name} off the list of rooms. It archives nothing else, so a room with subrooms is archived once they are.
 	</p>
 	<FormErrorNote message={tracker.errorMessage} />
-	<Button type="submit" isDestructive isSaving={tracker.isSaving} savingLabel="Archiving…">Archive room</Button>
+	<Button type="submit" isDestructive isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Archiving…">Archive room</Button>
 </form>

@@ -9,8 +9,8 @@
 	{#each basis as source (source.label)}
 		<li class="flex flex-wrap items-baseline gap-2">
 			<Badge label={source.isAssumption ? 'Assumption' : 'Their answer'} tone={source.isAssumption ? 'warning' : 'positive'} />
-			<span class="text-chalk">{source.label}:</span>
-			<span class="text-chalk-muted">{source.statement}</span>
+			<span class="text-ink">{source.label}:</span>
+			<span class="text-ink-muted">{source.statement}</span>
 		</li>
 	{/each}
 </ul>

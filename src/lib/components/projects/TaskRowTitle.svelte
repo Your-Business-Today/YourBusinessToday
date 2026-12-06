@@ -25,7 +25,7 @@
 		href={taskPagePath(sheetTarget)}
 		onclick={(event) => taskSheet.openOnPlainClick(event, sheetTarget)}
 		title={task.title}
-		class={`line-clamp-2 font-display leading-snug transition hover:text-go ${titleWeight}`}
+		class={`line-clamp-2 font-display leading-snug transition hover:text-action ${titleWeight}`}
 	>
 		{task.title}
 	</a>

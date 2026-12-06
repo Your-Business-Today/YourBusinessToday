@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { everyJob, jobsShownBy, nobodyAssigned } from './teamWorkFilter';
+import { activeJobs, everyJob, jobsShownBy, nobodyAssigned } from './teamWorkFilter';
+import { projectStandings, type ProjectStanding } from './projectStanding';
 import { departments } from './department';
 import { taskStatuses } from './taskStatus';
 import type { TeamWorkItem } from './organisationTeamWork';
@@ -9,7 +10,9 @@ const jeremy = 'jeremy';
 
 function jobOf(id: string, productId: string, status: TeamWorkItem['status'], assigneeIds: string[]): TeamWorkItem {
 	const area = departments.administration;
-	return { id, title: id, area, status, dueDate: null, productId, productName: productId, assigneeIds, nextActionIds: assigneeIds, href: `/${id}` };
+	const productStanding: ProjectStanding = productId === 'meadow' ? projectStandings.onHold : projectStandings.active;
+	const people = { assigneeIds, nextActionIds: assigneeIds };
+	return { id, title: id, area, status, dueDate: null, productId, productName: productId, productStanding, ...people, href: `/${id}` };
 }
 
 const jobs = [
@@ -33,7 +36,7 @@ describe('jobsShownBy', () => {
 
 	it('narrows by product and by status together', () => {
 		expect(idsOf(jobsShownBy(jobs, { ...everyJob, productId: 'meadow' }))).toEqual(['listing', 'stripe']);
-		expect(idsOf(jobsShownBy(jobs, { assignedTo: james, productId: 'harbour', status: taskStatuses.backlog }))).toEqual(['insurance']);
+		expect(idsOf(jobsShownBy(jobs, { ...everyJob, assignedTo: james, productId: 'harbour', status: taskStatuses.backlog }))).toEqual(['insurance']);
 	});
 });
 
@@ -43,5 +46,12 @@ describe('jobsShownBy, a person asked for', () => {
 		const shown = jobsShownBy([waitingOnJeremy], { ...everyJob, assignedTo: jeremy });
 		expect(idsOf(shown)).toEqual(['cover']);
 		expect(jobsShownBy([waitingOnJeremy], { ...everyJob, assignedTo: james })).toEqual([]);
+	});
+});
+
+describe('jobsShownBy, by how the product stands', () => {
+	it('shows the active products’ jobs by default, and the ones on hold only when asked', () => {
+		expect(idsOf(jobsShownBy(jobs, activeJobs))).toEqual(['insurance', 'accounts']);
+		expect(idsOf(jobsShownBy(jobs, { ...everyJob, standing: projectStandings.onHold }))).toEqual(['listing', 'stripe']);
 	});
 });

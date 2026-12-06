@@ -6,7 +6,7 @@
 </script>
 
 <span
-	class={`font-display leading-none font-bold tracking-tight ${lettersTone}`}
+	class={`font-display leading-none font-bold ${lettersTone}`}
 	style:font-size={`${fontSize}px`}
 	aria-label="Your Business Today"
 >

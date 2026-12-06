@@ -21,7 +21,7 @@
 				<Badge label="Asks you first" tone="progress" />
 			{/if}
 		</div>
-		<p class="text-xs text-chalk-subtle">Only you see this panel, and only you steer or pause your own Claude.</p>
+		<p class="text-xs text-ink-subtle">Only you see this panel, and only you steer or pause your own Claude.</p>
 		{#if ownClaude.canChange}
 			<div class="flex flex-wrap gap-2">
 				<SeatSettingForm setting={seatSettings.paused} isOn={ownClaude.isPaused} label={pauseLabel} />

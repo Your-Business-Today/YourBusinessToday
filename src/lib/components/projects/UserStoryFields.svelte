@@ -15,16 +15,16 @@
 	const isUserStory = $derived(isUserStoryOverride ?? task.isUserStory);
 </script>
 
-<div class="flex flex-col gap-4 rounded-xl border border-hairline p-4">
+<div class="flex flex-col gap-4 rounded-md border border-line p-4">
 	<label class="flex items-center gap-3">
 		<input
 			type="checkbox"
 			name="isUserStory"
 			checked={isUserStory}
 			onchange={chooseUserStory}
-			class="accent-go"
+			class="accent-action"
 		/>
-		<span class="font-display text-sm tracking-widest text-chalk/50 uppercase">
+		<span class="font-display text-sm text-ink-subtle">
 			This task is a user story
 		</span>
 	</label>

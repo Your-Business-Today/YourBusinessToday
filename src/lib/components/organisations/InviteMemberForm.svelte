@@ -9,7 +9,7 @@
 
 	let { organisationName, onInvited }: { organisationName: string; onInvited: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Invitation sent' });
 </script>
 
 <form method="POST" action="?/invitePerson" use:enhance={tracker.submit(onInvited)} class="flex flex-col gap-4">
@@ -17,15 +17,15 @@
 		<input name="email" type="email" required placeholder="Where to send the invitation" class={fieldClasses} />
 	</SmallCapsField>
 	<label class="flex items-center gap-3 text-sm">
-		<input type="checkbox" name="isManager" class="accent-go" />
+		<input type="checkbox" name="isManager" class="accent-action" />
 		Project manager — they can bring people on to {organisationName} and anything under it
 	</label>
-	<p class="text-xs text-chalk/50">
+	<p class="text-xs text-ink-subtle">
 		They are on every project under {organisationName} straight away, and on each new one as it starts.
 		Someone new here sets a password from the email; someone with an account just signs in.
 	</p>
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} savingLabel="Inviting…" class={organisationSubmitClasses}>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Inviting…" class={organisationSubmitClasses}>
 		Invite
 	</SubmitButton>
 </form>

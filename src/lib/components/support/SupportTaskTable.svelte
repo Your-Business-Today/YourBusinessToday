@@ -20,7 +20,7 @@
 	}
 </script>
 
-<div class="overflow-x-auto border border-hairline">
+<div class="overflow-x-auto border border-line">
 	<RecordsTable label="Support requests" {columns} rows={tasks} keyOf={(task) => task.id} hrefOf={taskHref}>
 		{#snippet cells(task)}
 			<RecordsCell kind="link" href={taskHref(task)}>{task.title}</RecordsCell>

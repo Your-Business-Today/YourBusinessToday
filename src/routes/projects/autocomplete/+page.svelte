@@ -18,7 +18,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[projectsCrumb]} title="Autocomplete register">
-	<p class="text-sm text-chalk/60">
+	<p class="text-sm text-ink-subtle">
 		What an AI running on a schedule may take through to a merged pull request without asking. Every
 		goal starts on; a task follows its goal unless it has its own setting.
 	</p>

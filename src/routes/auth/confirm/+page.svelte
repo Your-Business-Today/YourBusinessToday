@@ -15,7 +15,7 @@
 <div class="mx-auto flex max-w-md flex-col gap-6 px-6 py-16">
 	<div class="flex flex-col gap-2">
 		<PageTitle>Continue to Your Business Today</PageTitle>
-		<p class="text-chalk/70">Press Continue to carry on from the link we emailed you.</p>
+		<p class="text-ink-muted">Press Continue to carry on from the link we emailed you.</p>
 	</div>
 	<form method="POST" action="?/confirm" class="flex flex-col gap-4">
 		<input type="hidden" name={emailLinkFields.tokenHash} value={link.tokenHash} />

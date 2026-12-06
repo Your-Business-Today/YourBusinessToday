@@ -23,12 +23,12 @@
 <div class="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-12 sm:px-6 sm:py-20">
 	<PageTitle>{greeting}</PageTitle>
 	{#if bookedAt !== null}
-		<p class="text-chalk/70">
+		<p class="text-ink-muted">
 			Thank you. We will meet on {describeMeetingTime(bookedAt)}, UK time, and come with what your answers say about your
 			business. If the time stops suiting you, reply to our email.
 		</p>
 	{:else}
-		<p class="text-chalk/70">
+		<p class="text-ink-muted">
 			A few questions about how the business runs today, about the business and its roles, never about anyone by name. Leave
 			blank anything you would rather not answer. Then choose a time to meet.
 		</p>

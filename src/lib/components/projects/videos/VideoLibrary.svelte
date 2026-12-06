@@ -22,7 +22,7 @@
 	{#if watching !== null}
 		<VideoTheatre {watching} />
 	{/if}
-	<div class="flex flex-col gap-10 border-t border-hairline pt-6">
+	<div class="flex flex-col gap-10 border-t border-line pt-6">
 		{#each sections as section, lineIndex (section.name)}
 			<VideoLine {section} lineNumber={lineIndex + 1} />
 		{/each}

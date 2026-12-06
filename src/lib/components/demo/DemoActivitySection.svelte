@@ -19,9 +19,9 @@
 	}
 </script>
 
-<section class="border-y border-hairline bg-carriage/60">
+<section class="border-y border-line bg-surface">
 	<div class="mx-auto max-w-6xl px-6 py-20 md:py-24">
-		<p class="font-display text-sm tracking-widest text-signal uppercase">What has happened here</p>
+		<p class="font-display text-sm text-action">What has happened here</p>
 		<h2 class="mt-5 max-w-3xl font-display text-3xl leading-tight font-medium">
 			Everything your Claude has done on this copy.
 		</h2>

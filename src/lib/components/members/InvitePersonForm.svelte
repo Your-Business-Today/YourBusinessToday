@@ -7,7 +7,7 @@
 
 	let { onInvited }: { onInvited: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Invitation sent' });
 </script>
 
 <form
@@ -22,20 +22,20 @@
 			type="email"
 			required
 			placeholder="Where to send the invitation"
-			class="rounded-xl border border-hairline bg-night px-4 py-2.5 text-chalk outline-none
-				focus:border-go"
+			class="rounded-md border border-line bg-surface px-4 py-2.5 text-ink outline-none
+				"
 		/>
 	</SmallCapsField>
-	<p class="text-xs text-chalk/50">
+	<p class="text-xs text-ink-subtle">
 		They join the project straight away and get an email. Someone new here sets a password from
 		it; someone with an account just signs in. They can then work every goal and task on this
 		project — on the site or through their own assistant — and nothing else of yours.
 	</p>
 	<FormErrorNote message={tracker.errorMessage} />
 	<SubmitButton
-		isSaving={tracker.isSaving}
+		isSaving={tracker.isSaving} isSaved={tracker.isSaved}
 		savingLabel="Inviting…"
-		class="self-end rounded-full bg-go px-6 py-2.5 font-display text-sm font-medium text-night
+		class="self-end rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink
 			transition hover:brightness-110"
 	>
 		Invite

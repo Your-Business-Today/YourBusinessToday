@@ -15,7 +15,7 @@
 <form class={`${widgetCardClasses} gap-7`} onsubmit={(event) => event.preventDefault()} novalidate>
 	<div class="flex flex-wrap items-baseline justify-between gap-2">
 		<h2 class="font-display text-xl font-medium sm:text-2xl">How do you earn?</h2>
-		<p class="text-xs text-chalk/50">No sign-up. Just answers.</p>
+		<p class="text-xs text-ink-subtle">No sign-up. Just answers.</p>
 	</div>
 	<EarningTypeTiles {form} />
 	{#if form.isEmployed}

@@ -11,19 +11,19 @@
 </script>
 
 <form method="POST" action="?/setUpClient" class="flex flex-col gap-4">
-	<p class="text-sm text-chalk/70">
+	<p class="text-sm text-ink-muted">
 		Makes the client’s organisation and its Onboarding project, once, and sends each person one
 		email. Their link signs them in and lands them on their company on the portal, with the steps to
 		connect their Claude and the one prompt. The first person ticked manages the organisation.
 	</p>
 	{#each reachablePeople as person (person.contactId)}
-		<label class="flex items-center gap-2 text-sm text-chalk/70">
+		<label class="flex items-center gap-2 text-sm text-ink-muted">
 			<input
 				type="checkbox"
 				name={setUpFormFields.chosenContact}
 				value={person.contactId}
 				checked={person.isPrimary}
-				class="accent-go"
+				class="accent-action"
 			/>
 			{person.name} · {person.email}
 		</label>

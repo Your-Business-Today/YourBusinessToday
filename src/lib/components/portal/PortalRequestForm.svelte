@@ -24,6 +24,6 @@
 			<textarea name="benefit" rows="2" maxlength={portalRequestLimits.benefitLength} class={fieldClasses}></textarea>
 		</SmallCapsField>
 		<FormErrorNote message={tracker.errorMessage} />
-		<SubmitButton isSaving={tracker.isSaving} savingLabel="Raising…" class={`${confirmButtonClasses} self-start`}>Raise request</SubmitButton>
+		<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Raising…" class={`${confirmButtonClasses} self-start`}>Raise request</SubmitButton>
 	</form>
 </DashboardPanel>

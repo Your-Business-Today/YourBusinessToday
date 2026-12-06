@@ -24,8 +24,8 @@
 	<PriorityNumberButton
 		label={numberPath}
 		itemName={taskTitle}
-		class="min-w-8 rounded-md bg-night/60 px-1.5 py-1 text-center font-display text-xs
-			tabular-nums text-chalk/50"
+		class="min-w-8 rounded-md bg-raised px-1.5 py-1 text-center font-display text-xs
+			tabular-nums text-ink-subtle"
 		onclick={onSetPriority}
 	/>
 </div>

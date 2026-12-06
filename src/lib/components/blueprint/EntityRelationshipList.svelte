@@ -15,10 +15,10 @@
 </script>
 
 <section class="flex flex-col gap-1.5">
-	<h3 class="font-display text-xs tracking-widest text-chalk/50 uppercase">Relationships</h3>
+	<h3 class="font-display text-xs text-ink-subtle">Relationships</h3>
 	<ul class="flex flex-col gap-1">
 		{#each sentences as sentence (sentence.key)}
-			<li class="text-chalk/70">
+			<li class="text-ink-muted">
 				{sentence.before} <EntityLink entityName={sentence.otherEntityName} {onSelect} />{sentence.after}
 			</li>
 		{/each}

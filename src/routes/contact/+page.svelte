@@ -22,26 +22,26 @@
 		{#if data.isAwaitingAccess}
 			<AwaitingAccessNotice />
 		{/if}
-		<p class="font-display text-sm tracking-widest text-signal uppercase">Free discovery call</p>
+		<p class="font-display text-sm text-action">Free discovery call</p>
 		<h1 class="font-display text-4xl leading-tight font-medium">
-			Book your free<br />discovery call<span class="text-signal">.</span>
+			Book your free<br />discovery call<span class="text-action">.</span>
 		</h1>
-		<p class="max-w-prose text-chalk/70">
+		<p class="max-w-prose text-ink-muted">
 			Tell us a little about your business and when suits you, and we email to fix a time. Then we
 			talk about what you do, where the time goes and what you wish ran itself, and we tell you
 			honestly whether an app would pay for itself. No pitch deck and no fee.
 		</p>
-		<p class="max-w-prose text-chalk/70">
+		<p class="max-w-prose text-ink-muted">
 			Prefer email? Write to
 			<a
 				href={`mailto:${companyDetails.consultingEmail}`}
-				class="text-chalk underline underline-offset-4 transition hover:text-signal"
+				class="text-ink underline underline-offset-4 transition hover:text-action"
 			>
 				{companyDetails.consultingEmail}
 			</a>
 		</p>
 	</div>
-	<div class="rounded-2xl border border-hairline bg-carriage p-8">
+	<div class="rounded-md border border-line bg-surface p-8">
 		{#if isSent}
 			<DiscoveryCallThankYou />
 		{/if}

@@ -17,7 +17,7 @@
 	} = $props();
 
 	const optionClasses = $derived(
-		isCurrent ? 'border-go bg-go/10 text-go' : 'border-hairline text-chalk/80 hover:border-go hover:text-go'
+		isCurrent ? 'border-positive bg-positive-ground text-positive' : 'border-line text-ink-muted hover:border-action hover:text-action'
 	);
 </script>
 
@@ -28,7 +28,7 @@
 		type="submit"
 		disabled={isCurrent || isSaving}
 		title={isCurrent ? 'Current story points' : `Set to ${storyPoints} points`}
-		class={`w-full rounded-xl border py-3 font-display text-base tabular-nums transition
+		class={`w-full rounded-md border py-3 font-display text-base tabular-nums transition
 			disabled:cursor-default ${optionClasses}`}
 	>
 		{storyPoints}

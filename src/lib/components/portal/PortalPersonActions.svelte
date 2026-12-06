@@ -20,7 +20,7 @@
 		<form method="POST" action="?/setAdministrator" use:enhance={tracker.submit()}>
 			<input type="hidden" name="contactId" value={person.contactId} />
 			<input type="hidden" name="isAdministrator" value={String(!person.isAdministrator)} />
-			<SubmitButton isSaving={tracker.isSaving} savingLabel="Saving…" class={quietButtonClasses}>
+			<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Saving…" class={quietButtonClasses}>
 				{administratorLabel}
 			</SubmitButton>
 		</form>

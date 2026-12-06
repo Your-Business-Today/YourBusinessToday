@@ -23,10 +23,10 @@
 	<input type="hidden" name="versionNumber" value={map.versionNumber} />
 	<input type="hidden" name="stationKey" value={stationKey} />
 	<fieldset class="flex flex-col gap-2">
-		<legend class="mb-2 text-chalk-muted">Is this station right?</legend>
+		<legend class="mb-2 text-ink-muted">Is this station right?</legend>
 		<div class="flex gap-5">
 			{#each stationMarkChoices as choice (choice.state)}
-				<label class="flex items-center gap-2 text-chalk">
+				<label class="flex items-center gap-2 text-ink">
 					<input type="radio" name="reviewState" value={choice.state} bind:group={chosenState} required />
 					{choice.label}
 				</label>
@@ -46,5 +46,5 @@
 		</FormField>
 	{/if}
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} class={`${confirmButtonClasses} self-start`}>Save</SubmitButton>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} class={`${confirmButtonClasses} self-start`}>Save</SubmitButton>
 </form>

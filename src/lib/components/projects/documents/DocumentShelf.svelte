@@ -15,7 +15,7 @@
 	<div class="flex flex-col gap-10">
 		{#each shelves as shelf (shelf.flow)}
 			<section class="flex flex-col gap-6">
-				<h2 class="font-display text-2xl font-semibold text-chalk">{shelf.heading}</h2>
+				<h2 class="font-display text-2xl font-semibold text-ink">{shelf.heading}</h2>
 				{#each shelf.sections as section (section.name)}
 					<DocumentSectionList {section} />
 				{/each}

@@ -9,11 +9,11 @@
 
 <span
 	title={hint}
-	class="max-w-56 truncate whitespace-nowrap rounded-full border px-2 py-0.5 font-display text-xs"
-	class:border-go={badge.isHeld}
-	class:text-go={badge.isHeld}
-	class:border-hairline={!badge.isHeld}
-	class:text-chalk={!badge.isHeld}
+	class="max-w-56 truncate whitespace-nowrap rounded border px-2 py-0.5 font-display text-xs"
+	class:border-positive={badge.isHeld}
+	class:text-positive={badge.isHeld}
+	class:border-line={!badge.isHeld}
+	class:text-ink={!badge.isHeld}
 >
 	{badge.isHeld ? '●' : '○'} {text}
 </span>

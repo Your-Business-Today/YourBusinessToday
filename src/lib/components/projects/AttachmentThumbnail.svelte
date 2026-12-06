@@ -21,8 +21,8 @@
 	/>
 {:else}
 	<span
-		class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-hairline
-			bg-night font-display text-[10px] tracking-wider text-chalk/60 uppercase"
+		class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line
+			bg-page font-display text-xs text-ink-subtle"
 	>
 		{fileExtensionLabel(attachment.filename)}
 	</span>

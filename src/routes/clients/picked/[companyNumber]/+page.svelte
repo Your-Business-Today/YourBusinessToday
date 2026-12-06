@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import FirmActions from '$lib/components/pipeline/FirmActions.svelte';
 	import FirmCardView from '$lib/components/pipeline/FirmCardView.svelte';
@@ -24,17 +25,17 @@
 
 <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-16">
 	<div class="flex flex-col gap-2">
-		<a href={card === null ? '/clients/pipeline' : pipelineHref(card.stage)} class="font-display text-sm text-chalk/50 hover:text-chalk">← Pipeline</a>
+		<a href={card === null ? '/clients/pipeline' : pipelineHref(card.stage)} class="inline-flex items-center gap-1 font-display text-sm text-ink-subtle hover:text-ink"><LineIcon kind="arrowLeft" class="h-4 w-4 shrink-0" />Pipeline</a>
 		<PageTitle>{firmName}</PageTitle>
-		<p class="text-sm text-chalk-subtle">
+		<p class="text-sm text-ink-subtle">
 			{prospect.companyNumber} · {prospect.registeredAddress}
 			{#if mapHref !== null}
-				· <a href={mapHref} target="_blank" rel="noopener noreferrer" class="text-go hover:underline">Show on map</a>
+				· <a href={mapHref} target="_blank" rel="noopener noreferrer" class="text-positive hover:underline">Show on map</a>
 			{/if}
 		</p>
-		<p class="text-chalk/70">{whyPicked(prospect)} Email: {describeEmailFinding(prospect)}.</p>
+		<p class="text-ink-muted">{whyPicked(prospect)} Email: {describeEmailFinding(prospect)}.</p>
 		{#if prospect.clientId !== null}
-			<a href={`/clients/${prospect.clientId}`} class="text-sm text-go hover:underline">Open it on the register</a>
+			<a href={`/clients/${prospect.clientId}`} class="text-sm text-positive hover:underline">Open it on the register</a>
 		{/if}
 	</div>
 	<FormErrorNote message={form?.message ?? null} />

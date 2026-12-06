@@ -13,8 +13,8 @@
 <PageMeta title={pageTitle} description={newsletterPromise} path={newsletterPath} />
 
 <div class="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-20 md:py-28">
-	<p class="font-display text-sm tracking-widest text-signal uppercase">Free newsletter</p>
-	<PageTitle>{newsletterName}<span class="text-signal">.</span></PageTitle>
-	<p class="text-lg text-chalk/70">{newsletterPromise}</p>
+	<p class="font-display text-sm text-action">Free newsletter</p>
+	<PageTitle>{newsletterName}<span class="text-action">.</span></PageTitle>
+	<p class="text-lg text-ink-muted">{newsletterPromise}</p>
 	<NewsletterSignUpForm {isSignedUpOnArrival} />
 </div>

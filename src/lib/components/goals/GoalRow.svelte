@@ -26,7 +26,7 @@
 	const shouldShowCompletion = $derived(isCurrentGoal(goalSummary));
 </script>
 
-<div class="group/goal flex items-center gap-1 px-2 py-2 transition hover:bg-night/40">
+<div class="group/goal flex items-center gap-1 px-2 py-2 transition hover:bg-page">
 	<div class="flex shrink-0 items-center gap-0.5">
 		<PriorityControls
 			moveAction="?/moveGoal"
@@ -38,7 +38,7 @@
 		<PriorityNumberButton
 			label={goalSummary.priority}
 			itemName={goalSummary.title}
-			class="min-w-5 text-right font-display text-xs tabular-nums text-chalk/40"
+			class="min-w-5 text-right font-display text-xs tabular-nums text-ink-faint"
 			onclick={() => onSetPriority(goalSummary)}
 		/>
 	</div>
@@ -47,7 +47,7 @@
 		class="flex min-w-0 flex-1 flex-col gap-1 pl-1.5"
 	>
 		<span class="flex min-w-0 items-center gap-2">
-			<span class="truncate font-display text-sm transition group-hover/goal:text-go">
+			<span class="truncate font-display text-sm transition group-hover/goal:text-positive">
 				{goalSummary.title}
 			</span>
 			{#if !isOpen}
@@ -57,13 +57,13 @@
 		{#if shouldShowCompletion}
 			<ProgressTrack completionPercent={goalSummary.completionPercent} />
 		{/if}
-		<span class="flex flex-wrap gap-x-2 text-[0.7rem] text-chalk/50">
+		<span class="flex flex-wrap gap-x-2 text-xs text-ink-subtle">
 			<span>{taskCountLabel}</span>
 			{#if shouldShowCompletion}
 				<span>{goalSummary.completionPercent}%</span>
 			{/if}
 			{#if goalSummary.awaitingAnswerCount > 0}
-				<span class="text-signal">{goalSummary.awaitingAnswerCount} awaiting an answer</span>
+				<span class="text-negative">{goalSummary.awaitingAnswerCount} awaiting an answer</span>
 			{/if}
 		</span>
 	</a>

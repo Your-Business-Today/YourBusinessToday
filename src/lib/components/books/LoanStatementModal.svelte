@@ -15,9 +15,9 @@
 
 <Modal {title} bind:isOpen maxWidthClass={statementWidthClass}>
 	<div class="flex flex-col gap-4">
-		<p class="text-sm text-chalk-subtle">{loan.owedInWords}</p>
+		<p class="text-sm text-ink-subtle">{loan.owedInWords}</p>
 		{#each stretches as stretch (stretch.from)}
-			<p class="text-sm text-signal">{describeOverdrawnStretch(stretch)}</p>
+			<p class="text-sm text-negative">{describeOverdrawnStretch(stretch)}</p>
 		{/each}
 		<div class="overflow-x-auto">
 			<LoanStatementTable {rows} />

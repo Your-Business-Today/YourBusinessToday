@@ -26,7 +26,7 @@
 		{#snippet actions()}
 			<span class="print:hidden"><Button onclick={() => window.print()}>Print or save as PDF</Button></span>
 		{/snippet}
-		<p class="text-sm text-chalk-muted">
+		<p class="text-sm text-ink-muted">
 			{organisation.name}’s paid campaign for “{objectiveLabelOf(campaign.objective)}”, {runs}. It is {campaign.status}.
 		</p>
 	</WorkspaceHeader>
@@ -37,9 +37,9 @@
 		</DashboardPanel>
 		<DashboardPanel title="Who it reached">
 			{#if report.audienceObservedOn === null}
-				<p class="p-6 text-sm text-chalk-subtle">{noAudienceYet}</p>
+				<p class="p-6 text-sm text-ink-subtle">{noAudienceYet}</p>
 			{:else}
-				<p class="border-b border-hairline px-6 py-3 text-sm text-chalk-muted">
+				<p class="border-b border-line px-6 py-3 text-sm text-ink-muted">
 					As the platform reported it on {formatBritishDate(report.audienceObservedOn)}.
 				</p>
 				<div class="grid gap-0 lg:grid-cols-2 print:grid-cols-2">

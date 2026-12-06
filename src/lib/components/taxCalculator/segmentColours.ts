@@ -1,7 +1,7 @@
 import type { SegmentKind } from '$lib/data/taxCalculator/takeHomeSegments';
 
 export const segmentStrokeClasses: Record<SegmentKind, string> = {
-	takeHome: 'stroke-go',
+	takeHome: 'stroke-positive',
 	incomeTax: 'stroke-lilac',
 	nationalInsurance: 'stroke-caution',
 	studentLoan: 'stroke-sky',
@@ -9,7 +9,7 @@ export const segmentStrokeClasses: Record<SegmentKind, string> = {
 };
 
 export const segmentDotClasses: Record<SegmentKind, string> = {
-	takeHome: 'bg-go',
+	takeHome: 'bg-positive',
 	incomeTax: 'bg-lilac',
 	nationalInsurance: 'bg-caution',
 	studentLoan: 'bg-sky',

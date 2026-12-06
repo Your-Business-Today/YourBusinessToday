@@ -18,10 +18,10 @@
 <li class="flex flex-col gap-2 text-sm">
 	<div class="flex flex-wrap justify-between gap-3">
 		<span>{row.label}</span>
-		<span class="text-chalk-muted">due {row.dueDay}</span>
+		<span class="text-ink-muted">due {row.dueDay}</span>
 	</div>
 	{#if taken !== null}
-		<p class="text-chalk-subtle">Done {dayInWords(taken.doneOn)}. {taken.detail}</p>
+		<p class="text-ink-subtle">Done {dayInWords(taken.doneOn)}. {taken.detail}</p>
 		{#if taken.email !== null && taken.recipientEmail !== null}
 			<ServiceEndEmailPreview email={taken.email} to={taken.recipientEmail} />
 		{/if}
@@ -34,7 +34,7 @@
 					<input name="detail" required maxlength={longestExitStepDetail} />
 				</FormField>
 			{/if}
-			<SubmitButton isSaving={tracker.isSaving}>{row.pressLabel}</SubmitButton>
+			<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved}>{row.pressLabel}</SubmitButton>
 		</form>
 	{/if}
 </li>

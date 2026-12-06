@@ -2,6 +2,8 @@
 	import { enhance } from '$app/forms';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import type { SubmitFunction } from '@sveltejs/kit';
+	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import WorkingSpinner from '$lib/components/site/WorkingSpinner.svelte';
 
 	let {
 		action,
@@ -19,7 +21,7 @@
 		onDone: () => void;
 	} = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Done' });
 
 	const confirmThenSubmit: SubmitFunction = (submitEvent) => {
 		const isConfirmed = confirmMessage === undefined || confirm(confirmMessage);
@@ -33,8 +35,8 @@
 
 	const toneClasses = $derived(
 		isDestructive
-			? 'text-signal/80 hover:bg-signal/10 hover:text-signal'
-			: 'text-chalk/80 hover:bg-hairline/40 hover:text-chalk'
+			? 'text-negative hover:bg-negative-ground hover:text-negative'
+			: 'text-ink-muted hover:bg-line hover:text-ink'
 	);
 </script>
 
@@ -45,9 +47,16 @@
 	<button
 		type="submit"
 		disabled={tracker.isSaving}
-		class={`w-full rounded px-3 py-2 text-left font-display text-sm transition
-			disabled:opacity-50 ${tracker.isSaving ? 'animate-pulse' : ''} ${toneClasses}`}
+		aria-busy={tracker.isSaving}
+		class={`flex w-full items-center gap-2 rounded px-3 py-2 text-left font-display text-sm transition
+			disabled:cursor-not-allowed ${toneClasses}`}
 	>
-		{tracker.isSaving ? 'Working…' : label}
+		{#if tracker.isSaving}
+			<WorkingSpinner />
+			Working…
+		{:else}
+			{label}
+		{/if}
 	</button>
+	<FormErrorNote message={tracker.errorMessage} />
 </form>

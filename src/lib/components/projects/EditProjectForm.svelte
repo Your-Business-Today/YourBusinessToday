@@ -24,7 +24,7 @@
 		onSaved
 	}: { project: Project; organisations: Organisation[]; boardPlace?: ShownPosition; onSaved: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Project saved' });
 	const minuteStep = 60;
 </script>
 
@@ -80,15 +80,15 @@
 			<input name="deployStagingAt" type="time" step={minuteStep} value={project.deployStagingAt ?? ''} class={fieldClasses} />
 		</SmallCapsField>
 	</div>
-	<p class="text-sm text-chalk/50">
+	<p class="text-sm text-ink-subtle">
 		Every push to the default branch counts as a deploy. At the number above a refactor round is raised on this project as the reminder to run it; 0 turns that off.
 		Where the repository has a staging branch, work merges there and deploys nothing; at the time above, UK time, staging is promoted to the default branch as one pull request that merges itself at green. Blank means no window.
 	</p>
 	<ProjectDatabaseFields database={project.database} />
 	<FormErrorNote message={tracker.errorMessage} />
 	<SubmitButton
-		isSaving={tracker.isSaving}
-		class="self-end rounded-full bg-go px-6 py-2.5 font-display text-sm font-medium text-night
+		isSaving={tracker.isSaving} isSaved={tracker.isSaved}
+		class="self-end rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink
 			transition hover:brightness-110"
 	>
 		Save

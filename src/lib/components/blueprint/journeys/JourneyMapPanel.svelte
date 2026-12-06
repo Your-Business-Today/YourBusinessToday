@@ -27,7 +27,7 @@
 	<div class="px-4 py-6 sm:px-6">
 		<LineMap {map} {label} {selectedStationId} {onChooseStation} />
 	</div>
-	<div class="border-t border-hairline px-4 py-4 sm:px-6">
+	<div class="border-t border-line px-4 py-4 sm:px-6">
 		<JourneyLegend {projectId} {roles} {chosenRole} />
 	</div>
 </DashboardPanel>

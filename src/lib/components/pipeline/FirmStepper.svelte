@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { isTypingTarget } from '$lib/client/isTypingTarget';
@@ -12,9 +13,9 @@
 	const districts = $derived(districtsAsked(page.url));
 	const previousHref = $derived(hrefOf(stepping.previous));
 	const nextHref = $derived(hrefOf(stepping.next));
-	const stepClasses = 'rounded-full border border-hairline px-3 py-1.5 font-display text-sm text-chalk transition hover:border-chalk/40';
+	const stepClasses = 'rounded border border-line px-3 py-1.5 font-display text-sm text-ink transition hover:border-line-strong';
 	const whereItSits = $derived(stepping.position === null ? `${stepping.total} left` : `${stepping.position} of ${stepping.total}`);
-	const stepEnds = 'rounded-full border border-hairline px-3 py-1.5 font-display text-sm text-chalk/30';
+	const stepEnds = 'rounded border border-line px-3 py-1.5 font-display text-sm text-ink-faint';
 
 	function hrefOf(row: PipelineRow | null): string | null {
 		return row === null ? null : pipelineHref(row.stage, row.companyNumber, districts);
@@ -34,14 +35,14 @@
 
 <nav aria-label="Step through the firms" class="flex shrink-0 items-center gap-3">
 	{#if previousHref === null}
-		<span class={stepEnds} aria-hidden="true">←</span>
+		<span class={stepEnds} aria-hidden="true"><LineIcon kind="arrowLeft" class="h-4 w-4 shrink-0" /></span>
 	{:else}
-		<a href={previousHref} data-sveltekit-noscroll data-sveltekit-keepfocus class={stepClasses} aria-label="Previous firm">←</a>
+		<a href={previousHref} data-sveltekit-noscroll data-sveltekit-keepfocus class={stepClasses} aria-label="Previous firm"><LineIcon kind="arrowLeft" class="h-4 w-4 shrink-0" /></a>
 	{/if}
-	<span class="text-xs text-chalk-subtle">{whereItSits} · use the ← → keys</span>
+	<span class="text-xs text-ink-subtle">{whereItSits} · use the ← → keys</span>
 	{#if nextHref === null}
-		<span class={stepEnds} aria-hidden="true">→</span>
+		<span class={stepEnds} aria-hidden="true"><LineIcon kind="arrowRight" class="h-4 w-4 shrink-0" /></span>
 	{:else}
-		<a href={nextHref} data-sveltekit-noscroll data-sveltekit-keepfocus class={stepClasses} aria-label="Next firm">→</a>
+		<a href={nextHref} data-sveltekit-noscroll data-sveltekit-keepfocus class={stepClasses} aria-label="Next firm"><LineIcon kind="arrowRight" class="h-4 w-4 shrink-0" /></a>
 	{/if}
 </nav>

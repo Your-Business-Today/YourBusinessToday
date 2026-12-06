@@ -14,7 +14,7 @@
 	const { roles, ruleSlugs } = $derived(reactors);
 	const reactingRules = $derived(rules.filter((rule) => ruleSlugs.includes(rule.slug)));
 	const hasReactors = $derived(roles.length + ruleSlugs.length > 0);
-	const termClasses = 'font-display text-xs text-chalk/50';
+	const termClasses = 'font-display text-xs text-ink-subtle';
 	const valueClasses = 'min-w-0 break-words';
 	const listSeparator = ', ';
 </script>

@@ -7,5 +7,5 @@
 
 <div class="flex min-w-0 flex-col gap-2 p-6">
 	<SummaryPoints points={financialPointsOf(financials)} />
-	<p class="text-xs text-chalk-subtle">From the accounts it last filed at Companies House and the register.</p>
+	<p class="text-xs text-ink-subtle">From the accounts it last filed at Companies House and the register.</p>
 </div>

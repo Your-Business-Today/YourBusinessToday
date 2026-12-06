@@ -29,7 +29,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} title={bankTitle}>
-	<p class="text-sm text-chalk-subtle">{bank.standing}</p>
+	<p class="text-sm text-ink-subtle">{bank.standing}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

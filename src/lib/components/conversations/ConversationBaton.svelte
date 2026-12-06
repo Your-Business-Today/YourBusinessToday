@@ -31,36 +31,36 @@
 		return 'go';
 	});
 	const borderClasses: Record<string, string> = {
-		hairline: 'border-hairline',
-		signal: 'border-signal/50 bg-signal/5',
-		caution: 'border-caution/40 bg-caution/5',
-		go: 'border-go/40 bg-go/5'
+		hairline: 'border-line',
+		signal: 'border-negative bg-negative-ground',
+		caution: 'border-caution bg-caution-ground',
+		go: 'border-positive bg-positive-ground'
 	};
 </script>
 
-<section class={`flex flex-col gap-3 rounded-xl border p-4 ${borderClasses[accent]}`}>
+<section class={`flex flex-col gap-3 rounded-md border p-4 ${borderClasses[accent]}`}>
 	<div class="flex flex-wrap items-baseline justify-between gap-2">
-		<span class="font-display text-xs tracking-widest text-chalk/50 uppercase">Whose turn</span>
+		<span class="font-display text-xs text-ink-subtle">Whose turn</span>
 		{#if turn !== null}
-			<span class="font-display text-xs text-chalk/50">{lastWord}</span>
+			<span class="font-display text-xs text-ink-subtle">{lastWord}</span>
 		{/if}
 	</div>
 	{#if reading === null}
-		<p class="text-sm text-chalk/60">
+		<p class="text-sm text-ink-subtle">
 			Nothing said yet. When you post, say who should answer — a person, or their Claude.
 		</p>
 	{:else}
-		<p class="font-display text-lg" class:text-signal={reading.isOnViewer}>{reading.headline}</p>
+		<p class="font-display text-lg" class:text-negative={reading.isOnViewer}>{reading.headline}</p>
 		{#if stations.length > 0}
 			<BatonTrack {stations} {accent} {isInFlight} />
 		{/if}
 		{#if reading.isOnViewer && isInFlight}
-			<p class="text-xs text-chalk/60">
+			<p class="text-xs text-ink-subtle">
 				Ask your Claude to read the latest messages and it will pick this up — or answer below.
 			</p>
 		{/if}
 	{/if}
 	{#if nextMove !== null}
-		<p class="text-sm text-chalk/80">{nextMove}</p>
+		<p class="text-sm text-ink-muted">{nextMove}</p>
 	{/if}
 </section>

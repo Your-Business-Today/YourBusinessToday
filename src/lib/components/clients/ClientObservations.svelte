@@ -8,7 +8,7 @@
 {#if observations.length > 0}
 	<section class="flex flex-col gap-3">
 		<h2 class="font-display text-lg">Observed on the web</h2>
-		<ul class="divide-y divide-hairline rounded-2xl border border-hairline">
+		<ul class="divide-y divide-line rounded-md border border-line">
 			{#each observations as observation (observation.id)}
 				<ObservationRow {observation} />
 			{/each}

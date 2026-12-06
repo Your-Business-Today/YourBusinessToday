@@ -27,11 +27,11 @@
 
 	const hasBranch = $derived(task.branchName !== '');
 	const isBuiltWork = $derived(!isInternalWork(task.department));
-	const chipClasses = 'rounded-full border border-hairline px-2 py-0.5 font-display text-xs text-chalk/60';
+	const chipClasses = 'rounded border border-line px-2 py-0.5 font-display text-xs text-ink-subtle';
 </script>
 
 <div
-	class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-hairline/70 pt-3 text-chalk/60"
+	class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-3 text-ink-subtle"
 >
 	<TaskKindTags {task} />
 	<span title={goalTitle ?? 'Not under a goal'} class={`max-w-48 truncate ${chipClasses}`}>

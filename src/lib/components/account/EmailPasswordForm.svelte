@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { fieldClasses } from '$lib/components/site/formStyles';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import SubmitButton from '$lib/components/site/SubmitButton.svelte';
 	import {
 		noticeClasses,
 		primaryButtonClasses,
@@ -58,15 +59,15 @@
 	{#if noticeMessage !== null}
 		<p class={noticeClasses}>{noticeMessage}</p>
 	{/if}
-	<button type="submit" class={primaryButtonClasses}>
+	<SubmitButton class={primaryButtonClasses} savingLabel={isCreatingAccount ? 'Creating your account…' : 'Signing in…'}>
 		{isCreatingAccount ? 'Create account' : 'Sign in'}
-	</button>
+	</SubmitButton>
 	{#if isCreatingAccount}
-		<p class="text-xs text-chalk/50">
+		<p class="text-xs text-ink-subtle">
 			By creating an account you agree to our
-			<a href="/terms" class="text-chalk/80 underline underline-offset-4 hover:text-chalk">Terms</a>
+			<a href="/terms" class="text-ink-muted underline underline-offset-4 hover:text-ink">Terms</a>
 			and
-			<a href="/privacy" class="text-chalk/80 underline underline-offset-4 hover:text-chalk">
+			<a href="/privacy" class="text-ink-muted underline underline-offset-4 hover:text-ink">
 				Privacy Statement</a
 			>.
 		</p>

@@ -27,7 +27,7 @@
 	}
 </script>
 
-<p class="text-sm text-chalk/60">
+<p class="text-sm text-ink-subtle">
 	Each box is an area of the business; ◆ marks a record kept in its own right, with the things kept as part of it
 	beneath, and a dashed outline gathers a group's members. Pick a thing to see its fields and what it holds, refers to and marks.
 </p>

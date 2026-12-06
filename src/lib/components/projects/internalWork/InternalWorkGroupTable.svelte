@@ -45,7 +45,7 @@
 	}
 </script>
 
-<section class="flex flex-col gap-2 border-b border-hairline px-4 py-4 md:px-6">
+<section class="flex flex-col gap-2 border-b border-line px-4 py-4 md:px-6">
 	<InternalWorkGroupHeader {group} {isFolded} onToggle={() => (isFolded = !isFolded)} {onAddItem} />
 	{#if !isFolded}
 		<RecordsTable label={`${group.label} items`} {columns} rows={group.items} keyOf={(item) => item.id} isCardsOnPhone emptyMessage="No items here yet.">

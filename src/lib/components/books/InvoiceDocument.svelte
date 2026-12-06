@@ -13,12 +13,12 @@
 
 <article class="relative flex flex-col gap-8">
 	{#if stamp !== null}
-		<p class="font-display text-sm font-semibold text-signal">{stamp.sentence}</p>
+		<p class="font-display text-sm font-semibold text-negative">{stamp.sentence}</p>
 	{/if}
 	<div class="grid gap-6 sm:grid-cols-2 print:grid-cols-2">
 		<InvoiceDocumentParty heading="From" party={document.seller} />
 		<section class="flex flex-col gap-2 sm:items-end print:items-end">
-			<h2 class="font-display text-2xl font-semibold text-chalk">Invoice {document.printedNumber}</h2>
+			<h2 class="font-display text-2xl font-semibold text-ink">Invoice {document.printedNumber}</h2>
 			<InvoiceDocumentFacts facts={headingFactsOf(document)} />
 		</section>
 	</div>
@@ -29,13 +29,13 @@
 		<InvoiceDocumentPayment howToPay={document.howToPay} />
 	{/if}
 	{#if document.notes !== ''}
-		<p class="text-sm whitespace-pre-line text-chalk-muted">{document.notes}</p>
+		<p class="text-sm whitespace-pre-line text-ink-muted">{document.notes}</p>
 	{/if}
 	{#if stamp !== null}
 		<p
 			aria-hidden="true"
 			class="pointer-events-none absolute inset-0 z-20 flex -rotate-12 items-center justify-center font-display text-8xl font-bold
-				tracking-widest text-signal/15 uppercase select-none"
+			 text-negative select-none"
 		>
 			{stamp.mark}
 		</p>

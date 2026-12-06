@@ -29,7 +29,7 @@
 		{/if}
 	</form>
 	<SuggestDistrictsForm place={search.place} radiusMiles={search.radiusMiles} />
-	<p class="text-xs text-chalk/50">
+	<p class="text-xs text-ink-subtle">
 		A district is the first half of a postcode. Each one sits in one territory only.
 	</p>
 </div>

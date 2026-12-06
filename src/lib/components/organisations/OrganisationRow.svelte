@@ -12,7 +12,7 @@
 
 <li class="flex flex-wrap items-center justify-between gap-4 px-5 py-3">
 	<div class="min-w-0">
-		<a href={`/organisations/${organisation.id}`} class="font-display transition hover:text-go">{organisation.name}</a>
-		<p class="text-xs text-chalk/50">{countLine(organisation)}</p>
+		<a href={`/organisations/${organisation.id}`} class="font-display transition hover:text-action">{organisation.name}</a>
+		<p class="text-xs text-ink-subtle">{countLine(organisation)}</p>
 	</div>
 </li>

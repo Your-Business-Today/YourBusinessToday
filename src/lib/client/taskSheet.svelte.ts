@@ -1,6 +1,7 @@
 import { goto, pushState } from '$app/navigation';
 import { page } from '$app/state';
 import { isPlainClick } from './plainClick';
+import { taskPathOf } from '$lib/data/workPaths';
 import type { BoardTab } from '$lib/data/boardTab';
 
 export type TaskSheetTarget = { projectId: string; taskId: string };
@@ -11,7 +12,7 @@ export type TaskReference = TaskSheetTarget & { tab: BoardTab };
 const projectBoardRoute = '/projects/[projectId]';
 
 export function taskPagePath({ projectId, taskId }: TaskSheetTarget): string {
-	return `/projects/${projectId}/tasks/${taskId}`;
+	return taskPathOf(projectId, taskId);
 }
 
 function boardTabPath({ projectId, tab }: TaskReference): string {

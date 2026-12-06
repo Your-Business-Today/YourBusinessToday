@@ -10,7 +10,7 @@
 
 	const tracker = new FormTracker();
 	const fieldClass =
-		'rounded-full border border-hairline bg-night px-4 py-1.5 text-sm text-chalk outline-none focus:border-go';
+		'rounded border border-line bg-surface px-4 py-1.5 text-sm text-ink outline-none ';
 </script>
 
 <li class="flex flex-col gap-2 py-3">
@@ -20,7 +20,7 @@
 				pattern="[a-z0-9][a-z0-9.:_\-]*" placeholder="model id" class={fieldClass} />
 		{:else}
 			<input type="hidden" name="modelId" value={model.modelId} />
-			<code class="min-w-32 text-xs text-chalk/60">{model.modelId}</code>
+			<code class="min-w-32 text-xs text-ink-subtle">{model.modelId}</code>
 		{/if}
 		<input name="label" required maxlength={buildModelLimits.longestLabel} value={model.label}
 			placeholder="label" class={fieldClass} />
@@ -28,14 +28,14 @@
 			placeholder="runs on, e.g. Claude Opus 5.5" class={fieldClass} />
 		<PointsSelect name="leastPoints" label="from" value={model.leastPoints} />
 		<PointsSelect name="mostPoints" label="to" value={model.mostPoints} />
-		<SubmitButton isSaving={tracker.isSaving} savingLabel="Saving…"
-			class="rounded-full border border-go/60 px-4 py-1.5 font-display text-sm text-go transition
-				hover:bg-go hover:text-night">
+		<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Saving…"
+			class="rounded border border-positive px-4 py-1.5 font-display text-sm text-positive transition
+				hover:bg-raised hover:text-ink">
 			{isNew ? 'Add' : 'Save'}
 		</SubmitButton>
 		{#if !isNew}
 			<button formaction="?/removeBuildModel" formnovalidate
-				class="font-display text-xs text-chalk/50 underline transition hover:text-signal">
+				class="font-display text-xs text-ink-subtle underline transition hover:text-negative">
 				Remove
 			</button>
 		{/if}

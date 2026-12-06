@@ -8,11 +8,11 @@
 </script>
 
 {#if namesThingSlug !== null}
-	<a href={domainThingHref(namesThingSlug)} class="text-chalk transition hover:text-go">{thingTitles.get(namesThingSlug) ?? namesThingSlug}</a>
+	<a href={domainThingHref(namesThingSlug)} class="text-ink transition hover:text-action">{thingTitles.get(namesThingSlug) ?? namesThingSlug}</a>
 	{#if namesStatus !== null}
-		<span class="text-chalk-subtle">in {namesStatus}</span>
+		<span class="text-ink-subtle">in {namesStatus}</span>
 	{/if}
 {/if}
 {#if isRole}
-	<span class="text-chalk-subtle">A role</span>
+	<span class="text-ink-subtle">A role</span>
 {/if}

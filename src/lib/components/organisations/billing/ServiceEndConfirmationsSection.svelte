@@ -17,10 +17,10 @@
 <DashboardPanel title="End of service">
 	{#snippet toolbar()}
 		<div class="flex flex-wrap items-center justify-between gap-3">
-			<p class="text-sm text-chalk-muted">{switchSentence}</p>
+			<p class="text-sm text-ink-muted">{switchSentence}</p>
 			<form method="POST" action="?/switchServiceEndSending" use:enhance={tracker.submit()}>
 				<input type="hidden" name="isAutomatic" value={String(!serviceEnding.isSendingAutomatic)} />
-				<SubmitButton isSaving={tracker.isSaving}>{serviceEnding.isSendingAutomatic ? 'Wait for one press' : 'Send by themselves'}</SubmitButton>
+				<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved}>{serviceEnding.isSendingAutomatic ? 'Wait for one press' : 'Send by themselves'}</SubmitButton>
 			</form>
 		</div>
 	{/snippet}

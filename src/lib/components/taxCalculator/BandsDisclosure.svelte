@@ -12,7 +12,7 @@
 	const nationalInsurance = $derived(nationalInsuranceRows(estimate, scale));
 </script>
 
-<details class="group border-t border-hairline pt-4 text-sm">
+<details class="group border-t border-line pt-4 text-sm">
 	<summary class={disclosureSummaryClasses}>Show tax and National Insurance bands <DisclosureMarker /></summary>
 	<div class="mt-3 flex flex-col gap-4">
 		<BreakdownTable rows={incomeTaxBandRows(estimate, scale)} label="Income tax by band" />

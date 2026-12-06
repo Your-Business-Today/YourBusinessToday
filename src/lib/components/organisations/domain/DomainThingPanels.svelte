@@ -56,10 +56,10 @@
 
 <DashboardPanel {title} isPadded>
 	{#snippet actions()}
-		<a href={addresses.page(pageId)} class="font-display text-sm text-chalk-subtle transition hover:text-chalk">Open its page</a>
+		<a href={addresses.page(pageId)} class="font-display text-sm text-ink-subtle transition hover:text-ink">Open its page</a>
 	{/snippet}
 	<div class="flex flex-col gap-3 text-sm">
-		<p class="text-chalk-muted">{thingKindWord(kind)} in {areaTitle}. {summary}</p>
+		<p class="text-ink-muted">{thingKindWord(kind)} in {areaTitle}. {summary}</p>
 		<DomainThingFacts {thing} {group} {opening} />
 		{#if isEvent}
 			<DomainEventFacts event={thing} {rules} {thingTitles} {addresses} />

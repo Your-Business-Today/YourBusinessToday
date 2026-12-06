@@ -20,7 +20,7 @@
 			</option>
 		{/each}
 	</select>
-	<span class="text-xs text-chalk/50">
+	<span class="text-xs text-ink-subtle">
 		The step before this one. A series of tasks each waiting for the one before shows as a sequence.
 	</span>
 </SmallCapsField>

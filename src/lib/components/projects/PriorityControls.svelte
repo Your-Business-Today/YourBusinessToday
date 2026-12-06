@@ -1,4 +1,5 @@
 <script lang="ts">
+	import WorkingSpinner from '$lib/components/site/WorkingSpinner.svelte';
 	import ArrowIcon from '$lib/components/site/ArrowIcon.svelte';
 	import { enhance } from '$app/forms';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
@@ -34,7 +35,7 @@
 			disabled={isAtEnd || tracker.isSaving}
 			title={label}
 			aria-label={label}
-			class={`px-1 py-0.5 text-chalk/40 transition ${hoverClass}`}
+			class={`px-1 py-0.5 text-ink-faint transition ${hoverClass}`}
 			class:invisible={isAtEnd}
 		>
 			<ArrowIcon {direction} />
@@ -42,7 +43,10 @@
 	</form>
 {/snippet}
 
-<div class="flex flex-col" class:animate-pulse={tracker.isSaving}>
-	{@render moveForm('up', isFirst, 'Raise priority', 'hover:text-go')}
+<div class="relative flex flex-col" aria-busy={tracker.isSaving}>
+	{@render moveForm('up', isFirst, 'Raise priority', 'hover:text-action')}
 	{@render moveForm('down', isLast, 'Lower priority', 'hover:text-caution')}
+	{#if tracker.isSaving}
+		<span class="absolute inset-0 flex items-center justify-center bg-surface text-ink-muted"><WorkingSpinner /></span>
+	{/if}
 </div>

@@ -8,6 +8,7 @@ describe('isFramedPath', () => {
 		expect(isFramedPath('/clients/patches')).toBe(true);
 		expect(isFramedPath('/admin')).toBe(true);
 		expect(isFramedPath('/notifications')).toBe(true);
+		expect(isFramedPath('/waiting-on-you')).toBe(true);
 		expect(isFramedPath('/portal/people')).toBe(true);
 		expect(isFramedPath('/account')).toBe(true);
 	});

@@ -22,12 +22,12 @@
 		<SmallCapsField label="Role (optional)">
 			<input name="role" maxlength={portalPersonLimits.roleLength} class={fieldClasses} />
 		</SmallCapsField>
-		<label class="flex items-center gap-2 text-sm text-chalk/80">
+		<label class="flex items-center gap-2 text-sm text-ink-muted">
 			<input name="isAdministrator" type="checkbox" />
 			Make them an administrator too
 		</label>
 		<FormErrorNote message={tracker.errorMessage} />
-		<SubmitButton isSaving={tracker.isSaving} savingLabel="Inviting…" class={`${confirmButtonClasses} self-start`}>
+		<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Inviting…" class={`${confirmButtonClasses} self-start`}>
 			Send invitation
 		</SubmitButton>
 	</form>

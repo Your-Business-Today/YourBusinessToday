@@ -9,6 +9,8 @@ import { boardMinutesRefusals } from '$lib/data/boardroomMinutesRules';
 import type { MinutesAnswer, MinutesVersion } from '$lib/data/boardroomMinutes';
 import type { MinutesAnswerDraft } from '$lib/data/validateMinutesAnswer';
 
+vi.mock('$lib/server/payments/supabaseServiceClient', () => ({ supabaseServiceClient: () => ({}) }));
+
 const board = vi.hoisted(() => ({ isClosed: false, closings: [] as string[], versions: [] as MinutesVersion[], answers: [] as MinutesAnswer[] }));
 vi.mock('./readBoardroomMeeting', () => ({
 	getMeetingRecord: async () => (board.isClosed ? closedMeeting({ versions: board.versions, answers: board.answers }) : meetingWithDecision())

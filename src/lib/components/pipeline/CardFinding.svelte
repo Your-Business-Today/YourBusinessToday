@@ -9,16 +9,16 @@
 	let isEditing = $state(false);
 </script>
 
-<li class="grid grid-cols-[1.5rem_1fr] gap-2 text-sm text-chalk/70">
-	<span class="mt-0.5 grid h-5 w-5 place-items-center rounded-full bg-go font-display text-xs font-semibold text-night">{number}</span>
+<li class="grid grid-cols-[1.5rem_1fr] gap-2 text-sm text-ink-muted">
+	<span class="mt-0.5 grid h-5 w-5 place-items-center rounded-full bg-action font-display text-xs font-semibold text-action-ink">{number}</span>
 	<div class="flex min-w-0 flex-col gap-1">
 		<p>
-			<strong class="font-semibold text-chalk">{researchTopicLabels[topic]}.</strong>
+			<strong class="font-semibold text-ink">{researchTopicLabels[topic]}.</strong>
 			{kept === null ? 'Not found yet.' : kept.finding}
 		</p>
 		<div class="flex flex-wrap items-center gap-2">
 			{#if kept !== null}
-				<a href={kept.sourceUrl} target="_blank" rel="noopener noreferrer" class="text-xs break-all text-chalk-subtle hover:text-go hover:underline">{kept.sourceUrl}</a>
+				<a href={kept.sourceUrl} target="_blank" rel="noopener noreferrer" class="text-xs break-all text-ink-subtle hover:text-action hover:underline">{kept.sourceUrl}</a>
 			{/if}
 			<Button look="ghost" onclick={() => (isEditing = true)}>{kept === null ? 'Write it' : 'Correct'}</Button>
 		</div>

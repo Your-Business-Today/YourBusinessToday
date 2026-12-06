@@ -33,8 +33,8 @@
 	<PackChoiceList heading="Documents" fieldName="documents" choices={documents} />
 	<PackChoiceList heading="Optional clauses" fieldName="clauses" choices={clauses} />
 	<fieldset class="flex flex-col gap-3">
-		<legend class="font-display text-base text-chalk">Written into this pack</legend>
-		<p class="text-xs text-chalk/50">The client's details come from their organisation and the fees from their latest quote. Anything left empty stays in its brackets.</p>
+		<legend class="font-display text-base text-ink">Written into this pack</legend>
+		<p class="text-xs text-ink-subtle">The client's details come from their organisation and the fees from their latest quote. Anything left empty stays in its brackets.</p>
 		{#each writtenBlanks as blank (blank.label)}
 			<FormField label={blank.label} hint={blank.meaning}>
 				<input type="text" name={`${writtenBlankFieldPrefix}${blank.label}`} maxlength={contractPackLimits.longestBlankValue} />

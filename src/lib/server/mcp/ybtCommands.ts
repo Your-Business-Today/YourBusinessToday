@@ -21,7 +21,7 @@ const namedCommands: YbtCommand[] = [
 		text:
 			'Give me my YBT summary: what I need to do and know. First call read_latest_messages and tell me in two lines what is new for me ' +
 			'since I last spoke. Then run the read_ybt_summary action with run_read_action, showEverything true, and walk me through it as ' +
-			'its answer says: every project with what is assigned to me and waiting on me, then the quick decisions one at a time, then the bigger work.'
+			'its answer says: every active project with what is assigned to me and waiting on me, then the quick decisions one at a time, then the bigger work.'
 	},
 	{
 		name: 'ybt-outstanding',

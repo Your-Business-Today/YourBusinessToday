@@ -8,7 +8,7 @@
 <time
 	datetime={createdAt}
 	title={`Raised ${elapsedPhrase(createdAt)}`}
-	class="font-display text-xs whitespace-nowrap text-chalk/45"
+	class="font-display text-xs whitespace-nowrap text-ink-subtle"
 >
 	Raised {formatBritishDate(createdAt)}, {formatBritishTime(createdAt)}
 </time>

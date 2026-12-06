@@ -6,15 +6,15 @@
 
 	const pillClasses = $derived(
 		isAwaitingAnswer(kind, status)
-			? 'border-signal/60 text-signal'
-			: 'border-caution/50 text-caution/80'
+			? 'border-negative text-negative'
+			: 'border-caution text-caution'
 	);
 </script>
 
 {#if kind === supportTaskKind}
 	<span
 		title={isAwaitingAnswer(kind, status) ? 'Support task awaiting an answer' : 'Support task'}
-		class={`rounded-full border px-2 py-0.5 font-display text-xs ${pillClasses}`}
+		class={`rounded border px-2 py-0.5 font-display text-xs ${pillClasses}`}
 	>
 		Support
 	</span>

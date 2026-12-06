@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
+	import { FormTracker } from '$lib/client/formTracker.svelte';
+	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import CompanyNarrativeFields from './CompanyNarrativeFields.svelte';
 	import CompanyPlaceFields from './CompanyPlaceFields.svelte';
 	import CompanyScaleFields from './CompanyScaleFields.svelte';
@@ -11,9 +14,12 @@
 	let { client }: { client: Client } = $props();
 
 	const profile = $derived(client.profile);
+
+	const tracker = new FormTracker();
 </script>
 
-<form method="POST" action="?/updateProfile" class="flex flex-col gap-4">
+<form method="POST" action="?/updateProfile" use:enhance={tracker.submit(undefined, { shouldKeepFields: true })} class="flex flex-col gap-4">
+	<FormErrorNote message={tracker.errorMessage} />
 	<input type="hidden" name="sourceUrl" value={profile.sourceUrl} />
 	<FormField label="Name">
 		<input name="name" value={client.name} required maxlength={companyResearchLimits.longestName} class={inputClasses} />
@@ -31,12 +37,12 @@
 	<CompanyNarrativeFields {profile} openingAnglesRows={3} />
 	<div class="flex flex-wrap items-center justify-between gap-3">
 		{#if profile.sourceUrl === ''}
-			<p class="text-xs text-chalk/40">Nothing researched yet.</p>
+			<p class="text-xs text-ink-faint">Nothing researched yet.</p>
 		{:else}
-			<p class="text-xs text-chalk/40">
-				Drawn from <a href={profile.sourceUrl} class="hover:text-signal">{profile.sourceUrl}</a>
+			<p class="text-xs text-ink-faint">
+				Drawn from <a href={profile.sourceUrl} class="hover:text-negative">{profile.sourceUrl}</a>
 			</p>
 		{/if}
-		<SubmitButton>Save profile</SubmitButton>
+		<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Save profile</SubmitButton>
 	</div>
 </form>

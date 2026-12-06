@@ -14,9 +14,9 @@
 		<textarea name={seatControlFields.words} rows="3" required maxlength={seatControlLimits.longestSteerNote}></textarea>
 	</FormField>
 	{#if tracker.errorMessage !== null}
-		<p class="text-sm font-medium text-signal">{tracker.errorMessage}</p>
+		<p class="text-sm font-medium text-negative">{tracker.errorMessage}</p>
 	{/if}
 	<div class="flex justify-end">
-		<Button look="primary" type="submit" isSaving={tracker.isSaving}>Send the note</Button>
+		<Button look="primary" type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Send the note</Button>
 	</div>
 </form>

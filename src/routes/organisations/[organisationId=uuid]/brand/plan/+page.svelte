@@ -45,13 +45,13 @@
 		<Button href={contentPlanPathOf(organisation.id, plan.previousMonthKey)}>Previous month</Button>
 		<Button href={contentPlanPathOf(organisation.id, plan.nextMonthKey)}>Next month</Button>
 	{/snippet}
-	<p class="text-sm text-chalk-muted">
+	<p class="text-sm text-ink-muted">
 		Every post of the month on the day it goes out, so the gaps show. Each week is counted against the brand's posting
 		rhythm, and a posting day of a short week with nothing on it is marked. Your Claude plans ideas onto a day through
 		the Your Business Today connector; move a post to another day here.
 	</p>
 	{#if answer !== null}
-		<p role="status" class="text-sm text-go">{answer}</p>
+		<p role="status" class="text-sm text-positive">{answer}</p>
 	{/if}
 </WorkspaceHeader>
 

@@ -16,9 +16,9 @@
 </script>
 
 <div class="flex min-w-0 flex-col gap-3 p-6">
-	<h3 class="font-display text-xs font-semibold tracking-widest text-chalk-subtle uppercase">Discussion on this email</h3>
+	<h3 class="font-display text-xs font-semibold text-ink-subtle">Discussion on this email</h3>
 	{#if discussion.length === 0}
-		<p class="text-sm text-chalk/50">Nothing said yet. This is where you and the Claudes working on the email talk it over. Say what you would change and Copy prompt hands it to your Claude, which answers here and rewrites the email.</p>
+		<p class="text-sm text-ink-subtle">Nothing said yet. This is where you and the Claudes working on the email talk it over. Say what you would change and Copy prompt hands it to your Claude, which answers here and rewrites the email.</p>
 	{/if}
 	<ol class="flex flex-col gap-3">
 		{#each discussion as message (message.id)}
@@ -34,7 +34,7 @@
 			<FormField label="Say something" hint="What to change, what to keep, or a question for whoever works on it next.">
 				<textarea name="message" rows={messageRows} maxlength={discussionLimits.longestBody} required placeholder="Open with the award instead; the second paragraph runs long…"></textarea>
 			</FormField>
-			<div><Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Posting…">Post</Button></div>
+			<div><Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Posting…">Post</Button></div>
 			<FormErrorNote message={tracker.errorMessage} />
 		</form>
 	{/if}

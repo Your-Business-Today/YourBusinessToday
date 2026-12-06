@@ -3,7 +3,7 @@
 </script>
 
 <span
-	class="rounded bg-negative-ground px-2 py-0.5 font-display text-xs font-semibold text-negative"
+	class="rounded bg-information-ground px-2 py-0.5 font-display text-xs font-semibold text-information"
 >
 	{label}
 </span>

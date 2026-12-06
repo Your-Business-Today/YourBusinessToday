@@ -17,10 +17,10 @@
 <article class={widgetCardClasses}>
 	<WidgetIcon name="digital" toneClasses="bg-sky/15 text-sky" />
 	<h3 class="font-display text-xl font-medium">Making Tax Digital</h3>
-	<p class="text-sm text-chalk/70">
+	<p class="text-sm text-ink-muted">
 		{#if position.isBroughtInByThisIncome}
 			Self-employed income over {formatWholePounds(position.qualifyingIncomeThreshold)} in {taxYear} brings you in from
-			<strong class="text-chalk">{formatLongDate(position.appliesFrom)}</strong>: digital records and a short quarterly update to HMRC.
+			<strong class="text-ink">{formatLongDate(position.appliesFrom)}</strong>: digital records and a short quarterly update to HMRC.
 		{:else}
 			{taxYear} on its own doesn’t bring you in — that takes more than {formatWholePounds(position.qualifyingIncomeThreshold)}.
 		{/if}
@@ -28,15 +28,15 @@
 		{formatLongDate(earliest.appliesFrom)}.
 	</p>
 	{#if isInScope}
-		<ul class="flex list-disc flex-col gap-1 pl-5 text-sm text-chalk/70">
+		<ul class="flex list-disc flex-col gap-1 pl-5 text-sm text-ink-muted">
 			<li>Keep digital records of business income and expenses</li>
 			<li>Send four quarterly updates a year from compatible software</li>
 			<li>Send a final declaration by 31 January after the tax year</li>
 		</ul>
 		<QuarterlyDeadlines />
-		<p class="text-xs text-chalk/55">
+		<p class="text-xs text-ink-subtle">
 			Updates are summaries, not payments. Your Business Today keeps the digital records for you —
-			<a href="/contact" class="text-chalk underline underline-offset-4 hover:text-signal">talk to us</a>.
+			<a href="/contact" class="text-ink underline underline-offset-4 hover:text-action">talk to us</a>.
 		</p>
 	{/if}
 </article>

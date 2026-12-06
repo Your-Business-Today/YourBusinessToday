@@ -10,11 +10,11 @@
 
 	let { organisation, onSaved }: { organisation: Organisation; onSaved: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Details saved' });
 </script>
 
 <form method="POST" action="?/updateDetails" use:enhance={tracker.submit(onSaved)} class="flex flex-col gap-8">
 	<OrganisationDetailsFields details={organisation} groups={organisationDetailGroups} namePlaceholder={organisation.name} />
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} class={organisationSubmitClasses}>Save</SubmitButton>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} class={organisationSubmitClasses}>Save</SubmitButton>
 </form>

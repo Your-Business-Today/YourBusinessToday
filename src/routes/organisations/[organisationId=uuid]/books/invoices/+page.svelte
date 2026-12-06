@@ -39,7 +39,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} title={invoicesTitle}>
-	<p class="text-sm text-chalk-subtle">{describeOwedByCustomers(page.invoices)}</p>
+	<p class="text-sm text-ink-subtle">{describeOwedByCustomers(page.invoices)}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

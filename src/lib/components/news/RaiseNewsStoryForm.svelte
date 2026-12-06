@@ -10,7 +10,7 @@
 
 	let { story, projects, onRaised }: { story: ReadNewsStory; projects: RaiseProject[]; onRaised: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Story raised' });
 	const suggestedTitle = $derived(story.headline.slice(0, storyRaiseLimits.longestTitle));
 </script>
 
@@ -28,5 +28,5 @@
 		<input name="title" required maxlength={storyRaiseLimits.longestTitle} value={suggestedTitle} autocomplete="off" />
 	</FormField>
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} class={organisationSubmitClasses}>Raise it</SubmitButton>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} class={organisationSubmitClasses}>Raise it</SubmitButton>
 </form>

@@ -1,5 +1,6 @@
 import { companyFieldName } from '$lib/server/mcp/companyScopeAccess';
-import { isAccountOnOrganisation } from '$lib/server/organisations/isAccountOnOrganisation';
+import { canHoldCompanyTodo } from './companyTodoHolder';
+import { getOrganisation } from '$lib/server/organisations/getOrganisation';
 import { validateRecordId } from '$lib/data/isUuid';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -7,7 +8,8 @@ export const todoCompanyOnAProject =
 	`${companyFieldName}: a to-do on a project belongs to its project’s company and carries none of its own. ` +
 	`Leave ${companyFieldName} out. Nothing was saved.`;
 export const todoCompanyOwnerNotOn =
-	`${companyFieldName}: the to-do’s owner is not on that organisation, or you cannot reach it. ` +
+	`${companyFieldName}: the to-do’s owner is not one of that organisation’s people, Boardroom directors or ` +
+	'portal contacts, or you cannot reach it. ' +
 	'Call list_organisations for the ones you are on. Nothing was saved.';
 
 /** The company a to-do on no project is given: left as it is when absent, cleared when null. */
@@ -18,8 +20,8 @@ export type TodoCompanyHolder = { ownerAccountId: string | null; projectId: stri
 
 /**
  * The company asked for a to-do, checked where it enters: no change when the field is absent, none
- * when it is empty, and otherwise a company the to-do's owner is on and the person saving it reaches,
- * for a to-do on no project alone; else a refusal naming the field.
+ * when it is empty, and otherwise a company the person saving it reaches and the to-do's owner may hold
+ * (canHoldCompanyTodo), for a to-do on no project alone; else a refusal naming the field.
  */
 export async function chooseTodoCompany(
 	supabase: SupabaseClient,
@@ -33,13 +35,15 @@ export async function chooseTodoCompany(
 	if (holder.projectId !== null) return todoCompanyOnAProject;
 	const idRefusal = validateRecordId(companyFieldName, organisationId);
 	if (idRefusal !== null) return `${companyFieldName}: ${idRefusal} Nothing was saved.`;
-	const isOwnerOnIt = await isOwnerOn(supabase, holder, organisationId);
-	if (!isOwnerOnIt) return todoCompanyOwnerNotOn;
+	const canOwnerHoldIt = await canOwnerHold(supabase, holder, organisationId);
+	if (!canOwnerHoldIt) return todoCompanyOwnerNotOn;
 	return { organisationId };
 }
 
-async function isOwnerOn(supabase: SupabaseClient, holder: TodoCompanyHolder, organisationId: string): Promise<boolean> {
+async function canOwnerHold(supabase: SupabaseClient, holder: TodoCompanyHolder, organisationId: string): Promise<boolean> {
 	const { ownerAccountId } = holder;
 	if (ownerAccountId === null) return false;
-	return isAccountOnOrganisation(supabase, ownerAccountId, organisationId);
+	const reachedOrganisation = await getOrganisation(supabase, organisationId);
+	if (reachedOrganisation === null) return false;
+	return canHoldCompanyTodo(ownerAccountId, organisationId);
 }

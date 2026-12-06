@@ -16,18 +16,18 @@
 
 <li id={decisionAnchor(decision.id)} class="flex flex-col gap-1.5 px-4 py-3">
 	<div class="flex flex-wrap items-start justify-between gap-2">
-		<p class="min-w-0 flex-1 text-sm text-chalk">{decision.wording}</p>
+		<p class="min-w-0 flex-1 text-sm text-ink">{decision.wording}</p>
 		<Badge label={badge.label} tone={badge.tone} />
 	</div>
 	{#if hasMessageWords}
-		<p class="line-clamp-2 text-xs text-chalk-faint">From the message: “{decision.messageWords}”</p>
+		<p class="line-clamp-2 text-xs text-ink-faint">From the message: “{decision.messageWords}”</p>
 	{/if}
-	<p class="text-xs text-chalk-subtle">{raisedSentence(decision)}</p>
+	<p class="text-xs text-ink-subtle">{raisedSentence(decision)}</p>
 	{#if decision.outcome !== null}
-		<ProseText text={decision.outcome} class="text-sm text-chalk/90" />
+		<ProseText text={decision.outcome} class="text-sm text-ink" />
 	{/if}
 	{#if closedNote !== null}
-		<p class="text-xs text-chalk-subtle">{closedNote}</p>
+		<p class="text-xs text-ink-subtle">{closedNote}</p>
 	{/if}
 	{#if isOpen}
 		<div>

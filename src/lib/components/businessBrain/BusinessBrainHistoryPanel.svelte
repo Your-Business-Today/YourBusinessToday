@@ -28,7 +28,7 @@
 		<li>
 			<a href={addresses.page(page.pageId)} aria-current={isCurrentShown ? 'page' : undefined} class={historyLineClasses(isCurrentShown)}>
 				<span class="font-display">As it now reads</span>
-				<span class="text-xs text-chalk-subtle">{formatUkDateTime(page.updatedAt)}</span>
+				<span class="text-xs text-ink-subtle">{formatUkDateTime(page.updatedAt)}</span>
 			</a>
 		</li>
 		{#each history.entries as entry (entry.revisionId)}
@@ -36,7 +36,7 @@
 			<li>
 				<a href={addresses.revision(page.pageId, entry.revisionId)} aria-current={isShown ? 'page' : undefined} class={historyLineClasses(isShown)}>
 					<span class="truncate font-display">{entry.title}</span>
-					<span class="text-xs text-chalk-subtle">Until {formatUkDateTime(entry.revisedAt)}</span>
+					<span class="text-xs text-ink-subtle">Until {formatUkDateTime(entry.revisedAt)}</span>
 				</a>
 			</li>
 		{/each}

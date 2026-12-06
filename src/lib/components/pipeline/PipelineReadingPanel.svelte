@@ -39,7 +39,7 @@
 					<LineUpControls companyNumber={card.companyNumber} isLinedUp={ranking.isLinedUp} {nextSending} />
 				{/if}
 				<FirmActions {card} />
-				<a href={pickedFirmPage(card.companyNumber)} class="text-sm text-go hover:underline">Open the firm's own page</a>
+				<a href={pickedFirmPage(card.companyNumber)} class="text-sm text-positive hover:underline">Open the firm's own page</a>
 			{/snippet}
 		</FirmCardView>
 	{/if}

@@ -26,21 +26,21 @@
 				autoplay
 				playsinline
 				onended={playNextStop}
-				class="aspect-video w-full border border-hairline bg-night"
+				class="aspect-video w-full border border-line bg-page"
 			>
 				<track kind="captions" src={video.captionsUrl ?? undefined} srclang="en" label="English" default />
 			</video>
 		{/key}
 		<div class="flex flex-col gap-2">
 			<p class={`font-display text-sm font-medium ${line.text}`}>{section.name}</p>
-			<h2 class="font-display text-2xl font-medium text-chalk">{video.title}</h2>
+			<h2 class="font-display text-2xl font-medium text-ink">{video.title}</h2>
 			{#if video.description !== ''}
-				<p class="max-w-3xl text-sm whitespace-pre-line text-chalk-muted">{video.description}</p>
+				<p class="max-w-3xl text-sm whitespace-pre-line text-ink-muted">{video.description}</p>
 			{/if}
 			<VideoDetailsChange {video} />
 			{#if nextVideo !== null}
-				<p class="text-sm text-chalk-subtle">
-					Next stop: <a href={watchHref(nextVideo)} class="font-medium text-chalk hover:text-go">{nextVideo.title}</a>
+				<p class="text-sm text-ink-subtle">
+					Next stop: <a href={watchHref(nextVideo)} class="font-medium text-ink hover:text-action">{nextVideo.title}</a>
 				</p>
 			{/if}
 		</div>

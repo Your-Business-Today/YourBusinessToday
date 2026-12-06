@@ -20,8 +20,8 @@
 	} = $props();
 
 	const countClasses: Record<CountTone, string> = {
-		attention: 'bg-signal text-night',
-		plain: 'bg-chalk/15 text-chalk'
+		attention: 'border border-line-strong bg-surface text-negative',
+		plain: 'bg-raised text-ink'
 	};
 </script>
 
@@ -34,7 +34,7 @@
 >
 	{label}
 	{#if count > 0}
-		<span class={`ml-1 rounded-full px-1.5 font-display text-xs ${countClasses[countTone]}`}>
+		<span class={`ml-1 rounded px-1.5 font-display text-xs ${countClasses[countTone]}`}>
 			{count}
 		</span>
 	{/if}

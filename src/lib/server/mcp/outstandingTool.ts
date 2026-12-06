@@ -49,8 +49,8 @@ export const openWorkTools: McpTool[] = [
 		description:
 			'Use this whenever anyone asks how many tasks, asks or to-dos a person has, what is on their ' +
 			'plate, or whether they have anything open — about themselves or anyone on their projects. It is ' +
-			'the real count across every project the asker can see, every department and status, with each ' +
-			'item listed: nothing is ranked away. Never answer such a question from what_do_i_need_to_do, ' +
+			'the real count across every active project the asker can see, every department and status, with each ' +
+			'item listed: nothing is ranked away; projects on hold or closed only with includeProjectsOnHold. Never answer such a question from what_do_i_need_to_do, ' +
 			'which gives one item, or from the team’s internal jobs list, and never say "none" without it. ' +
 			'organisationId counts one company’s work alone.',
 		inputSchema: objectSchema({ person: personAskedField, ...companyScopeFields }),

@@ -28,12 +28,12 @@
 
 <div class={paneToolbarClasses}>
 	<form method="POST" action="?/exportData" use:enhance={tracker.submit()} class="inline-flex">
-		<Button type="submit" isSaving={tracker.isSaving}>Export everything</Button>
+		<Button type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Export everything</Button>
 	</form>
 </div>
 
 <DashboardPanel title="Take your data with you" isPadded>
-	<p class="text-sm text-chalk-subtle">
+	<p class="text-sm text-ink-subtle">
 		Everything {organisationName} keeps here, whenever you like: a CSV for each table of your Books, Your Business Brain,
 		Boardroom, Brand and workflow map, and every file you stored, in its original format. Records your company portal keeps
 		are exported from the portal's own Data protection page. A large export comes as several zips. Every export is logged below.
@@ -41,7 +41,7 @@
 	{#if exportLinks.length > 0}
 		<ul class="mt-3 space-y-1 text-sm">
 			{#each exportLinks as link, index (link)}
-				<li><a class="font-medium text-go underline-offset-2 hover:underline" href={link}>{partLabel(index)}</a></li>
+				<li><a class="font-medium text-positive underline-offset-2 hover:underline" href={link}>{partLabel(index)}</a></li>
 			{/each}
 		</ul>
 	{/if}

@@ -10,16 +10,16 @@
 
 	let { message, people, onRaised }: { message: ChatRoomMessage; people: ChatPerson[]; onRaised: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Decision raised' });
 	const hasWords = $derived(message.body !== '');
 </script>
 
 <form method="POST" action="?/raiseDecision" use:enhance={tracker.submit(onRaised, { shouldKeepFields: true })} class="flex flex-col gap-4">
 	<input type="hidden" name="messageId" value={message.id} />
-	<div class="flex flex-col gap-1 text-sm text-chalk-subtle">
+	<div class="flex flex-col gap-1 text-sm text-ink-subtle">
 		<p>From {message.authorName}’s message:</p>
 		{#if hasWords}
-			<ProseText text={message.body} class="text-chalk/90" />
+			<ProseText text={message.body} class="text-ink" />
 		{/if}
 	</div>
 	<FormField label="The decision to be taken">
@@ -33,5 +33,5 @@
 		</select>
 	</FormField>
 	<FormErrorNote message={tracker.errorMessage} />
-	<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Raising…">Raise the decision</Button>
+	<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Raising…">Raise the decision</Button>
 </form>

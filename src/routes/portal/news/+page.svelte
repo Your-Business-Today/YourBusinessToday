@@ -16,7 +16,7 @@
 </svelte:head>
 
 <WorkspaceHeader {crumbs} title={newsTitle}>
-	<p class="text-sm text-chalk-subtle">{newsIntroduction(visitor.organisationName)}</p>
+	<p class="text-sm text-ink-subtle">{newsIntroduction(visitor.organisationName)}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

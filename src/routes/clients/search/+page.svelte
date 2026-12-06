@@ -32,7 +32,7 @@
 	{/if}
 	{#if canLookFurther}
 		<div class="flex flex-wrap items-center gap-3">
-			<p class="text-sm text-chalk-subtle">Not there? A firm or a director can be added from Companies House.</p>
+			<p class="text-sm text-ink-subtle">Not there? A firm or a director can be added from Companies House.</p>
 			<a href={searchHref(words, true)} class={quietButtonClasses}>Look on Companies House</a>
 		</div>
 	{/if}

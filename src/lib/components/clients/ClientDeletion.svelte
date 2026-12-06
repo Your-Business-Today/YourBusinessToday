@@ -12,7 +12,7 @@
 </script>
 
 <section class="flex items-center justify-between gap-4">
-	<p class="text-sm text-chalk/50">On the register by mistake, or twice?</p>
+	<p class="text-sm text-ink-subtle">On the register by mistake, or twice?</p>
 	<button class={dangerButtonClasses} onclick={() => (isConfirmOpen = true)}>Delete client</button>
 </section>
 

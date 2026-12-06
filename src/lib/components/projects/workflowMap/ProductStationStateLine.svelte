@@ -10,10 +10,10 @@
 
 <span class="flex items-center gap-2">
 	{#if isOurs}
-		<span class="h-2 w-2 shrink-0 rounded-full bg-go" aria-hidden="true"></span>
+		<span class="h-2 w-2 shrink-0 rounded-full bg-positive" aria-hidden="true"></span>
 	{/if}
 	{#if isPlanned}
-		<span class="h-2 w-2 shrink-0 rounded-full border border-dashed border-go" aria-hidden="true"></span>
+		<span class="h-2 w-2 shrink-0 rounded-full border border-dashed border-positive" aria-hidden="true"></span>
 	{/if}
 	{productStationStateNames[state]}
 </span>

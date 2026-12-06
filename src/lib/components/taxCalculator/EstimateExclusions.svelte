@@ -13,12 +13,12 @@
 	];
 </script>
 
-<details class="group border-t border-hairline pt-4 text-sm">
+<details class="group border-t border-line pt-4 text-sm">
 	<summary class={disclosureSummaryClasses}>What this estimate doesn’t include <DisclosureMarker /></summary>
-	<ul class="mt-3 flex list-disc flex-col gap-1.5 pl-5 text-chalk/70">
+	<ul class="mt-3 flex list-disc flex-col gap-1.5 pl-5 text-ink-muted">
 		{#each exclusions as exclusion (exclusion.name)}
-			<li><strong class="text-chalk">{exclusion.name}</strong> — {exclusion.effect}</li>
+			<li><strong class="text-ink">{exclusion.name}</strong> — {exclusion.effect}</li>
 		{/each}
 	</ul>
-	<p class="mt-3 text-chalk/70">If any of these apply, your real figures will differ. An accountant can give you the full picture.</p>
+	<p class="mt-3 text-ink-muted">If any of these apply, your real figures will differ. An accountant can give you the full picture.</p>
 </details>

@@ -6,13 +6,13 @@
 </script>
 
 <div class="flex flex-col gap-3">
-	<p class="text-sm text-chalk/70">
-		Support task raised by <span class="font-display text-chalk/90">{raisedByName}</span>
+	<p class="text-sm text-ink-muted">
+		Support task raised by <span class="font-display text-ink">{raisedByName}</span>
 	</p>
 	{#if task.resolution !== ''}
-		<div class="rounded-2xl border border-go/40 bg-go/10 px-5 py-3">
-			<span class="font-display text-xs tracking-widest text-go uppercase">Resolution</span>
-			<ProseText text={task.resolution} class="mt-1 text-sm text-chalk/90" />
+		<div class="rounded-md border border-positive bg-positive-ground px-5 py-3">
+			<span class="font-display text-xs text-positive">Resolution</span>
+			<ProseText text={task.resolution} class="mt-1 text-sm text-ink" />
 		</div>
 	{/if}
 </div>

@@ -13,8 +13,8 @@
 	{#each group.links as groupLink (groupLink.href)}
 		<a
 			href={groupLink.href}
-			class="rounded-lg px-3 py-2 font-display text-sm text-chalk/80 transition
-				hover:bg-night/60 hover:text-chalk"
+			class="rounded-md px-3 py-2 font-display text-sm text-ink-muted transition
+				hover:bg-raised hover:text-ink"
 			onclick={onNavigate}
 		>
 			{groupLink.label}

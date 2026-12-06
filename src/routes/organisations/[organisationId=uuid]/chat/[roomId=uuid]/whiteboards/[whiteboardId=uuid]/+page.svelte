@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import Badge from '$lib/components/site/Badge.svelte';
 	import Button from '$lib/components/site/Button.svelte';
 	import ChatWhiteboardEditor from '$lib/components/chat/ChatWhiteboardEditor.svelte';
@@ -28,7 +29,7 @@
 		{/if}
 	{/snippet}
 	{#snippet actions()}
-		<Button href={roomPath}>← Back to {room.name}</Button>
+		<Button href={roomPath}><LineIcon kind="arrowLeft" class="h-4 w-4 shrink-0" />Back to {room.name}</Button>
 	{/snippet}
 </WorkspaceHeader>
 

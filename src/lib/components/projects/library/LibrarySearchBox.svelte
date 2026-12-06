@@ -6,7 +6,7 @@
 	let { search }: { search: LibrarySearch | null } = $props();
 
 	const { url } = $derived(page);
-	const inputClasses = 'min-w-0 flex-1 rounded-lg border border-hairline bg-carriage px-3 py-2 text-sm text-chalk outline-none focus:border-go';
+	const inputClasses = 'min-w-0 flex-1 rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink outline-none ';
 </script>
 
 <form method="GET" role="search" class="flex flex-wrap items-center gap-2">

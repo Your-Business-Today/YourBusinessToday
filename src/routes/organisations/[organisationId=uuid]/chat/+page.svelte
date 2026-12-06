@@ -20,7 +20,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={organisationCrumbsFor(organisation)} title={chatTitle}>
-	<p class="text-sm text-chalk-subtle">
+	<p class="text-sm text-ink-subtle">
 		The rooms {organisation.name}’s people talk in, each for one part of the business, with its subrooms beneath it.
 	</p>
 </WorkspaceHeader>

@@ -11,11 +11,11 @@
 	let { form }: { form: TaxCalculatorForm } = $props();
 </script>
 
-<details class="group rounded-2xl border border-hairline bg-night/30 px-5 py-4">
+<details class="group rounded-md border border-line bg-page px-5 py-4">
 	<summary class={disclosureSummaryClasses}>
 		<span class="flex flex-col gap-0.5">
 			<span>Make it more accurate</span>
-			<span class="text-xs font-normal text-chalk/55">Pension, student loan{form.isEmployed ? ', bonus' : ''}{form.isSelfEmployed ? ', mileage, working from home' : ''}</span>
+			<span class="text-xs font-normal text-ink-subtle">Pension, student loan{form.isEmployed ? ', bonus' : ''}{form.isSelfEmployed ? ', mileage, working from home' : ''}</span>
 		</span>
 		<DisclosureMarker />
 	</summary>

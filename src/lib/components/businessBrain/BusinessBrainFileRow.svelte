@@ -7,8 +7,8 @@
 </script>
 
 <li class="flex min-w-0 flex-col gap-0.5 px-6 py-3">
-	<a {href} target="_blank" rel="noreferrer" class="truncate font-display text-chalk transition hover:text-go">
+	<a {href} target="_blank" rel="noreferrer" class="truncate font-display text-ink transition hover:text-action">
 		{file.filename}
 	</a>
-	<span class="text-xs text-chalk-subtle">{describeByteCount(file.byteCount)} · {formatBritishDate(file.recordedAt)}</span>
+	<span class="text-xs text-ink-subtle">{describeByteCount(file.byteCount)} · {formatBritishDate(file.recordedAt)}</span>
 </li>

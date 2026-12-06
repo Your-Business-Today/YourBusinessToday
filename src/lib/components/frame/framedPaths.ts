@@ -8,7 +8,8 @@ const framedSections = [
 	'/organisations',
 	'/people',
 	'/portal',
-	'/projects'
+	'/projects',
+	'/waiting-on-you'
 ];
 
 const framedPages = new Set(['/account']);

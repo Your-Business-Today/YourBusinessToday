@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import ProspectResultTable from '$lib/components/clients/ProspectResultTable.svelte';
@@ -23,9 +24,9 @@
 
 <div class="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-16">
 	<div class="flex flex-col gap-2">
-		<a href="/leads" class="font-display text-sm text-chalk/50 hover:text-chalk">← Leads</a>
+		<a href="/leads" class="inline-flex items-center gap-1 font-display text-sm text-ink-subtle hover:text-ink"><LineIcon kind="arrowLeft" class="h-4 w-4 shrink-0" />Leads</a>
 		<PageTitle>Search Companies House</PageTitle>
-		<p class="text-chalk/70">
+		<p class="text-ink-muted">
 			Every active UK company in a sector and a place, ready to become a lead.
 		</p>
 	</div>
@@ -37,10 +38,10 @@
 		<ProspectSearchForm {search} />
 	{/if}
 	{#if form?.message !== undefined}
-		<p class="text-sm text-chalk/70">
+		<p class="text-sm text-ink-muted">
 			{form.message}
 			{#if form.clientId !== undefined}
-				<a href={`/clients/${form.clientId}`} class="text-go hover:underline">Open the company</a>
+				<a href={`/clients/${form.clientId}`} class="text-positive hover:underline">Open the company</a>
 			{/if}
 		</p>
 	{/if}

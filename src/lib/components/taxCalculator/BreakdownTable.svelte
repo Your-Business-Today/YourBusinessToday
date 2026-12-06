@@ -4,10 +4,10 @@
 	let { rows, label }: { rows: BreakdownRow[]; label: string } = $props();
 
 	const rowClasses: Record<BreakdownRowKind, string> = {
-		line: 'border-b border-hairline/70 text-chalk/75',
-		detail: 'text-xs text-chalk/45',
-		subtotal: 'border-b border-hairline font-medium text-chalk',
-		total: 'font-display text-lg font-medium text-chalk'
+		line: 'border-b border-line text-ink-muted',
+		detail: 'text-xs text-ink-subtle',
+		subtotal: 'border-b border-line font-medium text-ink',
+		total: 'font-display text-lg font-medium text-ink'
 	};
 </script>
 
@@ -19,7 +19,7 @@
 					<td colspan="2" class="pb-2 pl-3">{row.label}</td>
 				{:else}
 					<td class={row.kind === 'total' ? 'pt-4 pr-4' : 'py-3 pr-4'}>{row.label}</td>
-					<td class={`text-right font-mono whitespace-nowrap ${row.kind === 'total' ? 'pt-4 text-go' : 'py-3'}`}>{row.amount}</td>
+					<td class={`text-right font-mono whitespace-nowrap ${row.kind === 'total' ? 'pt-4 text-positive' : 'py-3'}`}>{row.amount}</td>
 				{/if}
 			</tr>
 		{/each}

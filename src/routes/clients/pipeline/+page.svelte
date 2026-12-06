@@ -48,7 +48,7 @@
 <div class="mx-auto flex w-full max-w-[100rem] flex-col gap-3 px-6 py-4">
 	<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
 		<PageTitle size="compact">Pipeline</PageTitle>
-		<p class="min-w-0 flex-1 text-sm text-chalk/70">{pipelineSummary(counts)}</p>
+		<p class="min-w-0 flex-1 text-sm text-ink-muted">{pipelineSummary(counts)}</p>
 		<div class="w-full sm:w-96"><SalesSearchBox /></div>
 		<PickMoreProspectsForm />
 	</div>
@@ -72,7 +72,7 @@
 		{#if rows.length === 0}
 			<EmptyState message={`No firm is at ${pipelineStageLabels[stage]} now.`} />
 		{:else}
-			<div use:fillWindowBelow class={['grid grid-cols-1 divide-y divide-hairline md:grid-rows-[minmax(0,1fr)] md:divide-x md:divide-y-0', listWidth]}>
+			<div use:fillWindowBelow class={['grid grid-cols-1 divide-y divide-line md:grid-rows-[minmax(0,1fr)] md:divide-x md:divide-y-0', listWidth]}>
 				{#if isRankedList}
 					<ReadyRankingList {rows} {openCompanyNumber} {roomToday} {nextSending} />
 				{:else}
@@ -82,7 +82,7 @@
 			</div>
 		{/if}
 		{#if isListCut}
-			<p class="px-6 py-3 text-xs text-chalk-subtle">Showing the first {rows.length} of {countAtStage}.</p>
+			<p class="px-6 py-3 text-xs text-ink-subtle">Showing the first {rows.length} of {countAtStage}.</p>
 		{/if}
 	</DashboardPanel>
 </div>

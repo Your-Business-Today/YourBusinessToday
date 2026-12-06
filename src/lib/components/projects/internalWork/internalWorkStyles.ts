@@ -36,28 +36,28 @@ export function statusPillClasses(tone: BadgeTone): string {
 /** Each Internal work department's colour, carried by its group's header as monday.com colours its groups. */
 export const groupToneClasses: Partial<Record<Department, string>> = {
 	administration: 'border-daylight text-daylight',
-	sales: 'border-go text-go',
+	sales: 'border-positive text-positive',
 	marketing: 'border-caution text-caution'
 };
 
 /** The same colours as a dot beside a department's name, where its jobs are listed in one table with the others'. */
 export const departmentDotClasses: Partial<Record<Department, string>> = {
 	administration: 'bg-daylight',
-	sales: 'bg-go',
+	sales: 'bg-positive',
 	marketing: 'bg-caution'
 };
 
 export const inPlaceFieldClasses =
-	'rounded border border-transparent bg-transparent px-1.5 py-1 text-sm text-chalk-muted hover:border-hairline focus:border-hairline-strong';
+	'rounded border border-transparent bg-transparent px-1.5 py-1 text-sm text-ink-muted hover:border-line focus:border-line-strong';
 
 /** An item's place number: a quiet figure that is also the box a new place is typed into. */
 export const placeNumberClasses =
 	'w-9 appearance-none rounded border border-transparent bg-transparent px-1 py-1 text-center font-display text-sm ' +
-	'tabular-nums text-chalk-subtle [appearance:textfield] hover:border-hairline focus:border-hairline-strong focus:text-chalk ' +
+	'tabular-nums text-ink-subtle [appearance:textfield] hover:border-line focus:border-line-strong focus:text-ink ' +
 	'[&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none';
 
 /** A date box with no browser calendar icon: a press anywhere on it opens the picker. */
 export const dateFieldClasses = 'cursor-pointer [color-scheme:dark] [&::-webkit-calendar-picker-indicator]:hidden';
 
 /** An empty date box hides the browser's dd/mm/yyyy until it is focused, so a row with no date reads as no date. */
-export const emptyDateFieldClasses = 'text-transparent focus:text-chalk-muted';
+export const emptyDateFieldClasses = 'text-transparent focus:text-ink-muted';

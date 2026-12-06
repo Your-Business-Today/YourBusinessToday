@@ -24,7 +24,7 @@
 	const panelId = $derived(`task-group-${groupKeyOf(group)}`);
 </script>
 
-<section class="border-b border-hairline last:border-b-0">
+<section class="border-b border-line last:border-b-0">
 	<TaskGroupHeader
 		{goal}
 		{projectId}

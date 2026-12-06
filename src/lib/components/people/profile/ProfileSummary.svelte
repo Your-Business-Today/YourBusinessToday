@@ -10,8 +10,8 @@
 
 <section class="flex flex-col gap-2">
 	<h2 class="font-display text-xl">Profile</h2>
-	{#if headline !== null}<p class="text-chalk">{headline}</p>{/if}
-	{#if location !== null}<p class="text-sm text-chalk/60">{location}</p>{/if}
+	{#if headline !== null}<p class="text-ink">{headline}</p>{/if}
+	{#if location !== null}<p class="text-sm text-ink-subtle">{location}</p>{/if}
 	{#if about !== null}<ProseText text={about} />{/if}
 	{#if facts.profileCaptureId !== null}
 		<CaptureSourceLink captureId={facts.profileCaptureId} {captureNames} />

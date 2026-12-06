@@ -90,7 +90,7 @@
 	{#if belowStation !== undefined}
 		{@render belowStation(shownMap, details?.key ?? null)}
 	{:else if details === null}
-		<p class="text-sm text-chalk-subtle">{messages.chooseStation}</p>
+		<p class="text-sm text-ink-subtle">{messages.chooseStation}</p>
 	{/if}
 {:else}
 	<WorkflowMapTablePane {pane} {maps} {changes} questions={questions ?? []} noChangesMessage={messages.noChanges} onChooseStation={openQuestionStation} />

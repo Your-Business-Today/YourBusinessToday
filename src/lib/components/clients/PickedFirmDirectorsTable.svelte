@@ -32,7 +32,7 @@
 					<Button type="submit" look="secondary">Add to People</Button>
 				</form>
 			{:else}
-				<a href={`/people/${held.personId}`} class="text-sm text-go hover:underline">Facts, connections and notes</a>
+				<a href={`/people/${held.personId}`} class="text-sm text-positive hover:underline">Facts, connections and notes</a>
 			{/if}
 		</RecordsCell>
 	{/snippet}

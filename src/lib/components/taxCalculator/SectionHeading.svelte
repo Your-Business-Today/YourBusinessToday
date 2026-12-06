@@ -12,8 +12,8 @@
 
 <div class="flex flex-wrap items-end justify-between gap-4">
 	<div class="flex flex-col gap-3">
-		<p class="flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-chalk/60 uppercase">
-			<span class="grid size-7 place-items-center rounded-full border border-hairline text-signal">
+		<p class="flex items-center gap-3 font-mono text-xs text-ink-subtle">
+			<span class="grid size-7 place-items-center rounded-full border border-line text-action">
 				0{stepNumber}
 			</span>
 			{eyebrow}

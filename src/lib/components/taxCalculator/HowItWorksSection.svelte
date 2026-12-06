@@ -17,16 +17,16 @@
 	<SectionHeading {stepNumber} eyebrow="How it works" heading="Plain maths, no surprises." id="how-it-works-heading" />
 	<ol class="grid gap-5 md:grid-cols-3">
 		{#each steps as step, stepIndex (step.name)}
-			<li class="flex flex-col gap-2 rounded-3xl border border-hairline p-6">
-				<span class="font-mono text-sm text-signal">0{stepIndex + 1}</span>
+			<li class="flex flex-col gap-2 rounded-md border border-line p-6">
+				<span class="font-mono text-sm text-action">0{stepIndex + 1}</span>
 				<h3 class="font-display text-lg font-medium">{step.name}</h3>
-				<p class="text-sm text-chalk/65">{step.detail}</p>
+				<p class="text-sm text-ink-muted">{step.detail}</p>
 			</li>
 		{/each}
 	</ol>
 	<PlainEnglishExplanations {rules} />
 	<FigureSources {rules} />
-	<p class="max-w-3xl text-xs leading-relaxed text-chalk/50">
+	<p class="max-w-3xl text-xs leading-relaxed text-ink-subtle">
 		An estimate for guidance only — not tax, legal or financial advice, and not connected to HMRC. Tax is worked out
 		over the whole year, so month-to-month payslips can differ, especially around bonuses. It doesn’t cover limited
 		companies, partnerships or landlords, dividends, savings or rental income, salary sacrifice, Marriage Allowance,

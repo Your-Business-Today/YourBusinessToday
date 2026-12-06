@@ -1,4 +1,5 @@
 <script lang="ts">
+	import WorkingNote from '$lib/components/site/WorkingNote.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import Modal from '$lib/components/site/Modal.svelte';
 	import TaskStoryPointsOption from './TaskStoryPointsOption.svelte';
@@ -8,7 +9,7 @@
 
 	let { task, isOpen = $bindable() }: { task: ProjectTask; isOpen: boolean } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Story points saved' });
 
 	$effect(() => {
 		if (!isOpen) tracker.reset();
@@ -17,10 +18,11 @@
 
 <Modal title="Story points" bind:isOpen>
 	<div class="flex flex-col gap-4">
-		<p class="text-sm text-chalk/60">{task.title}</p>
-		<p class="text-xs text-chalk/45">How big the task is, from 1 for a small change to 21 for a large one.</p>
+		<p class="text-sm text-ink-subtle">{task.title}</p>
+		<p class="text-xs text-ink-subtle">How big the task is, from 1 for a small change to 21 for a large one.</p>
 		<FormErrorNote message={tracker.errorMessage} />
-		<div class="grid grid-cols-4 gap-2 sm:grid-cols-7" class:animate-pulse={tracker.isSaving}>
+		<WorkingNote isWorking={tracker.isSaving} />
+		<div class="grid grid-cols-4 gap-2 sm:grid-cols-7" aria-busy={tracker.isSaving}>
 			{#each fibonacciStoryPoints as storyPoints (storyPoints)}
 				<TaskStoryPointsOption
 					taskId={task.id}

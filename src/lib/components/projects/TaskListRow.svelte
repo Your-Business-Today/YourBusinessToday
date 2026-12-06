@@ -32,8 +32,8 @@
 </script>
 
 <article
-	class="group/task flex flex-col gap-3 rounded-xl border border-hairline bg-carriage/70 p-3
-		transition hover:border-chalk/25 sm:p-4"
+	class="group/task flex flex-col gap-3 rounded-md border border-line bg-surface p-3
+		transition hover:border-line sm:p-4"
 	class:opacity-50={isDone}
 >
 	<div class="flex flex-wrap items-start gap-2 sm:flex-nowrap">

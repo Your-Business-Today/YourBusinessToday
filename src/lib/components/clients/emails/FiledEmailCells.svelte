@@ -18,8 +18,8 @@
 <RecordsCell label="From">{email.from}</RecordsCell>
 <RecordsCell label="Subject">
 	<span class="flex flex-col gap-1">
-		<span class="text-chalk">{subject}</span>
-		<span class="line-clamp-2 text-sm text-chalk-muted">{email.summary}</span>
+		<span class="text-ink">{subject}</span>
+		<span class="line-clamp-2 text-sm text-ink-muted">{email.summary}</span>
 	</span>
 </RecordsCell>
 <RecordsCell kind="actions">
@@ -27,7 +27,7 @@
 		<a href={gmailThreadLink(email)} target="_blank" rel="noopener noreferrer" class={quietButtonClasses}>Open in Gmail</a>
 		<form method="POST" action="?/unfileEmail" use:enhance={tracker.submit()}>
 			<input type="hidden" name="filedEmailId" value={email.id} />
-			<Button look="ghost" type="submit" isSaving={tracker.isSaving}>Unfile</Button>
+			<Button look="ghost" type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Unfile</Button>
 		</form>
 	</span>
 </RecordsCell>

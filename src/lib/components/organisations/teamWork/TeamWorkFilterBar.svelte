@@ -11,7 +11,7 @@
 <div class="flex flex-col gap-2">
 	{#each groups as group (group.label)}
 		<div role="group" aria-label={`Filter by ${group.label.toLowerCase()}`} class="flex flex-wrap items-center gap-2">
-			<span class="w-16 shrink-0 text-xs text-chalk-subtle">{group.label}</span>
+			<span class="w-16 shrink-0 text-xs text-ink-subtle">{group.label}</span>
 			{#each group.chips as chip (chip.key)}
 				<CountedFilterChip
 					label={chip.label}

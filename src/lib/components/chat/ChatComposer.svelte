@@ -20,7 +20,7 @@
 	}
 </script>
 
-<form method="POST" action="?/postMessage" use:enhance={tracker.submit(startAfresh)} class="flex flex-col gap-3 border-t border-hairline p-4">
+<form method="POST" action="?/postMessage" use:enhance={tracker.submit(startAfresh)} class="flex flex-col gap-3 border-t border-line p-4">
 	<FormField label={`Say something in ${roomName}`}>
 		<textarea name="body" rows="3" required={!hasFiles} maxlength={chatMessageLimits.longestBody}></textarea>
 	</FormField>
@@ -29,6 +29,6 @@
 	{/key}
 	<FormErrorNote message={tracker.errorMessage} />
 	<div class="flex justify-end">
-		<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Sending…" disabled={isSendingFiles}>Send</Button>
+		<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Sending…" disabled={isSendingFiles}>Send</Button>
 	</div>
 </form>

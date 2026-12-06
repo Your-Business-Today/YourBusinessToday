@@ -12,7 +12,7 @@
 
 <section class="flex flex-col gap-2" aria-label="In the room">
 	<div class="flex flex-wrap items-center gap-2">
-		<p class="text-sm font-medium text-chalk">In the room</p>
+		<p class="text-sm font-medium text-ink">In the room</p>
 		{#if badge !== null}
 			<Badge label={badge.label} tone={badge.tone} />
 		{/if}
@@ -24,7 +24,7 @@
 			{/each}
 		</ol>
 	{:else if room.isOpen}
-		<p class="text-sm text-chalk-subtle">Nothing has been said on this item yet.</p>
+		<p class="text-sm text-ink-subtle">Nothing has been said on this item yet.</p>
 	{/if}
-	<p class="text-xs break-words text-chalk-subtle">{room.standing}</p>
+	<p class="text-xs break-words text-ink-subtle">{room.standing}</p>
 </section>

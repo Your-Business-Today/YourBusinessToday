@@ -4,7 +4,7 @@
 	let {
 		label,
 		children,
-		class: labelClasses = 'gap-2 text-xs text-chalk/60'
+		class: labelClasses = 'gap-2 text-xs text-ink-subtle'
 	}: { label: string; children: Snippet; class?: string } = $props();
 </script>
 

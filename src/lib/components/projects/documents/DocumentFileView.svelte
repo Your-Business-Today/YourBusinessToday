@@ -10,12 +10,12 @@
 
 <PageTitle>{document.title}</PageTitle>
 {#if document.summary !== ''}
-	<p class="text-chalk-muted">{document.summary}</p>
+	<p class="text-ink-muted">{document.summary}</p>
 {/if}
 {#if viewing === fileViewings.pdf}
-	<iframe src={viewUrl} title={document.title} class="h-[80vh] w-full border border-hairline bg-white"></iframe>
+	<iframe src={viewUrl} title={document.title} class="h-[80vh] w-full border border-line bg-white"></iframe>
 {:else if viewing === fileViewings.picture}
-	<img src={viewUrl} alt={document.title} class="w-full border border-hairline" />
+	<img src={viewUrl} alt={document.title} class="w-full border border-line" />
 {:else}
-	<p class="text-sm text-chalk-muted">This file reads in its own program. Download it to open it.</p>
+	<p class="text-sm text-ink-muted">This file reads in its own program. Download it to open it.</p>
 {/if}

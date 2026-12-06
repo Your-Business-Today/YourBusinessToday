@@ -9,11 +9,11 @@
 
 <div class="flex flex-col gap-2">
 	<div class="flex flex-wrap items-center justify-between gap-3">
-		<h3 class="font-display text-sm text-chalk/70">Job adverts</h3>
+		<h3 class="font-display text-sm text-ink-muted">Job adverts</h3>
 		<FindJobAdvertsButton {company} />
 	</div>
 	{#if adverts.length === 0}
-		<p class="text-xs text-chalk/50">None kept yet.</p>
+		<p class="text-xs text-ink-subtle">None kept yet.</p>
 	{:else}
 		<ul class="flex flex-col gap-2">
 			{#each adverts as advert (advert.url)}

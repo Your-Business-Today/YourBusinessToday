@@ -15,8 +15,8 @@
 
 <li class="flex flex-col gap-3 px-4 py-4 md:px-6">
 	<div class="flex flex-wrap items-baseline gap-2">
-		<span class="font-display text-sm text-chalk-subtle">{item.number}.</span>
-		<span class="min-w-0 flex-1 font-medium break-words text-chalk">{item.title}</span>
+		<span class="font-display text-sm text-ink-subtle">{item.number}.</span>
+		<span class="min-w-0 flex-1 font-medium break-words text-ink">{item.title}</span>
 		<Badge label={item.purposeWords} />
 		{#if item.isAnyOtherBusiness}
 			<Badge label="Any other business" tone="warning" />

@@ -16,6 +16,6 @@
 <PageMeta title={pageTitle} description={pageDescription} path={taxCalculatorPath} />
 
 <noscript>
-	<p class="mx-4 mt-4 rounded-xl border border-caution/40 p-4 text-sm">This calculator needs JavaScript switched on.</p>
+	<p class="mx-4 mt-4 rounded-md border border-caution p-4 text-sm">This calculator needs JavaScript switched on.</p>
 </noscript>
 <p class="sr-only" aria-live="polite">{announcement}</p>

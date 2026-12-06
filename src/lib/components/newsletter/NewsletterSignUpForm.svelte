@@ -23,7 +23,7 @@
 </script>
 
 {#if isSignedUp}
-	<p role="status" class="text-sm text-go">
+	<p role="status" class="text-sm text-positive">
 		You are on the list. {newsletterName} comes to your inbox once a week.
 	</p>
 {:else}
@@ -44,7 +44,7 @@
 				aria-label="Your email address"
 				class={`${inputClasses} min-w-0 flex-1`}
 			/>
-			<SubmitButton isSaving={tracker.isSaving} savingLabel="Signing up…" class={primaryButtonClasses}>
+			<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Signing up…" class={primaryButtonClasses}>
 				Sign up
 			</SubmitButton>
 		</div>

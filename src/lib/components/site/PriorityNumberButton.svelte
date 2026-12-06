@@ -12,7 +12,7 @@
 	{onclick}
 	title="Set priority"
 	aria-label={`Set the priority of ${itemName}, now ${label}`}
-	class={`${numberClasses} transition hover:text-go`}
+	class={`${numberClasses} transition hover:text-action`}
 >
 	{label}
 </button>

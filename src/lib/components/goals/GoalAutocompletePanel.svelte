@@ -26,18 +26,18 @@
 		class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm"
 	>
 		<input type="hidden" name="isAutocomplete" value={String(!goal.isAutocomplete)} />
-		<p class="min-w-0 text-chalk/70">{summary} A task with its own setting keeps it.</p>
+		<p class="min-w-0 text-ink-muted">{summary} A task with its own setting keeps it.</p>
 		{#if canSwitch}
 			<SubmitButton
-				isSaving={tracker.isSaving}
+				isSaving={tracker.isSaving} isSaved={tracker.isSaved}
 				savingLabel="Saving…"
-				class="shrink-0 rounded-full border border-hairline px-3 py-1 font-display text-xs text-chalk/70
-					transition hover:border-go hover:text-go"
+				class="shrink-0 rounded border border-line px-3 py-1 font-display text-xs text-ink-muted
+					transition hover:border-action hover:text-action"
 			>
 				{goal.isAutocomplete ? 'Turn off' : 'Turn on'}
 			</SubmitButton>
 		{:else}
-			<p class="shrink-0 text-xs text-chalk/45">{staffOnlyAutocompleteRefusal}</p>
+			<p class="shrink-0 text-xs text-ink-subtle">{staffOnlyAutocompleteRefusal}</p>
 		{/if}
 	</form>
 	<FormErrorNote message={tracker.errorMessage} />
