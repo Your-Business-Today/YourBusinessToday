@@ -1,11 +1,11 @@
 import { companyDetails } from '$lib/data/companyDetails';
 import { escapeHtml } from '$lib/data/escapeHtml';
 import { preOnboardingQuestions } from '$lib/data/preOnboarding/preOnboardingQuestions';
+import { emailButtonHtml } from '$lib/server/email/emailFrame';
+import { emailFonts, emailColours } from '$lib/server/email/emailLook';
 import type { TransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
 
-const paragraphStyle = 'margin:0 0 14px;font-size:15px;line-height:1.6;';
-const brandColours = { signal: '#ff4d5e', night: '#0b0e16' } as const;
-const buttonStyle = `display:inline-block;padding:12px 20px;background-color:${brandColours.signal};color:${brandColours.night};border-radius:8px;text-decoration:none;font-weight:700;`;
+const paragraphStyle = `margin:0 0 14px;font-family:${emailFonts.text};font-size:15px;line-height:1.6;color:${emailColours.ink};`;
 const questionCount = preOnboardingQuestions.length;
 
 /** The page the prospect answers on, named by the invitation's own token, so it opens with no sign-in and for no one else. */
@@ -19,7 +19,7 @@ function paragraph(words: string): string {
 
 function emailOf(toEmail: string, subject: string, opening: string[], token: string): TransactionalEmail {
 	const link = answersPageAddress(token);
-	const button = `<p style="${paragraphStyle}"><a href="${link}" style="${buttonStyle}">Answer and choose a time</a></p>`;
+	const button = `<p style="${paragraphStyle}">${emailButtonHtml(link, 'Answer and choose a time')}</p>`;
 	const closing = paragraph(`Thank you, ${companyDetails.tradingName}.`);
 	return { to: toEmail, subject, html: `${opening.map(paragraph).join('')}${button}${closing}`, replyTo: companyDetails.consultingEmail };
 }

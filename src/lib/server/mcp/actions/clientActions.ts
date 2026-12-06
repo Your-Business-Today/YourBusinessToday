@@ -33,6 +33,7 @@ import { clientSetUpActions } from './clientSetUpActions';
 import { clientRemovalActions } from './clientRemovalActions';
 import { leadConversationActions } from './leadConversationActions';
 import { leadOrganisationActions } from './leadOrganisationActions';
+import { leadFirstTermsActions } from './leadFirstTermsActions';
 import { leadQuoteActions } from './leadQuoteActions';
 import { filedEmailActions } from './filedEmailActions';
 import { gmailSendingActions } from './gmailSendingActions';
@@ -61,6 +62,7 @@ export const clientActions: McpAction[] = [
 	...salesLeaderboardActions,
 	...companyResearchActions,
 	...leadOrganisationActions,
+	...leadFirstTermsActions,
 	...clientSetUpActions,
 	...peopleRegisterActions,
 	...personUpdateActions,
