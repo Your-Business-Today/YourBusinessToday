@@ -6,8 +6,8 @@ import type { LifecycleStepInput } from '$lib/data/validateLifecycleStep';
 
 const board = vi.hoisted(() => ({ status: 'done', keptOpen: [] as { taskId: string; sentence: string }[] }));
 
-vi.mock('./keepTaskOpenForWorkLeft', () => ({
-	keepTaskOpenForWorkLeft: async (_supabase: unknown, notice: { taskId: string; sentence: string }) =>
+vi.mock('./keepTaskOpen', () => ({
+	keepTaskOpen: async (_supabase: unknown, notice: { taskId: string; sentence: string }) =>
 		void board.keptOpen.push({ taskId: notice.taskId, sentence: notice.sentence })
 }));
 

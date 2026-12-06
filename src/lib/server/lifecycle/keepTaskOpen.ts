@@ -12,7 +12,7 @@ export type WorkLeftNotice = { taskId: string; authorAccountId: string; sentence
  * A task with parts still left stays open, In progress at its place in the queue, and whoever raised it joins its
  * conversation so the sentence saying what shipped and what is left reaches them.
  */
-export async function keepTaskOpenForWorkLeft(supabase: SupabaseClient, notice: WorkLeftNotice): Promise<void> {
+export async function keepTaskOpen(supabase: SupabaseClient, notice: WorkLeftNotice): Promise<void> {
 	const subject = { taskId: notice.taskId };
 	await updateTaskStatus(supabase, notice.taskId, inProgressTaskStatus, nobodySignedIn);
 	const raiserId = await readRaiserId(supabase, notice.taskId);

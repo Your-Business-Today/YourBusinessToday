@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { isGoalSubject, type ConversationSubject } from '$lib/server/conversations/conversationSubject';
 import { isReleasingWork, workLeftSentence } from '$lib/data/workLeft';
 import { isTaskDone, parseTaskStatus } from '$lib/data/taskStatus';
-import { keepTaskOpenForWorkLeft } from './keepTaskOpenForWorkLeft';
+import { keepTaskOpen } from './keepTaskOpen';
 import type { LifecycleStepInput } from '$lib/data/validateLifecycleStep';
 
 const nothingToAdd = '';
@@ -25,7 +25,7 @@ export async function reopenReleasedTask(
 	const isDone = await isTaskMarkedDone(supabase, subject.taskId);
 	if (!isDone) return nothingToAdd;
 	const sentence = `${reopenedSentence} ${workLeftSentence({ note: step.note })}`;
-	await keepTaskOpenForWorkLeft(supabase, { taskId: subject.taskId, authorAccountId, sentence });
+	await keepTaskOpen(supabase, { taskId: subject.taskId, authorAccountId, sentence });
 	return ' It had been marked done, so it is back In progress, with what is left said on its conversation.';
 }
 

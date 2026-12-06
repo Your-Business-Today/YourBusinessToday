@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { keepTaskOpenForWorkLeft } from './keepTaskOpenForWorkLeft';
+import { keepTaskOpen } from './keepTaskOpen';
 import { postMessage } from '$lib/server/conversations/postMessage';
 import { readWorkLeft } from './readWorkLeft';
 import { updateTaskStatus } from '$lib/server/projects/updateTaskStatus';
@@ -24,5 +24,5 @@ export async function finishMergedWork(supabase: SupabaseClient, work: MergedWor
 		return;
 	}
 	const sentence = `${work.shipped} ${workLeftSentence(workLeft)}`;
-	await keepTaskOpenForWorkLeft(supabase, { taskId: work.taskId, authorAccountId: work.authorAccountId, sentence });
+	await keepTaskOpen(supabase, { taskId: work.taskId, authorAccountId: work.authorAccountId, sentence });
 }

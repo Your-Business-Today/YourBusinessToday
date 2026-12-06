@@ -27,8 +27,8 @@ vi.mock('./markTaskLive', () => ({
 vi.mock('$lib/server/projects/updateTaskStatus', () => ({ updateTaskStatus: async (_supabase: unknown, taskId: string) => void board.done.push(taskId) }));
 vi.mock('$lib/server/conversations/postMessage', () => ({ postMessage: async () => undefined }));
 vi.mock('$lib/server/lifecycle/readWorkLeft', () => ({ readWorkLeft: async (_supabase: unknown, taskId: string) => board.workLeft.get(taskId) ?? null }));
-vi.mock('$lib/server/lifecycle/keepTaskOpenForWorkLeft', () => ({
-	keepTaskOpenForWorkLeft: async (_supabase: unknown, notice: { taskId: string; sentence: string }) =>
+vi.mock('$lib/server/lifecycle/keepTaskOpen', () => ({
+	keepTaskOpen: async (_supabase: unknown, notice: { taskId: string; sentence: string }) =>
 		void board.keptOpen.push({ taskId: notice.taskId, sentence: notice.sentence })
 }));
 
