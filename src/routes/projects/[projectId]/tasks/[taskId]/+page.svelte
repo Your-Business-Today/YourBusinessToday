@@ -12,6 +12,7 @@
 	import TaskSequencePanel from '$lib/components/sequences/TaskSequencePanel.svelte';
 	import TaskStoryPanel from '$lib/components/projects/TaskStoryPanel.svelte';
 	import TaskWaitingNote from '$lib/components/sequences/TaskWaitingNote.svelte';
+	import TaskWorkLeftNote from '$lib/components/projects/TaskWorkLeftNote.svelte';
 	import TaskTodosPanel from '$lib/components/todos/TaskTodosPanel.svelte';
 	import { namesOfPeople } from '$lib/components/projects/namesOfPeople';
 	import { openSiblingsOf } from '$lib/components/projects/openSiblings';
@@ -29,9 +30,7 @@
 	let isDeleteModalOpen = $state(false);
 
 	const { task, project } = $derived(data);
-	const goal = $derived(
-		data.goals.find((candidate) => candidate.id === task.goalId) ?? null
-	);
+	const goal = $derived(data.goals.find((candidate) => candidate.id === task.goalId) ?? null);
 	const isAwaitingResolution = $derived(task.kind === supportTaskKind && !isTaskDone(task.status));
 	const assigneeNames = $derived(namesOfPeople(data.people, data.assigneeIds));
 	const waitedForAssigneeNames = $derived(namesOfPeople(data.people, data.waitedForAssigneeIds));
@@ -54,6 +53,7 @@
 	<FormOutcomeNote message={form?.message} />
 	<div class={dashboardGridClasses}>
 		<div class="flex min-w-0 flex-col gap-4">
+			<TaskWorkLeftNote {task} lifecycleSteps={data.lifecycleSteps} />
 			<TaskWaitingNote {task} sequence={data.sequence} {waitedForAssigneeNames} />
 			<TaskStoryPanel {task} raisedByName={data.raisedByName} />
 			{#if isAwaitingResolution}

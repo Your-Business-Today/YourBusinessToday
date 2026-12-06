@@ -8,6 +8,7 @@ import { lifecycleStepFields, readLifecycleStepFields, subjectFields } from './l
 import { noSuchSubject, resolveSubject } from './resolveSubject';
 import { objectSchema } from '../actionTypes';
 import { recordLifecycleStep } from '$lib/server/lifecycle/recordLifecycleStep';
+import { reopenReleasedTask } from '$lib/server/lifecycle/reopenReleasedTask';
 import { validateLifecycleStep } from '$lib/data/validateLifecycleStep';
 import type { McpAction } from '../actionTypes';
 
@@ -26,7 +27,10 @@ export const lifecycleActions: McpAction[] = [
 			'before anything else is touched; considered carries its outcome (buildable, waiting on a ' +
 			'person, needs splitting, needs an infrastructure change); built, reviewing and pull ' +
 			'request open carry the branch, and building, built, reviewing or pull request open moves a ' +
-			'task in the backlog to In progress; released gives the work up. GitHub records the pull ' +
+			'task in the backlog to In progress; released gives the work up unfinished, with what is still left ' +
+			'in its note. A task whose latest step by an AI is released stays open when its pull request ' +
+			'merges, and released on a task already done puts it back In progress, so never record released ' +
+			'on finished work: the merge closes it. GitHub records the pull ' +
 			'request opening and its merge by itself. Considering, building and reviewing claim the ' +
 			'work for the agent named, and a claim on a goal covers its tasks: another agent is ' +
 			'refused until the holder records a step that lets it go, the work merges, or ' +
@@ -45,8 +49,9 @@ export const lifecycleActions: McpAction[] = [
 			if (refusal !== null) return refusal;
 			await recordLifecycleStep(caller.supabase, resolved.projectId, resolved.subject, step);
 			await applyConsideredOutcome(caller.supabase, resolved.subject, step);
+			const reopened = await reopenReleasedTask(caller.supabase, resolved.subject, step, caller.accountId);
 			const repeatParagraph = await consideredFixFlag(caller.supabase, resolved, step.step);
-			return `Recorded on "${resolved.title}": ${step.step} by ${step.agent}.${repeatParagraph}`;
+			return `Recorded on "${resolved.title}": ${step.step} by ${step.agent}.${reopened}${repeatParagraph}`;
 		}
 	},
 	{

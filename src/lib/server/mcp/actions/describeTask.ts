@@ -7,7 +7,7 @@ import { buildableLine, complexityLine, storyLine } from './describeTaskWork';
 import { branchLine } from './describeBranch';
 import { fixCauseLines } from './repeatFixLines';
 import { repositoryLine } from './describeRepository';
-import { lifecycleLines } from './describeLifecycle';
+import { lifecycleLines, workLeftLine } from './describeLifecycle';
 import { checklistLines, criterionLines } from './describeTaskPlan';
 import { sequenceLines } from './describeSequence';
 import { accountNameLookup } from '$lib/data/accountNames';
@@ -27,7 +27,7 @@ export const noSuchTask = 'No task has that id. Call read_task_queue or read_pro
 export function describeTask(workspace: TaskWorkspace): string {
 	const { task, project } = workspace;
 	return [
-		headline(task),
+		headline(workspace),
 		`Project: ${project.name} (id: ${project.id})`,
 		departmentLine(task.department),
 		repositoryLine(project),
@@ -55,10 +55,12 @@ export function describeTask(workspace: TaskWorkspace): string {
 		.join('\n');
 }
 
-function headline(task: ProjectTask): string {
+function headline({ task, lifecycleSteps }: TaskWorkspace): string {
 	const status = taskStatusLabelFor(task.kind, task.status);
 	const progress = `${task.storyPoints} points, ${task.completionPercent}% done`;
-	return `${task.title} — ${taskKindLabels[task.kind]} task, ${status}, ${progress} (id: ${task.id})`;
+	const title = `${task.title} — ${taskKindLabels[task.kind]} task, ${status}, ${progress} (id: ${task.id})`;
+	const workLeft = workLeftLine(lifecycleSteps);
+	return workLeft === null ? title : `${title}\n${workLeft}`;
 }
 
 function priorityLine(task: ProjectTask): string {

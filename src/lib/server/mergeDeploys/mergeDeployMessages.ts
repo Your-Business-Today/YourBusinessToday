@@ -6,8 +6,22 @@ export function awaitingDeployMessage(merged: string, project: Project): string 
 	return `${merged}. This task is done once its checks on ${project.defaultBranch} pass.`;
 }
 
+const keptOpen = 'but its lifecycle says parts are still left, so this task stays open in its place in the queue.';
+
 export function stagingMergeMessage(merged: string, project: Project): string {
 	return `${merged}, so this task is done. It goes live when staging is promoted to ${project.defaultBranch}.`;
+}
+
+export function stagedPartMessage(merged: string, project: Project): string {
+	return `${merged}. That part goes live when staging is promoted to ${project.defaultBranch}, ${keptOpen}`;
+}
+
+export function mergedPartMessage(merged: string): string {
+	return `${merged}, so that part is done, ${keptOpen}`;
+}
+
+export function livePartMessage(project: Project): string {
+	return `Its checks on ${project.defaultBranch} passed, so that part is live, ${keptOpen}`;
 }
 
 export function promotedLiveMessage(project: Project, promotionUrl: string): string {
