@@ -30,7 +30,7 @@
 	role="listbox"
 	aria-label={caption}
 	transition:fly={menuDrop}
-	class={`absolute top-full z-40 mt-1 flex max-h-80 flex-col overflow-y-auto rounded-lg border
+	class={`absolute top-full z-40 mt-1 flex max-h-80 flex-col overflow-y-auto rounded-md border
 		border-line-strong bg-surface py-1 ${placementClasses}`}
 >
 	{#each options as option (option.id)}

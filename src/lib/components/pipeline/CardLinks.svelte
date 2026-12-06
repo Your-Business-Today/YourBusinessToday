@@ -16,18 +16,18 @@
 </script>
 
 <div class="flex min-w-0 flex-col gap-3 p-6">
-	<h3 class="font-display text-xs font-semibold tracking-widest text-chalk-subtle uppercase">Linked companies</h3>
+	<h3 class="font-display text-xs font-semibold text-ink-subtle">Linked companies</h3>
 	{#if hasLinked}
-		<p class="text-sm text-chalk/50">The same business: one email is written regarding them all.</p>
+		<p class="text-sm text-ink-subtle">The same business: one email is written regarding them all.</p>
 	{:else}
-		<p class="text-sm text-chalk/50">None. A firm sharing its email, email domain or a director is linked by itself.</p>
+		<p class="text-sm text-ink-subtle">None. A firm sharing its email, email domain or a director is linked by itself.</p>
 	{/if}
 	<ul class="flex flex-col gap-2 text-sm">
 		{#each linked as firm (firm.companyNumber)}
-			<li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-chalk/70">
+			<li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-ink-muted">
 				<span class="min-w-0">
-					<a href={pipelineHref(stage, firm.companyNumber)} data-sveltekit-noscroll class="text-chalk hover:text-signal">{firm.name}</a>
-					<span class="text-chalk/50">· {describeLinkedReasons(firm)}{firm.isSkipped ? ' · skipped' : ''}</span>
+					<a href={pipelineHref(stage, firm.companyNumber)} data-sveltekit-noscroll class="text-ink hover:text-negative">{firm.name}</a>
+					<span class="text-ink-subtle">· {describeLinkedReasons(firm)}{firm.isSkipped ? ' · skipped' : ''}</span>
 				</span>
 				<form method="POST" action="?/unlinkFirms" use:enhance={unlinkTracker.submit()}>
 					<input type="hidden" name="companyNumber" value={companyNumber} />

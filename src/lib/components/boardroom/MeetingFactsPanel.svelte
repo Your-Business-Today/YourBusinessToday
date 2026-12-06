@@ -17,8 +17,8 @@
 	<dl class="flex flex-col gap-3 text-sm">
 		{#each facts as fact (fact.label)}
 			<div class="flex flex-col gap-0.5">
-				<dt class="text-chalk-subtle">{fact.label}</dt>
-				<dd class="break-words text-chalk">{fact.value}</dd>
+				<dt class="text-ink-subtle">{fact.label}</dt>
+				<dd class="break-words text-ink">{fact.value}</dd>
 			</div>
 		{/each}
 	</dl>

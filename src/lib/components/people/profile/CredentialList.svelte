@@ -9,8 +9,8 @@
 
 <ul class="flex flex-col gap-2 text-sm">
 	{#each credentials as credential (credential.id)}
-		<li class="flex flex-wrap gap-x-3 text-chalk/60">
-			<span class="text-chalk">{credential.label}</span>
+		<li class="flex flex-wrap gap-x-3 text-ink-subtle">
+			<span class="text-ink">{credential.label}</span>
 			<span>{credentialKindLabels[credential.kind]}</span>
 			{#if credential.detail !== null}<span>{credential.detail}</span>{/if}
 			{#if credential.awardedOn !== null}<span>{spokenProfileDate(credential.awardedOn)}</span>{/if}

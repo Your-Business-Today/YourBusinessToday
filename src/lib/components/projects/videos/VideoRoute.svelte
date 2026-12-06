@@ -7,8 +7,8 @@
 	let { section, line, watchingId }: { section: VideoSection<WatchableVideo>; line: LineClasses; watchingId: string } = $props();
 </script>
 
-<nav class="flex flex-col border border-hairline bg-carriage" aria-label={`Stops on ${section.name}`}>
-	<p class="border-b border-hairline px-6 py-4 font-display text-lg font-semibold text-chalk">
+<nav class="flex flex-col border border-line bg-surface" aria-label={`Stops on ${section.name}`}>
+	<p class="border-b border-line px-6 py-4 font-display text-lg font-semibold text-ink">
 		<span class={line.text}>On this line</span> · {section.name}
 	</p>
 	<ol class="relative flex flex-col py-3">

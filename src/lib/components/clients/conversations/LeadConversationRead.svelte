@@ -11,10 +11,10 @@
 </script>
 
 <div class="flex flex-col gap-4">
-	<p class="text-sm text-chalk-subtle">{heading}</p>
-	<p class="whitespace-pre-wrap text-chalk">{conversation.summary}</p>
+	<p class="text-sm text-ink-subtle">{heading}</p>
+	<p class="whitespace-pre-wrap text-ink">{conversation.summary}</p>
 	{#if conversation.dealPoints !== ''}
 		<h3 class="font-display text-base">Key information about the deal</h3>
-		<p class="text-sm whitespace-pre-wrap text-chalk-muted">{conversation.dealPoints}</p>
+		<p class="text-sm whitespace-pre-wrap text-ink-muted">{conversation.dealPoints}</p>
 	{/if}
 </div>

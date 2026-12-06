@@ -22,9 +22,9 @@
 	const dateRows = $derived(confirmation.dates === null ? [] : serviceEndDateRows(confirmation.dates));
 </script>
 
-<article class="flex flex-col gap-3 border-t border-carriage-raised pt-4 first:border-t-0 first:pt-0">
+<article class="flex flex-col gap-3 border-t border-raised pt-4 first:border-t-0 first:pt-0">
 	<header class="flex flex-wrap items-center justify-between gap-3">
-		<p class="font-display text-sm text-chalk">Service ending {dayInWords(confirmation.endsOn)}</p>
+		<p class="font-display text-sm text-ink">Service ending {dayInWords(confirmation.endsOn)}</p>
 		<Badge label={badge.label} tone={badge.tone} />
 	</header>
 	{#if isHeld}
@@ -33,7 +33,7 @@
 	{#if dateRows.length > 0}
 		<dl class="grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
 			{#each dateRows as row (row.label)}
-				<div class="flex justify-between gap-3"><dt class="text-chalk-muted">{row.label}</dt><dd>{row.day}</dd></div>
+				<div class="flex justify-between gap-3"><dt class="text-ink-muted">{row.label}</dt><dd>{row.day}</dd></div>
 			{/each}
 		</dl>
 	{/if}

@@ -16,12 +16,12 @@
 <li class="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
 	<div class="min-w-0">
 		<p class="font-display">
-			<a href={`/people/${person.id}`} class="hover:text-signal">{person.name}</a>
+			<a href={`/people/${person.id}`} class="hover:text-negative">{person.name}</a>
 			{#if person.isDecisionMaker}
-				<span class="ml-2 text-xs text-go">Decision maker</span>
+				<span class="ml-2 text-xs text-positive">Decision maker</span>
 			{/if}
 		</p>
-		<p class="text-xs text-chalk/50">{describeNextAction(person)}</p>
+		<p class="text-xs text-ink-subtle">{describeNextAction(person)}</p>
 	</div>
 	<div class="flex flex-wrap items-center gap-3">
 		<StageDots stages={person.companyStages} />

@@ -21,10 +21,10 @@
 		{/if}
 	</div>
 	{#each pipelineFirms as firm (firm.companyNumber)}
-		<p class="text-sm text-chalk-subtle">On the Pipeline: <a href={firm.href} class="text-go hover:underline">{firm.name}</a></p>
+		<p class="text-sm text-ink-subtle">On the Pipeline: <a href={firm.href} class="text-positive hover:underline">{firm.name}</a></p>
 	{/each}
 	{#if companies.length === 0}
-		<p class="text-sm text-chalk/50">No company yet.</p>
+		<p class="text-sm text-ink-subtle">No company yet.</p>
 	{/if}
 	{#each companies as company (company.contactId)}
 		<PersonCompanyCard {company} {parents} />

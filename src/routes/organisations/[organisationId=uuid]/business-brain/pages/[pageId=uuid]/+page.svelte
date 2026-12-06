@@ -29,7 +29,7 @@
 	{#snippet badge()}
 		<Badge label={businessBrainPartNames[page.partKind]} tone={partBadgeTones[page.partKind]} />
 	{/snippet}
-	<p class="text-sm text-chalk-muted">{shown.summary}</p>
+	<p class="text-sm text-ink-muted">{shown.summary}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

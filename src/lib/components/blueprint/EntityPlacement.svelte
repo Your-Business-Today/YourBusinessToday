@@ -9,7 +9,7 @@
 	const isRecord = $derived(entity.kind === domainEntityKinds.record);
 </script>
 
-<p class="text-chalk/70">
+<p class="text-ink-muted">
 	In {entity.contextName} ·
 	{#if !isRecord}
 		{domainEntityKindPhrases[entity.kind]}

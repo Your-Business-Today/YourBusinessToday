@@ -13,7 +13,7 @@
 			New project
 		</button>
 	{/snippet}
-	<p class="text-sm text-chalk/60">
+	<p class="text-sm text-ink-subtle">
 		Your projects, ordered by priority — the first tile is the next thing to spend time on.
 	</p>
 </WorkspaceHeader>

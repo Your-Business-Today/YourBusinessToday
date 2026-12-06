@@ -18,12 +18,12 @@
 			<input bind:value={companyName} placeholder="Acme Joinery, or https://acmejoinery.co.uk" class={inputClasses} />
 		</FormField>
 	{/if}
-	<p class="text-sm text-chalk/70">Paste this into a chat with your Claude, connected to Your Business Today:</p>
+	<p class="text-sm text-ink-muted">Paste this into a chat with your Claude, connected to Your Business Today:</p>
 	<div class="flex flex-wrap items-start gap-3">
-		<p class="min-w-0 flex-1 font-mono text-sm text-chalk">{request}</p>
+		<p class="min-w-0 flex-1 font-mono text-sm text-ink">{request}</p>
 		<CopyTextButton text={request} label="Copy" />
 	</div>
-	<p class="text-xs text-chalk/50">
+	<p class="text-xs text-ink-subtle">
 		It reads public business pages only, nothing behind a login, and records the page each fact
 		came from. It shows you what it found before anything is saved.
 	</p>

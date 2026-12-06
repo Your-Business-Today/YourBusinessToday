@@ -25,7 +25,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} title={loansTitle}>
-	<p class="text-sm text-chalk-subtle">{describeLoansStanding(loans)}</p>
+	<p class="text-sm text-ink-subtle">{describeLoansStanding(loans)}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

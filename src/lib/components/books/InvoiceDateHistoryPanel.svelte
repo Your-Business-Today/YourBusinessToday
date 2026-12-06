@@ -12,7 +12,7 @@
 
 <DashboardPanel title="History" count={dateChanges.length}>
 	{#if canChangeDate || redateMessage !== undefined}
-		<div class="flex flex-col gap-4 border-b border-hairline p-6">
+		<div class="flex flex-col gap-4 border-b border-line p-6">
 			<FlashMessage message={redateMessage} />
 			{#if canChangeDate}
 				<InvoiceRedateForm {issueDate} {earliestNewDate} />

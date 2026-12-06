@@ -28,17 +28,17 @@
 <WorkspaceHeader {crumbs} title={document.title} />
 
 <div class={workspaceBodyClasses}>
-	<p class="text-sm text-chalk-subtle">Version {versionRead}</p>
+	<p class="text-sm text-ink-subtle">Version {versionRead}</p>
 	<DocumentProse documentHtml={data.documentHtml} />
-	<h2 class="font-display text-lg text-chalk">Comments</h2>
+	<h2 class="font-display text-lg text-ink">Comments</h2>
 	<PackCommentList {comments} />
 	<FormErrorNote message={refusal} />
 	<PackCommentForm documentId={document.documentId} />
-	<h2 class="font-display text-lg text-chalk">Accept and sign</h2>
+	<h2 class="font-display text-lg text-ink">Accept and sign</h2>
 	{#if signature === null}
 		<PackSignForm documentId={document.documentId} versionNumber={document.versionNumber} today={data.today} />
 	{:else}
-		<p class="text-sm text-chalk/80">
+		<p class="text-sm text-ink-muted">
 			Signed by {signature.signerName}, {signature.signerPosition}, on {formatBritishDate(signature.signedOn)}, against version {signature.versionNumber}.
 		</p>
 	{/if}

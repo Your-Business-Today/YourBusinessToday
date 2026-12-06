@@ -31,12 +31,12 @@
 			<TaskComplexityCount name="viewsChanged" label="Views changed" value={measured?.viewsChanged} />
 			<TaskComplexityCount name="newViews" label="New views" value={measured?.newViews} />
 			<TaskComplexityCount name="domainObjects" label="Domain objects" value={measured?.domainObjects} />
-			<label class="flex items-center gap-2 self-end pb-2 text-chalk/70">
+			<label class="flex items-center gap-2 self-end pb-2 text-ink-muted">
 				<input type="checkbox" name="changesDataStructure" checked={measured?.changesDataStructure ?? false} />
 				Data structure changes
 			</label>
 		</div>
-		<p class="text-xs text-chalk/50">{formulaNote} {complexityFormula}.</p>
+		<p class="text-xs text-ink-subtle">{formulaNote} {complexityFormula}.</p>
 		<FormErrorNote message={tracker.errorMessage} />
 		<SubmitButton isSaving={tracker.isSaving} savingLabel="Saving…" class={`self-start ${confirmButtonClasses}`}>
 			Set points from measures

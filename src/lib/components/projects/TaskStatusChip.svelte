@@ -5,16 +5,16 @@
 	let { status, kind }: { status: TaskStatus; kind: TaskKind } = $props();
 
 	const statusStyles: Record<TaskStatus, string> = {
-		backlog: 'border-hairline text-chalk/60',
-		in_progress: 'border-caution/60 bg-caution/10 text-caution',
-		on_hold: 'border-signal/50 bg-signal/10 text-signal/90',
-		done: 'border-go/60 bg-go/10 text-go'
+		backlog: 'border-line text-ink-subtle',
+		in_progress: 'border-caution bg-caution-ground text-caution',
+		on_hold: 'border-negative bg-negative-ground text-negative',
+		done: 'border-positive bg-positive-ground text-positive'
 	};
 </script>
 
 <span
 	title="Status — change it from Actions"
-	class={`rounded-full border px-2.5 py-1 font-display text-xs whitespace-nowrap ${statusStyles[status]}`}
+	class={`rounded border px-2.5 py-1 font-display text-xs whitespace-nowrap ${statusStyles[status]}`}
 >
 	{taskStatusLabelFor(kind, status)}
 </span>

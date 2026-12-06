@@ -14,7 +14,7 @@
 
 {#if isChoosable}
 	<div role="group" aria-label="Filter by company" class="flex flex-wrap items-center gap-2">
-		<span class="text-xs text-chalk-subtle">Company</span>
+		<span class="text-xs text-ink-subtle">Company</span>
 		{#if everyCompanyLabel !== null}
 			<a href={path} aria-current={isEveryCompanyChosen ? 'page' : undefined} class={filterChipClasses(isEveryCompanyChosen)}>
 				{everyCompanyLabel}

@@ -14,15 +14,15 @@
 	const awaitingReply = $derived(card.stage === pipelineStages.sent ? approach : null);
 </script>
 
-<div class="grid grid-cols-1 divide-y divide-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
-	<div class="flex min-w-0 flex-col divide-y divide-hairline">
+<div class="grid grid-cols-1 divide-y divide-line md:grid-cols-2 md:divide-x md:divide-y-0">
+	<div class="flex min-w-0 flex-col divide-y divide-line">
 		<CardPeople people={card.people} />
 		<CardLinks companyNumber={card.companyNumber} stage={card.stage} linked={card.linked} />
 	</div>
 	<CardContext companyNumber={card.companyNumber} context={card.context} hasBox={approach !== null} />
 </div>
 {#if hasHistory}
-	<div class="grid grid-cols-1 divide-y divide-hairline border-t border-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
+	<div class="grid grid-cols-1 divide-y divide-line border-t border-line md:grid-cols-2 md:divide-x md:divide-y-0">
 		<CardHistory {history} leadHref={card.leadHref} meetingHref={card.meetingHref} />
 		{#if awaitingReply !== null}
 			<ReplyForm companyNumber={awaitingReply.companyNumber} toEmail={awaitingReply.toEmail} />

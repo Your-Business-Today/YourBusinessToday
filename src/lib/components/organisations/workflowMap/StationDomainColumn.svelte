@@ -16,8 +16,8 @@
 	const slugs = $derived(things.map((thing) => thing.slug));
 	const gates = $derived(gatesGuarding(rules, stationKey));
 	const touchedRules = $derived(rules.filter((rule) => !gates.includes(rule) && rule.governs.some((slug) => slugs.includes(slug))));
-	const linkClasses = 'text-chalk transition hover:text-go';
-	const statusClasses = 'text-chalk-faint';
+	const linkClasses = 'text-ink transition hover:text-action';
+	const statusClasses = 'text-ink-faint';
 	const rulesHeading = 'Rules';
 	const gatesHeading = 'Guarded by';
 </script>
@@ -26,7 +26,7 @@
 	{#each things as thing (stationThingKey(thing))}
 		<li>
 			{#if organisationId === null}
-				<span class="text-chalk">{thingTitles.get(thing.slug) ?? thing.name}</span>
+				<span class="text-ink">{thingTitles.get(thing.slug) ?? thing.name}</span>
 			{:else}
 				<a href={organisationThingHref(organisationId, thing.slug)} class={linkClasses}>{thingTitles.get(thing.slug) ?? thing.name}</a>
 			{/if}
@@ -37,16 +37,16 @@
 	{/each}
 </ul>
 {#if gates.length > 0}
-	<h4 class="font-display text-xs font-medium text-chalk-subtle">{gatesHeading}</h4>
-	<ul class="flex flex-col gap-2 text-sm text-chalk-muted">
+	<h4 class="font-display text-xs font-medium text-ink-subtle">{gatesHeading}</h4>
+	<ul class="flex flex-col gap-2 text-sm text-ink-muted">
 		{#each gates as gate (gate.pageId)}
 			<li>{gate.title}</li>
 		{/each}
 	</ul>
 {/if}
 {#if touchedRules.length > 0}
-	<h4 class="font-display text-xs font-medium text-chalk-subtle">{rulesHeading}</h4>
-	<ul class="flex flex-col gap-2 text-sm text-chalk-muted">
+	<h4 class="font-display text-xs font-medium text-ink-subtle">{rulesHeading}</h4>
+	<ul class="flex flex-col gap-2 text-sm text-ink-muted">
 		{#each touchedRules as rule (rule.pageId)}
 			<li>{rule.title}</li>
 		{/each}

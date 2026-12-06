@@ -43,18 +43,18 @@
 		/>
 	{/if}
 	<div class="flex min-w-0 flex-1 flex-col gap-1">
-		<p class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-chalk-subtle">
-			<span class="font-display text-chalk">{message.authorName}</span>
+		<p class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-ink-subtle">
+			<span class="font-display text-ink">{message.authorName}</span>
 			{#if isByClaude}
 				<span title="Written by their Claude through the connector" class="font-display text-caution">✦ via Claude</span>
 			{/if}
 			<time datetime={message.createdAt}>· {formatBritishDateTime(message.createdAt)}</time>
 			{#if movedNote !== null}
-				<span class="text-chalk-faint">· {movedNote}</span>
+				<span class="text-ink-faint">· {movedNote}</span>
 			{/if}
 		</p>
 		{#if hasWords}
-			<ProseText text={message.body} class="text-chalk/90" />
+			<ProseText text={message.body} class="text-ink" />
 		{/if}
 		<ChatMessageFiles {organisationId} files={message.files} />
 		<ChatMessageDecisions {decisions} onRaise={raiseFromHere} />

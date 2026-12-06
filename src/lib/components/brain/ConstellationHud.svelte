@@ -31,20 +31,20 @@
 	<nav class="pointer-events-auto flex flex-wrap items-center gap-2 font-display text-sm">
 		<button type="button" onclick={onReturnToModel} class={sceneHudPillClass}>Whole brain</button>
 		{#if focusedContextName !== null}
-			<span class="text-chalk/40">/</span>
+			<span class="text-ink-faint">/</span>
 			<button type="button" onclick={onReturnToContext} class={sceneHudPillClass}>
 				{focusedContextName}
 			</button>
 		{/if}
 		{#if selectedTitle !== null}
-			<span class="text-chalk/40">/</span>
-			<span class="max-w-xs truncate rounded-full border border-signal/50 bg-night/70 px-3 py-1 text-signal backdrop-blur">
+			<span class="text-ink-faint">/</span>
+			<span class="max-w-xs truncate rounded border border-negative bg-page px-3 py-1 text-negative">
 				{selectedTitle}
 			</span>
 		{/if}
 	</nav>
 	<ConstellationLegend />
 </div>
-<p class={[sceneHintPosition, 'font-display text-xs tracking-wide text-chalk/40']}>
+<p class={[sceneHintPosition, 'font-display text-xs text-ink-faint']}>
 	Drag to orbit · scroll to zoom · click a neuron to drill in
 </p>

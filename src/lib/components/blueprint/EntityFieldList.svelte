@@ -6,8 +6,8 @@
 </script>
 
 <section class="flex flex-col gap-1.5">
-	<h3 class="font-display text-xs tracking-widest text-chalk/50 uppercase">Fields</h3>
-	<ul class="flex flex-col divide-y divide-hairline rounded-lg border border-hairline">
+	<h3 class="font-display text-xs text-ink-subtle">Fields</h3>
+	<ul class="flex flex-col divide-y divide-line rounded-md border border-line">
 		{#each fields as field (field.name)}
 			<EntityFieldRow {field} {onSelect} />
 		{/each}

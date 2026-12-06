@@ -78,7 +78,7 @@
 	</div>
 {/if}
 {#if hasDatabase}
-	<p class="text-sm text-chalk/50">
+	<p class="text-sm text-ink-subtle">
 		A migration file a merge adds under that folder is run on the database by the repository's own
 		GitHub workflow when the merge lands.
 	</p>

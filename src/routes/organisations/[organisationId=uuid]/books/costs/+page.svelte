@@ -27,7 +27,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} title={costsTitle}>
-	<p class="text-sm text-chalk-subtle">{describeOwedToSuppliers(costs)}</p>
+	<p class="text-sm text-ink-subtle">{describeOwedToSuppliers(costs)}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

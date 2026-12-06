@@ -9,16 +9,16 @@
 
 <li class="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-start sm:justify-between">
 	<div class="flex min-w-0 flex-col gap-0.5">
-		<span class="flex flex-wrap items-center gap-2 text-sm text-chalk">
+		<span class="flex flex-wrap items-center gap-2 text-sm text-ink">
 			{person.name}
 			{#if person.isAdministrator}
-				<span class="rounded-full border border-hairline px-2 py-0.5 font-display text-xs text-chalk/60">
+				<span class="rounded border border-line px-2 py-0.5 font-display text-xs text-ink-subtle">
 					Administrator
 				</span>
 			{/if}
 		</span>
-		<span class="truncate text-xs text-chalk/60">{standing}</span>
-		<span class="text-xs text-chalk/50">{portalAccessLabels[person.access]}</span>
+		<span class="truncate text-xs text-ink-subtle">{standing}</span>
+		<span class="text-xs text-ink-subtle">{portalAccessLabels[person.access]}</span>
 	</div>
 	{#if canManage}
 		<PortalPersonActions {person} />

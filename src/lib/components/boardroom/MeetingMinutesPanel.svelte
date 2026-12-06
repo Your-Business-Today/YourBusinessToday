@@ -20,13 +20,13 @@
 			{#if minutes.latestVersion !== null}
 				<Badge label={badge.label} tone={badge.tone} />
 			{/if}
-			<p class="text-sm break-words text-chalk-muted">{minutes.standingWords}</p>
+			<p class="text-sm break-words text-ink-muted">{minutes.standingWords}</p>
 		</div>
 		{#if minutes.prompt !== null}
-			<p class="text-sm text-chalk-muted">
+			<p class="text-sm text-ink-muted">
 				You write these minutes. Paste this into your own Claude: it reads the room's record and keeps its words as the next version.
 			</p>
-			<p class="font-mono text-sm break-words whitespace-pre-wrap text-chalk">{minutes.prompt}</p>
+			<p class="font-mono text-sm break-words whitespace-pre-wrap text-ink">{minutes.prompt}</p>
 			<div><CopyTextButton text={minutes.prompt} label="Copy" /></div>
 		{/if}
 		{#if minutes.canAnswer && minutes.latestVersion !== null}

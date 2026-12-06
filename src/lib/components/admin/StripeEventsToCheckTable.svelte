@@ -29,10 +29,10 @@
 >
 	{#snippet cells(event)}
 		<RecordsCell>{formatUkDateTime(event.receivedAt)}</RecordsCell>
-		<RecordsCell>{stripeEventKindOf(event)}<br /><span class="text-xs text-chalk-subtle">{event.stripeEventId}</span></RecordsCell>
+		<RecordsCell>{stripeEventKindOf(event)}<br /><span class="text-xs text-ink-subtle">{event.stripeEventId}</span></RecordsCell>
 		<RecordsCell kind="figure">{stripeEventAmountOf(event)}</RecordsCell>
 		<RecordsCell><Badge label={stripeOutcomeLabels[event.outcome]} tone="warning" hasDot /></RecordsCell>
-		<RecordsCell isWideOnly>{event.reason}<br /><span class="text-xs text-chalk-subtle">{event.payerEmail}</span></RecordsCell>
+		<RecordsCell isWideOnly>{event.reason}<br /><span class="text-xs text-ink-subtle">{event.payerEmail}</span></RecordsCell>
 		<RecordsCell>
 			<form method="POST" action={dealtWithAction}>
 				<input type="hidden" name={stripeEventFields.eventRowId} value={event.id} />

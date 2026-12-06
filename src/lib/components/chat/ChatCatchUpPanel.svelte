@@ -16,14 +16,14 @@
 {#if summary !== null}
 	<DashboardPanel title={catchUpTitle} isPadded>
 		<div class="flex flex-col gap-2">
-			<ProseText text={summary.words} class="text-chalk/90" />
-			<p class="text-xs text-chalk-subtle">{coverageSentence(summary)}</p>
+			<ProseText text={summary.words} class="text-ink" />
+			<p class="text-xs text-ink-subtle">{coverageSentence(summary)}</p>
 			{#if missed !== null}
-				<p class="text-sm text-chalk-subtle">{missed}</p>
+				<p class="text-sm text-ink-subtle">{missed}</p>
 			{/if}
 		</div>
 	</DashboardPanel>
 {/if}
 {#if isAskingForOne}
-	<p class="text-sm text-chalk-subtle">{askYourClaudeToCatchUp}</p>
+	<p class="text-sm text-ink-subtle">{askYourClaudeToCatchUp}</p>
 {/if}

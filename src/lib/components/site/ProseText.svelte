@@ -24,47 +24,47 @@
 		list-style: decimal;
 	}
 	.prose-text :global(li::marker) {
-		color: var(--color-go);
+		color: var(--color-positive);
 		font-family: var(--font-display);
 	}
 	.prose-text :global(:where(h1, h2, h3, h4)) {
 		font-family: var(--font-display);
 		font-weight: 500;
-		color: var(--color-chalk);
+		color: var(--color-ink);
 		margin-top: 0.5rem;
 	}
 	.prose-text :global(strong) {
-		color: var(--color-chalk);
+		color: var(--color-ink);
 		font-weight: 600;
 	}
 	.prose-text :global(a) {
-		color: var(--color-go);
+		color: var(--color-positive);
 		text-decoration: underline;
 		text-underline-offset: 2px;
 	}
 	.prose-text :global(code) {
 		border-radius: 0.375rem;
-		background-color: var(--color-night);
+		background-color: var(--color-page);
 		padding: 0.1rem 0.35rem;
 		font-size: 0.85em;
 	}
 	.prose-text :global(pre) {
 		overflow-x: auto;
 		border-radius: 0.75rem;
-		background-color: var(--color-night);
+		background-color: var(--color-page);
 		padding: 0.75rem 1rem;
 	}
 	.prose-text :global(blockquote) {
-		border-left: 2px solid var(--color-hairline);
+		border-left: 2px solid var(--color-line);
 		padding-left: 0.75rem;
-		color: color-mix(in srgb, var(--color-chalk) 70%, transparent);
+		color: color-mix(in srgb, var(--color-ink) 70%, transparent);
 	}
 	.prose-text :global(table) {
 		border-collapse: collapse;
 		font-size: 0.875em;
 	}
 	.prose-text :global(:where(th, td)) {
-		border: 1px solid var(--color-hairline);
+		border: 1px solid var(--color-line);
 		padding: 0.25rem 0.5rem;
 		text-align: left;
 	}

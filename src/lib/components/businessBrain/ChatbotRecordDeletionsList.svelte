@@ -8,7 +8,7 @@
 
 <ul class={panelListClasses}>
 	{#each deletions as deletion (deletion.questionId)}
-		<li class="px-6 py-3 text-sm text-chalk-muted">{deletionLine(deletion)}</li>
+		<li class="px-6 py-3 text-sm text-ink-muted">{deletionLine(deletion)}</li>
 	{:else}
 		<li class={panelEmptyClasses}>Nothing has been deleted from this chatbot's record.</li>
 	{/each}

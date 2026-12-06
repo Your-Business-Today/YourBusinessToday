@@ -4,7 +4,16 @@ import { calledMeeting } from '$lib/data/boardroomMeeting.fixtures';
 import { accountsProjectId, fileTheAccounts, tellTheBank } from '$lib/data/boardroomAction.fixtures';
 import type { BoardAction } from '$lib/data/boardroomAction';
 
-const board = vi.hoisted(() => ({ tasks: [] as unknown[], assigned: [] as unknown[], todos: [] as Record<string, unknown>[], todoError: null as unknown }));
+const board = vi.hoisted(() => ({
+	tasks: [] as unknown[],
+	assigned: [] as unknown[],
+	todos: [] as Record<string, unknown>[],
+	todoError: null as unknown,
+	holders: ['nigel']
+}));
+vi.mock('$lib/server/todos/companyTodoHolder', () => ({
+	companyHeldBy: async (owner: string, organisationId: string) => (board.holders.includes(owner) ? organisationId : null)
+}));
 vi.mock('$lib/server/projects/createTask', () => ({
 	createTask: async (_supabase: unknown, projectId: string, seed: unknown) => board.tasks.push({ projectId, seed })
 }));
@@ -12,11 +21,19 @@ vi.mock('$lib/server/projects/setTaskAssignees', () => ({
 	setTaskAssignees: async (_supabase: unknown, taskId: string, owners: string[]) => board.assigned.push({ taskId, owners })
 }));
 
+const companyNotYetMigrated = { code: 'PGRST204' };
+function refusalOf(rows: Record<string, unknown>[]): unknown {
+	if (board.todoError !== companyNotYetMigrated) return board.todoError;
+	const isCarryingCompany = 'organisation_id' in rows[0];
+	return isCarryingCompany ? companyNotYetMigrated : null;
+}
+
 const supabase = {
 	from: () => ({
-		insert: async (row: Record<string, unknown>) => {
-			if (board.todoError === null) board.todos.push(row);
-			return { error: board.todoError };
+		insert: async (rows: Record<string, unknown>[]) => {
+			const error = refusalOf(rows);
+			if (error === null) board.todos.push(...rows);
+			return { error };
 		}
 	})
 };
@@ -33,6 +50,7 @@ describe('an action raised becomes a task on its project or a to-do on its owner
 		board.assigned = [];
 		board.todos = [];
 		board.todoError = null;
+		board.holders = ['nigel'];
 	});
 
 	it('makes a task in its department with the id its raising holds, and assigns it to its owner', async () => {
@@ -46,6 +64,27 @@ describe('an action raised becomes a task on its project or a to-do on its owner
 		expect(board.todos).toMatchObject([{ id: 'made-todo', owner_account_id: 'nigel', title: tellTheBank.what, created_by: 'nigel' }]);
 		expect(String(board.todos[0].notes)).toContain('decision the-decision');
 		expect(String(board.todos[0].notes)).toContain(calledMeeting.id);
+	});
+
+	it('gives a to-do on no project the meeting’s company, and a task none of its own', async () => {
+		await make(tellTheBank, 'made-todo');
+		await make(fileTheAccounts, 'made-task');
+		expect(board.todos).toMatchObject([{ id: 'made-todo', organisation_id: calledMeeting.organisationId }]);
+		expect(board.tasks[0]).not.toHaveProperty('seed.organisationId');
+	});
+
+	it('raises the to-do without a company when its owner may not hold the meeting’s company', async () => {
+		board.holders = [];
+		await make(tellTheBank, 'made-todo');
+		expect(board.todos).toHaveLength(1);
+		expect(board.todos[0]).not.toHaveProperty('organisation_id');
+	});
+
+	it('still raises the to-do, without its company, while the company column is not there yet', async () => {
+		board.todoError = companyNotYetMigrated;
+		await make(tellTheBank, 'made-todo');
+		expect(board.todos).toHaveLength(1);
+		expect(board.todos[0]).not.toHaveProperty('organisation_id');
 	});
 
 	it('leaves one already made with that id as it is, and lets any other failure be told', async () => {

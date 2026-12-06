@@ -21,6 +21,6 @@
 				<option value={organisation.id}>{organisation.name}</option>
 			{/each}
 		</select>
-		<span class="text-xs text-chalk/50">{personalProjectHint} {organisationProjectHint}</span>
+		<span class="text-xs text-ink-subtle">{personalProjectHint} {organisationProjectHint}</span>
 	</SmallCapsField>
 {/if}

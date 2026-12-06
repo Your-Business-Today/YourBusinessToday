@@ -10,7 +10,7 @@
 <DashboardPanel title={schedule.title}>
 	{#snippet toolbar()}
 		<div class="flex items-start justify-between gap-3">
-			<p class="text-sm text-chalk-muted">{schedule.summary}</p>
+			<p class="text-sm text-ink-muted">{schedule.summary}</p>
 			<BillingScheduleMenu {schedule} {onEdit} />
 		</div>
 	{/snippet}

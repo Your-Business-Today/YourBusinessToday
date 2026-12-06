@@ -25,14 +25,14 @@
 	const briefStanding = $derived(describeStandingBriefly(linedUpStanding));
 </script>
 
-<section class="flex flex-col border-b border-hairline px-6 py-2" aria-label="Sending">
+<section class="flex flex-col border-b border-line px-6 py-2" aria-label="Sending">
 	<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
 		<dl class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
 			<SendingFigure label="Sent today" figure={`${sending.sentToday} of ${sending.limit}`} />
 			<SendingFigure label="Lined up" figure={String(linedUpCount)} isGoing={linedUpCount > 0} />
 			<SendingFigure label="Drafted" figure={String(draftedCount)} />
 		</dl>
-		<p class="min-w-0 flex-1 truncate text-xs text-chalk-subtle" title={standing}>{briefStanding}</p>
+		<p class="min-w-0 flex-1 truncate text-xs text-ink-subtle" title={standing}>{briefStanding}</p>
 		{@render tools?.()}
 		{#if roomToLineUp > 0}
 			<form method="POST" action="?/lineUpTodays" use:enhance={tracker.submit()}>

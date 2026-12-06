@@ -14,15 +14,15 @@
 </script>
 
 <div class="flex min-w-0 flex-col gap-1">
-	<span class="truncate font-display text-sm text-chalk">{goal.title}</span>
+	<span class="truncate font-display text-sm text-ink">{goal.title}</span>
 	{#if hasMeasure}
-		<span class="text-xs text-chalk/60">Measured by: {goal.measure}</span>
+		<span class="text-xs text-ink-subtle">Measured by: {goal.measure}</span>
 	{/if}
 	{#if origin !== null}
-		<a href={origin.href} class="text-xs text-chalk/60 transition hover:text-go">{origin.label}</a>
+		<a href={origin.href} class="text-xs text-ink-subtle transition hover:text-action">{origin.label}</a>
 	{/if}
 	<ProgressTrack completionPercent={goal.completionPercent} />
-	<span class="flex flex-wrap gap-x-2 text-[0.7rem] text-chalk/50">
+	<span class="flex flex-wrap gap-x-2 text-xs text-ink-subtle">
 		<span>{goal.completionPercent}% done</span>
 		<span>{openTaskLabel}</span>
 	</span>

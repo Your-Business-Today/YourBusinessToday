@@ -19,7 +19,7 @@
 <section class="flex flex-col gap-4">
 	<h2 class="font-display text-xl">What we hold</h2>
 	{#if mark !== null}
-		<p class="text-sm text-signal">
+		<p class="text-sm text-negative">
 			Never approach: since {formatBritishDate(mark.since)} they {neverApproachReasonLabels[mark.reason]}.
 		</p>
 	{/if}

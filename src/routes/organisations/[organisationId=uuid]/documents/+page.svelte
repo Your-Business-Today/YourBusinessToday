@@ -20,7 +20,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} title={documentsTitle}>
-	<p class="text-sm text-chalk-subtle">
+	<p class="text-sm text-ink-subtle">
 		{ownerName}’s own documents, outputs first, then every other organisation’s and project’s you can reach. Every change is kept as a version,
 		and your Claude can ask someone on the team for their input.
 	</p>

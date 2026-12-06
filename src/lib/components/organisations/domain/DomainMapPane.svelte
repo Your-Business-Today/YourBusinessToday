@@ -18,7 +18,7 @@
 <DashboardPanel title="How the areas relate" count={areaRelationships.length}>
 	{#snippet actions()}
 		{#if contextMap !== null}
-			<a href={addresses.page(contextMap.pageId)} class="font-display text-sm text-chalk-subtle transition hover:text-chalk">Read the page</a>
+			<a href={addresses.page(contextMap.pageId)} class="font-display text-sm text-ink-subtle transition hover:text-ink">Read the page</a>
 		{/if}
 	{/snippet}
 	<DomainAreaRelationshipsTable relationships={areaRelationships} />

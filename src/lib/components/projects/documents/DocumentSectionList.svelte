@@ -7,8 +7,8 @@
 </script>
 
 <section class="flex flex-col gap-3">
-	<h3 class="font-display text-xl font-medium text-chalk">{section.name}</h3>
-	<ul class="flex flex-col divide-y divide-hairline border border-hairline bg-carriage">
+	<h3 class="font-display text-xl font-medium text-ink">{section.name}</h3>
+	<ul class="flex flex-col divide-y divide-line border border-line bg-surface">
 		{#each section.documents as document (document.id)}
 			<DocumentRow {document} />
 		{/each}

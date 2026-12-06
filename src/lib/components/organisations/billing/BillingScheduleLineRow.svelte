@@ -31,7 +31,7 @@
 	{/each}
 {/snippet}
 
-<div class="grid grid-cols-2 items-end gap-3 border-b border-hairline pb-3 md:grid-cols-[2fr_1fr_1fr_1.5fr_1.5fr_auto]">
+<div class="grid grid-cols-2 items-end gap-3 border-b border-line pb-3 md:grid-cols-[2fr_1fr_1fr_1.5fr_1.5fr_auto]">
 	<FormField label="What" class="col-span-2 md:col-span-1">
 		<input type="text" bind:value={line.description} required />
 	</FormField>

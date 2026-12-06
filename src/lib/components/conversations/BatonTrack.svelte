@@ -14,7 +14,7 @@
 		{#if stationIndex > 0}
 			<li aria-hidden="true" class="relative mt-[1.1rem] h-0.5 min-w-8 flex-1">
 				<span
-					class={`absolute inset-0 rounded-full ${station.isHandOffBefore ? 'baton-line' : 'bg-chalk/20'}`}
+					class={`absolute inset-0 rounded-full ${station.isHandOffBefore ? 'baton-line' : 'bg-raised'}`}
 				></span>
 				{#if station.isHandOffBefore && isInFlight}
 					<span class="baton-dot"></span>
@@ -27,7 +27,7 @@
 
 <style>
 	.baton-line {
-		background-image: linear-gradient(to right, var(--color-chalk) 0 50%, transparent 50% 100%);
+		background-image: linear-gradient(to right, var(--color-ink) 0 50%, transparent 50% 100%);
 		background-size: 8px 2px;
 		opacity: 0.4;
 	}

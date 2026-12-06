@@ -21,13 +21,13 @@
 <DashboardPanel id="station-review-panel" title="Your check">
 	<div class="flex flex-col gap-4 px-4 py-4 text-sm sm:px-6">
 		<div class="flex flex-col gap-1">
-			<p class="text-chalk">{standingSentence(standing)}</p>
+			<p class="text-ink">{standingSentence(standing)}</p>
 			{#if carriedNote !== null}
-				<p class="text-chalk-subtle">{carriedNote}</p>
+				<p class="text-ink-subtle">{carriedNote}</p>
 			{/if}
 		</div>
 		{#if isConfirmed}
-			<p class="text-chalk-subtle">{confirmedVersionNote}</p>
+			<p class="text-ink-subtle">{confirmedVersionNote}</p>
 		{:else}
 			{#key `${map.stage}:${stationKey}`}
 				<StationReviewForm {map} {stationKey} {standing} />

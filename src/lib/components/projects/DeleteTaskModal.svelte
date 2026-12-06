@@ -23,8 +23,8 @@
 
 {#snippet subtaskList(heading: string, subtasks: FamilyTask[])}
 	<div class="flex flex-col gap-1 text-sm">
-		<p class="font-medium text-chalk">{heading}</p>
-		<ul class="flex max-h-32 list-disc flex-col gap-1 overflow-y-auto pl-5 text-chalk/70">
+		<p class="font-medium text-ink">{heading}</p>
+		<ul class="flex max-h-32 list-disc flex-col gap-1 overflow-y-auto pl-5 text-ink-muted">
 			{#each subtasks as subtask (subtask.id)}
 				<li>{subtask.title}</li>
 			{/each}
@@ -34,7 +34,7 @@
 
 {#if isTaskDone(task.status)}
 	<Modal {title} bind:isOpen>
-		<p class="text-sm text-chalk/70">{finishedTaskStays(task)} {moveItBackFirst}</p>
+		<p class="text-sm text-ink-muted">{finishedTaskStays(task)} {moveItBackFirst}</p>
 	</Modal>
 {:else}
 	<DangerConfirmModal {title} {description} action="?/deleteTask" {fields} submitLabel={title} bind:isOpen>
@@ -49,7 +49,7 @@
 		{/if}
 		{#if openSubtasks.length > 0}
 			{@render subtaskList(`Deleted with it: ${countOf(openSubtasks.length, 'open subtask')}`, openSubtasks)}
-			<p class="text-xs text-chalk/50">To keep one, move it out from under this task before deleting.</p>
+			<p class="text-xs text-ink-subtle">To keep one, move it out from under this task before deleting.</p>
 		{/if}
 	</DangerConfirmModal>
 {/if}

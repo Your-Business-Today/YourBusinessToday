@@ -16,7 +16,7 @@
 </script>
 
 <form method="POST" action="?/setKeeping" use:enhance={tracker.submit()} class="flex flex-col gap-4">
-	<p class="text-sm text-chalk-muted">{sentence} The period covers every chatbot of this Your Business Brain.</p>
+	<p class="text-sm text-ink-muted">{sentence} The period covers every chatbot of this Your Business Brain.</p>
 	<FormField label="Keep each question for (days)" hint="Leave blank to keep it for as long as Your Business Brain is kept. Older questions are deleted overnight.">
 		<input type="number" name={keptDaysField} value={keptDaysShown} min={shortestKeptDays} max={longestKeptDays} step="1" inputmode="numeric" />
 	</FormField>

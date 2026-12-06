@@ -26,7 +26,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} title={reportsTitle}>
-	<p class="text-sm text-chalk-subtle">
+	<p class="text-sm text-ink-subtle">
 		{booksOrganisation.name}'s accounts, to read. Your Claude posts the entries through the Your Business Today connector.
 	</p>
 </WorkspaceHeader>
@@ -38,7 +38,7 @@
 		</nav>
 	{/if}
 	<div class="flex flex-wrap items-center justify-between gap-3">
-		<p class="text-sm text-chalk-subtle">{shownStatement?.caption}</p>
+		<p class="text-sm text-ink-subtle">{shownStatement?.caption}</p>
 		<BooksPeriodForm start={formStart} end={formEnd} />
 	</div>
 	<BooksClosingForm closedInWords={closing.closedInWords} lastClosableMonth={closing.lastClosableMonth} message={closingMessage} />

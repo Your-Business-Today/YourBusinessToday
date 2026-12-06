@@ -19,7 +19,7 @@
 		<h2 class="font-display text-xl">First terms</h2>
 		<DashboardPanel isPadded>
 			<div class="flex flex-col gap-3">
-				<p class="text-chalk/70">{describeFirstTermsStanding(standing)}</p>
+				<p class="text-ink-muted">{describeFirstTermsStanding(standing)}</p>
 				{#if address !== null}
 					<FirstTermsLinkField {address} />
 				{/if}

@@ -17,7 +17,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} title={waitingOnYouLabel}>
-	<p class="text-sm text-chalk/60">{waiting.heading}</p>
+	<p class="text-sm text-ink-subtle">{waiting.heading}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

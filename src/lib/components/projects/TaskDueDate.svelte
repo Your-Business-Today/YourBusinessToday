@@ -19,7 +19,7 @@
 </script>
 
 <span
-	class={`font-display text-xs whitespace-nowrap ${isOverdue ? 'text-signal' : 'text-chalk/50'}`}
+	class={`font-display text-xs whitespace-nowrap ${isOverdue ? 'text-negative' : 'text-ink-subtle'}`}
 >
 	{isOverdue ? `Overdue · ${formattedDate}` : plainLabel}
 </span>

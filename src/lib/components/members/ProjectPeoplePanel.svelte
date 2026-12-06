@@ -41,7 +41,7 @@
 		{/each}
 	</ul>
 	{#if members.length === 0}
-		<p class="border-t border-hairline px-4 py-3 text-sm text-chalk/60">
+		<p class="border-t border-line px-4 py-3 text-sm text-ink-subtle">
 			It is just you so far. Invite someone and they can work this project with you.
 		</p>
 	{/if}

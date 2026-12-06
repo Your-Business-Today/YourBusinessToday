@@ -13,8 +13,8 @@
 	const limitToday = $derived(describeDailyLimit(sending, sending.sentToday));
 </script>
 
-<div class="mt-2 flex flex-col divide-y divide-hairline border-t border-hairline text-sm">
-	<p class="py-3 text-xs text-chalk-subtle">{standing} {limitToday}</p>
+<div class="mt-2 flex flex-col divide-y divide-line border-t border-line text-sm">
+	<p class="py-3 text-xs text-ink-subtle">{standing} {limitToday}</p>
 	{#if goingToday > 0}
 		<SendTopNow {goingToday} />
 	{/if}

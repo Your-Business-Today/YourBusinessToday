@@ -11,13 +11,13 @@
 	const tracker = new FormTracker();
 </script>
 
-<form method="POST" action="?/answerHeld" use:enhance={tracker.submit()} class="flex flex-col gap-2 border-l-2 border-go pl-3">
+<form method="POST" action="?/answerHeld" use:enhance={tracker.submit()} class="flex flex-col gap-2 border-l-2 border-positive pl-3">
 	<input type="hidden" name={seatControlFields.heldId} value={held.id} />
-	<p class="text-sm font-medium text-chalk">Your Claude asks first. It wants to say ({held.stanceWords}):</p>
-	<p class="text-sm break-words whitespace-pre-wrap text-chalk-muted">{held.words}</p>
-	<p class="text-xs text-chalk-subtle">Held {held.heldWhen}. Only you see it; nothing is said until you say yes.</p>
+	<p class="text-sm font-medium text-ink">Your Claude asks first. It wants to say ({held.stanceWords}):</p>
+	<p class="text-sm break-words whitespace-pre-wrap text-ink-muted">{held.words}</p>
+	<p class="text-xs text-ink-subtle">Held {held.heldWhen}. Only you see it; nothing is said until you say yes.</p>
 	{#if tracker.errorMessage !== null}
-		<p class="text-sm font-medium text-signal">{tracker.errorMessage}</p>
+		<p class="text-sm font-medium text-negative">{tracker.errorMessage}</p>
 	{/if}
 	<div class="flex flex-wrap gap-2">
 		<Button look="primary" type="submit" name={seatControlFields.answer} value={yesOrNo.yes} isSaving={tracker.isSaving}>Yes, say it</Button>

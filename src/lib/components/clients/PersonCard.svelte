@@ -32,18 +32,18 @@
 	<div class="flex flex-wrap items-start justify-between gap-3">
 		<div class="min-w-0">
 			<p class="font-display">
-				<a href={`/people/${person.id}`} class="hover:text-signal">{person.name}</a>
+				<a href={`/people/${person.id}`} class="hover:text-negative">{person.name}</a>
 				{#if person.isPrimary}
-					<span class="ml-2 rounded-full bg-chalk/10 px-2 py-0.5 text-xs text-chalk/60">primary</span>
+					<span class="ml-2 rounded bg-raised px-2 py-0.5 text-xs text-ink-subtle">primary</span>
 				{/if}
 				{#if otherCompanies !== ''}
-					<a href={`/people/${person.id}`} class="ml-2 text-xs text-chalk/50 hover:text-signal">{otherCompanies}</a>
+					<a href={`/people/${person.id}`} class="ml-2 text-xs text-ink-subtle hover:text-negative">{otherCompanies}</a>
 				{/if}
 			</p>
-			<p class="text-xs text-chalk/50">{contactLine === '' ? 'No details yet' : contactLine}</p>
+			<p class="text-xs text-ink-subtle">{contactLine === '' ? 'No details yet' : contactLine}</p>
 			{#if person.sourceUrl !== ''}
-				<p class="text-xs text-chalk/40">
-					Found on <a href={person.sourceUrl} class="hover:text-signal">{person.sourceUrl}</a>
+				<p class="text-xs text-ink-faint">
+					Found on <a href={person.sourceUrl} class="hover:text-negative">{person.sourceUrl}</a>
 				</p>
 			{/if}
 		</div>
@@ -57,7 +57,7 @@
 				</form>
 			{/if}
 			{#if person.invitedAt !== null}
-				<p class="self-center text-xs text-chalk/40">Invited {formatBritishDate(person.invitedAt)}</p>
+				<p class="self-center text-xs text-ink-faint">Invited {formatBritishDate(person.invitedAt)}</p>
 			{/if}
 		</div>
 	</div>

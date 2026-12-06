@@ -22,8 +22,8 @@
 		<select
 			name="accountId"
 			required
-			class="rounded-xl border border-hairline bg-night px-4 py-2.5 text-chalk outline-none
-				focus:border-go"
+			class="rounded-md border border-line bg-surface px-4 py-2.5 text-ink outline-none
+				"
 		>
 			<option value="">Choose someone on the project</option>
 			{#each members as member (member.id)}
@@ -31,7 +31,7 @@
 			{/each}
 		</select>
 	</SmallCapsField>
-	<p class="text-xs text-chalk/50">
+	<p class="text-xs text-ink-subtle">
 		They take over managing the project — its details, its people, and deleting it. You stay on
 		it as a member and keep working its goals and tasks.
 	</p>
@@ -39,8 +39,8 @@
 	<SubmitButton
 		isSaving={tracker.isSaving}
 		savingLabel="Transferring…"
-		class="self-end rounded-full bg-caution px-6 py-2.5 font-display text-sm font-medium text-night
-			transition hover:brightness-110"
+		class="self-end rounded border border-line-strong bg-surface px-6 py-2.5 font-display text-sm font-medium text-caution
+			transition"
 	>
 		Transfer ownership
 	</SubmitButton>

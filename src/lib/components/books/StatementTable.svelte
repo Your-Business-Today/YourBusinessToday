@@ -14,9 +14,9 @@
 		...statement.figureLabels.map((label) => ({ key: label, label, isFigure: true }))
 	]);
 	const weightClasses = {
-		[StatementRowWeights.heading]: 'font-display font-semibold text-chalk',
+		[StatementRowWeights.heading]: 'font-display font-semibold text-ink',
 		[StatementRowWeights.line]: '',
-		[StatementRowWeights.total]: 'font-semibold text-chalk'
+		[StatementRowWeights.total]: 'font-semibold text-ink'
 	};
 </script>
 

@@ -19,7 +19,7 @@
 	const secondsIn = $derived(cut === null ? 0 : seconds - cut.startSeconds);
 	const frameStyle = $derived(
 		`width: ${size.width}px; height: ${size.height}px; transform: scale(${scale}); transform-origin: top left;` +
-			' background: var(--brand-colour-surface, var(--color-night));'
+			' background: var(--brand-colour-surface, var(--color-page));'
 	);
 </script>
 

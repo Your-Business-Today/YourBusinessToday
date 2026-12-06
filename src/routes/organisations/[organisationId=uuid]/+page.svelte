@@ -24,7 +24,7 @@
 			</button>
 		{/if}
 	{/snippet}
-	<p class="text-sm text-chalk-subtle">Everyone on {organisation.name} is on every project under it.</p>
+	<p class="text-sm text-ink-subtle">Everyone on {organisation.name} is on every project under it.</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

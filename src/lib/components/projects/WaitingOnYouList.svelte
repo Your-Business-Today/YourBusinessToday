@@ -6,7 +6,7 @@
 	let { waitingTasks }: { waitingTasks: WaitingTask[] } = $props();
 </script>
 
-<ul class="{panelListClasses} rounded-xl border border-hairline bg-carriage">
+<ul class="{panelListClasses} rounded-md border border-line bg-surface">
 	{#each waitingTasks as waitingTask (waitingTask.id)}
 		<WaitingTaskRow {waitingTask} />
 	{/each}

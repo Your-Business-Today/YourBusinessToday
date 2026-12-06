@@ -6,21 +6,21 @@
 </script>
 
 <div class="flex min-w-0 flex-col gap-3 p-6">
-	<h3 class="font-display text-xs font-semibold tracking-widest text-chalk-subtle uppercase">History</h3>
+	<h3 class="font-display text-xs font-semibold text-ink-subtle">History</h3>
 	<ol class="flex flex-col gap-2 text-sm">
 		{#each history as step (step.at + step.said)}
-			<li class="flex flex-wrap gap-x-2 text-chalk/70">
-				<span class="text-chalk/40">{formatBritishDate(step.at)}</span>
-				<span class="text-chalk">{step.said}</span>
+			<li class="flex flex-wrap gap-x-2 text-ink-muted">
+				<span class="text-ink-faint">{formatBritishDate(step.at)}</span>
+				<span class="text-ink">{step.said}</span>
 			</li>
 		{/each}
 	</ol>
 	<div class="flex flex-wrap gap-4 text-sm">
 		{#if leadHref !== null}
-			<a href={leadHref} class="text-go hover:underline">Open the lead</a>
+			<a href={leadHref} class="text-positive hover:underline">Open the lead</a>
 		{/if}
 		{#if meetingHref !== null}
-			<a href={meetingHref} class="text-go hover:underline">Open the meeting</a>
+			<a href={meetingHref} class="text-positive hover:underline">Open the meeting</a>
 		{/if}
 	</div>
 </div>

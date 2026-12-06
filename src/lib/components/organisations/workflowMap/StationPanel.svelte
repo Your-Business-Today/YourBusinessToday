@@ -15,19 +15,19 @@
 
 	const columnTitles = { takesIn: 'Takes in', produces: 'Produces', doneIn: 'Done in', domain: 'In the domain' };
 	const nothingFiled = 'Nothing filed';
-	const emptyClasses = 'text-sm text-chalk-faint';
+	const emptyClasses = 'text-sm text-ink-faint';
 </script>
 
 <DashboardPanel id="station-panel">
-	<div class="grid grid-cols-1 gap-px bg-hairline md:grid-cols-2 xl:grid-cols-[1.4fr_1.3fr_1fr_1fr_1.1fr]">
-		<section class="flex flex-col gap-2 bg-carriage p-5 md:col-span-2 xl:col-span-1">
-			<span class="flex items-center gap-2 text-sm text-chalk-subtle">
+	<div class="grid grid-cols-1 gap-px bg-line md:grid-cols-2 xl:grid-cols-[1.4fr_1.3fr_1fr_1fr_1.1fr]">
+		<section class="flex flex-col gap-2 bg-surface p-5 md:col-span-2 xl:col-span-1">
+			<span class="flex items-center gap-2 text-sm text-ink-subtle">
 				<span class="h-1.5 w-3 rounded-full {lineSwatchClasses[lineColour]}" aria-hidden="true"></span>
 				{lineName}
-				<span class="text-chalk-faint">· {lineKindNames[lineKind]}</span>
+				<span class="text-ink-faint">· {lineKindNames[lineKind]}</span>
 			</span>
-			<h2 class="font-display text-xl font-semibold text-chalk">{name}</h2>
-			<p class="text-chalk-muted">{summary}</p>
+			<h2 class="font-display text-xl font-semibold text-ink">{name}</h2>
+			<p class="text-ink-muted">{summary}</p>
 		</section>
 		<StationColumn title={columnTitles.takesIn}>
 			{#if inputs.length === 0}

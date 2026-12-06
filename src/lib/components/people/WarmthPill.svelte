@@ -4,12 +4,12 @@
 	let { warmth }: { warmth: Warmth } = $props();
 
 	const toneClasses: Record<Warmth, string> = {
-		cold: 'border-hairline text-chalk/50',
-		warm: 'border-caution/50 text-caution',
-		hot: 'border-signal/50 text-signal'
+		cold: 'border-line text-ink-subtle',
+		warm: 'border-caution text-caution',
+		hot: 'border-negative text-negative'
 	};
 </script>
 
-<span class={`rounded-full border px-3 py-0.5 text-xs whitespace-nowrap ${toneClasses[warmth]}`}>
+<span class={`rounded border px-3 py-0.5 text-xs whitespace-nowrap ${toneClasses[warmth]}`}>
 	{warmthLabels[warmth]}
 </span>

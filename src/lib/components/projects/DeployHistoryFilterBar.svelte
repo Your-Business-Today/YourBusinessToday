@@ -5,7 +5,7 @@
 	let { filter = $bindable(), onchange }: { filter: DeployFilter; onchange: () => void } = $props();
 
 	const inputClasses =
-		'min-w-0 rounded-lg border border-hairline bg-carriage px-3 py-1.5 text-sm text-chalk outline-none focus:border-go';
+		'min-w-0 rounded-md border border-line bg-surface px-3 py-1.5 text-sm text-ink outline-none ';
 </script>
 
 <div class="flex flex-col gap-2 sm:flex-row sm:items-center">

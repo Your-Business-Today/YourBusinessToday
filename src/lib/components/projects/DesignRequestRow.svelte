@@ -13,17 +13,17 @@
 	<a
 		href={`/projects/${task.projectId}/tasks/${task.id}`}
 		title={task.title}
-		class="line-clamp-2 font-display text-sm leading-snug transition hover:text-go"
+		class="line-clamp-2 font-display text-sm leading-snug transition hover:text-action"
 	>
 		{task.title}
 	</a>
 	{#if isRequest}
-		<p class="text-xs text-chalk/60">What it changes: {change}</p>
+		<p class="text-xs text-ink-subtle">What it changes: {change}</p>
 	{/if}
 	{#if chunks.length > 0}
-		<ul class="flex flex-col gap-0.5 border-l border-hairline pl-3 text-xs text-chalk/70">
+		<ul class="flex flex-col gap-0.5 border-l border-line pl-3 text-xs text-ink-muted">
 			{#each chunks as chunk (chunk.id)}
-				<li><a href={`/projects/${chunk.projectId}/tasks/${chunk.id}`} class="transition hover:text-go">{chunk.title}</a></li>
+				<li><a href={`/projects/${chunk.projectId}/tasks/${chunk.id}`} class="transition hover:text-action">{chunk.title}</a></li>
 			{/each}
 		</ul>
 	{/if}

@@ -24,7 +24,7 @@
 
 <div class="flex flex-wrap items-center justify-end gap-2">
 	{#if selection.isMoving}
-		<p class="text-sm text-chalk-subtle" aria-live="polite">
+		<p class="text-sm text-ink-subtle" aria-live="polite">
 			{chosenIds.length} chosen: tick messages, or pick one and take it and everything after it.
 		</p>
 		<Button look="ghost" onclick={() => selection.end()}>Cancel</Button>

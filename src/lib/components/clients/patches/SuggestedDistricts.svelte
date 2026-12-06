@@ -8,7 +8,7 @@
 </script>
 
 <fieldset class="flex flex-col gap-2">
-	<legend class="text-sm text-chalk/70">
+	<legend class="text-sm text-ink-muted">
 		Districts within {suggestion.radiusMiles} {unit} of {suggestion.around}. Untick any you do not want.
 	</legend>
 	<ul class="flex flex-wrap gap-x-5 gap-y-2">

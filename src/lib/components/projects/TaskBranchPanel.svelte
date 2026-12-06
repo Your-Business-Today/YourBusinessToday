@@ -22,7 +22,7 @@
 	{/snippet}
 	<div class="flex flex-col gap-3 px-4 py-3">
 		{#if task.branchName === ''}
-			<p class="text-sm text-chalk/60">
+			<p class="text-sm text-ink-subtle">
 				No branch yet. The Claude that starts the work records it; when its pull request merges, this
 				task is marked done.
 			</p>

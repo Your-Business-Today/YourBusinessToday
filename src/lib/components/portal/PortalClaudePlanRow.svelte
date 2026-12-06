@@ -5,8 +5,8 @@
 </script>
 
 <li class="flex flex-col gap-2 px-4 py-4">
-	<p class="font-display text-chalk">{planSteps.plans}</p>
-	<ol class="flex list-decimal flex-col gap-1 pl-5 text-sm text-chalk/80">
+	<p class="font-display text-ink">{planSteps.plans}</p>
+	<ol class="flex list-decimal flex-col gap-1 pl-5 text-sm text-ink-muted">
 		{#each planSteps.steps as step (step)}
 			<li>{step}</li>
 		{/each}

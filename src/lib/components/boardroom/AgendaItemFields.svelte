@@ -13,7 +13,7 @@
 	}: { number: number; titleMaximumLength: number; canRemove: boolean; onRemove: () => void } = $props();
 </script>
 
-<fieldset class="flex flex-col gap-3 border-t border-hairline pt-3">
+<fieldset class="flex flex-col gap-3 border-t border-line pt-3">
 	<legend class="sr-only">Agenda item {number}</legend>
 	<FormField label={`Item ${number}`} hint="What the board decides or notes">
 		<input name={meetingCallFields.agendaTitle} required maxlength={titleMaximumLength} />

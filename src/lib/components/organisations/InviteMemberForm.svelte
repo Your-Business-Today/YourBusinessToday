@@ -17,10 +17,10 @@
 		<input name="email" type="email" required placeholder="Where to send the invitation" class={fieldClasses} />
 	</SmallCapsField>
 	<label class="flex items-center gap-3 text-sm">
-		<input type="checkbox" name="isManager" class="accent-go" />
+		<input type="checkbox" name="isManager" class="accent-action" />
 		Project manager — they can bring people on to {organisationName} and anything under it
 	</label>
-	<p class="text-xs text-chalk/50">
+	<p class="text-xs text-ink-subtle">
 		They are on every project under {organisationName} straight away, and on each new one as it starts.
 		Someone new here sets a password from the email; someone with an account just signs in.
 	</p>

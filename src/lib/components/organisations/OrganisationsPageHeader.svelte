@@ -13,7 +13,7 @@
 			</button>
 		{/if}
 	{/snippet}
-	<p class="text-sm text-chalk/60">
+	<p class="text-sm text-ink-subtle">
 		Who each project is for. Everyone on an organisation is on every project under it; its project
 		managers decide who that is.
 	</p>

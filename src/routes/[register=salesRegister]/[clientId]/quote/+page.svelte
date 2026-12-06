@@ -28,7 +28,7 @@
 					<Button look="primary" onclick={printOrSave}>Print</Button>
 				{/if}
 			{/snippet}
-			<p class="text-sm text-chalk-subtle">The plan going forwards for {client.name}, a stage at a time, with its fees.</p>
+			<p class="text-sm text-ink-subtle">The plan going forwards for {client.name}, a stage at a time, with its fees.</p>
 		</LeadWorkspaceHeader>
 	</div>
 	<div class={`${workspaceBodyClasses} print:p-0`}>

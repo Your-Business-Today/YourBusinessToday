@@ -8,7 +8,7 @@
 <section class="flex flex-col gap-4">
 	<h2 class="font-display text-xl">Support</h2>
 	{#if supportTasks.length === 0}
-		<p class="text-sm text-chalk/50">Nothing raised yet.</p>
+		<p class="text-sm text-ink-subtle">Nothing raised yet.</p>
 	{:else}
 		<SupportTaskTable tasks={supportTasks} />
 	{/if}

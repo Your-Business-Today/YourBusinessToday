@@ -13,7 +13,7 @@
 </script>
 
 <RecordsCell kind="link" href={chatRoomPath(organisationId, room.id)}>
-	<span class={[room.isSubroom && 'pl-6 text-chalk-subtle']}>{room.name}</span>
+	<span class={[room.isSubroom && 'pl-6 text-ink-subtle']}>{room.name}</span>
 </RecordsCell>
 <RecordsCell label="What it is for">{room.purpose}</RecordsCell>
 <RecordsCell kind="status" label="New">

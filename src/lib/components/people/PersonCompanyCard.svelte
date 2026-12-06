@@ -20,21 +20,21 @@
 	<div class="flex flex-wrap items-start justify-between gap-3">
 		<div class="min-w-0">
 			<p class="flex flex-wrap items-center gap-2 font-display">
-				<a href={companyPagePath(company)} class="hover:text-signal">{company.name}</a>
+				<a href={companyPagePath(company)} class="hover:text-negative">{company.name}</a>
 				<StagePill stage={company.stage} />
 			</p>
-			<p class="text-xs text-chalk/50">
+			<p class="text-xs text-ink-subtle">
 				{[part, profile.companyNumber, profile.location].filter(Boolean).join(' · ')}
 			</p>
 			{#if company.parentName !== ''}
-				<p class="text-xs text-chalk/40">Part of {company.parentName}</p>
+				<p class="text-xs text-ink-faint">Part of {company.parentName}</p>
 			{/if}
 		</div>
 		<div class="flex flex-wrap items-center gap-3">
 			{#if company.isResearched}
-				<span class="text-xs text-go">Researched</span>
+				<span class="text-xs text-positive">Researched</span>
 			{:else}
-				<span class="text-xs text-chalk/40">Not researched yet</span>
+				<span class="text-xs text-ink-faint">Not researched yet</span>
 			{/if}
 			<a href={researchHref} class={quietButtonClasses}>Ask your Claude to research</a>
 		</div>

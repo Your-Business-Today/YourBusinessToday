@@ -20,7 +20,7 @@
 	}
 </script>
 
-<form method="POST" action="?/postMessage" use:enhance={tracker.submit(startAfresh)} class="flex flex-col gap-3 border-t border-hairline p-4">
+<form method="POST" action="?/postMessage" use:enhance={tracker.submit(startAfresh)} class="flex flex-col gap-3 border-t border-line p-4">
 	<FormField label={`Say something in ${roomName}`}>
 		<textarea name="body" rows="3" required={!hasFiles} maxlength={chatMessageLimits.longestBody}></textarea>
 	</FormField>

@@ -19,9 +19,9 @@
 
 <DashboardPanel title={`Replied ${formatUkDateTime(invitation.repliedAt)}`} isPadded>
 	{#snippet actions()}<Badge label={stageOf(invitation)} />{/snippet}
-	<p class="text-chalk/70">From {invitation.toEmail}: {invitation.replySummary}</p>
+	<p class="text-ink-muted">From {invitation.toEmail}: {invitation.replySummary}</p>
 	{#if meeting !== ''}
-		<p class="mt-2 text-chalk">{meeting} <a href={`/clients/meetings/${invitation.id}`} class="underline">Open the savings screen</a></p>
+		<p class="mt-2 text-ink">{meeting} <a href={`/clients/meetings/${invitation.id}`} class="underline">Open the savings screen</a></p>
 	{/if}
 	{#if invitation.answeredAt !== null}<PreOnboardingAnswersList answers={invitation.answers} />{/if}
 </DashboardPanel>

@@ -5,8 +5,8 @@
 </script>
 
 <details class="text-sm">
-	<summary class="cursor-pointer text-chalk-muted">To {to}: {email.subject}</summary>
-	<div class="mt-2 flex flex-col gap-2 whitespace-pre-line text-chalk-subtle">
+	<summary class="cursor-pointer text-ink-muted">To {to}: {email.subject}</summary>
+	<div class="mt-2 flex flex-col gap-2 whitespace-pre-line text-ink-subtle">
 		{#each email.paragraphs as paragraph, index (index)}<p>{paragraph}</p>{/each}
 	</div>
 </details>

@@ -11,8 +11,8 @@
 
 <details class="group">
 	<summary class="flex cursor-pointer list-none items-baseline justify-between gap-4">
-		{#if label !== ''}<span class="text-chalk-muted">{label}</span>{/if}
-		<span class="font-display font-medium tabular-nums text-chalk underline decoration-dotted underline-offset-4">
+		{#if label !== ''}<span class="text-ink-muted">{label}</span>{/if}
+		<span class="font-display font-medium tabular-nums text-ink underline decoration-dotted underline-offset-4">
 			{written}{hasAssumption ? ' *' : ''}
 		</span>
 	</summary>

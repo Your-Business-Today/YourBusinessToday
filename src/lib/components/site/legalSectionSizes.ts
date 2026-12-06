@@ -10,14 +10,14 @@ export type LegalSectionClasses = {
 export const legalSectionClasses: Record<LegalSectionSize, LegalSectionClasses> = {
 	article: {
 		heading: 'font-display text-2xl font-medium',
-		paragraph: 'text-chalk/80',
-		list: 'flex list-disc flex-col gap-2 pl-6 text-chalk/80',
-		link: 'text-chalk underline underline-offset-4 hover:text-signal'
+		paragraph: 'text-ink-muted',
+		list: 'flex list-disc flex-col gap-2 pl-6 text-ink-muted',
+		link: 'text-ink underline underline-offset-4 hover:text-negative'
 	},
 	compact: {
-		heading: 'mt-2 font-display text-sm font-medium text-chalk first:mt-0',
-		paragraph: 'text-sm leading-relaxed text-chalk/70',
-		list: 'flex list-disc flex-col gap-1 pl-5 text-sm text-chalk/70',
-		link: 'text-sm text-chalk underline underline-offset-4 hover:text-signal'
+		heading: 'mt-2 font-display text-sm font-medium text-ink first:mt-0',
+		paragraph: 'text-sm leading-relaxed text-ink-muted',
+		list: 'flex list-disc flex-col gap-1 pl-5 text-sm text-ink-muted',
+		link: 'text-sm text-ink underline underline-offset-4 hover:text-negative'
 	}
 };

@@ -8,7 +8,7 @@
 </script>
 
 {#if item.viewUrl === null}
-	<span class="text-xs text-chalk-faint">{item.filename}</span>
+	<span class="text-xs text-ink-faint">{item.filename}</span>
 {:else if isMusic(item)}
 	<audio src={item.viewUrl} preload="metadata" controls class="w-48" aria-label={`Play ${item.filename}`}></audio>
 {:else if isVideo(item)}

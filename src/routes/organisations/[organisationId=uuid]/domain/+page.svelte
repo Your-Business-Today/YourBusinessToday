@@ -17,7 +17,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} title={domainTitle}>
-	<p class="text-sm text-chalk-subtle">{messages.introduction}</p>
+	<p class="text-sm text-ink-subtle">{messages.introduction}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

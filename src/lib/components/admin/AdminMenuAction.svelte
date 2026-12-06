@@ -33,8 +33,8 @@
 
 	const toneClasses = $derived(
 		isDestructive
-			? 'text-signal/80 hover:bg-signal/10 hover:text-signal'
-			: 'text-chalk/80 hover:bg-hairline/40 hover:text-chalk'
+			? 'text-negative hover:bg-negative-ground hover:text-negative'
+			: 'text-ink-muted hover:bg-line hover:text-ink'
 	);
 </script>
 

@@ -18,9 +18,9 @@
 	]);
 </script>
 
-<ul class="flex flex-col divide-y divide-hairline">
+<ul class="flex flex-col divide-y divide-line">
 	{#each lines as line (line.label)}
 		<li class="py-3"><SavingsFigure label={line.label} figure={line.figure} format={line.format} /></li>
 	{/each}
 </ul>
-<p class="mt-3 text-sm text-chalk/50">Open any figure to see the answers and assumptions it is worked out from. * marks a figure that rests on an assumption.</p>
+<p class="mt-3 text-sm text-ink-subtle">Open any figure to see the answers and assumptions it is worked out from. * marks a figure that rests on an assumption.</p>

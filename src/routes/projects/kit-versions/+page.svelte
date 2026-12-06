@@ -48,11 +48,11 @@
 			</button>
 		</form>
 	{/snippet}
-	<p class="text-sm text-chalk/60">
+	<p class="text-sm text-ink-subtle">
 		The project-process version each repository is on. Every push to a repository's default branch
 		reads it again, and a push to project-process reads the latest.
 	</p>
-	<p class="text-sm text-chalk/80">{summaryLine}</p>
+	<p class="text-sm text-ink-muted">{summaryLine}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
@@ -69,7 +69,7 @@
 		{/if}
 	</DashboardPanel>
 	{#if projectsWithoutRepository > 0}
-		<p class="text-xs text-chalk/50">
+		<p class="text-xs text-ink-subtle">
 			{projectsWithoutRepository} more projects have no repository recorded, so they carry no kit.
 		</p>
 	{/if}

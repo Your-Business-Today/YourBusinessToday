@@ -20,12 +20,12 @@
 	}
 </script>
 
-<ul class="divide-y divide-hairline rounded-2xl border border-hairline">
+<ul class="divide-y divide-line rounded-md border border-line">
 	{#each companies as company (company.companyNumber)}
 		<li class="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
 			<div class="min-w-0">
 				<p class="font-display">{company.name}</p>
-				<p class="text-xs text-chalk/50">{describe(company)}</p>
+				<p class="text-xs text-ink-subtle">{describe(company)}</p>
 			</div>
 			<div class="flex flex-wrap gap-2">
 				<form method="POST" action={addLeadAction}>

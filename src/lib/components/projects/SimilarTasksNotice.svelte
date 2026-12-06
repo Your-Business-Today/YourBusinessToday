@@ -12,23 +12,23 @@
 					href={`/projects/${similarTask.projectId}/tasks/${similarTask.taskId}`}
 					target="_blank"
 					rel="noopener"
-					class="text-chalk underline-offset-2 hover:underline"
+					class="text-ink underline-offset-2 hover:underline"
 				>
 					{similarTask.title}
 				</a>
-				<span class="text-chalk/60">raised by {similarTask.raisedBy}</span>
+				<span class="text-ink-subtle">raised by {similarTask.raisedBy}</span>
 			</li>
 		{/each}
 	</ul>
 	<div class="flex justify-end gap-2">
-		<button type="button" onclick={onCancel} class="px-4 py-2 text-sm text-chalk/70 hover:text-chalk">
+		<button type="button" onclick={onCancel} class="px-4 py-2 text-sm text-ink-muted hover:text-ink">
 			Cancel
 		</button>
 		<button
 			type="submit"
 			name={raiseAnywayFieldName}
 			value={raiseAnywayFormValue}
-			class="rounded-full bg-caution px-5 py-2 text-sm font-medium text-night transition hover:brightness-110"
+			class="rounded border border-line-strong bg-surface px-5 py-2 text-sm font-medium text-caution transition hover:bg-raised"
 		>
 			Raise anyway
 		</button>

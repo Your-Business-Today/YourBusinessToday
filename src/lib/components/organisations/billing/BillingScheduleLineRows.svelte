@@ -27,7 +27,7 @@
 </script>
 
 <fieldset class="flex flex-col gap-3">
-	<legend class="mb-2 font-display text-sm font-semibold text-chalk">Lines on each invoice</legend>
+	<legend class="mb-2 font-display text-sm font-semibold text-ink">Lines on each invoice</legend>
 	{#each draft.lines as _line, position (position)}
 		<BillingScheduleLineRow
 			bind:line={draft.lines[position]}
@@ -40,6 +40,6 @@
 	{/each}
 	<div class="flex items-center justify-between gap-3">
 		<Button onclick={addLine}>Add a line</Button>
-		<p class="font-display text-sm text-chalk">Total {total === null ? 'not yet worked out' : formatPoundsAndPence(total)}</p>
+		<p class="font-display text-sm text-ink">Total {total === null ? 'not yet worked out' : formatPoundsAndPence(total)}</p>
 	</div>
 </fieldset>

@@ -16,8 +16,8 @@
 	<select
 		name="handOff"
 		title="Only when you are asking them for something: information or setup"
-		class="rounded-full border border-hairline bg-transparent px-4 py-1.5 font-display text-sm
-			text-chalk/80"
+		class="rounded border border-line bg-transparent px-4 py-1.5 font-display text-sm
+			text-ink-muted"
 	>
 		<option value="">Nobody — no question is open</option>
 		{#each others as person (person.id)}
@@ -32,8 +32,8 @@
 	<select
 		name="askKind"
 		title="What the ask wants from them, when it waits on someone"
-		class="rounded-full border border-hairline bg-transparent px-4 py-1.5 font-display text-sm
-			text-chalk/80"
+		class="rounded border border-line bg-transparent px-4 py-1.5 font-display text-sm
+			text-ink-muted"
 	>
 		{#each askKindOrder as kind (kind)}
 			<option value={kind} title={askKindMeanings[kind]}>{askKindLabels[kind]}</option>

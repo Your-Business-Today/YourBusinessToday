@@ -19,12 +19,12 @@
 <Modal title={attachment.filename} maxWidthClass="max-w-4xl" bind:isOpen>
 	<div class="flex flex-col gap-4">
 		{#if previewKind === attachmentPreviewKinds.image}
-			<img src={openHref} alt={attachment.filename} class="mx-auto max-h-[70vh] rounded-xl" />
+			<img src={openHref} alt={attachment.filename} class="mx-auto max-h-[70vh] rounded-md" />
 		{:else}
 			<iframe
 				src={openHref}
 				title={attachment.filename}
-				class="h-[75vh] w-full rounded-xl border border-hairline bg-chalk"
+				class="h-[75vh] w-full rounded-md border border-line bg-ink"
 			></iframe>
 		{/if}
 		<div class="flex justify-end gap-3">
@@ -32,15 +32,15 @@
 				href={openHref}
 				target="_blank"
 				rel="noreferrer"
-				class="rounded-full border border-hairline px-5 py-2 font-display text-sm text-chalk/70
-					transition hover:border-chalk/40 hover:text-chalk"
+				class="rounded border border-line px-5 py-2 font-display text-sm text-ink-muted
+					transition hover:border-line-strong hover:text-ink"
 			>
 				Open in new tab
 			</a>
 			<a
 				href={downloadHref}
 				download
-				class="rounded-full bg-go px-5 py-2 font-display text-sm font-medium text-night
+				class="rounded bg-action px-5 py-2 font-display text-sm font-medium text-action-ink
 					transition hover:brightness-110"
 			>
 				Download

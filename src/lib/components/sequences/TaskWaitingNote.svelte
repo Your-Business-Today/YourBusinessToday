@@ -20,18 +20,18 @@
 	const waitedFor = $derived(sequence?.waitingFor ?? null);
 	const toneClasses = $derived(
 		waitedFor === null
-			? 'border-go/50 bg-go/10 text-go'
-			: 'border-signal/50 bg-signal/10 text-signal'
+			? 'border-positive bg-positive-ground text-positive'
+			: 'border-negative bg-negative-ground text-negative'
 	);
 </script>
 
 {#if note !== null && sequence !== null}
-	<div class={`flex flex-col gap-1 rounded-xl border px-4 py-3 text-sm ${toneClasses}`}>
+	<div class={`flex flex-col gap-1 rounded-md border px-4 py-3 text-sm ${toneClasses}`}>
 		<p class="font-display">{note.headline}</p>
 		{#if waitedFor !== null}
 			<TaskReferenceLink
 				reference={{ projectId: waitedFor.projectId, taskId: waitedFor.id, tab: boardTabOfReference(waitedFor) }}
-				class="truncate text-chalk/80 underline underline-offset-4 transition hover:text-chalk"
+				class="truncate text-ink-muted underline underline-offset-4 transition hover:text-ink"
 			>
 				{waitedFor.title} — {taskStatusLabelFor(waitedFor.kind, waitedFor.status)}{note.withWhom}
 			</TaskReferenceLink>

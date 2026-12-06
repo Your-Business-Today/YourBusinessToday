@@ -34,7 +34,7 @@
 			disabled={isAtEnd || tracker.isSaving}
 			title={label}
 			aria-label={label}
-			class={`px-1 py-0.5 text-chalk/40 transition ${hoverClass}`}
+			class={`px-1 py-0.5 text-ink-faint transition ${hoverClass}`}
 			class:invisible={isAtEnd}
 		>
 			<ArrowIcon {direction} />
@@ -43,6 +43,6 @@
 {/snippet}
 
 <div class="flex flex-col" class:animate-pulse={tracker.isSaving}>
-	{@render moveForm('up', isFirst, 'Raise priority', 'hover:text-go')}
+	{@render moveForm('up', isFirst, 'Raise priority', 'hover:text-action')}
 	{@render moveForm('down', isLast, 'Lower priority', 'hover:text-caution')}
 </div>

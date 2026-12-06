@@ -19,7 +19,7 @@
 </svelte:head>
 
 <WorkspaceHeader {crumbs} title={accountTitle}>
-	<p class="text-sm text-chalk-subtle">The entries behind this figure, from {firstDay} to {formatBritishDate(period.end)}.</p>
+	<p class="text-sm text-ink-subtle">The entries behind this figure, from {firstDay} to {formatBritishDate(period.end)}.</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

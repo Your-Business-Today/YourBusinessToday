@@ -15,9 +15,9 @@
 	title={description}
 	aria-label={description}
 	class={[
-		'flex min-w-0 items-center gap-1.5 rounded px-1.5 py-0.5 text-xs transition hover:bg-carriage-raised',
-		entry.isOverdue ? 'bg-signal/10 font-medium text-signal' : 'text-chalk-muted',
-		entry.isFinished && 'text-chalk-faint line-through'
+		'flex min-w-0 items-center gap-1.5 rounded px-1.5 py-0.5 text-xs transition hover:bg-raised',
+		entry.isOverdue ? 'bg-negative-ground font-medium text-negative' : 'text-ink-muted',
+		entry.isFinished && 'text-ink-faint line-through'
 	]}
 >
 	<span aria-hidden="true" class={['shrink-0 border border-current', entry.isTodo ? 'h-2.5 w-2.5 rounded-xs' : 'h-1.5 w-1.5 rounded-full bg-current']}></span>

@@ -34,13 +34,13 @@
 	<SmallCapsField label="Repository">
 		<input name="repositoryUrl" placeholder="https://github.com/... (blank for an internal project)" class={fieldClasses} />
 	</SmallCapsField>
-	<p class="-mt-2 text-sm text-chalk/50">{leaveRepositoryBlankForInternal}</p>
+	<p class="-mt-2 text-sm text-ink-subtle">{leaveRepositoryBlankForInternal}</p>
 	<OrganisationSelect {organisations} selectedOrganisationId={null} />
 	<FormErrorNote message={tracker.errorMessage} />
 	<SubmitButton
 		isSaving={tracker.isSaving}
 		savingLabel="Creating…"
-		class="self-end rounded-full bg-go px-6 py-2.5 font-display text-sm font-medium text-night
+		class="self-end rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink
 			transition hover:brightness-110"
 	>
 		Create project

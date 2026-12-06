@@ -9,12 +9,12 @@
 
 <DashboardPanel title="Your review" isPadded>
 	{#if answer !== null && !isAwaitingApproval}
-		<p role="status" class="mb-3 text-sm text-chalk">{answer}</p>
+		<p role="status" class="mb-3 text-sm text-ink">{answer}</p>
 	{/if}
 	{#if isAwaitingApproval}
 		<ContentReviewForm />
 	{:else}
-		<p class="text-sm text-chalk-subtle">
+		<p class="text-sm text-ink-subtle">
 			This piece is {stageInSentenceOf(stage)}. A piece is approved or sent back only while it waits for approval.
 		</p>
 	{/if}
