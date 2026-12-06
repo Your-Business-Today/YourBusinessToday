@@ -216,6 +216,13 @@ The site narrows to a company by the same rule: the projects page reads the comp
 names (`/projects?organisationId=<organisation id>`, else the side bar's pick) and builds its scope
 with `companyScopeAmong` (`src/lib/server/owed/companyProjects.ts`), the function `readCompanyScope`
 calls, so the asks waiting on a person at one company are the same items on either.
+The Waiting on you page (`/waiting-on-you`) is `list_waiting_on_me` on the site: its load builds the
+signed-in person as the connector's caller (`requireSignedInCaller`, the service client bounded by the
+projects they own or are on, as `resolveMcpCaller` does), reads the company its address names
+(`?organisationId=`, else every company, never the side bar's pick), and calls `readWaitingOnMeAnswer`
+(`src/lib/server/mcp/actions/waitingOnMeAnswer.ts`), the same arranged answer the action describes:
+its sections (`waitingSections.ts`) in one order, company by company where the work spans several.
+The action words it (`describeWaitingOnMe`); the page lays it out (`src/lib/server/waitingOnYou/`).
 
 Tables: `client_api_tokens` (0036), `oauth_clients`, `oauth_authorization_codes`,
 `oauth_tokens` (0038).
