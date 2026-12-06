@@ -16,24 +16,24 @@
 </script>
 
 <article class={`${widgetCardClasses} md:row-span-2`}>
-	<WidgetIcon name="calendar" toneClasses="bg-caution/15 text-caution" />
+	<WidgetIcon name="calendar" toneClasses="bg-caution-ground text-caution" />
 	<h3 class="font-display text-xl font-medium">What you owe HMRC, and when</h3>
 	{#if plan}
 		<PaymentTimeline {plan} profit={bill.profit} />
 	{:else if bill.outcome === selfAssessmentOutcomes.loss}
-		<p class="text-chalk/75">
+		<p class="text-ink-muted">
 			A trading loss of <strong class="text-caution">{formatMoney(Math.abs(bill.profit))}</strong> means no income tax or
 			Class 4 on the business this year{hasCis ? ', and the CIS taken from your payments should come back to you' : ''}.
 		</p>
 	{:else}
-		<p class="text-chalk/75">
+		<p class="text-ink-muted">
 			{bill.balanceDue < 0 ? 'On these figures HMRC owes you money back.' : 'Nothing to pay through Self Assessment on these figures.'}
 		</p>
 	{/if}
 	<BreakdownTable rows={selfAssessmentRows(bill, hasPayroll)} label="Self Assessment bill" />
 	{#if hasCis}
-		<p class="rounded-2xl bg-night/60 p-4 text-sm text-chalk/70">
-			<strong class="text-chalk">For CIS subcontractors:</strong> most of your tax keeps being taken at source while you stay in
+		<p class="rounded-md bg-page p-4 text-sm text-ink-muted">
+			<strong class="text-ink">For CIS subcontractors:</strong> most of your tax keeps being taken at source while you stay in
 			CIS. Putting 5–10% of your gross income aside is a sensible buffer for the difference.
 		</p>
 	{/if}

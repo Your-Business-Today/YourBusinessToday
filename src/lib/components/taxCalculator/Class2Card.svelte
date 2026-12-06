@@ -18,12 +18,12 @@
 	<WidgetIcon name="shield" />
 	<h3 class="font-display text-xl font-medium">Your State Pension record</h3>
 	{#if position === class2Positions.creditedAutomatically}
-		<p class="text-sm text-chalk/70">
+		<p class="text-sm text-ink-muted">
 			Nothing to pay. Profit of {threshold} or more earns National Insurance credits towards your State Pension
 			automatically.
 		</p>
 	{:else}
-		<p class="text-sm text-chalk/70">
+		<p class="text-sm text-ink-muted">
 			{position === 'tradingLoss' ? 'With a trading loss' : `With profit under ${threshold}`} you won’t get credits
 			automatically. You can choose to pay voluntary Class 2 at {formatMoney(rules.class2WeeklyRate)} a week for
 			{taxYear}. Check your National Insurance record first — it may already be full.

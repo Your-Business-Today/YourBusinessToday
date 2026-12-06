@@ -12,11 +12,11 @@
 			width={portalScreenSize.width}
 			height={portalScreenSize.height}
 			loading="lazy"
-			class="w-full rounded-xl border border-hairline transition hover:border-chalk/40"
+			class="w-full rounded-md border border-line transition hover:border-line-strong"
 		/>
 	</a>
 	<figcaption>
 		<h3 class="font-display text-lg font-medium">{screen.title}</h3>
-		<p class="mt-1 text-chalk/70">{screen.description}</p>
+		<p class="mt-1 text-ink-muted">{screen.description}</p>
 	</figcaption>
 </figure>

@@ -23,15 +23,15 @@
 
 <div class="@container flex flex-col gap-6">
 	<div class="flex flex-col gap-2">
-		<p class={`font-display text-6xl leading-none font-medium tracking-tight sm:text-7xl ${isLoss ? 'text-caution' : 'text-chalk'}`}>
-			{amount.pounds}<span class="text-3xl text-chalk/55 sm:text-4xl">{amount.pence}</span>
+		<p class={`font-display text-6xl leading-none font-medium sm:text-7xl ${isLoss ? 'text-caution' : 'text-ink'}`}>
+			{amount.pounds}<span class="text-3xl text-ink-subtle sm:text-4xl">{amount.pence}</span>
 		</p>
-		<p class="text-sm text-chalk/65">
+		<p class="text-sm text-ink-muted">
 			{isLoss ? 'lost' : 'in your pocket'} every {resultPeriodOption(period).noun}
 		</p>
 	</div>
 	<div><ResultPeriodToggle bind:period isSelfEmployed={estimate.selfEmployment !== null} /></div>
-	<hr class="border-chalk/10" />
+	<hr class="border-line" />
 	{#if !isLoss}
 		<div class="flex flex-col items-center gap-6 @sm:flex-row">
 			<TakeHomeDonut {segments} shareKept={shareKept(estimate)} />

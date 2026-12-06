@@ -9,9 +9,9 @@
 
 <ul class="grid grid-cols-2 gap-2 text-xs">
 	{#each quarterlyDeadlines as deadline (deadline.quarter)}
-		<li class="flex flex-col rounded-xl bg-night/60 px-3 py-2">
+		<li class="flex flex-col rounded-md bg-page px-3 py-2">
 			<span class="font-mono text-sky">{deadline.quarter} · due {deadline.dueBy}</span>
-			<span class="text-chalk/55">{deadline.period}</span>
+			<span class="text-ink-subtle">{deadline.period}</span>
 		</li>
 	{/each}
 </ul>

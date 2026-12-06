@@ -29,7 +29,7 @@
 <button
 	type="button"
 	aria-label="Close menu"
-	class="fixed inset-0 z-40 bg-night/70 md:hidden"
+	class="fixed inset-0 z-40 bg-scrim/60 md:hidden"
 	transition:fade={{ duration: 150 }}
 	onclick={onClose}
 ></button>
@@ -37,7 +37,7 @@
 <nav
 	aria-label="Site menu"
 	class="fixed inset-y-0 right-0 z-50 flex w-64 flex-col gap-1 overflow-y-auto border-l
-		border-hairline bg-carriage px-4 py-4 md:hidden"
+		border-line bg-surface px-4 py-4 md:hidden"
 	transition:fly={{ x: drawerWidth, duration: 200, opacity: 1 }}
 >
 	<div class="mb-2 flex justify-end">
@@ -53,7 +53,7 @@
 	{#each menuGroups as menuGroup (menuGroup.label)}
 		<MobileNavGroup group={menuGroup} onNavigate={onClose} />
 	{/each}
-	<div class="my-2 border-t border-hairline"></div>
-	<PortalLink class="rounded-lg px-3 py-2 hover:bg-night/60" />
+	<div class="my-2 border-t border-line"></div>
+	<PortalLink class="rounded-md px-3 py-2 hover:bg-page" />
 	<ThemeChooser />
 </nav>

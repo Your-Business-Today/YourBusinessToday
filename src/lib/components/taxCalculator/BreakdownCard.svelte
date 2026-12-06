@@ -23,13 +23,13 @@
 <article class={widgetCardClasses}>
 	<div class="flex items-center justify-between gap-3">
 		<h3 class="font-display text-xl font-medium">Your {periodAdjective} breakdown</h3>
-		<span class="rounded-md border border-hairline px-2 py-1 font-mono text-xs text-chalk/60">{estimate.taxYear}</span>
+		<span class="rounded-md border border-line px-2 py-1 font-mono text-xs text-ink-subtle">{estimate.taxYear}</span>
 	</div>
 	{#if period === resultPeriods.quarterly}<QuarterlyViewNote dueOn={rules.balancingPaymentDueOn} />{/if}
 	<BreakdownTable rows={takeHomeBreakdown(estimate, scale)} label={`Your ${periodAdjective} breakdown`} />
 	{#if rate !== null}
-		<p class="rounded-2xl bg-night/50 px-4 py-3 text-sm text-chalk/70">
-			Your effective tax rate is <strong class="text-chalk">{formatPercentage(rate, effectiveRateFractionDigits)}</strong>
+		<p class="rounded-md bg-page px-4 py-3 text-sm text-ink-muted">
+			Your effective tax rate is <strong class="text-ink">{formatPercentage(rate, effectiveRateFractionDigits)}</strong>
 			— income tax and National Insurance as a share of what you earn.
 		</p>
 	{/if}

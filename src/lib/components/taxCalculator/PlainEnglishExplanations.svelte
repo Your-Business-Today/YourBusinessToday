@@ -25,7 +25,7 @@
 		{#each explanations as explanation (explanation.question)}
 			<details class={`${disclosureClasses} self-start`}>
 				<summary class={disclosureSummaryClasses}>{explanation.question} <DisclosureMarker /></summary>
-				<p class="mt-3 text-chalk/70">{explanation.answer}</p>
+				<p class="mt-3 text-ink-muted">{explanation.answer}</p>
 			</details>
 		{/each}
 	</div>

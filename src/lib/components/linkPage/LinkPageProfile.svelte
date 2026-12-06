@@ -10,10 +10,10 @@
 
 <header class="flex flex-col items-center gap-4 text-center">
 	<span
-		class="flex h-28 w-28 items-center justify-center rounded-full border border-hairline-strong bg-carriage"
+		class="flex h-28 w-28 items-center justify-center rounded-full border border-line-strong bg-surface"
 	>
 		<BrandWordmark fontSize={wordmarkSize} />
 	</span>
 	<PageTitle>{linkPage.title}</PageTitle>
-	<p class="text-chalk-muted">{linkPage.introduction}</p>
+	<p class="text-ink-muted">{linkPage.introduction}</p>
 </header>

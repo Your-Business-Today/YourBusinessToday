@@ -12,16 +12,16 @@
 	}
 </script>
 
-<label class="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-hairline p-4">
+<label class="flex cursor-pointer items-start justify-between gap-4 rounded-md border border-line p-4">
 	<span class="flex flex-col gap-1">
-		<span class="text-sm font-medium text-chalk">{label}</span>
-		<span class="text-sm text-chalk/55">{description}</span>
+		<span class="text-sm font-medium text-ink">{label}</span>
+		<span class="text-sm text-ink-subtle">{description}</span>
 	</span>
 	<input type="checkbox" role="switch" class="peer sr-only" checked={isOn} onchange={toggleFromSwitch} />
 	<span
-		class="relative mt-0.5 h-7 w-12 shrink-0 rounded-full bg-hairline transition peer-checked:bg-signal
-			peer-focus-visible:ring-2 peer-focus-visible:ring-go after:absolute after:top-1 after:left-1 after:size-5
-			after:rounded-full after:bg-chalk after:transition peer-checked:after:translate-x-5"
+		class="relative mt-0.5 h-7 w-12 shrink-0 rounded-full bg-line transition peer-checked:bg-action
+			peer-focus-visible:ring-2 peer-focus-visible:ring-action after:absolute after:top-1 after:left-1 after:size-5
+			after:rounded-full after:bg-ink after:transition peer-checked:after:translate-x-5"
 		aria-hidden="true"
 	></span>
 </label>

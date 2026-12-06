@@ -16,10 +16,10 @@
 		class?: string;
 	} = $props();
 
-	const outlineClasses = 'border border-signal text-signal hover:bg-signal hover:text-night';
-	const solidClasses = 'bg-signal text-night hover:brightness-110';
-	const regularSizeClasses = 'gap-3 rounded-xl px-6 py-3';
-	const compactSizeClasses = 'gap-1.5 rounded-lg px-3 py-1 text-sm';
+	const outlineClasses = 'border border-action bg-surface text-action hover:bg-information-ground';
+	const solidClasses = 'border border-action bg-action text-action-ink hover:brightness-110';
+	const regularSizeClasses = 'gap-3 rounded-md px-6 py-3';
+	const compactSizeClasses = 'gap-1.5 rounded-md px-3 py-1 text-sm';
 	const regularArrowClasses = 'h-5 w-5 shrink-0';
 	const compactArrowClasses = 'h-4 w-4 shrink-0';
 </script>

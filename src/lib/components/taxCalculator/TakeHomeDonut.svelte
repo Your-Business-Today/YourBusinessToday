@@ -23,7 +23,7 @@
 
 <div class="relative size-36 shrink-0 sm:size-40">
 	<svg viewBox="0 0 100 100" class="size-full -rotate-90" aria-hidden="true">
-		<circle cx="50" cy="50" r={radius} class="fill-none stroke-chalk/10" stroke-width="9" />
+		<circle cx="50" cy="50" r={radius} class="fill-none stroke-line" stroke-width="9" />
 		{#each arcs as arc (arc.kind)}
 			<circle
 				cx="50"
@@ -38,7 +38,7 @@
 		{/each}
 	</svg>
 	<div class="absolute inset-0 grid place-content-center text-center">
-		<p class="font-display text-3xl font-medium text-chalk">{formatPercentage(shareKept)}</p>
-		<p class="text-xs text-chalk/60">you keep</p>
+		<p class="font-display text-3xl font-medium text-ink">{formatPercentage(shareKept)}</p>
+		<p class="text-xs text-ink-subtle">you keep</p>
 	</div>
 </div>

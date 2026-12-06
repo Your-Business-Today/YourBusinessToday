@@ -6,7 +6,7 @@
 	<div class="grid gap-10 md:grid-cols-2 md:gap-16">
 		<div class="flex flex-col gap-4">
 			<h2 class="font-display text-2xl font-medium">What it costs</h2>
-			<p class="max-w-prose text-chalk/70">
+			<p class="max-w-prose text-ink-muted">
 				The build is one fixed price, agreed before it starts: the map, the harness, your web
 				app and your AI connector. After launch it is one monthly fee for hosting, backups,
 				support and the changes you ask for, and you can cancel on a month’s notice. Nothing
@@ -17,17 +17,17 @@
 		</div>
 		<div class="flex flex-col gap-4">
 			<h2 class="font-display text-2xl font-medium">What we ask of you</h2>
-			<ul class="flex max-w-prose flex-col gap-3 text-chalk/70">
+			<ul class="flex max-w-prose flex-col gap-3 text-ink-muted">
 				<li>
-					<span class="font-display text-chalk">The first week with the people who do the work,</span>
+					<span class="font-display text-ink">The first week with the people who do the work,</span>
 					rather than their managers’ account of them.
 				</li>
 				<li>
-					<span class="font-display text-chalk">One person who can decide.</span> Not a
+					<span class="font-display text-ink">One person who can decide.</span> Not a
 					committee. The work moves at the speed of the slowest approval.
 				</li>
 				<li>
-					<span class="font-display text-chalk">Honesty about a bad week.</span> We are no use
+					<span class="font-display text-ink">Honesty about a bad week.</span> We are no use
 					to you if we are shown the tidy version.
 				</li>
 			</ul>

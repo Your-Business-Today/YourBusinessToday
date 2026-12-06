@@ -14,10 +14,10 @@
 		await update();
 		isStarting = false;
 	};
-}} class="flex flex-col items-start gap-4 rounded-2xl border border-hairline p-6">
+}} class="flex flex-col items-start gap-4 rounded-md border border-line p-6">
 	<input type="hidden" name="kind" value={choice.kind} />
 	<h2 class="font-display text-2xl font-medium">{choice.label}</h2>
-	<p class="text-chalk/70">{choice.sentence}</p>
+	<p class="text-ink-muted">{choice.sentence}</p>
 	<SubmitButton isSaving={isStarting} savingLabel="Starting your copy…">
 		Try it as {choice.label.toLowerCase()}
 	</SubmitButton>

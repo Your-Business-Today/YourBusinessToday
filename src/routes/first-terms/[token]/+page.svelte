@@ -27,11 +27,11 @@
 
 <div class="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-12 sm:px-6 sm:py-20">
 	<PageTitle>{firstTermsTitle}</PageTitle>
-	<p class="text-sm text-chalk-faint">Version {data.termsVersion}</p>
-	<p class="text-chalk/70">{firstTermsParties(leadName)}</p>
+	<p class="text-sm text-ink-faint">Version {data.termsVersion}</p>
+	<p class="text-ink-muted">{firstTermsParties(leadName)}</p>
 	{#if acceptedLine !== null}
-		<p class="text-chalk">{acceptedLine}</p>
-		<p class="text-chalk/70">Thank you. Nothing more is needed from you on these terms.</p>
+		<p class="text-ink">{acceptedLine}</p>
+		<p class="text-ink-muted">Thank you. Nothing more is needed from you on these terms.</p>
 	{/if}
 	{#if data.isVersionInForce}
 		<FirstTermsWording />
@@ -40,6 +40,6 @@
 		<FormErrorNote message={form?.message ?? null} />
 		<FirstTermsAcceptanceForm {given} />
 	{:else if acceptance === null}
-		<p class="text-chalk/70">{firstTermsVersionChanged}</p>
+		<p class="text-ink-muted">{firstTermsVersionChanged}</p>
 	{/if}
 </div>

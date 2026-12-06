@@ -6,8 +6,8 @@
 	let { taxYear = $bindable() }: { taxYear: TaxYearName } = $props();
 </script>
 
-<InlineField label="Tax year" class="gap-3 text-sm text-chalk/65">
-	<select bind:value={taxYear} class="min-h-11 rounded-2xl border border-hairline bg-carriage px-4 font-medium text-chalk outline-none focus:border-go">
+<InlineField label="Tax year" class="gap-3 text-sm text-ink-muted">
+	<select bind:value={taxYear} class="min-h-11 rounded-md border border-line bg-surface px-4 font-medium text-ink outline-none ">
 		{#each taxYearNames as name (name)}
 			<option value={name}>{name.replace('/', ' / ')}</option>
 		{/each}

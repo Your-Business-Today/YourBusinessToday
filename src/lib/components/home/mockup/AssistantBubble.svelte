@@ -8,21 +8,21 @@
 </script>
 
 {#if line.isFromPerson}
-	<p class="self-end rounded-xl rounded-br-sm bg-signal px-2 py-1 text-[0.45rem] font-medium text-night">
+	<p class="self-end rounded-md rounded-br-sm border border-line-strong bg-surface px-2 py-1 text-[0.45rem] font-medium text-action">
 		{line.text}
 	</p>
 {/if}
 {#if !line.isFromPerson}
 	<div
-		class="flex flex-col gap-1 self-start rounded-xl rounded-bl-sm border border-hairline bg-carriage
-			px-2 py-1.5 text-[0.45rem] text-chalk/90"
+		class="flex flex-col gap-1 self-start rounded-md rounded-bl-sm border border-line bg-surface
+			px-2 py-1.5 text-[0.45rem] text-ink"
 	>
 		<p>{line.text}</p>
 		{#each line.items as item (item)}
-			<p class="text-chalk">• {item}</p>
+			<p class="text-ink">• {item}</p>
 		{/each}
 		{#if hasFootnote}
-			<p class="text-chalk/50">{line.footnote}</p>
+			<p class="text-ink-subtle">{line.footnote}</p>
 		{/if}
 		<AssistantActionChips actions={line.actions} />
 	</div>

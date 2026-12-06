@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import type { TaxYearRules } from '$lib/data/taxCalculator/taxRuleTypes';
 	import { formatLongDate } from '$lib/data/taxCalculator/taxDates';
 	import { marginalReliefFormulaSourceUrl } from '$lib/data/taxCalculator/companyRules';
@@ -25,14 +26,14 @@
 	]);
 </script>
 
-<div class="flex flex-col gap-4 rounded-3xl border border-hairline bg-carriage p-6 sm:p-7">
+<div class="flex flex-col gap-4 rounded-md border border-line bg-surface p-6 sm:p-7">
 	<h3 class="font-display text-xl font-medium">Where the figures come from</h3>
-	<p class="text-sm text-chalk/60">Every rate for {rules.taxYear} was checked against gov.uk on {formatLongDate(rules.verifiedOn)}.</p>
+	<p class="text-sm text-ink-subtle">Every rate for {rules.taxYear} was checked against gov.uk on {formatLongDate(rules.verifiedOn)}.</p>
 	<ul class="grid gap-2 text-sm sm:grid-cols-2">
 		{#each sources as source (source.topic)}
 			<li>
-				<a href={source.url} target="_blank" rel="noopener" class="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-hairline px-4 py-2 text-chalk/80 transition hover:border-go hover:text-go">
-					{source.topic} <span aria-hidden="true">↗</span>
+				<a href={source.url} target="_blank" rel="noopener" class="flex min-h-11 items-center justify-between gap-3 rounded-md border border-line px-4 py-2 text-ink-muted transition hover:border-action hover:text-action">
+					{source.topic} <LineIcon kind="arrowUpRight" class="h-4 w-4 shrink-0" />
 				</a>
 			</li>
 		{/each}

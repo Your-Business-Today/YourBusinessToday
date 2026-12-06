@@ -15,11 +15,11 @@
 </script>
 
 <article class={`${widgetCardClasses} md:col-span-2`} aria-labelledby="trading-routes-heading">
-	<p class="font-mono text-[11px] tracking-[0.2em] text-chalk/55 uppercase">Same income, three ways</p>
+	<p class="font-mono text-xs text-ink-subtle">Same income, three ways</p>
 	<h3 id="trading-routes-heading" class="font-display text-2xl leading-tight font-medium sm:text-3xl">
 		Employed, sole trader or limited company?
 	</h3>
-	<p class="text-sm text-chalk/60">
+	<p class="text-sm text-ink-subtle">
 		{formatWholePounds(estimate.grossEarnings)} a year before tax, worked out three ways for {estimate.taxYear}: as a salary,
 		as a sole trader’s profit, and as company income paid out as a director’s salary and dividends.
 	</p>

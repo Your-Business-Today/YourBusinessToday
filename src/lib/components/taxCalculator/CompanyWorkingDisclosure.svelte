@@ -11,7 +11,7 @@
 	const corporationTax = $derived(rules.corporationTax);
 </script>
 
-<details class="group border-t border-hairline pt-4 text-sm">
+<details class="group border-t border-line pt-4 text-sm">
 	<summary class={disclosureSummaryClasses}>Show how the company figure is worked out <DisclosureMarker /></summary>
 	<div class="mt-3">
 		<BreakdownTable rows={companyWorkingRows(company, corporationTax)} label="The limited company, worked out for the year" />

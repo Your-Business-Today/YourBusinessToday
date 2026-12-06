@@ -21,6 +21,6 @@
 		{/each}
 	</ul>
 	<p class="mt-3">
-		<strong class="text-chalk">You can’t claim:</strong> commuting, everyday clothes, fines or entertaining clients.
+		<strong class="text-ink">You can’t claim:</strong> commuting, everyday clothes, fines or entertaining clients.
 	</p>
 </details>

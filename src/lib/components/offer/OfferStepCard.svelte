@@ -9,11 +9,11 @@
 
 <li
 	class={[
-		'flex gap-4 rounded-2xl border p-6',
-		step.isMonthlyRetainer ? 'border-signal/60 bg-signal/10 md:col-span-2' : 'border-hairline bg-carriage/80'
+		'flex gap-4 rounded-md border p-6',
+		step.isMonthlyRetainer ? 'border-action bg-information-ground md:col-span-2' : 'border-line bg-surface'
 	]}
 >
-	<span class="font-display text-xl font-semibold text-signal">{stepLabel}</span>
+	<span class="font-display text-xl font-semibold text-action">{stepLabel}</span>
 	<div class="flex flex-col gap-1.5">
 		<h3 class="flex flex-wrap items-center gap-3 font-display text-xl font-semibold">
 			{step.name}
@@ -21,6 +21,6 @@
 				<SignalBadge label={monthlyRetainerLabel} />
 			{/if}
 		</h3>
-		<p class="text-chalk/60">{step.summary}</p>
+		<p class="text-ink-subtle">{step.summary}</p>
 	</div>
 </li>
