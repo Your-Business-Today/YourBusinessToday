@@ -17,7 +17,7 @@
 		<button class={primaryButtonClasses} onclick={() => (isAssignProjectModalOpen = true)}>Add project</button>
 	</div>
 	{#if projects.length === 0}
-		<p class="text-sm text-chalk/50">No projects yet — set this client on a project from its own page.</p>
+		<p class="text-sm text-ink-subtle">No projects yet — set this client on a project from its own page.</p>
 	{:else}
 		<ClientProjectList {projects} />
 	{/if}

@@ -18,9 +18,9 @@
 		<textarea name={boardMinutesFields.changeWords} rows="3" maxlength={boardMinutesLimits.longestChangeWords}></textarea>
 	</FormField>
 	{#if tracker.errorMessage !== null}
-		<p class="text-sm font-medium text-signal">{tracker.errorMessage}</p>
+		<p class="text-sm font-medium text-negative">{tracker.errorMessage}</p>
 	{/if}
-	<p class="text-xs text-chalk-subtle">Your answer is to version {version} alone, given once and kept as you give it.</p>
+	<p class="text-xs text-ink-subtle">Your answer is to version {version} alone, given once and kept as you give it.</p>
 	<div class="flex flex-wrap gap-2">
 		<Button look="primary" type="submit" name={boardMinutesFields.answer} value={minutesAnswers.approves} isSaving={tracker.isSaving}>I approve these minutes</Button>
 		<Button type="submit" name={boardMinutesFields.answer} value={minutesAnswers.asksForChange} disabled={tracker.isSaving}>I ask for a change</Button>

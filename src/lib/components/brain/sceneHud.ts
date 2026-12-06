@@ -6,4 +6,4 @@ export const sceneHintPosition =
 	'pointer-events-none absolute bottom-16 left-1/2 hidden -translate-x-1/2 lg:block';
 
 export const sceneHudPillClass =
-	'rounded-full border border-hairline bg-night/70 px-3 py-1 text-chalk/80 backdrop-blur transition hover:border-chalk/40 hover:text-chalk';
+	'rounded border border-line bg-page px-3 py-1 text-ink-muted transition hover:border-line-strong hover:text-ink';

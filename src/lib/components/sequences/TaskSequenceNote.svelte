@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import TaskReferenceLink from '$lib/components/projects/TaskReferenceLink.svelte';
 	import { boardTabOfReference } from '$lib/data/boardTab';
 	import type { SequenceStanding } from '$lib/data/taskSequenceStanding';
@@ -13,20 +14,20 @@
 
 	const noteClasses = $derived(
 		standing.isWaiting
-			? 'border-signal/50 bg-signal/10 text-signal hover:border-signal hover:bg-signal/20'
-			: 'border-hairline text-chalk/55 hover:border-chalk/40 hover:text-chalk'
+			? 'border-negative bg-negative-ground text-negative hover:border-negative hover:bg-negative-ground'
+			: 'border-line text-ink-subtle hover:border-line-strong hover:text-ink'
 	);
-	const symbol = $derived(standing.isWaiting ? '⏸' : '✓');
+	const symbol = $derived(standing.isWaiting ? 'pause' : 'tick');
 	const outcome = $derived(standing.isWaiting ? 'must be done first' : 'is done');
 </script>
 
 <TaskReferenceLink
 	{reference}
 	title={`“${standing.waitedForTitle}” ${outcome} — open it`}
-	class={`inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2 py-1 font-display
+	class={`inline-flex max-w-full items-center gap-1.5 rounded-md border px-2 py-1 font-display
 		text-xs transition ${noteClasses}`}
 >
-	<span aria-hidden="true">{symbol}</span>
+	<LineIcon kind={symbol} class="h-3.5 w-3.5 shrink-0" />
 	<span class="truncate">{standing.waitedForTitle}</span>
 	<span class="shrink-0 opacity-70">· {outcome}</span>
 </TaskReferenceLink>

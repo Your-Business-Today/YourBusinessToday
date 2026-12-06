@@ -34,7 +34,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} title={register.title} {actions}>
-	<p class="text-sm text-chalk-subtle">{register.description}</p>
+	<p class="text-sm text-ink-subtle">{register.description}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

@@ -15,8 +15,8 @@
 <dl class="flex flex-col gap-4">
 	{#each parts as part (part.label)}
 		<div class="flex flex-col gap-1">
-			<dt class="text-sm font-semibold text-chalk">{part.label}</dt>
-			<dd class="whitespace-pre-line break-words text-chalk-muted">{part.words || '—'}</dd>
+			<dt class="text-sm font-semibold text-ink">{part.label}</dt>
+			<dd class="whitespace-pre-line break-words text-ink-muted">{part.words || '—'}</dd>
 		</div>
 	{/each}
 </dl>

@@ -38,7 +38,7 @@
 		/>
 	</div>
 	{#if people.length === 0}
-		<p class="text-sm text-chalk/50">Nobody listed yet.</p>
+		<p class="text-sm text-ink-subtle">Nobody listed yet.</p>
 	{/if}
 	{#each people as person (person.contactId)}
 		<PersonCard {person} onEdit={edit} onDraftApproach={draftApproach} />

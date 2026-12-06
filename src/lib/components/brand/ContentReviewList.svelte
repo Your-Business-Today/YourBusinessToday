@@ -7,16 +7,16 @@
 </script>
 
 {#if reviews.length === 0}
-	<p class="text-sm text-chalk-subtle">No one has reviewed this piece yet.</p>
+	<p class="text-sm text-ink-subtle">No one has reviewed this piece yet.</p>
 {:else}
 	<ol class="flex flex-col gap-4">
 		{#each reviews as review (review.key)}
 			<li class="flex flex-col gap-1">
-				<p class="text-sm font-semibold text-chalk">{verdictLabelOf(review.verdict)}</p>
+				<p class="text-sm font-semibold text-ink">{verdictLabelOf(review.verdict)}</p>
 				{#if review.body !== ''}
-					<p class="whitespace-pre-line break-words text-chalk-muted">{review.body}</p>
+					<p class="whitespace-pre-line break-words text-ink-muted">{review.body}</p>
 				{/if}
-				<p class="text-xs text-chalk-faint">{formatBritishDateTime(review.createdAt)}</p>
+				<p class="text-xs text-ink-faint">{formatBritishDateTime(review.createdAt)}</p>
 			</li>
 		{/each}
 	</ol>

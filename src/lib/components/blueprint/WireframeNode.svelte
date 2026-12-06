@@ -19,14 +19,14 @@
 
 	function markClasses(): string {
 		const conditional = node.condition === null ? '' : 'opacity-70';
-		const handWritten = node.isHandWritten ? 'outline outline-1 outline-signal' : '';
+		const handWritten = node.isHandWritten ? 'outline outline-1 outline-negative' : '';
 		return `${conditional} ${handWritten}`;
 	}
 
 	function containerClasses(): string {
 		const direction = node.kind === widgetNodeKinds.row ? 'flex-row [&>*]:flex-1' : 'flex-col';
 		const isBordered = isWidget && node.name !== borderlessWidgetName;
-		const border = isBordered ? 'rounded border border-chalk/20 p-1' : '';
+		const border = isBordered ? 'rounded border border-line p-1' : '';
 		return `flex min-w-0 gap-1 ${direction} ${border} ${markClasses()}`;
 	}
 </script>

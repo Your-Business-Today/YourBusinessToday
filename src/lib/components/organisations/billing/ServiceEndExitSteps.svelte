@@ -10,7 +10,7 @@
 </script>
 
 <section class="flex flex-col gap-2">
-	<p class="text-sm text-chalk-muted">What follows. Nothing is deleted from here: record the deletion once it is done.</p>
+	<p class="text-sm text-ink-muted">What follows. Nothing is deleted from here: record the deletion once it is done.</p>
 	<ul class="flex flex-col gap-3">
 		{#each rows as row (row.kind)}
 			<ServiceEndExitStepRow confirmationId={confirmation.id} {row} />

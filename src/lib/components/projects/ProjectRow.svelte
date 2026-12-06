@@ -43,10 +43,10 @@
 <div class="flex min-w-0 flex-col gap-0.5 py-0.5">
 	<ProjectNameLink {project} />
 	{#if project.description !== ''}
-		<p class="hidden truncate text-xs text-chalk/50 md:block">{project.description}</p>
+		<p class="hidden truncate text-xs text-ink-subtle md:block">{project.description}</p>
 	{/if}
 	{#if !project.isYours}
-		<p class="truncate text-xs text-chalk/50 md:hidden">Owned by {project.ownerName}</p>
+		<p class="truncate text-xs text-ink-subtle md:hidden">Owned by {project.ownerName}</p>
 	{/if}
 	<span class="flex flex-wrap items-center gap-x-2 gap-y-1 md:hidden">
 		<ProjectStatusBadge status={project.status} />

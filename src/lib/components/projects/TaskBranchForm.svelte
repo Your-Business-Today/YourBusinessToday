@@ -24,12 +24,12 @@
 		pattern="[A-Za-z0-9._\/\-]*"
 		title={`A branch name is ${branchNameRules}`}
 		placeholder="feature/weekly-cashflow-grid"
-		class="w-full min-w-0 flex-1 rounded-xl border border-hairline bg-night px-4 py-2.5 font-display
-			text-sm text-chalk outline-none focus:border-go"
+		class="w-full min-w-0 flex-1 rounded-md border border-line bg-surface px-4 py-2.5 font-display
+			text-sm text-ink outline-none "
 	/>
 	<SubmitButton
 		isSaving={tracker.isSaving}
-		class="rounded-full bg-go px-6 py-2.5 font-display text-sm font-medium text-night transition
+		class="rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink transition
 			hover:brightness-110"
 	>
 		Save

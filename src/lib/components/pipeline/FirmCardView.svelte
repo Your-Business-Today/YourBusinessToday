@@ -26,7 +26,7 @@
 
 <div class="flex min-h-0 flex-1 flex-col">
 	<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 pt-2">
-		<p class="min-w-0 flex-1 truncate text-xs text-chalk-subtle" title={standing}>{standing}</p>
+		<p class="min-w-0 flex-1 truncate text-xs text-ink-subtle" title={standing}>{standing}</p>
 		<ResearchTools {card} />
 	</div>
 	{#if card.hasContextSinceEmail}
@@ -53,7 +53,7 @@
 		{/if}
 	</div>
 	{#if footer}
-		<div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-hairline bg-carriage-raised px-6 py-3">
+		<div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-line bg-raised px-6 py-3">
 			{@render footer()}
 		</div>
 	{/if}

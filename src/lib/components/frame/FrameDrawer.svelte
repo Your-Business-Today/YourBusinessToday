@@ -42,7 +42,7 @@
 		bind:this={closeButton}
 		type="button"
 		aria-label="Close menu"
-		class="absolute top-3 right-3 rounded p-1 text-band-muted transition hover:text-band-ink"
+		class="inline-flex items-center gap-1 absolute top-3 right-3 rounded p-1 text-band-muted transition hover:text-band-ink"
 		onclick={onClose}
 	>
 		<LineIcon kind="close" class="h-6 w-6" />

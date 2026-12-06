@@ -32,8 +32,8 @@
 		</FormField>
 		<PersonProfileFields {person} />
 	</div>
-	<label class="flex items-center gap-2 text-sm text-chalk/70">
-		<input type="checkbox" name="isDecisionMaker" checked={person.isDecisionMaker} class="accent-go" />
+	<label class="flex items-center gap-2 text-sm text-ink-muted">
+		<input type="checkbox" name="isDecisionMaker" checked={person.isDecisionMaker} class="accent-action" />
 		Decides whether to buy
 	</label>
 	<SubmitButton>Save {person.name}</SubmitButton>

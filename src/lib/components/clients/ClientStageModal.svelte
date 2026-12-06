@@ -33,10 +33,10 @@
 	<form method="POST" action="?/moveStage" use:enhance={tracker.submit(close)} class="flex flex-col gap-5">
 		<input type="hidden" name="clientId" value={clientId} />
 		<fieldset class="flex flex-col gap-1">
-			<legend class="mb-3 text-sm text-chalk-subtle">{clientName}</legend>
+			<legend class="mb-3 text-sm text-ink-subtle">{clientName}</legend>
 			{#each clientStageOrder as candidate (candidate)}
-				<label class="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 transition hover:bg-carriage-raised">
-					<input type="radio" name="stage" value={candidate} bind:group={chosenStage} class="accent-go" />
+				<label class="flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 transition hover:bg-raised">
+					<input type="radio" name="stage" value={candidate} bind:group={chosenStage} class="accent-action" />
 					<StagePill stage={candidate} />
 				</label>
 			{/each}
@@ -46,8 +46,8 @@
 			<button
 				type="button"
 				onclick={close}
-				class="rounded-full border border-hairline px-5 py-2 font-display text-sm text-chalk/70
-					transition hover:border-chalk/40 hover:text-chalk"
+				class="rounded border border-line px-5 py-2 font-display text-sm text-ink-muted
+					transition hover:border-line-strong hover:text-ink"
 			>
 				Cancel
 			</button>

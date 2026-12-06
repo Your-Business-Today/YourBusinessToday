@@ -11,14 +11,14 @@
 	];
 </script>
 
-<fieldset class="flex flex-col gap-3 rounded-xl border border-caution/30 p-4">
-	<legend class="px-2 font-display text-sm tracking-widest text-caution uppercase">
+<fieldset class="flex flex-col gap-3 rounded-md border border-caution p-4">
+	<legend class="px-2 font-display text-sm text-caution">
 		<span aria-hidden="true">◆</span> User story
 	</legend>
 	<div class="grid gap-4 sm:grid-cols-3">
 		{#each storyParts as storyPart (storyPart.name)}
 			<label class="flex flex-col gap-1">
-				<span class="font-display text-xs tracking-widest text-chalk/50 uppercase">
+				<span class="font-display text-xs text-ink-subtle">
 					{storyPart.label}
 				</span>
 				<input
@@ -30,7 +30,7 @@
 			</label>
 		{/each}
 	</div>
-	<p class="text-xs text-chalk/50">
+	<p class="text-xs text-ink-subtle">
 		{#if isStoryRequired}
 			Every task is a user story unless it is a bug — title a bug “{bugFixTitlePrefix} what is
 			wrong” and the story can be left out.

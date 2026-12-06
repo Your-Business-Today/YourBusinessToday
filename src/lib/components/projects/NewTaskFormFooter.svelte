@@ -21,7 +21,7 @@
 	} = $props();
 </script>
 
-<p class="text-xs text-chalk/50">{laterNote}</p>
+<p class="text-xs text-ink-subtle">{laterNote}</p>
 <FormErrorNote message={errorMessage} />
 {#if similarTasks.length > 0}
 	<SimilarTasksNotice {similarTasks} onCancel={onCancelSimilar} />
@@ -29,7 +29,7 @@
 	<SubmitButton
 		{isSaving}
 		savingLabel="Adding…"
-		class="self-end rounded-full bg-go px-6 py-2.5 font-display text-sm font-medium text-night
+		class="self-end rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink
 			transition hover:brightness-110"
 	>
 		{submitLabel}

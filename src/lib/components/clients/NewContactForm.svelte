@@ -17,8 +17,8 @@
 	<FormField label="Phone">
 		<input name="phone" class={inputClasses} />
 	</FormField>
-	<label class="flex items-center gap-2 text-sm text-chalk/70">
-		<input type="checkbox" name="isPrimary" class="accent-go" />
+	<label class="flex items-center gap-2 text-sm text-ink-muted">
+		<input type="checkbox" name="isPrimary" class="accent-action" />
 		Main point of contact
 	</label>
 	<SubmitButton>Add contact</SubmitButton>

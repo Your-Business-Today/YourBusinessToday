@@ -29,13 +29,13 @@
 <div class={workspaceBodyClasses}>
 	<FlashMessage message={thanks} />
 	{#if form?.message}
-		<p role="alert" class="border border-signal/40 bg-signal/10 px-4 py-3 text-sm text-signal">{form.message}</p>
+		<p role="alert" class="border border-negative bg-negative-ground px-4 py-3 text-sm text-negative">{form.message}</p>
 	{/if}
 	{#if invoices.length === 0}
 		<EmptyState message={noInvoices} />
 	{:else}
 		{#if !data.isPayingOpen}
-			<p class="text-sm text-chalk-subtle">{payingNotOpen}</p>
+			<p class="text-sm text-ink-subtle">{payingNotOpen}</p>
 		{/if}
 		{#each invoices as invoice (invoice.id)}
 			<BilledInvoicePanel {invoice} isPayingOpen={data.isPayingOpen} />

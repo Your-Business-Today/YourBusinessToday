@@ -11,13 +11,13 @@
 
 <DashboardPanel title={words.title} isPadded>
 	<div class="flex flex-col gap-3 text-sm">
-		<p class="text-chalk-muted">{words.explained}</p>
+		<p class="text-ink-muted">{words.explained}</p>
 		{#if making !== null}
-			<p class="text-chalk">{filmStandingOnPage(making)}</p>
+			<p class="text-ink">{filmStandingOnPage(making)}</p>
 		{/if}
 		{#if isReady}
-			<a href={libraryPath} class="text-go hover:underline">See it in the library</a>
+			<a href={libraryPath} class="text-positive hover:underline">See it in the library</a>
 		{/if}
-		<p class="text-chalk-muted">{words.howToAsk}</p>
+		<p class="text-ink-muted">{words.howToAsk}</p>
 	</div>
 </DashboardPanel>

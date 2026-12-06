@@ -32,7 +32,7 @@
 	{#each chosenIds as messageId (messageId)}
 		<input type="hidden" name="messageId" value={messageId} />
 	{/each}
-	<p class="text-sm text-chalk-subtle">
+	<p class="text-sm text-ink-subtle">
 		{chosenIds.length} chosen in {roomName}. They keep who said them and when, a line here says where they went, and a move back undoes it.
 	</p>
 	<FormField label="The room to move them to">

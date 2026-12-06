@@ -8,8 +8,8 @@
 {#if comments.length > 0}
 	<ul class="flex flex-col gap-2">
 		{#each comments as comment (comment.madeAt)}
-			<li class="text-sm text-chalk/80">
-				<span class="text-chalk-subtle">{formatBritishDateTime(comment.madeAt)}{comment.clause === '' ? '' : `, clause ${comment.clause}`}:</span>
+			<li class="text-sm text-ink-muted">
+				<span class="text-ink-subtle">{formatBritishDateTime(comment.madeAt)}{comment.clause === '' ? '' : `, clause ${comment.clause}`}:</span>
 				{comment.comment}
 			</li>
 		{/each}

@@ -14,7 +14,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={businessBrainCrumbs(organisation)} title="Your Business Brain">
-	<p class="text-sm text-chalk-muted">What {organisation.name} knows, filed by your Claude through the connector.</p>
+	<p class="text-sm text-ink-muted">What {organisation.name} knows, filed by your Claude through the connector.</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

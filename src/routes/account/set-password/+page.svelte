@@ -15,7 +15,7 @@
 <div class="mx-auto flex max-w-md flex-col gap-6 px-6 py-16">
 	<div class="flex flex-col gap-2">
 		<PageTitle>Set your password</PageTitle>
-		<p class="text-chalk/70">
+		<p class="text-ink-muted">
 			Choose the password you will use to sign in as {data.emailAddress}.
 		</p>
 	</div>

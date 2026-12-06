@@ -6,9 +6,9 @@
 </script>
 
 {#if clauses.length > 0}
-	<section class="flex flex-col gap-6 border-t border-hairline pt-8 print:hidden">
-		<h2 class="font-display text-xl text-chalk">Optional clauses</h2>
-		<p class="text-sm text-chalk/60">Kept apart from the standard text and chosen for each client’s pack.</p>
+	<section class="flex flex-col gap-6 border-t border-line pt-8 print:hidden">
+		<h2 class="font-display text-xl text-ink">Optional clauses</h2>
+		<p class="text-sm text-ink-subtle">Kept apart from the standard text and chosen for each client’s pack.</p>
 		{#each clauses as clause (clause.slug)}
 			<OptionalClauseCard {clause} />
 		{/each}

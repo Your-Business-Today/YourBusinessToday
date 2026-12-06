@@ -11,16 +11,16 @@
 	const answers = $derived(decision.answers);
 </script>
 
-<section class="flex flex-col gap-2 border-l-2 border-go pl-3" aria-label="The decision">
+<section class="flex flex-col gap-2 border-l-2 border-positive pl-3" aria-label="The decision">
 	<div class="flex flex-wrap items-center gap-2">
-		<p class="text-sm font-medium text-chalk">Put to the directors</p>
+		<p class="text-sm font-medium text-ink">Put to the directors</p>
 		<Badge label={standing.label} tone={standing.tone} />
 	</div>
-	<p class="text-sm break-words whitespace-pre-wrap text-chalk">“{decision.wording}”</p>
+	<p class="text-sm break-words whitespace-pre-wrap text-ink">“{decision.wording}”</p>
 	{#if decision.replacesDecisionId !== null}
-		<p class="text-xs break-words text-chalk-subtle">It replaces the earlier decision {decision.replacesDecisionId}, if it carries.</p>
+		<p class="text-xs break-words text-ink-subtle">It replaces the earlier decision {decision.replacesDecisionId}, if it carries.</p>
 	{/if}
-	<p class="text-xs break-words text-chalk-subtle">{decision.ruleWords}</p>
+	<p class="text-xs break-words text-ink-subtle">{decision.ruleWords}</p>
 	{#if answers.length > 0}
 		<ul class="flex flex-col gap-2">
 			{#each answers as answer (answer.directorName)}
@@ -28,7 +28,7 @@
 			{/each}
 		</ul>
 	{/if}
-	<p class="text-xs break-words text-chalk-subtle">{decision.standingWords}</p>
+	<p class="text-xs break-words text-ink-subtle">{decision.standingWords}</p>
 	{#if decision.canAnswer}
 		<DecisionAnswerForm {itemNumber} />
 	{/if}

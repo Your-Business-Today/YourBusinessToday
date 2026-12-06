@@ -14,7 +14,7 @@
 </script>
 
 <form method="POST" action="?/addSuggested" use:enhance={tracker.submit()} class="flex flex-col gap-4 p-6">
-	<p class="text-sm text-chalk-subtle">From the organisation’s Domain and its clients register. Nothing here is watched until it is ticked and added.</p>
+	<p class="text-sm text-ink-subtle">From the organisation’s Domain and its clients register. Nothing here is watched until it is ticked and added.</p>
 	<ul class="flex flex-col gap-2">
 		{#each suggestions as suggestion (watchedThingKey(suggestion))}
 			<WatchListSuggestionLine {suggestion} />

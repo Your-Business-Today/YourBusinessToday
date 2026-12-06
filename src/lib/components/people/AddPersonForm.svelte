@@ -18,7 +18,7 @@
 		</select>
 	</div>
 	<div class="flex flex-wrap items-center justify-between gap-3">
-		<p class="text-xs text-chalk/50">
+		<p class="text-xs text-ink-subtle">
 			A director or an owner is a lead in their own right; their companies come next.
 		</p>
 		<SubmitButton>Add as a lead</SubmitButton>

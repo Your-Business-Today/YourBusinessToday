@@ -4,4 +4,4 @@
 	const name = $derived(captureNames.get(captureId) ?? 'screenshot');
 </script>
 
-<a href={`/captures/${captureId}`} target="_blank" rel="noopener" class="text-xs text-chalk/40 hover:text-signal">from {name}</a>
+<a href={`/captures/${captureId}`} target="_blank" rel="noopener" class="text-xs text-ink-faint hover:text-negative">from {name}</a>

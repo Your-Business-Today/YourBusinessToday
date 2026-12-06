@@ -43,12 +43,12 @@
 		{#if statuses.length > 0}
 			<ul class="flex flex-wrap gap-1.5" aria-label="Statuses">
 				{#each statuses as status (status)}
-					<li class="rounded-full bg-night px-2 py-0.5 text-xs text-chalk/70">{status}</li>
+					<li class="rounded bg-page px-2 py-0.5 text-xs text-ink-muted">{status}</li>
 				{/each}
 			</ul>
 		{/if}
 		{#if entity.notes !== ''}
-			<p class="text-chalk/60">{entity.notes}</p>
+			<p class="text-ink-subtle">{entity.notes}</p>
 		{/if}
 		<EntityFieldList fields={entity.fields} {onSelect} />
 		{#if relationships.length > 0}

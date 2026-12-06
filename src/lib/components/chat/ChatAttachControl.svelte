@@ -35,7 +35,7 @@
 	<div class="flex flex-wrap items-center gap-2">
 		<Button onclick={() => fileInput?.click()}>Attach files</Button>
 		<Button onclick={() => cameraInput?.click()}>Take a photo</Button>
-		<span class="text-xs text-chalk-subtle">Up to {mostFilesOnAMessage} photos or documents, each up to {largestMegabytes} MB</span>
+		<span class="text-xs text-ink-subtle">Up to {mostFilesOnAMessage} photos or documents, each up to {largestMegabytes} MB</span>
 	</div>
 	<ChatChosenFiles chosen={attachments.chosen} onTakeOff={(key) => attachments.takeOff(key)} />
 	<FormErrorNote message={attachments.refusal} />

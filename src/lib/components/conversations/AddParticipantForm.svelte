@@ -19,8 +19,8 @@
 	<select
 		name="accountId"
 		required
-		class="min-w-0 flex-1 rounded-full border border-hairline bg-night px-3 py-1 font-display text-sm
-			text-chalk/80"
+		class="min-w-0 flex-1 rounded border border-line bg-page px-3 py-1 font-display text-sm
+			text-ink-muted"
 	>
 		<option value="" disabled selected>Add someone…</option>
 		{#each outsiders as person (person.id)}

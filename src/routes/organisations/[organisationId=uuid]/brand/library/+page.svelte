@@ -18,7 +18,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={brandCrumbsFor(organisation)} title="Photos and videos">
-	<p class="text-sm text-chalk-muted">
+	<p class="text-sm text-ink-muted">
 		{organisation.name}’s own photos and videos, each with what it shows and whether it may be posted. Real work is used before
 		stock pictures, and nothing goes out without permission. Only people on {organisation.name} with Brand can see them.
 	</p>
@@ -29,14 +29,14 @@
 		<DashboardPanel title="Library" count={keptCount}>
 			<BrandLibraryTable {items} />
 			{#if cutNote !== null}
-				<p class="border-t border-hairline px-6 py-3 text-sm text-chalk-subtle">{cutNote}</p>
+				<p class="border-t border-line px-6 py-3 text-sm text-ink-subtle">{cutNote}</p>
 			{/if}
 		</DashboardPanel>
 		<DashboardPanel title="Add a photo or video" isPadded>
 			{#if hasBrand}
 				<BrandLibraryForm {today} />
 			{:else}
-				<p class="text-sm text-chalk-subtle">{noBrandYet}</p>
+				<p class="text-sm text-ink-subtle">{noBrandYet}</p>
 			{/if}
 		</DashboardPanel>
 	</div>

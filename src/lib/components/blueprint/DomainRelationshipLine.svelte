@@ -12,13 +12,13 @@
 	}: { relationship: DomainRelationship; from: PlacedEntity; to: PlacedEntity; isHighlighted: boolean } = $props();
 
 	const highlightColours: Record<RelationshipKind, string> = {
-		[relationshipKinds.containment]: 'stroke-go',
+		[relationshipKinds.containment]: 'stroke-positive',
 		[relationshipKinds.reference]: 'stroke-caution',
-		[relationshipKinds.marks]: 'stroke-chalk/70'
+		[relationshipKinds.marks]: 'stroke-line-strong'
 	};
 
 	function lineColour(): string {
-		if (!isHighlighted) return 'stroke-chalk/10';
+		if (!isHighlighted) return 'stroke-line';
 		return highlightColours[relationship.kind];
 	}
 </script>

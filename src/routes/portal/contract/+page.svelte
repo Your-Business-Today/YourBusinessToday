@@ -22,7 +22,7 @@
 	{#if pack === null}
 		<EmptyState message={noPack} />
 	{:else}
-		<p class="text-sm text-chalk-subtle">
+		<p class="text-sm text-ink-subtle">
 			Read each document, comment on any clause you want to discuss, and sign each one when you are happy with it.
 		</p>
 		<PortalPackDocumentList documents={pack.documents} />

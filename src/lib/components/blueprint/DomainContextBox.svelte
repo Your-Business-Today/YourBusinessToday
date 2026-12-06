@@ -8,11 +8,11 @@
 
 <g>
 	<title>{placed.fullTitle}</title>
-	<rect x={placed.x} y={placed.y} width={placed.width} height={placed.height} rx="12" class="fill-carriage stroke-hairline" />
+	<rect x={placed.x} y={placed.y} width={placed.width} height={placed.height} rx="12" class="fill-surface stroke-line" />
 	<text
 		x={placed.x + titleInset.x}
 		y={placed.y + titleInset.y}
-		class="fill-chalk/60 font-display text-[11px] tracking-widest uppercase"
+		class="fill-ink-subtle font-display text-xs"
 	>
 		{placed.title}
 	</text>

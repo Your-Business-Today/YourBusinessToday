@@ -10,7 +10,7 @@
 
 <dl class="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
 	{#each fields as field (field.key)}
-		<dt class="text-sm text-chalk-subtle">{field.label}</dt>
-		<dd class="text-chalk">{answers[field.key] ?? notAnswered}</dd>
+		<dt class="text-sm text-ink-subtle">{field.label}</dt>
+		<dd class="text-ink">{answers[field.key] ?? notAnswered}</dd>
 	{/each}
 </dl>

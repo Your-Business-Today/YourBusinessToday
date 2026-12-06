@@ -34,7 +34,7 @@
 		type="button"
 		aria-label="Open menu"
 		aria-expanded={isOpen}
-		class="opacity-80 transition hover:opacity-100"
+		class="inline-flex items-center gap-1 opacity-80 transition hover:opacity-100"
 		onclick={toggleMenu}
 	>
 		<LineIcon kind="menu" class="h-6 w-6" />
@@ -49,7 +49,7 @@
 		<nav
 			aria-label="Account menu"
 			transition:fly={menuDrop}
-			class="absolute right-0 z-50 mt-3 w-56 rounded-lg border border-line-strong bg-surface p-2
+			class="absolute right-0 z-50 mt-3 w-56 rounded-md border border-line-strong bg-surface p-2
 				text-ink"
 		>
 			{@render heading?.()}

@@ -62,11 +62,11 @@
 		{isCreatingAccount ? 'Create account' : 'Sign in'}
 	</button>
 	{#if isCreatingAccount}
-		<p class="text-xs text-chalk/50">
+		<p class="text-xs text-ink-subtle">
 			By creating an account you agree to our
-			<a href="/terms" class="text-chalk/80 underline underline-offset-4 hover:text-chalk">Terms</a>
+			<a href="/terms" class="text-ink-muted underline underline-offset-4 hover:text-ink">Terms</a>
 			and
-			<a href="/privacy" class="text-chalk/80 underline underline-offset-4 hover:text-chalk">
+			<a href="/privacy" class="text-ink-muted underline underline-offset-4 hover:text-ink">
 				Privacy Statement</a
 			>.
 		</p>

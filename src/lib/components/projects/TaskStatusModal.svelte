@@ -19,7 +19,7 @@
 
 <Modal title="Change status" bind:isOpen>
 	<div class="flex flex-col gap-4">
-		<p class="text-sm text-chalk/60">{task.title}</p>
+		<p class="text-sm text-ink-subtle">{task.title}</p>
 		<FormErrorNote message={tracker.errorMessage} />
 		<div class="flex flex-col gap-2" class:animate-pulse={tracker.isSaving}>
 			{#each taskStatusOrder as statusOption (statusOption)}

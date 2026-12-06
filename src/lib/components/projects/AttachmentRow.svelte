@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import AttachmentPreviewModal from './AttachmentPreviewModal.svelte';
 	import AttachmentThumbnail from './AttachmentThumbnail.svelte';
 	import DangerConfirmModal from '$lib/components/site/DangerConfirmModal.svelte';
@@ -21,7 +22,7 @@
 	let isRemoveModalOpen = $state(false);
 
 	const canPreview = $derived(previewKindFor(attachment.mimeType) !== null);
-	const filenameClasses = 'truncate text-left font-display text-chalk transition hover:text-go';
+	const filenameClasses = 'truncate text-left font-display text-ink transition hover:text-action';
 </script>
 
 <li class="flex items-center gap-3 px-4 py-2.5">
@@ -41,9 +42,9 @@
 				{attachment.filename}
 			</a>
 		{/if}
-		<p class="text-xs text-chalk/50">
+		<p class="text-xs text-ink-subtle">
 			{describeByteCount(attachment.byteCount)}
-			· <span class="text-chalk/80">{attachment.uploaderName}</span>
+			· <span class="text-ink-muted">{attachment.uploaderName}</span>
 			· {formatBritishDate(attachment.createdAt)}
 		</p>
 	</div>
@@ -51,8 +52,8 @@
 		<a
 			href={attachmentHref(projectId, taskId, attachment.id, 'download')}
 			download
-			class="rounded-full border border-hairline px-3 py-1 font-display text-xs text-chalk/60
-				transition hover:border-chalk/40 hover:text-chalk"
+			class="rounded border border-line px-3 py-1 font-display text-xs text-ink-subtle
+				transition hover:border-line-strong hover:text-ink"
 		>
 			Download
 		</a>
@@ -60,9 +61,9 @@
 			type="button"
 			onclick={() => (isRemoveModalOpen = true)}
 			aria-label={`Remove “${attachment.filename}”`}
-			class="px-1 text-chalk/40 transition hover:text-signal"
+			class="inline-flex items-center gap-1 px-1 text-ink-faint transition hover:text-negative"
 		>
-			✕
+			<LineIcon kind="close" class="h-4 w-4 shrink-0" />
 		</button>
 	</div>
 </li>

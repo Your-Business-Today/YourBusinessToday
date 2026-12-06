@@ -7,13 +7,13 @@
 </script>
 
 {#if versions.length > 1}
-	<nav aria-label="Versions of this quote" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-chalk-subtle print:hidden">
+	<nav aria-label="Versions of this quote" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-subtle print:hidden">
 		<span>Versions:</span>
 		{#each versions as entry (entry.version)}
 			{#if entry.version === shownVersion}
-				<span class="font-medium text-chalk">{entry.version}, {formatBritishDate(entry.filedAt)}</span>
+				<span class="font-medium text-ink">{entry.version}, {formatBritishDate(entry.filedAt)}</span>
 			{:else}
-				<a href={pathOf(entry.version)} class="underline hover:text-go">{entry.version}, {formatBritishDate(entry.filedAt)}</a>
+				<a href={pathOf(entry.version)} class="underline hover:text-action">{entry.version}, {formatBritishDate(entry.filedAt)}</a>
 			{/if}
 		{/each}
 	</nav>

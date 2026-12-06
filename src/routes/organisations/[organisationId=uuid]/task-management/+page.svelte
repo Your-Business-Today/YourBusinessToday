@@ -32,7 +32,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} title={tasksTitle}>
-	<p class="text-sm text-chalk-subtle">The team's open jobs across every product of {organisation.name}, with every question and document review waiting on someone. Put your name on a job from its Owner cell.</p>
+	<p class="text-sm text-ink-subtle">The team's open jobs across every product of {organisation.name}, with every question and document review waiting on someone. Put your name on a job from its Owner cell.</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

@@ -12,7 +12,7 @@
 			<option value={horizonOption}>{goalHorizonLabels[horizonOption]}</option>
 		{/each}
 	</select>
-	<span class="text-xs text-chalk/50">
+	<span class="text-xs text-ink-subtle">
 		Current goals are where the work is done and the completion counts; long term goals hold
 		what is not going to be done yet.
 	</span>

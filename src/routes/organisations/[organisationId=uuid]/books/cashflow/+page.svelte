@@ -19,7 +19,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} title={cashflowTitle}>
-	<p class="text-sm text-chalk-subtle">{standing}</p>
+	<p class="text-sm text-ink-subtle">{standing}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
@@ -34,7 +34,7 @@
 	</DashboardPanel>
 	{#each loanBudgets as budget (budget.id)}
 		<DashboardPanel title="Loan budget: {budget.title}" count={budget.lineCount}>
-			<p class="mb-3 text-sm text-chalk-subtle">{budget.standing}</p>
+			<p class="mb-3 text-sm text-ink-subtle">{budget.standing}</p>
 			<LoanBudgetLinesTable lines={budget.lines} label="Lines of {budget.title}" />
 		</DashboardPanel>
 	{/each}

@@ -7,7 +7,7 @@
 	}: { organisationId: string | null; organisationName: string } = $props();
 
 	const badgeClasses =
-		'inline-block max-w-full truncate rounded-full border border-hairline px-2.5 py-0.5 font-display text-xs text-chalk/60';
+		'inline-block max-w-full truncate rounded border border-line px-2.5 py-0.5 font-display text-xs text-ink-subtle';
 </script>
 
 {#if isPersonalProject(organisationId)}
@@ -18,7 +18,7 @@
 	<a
 		href={`/organisations/${organisationId}`}
 		title={`For ${organisationName}`}
-		class={`${badgeClasses} transition hover:border-go hover:text-go`}
+		class={`${badgeClasses} transition hover:border-action hover:text-action`}
 	>
 		{organisationName}
 	</a>

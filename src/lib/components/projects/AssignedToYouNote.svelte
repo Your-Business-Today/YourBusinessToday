@@ -7,5 +7,5 @@
 </script>
 
 {#if line !== ''}
-	<span class="font-display text-xs text-go">{line}</span>
+	<span class="font-display text-xs text-positive">{line}</span>
 {/if}

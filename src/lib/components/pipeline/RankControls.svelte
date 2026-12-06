@@ -18,7 +18,7 @@
 </script>
 
 <div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 pt-2">
-	<span class="font-display text-sm font-semibold text-chalk">Place {place} of {outOf}</span>
+	<span class="font-display text-sm font-semibold text-ink">Place {place} of {outOf}</span>
 	<form method="POST" action="?/rank" use:enhance={tracker.submit(stayOnFirm)} class="flex flex-wrap items-center gap-2">
 		<input type="hidden" name="companyNumber" value={companyNumber} />
 		<Button type="submit" look="secondary" name="place" value={String(lowestPlace)} disabled={isFirst || tracker.isSaving}>To the top</Button>

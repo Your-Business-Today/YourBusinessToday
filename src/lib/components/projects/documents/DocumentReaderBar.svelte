@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import { documentDownloadHref, writtenDownloadKinds } from './documentAddress';
 	import { documentsHrefOf } from '$lib/projectDocuments/documentOwner';
 	import { headerButtonClasses } from '$lib/components/workspace/workspaceStyles';
@@ -8,7 +9,7 @@
 </script>
 
 <div class="flex flex-wrap items-center justify-between gap-3 print:hidden">
-	<a href={documentsHrefOf(document.owner)} class="font-display text-xs text-chalk-muted transition hover:text-chalk">← Documents</a>
+	<a href={documentsHrefOf(document.owner)} class="inline-flex items-center gap-1 font-display text-xs text-ink-muted transition hover:text-ink"><LineIcon kind="arrowLeft" class="h-4 w-4 shrink-0" />Documents</a>
 	<div class="flex flex-wrap items-center gap-2">
 		{#if document.isWritten}
 			<button type="button" onclick={() => window.print()} class={headerButtonClasses}>Print or save as PDF</button>

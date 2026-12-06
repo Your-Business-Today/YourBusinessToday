@@ -27,7 +27,7 @@
 			<RecordsCell kind="status">{formatBritishDate(item.takenOn)}</RecordsCell>
 			<RecordsCell>
 				<Badge {...postingBadgeOf(item)} />
-				<span class="mt-1 block text-xs text-chalk-faint">{postingReasonOf(item)}</span>
+				<span class="mt-1 block text-xs text-ink-faint">{postingReasonOf(item)}</span>
 			</RecordsCell>
 			<RecordsCell isWideOnly>{item.addedByName}, {formatBritishDate(item.recordedAt)}</RecordsCell>
 		{/snippet}

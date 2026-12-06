@@ -12,11 +12,11 @@
 
 <li class="flex flex-wrap items-start justify-between gap-4 px-5 py-4">
 	<div class="flex max-w-2xl flex-col gap-1">
-		<a href={documentHref(document)} class="font-display text-chalk hover:text-go">{document.title}</a>
+		<a href={documentHref(document)} class="font-display text-ink hover:text-action">{document.title}</a>
 		{#if document.summary !== ''}
-			<p class="text-sm text-chalk-muted">{document.summary}</p>
+			<p class="text-sm text-ink-muted">{document.summary}</p>
 		{/if}
-		<p class="text-xs text-chalk-subtle">{documentKindWords(document)}</p>
+		<p class="text-xs text-ink-subtle">{documentKindWords(document)}</p>
 	</div>
 	<div class="flex items-center gap-2">
 		<a href={documentHref(document)} class={panelButtonClasses}>Read</a>

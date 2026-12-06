@@ -18,8 +18,8 @@
 <RecordsCell label="From">{email.from}</RecordsCell>
 <RecordsCell label="Subject">
 	<span class="flex flex-col gap-1">
-		<span class="text-chalk">{subject}</span>
-		<span class="line-clamp-2 text-sm text-chalk-muted">{email.summary}</span>
+		<span class="text-ink">{subject}</span>
+		<span class="line-clamp-2 text-sm text-ink-muted">{email.summary}</span>
 	</span>
 </RecordsCell>
 <RecordsCell kind="actions">

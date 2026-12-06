@@ -5,9 +5,9 @@
 <ol class="flex flex-col gap-5">
 	{#each firstTermsSections as section, index (section.heading)}
 		<li class="flex flex-col gap-2">
-			<h2 class="font-display text-lg text-chalk">{index + 1}. {section.heading}</h2>
+			<h2 class="font-display text-lg text-ink">{index + 1}. {section.heading}</h2>
 			{#each section.paragraphs as paragraph (paragraph)}
-				<p class="text-chalk/70">{paragraph}</p>
+				<p class="text-ink-muted">{paragraph}</p>
 			{/each}
 		</li>
 	{/each}

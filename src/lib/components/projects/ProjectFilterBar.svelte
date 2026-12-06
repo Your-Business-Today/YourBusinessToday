@@ -17,13 +17,13 @@
 
 <div class={paneToolbarClasses}>
 	<FinishedProjectsToggle bind:isShowingFinished {finishedCount} />
-	<span class="shrink-0 font-display text-xs text-chalk/50">{countLabel}</span>
+	<span class="shrink-0 font-display text-xs text-ink-subtle">{countLabel}</span>
 	<input
 		bind:value={searchText}
 		type="search"
 		placeholder="Search projects"
 		aria-label="Search projects by name"
-		class="w-full min-w-0 rounded-lg border border-hairline bg-carriage px-3 py-1.5 text-sm text-chalk
-			outline-none focus:border-go md:w-64"
+		class="w-full min-w-0 rounded-md border border-line bg-surface px-3 py-1.5 text-sm text-ink
+			outline-none  md:w-64"
 	/>
 </div>

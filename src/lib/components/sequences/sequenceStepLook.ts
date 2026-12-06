@@ -1,14 +1,14 @@
 import { isTaskDone, taskStatuses, type TaskStatus } from '$lib/data/taskStatus';
 
-export type StepLook = { nodeClasses: string; caption: string; mark: string };
+export type StepLook = { nodeClasses: string; caption: string; isTicked: boolean; mark: string };
 
 type LookedAtStep = { status: TaskStatus; isThisTask: boolean; isWaitedFor: boolean; stepNumber: number };
 
-const doneClasses = 'border-go bg-go/20 text-go';
-const thisTaskClasses = 'border-chalk bg-carriage text-chalk ring-4 ring-chalk/15';
-const waitedForClasses = 'border-signal bg-signal/20 text-signal ring-4 ring-signal/20 animate-pulse';
-const inProgressClasses = 'border-caution bg-caution/15 text-caution';
-const laterClasses = 'border-dashed border-chalk/30 text-chalk/40';
+const doneClasses = 'border-positive bg-positive-ground text-positive';
+const thisTaskClasses = 'border-ink bg-surface text-ink ring-4 ring-line';
+const waitedForClasses = 'border-negative bg-negative-ground text-negative ring-4 ring-negative animate-pulse';
+const inProgressClasses = 'border-caution bg-caution-ground text-caution';
+const laterClasses = 'border-dashed border-line text-ink-faint';
 
 const captions: Record<TaskStatus, string> = {
 	backlog: 'next',
@@ -19,9 +19,10 @@ const captions: Record<TaskStatus, string> = {
 
 /** How one step of a sequence is drawn: ticked when done, ringed when it is this task, pulsing when it holds this task up. */
 export function stepLook(step: LookedAtStep): StepLook {
-	const mark = isTaskDone(step.status) ? '✓' : `${step.stepNumber}`;
+	const isTicked = isTaskDone(step.status);
+	const mark = `${step.stepNumber}`;
 	const caption = step.isThisTask ? 'this task' : captions[step.status];
-	return { nodeClasses: nodeClassesFor(step), caption, mark };
+	return { nodeClasses: nodeClassesFor(step), caption, isTicked, mark };
 }
 
 function nodeClassesFor(step: LookedAtStep): string {

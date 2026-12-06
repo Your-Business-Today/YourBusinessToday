@@ -12,13 +12,13 @@
 </script>
 
 <li class="flex min-w-0 flex-col gap-1 text-sm">
-	<span class="break-words text-chalk-muted">{askedFor} <span class="text-xs text-chalk-subtle">· {readAt}</span></span>
+	<span class="break-words text-ink-muted">{askedFor} <span class="text-xs text-ink-subtle">· {readAt}</span></span>
 	{#if shortfall !== null}
-		<span class="break-words text-xs text-chalk-subtle">{shortfall}</span>
+		<span class="break-words text-xs text-ink-subtle">{shortfall}</span>
 	{:else}
 		<span class="flex flex-wrap gap-x-3 gap-y-1">
 			{#each reading.pagesGiven as page (`${page.pageId}/${page.revisionId}`)}
-				<a href={pageGivenHref(addresses, page)} class="break-words text-go underline underline-offset-2">{pageGivenPhrase(page)}</a>
+				<a href={pageGivenHref(addresses, page)} class="break-words text-positive underline underline-offset-2">{pageGivenPhrase(page)}</a>
 			{/each}
 		</span>
 	{/if}

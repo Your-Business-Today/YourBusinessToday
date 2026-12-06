@@ -13,18 +13,18 @@
 </script>
 
 {#if answer === null}
-	<p class="text-xs text-chalk-subtle">No answer recorded. The person’s Claude never reported one.</p>
+	<p class="text-xs text-ink-subtle">No answer recorded. The person’s Claude never reported one.</p>
 {:else}
-	<div class="flex min-w-0 flex-col gap-1 border-l-2 border-hairline pl-3">
-		<p class="break-words text-xs text-chalk-subtle">
+	<div class="flex min-w-0 flex-col gap-1 border-l-2 border-line pl-3">
+		<p class="break-words text-xs text-ink-subtle">
 			Answer reported by {answer.answeredByEmail}’s Claude · {whenOnUkClock(answer.answeredAt)}
 		</p>
-		<p class="whitespace-pre-line break-words text-sm text-chalk">{answer.answer}</p>
+		<p class="whitespace-pre-line break-words text-sm text-ink">{answer.answer}</p>
 		{#if hasCited}
-			<p class="break-words text-xs text-chalk-subtle">Cited: {cited.join(listSeparator)}</p>
+			<p class="break-words text-xs text-ink-subtle">Cited: {cited.join(listSeparator)}</p>
 		{/if}
 		{#if hasNeverGiven}
-			<p class="break-words text-xs text-signal">Cited, but no reading for this question gave it back: {neverGiven.join(listSeparator)}</p>
+			<p class="break-words text-xs text-negative">Cited, but no reading for this question gave it back: {neverGiven.join(listSeparator)}</p>
 		{/if}
 	</div>
 {/if}

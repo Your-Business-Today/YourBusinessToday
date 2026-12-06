@@ -13,7 +13,7 @@
 <section class="flex flex-col gap-4">
 	<div class="flex flex-col gap-1">
 		<h2 class="font-display text-xl">Continuity copy</h2>
-		<p class="text-sm text-chalk/50">
+		<p class="text-sm text-ink-subtle">
 			Schedule 4 section 5.2: the client's portal writes a copy of their system to storage they own every month.
 			Record the day their storage was connected, and the day they confirmed they opened a copy.
 		</p>

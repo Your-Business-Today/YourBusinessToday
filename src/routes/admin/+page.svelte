@@ -17,28 +17,28 @@
 			<div class="flex items-baseline gap-4">
 				<a
 					href="/admin/stripe-payments"
-					class="font-display text-xs text-chalk/50 underline transition hover:text-chalk"
+					class="font-display text-xs text-ink-subtle underline transition hover:text-ink"
 				>
 					Stripe payments to check ({data.stripePaymentsToCheck})
 				</a>
 				<a
 					href="/admin/documents"
-					class="font-display text-xs text-chalk/50 underline transition hover:text-chalk"
+					class="font-display text-xs text-ink-subtle underline transition hover:text-ink"
 				>
 					Client documents
 				</a>
 			</div>
 		</div>
-		<p class="text-chalk/70">
+		<p class="text-ink-muted">
 			The models that build each task, every account, its credit balance, the controls to adjust
 			credits, restrict access, or delete an account, and every purchase made through Stripe.
 		</p>
 	</div>
 	{#if form?.message}
-		<p class="rounded-2xl border border-go/50 bg-go/10 px-5 py-4 text-go">{form.message}</p>
+		<p class="rounded-md border border-positive bg-positive-ground px-5 py-4 text-positive">{form.message}</p>
 	{/if}
 	<BuildModelsPanel settings={data.buildModels} />
-	<ul class="flex flex-col divide-y divide-hairline rounded-2xl border border-hairline">
+	<ul class="flex flex-col divide-y divide-line rounded-md border border-line">
 		{#each data.users as user (user.email)}
 			<AdminUserRow {user} />
 		{/each}

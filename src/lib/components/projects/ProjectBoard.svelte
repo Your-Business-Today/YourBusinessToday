@@ -40,7 +40,7 @@
 		countLabel={listView.countLabel}
 	/>
 	{#if listView.matchCount === 0}
-		<p class="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-chalk/60">
+		<p class="rounded-md border border-dashed border-line p-8 text-center text-sm text-ink-subtle">
 			No projects match — adjust the filters or create one.
 		</p>
 	{:else}

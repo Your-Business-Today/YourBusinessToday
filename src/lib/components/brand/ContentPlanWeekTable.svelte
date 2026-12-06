@@ -41,7 +41,7 @@
 				<RecordsCell>{blank}</RecordsCell>
 				<RecordsCell>{blank}</RecordsCell>
 				{#if row.dueFor === null}
-					<RecordsCell><span class="text-chalk-subtle">{nothingPlanned}</span></RecordsCell>
+					<RecordsCell><span class="text-ink-subtle">{nothingPlanned}</span></RecordsCell>
 				{:else}
 					<RecordsCell><Badge label={postDue} tone="warning" hasDot /> {row.dueFor}</RecordsCell>
 				{/if}

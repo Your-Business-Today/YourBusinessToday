@@ -34,7 +34,7 @@
 	}
 </script>
 
-<div class="overflow-x-auto rounded-xl border border-hairline bg-night">
+<div class="overflow-x-auto rounded-md border border-line bg-page">
 	<svg
 		viewBox={`0 0 ${layout.width} ${layout.height}`}
 		class="block h-auto w-full min-w-[40rem]"

@@ -29,12 +29,12 @@
 		{/if}
 	</div>
 	{#if notificationGroups.length === 0}
-		<p class="rounded-2xl border border-dashed border-hairline p-8 text-center text-chalk/60">
+		<p class="rounded-md border border-dashed border-line p-8 text-center text-ink-subtle">
 			Nothing yet — you'll be told when someone posts on a task or goal whose conversation you are in or in a
 			chat room of your organisation, and when a task you asked for is done.
 		</p>
 	{:else}
-		<ul class="flex flex-col divide-y divide-hairline rounded-2xl border border-hairline">
+		<ul class="flex flex-col divide-y divide-line rounded-md border border-line">
 			{#each notificationGroups as group (group.id)}
 				<NotificationRow {group} authorName={nameOrNobody(group.messageAuthorId)} />
 			{/each}

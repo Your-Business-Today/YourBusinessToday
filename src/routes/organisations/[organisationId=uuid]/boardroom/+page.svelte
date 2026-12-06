@@ -16,7 +16,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[organisationCrumbOf(organisation)]} title="Boardroom">
-	<p class="text-sm text-chalk-muted">
+	<p class="text-sm text-ink-muted">
 		The board meetings of {organisation.name}. Each director's own Claude speaks for them in the room.
 	</p>
 </WorkspaceHeader>

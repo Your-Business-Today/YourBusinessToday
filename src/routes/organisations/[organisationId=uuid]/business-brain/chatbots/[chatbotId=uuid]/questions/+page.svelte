@@ -29,7 +29,7 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={businessBrainPageCrumbs(organisation)} title={`Questions asked of ${chatbot.name}`}>
-	<p class="text-sm text-chalk-muted">
+	<p class="text-sm text-ink-muted">
 		Every question asked through this chatbot, newest first: who asked, what was read for it and the answer their Claude reported.
 		Only managers see this record. Nothing on it is ever changed; a manager can delete a question, and each deletion is recorded.
 	</p>
@@ -48,7 +48,7 @@
 			<p class={panelEmptyClasses}>{noQuestionMessage}</p>
 		{:else}
 			{#if isCut}
-				<p class="border-b border-hairline px-6 py-3 text-sm text-chalk-muted">{questionsListedSentence(questions.length, trail.questionCount)}</p>
+				<p class="border-b border-line px-6 py-3 text-sm text-ink-muted">{questionsListedSentence(questions.length, trail.questionCount)}</p>
 			{/if}
 			<ul class={panelListClasses}>
 				{#each questions as question (question.questionId)}

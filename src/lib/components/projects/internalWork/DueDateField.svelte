@@ -29,10 +29,10 @@
 		onclick={openDatePicker}
 		aria-label={label}
 		title={isLate ? 'Past its due date' : undefined}
-		class={['peer', inPlaceFieldClasses, dateFieldClasses, isEmpty && emptyDateFieldClasses, isLate && 'font-medium text-signal']}
+		class={['peer', inPlaceFieldClasses, dateFieldClasses, isEmpty && emptyDateFieldClasses, isLate && 'font-medium text-negative']}
 	/>
 	{#if isEmpty}
-		<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1.5 flex items-center text-sm text-chalk-subtle/60 peer-hover:text-chalk-subtle peer-focus:hidden">
+		<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1.5 flex items-center text-sm text-chalk-subtle/60 peer-hover:text-ink-subtle peer-focus:hidden">
 			Add date
 		</span>
 	{/if}

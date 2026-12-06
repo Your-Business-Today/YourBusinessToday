@@ -9,7 +9,7 @@
 
 {#if isChoosable}
 	<div role="group" aria-label="Filter by company" class="flex flex-wrap items-center gap-2">
-		<span class="text-xs text-chalk-subtle">Company</span>
+		<span class="text-xs text-ink-subtle">Company</span>
 		{#each filter.companies as company (company.id)}
 			{@const isChosen = company.id === filter.chosenId}
 			<a

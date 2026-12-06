@@ -15,11 +15,11 @@
 
 <DashboardPanel title="In this conversation" count={participants.length}>
 	<div class="flex flex-col gap-3 px-4 py-3">
-		<p class="text-xs text-chalk/60">
+		<p class="text-xs text-ink-subtle">
 			Everyone here is told of each message. Posting, being assigned or raising it joins you.
 		</p>
 		{#if participants.length === 0}
-			<p class="text-sm text-chalk/60">
+			<p class="text-sm text-ink-subtle">
 				Nobody yet — add someone on the project and they will be told what is said here.
 			</p>
 		{:else}

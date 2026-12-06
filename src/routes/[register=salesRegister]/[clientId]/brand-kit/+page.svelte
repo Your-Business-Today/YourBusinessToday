@@ -15,7 +15,7 @@
 </svelte:head>
 
 <LeadWorkspaceHeader company={client} shownTab={leadTabKeys.brand}>
-	<p class="text-sm text-chalk-muted">{client.name}’s brand as it holds everywhere: colours, type, voice and who it speaks to.</p>
+	<p class="text-sm text-ink-muted">{client.name}’s brand as it holds everywhere: colours, type, voice and who it speaks to.</p>
 </LeadWorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

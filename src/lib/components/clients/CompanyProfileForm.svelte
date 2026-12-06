@@ -31,10 +31,10 @@
 	<CompanyNarrativeFields {profile} openingAnglesRows={3} />
 	<div class="flex flex-wrap items-center justify-between gap-3">
 		{#if profile.sourceUrl === ''}
-			<p class="text-xs text-chalk/40">Nothing researched yet.</p>
+			<p class="text-xs text-ink-faint">Nothing researched yet.</p>
 		{:else}
-			<p class="text-xs text-chalk/40">
-				Drawn from <a href={profile.sourceUrl} class="hover:text-signal">{profile.sourceUrl}</a>
+			<p class="text-xs text-ink-faint">
+				Drawn from <a href={profile.sourceUrl} class="hover:text-negative">{profile.sourceUrl}</a>
 			</p>
 		{/if}
 		<SubmitButton>Save profile</SubmitButton>

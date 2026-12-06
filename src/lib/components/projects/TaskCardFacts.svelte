@@ -23,12 +23,12 @@
 	const hasAssignees = $derived(assignees.length > 0);
 </script>
 
-<dl class="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 border-t border-hairline/70 pt-3">
+<dl class="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 border-t border-line pt-3">
 	<TaskCardFact label="Assigned to">
 		{#if hasAssignees}
 			<div class="flex flex-wrap gap-1.5"><AssigneePills {assignees} /></div>
 		{:else}
-			<span class="font-display text-xs text-chalk/35">Nobody yet</span>
+			<span class="font-display text-xs text-ink-faint">Nobody yet</span>
 		{/if}
 	</TaskCardFact>
 	{#if standing !== null}

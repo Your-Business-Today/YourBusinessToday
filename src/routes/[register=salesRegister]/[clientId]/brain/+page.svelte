@@ -15,7 +15,7 @@
 </svelte:head>
 
 <LeadWorkspaceHeader company={client} shownTab={leadTabKeys.brain}>
-	<p class="text-sm text-chalk-subtle">What {client.name} knows, filed by its Claude through the connector, with the files it was written from.</p>
+	<p class="text-sm text-ink-subtle">What {client.name} knows, filed by its Claude through the connector, with the files it was written from.</p>
 </LeadWorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

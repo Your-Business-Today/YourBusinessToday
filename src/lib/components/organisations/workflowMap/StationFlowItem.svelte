@@ -11,14 +11,14 @@
 </script>
 
 <li class="flex flex-col gap-0.5">
-	<span class="text-chalk">{item}</span>
+	<span class="text-ink">{item}</span>
 	{#if isNotWord}
-		<span class="text-xs text-signal">{notWordMark}</span>
+		<span class="text-xs text-negative">{notWordMark}</span>
 	{/if}
 	{#if note !== null}
-		<span class="text-sm text-chalk-faint">{note}</span>
+		<span class="text-sm text-ink-faint">{note}</span>
 	{/if}
 	{#if goesWrong !== null}
-		<span class="text-sm text-chalk-faint"><b class="font-semibold text-signal">{goesWrongLead}</b> {goesWrong}</span>
+		<span class="text-sm text-ink-faint"><b class="font-semibold text-negative">{goesWrongLead}</b> {goesWrong}</span>
 	{/if}
 </li>

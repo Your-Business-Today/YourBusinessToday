@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import ContractPackForm from '$lib/components/admin/contractPacks/ContractPackForm.svelte';
 	import ContractPackSummary from '$lib/components/admin/contractPacks/ContractPackSummary.svelte';
 	import PackCountersignPanel from '$lib/components/admin/contractPacks/PackCountersignPanel.svelte';
@@ -19,9 +20,9 @@
 
 <div class="mx-auto flex max-w-3xl flex-col gap-8 px-6 py-16">
 	<div class="flex flex-col gap-2">
-		<a href="/admin/documents" class="font-display text-xs text-chalk/50 transition hover:text-chalk">← Client documents</a>
+		<a href="/admin/documents" class="inline-flex items-center gap-1 font-display text-xs text-ink-subtle transition hover:text-ink"><LineIcon kind="arrowLeft" class="h-4 w-4 shrink-0" />Client documents</a>
 		<PageTitle>Client contract packs</PageTitle>
-		<p class="text-chalk/70">
+		<p class="text-ink-muted">
 			Prepare a client's pack: each contract document filled with their organisation's details and their latest
 			quote, with the optional clauses chosen for them, kept as drafts on their organisation.
 		</p>
@@ -37,7 +38,7 @@
 		{#if sending !== null}
 			<PackSendingPanel organisationId={picked.id} {sending} errorMessage={form?.sendMessage ?? null} />
 		{/if}
-		<h2 class="font-display text-lg text-chalk">Prepare a new pack for {picked.name}</h2>
+		<h2 class="font-display text-lg text-ink">Prepare a new pack for {picked.name}</h2>
 		<ContractPackForm
 			organisationId={picked.id}
 			{documents}

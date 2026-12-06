@@ -33,14 +33,14 @@
 
 <WorkspaceHeader crumbs={brandCrumbsFor(organisation)} title={piece.title}>
 	{#snippet badge()}<ContentStageBadge stage={piece.stage} />{/snippet}
-	<p class="text-sm text-chalk-muted">For {piece.medium}.</p>
+	<p class="text-sm text-ink-muted">For {piece.medium}.</p>
 	{#if piece.scheduledFor !== null}
-		<p class="text-sm text-chalk-muted">Goes out {formatBritishDateTime(piece.scheduledFor)}.</p>
+		<p class="text-sm text-ink-muted">Goes out {formatBritishDateTime(piece.scheduledFor)}.</p>
 	{:else if piece.plannedFor !== null}
-		<p class="text-sm text-chalk-muted">Planned for {formatUkDateTime(piece.plannedFor)}.</p>
+		<p class="text-sm text-ink-muted">Planned for {formatUkDateTime(piece.plannedFor)}.</p>
 	{/if}
 	{#if piece.publishedUrl !== ''}
-		<a href={piece.publishedUrl} rel="noopener noreferrer" target="_blank" class="text-sm text-go hover:underline">Where it went out</a>
+		<a href={piece.publishedUrl} rel="noopener noreferrer" target="_blank" class="text-sm text-positive hover:underline">Where it went out</a>
 	{/if}
 </WorkspaceHeader>
 
@@ -51,7 +51,7 @@
 				<ContentPieceText {piece} />
 			</DashboardPanel>
 			<DashboardPanel title={channelsPanelTitle} count={channels.length}>
-				<p class="px-6 pt-4 text-sm text-chalk-muted">{channelsExplained}</p>
+				<p class="px-6 pt-4 text-sm text-ink-muted">{channelsExplained}</p>
 				<ContentPostChannelTable organisationId={organisation.id} {channels} />
 			</DashboardPanel>
 			{#if hasFilm}
@@ -68,7 +68,7 @@
 		</div>
 		<aside class="flex min-w-0 flex-col gap-6">
 			<DashboardPanel title={picturePanelTitle} count={pictures.chosenCount} isPadded>
-				<p class="mb-4 text-sm text-chalk-muted">{pictureExplained}</p>
+				<p class="mb-4 text-sm text-ink-muted">{pictureExplained}</p>
 				<ContentPostPictures {pictures} />
 			</DashboardPanel>
 			<ContentReviewPanel stage={piece.stage} isAwaitingApproval={piece.isAwaitingApproval} {answer} />

@@ -20,7 +20,7 @@
 <RecordsTable label="Every view" {columns} {rows} keyOf={(row) => row.route} {hrefOf} isCardsOnPhone emptyMessage={journeySiteMapMessages.noViews}>
 	{#snippet cells(row)}
 		<RecordsCell>{row.name}</RecordsCell>
-		<RecordsCell label="Route"><code class="font-mono text-xs text-chalk-muted">{row.route}</code></RecordsCell>
+		<RecordsCell label="Route"><code class="font-mono text-xs text-ink-muted">{row.route}</code></RecordsCell>
 		<RecordsCell label="Journeys"><ViewJourneyMarks journeys={row.journeys} /></RecordsCell>
 		<RecordsCell label="Reached from"><ViewReachedFrom {row} /></RecordsCell>
 	{/snippet}

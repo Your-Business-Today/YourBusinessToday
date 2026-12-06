@@ -19,7 +19,7 @@
 		columnCount
 	}: { taskId: string; todos: Todo[]; people: ProjectPerson[]; columnCount: number } = $props();
 
-	const subItemRowClasses = `${rowClasses} bg-night/30`;
+	const subItemRowClasses = `${rowClasses} bg-page`;
 </script>
 
 {#each todos as todo (todo.id)}

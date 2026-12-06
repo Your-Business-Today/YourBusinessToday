@@ -11,21 +11,21 @@
 
 <div class="flex flex-col gap-3">
 	{#if notes.length === 0}
-		<p class="text-xs text-chalk/40">Nothing noted yet.</p>
+		<p class="text-xs text-ink-faint">Nothing noted yet.</p>
 	{/if}
 	{#each notes as note (note.id)}
-		<article class="rounded-xl border border-hairline px-4 py-3">
-			<p class="flex flex-wrap gap-x-2 text-xs text-chalk/40">
+		<article class="rounded-md border border-line px-4 py-3">
+			<p class="flex flex-wrap gap-x-2 text-xs text-ink-faint">
 				<span>{formatBritishDate(note.createdAt)}</span>
 				<span>{note.authorName}</span>
 				{#if note.kind === personNoteKinds.approach}
-					<span class="text-go">Drafted approach</span>
+					<span class="text-positive">Drafted approach</span>
 				{/if}
 				{#if note.kind === personNoteKinds.research}
-					<span class="text-go">Found on the web</span>
+					<span class="text-positive">Found on the web</span>
 				{/if}
 			</p>
-			<ProseText text={note.body} class="mt-1 text-sm text-chalk/80" />
+			<ProseText text={note.body} class="mt-1 text-sm text-ink-muted" />
 		</article>
 	{/each}
 	<form method="POST" action="?/addNote" class="flex flex-col gap-2">

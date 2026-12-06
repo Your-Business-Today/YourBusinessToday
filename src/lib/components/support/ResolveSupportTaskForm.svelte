@@ -7,9 +7,9 @@
 	const tracker = new FormTracker();
 </script>
 
-<section class="flex flex-col gap-3 rounded-xl border border-signal/40 bg-signal/5 p-4">
-	<h2 class="font-display text-sm tracking-widest text-signal uppercase">Resolve</h2>
-	<p class="text-sm text-chalk/70">
+<section class="flex flex-col gap-3 rounded-md border border-negative bg-negative-ground p-4">
+	<h2 class="font-display text-sm text-negative">Resolve</h2>
+	<p class="text-sm text-ink-muted">
 		The resolution is the answer the person who raised this reads, word for word. It is posted
 		into the conversation and closes the task.
 	</p>
@@ -20,14 +20,14 @@
 			required
 			rows="3"
 			placeholder="What was done, or why not, and what they can do next"
-			class="rounded-xl border border-hairline bg-night px-4 py-2.5 text-chalk outline-none
-				focus:border-go"
+			class="rounded-md border border-line bg-surface px-4 py-2.5 text-ink outline-none
+				"
 		></textarea>
 		<SubmitButton
 			isSaving={tracker.isSaving}
 			savingLabel="Resolving…"
-			class="self-end rounded-full bg-signal px-6 py-2.5 font-display text-sm font-medium
-				text-night transition hover:brightness-110"
+			class="self-end rounded border border-line-strong bg-surface px-6 py-2.5 font-display text-sm font-medium
+				text-negative transition hover:bg-raised"
 		>
 			Resolve task
 		</SubmitButton>

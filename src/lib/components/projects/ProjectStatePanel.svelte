@@ -28,24 +28,24 @@
 
 <DashboardPanel title="How it stands">
 	{#snippet actions()}
-		<span class="text-xs text-chalk/50">{week}</span>
+		<span class="text-xs text-ink-subtle">{week}</span>
 		<span
 			title={projectVerdictMeanings[verdict]}
-			class={`rounded-full border px-2.5 py-0.5 font-display text-xs font-semibold ${projectVerdictTones[verdict]}`}
+			class={`rounded border px-2.5 py-0.5 font-display text-xs font-semibold ${projectVerdictTones[verdict]}`}
 		>
 			{projectVerdictLabels[verdict]}
 		</span>
 	{/snippet}
 	<div class="flex flex-col gap-3 px-6 py-4 text-sm">
 		{#if openBugs.length > 0}
-			<p class="text-signal">{countOf(openBugs.length, 'open bug')}, the oldest open for {waitedFor(oldestBugDays)}</p>
+			<p class="text-negative">{countOf(openBugs.length, 'open bug')}, the oldest open for {waitedFor(oldestBugDays)}</p>
 		{/if}
 		{#each blockingLines as line (line)}<p class="text-caution">{line}</p>{/each}
 		{#if nextStep !== null}
 			<p class="flex min-w-0 gap-2 text-xs">
-				<span class="shrink-0 text-chalk/50">Next</span>
+				<span class="shrink-0 text-ink-subtle">Next</span>
 				<a
-					class="min-w-0 truncate text-chalk/80 transition hover:text-go"
+					class="min-w-0 truncate text-ink-muted transition hover:text-action"
 					title={nextStep.title}
 					href={`/projects/${nextStep.projectId}/tasks/${nextStep.taskId}`}>{nextStep.title}</a
 				>

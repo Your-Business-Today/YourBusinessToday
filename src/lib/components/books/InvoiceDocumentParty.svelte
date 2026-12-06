@@ -6,13 +6,13 @@
 </script>
 
 <section class="flex flex-col gap-2">
-	<h3 class="font-display text-xs tracking-wide text-chalk-faint uppercase">{heading}</h3>
-	<p class="font-display text-lg font-semibold text-chalk">{party.name}</p>
+	<h3 class="font-display text-xs text-ink-faint">{heading}</h3>
+	<p class="font-display text-lg font-semibold text-ink">{party.name}</p>
 	{#if party.address !== ''}
-		<p class="text-sm whitespace-pre-line text-chalk-muted">{party.address}</p>
+		<p class="text-sm whitespace-pre-line text-ink-muted">{party.address}</p>
 	{/if}
 	{#if party.email !== ''}
-		<p class="text-sm text-chalk-muted">{party.email}</p>
+		<p class="text-sm text-ink-muted">{party.email}</p>
 	{/if}
 	<InvoiceDocumentFacts facts={party.facts} />
 </section>

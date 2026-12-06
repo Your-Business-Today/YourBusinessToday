@@ -31,7 +31,7 @@
 	{#snippet toolbar()}
 		<dl class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
 			{#each facts as fact (fact.label)}
-				<div class="flex gap-1.5"><dt class="text-chalk-subtle">{fact.label}</dt><dd class="text-chalk">{fact.value}</dd></div>
+				<div class="flex gap-1.5"><dt class="text-ink-subtle">{fact.label}</dt><dd class="text-ink">{fact.value}</dd></div>
 			{/each}
 		</dl>
 	{/snippet}

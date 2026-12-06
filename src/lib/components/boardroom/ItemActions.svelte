@@ -13,8 +13,8 @@
 </script>
 
 {#if entries.length > 0 || actions.canRecord}
-	<section class="flex flex-col gap-2 border-l-2 border-hairline-strong pl-3" aria-label="The actions">
-		<p class="text-sm font-medium text-chalk">Actions, confirmed with the decision</p>
+	<section class="flex flex-col gap-2 border-l-2 border-line-strong pl-3" aria-label="The actions">
+		<p class="text-sm font-medium text-ink">Actions, confirmed with the decision</p>
 		{#if entries.length > 0}
 			<ul class="flex flex-col gap-2">
 				{#each entries as action (action.id)}
@@ -28,7 +28,7 @@
 			</form>
 		{/if}
 		{#if raising.errorMessage !== null}
-			<p class="text-sm font-medium text-signal">{raising.errorMessage}</p>
+			<p class="text-sm font-medium text-negative">{raising.errorMessage}</p>
 		{/if}
 		{#if actions.canRecord}
 			<BoardActionForm {itemNumber} />

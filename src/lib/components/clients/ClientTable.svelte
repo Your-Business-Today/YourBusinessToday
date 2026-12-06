@@ -19,7 +19,7 @@
 	} = $props();
 </script>
 
-<ul class="divide-y divide-hairline rounded-2xl border border-hairline">
+<ul class="divide-y divide-line rounded-md border border-line">
 	{#each clients as client (client.id)}
 		<ClientRow
 			{client}

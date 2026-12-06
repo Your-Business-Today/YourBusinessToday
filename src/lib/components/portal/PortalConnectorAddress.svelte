@@ -7,7 +7,7 @@
 
 <DashboardPanel title="Connector address">
 	<div class="flex min-w-0 items-center gap-3 px-4 py-4">
-		<code class="min-w-0 flex-1 truncate font-mono text-sm text-chalk">{address}</code>
+		<code class="min-w-0 flex-1 truncate font-mono text-sm text-ink">{address}</code>
 		<CopyTextButton text={address} label="Copy" />
 	</div>
 </DashboardPanel>

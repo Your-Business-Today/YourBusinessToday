@@ -4,9 +4,9 @@
 
 	let { start, end }: { start: string; end: string } = $props();
 
-	const wordClasses = 'text-xs text-chalk-subtle';
+	const wordClasses = 'text-xs text-ink-subtle';
 	const dayClasses =
-		'h-11 min-w-0 flex-1 rounded border border-hairline-strong bg-carriage-raised px-3 text-sm text-chalk outline-none focus:border-go md:h-8 md:flex-none';
+		'h-11 min-w-0 flex-1 rounded border border-line-strong bg-raised px-3 text-sm text-ink outline-none  md:h-8 md:flex-none';
 </script>
 
 <form method="GET" class="flex w-full items-center gap-2 md:w-auto">

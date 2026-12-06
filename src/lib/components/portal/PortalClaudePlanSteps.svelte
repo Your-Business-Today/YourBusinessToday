@@ -11,5 +11,5 @@
 			<PortalClaudePlanRow {planSteps} />
 		{/each}
 	</ul>
-	<p class="border-t border-hairline px-4 py-3 text-sm text-chalk/60">{desktopNote}</p>
+	<p class="border-t border-line px-4 py-3 text-sm text-ink-subtle">{desktopNote}</p>
 </DashboardPanel>

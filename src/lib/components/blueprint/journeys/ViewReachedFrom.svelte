@@ -16,7 +16,7 @@
 		<span>{reachedFrom.join(', ')}</span>
 	{/if}
 	{#if !isReachedAtAll}
-		<span class="text-chalk-subtle">{journeySiteMapMessages.nothingLinksHere}</span>
+		<span class="text-ink-subtle">{journeySiteMapMessages.nothingLinksHere}</span>
 	{/if}
 	{#each unreachedSteps as step, index (index)}
 		<span class="text-xs text-caution">{unreachedStepWords(step)}</span>

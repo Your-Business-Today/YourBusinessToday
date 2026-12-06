@@ -39,7 +39,7 @@
 	<FormField label="Notes printed on each invoice" class="md:col-span-2">
 		<textarea bind:value={draft.notes} rows="2"></textarea>
 	</FormField>
-	<label class="flex items-center gap-2 text-sm text-chalk md:col-span-2">
+	<label class="flex items-center gap-2 text-sm text-ink md:col-span-2">
 		<input type="checkbox" bind:checked={draft.sendsByItself} />
 		Sends by itself: each invoice is issued and emailed on its day. Left unticked, each waits as a draft.
 	</label>

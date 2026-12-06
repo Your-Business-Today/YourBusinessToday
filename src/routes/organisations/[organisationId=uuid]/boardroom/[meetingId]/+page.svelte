@@ -33,7 +33,7 @@
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
-	<p class="text-xs text-chalk-subtle" aria-live="polite">{followingWords}</p>
+	<p class="text-xs text-ink-subtle" aria-live="polite">{followingWords}</p>
 	<div class={dashboardGridClasses}>
 		<div class="flex min-w-0 flex-col gap-4">
 			{#if minutes.isClosed}

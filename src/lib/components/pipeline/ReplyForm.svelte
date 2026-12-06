@@ -11,7 +11,7 @@
 </script>
 
 <form method="POST" action="?/recordReply" use:enhance={tracker.submit()} class="flex flex-col gap-3 p-6">
-	<h3 class="font-display text-xs font-semibold tracking-widest text-chalk-subtle uppercase">They replied</h3>
+	<h3 class="font-display text-xs font-semibold text-ink-subtle">They replied</h3>
 	<input type="hidden" name="companyNumber" value={companyNumber} />
 	<FormField label="From">
 		<input type="email" name="fromEmail" value={toEmail} required />

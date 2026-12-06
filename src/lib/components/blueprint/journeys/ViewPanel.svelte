@@ -36,18 +36,18 @@
 		<RaiseChangeButton subject={{ kind: changeSubjectKinds.screen, name: view.route }} {goals} />
 	{/snippet}
 	<div class="grid gap-4 px-4 py-4 text-sm md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-		<div class="self-start overflow-hidden rounded-lg border border-hairline bg-night/60">
+		<div class="self-start overflow-hidden rounded-md border border-line bg-page">
 			{#if screen === undefined}
-				<p class="p-4 text-xs text-chalk-subtle">{journeySiteMapMessages.noWireframe}</p>
+				<p class="p-4 text-xs text-ink-subtle">{journeySiteMapMessages.noWireframe}</p>
 			{:else}
 				<Wireframe layout={screen.layout} />
 			{/if}
 		</div>
 		<div class="flex min-w-0 flex-col gap-3">
-			<code class="font-mono text-xs text-chalk/70">{view.route}</code>
-			<p class="text-chalk/80">{view.purpose}</p>
+			<code class="font-mono text-xs text-ink-muted">{view.route}</code>
+			<p class="text-ink-muted">{view.purpose}</p>
 			{#if view.shows !== null}
-				<p class="text-chalk/70">Shows <span class="text-chalk">{view.shows}</span>.</p>
+				<p class="text-ink-muted">Shows <span class="text-ink">{view.shows}</span>.</p>
 			{/if}
 			<ViewJourneys {journeyMap} route={view.route} {colours} />
 			{#if mcpMap !== null}

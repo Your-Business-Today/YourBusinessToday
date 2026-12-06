@@ -8,16 +8,16 @@
 
 	const runningTime = $derived(videoRunningTime(video.durationSeconds));
 	const stopLabel = $derived(runningTime === '' ? `Stop ${stopNumber}` : `Stop ${stopNumber} · ${runningTime}`);
-	const rowClasses = $derived(`relative flex items-center gap-4 px-6 py-3 transition hover:bg-carriage-raised ${isWatching ? 'bg-carriage-raised' : ''}`);
-	const dotClasses = $derived(`relative h-5 w-5 shrink-0 rounded-full border-4 ${line.ring} ${isWatching ? line.rail : 'bg-night'}`);
-	const titleClasses = $derived(`truncate text-sm font-medium ${isWatching ? 'text-chalk' : 'text-chalk-muted'}`);
+	const rowClasses = $derived(`relative flex items-center gap-4 px-6 py-3 transition hover:bg-raised ${isWatching ? 'bg-raised' : ''}`);
+	const dotClasses = $derived(`relative h-5 w-5 shrink-0 rounded-full border-4 ${line.ring} ${isWatching ? line.rail : 'bg-page'}`);
+	const titleClasses = $derived(`truncate text-sm font-medium ${isWatching ? 'text-ink' : 'text-ink-muted'}`);
 </script>
 
 <li>
 	<a href={watchHref(video)} aria-current={isWatching ? 'true' : undefined} class={rowClasses}>
 		<span class={dotClasses}></span>
 		<span class="flex min-w-0 flex-col">
-			<span class="font-display text-xs font-medium text-chalk-subtle">{stopLabel}</span>
+			<span class="font-display text-xs font-medium text-ink-subtle">{stopLabel}</span>
 			<span class={titleClasses}>{video.title}</span>
 		</span>
 	</a>

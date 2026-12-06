@@ -4,7 +4,7 @@
 	let { label, children }: { label: string; children: Snippet } = $props();
 </script>
 
-<dt class="font-display text-[0.7rem] tracking-wide whitespace-nowrap text-chalk/40 uppercase">
+<dt class="font-display text-xs whitespace-nowrap text-ink-faint">
 	{label}
 </dt>
 <dd class="min-w-0">{@render children()}</dd>

@@ -21,7 +21,7 @@
 	{#if notice.onUndo !== undefined}
 		<button type="button" onclick={undo} class="font-semibold text-action hover:underline">Undo</button>
 	{/if}
-	<button type="button" onclick={onDismiss} aria-label="Dismiss" class="text-ink-subtle hover:text-ink">
+	<button type="button" onclick={onDismiss} aria-label="Dismiss" class="inline-flex items-center gap-1 text-ink-subtle hover:text-ink">
 		<LineIcon kind="close" class="h-4 w-4" />
 	</button>
 </div>
