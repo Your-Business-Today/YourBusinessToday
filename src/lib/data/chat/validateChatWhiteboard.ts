@@ -1,4 +1,4 @@
-import { chatMessageRefusals } from './chatMessageRules';
+import { closedRoomRefusal } from './chatRoomPosting';
 import { chatWhiteboardLimits, chatWhiteboardRefusals, type ChatWhiteboardSaving, type WhiteboardItem } from './chatWhiteboardRules';
 import { keptItemOf, whiteboardItemRefusal } from './validateWhiteboardItem';
 import { whiteboardDrawingBytes } from './whiteboardDrawingBytes';
@@ -58,7 +58,5 @@ export function validateWhiteboardSaving(input: Record<string, unknown>): ChatWh
 
 /** Why no whiteboard can be started or saved in the room, or null when it is open. */
 export function whiteboardRoomRefusal(room: ChatRoom | undefined): string | null {
-	if (room === undefined) return chatMessageRefusals.noSuchRoom;
-	if (room.isArchived) return refusals.archivedRoom;
-	return null;
+	return closedRoomRefusal(room, refusals.archivedRoom);
 }

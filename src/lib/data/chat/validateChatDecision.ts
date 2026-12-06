@@ -2,7 +2,7 @@ import { validateRecordId } from '$lib/data/isUuid';
 import { trimmedText } from '$lib/data/trimmedText';
 import { chatDecisionLimits, chatDecisionRefusals, type ChatDecisionClosing, type ChatDecisionRaising } from './chatDecisionRules';
 import type { ChatRoom } from './chatRoomRules';
-import { chatMessageRefusals } from './chatMessageRules';
+import { closedRoomRefusal } from './chatRoomPosting';
 
 const refusals = chatDecisionRefusals;
 const fewestCharacters = 1;
@@ -40,7 +40,5 @@ export function validateDecisionClosing(input: Record<string, unknown>): ChatDec
 
 /** Why no decision can be raised in the room, or null when it is open. */
 export function raisingRefusal(room: ChatRoom | undefined): string | null {
-	if (room === undefined) return chatMessageRefusals.noSuchRoom;
-	if (room.isArchived) return refusals.archivedRoom;
-	return null;
+	return closedRoomRefusal(room, refusals.archivedRoom);
 }
