@@ -16,9 +16,9 @@
 <div class="mx-auto flex max-w-xl flex-col gap-6 px-6 py-20">
 	<PageTitle>Stop emails from us</PageTitle>
 	{#if hasOptedOut}
-		<p class="text-chalk/70">Done. {companyDetails.tradingName} will not email your business again.</p>
+		<p class="text-ink-muted">Done. {companyDetails.tradingName} will not email your business again.</p>
 	{:else}
-		<p class="text-chalk/70">
+		<p class="text-ink-muted">
 			We wrote to your business about how {companyDetails.tradingName} might help. If you would rather we did not write
 			again, press the button and we never will.
 		</p>

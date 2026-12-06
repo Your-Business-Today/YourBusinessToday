@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	let { onSave, onExport }: { onSave: () => void; onExport: () => void } = $props();
 
 	const confirmationMilliseconds = 2400;
@@ -10,17 +11,17 @@
 		setTimeout(() => (hasJustSaved = false), confirmationMilliseconds);
 	}
 
-	const buttonClasses = `inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-chalk/15
-		px-3 text-sm whitespace-nowrap text-chalk transition hover:border-go hover:text-go`;
+	const buttonClasses = `inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line
+		px-3 text-sm whitespace-nowrap text-ink transition hover:border-action hover:text-action`;
 </script>
 
 <div class="grid grid-cols-2 gap-3">
 	<button type="button" onclick={save} class={buttonClasses}>
-		<span aria-hidden="true">{hasJustSaved ? '✓' : '+'}</span>
+		<LineIcon kind={hasJustSaved ? 'tick' : 'plus'} class="h-4 w-4 shrink-0" />
 		<span>{#if hasJustSaved}Saved{:else}Save<span class="hidden @sm:inline">{' comparison'}</span>{/if}</span>
 	</button>
 	<button type="button" onclick={onExport} class={buttonClasses}>
-		<span aria-hidden="true">↓</span> Export
+		<LineIcon kind="arrowDown" class="h-4 w-4 shrink-0" /> Export
 	</button>
 </div>
 <p class="sr-only" aria-live="polite">{hasJustSaved ? 'Saved to My comparisons' : ''}</p>

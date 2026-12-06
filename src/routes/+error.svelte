@@ -20,12 +20,12 @@
 
 <div class="mx-auto flex max-w-md flex-col gap-6 px-6 py-16">
 	<div class="flex flex-col gap-2">
-		<p class="font-display text-xs tracking-widest text-chalk/40 uppercase">{page.status}</p>
+		<p class="font-display text-xs text-ink-faint">{page.status}</p>
 		<PageTitle>{heading}</PageTitle>
-		<p class="text-chalk/70">{explanation}</p>
+		<p class="text-ink-muted">{explanation}</p>
 	</div>
 	{#if !isNotFound}
-		<p role="alert" class="rounded-xl border border-caution/50 bg-caution/10 px-4 py-3 text-sm text-caution">
+		<p role="alert" class="rounded-md border border-caution bg-caution-ground px-4 py-3 text-sm text-caution">
 			{pageError?.message}
 		</p>
 	{/if}

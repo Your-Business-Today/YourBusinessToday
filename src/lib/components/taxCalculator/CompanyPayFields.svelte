@@ -1,4 +1,5 @@
 <script lang="ts">
+	import StatusIcon from '$lib/components/site/StatusIcon.svelte';
 	import type { TradingRouteChoices } from '$lib/client/tradingRouteChoices.svelte';
 	import FormField from '$lib/components/site/FormField.svelte';
 	import { formatWholePounds } from '$lib/data/taxCalculator/taxCalculatorFormatting';
@@ -31,8 +32,8 @@
 			Suggested: {formatWholePounds(suggestedSalary)}, the most that stays free of income tax and employee National
 			Insurance. Leave it empty to use the suggestion.
 		</p>
-		{#if choices.directorSalaryError}<p class="text-sm text-caution">⚠ {choices.directorSalaryError}</p>{/if}
-		{#if isUnpayable}<p class="text-sm text-caution">⚠ The company can’t pay that salary and its employer National Insurance from this income.</p>{/if}
+		{#if choices.directorSalaryError}<p class="flex items-start gap-2 text-sm text-negative"><StatusIcon kind="error" class="mt-0.5 h-4 w-4" />{choices.directorSalaryError}</p>{/if}
+		{#if isUnpayable}<p class="flex items-start gap-2 text-sm text-negative"><StatusIcon kind="error" class="mt-0.5 h-4 w-4" />The company can’t pay that salary and its employer National Insurance from this income.</p>{/if}
 	</div>
 	<div class="flex flex-col gap-2">
 		<FormField label="Extra company running costs a year">
@@ -51,6 +52,6 @@
 			An accountant, the confirmation statement, a business bank account: what a company costs that a sole trader
 			doesn’t pay.
 		</p>
-		{#if choices.runningCostsError}<p class="text-sm text-caution">⚠ {choices.runningCostsError}</p>{/if}
+		{#if choices.runningCostsError}<p class="flex items-start gap-2 text-sm text-negative"><StatusIcon kind="error" class="mt-0.5 h-4 w-4" />{choices.runningCostsError}</p>{/if}
 	</div>
 </div>

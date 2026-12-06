@@ -20,8 +20,8 @@
 			{/each}
 		</select>
 	</FormField>
-	<label class="mt-1 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-chalk/80">
-		<input type="checkbox" bind:checked={form.hasPostgraduateLoan} class="size-5 accent-signal" />
+	<label class="mt-1 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-ink-muted">
+		<input type="checkbox" bind:checked={form.hasPostgraduateLoan} class="size-5 accent-action" />
 		I also have a Postgraduate Loan
 	</label>
 </div>

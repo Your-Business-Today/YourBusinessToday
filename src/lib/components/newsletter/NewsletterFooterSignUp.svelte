@@ -4,7 +4,7 @@
 </script>
 
 <section class="flex w-full flex-col gap-3 md:w-auto md:max-w-sm">
-	<h2 class="font-display text-base font-medium text-chalk">{newsletterSignUpLabel}</h2>
-	<p class="text-sm text-chalk/60">{newsletterPromise}</p>
+	<h2 class="font-display text-base font-medium text-ink">{newsletterSignUpLabel}</h2>
+	<p class="text-sm text-ink-subtle">{newsletterPromise}</p>
 	<NewsletterSignUpForm />
 </section>

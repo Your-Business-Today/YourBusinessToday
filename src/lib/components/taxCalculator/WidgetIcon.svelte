@@ -1,7 +1,7 @@
 <script lang="ts">
 	type IconName = 'chart' | 'wallet' | 'calendar' | 'receipt' | 'shield' | 'digital';
 
-	let { name, toneClasses = 'bg-go/10 text-go' }: { name: IconName; toneClasses?: string } = $props();
+	let { name, toneClasses = 'bg-positive-ground text-positive' }: { name: IconName; toneClasses?: string } = $props();
 
 	const iconPaths: Record<IconName, string[]> = {
 		chart: ['M5 19V11', 'M10 19V7', 'M15 19V13', 'M20 19V4'],
@@ -13,7 +13,7 @@
 	};
 </script>
 
-<span class={`grid size-10 shrink-0 place-items-center rounded-xl ${toneClasses}`} aria-hidden="true">
+<span class={`grid size-10 shrink-0 place-items-center rounded-md ${toneClasses}`} aria-hidden="true">
 	<svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 		{#each iconPaths[name] as path (path)}<path d={path} />{/each}
 	</svg>

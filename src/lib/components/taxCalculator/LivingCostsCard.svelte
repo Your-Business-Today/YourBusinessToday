@@ -16,20 +16,20 @@
 <article class={widgetCardClasses}>
 	<WidgetIcon name="wallet" toneClasses="bg-lilac/15 text-lilac" />
 	<h3 class="font-display text-xl font-medium">Room for the things you love.</h3>
-	<p class="text-sm text-chalk/65">Put in your monthly living costs. See what’s left for saving, spending or something special.</p>
+	<p class="text-sm text-ink-muted">Put in your monthly living costs. See what’s left for saving, spending or something special.</p>
 	<FormField label="Monthly living costs">
-		<span class="flex items-center gap-2 rounded-2xl border border-hairline bg-night/70 px-4 focus-within:border-go">
-			<span class="text-chalk/50" aria-hidden="true">£</span>
-			<input type="number" min="0" step="10" inputmode="decimal" bind:value={livingCosts} class="min-h-12 w-full min-w-0 bg-transparent text-chalk outline-none" />
-			<span class="shrink-0 text-xs text-chalk/50">per month</span>
+		<span class="flex items-center gap-2 rounded-md border border-line bg-page px-4 ">
+			<span class="text-ink-subtle" aria-hidden="true">£</span>
+			<input type="number" min="0" step="10" inputmode="decimal" bind:value={livingCosts} class="min-h-12 w-full min-w-0 bg-transparent text-ink outline-none" />
+			<span class="shrink-0 text-xs text-ink-subtle">per month</span>
 		</span>
 	</FormField>
-	<div class="h-2 overflow-hidden rounded-full bg-chalk/10" aria-hidden="true">
+	<div class="h-2 overflow-hidden rounded-full bg-raised" aria-hidden="true">
 		<div class="h-full rounded-full bg-lilac transition-all duration-500" style:width={`${shareSpent * percent}%`}></div>
 	</div>
 	<div class="flex items-baseline justify-between gap-3">
-		<span class="text-sm text-chalk/65">{breathingRoom < 0 ? 'Short each month' : 'Your breathing room / month'}</span>
-		<span class={`font-display text-2xl font-medium ${breathingRoom < 0 ? 'text-caution' : 'text-chalk'}`}>
+		<span class="text-sm text-ink-muted">{breathingRoom < 0 ? 'Short each month' : 'Your breathing room / month'}</span>
+		<span class={`font-display text-2xl font-medium ${breathingRoom < 0 ? 'text-caution' : 'text-ink'}`}>
 			{formatMoney(Math.abs(breathingRoom))}
 		</span>
 	</div>

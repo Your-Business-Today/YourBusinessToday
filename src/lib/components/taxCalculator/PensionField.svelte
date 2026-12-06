@@ -16,6 +16,6 @@
 	<span class={helperTextClasses}>{explanation}</span>
 	<span class="relative max-w-40">
 		<input type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="0" bind:value={form.pensionPercentage} class={`${fieldControlClasses} w-full pr-9 pl-4`} />
-		<span class="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-chalk/50" aria-hidden="true">%</span>
+		<span class="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink-subtle" aria-hidden="true">%</span>
 	</span>
 </FormField>

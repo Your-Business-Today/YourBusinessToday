@@ -1,4 +1,5 @@
 <script lang="ts">
+	import StatusIcon from '$lib/components/site/StatusIcon.svelte';
 	import type { PeriodAmount } from '$lib/client/periodAmount.svelte';
 	import { amountPeriodOptions, amountPeriods } from '$lib/data/taxCalculator/amountPeriods';
 	import { fieldControlClasses, fieldLabelClasses, helperTextClasses } from './calculatorStyles';
@@ -29,7 +30,7 @@
 	<div class="flex gap-2">
 		<div class="relative min-w-0 flex-1">
 			{#if isCurrency}
-				<span class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-chalk/50" aria-hidden="true">£</span>
+				<span class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink-subtle" aria-hidden="true">£</span>
 			{/if}
 			<input
 				{id}
@@ -51,9 +52,9 @@
 		</select>
 	</div>
 	{#if isShowingAnnualEquivalent}
-		<p class="font-mono text-xs text-go">= {formatAnnual(periodAmount.annualAmount)} a year</p>
+		<p class="font-mono text-xs text-positive">= {formatAnnual(periodAmount.annualAmount)} a year</p>
 	{/if}
 	{#if periodAmount.errorMessage}
-		<p id={errorId} class="text-sm text-caution">⚠ {periodAmount.errorMessage}</p>
+		<p id={errorId} class="flex items-start gap-2 text-sm text-negative"><StatusIcon kind="error" class="mt-0.5 h-4 w-4" />{periodAmount.errorMessage}</p>
 	{/if}
 </div>

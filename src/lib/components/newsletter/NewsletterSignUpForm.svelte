@@ -23,7 +23,7 @@
 </script>
 
 {#if isSignedUp}
-	<p role="status" class="text-sm text-go">
+	<p role="status" class="text-sm text-positive">
 		You are on the list. {newsletterName} comes to your inbox once a week.
 	</p>
 {:else}

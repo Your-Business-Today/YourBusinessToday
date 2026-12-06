@@ -16,11 +16,11 @@
 				href={link.address}
 				target={isOnAnotherSite(link) ? '_blank' : undefined}
 				rel={isOnAnotherSite(link) ? 'noopener' : undefined}
-				class="flex min-h-14 items-center gap-3 rounded-xl border border-hairline bg-carriage px-5 py-4 font-medium text-chalk transition hover:border-signal hover:bg-carriage-raised focus-visible:outline-2 focus-visible:outline-signal"
+				class="flex min-h-14 items-center gap-3 rounded-md border border-line bg-surface px-5 py-4 font-medium text-ink transition hover:border-action hover:bg-raised focus-visible:outline-2 focus-visible:outline-action"
 			>
-				<LineIcon kind={linkPageIcons[link.kind]} class="h-5 w-5 shrink-0 text-chalk-subtle" />
+				<LineIcon kind={linkPageIcons[link.kind]} class="h-5 w-5 shrink-0 text-ink-subtle" />
 				<span class="flex-1">{link.label}</span>
-				<LineIcon kind="arrow" class="h-4 w-4 shrink-0 text-chalk-faint" />
+				<LineIcon kind="arrow" class="h-4 w-4 shrink-0 text-ink-faint" />
 			</a>
 		</li>
 	{/each}

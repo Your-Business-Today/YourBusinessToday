@@ -19,17 +19,17 @@
 
 <ul class="grid gap-3 sm:grid-cols-3" aria-label="Take-home by way of trading">
 	{#each routes as route (route.routeName)}
-		<li class={`flex flex-col gap-1 rounded-2xl border p-4 ${route.isBest ? 'border-go bg-go/10' : 'border-hairline bg-night/40'}`}>
-			<span class="text-sm text-chalk/70">{tradingRouteLabels[route.routeName]}</span>
+		<li class={`flex flex-col gap-1 rounded-md border p-4 ${route.isBest ? 'border-positive bg-positive-ground' : 'border-line bg-page'}`}>
+			<span class="text-sm text-ink-muted">{tradingRouteLabels[route.routeName]}</span>
 			{#if route.takeHome === null}
 				<span class="text-sm text-caution">No figure: check the salary below</span>
 			{:else}
-				<span class="font-display text-2xl font-medium">{formatMoney(route.takeHome / monthsPerYear)}<span class="ml-1 text-xs text-chalk/50">/ month</span></span>
-				<span class="font-mono text-xs text-chalk/55">{formatMoney(route.takeHome)} a year</span>
+				<span class="font-display text-2xl font-medium">{formatMoney(route.takeHome / monthsPerYear)}<span class="ml-1 text-xs text-ink-subtle">/ month</span></span>
+				<span class="font-mono text-xs text-ink-subtle">{formatMoney(route.takeHome)} a year</span>
 				{#if route.isBest}
-					<span class="text-xs text-go">Leaves you the most</span>
+					<span class="text-xs text-positive">Leaves you the most</span>
 				{:else}
-					<span class="text-xs text-chalk/55">{signed((route.takeHome - bestTakeHome) / monthsPerYear)} a month</span>
+					<span class="text-xs text-ink-subtle">{signed((route.takeHome - bestTakeHome) / monthsPerYear)} a month</span>
 				{/if}
 			{/if}
 		</li>

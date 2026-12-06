@@ -21,8 +21,8 @@
 <section id="my-comparisons" class="flex scroll-mt-16 flex-col gap-6" aria-labelledby="comparisons-heading">
 	<SectionHeading {stepNumber} eyebrow="My comparisons" heading="Line up your options." id="comparisons-heading" />
 	{#if comparisons.length === 0}
-		<div class="rounded-3xl border-2 border-dashed border-hairline p-10 text-center text-chalk/60">
-			<p class="font-display text-lg text-chalk">Nothing saved yet</p>
+		<div class="rounded-md border-2 border-dashed border-line p-10 text-center text-ink-subtle">
+			<p class="font-display text-lg text-ink">Nothing saved yet</p>
 			<p class="mx-auto mt-2 max-w-md text-sm">
 				Try a job offer, a pay rise or going self-employed, then press “Save comparison” on your estimate to see
 				them side by side. They stay on this device only.
