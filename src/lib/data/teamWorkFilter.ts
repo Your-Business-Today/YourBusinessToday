@@ -34,7 +34,7 @@ function isAsked(value: string | null, asked: string | null): boolean {
 	return asked === null || value === asked;
 }
 
-/** A person's jobs are the ones whose next move is theirs; "nobody" still asks for the jobs nobody has taken. */
+/** A person's jobs are the ones whose next move is theirs; the nobody filter still asks for the jobs nobody has taken. */
 function isMoveAsAsked(item: TeamWorkItem, assignedTo: string | null): boolean {
 	const { assigneeIds, nextActionIds } = item;
 	if (assignedTo === null) return true;

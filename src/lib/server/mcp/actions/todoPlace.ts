@@ -1,14 +1,14 @@
 import { findProjectPerson } from '$lib/server/members/findProjectPerson';
 import { getPeopleOnProject } from '$lib/server/members/getPeopleOnProject';
 import { getPeopleIWorkWith } from '$lib/server/members/getPeopleIWorkWith';
-import { isNobodyNamed } from '$lib/data/batonRule';
+import { isNobodyNamed, nobodyWaiting } from '$lib/data/batonRule';
 import { readOptionalText } from '../actionTypes';
 import { reachableTask } from '../projectAccess';
 import type { McpCaller } from '../resolveMcpCaller';
 import type { TodoPlace } from '$lib/server/todos/saveTodo';
 
 export const nobodyOwnsRefusal =
-	'A to-do anyone can take hangs under a task: give its taskId as well as owner "nobody".';
+	`A to-do anyone can take hangs under a task: give its taskId as well as owner "${nobodyWaiting}".`;
 const noSuchTask = 'Name a task you can reach with taskId. Call find_tasks on the project first.';
 const ownerOffProject = 'That person is not on the task’s project. Call list_project_people.';
 export const ownerNotAColleague =
