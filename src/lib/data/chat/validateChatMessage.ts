@@ -1,5 +1,6 @@
 import { chatMessageLimits, chatMessageRefusals } from './chatMessageRules';
 import { chatFileLimits, chatFileRefusals } from './chatFileRules';
+import { textLeftOutAsBlank } from '$lib/data/fieldChecks';
 
 /** A file the browser sent to its signed link, named on the message that is to carry it. */
 export type ChatFileSent = { storagePath: string; fileName: string };
@@ -8,12 +9,6 @@ export type ChatFileSent = { storagePath: string; fileName: string };
 export type ChatMessageGiven = { body: string; files: ChatFileSent[] };
 
 const noFiles: ChatFileSent[] = [];
-
-function wordsOf(value: unknown): string | null {
-	if (value === undefined) return '';
-	if (typeof value !== 'string') return null;
-	return value.trim();
-}
 
 function listOf(value: unknown): unknown {
 	if (value === undefined || value === '') return noFiles;
@@ -47,7 +42,7 @@ function filesSentOf(value: unknown): ChatFileSent[] | string {
  * one file: the one rule that lets the body be empty, kept here because no database check can see across tables.
  */
 export function validateChatMessage(input: Record<string, unknown>): ChatMessageGiven | string {
-	const body = wordsOf(input.body);
+	const body = textLeftOutAsBlank(input.body);
 	const isFittingBody = body !== null && body.length <= chatMessageLimits.longestBody;
 	if (!isFittingBody) return chatMessageRefusals.body;
 	const files = filesSentOf(input.files);
