@@ -1,5 +1,5 @@
 <!-- project-process:begin -->
-<!-- project-process kit v1.60.1 — replaced whole by bootstrap.sh; edit the kit, and write this repository's own instructions in PROJECT.md -->
+<!-- project-process kit v1.61.0 — replaced whole by bootstrap.sh; edit the kit, and write this repository's own instructions in PROJECT.md -->
 
 # How We Work
 
@@ -91,6 +91,20 @@ The person says which; where they have not, ask once, naming both. Then the `pro
 - **One Supabase project for one app.** Never a second for staging or previews, and never offered as a choice.
 - **Claude does the setup, not the person.** It needs a route to the services, so ask for one before anything else: Claude Desktop beside the `supabase`, `vercel` and `gh` CLIs, signed in, or the Vercel and Supabase connectors connected to Claude. Never hand the person a checklist of dashboard steps instead. The CLIs are the Mac's and work from every licence; a connector is an account's and is connected on each.
 - **Say what exists only after reading it.** A run that stopped part way may already have created the thing: list what is there before creating anything, and before saying nothing was created.
+- **A SaaS is set up in the order that works, by the kit's script.** `setup-saas.sh` carries it out on the person's Mac: the Vercel project, the one Supabase project, its keys on Vercel and the `SUPABASE_DB_URL` secret, then every DNS record as one list, then sign-in, email and the custom sign-in domain. Nothing is merged into the default branch before the keys and the secret exist: a merge before them is a failed build, a red `run migrations` run and a `FIX:` task raised for nothing (Entwined, 2/12/2026, three times). The jobs that are a person's, the DNS records and Google's Search Console and brand verification, are raised on the project at the start, the second as an administration task and never as development.
+
+### What is handed to a person is one batch that works
+
+When a step can only be done by the person, at their terminal or in a dashboard, it is handed over once, whole and checked (James, 2/12/2026: "stop giving me things that error... go to the docs and find out how to do things before just telling me guesses"):
+
+- **One block, not a step at a time.** Everything that can be scripted goes in one block to paste, run from the repository's folder, never from the home folder. Only what truly needs a dashboard is named beside it, each with its direct link.
+- **Checked before it is sent.** Every command, flag and address is read from the tool's own help or its current documentation in this session, never from memory, and a screen is never described from a guess: where the path through a dashboard is not known, give the documentation's link and say so. Nothing is handed over that is expected to fail, and what must exist first is done first.
+- **In the person's shell.** The Mac's shell is zsh: a hidden prompt is `read -rs "NAME?Prompt: "`, never bash's `read -s -p`. A block longer than a few lines is a script run with `bash`, which sidesteps the difference.
+- **No secret in the chat.** A secret is typed at a hidden prompt or piped between commands; the person is never asked to paste one into a message, and is not asked twice for one already stored.
+
+### When GitHub starts nothing by itself
+
+Sometimes a pull request's *Run test suite* never starts, or a merge is followed by no `run migrations` run and no deployment. Before anything else, read the pull request's `mergeable_state`: GitHub runs no workflow on a pull request with a conflict, and that is the usual cause. Then https://www.githubstatus.com. Where GitHub itself is not delivering events: a run started by hand does not satisfy the ruleset; closing and reopening the pull request does start the check, and is done only on the person's word; and after the merge, the migration and the deployment are each carried out by hand only once the person has approved that step by name, then read back. After every merge in such a spell, check that a `run migrations` run and a production deployment did appear.
 
 ## Every process is asked for by name
 

@@ -70,6 +70,8 @@
 		"send_newsletter_test": {"isWrite": true, "inputs": {"issueId": "string", "toEmail": "string"}, "required": ["issueId", "toEmail"]}
 	},
 	"namesFromElsewhere": {
+		"mergeable_state": "a field of GitHub's pull request, read when a workflow never starts",
+		"service_role": "Supabase's older secret key name, which the project-setup skill says not to use",
 		"billing_schedules": "the watch source that raises each billing schedule's invoice on its day",
 		"compare_template_file": "a tool on the portal template's server",
 		"connector_self_check": "the watch source that checks the connector after each production deploy",
