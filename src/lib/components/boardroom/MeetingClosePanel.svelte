@@ -34,7 +34,7 @@
 			<p class="text-sm font-medium text-negative">{tracker.errorMessage}</p>
 		{/if}
 		<div>
-			<Button look="primary" type="submit" isSaving={tracker.isSaving}>Close the meeting</Button>
+			<Button look="primary" type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Close the meeting</Button>
 		</div>
 	</form>
 </DashboardPanel>

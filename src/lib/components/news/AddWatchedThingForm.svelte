@@ -9,7 +9,7 @@
 
 	let { onAdded }: { onAdded: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Added to the watch list' });
 	const firstKind: WatchedKind = 'sector_code';
 	let kind: WatchedKind = $state(firstKind);
 	const valuePattern = $derived(watchedValuePatterns[kind]?.source);
@@ -30,5 +30,5 @@
 		<input name="label" maxlength={watchListLimits.longestLabel} autocomplete="off" />
 	</FormField>
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} class={organisationSubmitClasses}>Watch it</SubmitButton>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} class={organisationSubmitClasses}>Watch it</SubmitButton>
 </form>

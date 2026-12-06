@@ -9,7 +9,7 @@
 
 	let { candidates, onNamed }: { candidates: OrganisationMember[]; onNamed: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Director named' });
 </script>
 
 <form method="POST" action="?/setDirector" use:enhance={tracker.submit(onNamed)} class="flex flex-col gap-4">
@@ -22,5 +22,5 @@
 		</select>
 	</FormField>
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} class={organisationSubmitClasses}>Name director</SubmitButton>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} class={organisationSubmitClasses}>Name director</SubmitButton>
 </form>

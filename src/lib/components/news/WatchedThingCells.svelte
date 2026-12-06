@@ -19,7 +19,7 @@
 	<RecordsCell kind="actions">
 		<form method="POST" action="?/removeWatched" use:enhance={tracker.submit()} class="inline-flex">
 			<input type="hidden" name="watchedThingId" value={watchedThing.id} />
-			<Button type="submit" look="ghost" isSaving={tracker.isSaving} savingLabel="Removing…">Remove</Button>
+			<Button type="submit" look="ghost" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Removing…">Remove</Button>
 		</form>
 	</RecordsCell>
 {/if}

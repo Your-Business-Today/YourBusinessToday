@@ -8,7 +8,7 @@
 
 	let { displayName, onSaved }: { displayName: string; onSaved: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Name saved' });
 </script>
 
 <form
@@ -29,7 +29,7 @@
 	</SmallCapsField>
 	<FormErrorNote message={tracker.errorMessage} />
 	<SubmitButton
-		isSaving={tracker.isSaving}
+		isSaving={tracker.isSaving} isSaved={tracker.isSaved}
 		class="self-end rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink
 			transition hover:brightness-110"
 	>

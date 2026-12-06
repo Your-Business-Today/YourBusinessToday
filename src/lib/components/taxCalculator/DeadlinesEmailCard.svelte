@@ -68,7 +68,7 @@
 				<input name={deadlinesEmailFields.honeypot} tabindex="-1" autocomplete="off" />
 			</label>
 			<FormErrorNote message={tracker.errorMessage} />
-			<SubmitButton isSaving={tracker.isSaving} savingLabel="Sending…">Email me the deadlines</SubmitButton>
+			<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Sending…">Email me the deadlines</SubmitButton>
 		</form>
 	{/if}
 </article>

@@ -26,7 +26,7 @@
 		<form method="POST" action="?/setModule" use:enhance={tracker.submit()} class="inline-flex">
 			<input type="hidden" name="module" value={module} />
 			<input type="hidden" name="isOn" value={isOnAfterSwitch} />
-			<Button type="submit" isSaving={tracker.isSaving}>{switchLabel}</Button>
+			<Button type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>{switchLabel}</Button>
 		</form>
 	</RecordsCell>
 {/if}

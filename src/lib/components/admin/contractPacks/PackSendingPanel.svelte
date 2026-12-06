@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { enhance } from '$app/forms';
 	import Button from '$lib/components/site/Button.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
@@ -10,15 +11,8 @@
 		errorMessage
 	}: { organisationId: string; sending: PackSendingPlan | string; errorMessage: string | null } = $props();
 
-	let isSending = $state(false);
 
-	function sendingPack() {
-		isSending = true;
-		return async ({ update }: { update: () => Promise<void> }) => {
-			await update();
-			isSending = false;
-		};
-	}
+	const tracker = new FormTracker({ doneNotice: 'Pack sent' });
 </script>
 
 <section class="flex flex-col gap-3">
@@ -43,12 +37,12 @@
 				<li>{document.title}, version {document.versionNumber}</li>
 			{/each}
 		</ol>
-		<form method="post" action="?/send" use:enhance={sendingPack} class="flex flex-col gap-3">
+		<form method="post" action="?/send" use:enhance={tracker.submit()} class="flex flex-col gap-3">
 			<input type="hidden" name="organisationId" value={organisationId} />
 			<input type="hidden" name="packId" value={sending.packId} />
 			<input type="hidden" name="contactId" value={contact.id} />
-			<Button type="submit" disabled={isSending}>{isSending ? 'Sending…' : `Send to ${contact.name}`}</Button>
+			<Button type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Sending…">Send to {contact.name}</Button>
 		</form>
 	{/if}
-	<FormErrorNote message={errorMessage} />
+	<FormErrorNote message={tracker.errorMessage ?? errorMessage} />
 </section>

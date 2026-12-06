@@ -36,7 +36,7 @@
 		{@render tools?.()}
 		{#if roomToLineUp > 0}
 			<form method="POST" action="?/lineUpTodays" use:enhance={tracker.submit()}>
-				<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Lining up…">Line up the top {roomToLineUp} drafted</Button>
+				<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Lining up…">Line up the top {roomToLineUp} drafted</Button>
 			</form>
 		{/if}
 		<Button look="ghost" onclick={() => (isShowingOptions = !isShowingOptions)}>{isShowingOptions ? 'Hide sending options' : 'More sending options'}</Button>

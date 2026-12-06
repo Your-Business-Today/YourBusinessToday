@@ -1,4 +1,5 @@
 <script lang="ts">
+	import WorkingNote from '$lib/components/site/WorkingNote.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import Modal from '$lib/components/site/Modal.svelte';
 	import TaskAutocompleteOption from './TaskAutocompleteOption.svelte';
@@ -19,7 +20,7 @@
 		isOpen: boolean;
 	} = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Autocomplete changed' });
 	const currentChoice = $derived(choiceForSetting(task.autocompleteSetting));
 
 	const offeredChoices = $derived(
@@ -44,7 +45,8 @@
 			<p class="text-xs text-ink-subtle">{staffOnlyAutocompleteRefusal}</p>
 		{/if}
 		<FormErrorNote message={tracker.errorMessage} />
-		<div class="grid grid-cols-3 gap-2" class:animate-pulse={tracker.isSaving}>
+		<WorkingNote isWorking={tracker.isSaving} />
+		<div class="grid grid-cols-3 gap-2" aria-busy={tracker.isSaving}>
 			{#each offeredChoices as choice (choice)}
 				<TaskAutocompleteOption
 					taskId={task.id}

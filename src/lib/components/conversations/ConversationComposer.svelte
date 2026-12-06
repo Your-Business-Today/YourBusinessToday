@@ -29,7 +29,7 @@
 	<div class="flex flex-wrap items-end justify-between gap-3">
 		<HandOffPicker {people} {viewerId} />
 		<SubmitButton
-			isSaving={tracker.isSaving}
+			isSaving={tracker.isSaving} isSaved={tracker.isSaved}
 			savingLabel="Posting…"
 			class="rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink
 				transition hover:brightness-110"

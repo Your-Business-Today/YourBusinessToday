@@ -17,7 +17,7 @@
 	{#if isReady}
 		<form method="POST" action="?/send" use:enhance={sendTracker.submit()}>
 			<input type="hidden" name="companyNumber" value={card.companyNumber} />
-			<Button type="submit" look="secondary" isSaving={sendTracker.isSaving} savingLabel="Sending…">Send now</Button>
+			<Button type="submit" look="secondary" isSaving={sendTracker.isSaving} isSaved={sendTracker.isSaved} savingLabel="Sending…">Send now</Button>
 		</form>
 	{/if}
 	{#if canSkip}

@@ -44,7 +44,7 @@
 				aria-label="Your email address"
 				class={`${inputClasses} min-w-0 flex-1`}
 			/>
-			<SubmitButton isSaving={tracker.isSaving} savingLabel="Signing up…" class={primaryButtonClasses}>
+			<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Signing up…" class={primaryButtonClasses}>
 				Sign up
 			</SubmitButton>
 		</div>

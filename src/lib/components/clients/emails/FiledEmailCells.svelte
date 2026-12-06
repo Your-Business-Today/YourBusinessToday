@@ -27,7 +27,7 @@
 		<a href={gmailThreadLink(email)} target="_blank" rel="noopener noreferrer" class={quietButtonClasses}>Open in Gmail</a>
 		<form method="POST" action="?/unfileEmail" use:enhance={tracker.submit()}>
 			<input type="hidden" name="filedEmailId" value={email.id} />
-			<Button look="ghost" type="submit" isSaving={tracker.isSaving}>Unfile</Button>
+			<Button look="ghost" type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Unfile</Button>
 		</form>
 	</span>
 </RecordsCell>

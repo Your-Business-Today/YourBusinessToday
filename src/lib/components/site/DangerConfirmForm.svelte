@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
+	import { doneWordFor } from './doneWords';
 	import { enhance } from '$app/forms';
 	import FormErrorNote from './FormErrorNote.svelte';
 	import SubmitButton from './SubmitButton.svelte';
@@ -27,7 +29,7 @@
 
 	const isConfirmed = $derived(confirmWord === null || typedConfirmation === confirmWord);
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: untrack(() => doneWordFor(savingLabel)) });
 </script>
 
 <form method="POST" {action} use:enhance={tracker.submit(onClose)} class="mt-5 flex flex-col gap-4">
@@ -57,7 +59,7 @@
 			Cancel
 		</button>
 		<SubmitButton
-			isSaving={tracker.isSaving}
+			isSaving={tracker.isSaving} isSaved={tracker.isSaved}
 			disabled={!isConfirmed}
 			{savingLabel}
 			class="rounded border border-line-strong bg-surface px-5 py-2 font-display text-sm font-medium text-negative

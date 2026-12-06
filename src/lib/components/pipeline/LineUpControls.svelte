@@ -12,9 +12,9 @@
 <form method="POST" {action} use:enhance={tracker.submit()} class="flex flex-wrap items-center gap-3">
 	<input type="hidden" name="companyNumber" value={companyNumber} />
 	{#if isLinedUp}
-		<Button type="submit" look="secondary" isSaving={tracker.isSaving} savingLabel="Standing down…">Stand down</Button>
+		<Button type="submit" look="secondary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Standing down…">Stand down</Button>
 		<span class="text-xs text-positive">Lined up: it goes in the next sending, {nextSending}.</span>
 	{:else}
-		<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Lining up…">Line up to send</Button>
+		<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Lining up…">Line up to send</Button>
 	{/if}
 </form>

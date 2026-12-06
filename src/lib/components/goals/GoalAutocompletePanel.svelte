@@ -29,7 +29,7 @@
 		<p class="min-w-0 text-ink-muted">{summary} A task with its own setting keeps it.</p>
 		{#if canSwitch}
 			<SubmitButton
-				isSaving={tracker.isSaving}
+				isSaving={tracker.isSaving} isSaved={tracker.isSaved}
 				savingLabel="Saving…"
 				class="shrink-0 rounded border border-line px-3 py-1 font-display text-xs text-ink-muted
 					transition hover:border-action hover:text-action"

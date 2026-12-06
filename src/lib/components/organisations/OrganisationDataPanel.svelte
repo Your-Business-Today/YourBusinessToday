@@ -28,7 +28,7 @@
 
 <div class={paneToolbarClasses}>
 	<form method="POST" action="?/exportData" use:enhance={tracker.submit()} class="inline-flex">
-		<Button type="submit" isSaving={tracker.isSaving}>Export everything</Button>
+		<Button type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Export everything</Button>
 	</form>
 </div>
 

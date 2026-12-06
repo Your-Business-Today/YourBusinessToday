@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import GoalRow from './GoalRow.svelte';
 	import { flip } from 'svelte/animate';
 	import { rowMove } from '$lib/client/motion';
@@ -21,5 +22,7 @@
 				onSetPriority={onSetPriority}
 			/>
 		</li>
+	{:else}
+		<li><EmptyState message="No goals here yet." /></li>
 	{/each}
 </ul>

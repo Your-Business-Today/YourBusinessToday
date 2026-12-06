@@ -7,7 +7,7 @@
 
 	let { branchName, onSaved }: { branchName: string; onSaved: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Branch saved' });
 </script>
 
 <FormErrorNote message={tracker.errorMessage} />
@@ -28,7 +28,7 @@
 			text-sm text-ink outline-none "
 	/>
 	<SubmitButton
-		isSaving={tracker.isSaving}
+		isSaving={tracker.isSaving} isSaved={tracker.isSaved}
 		class="rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink transition
 			hover:brightness-110"
 	>

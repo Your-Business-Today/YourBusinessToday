@@ -17,5 +17,5 @@
 	<input type="hidden" name="versionNumber" value={map.versionNumber} />
 	<p class="text-ink-muted">{mapConfirmInvitation(map.stage, map.versionNumber)}</p>
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} class={`${confirmButtonClasses} self-start`}>Confirm it is right</SubmitButton>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} class={`${confirmButtonClasses} self-start`}>Confirm it is right</SubmitButton>
 </form>

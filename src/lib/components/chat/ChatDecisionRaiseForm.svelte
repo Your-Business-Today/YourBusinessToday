@@ -10,7 +10,7 @@
 
 	let { message, people, onRaised }: { message: ChatRoomMessage; people: ChatPerson[]; onRaised: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Decision raised' });
 	const hasWords = $derived(message.body !== '');
 </script>
 
@@ -33,5 +33,5 @@
 		</select>
 	</FormField>
 	<FormErrorNote message={tracker.errorMessage} />
-	<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Raising…">Raise the decision</Button>
+	<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Raising…">Raise the decision</Button>
 </form>

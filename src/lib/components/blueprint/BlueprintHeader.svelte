@@ -33,7 +33,7 @@
 			action="?/readBlueprint"
 			use:enhance={tracker.submit()}
 		>
-			<SubmitButton isSaving={tracker.isSaving} savingLabel="Reading…" class={headerButtonClasses}>
+			<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Reading…" class={headerButtonClasses}>
 				Read from GitHub
 			</SubmitButton>
 		</form>
