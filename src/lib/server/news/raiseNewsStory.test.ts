@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { storyRaiseDetails } from './raiseNewsStory';
 import type { NewsStory } from '$lib/data/news/newsStoryRules';
+
+vi.mock('$lib/server/payments/supabaseServiceClient', () => ({ supabaseServiceClient: () => ({}) }));
 
 const story: NewsStory = {
 	id: '11111111-1111-4111-8111-111111111111',
