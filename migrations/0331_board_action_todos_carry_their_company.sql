@@ -1,4 +1,4 @@
--- 0330: a to-do a board meeting raised on no project carries the meeting's company.
+-- 0331: a to-do a board meeting raised on no project carries the meeting's company.
 --
 -- From now on the briefing to-dos, the board actions with no project and the Business
 -- News stories raised as one's own to-do carry the company of their meeting or news item,
