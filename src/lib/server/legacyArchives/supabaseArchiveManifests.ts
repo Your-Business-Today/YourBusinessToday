@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { legacyArchiveBucket, manifestFolder, manifestPath } from './legacyArchiveBucket';
+import { parsedJsonOrNull } from '$lib/data/jsonText';
 import { signUploadLink } from '$lib/server/storage/signUploadLink';
 import type { LegacyArchive } from './legacyArchiveRecord';
 
@@ -20,13 +21,5 @@ export async function readLatestManifestOf(supabase: SupabaseClient, archive: Le
 	if (newest === undefined) return null;
 	const { data: file, error: downloadError } = await storage.download(`${folder}/${newest.name}`);
 	if (downloadError !== null) throw downloadError;
-	return parsedOrNull(await file.text());
-}
-
-function parsedOrNull(text: string): unknown | null {
-	try {
-		return JSON.parse(text);
-	} catch {
-		return null;
-	}
+	return parsedJsonOrNull(await file.text());
 }

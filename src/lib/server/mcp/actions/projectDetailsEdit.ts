@@ -25,13 +25,13 @@ function readDatabase(input: Record<string, unknown>, project: Project): Project
 		kind: readOptionalText(input, 'databaseKind') ?? database.kind,
 		server: readOptionalText(input, 'databaseServer') ?? database.server,
 		name: readOptionalText(input, 'databaseName') ?? database.name,
-		user: readDatabaseUser(input, database),
+		user: readUserOfDatabase(input, database),
 		migrationsPath: readOptionalText(input, 'migrationsPath') ?? database.migrationsPath
 	};
 }
 
 /** Unlike the other details, the user can be cleared: blank says the server is Entra-only. */
-function readDatabaseUser(input: Record<string, unknown>, database: ProjectDatabase): string {
+function readUserOfDatabase(input: Record<string, unknown>, database: ProjectDatabase): string {
 	if (input.databaseUser === undefined || input.databaseUser === null) return database.user;
 	return readText(input, 'databaseUser');
 }

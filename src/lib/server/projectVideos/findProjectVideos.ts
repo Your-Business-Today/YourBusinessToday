@@ -36,7 +36,7 @@ export async function findKeptVideo(supabase: SupabaseClient, projectId: string,
 }
 
 /** The project's kept videos in the order they are watched, as many as the library shows: one library's, or both when none is named. */
-export async function readKeptVideos(supabase: SupabaseClient, projectId: string, library?: VideoLibrary): Promise<ProjectVideo[]> {
+export async function readVideosKeptOnProject(supabase: SupabaseClient, projectId: string, library?: VideoLibrary): Promise<ProjectVideo[]> {
 	const kept = supabase.from('project_videos').select(projectVideoColumns).eq('project_id', projectId).not('recorded_at', 'is', null);
 	const inLibrary = library === undefined ? kept : kept.eq('library', library);
 	const { data, error } = await inLibrary

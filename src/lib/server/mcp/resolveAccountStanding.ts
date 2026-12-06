@@ -1,7 +1,7 @@
 import { isAdmitted } from '$lib/server/admission/isAdmitted';
 import { getMemberProjectIds } from '$lib/server/members/getMemberProjectIds';
 import { getMembershipsForAccount } from '$lib/server/organisations/getMembershipsOfOrganisations';
-import { getOwnedProjectIds } from '$lib/server/projects/getOwnedProjectIds';
+import { getProjectIdsOwnedBy } from '$lib/server/projects/getProjectIdsOwnedBy';
 import type { OrganisationMembership } from '$lib/data/organisationAccess';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -33,7 +33,7 @@ export async function resolveAccountStanding(
 		email: data.email ?? '',
 		isAdmin: data.is_admin === true,
 		isStaff: data.is_staff === true || data.is_admin === true,
-		ownedProjectIds: await getOwnedProjectIds(supabase, accountId),
+		ownedProjectIds: await getProjectIdsOwnedBy(supabase, accountId),
 		memberProjectIds: await getMemberProjectIds(supabase, accountId),
 		organisationMemberships: await getMembershipsForAccount(supabase, accountId)
 	};

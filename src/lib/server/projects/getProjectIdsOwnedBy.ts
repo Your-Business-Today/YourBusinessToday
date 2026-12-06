@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /** The projects an owner owns, in the order of their projects board. */
-export async function getOwnedProjectIds(
+export async function getProjectIdsOwnedBy(
 	supabase: SupabaseClient,
 	ownerId: string
 ): Promise<string[]> {

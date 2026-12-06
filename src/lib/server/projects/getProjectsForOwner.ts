@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { parseProjectRecord, type Project } from '$lib/server/projects/projectRecord';
 import type { AssignedTaskCounts } from '$lib/server/projects/getAssignedTaskCounts';
-import { getOwnedProjectTallies, type ProjectTally, type TaskTally } from './ownedProjectTallies';
+import { getTalliesOfOwnedProjects, type ProjectTally, type TaskTally } from './ownedProjectTallies';
 import { findInternalProjectIds } from './findInternalProjectIds';
 
 export type ProjectProgress = TaskTally & { assignedTaskCount: number; longTermGoalCount: number };
@@ -22,7 +22,7 @@ export async function getProjectsForOwner(
 		.order('priority', { ascending: true });
 	const [{ data, error }, tallyByProject, countsByProject] = await Promise.all([
 		projectsRead,
-		getOwnedProjectTallies(supabase, ownerId),
+		getTalliesOfOwnedProjects(supabase, ownerId),
 		assignedTaskCounts
 	]);
 	if (error) throw error;

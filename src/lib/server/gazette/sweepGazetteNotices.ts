@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { daysToSweep } from '$lib/server/companiesHouse/accounts/daysToSweep';
 import { listInsolvencyNotices } from './listInsolvencyNotices';
 import { matchRegisterCompanies } from '$lib/server/register/matchRegisterCompanies';
-import { readNoticeCompanyNumber } from './readNoticeCompanyNumber';
+import { readCompanyNumberOfNotice } from './readCompanyNumberOfNotice';
 import { recordGazetteNotice } from './recordGazetteNotice';
 import { fileGatheredStories } from '$lib/server/news/gathering/fileGatheredStories';
 import { findNewsWatchers } from '$lib/server/news/gathering/newsWatchers';
@@ -62,7 +62,7 @@ async function withCompanyNumbers(notices: GazetteNotice[]): Promise<GazetteNoti
 			continue;
 		}
 		opened += 1;
-		numbered.push({ ...notice, companyNumber: await readNoticeCompanyNumber(notice.noticeId) });
+		numbered.push({ ...notice, companyNumber: await readCompanyNumberOfNotice(notice.noticeId) });
 	}
 	return numbered;
 }

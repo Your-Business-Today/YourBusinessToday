@@ -1,6 +1,7 @@
 import { textField, proseField } from '$lib/server/mcp/actionTypes';
 import { todoLimits, todoStatusOrder } from '$lib/data/todo';
 import { companyFieldName } from '$lib/server/mcp/companyScopeAccess';
+import { nobodyWaiting } from '$lib/data/batonRule';
 
 export const todoIdField = textField('The to-do, as list_my_todos gives it');
 
@@ -19,7 +20,7 @@ export const todoPlaceFields = {
 	owner: textField(
 		'Whose to-do it is: their email or account id, as list_project_people gives it. Without ' +
 			'taskId it goes on their own list, for anyone you share a project or an organisation ' +
-			'with. Leave it out for the person you are with. Say "nobody" for one anyone on the ' +
+			`with. Leave it out for the person you are with. Say "${nobodyWaiting}" for one anyone on the ` +
 			'task’s project may take; that needs taskId'
 	)
 };

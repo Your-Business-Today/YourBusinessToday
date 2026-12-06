@@ -1,7 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { DocumentLimits } from '$lib/projectDocuments/documentLimits';
 import { documentTable } from './projectDocumentFiles';
-import { documentUploadColumns, parseDocumentUpload, parseKeptDocument, projectDocumentColumns } from './projectDocumentRecord';
+import { grantedUploadColumns, parseGrantedUpload } from '$lib/server/storage/grantedUploadRecord';
+import { parseKeptDocument, projectDocumentColumns } from './projectDocumentRecord';
 import { ownerColumnOf, type DocumentOwner } from '$lib/projectDocuments/documentOwner';
 import type { DocumentAdder } from './documentAdder';
 import type { GrantedUpload } from '$lib/server/storage/recordArrivedUpload';
@@ -14,7 +15,7 @@ export async function findDocumentUpload(supabase: SupabaseClient, adder: Docume
 	const { owner } = adder;
 	const { data, error } = await supabase
 		.from(documentTable)
-		.select(documentUploadColumns)
+		.select(grantedUploadColumns)
 		.eq('id', documentId)
 		.eq(ownerColumnOf(owner), owner.id)
 		.eq('added_by', adder.accountId)
@@ -22,7 +23,7 @@ export async function findDocumentUpload(supabase: SupabaseClient, adder: Docume
 		.maybeSingle();
 	if (error) throw error;
 	if (data === null) return null;
-	return parseDocumentUpload(data);
+	return parseGrantedUpload(data);
 }
 
 /** The owner's document with that id once it is kept; a file still awaited is not on its documents yet. */
@@ -40,7 +41,7 @@ export async function findKeptDocument(supabase: SupabaseClient, owner: Document
 }
 
 /** The owner's kept documents in the order they are listed, as many as the page shows. */
-export async function readKeptDocuments(supabase: SupabaseClient, owner: DocumentOwner): Promise<KeptDocument[]> {
+export async function readDocumentsKeptFor(supabase: SupabaseClient, owner: DocumentOwner): Promise<KeptDocument[]> {
 	const { data, error } = await supabase
 		.from(documentTable)
 		.select(projectDocumentColumns)
