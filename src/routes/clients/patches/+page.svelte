@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import CoverageTable from '$lib/components/clients/coverage/CoverageTable.svelte';
 	import CreatePatchForm from '$lib/components/clients/patches/CreatePatchForm.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
@@ -20,7 +21,8 @@
 		<PageTitle>Territories</PageTitle>
 		<p class="text-ink-muted">The ground being worked, by postcode district: how much of each has had its accounts read, and what was picked from it. The districts are read one at a time, in the reading order below: move one up or down to change what is read next. Redo reads a covered district again.</p>
 	</div>
-	<FormErrorNote message={form?.message ?? data.notice} />
+	<FormOutcomeNote message={form?.message} />
+	<FormErrorNote message={form?.message === undefined ? data.notice : null} />
 	<DashboardPanel title="Reading order" count={readingOrder.length}>
 		<ReadingOrderTable rows={readingOrder} />
 	</DashboardPanel>

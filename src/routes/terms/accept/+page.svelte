@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Button from '$lib/components/site/Button.svelte';
-	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import LegalSections from '$lib/components/site/LegalSections.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import { termsChangedSections } from '$lib/data/legal/termsChangedSections';
@@ -41,7 +41,7 @@
 					generates is not professional advice and that I must check it before relying on it.
 				</span>
 			</label>
-			<FormErrorNote message={form?.message ?? null} />
+			<FormOutcomeNote message={form?.message} />
 			<Button type="submit" look="primary">Accept and carry on</Button>
 		</form>
 		<form method="POST" action="/account?/signOut" class="border-t border-line px-5 py-3">

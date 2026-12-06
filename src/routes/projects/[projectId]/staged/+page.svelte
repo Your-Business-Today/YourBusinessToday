@@ -4,7 +4,7 @@
 	import { developmentPages } from '$lib/components/projects/developmentPages';
 	import ProjectPageHeader from '$lib/components/projects/ProjectPageHeader.svelte';
 	import StagedTasksPanel from '$lib/components/projects/StagedTasksPanel.svelte';
-	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data, form } = $props();
@@ -25,6 +25,6 @@
 
 <div class={workspaceBodyClasses}>
 	<DevelopmentTabs projectId={project.id} selected={developmentPages.staged} counts={data.developmentTabCounts} />
-	<FlashMessage message={form?.message} />
+	<FormOutcomeNote message={form?.message} />
 	<StagedTasksPanel {stagedTasks} {deliveryFacts} actions={hasRepository ? deployNow : undefined} />
 </div>

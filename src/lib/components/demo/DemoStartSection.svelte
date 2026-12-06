@@ -1,6 +1,6 @@
 <script lang="ts">
 	import DemoKindChoiceCard from '$lib/components/demo/DemoKindChoiceCard.svelte';
-	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import { demoKindChoices } from '$lib/data/demo/demoKindChoices';
 
 	let { message }: { message: string | null } = $props();
@@ -29,5 +29,5 @@
 			<DemoKindChoiceCard {choice} />
 		{/each}
 	</div>
-	<div class="mt-4"><FormErrorNote {message} /></div>
+	<div class="mt-4"><FormOutcomeNote {message} /></div>
 </section>

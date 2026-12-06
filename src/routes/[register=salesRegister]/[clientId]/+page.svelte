@@ -16,7 +16,7 @@
 	import CompanyProfileForm from '$lib/components/clients/CompanyProfileForm.svelte';
 	import LeadTabs from '$lib/components/clients/leadTabs/LeadTabs.svelte';
 	import OpenLeadOrganisationButton from '$lib/components/clients/leadTabs/OpenLeadOrganisationButton.svelte';
-	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import ClientProjectsSection from '$lib/components/clients/ClientProjectsSection.svelte';
 	import ClientSupportSection from '$lib/components/clients/ClientSupportSection.svelte';
 	import { quietButtonClasses } from '$lib/components/site/formStyles';
@@ -40,7 +40,7 @@
 		<ClientHeader {client} {parent} approval={data.approval} premises={data.premises} figures={data.figures} standing={data.standing} staffMembers={data.staffMembers} />
 		<LeadTabs company={client} shownTab={leadTabKeys.overview} />
 	</div>
-	<FormErrorNote message={form?.message ?? null} />
+	<FormOutcomeNote message={form?.message} />
 
 	<section class="flex flex-col gap-4">
 		<div class="flex items-center justify-between gap-4">

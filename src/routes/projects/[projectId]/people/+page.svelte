@@ -2,7 +2,7 @@
 	import DevelopmentTabs from '$lib/components/projects/DevelopmentTabs.svelte';
 	import ProjectPageHeader from '$lib/components/projects/ProjectPageHeader.svelte';
 	import ProjectPeoplePanel from '$lib/components/members/ProjectPeoplePanel.svelte';
-	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import { developmentPages } from '$lib/components/projects/developmentPages';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
@@ -19,6 +19,6 @@
 
 <div class={workspaceBodyClasses}>
 	<DevelopmentTabs projectId={project.id} selected={developmentPages.people} counts={data.developmentTabCounts} />
-	<FlashMessage message={form?.message} />
+	<FormOutcomeNote message={form?.message} />
 	<ProjectPeoplePanel {people} {isOwner} />
 </div>

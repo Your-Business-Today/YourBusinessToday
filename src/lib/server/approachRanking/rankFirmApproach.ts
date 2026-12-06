@@ -2,11 +2,12 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { emailOrderOf, emailedFirmOf, moveToPlace } from '$lib/data/approachRanking/readyOrder';
 import { normaliseCompanyNumber, validateCompanyNumber } from '$lib/data/prospectRules';
 import { placeRefusal } from '$lib/data/approachRanking/rankRules';
+import { readFirmNames } from '$lib/server/register/readFirmNames';
 import { readReadyOrder } from './readReadyOrder';
 import { writeRankOrder } from './rankWriter';
 
-/** What a move did: the firm whose email moved, the place it now holds and how many emails are ready. */
-export type Ranked = { companyNumber: string; place: number; readyCount: number };
+/** What a move did: the firm whose email moved, by number and by name, the place it now holds and how many emails are ready. */
+export type Ranked = { companyNumber: string; name: string; place: number; readyCount: number };
 
 export const notAtReadyToSend = 'That firm has no email at Ready to send, so there is nothing to rank. Nothing was moved.';
 
@@ -26,10 +27,11 @@ export async function rankFirmApproach(supabase: SupabaseClient, companyNumberAs
 	if (refusal !== null) return refusal;
 	const placeAsked = place as number;
 	await writeRankOrder(supabase, moveToPlace(emailOrder, emailedFirmOf(firm), placeAsked));
-	return { companyNumber, place: placeAsked, readyCount: emailOrder.length };
+	const [name] = await readFirmNames(supabase, [companyNumber]);
+	return { companyNumber, name, place: placeAsked, readyCount: emailOrder.length };
 }
 
 /** The move in a sentence, for the page and the connector alike. */
-export function describeRanked({ companyNumber, place, readyCount }: Ranked): string {
-	return `The email for ${companyNumber} is now at place ${place} of ${readyCount} at Ready to send. Nothing was sent.`;
+export function describeRanked({ name, place, readyCount }: Ranked): string {
+	return `The email for ${name} is now at place ${place} of ${readyCount} at Ready to send. Nothing was sent.`;
 }

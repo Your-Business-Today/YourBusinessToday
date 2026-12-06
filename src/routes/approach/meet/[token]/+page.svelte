@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Button from '$lib/components/site/Button.svelte';
-	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import MeetingTimeChoice from '$lib/components/preOnboarding/MeetingTimeChoice.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import PreOnboardingQuestionFields from '$lib/components/preOnboarding/PreOnboardingQuestionFields.svelte';
@@ -32,7 +32,7 @@
 			A few questions about how the business runs today, about the business and its roles, never about anyone by name. Leave
 			blank anything you would rather not answer. Then choose a time to meet.
 		</p>
-		<FormErrorNote message={form?.message ?? null} />
+		<FormOutcomeNote message={form?.message} />
 		<form method="POST" action="?/book" class="flex flex-col gap-6">
 			{#each preOnboardingQuestions as question (question.number)}
 				<PreOnboardingQuestionFields {question} {given} />

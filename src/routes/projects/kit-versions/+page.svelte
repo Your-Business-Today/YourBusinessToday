@@ -4,7 +4,7 @@
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import { enhance } from '$app/forms';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
-	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import KitVersionRow from '$lib/components/projects/KitVersionRow.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import {
@@ -55,7 +55,7 @@
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
-	<FlashMessage message={form?.message} />
+	<FormOutcomeNote message={form?.message} />
 	<DashboardPanel title="Repositories" count={entries.length}>
 		{#if entries.length === 0}
 			<p class={panelEmptyClasses}>No project of yours has a repository recorded yet.</p>

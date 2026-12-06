@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import CompaniesHouseLookResults from '$lib/components/salesSearch/CompaniesHouseLookResults.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
@@ -24,7 +25,8 @@
 		<PageTitle>Search</PageTitle>
 		<SalesSearchBox {words} />
 	</div>
-	<FormErrorNote message={form?.message ?? data.notice} />
+	<FormOutcomeNote message={form?.message} />
+	<FormErrorNote message={form?.message === undefined ? data.notice : null} />
 	{#if hasSearched}
 		<DashboardPanel title="Ours" count={found.length}>
 			<FoundRecordsTable {found} emptyMessage={`Nothing on the Pipeline, Leads, Clients or People matches “${words}”.`} />

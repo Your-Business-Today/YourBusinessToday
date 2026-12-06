@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ClientTable from '$lib/components/clients/ClientTable.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
-	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import RegisterStageTabs from './RegisterStageTabs.svelte';
 	import PitchStepTabs from './PitchStepTabs.svelte';
 	import SalesSearchBox from '$lib/components/salesSearch/SalesSearchBox.svelte';
@@ -54,7 +54,7 @@
 			<PitchStepTabs {register} pitchFilter={reading.pitchFilter} pitchCount={reading.pitchCount} pitchFilterCounts={reading.pitchFilterCounts} />
 		</nav>
 	{/if}
-	<FormErrorNote {message} />
+	<FormOutcomeNote {message} />
 	{@render children?.()}
 	{#if clients.length === 0}
 		<EmptyState message={emptyMessage} />
