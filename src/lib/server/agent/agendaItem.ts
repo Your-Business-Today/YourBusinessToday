@@ -36,7 +36,7 @@ export const agendaKindLabels: Record<AgendaKind, string> = {
 	goal: 'A long term goal to make current'
 };
 
-/** The kinds the person owes themselves: raised on every project they are on, whatever its status. */
+/** The kinds the person owes themselves: raised on every active project they are on, or on hold or closed when asked. */
 export const owedKinds: AgendaKind[] = ['information', 'setup', 'task', 'promise', 'todo'];
 
 /** What an item is said on: a goal or a task. */

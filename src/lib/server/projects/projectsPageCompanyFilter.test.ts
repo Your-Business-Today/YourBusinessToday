@@ -10,6 +10,7 @@ import type { FramePicks } from '$lib/components/frame/framePicks';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 const { fixture } = vi.hoisted(() => ({ fixture: () => import('./projectsPageCompany.fixture') }));
+vi.mock('$lib/server/projects/getSetAsideProjectIds', () => ({ getSetAsideProjectIds: async () => [] }));
 vi.mock('$lib/server/conversations/getOpenQuestionRows', async () => (await fixture()).questionRowsModule);
 vi.mock('$lib/server/accounts/getAccountsById', async () => (await fixture()).accountsModule);
 vi.mock('$lib/server/organisations/getOrganisation', async () => (await fixture()).organisationModule);

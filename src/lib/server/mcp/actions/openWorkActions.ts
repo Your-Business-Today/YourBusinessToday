@@ -7,6 +7,7 @@ import { getWhatPersonOwes } from '$lib/server/owed/whatPersonOwes';
 import { reachableProjectIds } from '../projectAccess';
 import { objectSchema, readOptionalText, textField } from '../actionTypes';
 import type { Account } from '$lib/server/accounts/accountRecord';
+import { setAsideNote } from './setAsideNote';
 import type { McpAction } from '../actionTypes';
 import type { CompanyScope } from '$lib/server/owed/companyScope';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -25,7 +26,7 @@ export const openWorkActions: McpAction[] = [
 		audience: 'everyone',
 		isWrite: false,
 		summary:
-			'how many tasks, asks and to-dos a person has open, and which: a real count across every project you can see',
+			'how many tasks, asks and to-dos a person has open, and which: a real count across every active project you can see',
 		guidance:
 			'Use it for every "how many…", "what does X have", "what is on X’s plate" or "has X got anything" ' +
 			'question, about yourself or anyone on your projects. It counts every open task whose next ' +
@@ -54,7 +55,7 @@ async function readOpenWork(caller: McpCaller, words: string | null, scope: Comp
 	const todos = isCaller ? everyTodo : everyTodo.filter((todo) => isPromisedOn(todo, projectIds));
 	const groups = await splitByCompany(caller.supabase, scope, companiesOfTodos(todos));
 	const work = { ...owes, todos, name: nameOf(found), isCaller, organisation, projectCount: projectIds.length };
-	return describeOpenWorkByCompany(work, groups);
+	return describeOpenWorkByCompany(work, groups) + setAsideNote(scope);
 }
 
 function isPromisedOn(todo: { taskId: string | null; projectId: string | null }, projectIds: string[]): boolean {

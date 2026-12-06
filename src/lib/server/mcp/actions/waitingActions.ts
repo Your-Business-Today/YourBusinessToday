@@ -5,6 +5,7 @@ import { readCompanyScope } from '../companyScopeAccess';
 import { readWaitingOnMe } from './waitingOnMe';
 import { companiesOfTodos, splitByCompany } from '$lib/server/owed/companyGroups';
 import { objectSchema, readOptionalText, textField } from '../actionTypes';
+import { setAsideNote } from './setAsideNote';
 import type { McpAction } from '../actionTypes';
 
 export const titleNameField = textField(
@@ -41,7 +42,7 @@ export const waitingActions: McpAction[] = [
 			const whole = await readWaitingOnMe(caller, readOptionalText(input, 'name'), scope);
 			const otherCompanies = [...organisationsAsking(whole.documentInput), ...companiesOfTodos(whole.todos)];
 			const groups = await splitByCompany(caller.supabase, scope, otherCompanies);
-			return describeWaitingOnMe(whole, groups, scope, caller.accountId);
+			return describeWaitingOnMe(whole, groups, scope, caller.accountId) + setAsideNote(scope);
 		}
 	}
 ];

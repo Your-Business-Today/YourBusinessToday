@@ -24,6 +24,6 @@ describe('which tool the plain question reaches', () => {
 		expect(count).toContain('never say "none" without it');
 		const tool = describeMcpTools().find((candidate) => candidate.name === 'count_open_work');
 		const schema = tool?.inputSchema as { properties: Record<string, unknown> };
-		expect(Object.keys(schema.properties)).toEqual(['person', 'organisationId']);
+		expect(Object.keys(schema.properties)).toEqual(['person', 'organisationId', 'includeProjectsOnHold']);
 	});
 });

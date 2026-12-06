@@ -9,6 +9,7 @@ const { fixture, emptyBoard } = vi.hoisted(() => ({
 	fixture: () => import('./companyScope.fixture'),
 	emptyBoard: () => ({ projectNamesById: new Map(), goalsById: new Map(), tasksById: new Map() })
 }));
+vi.mock('$lib/server/projects/getSetAsideProjectIds', () => ({ getSetAsideProjectIds: async () => [] }));
 vi.mock('$lib/server/conversations/getQuestionsWaitingOn', async () => (await fixture()).questionsModule);
 vi.mock('$lib/server/projects/getAssignedTasks', async () => (await fixture()).assignedModule);
 vi.mock('$lib/server/projects/getTasksToFollowUp', async () => (await fixture()).followUpsModule);
