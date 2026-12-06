@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { documentVersionColumns, parseDocumentVersion, parseVersionUpload, versionUploadColumns } from './documentVersionRecord';
+import { grantedUploadColumns, parseGrantedUpload } from '$lib/server/storage/grantedUploadRecord';
+import { documentVersionColumns, parseDocumentVersion } from './documentVersionRecord';
 import { documentVersionTable } from './projectDocumentFiles';
 import type { DocumentVersion } from '$lib/projectDocuments/documentVersion';
 import type { GrantedUpload } from '$lib/server/storage/recordArrivedUpload';
@@ -54,7 +55,7 @@ export async function nextVersionNumber(supabase: SupabaseClient, documentId: st
 export async function findVersionUpload(supabase: SupabaseClient, documentId: string, accountId: string): Promise<GrantedUpload | null> {
 	const { data, error } = await supabase
 		.from(documentVersionTable)
-		.select(versionUploadColumns)
+		.select(grantedUploadColumns)
 		.eq('document_id', documentId)
 		.eq('added_by', accountId)
 		.is('recorded_at', null)
@@ -63,5 +64,5 @@ export async function findVersionUpload(supabase: SupabaseClient, documentId: st
 		.maybeSingle();
 	if (error) throw error;
 	if (data === null) return null;
-	return parseVersionUpload(data);
+	return parseGrantedUpload(data);
 }
