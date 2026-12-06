@@ -56,33 +56,34 @@ From Companies House: a solid band across the top, near-square corners, rules in
 
 ## Dark
 
-Head Office is light by default. Its dark variant, *Head Office with the lights off*, was drawn on the comparison page and asked for by James on 4 Dec 2026. Every role token in `src/app.css` holds both values as `light-dark(light, dark)`, so the band, corners, type and spacing are the same in both and only the colours change. A token is never given a dark value anywhere else.
+Head Office is light by default. Its dark variant, *Head Office with the lights off*, was asked for by James on 4 Dec 2026 and first drawn in navy. On 6 Dec 2026 he found that "blue on blue" and asked for "black, or like slightly off black", so the dark fills, rules and text tones are neutral: an off-black page with a small step of depth to `surface` and to `raised`, and no blue in any of them. The colour on a dark page is the brand's own: the blue action, the green positive, the yellow focus ring and the red full stop of the mark. Every role token in `src/app.css` holds both values as `light-dark(light, dark)`, so the band, corners, type and spacing are the same in both and only the colours change. A token is never given a dark value anywhere else.
 
 | Token | Light | Dark |
 |---|---|---|
-| `page` | `#eef1f4` | `#0d1622` |
-| `surface` | `#ffffff` | `#15202e` |
-| `raised` | `#f4f6f8` | `#1c2a3a` |
-| `line` | `#d5dbe1` | `#2a3a4d` |
-| `line-strong` | `#98a3af` | `#52647a` |
-| `ink` | `#111b26` | `#eef2f6` |
-| `ink-muted` | `#364250` | `#c3ccd6` |
-| `ink-subtle` | `#586472` | `#9aa7b5` |
-| `ink-faint` | `#6b7682` | `#7f8c9b` |
-| `action` | `#1a5fb4` | `#7db4f5` |
-| `action-ink` | `#ffffff` | `#0d1622` |
-| `band` | `#10294a` | `#0a1e38` |
-| `band-raised` | `#1d3a5f` | `#17304f` |
-| `band-edge` | the band itself | `#2a3a4d`, the `line` under the band so it parts from the page |
-| `band-ink`, `band-muted` | unchanged | unchanged |
-| `positive` on `positive-ground` | `#1b7a4e` on `#dff1e7` | `#4cc38a` on `#12301f` |
-| `caution` on `caution-ground` | `#7d5700` on `#fbefcf` | `#e6b450` on `#33280d` |
-| `negative` on `negative-ground` | `#b3261e` on `#f9dfdc` | `#f0766b` on `#3a1815` |
-| `information` on `information-ground` | `#1a5fb4` on `#e0ebf8` | `#7db4f5` on `#14283f` |
+| `page` | `#eef1f4` | `#0b0b0c` |
+| `surface` | `#ffffff` | `#141415` |
+| `raised` | `#f4f6f8` | `#1d1d1f` |
+| `line` | `#d5dbe1` | `#2b2b2e` |
+| `line-strong` | `#98a3af` | `#66666c` |
+| `ink` | `#111b26` | `#f3f3f4` |
+| `ink-muted` | `#364250` | `#c8c8cc` |
+| `ink-subtle` | `#586472` | `#a1a1a6` |
+| `ink-faint` | `#6b7682` | `#86868c` |
+| `action` | `#1a5fb4` | `#6eaaf5` |
+| `action-ink` | `#ffffff` | `#0b0b0c` |
+| `band` | `#10294a` | `#050506`, the darkest fill on the page |
+| `band-raised` | `#1d3a5f` | `#1d1d1f` |
+| `band-edge` | the band itself | `#2b2b2e`, the `line` under the band so it parts from the page |
+| `band-ink` | `#ffffff` | unchanged |
+| `band-muted` | `#b4c2d3` | `#a1a1a6` |
+| `positive` on `positive-ground` | `#1b7a4e` on `#dff1e7` | `#4cc38a` on `#0f2b1d` |
+| `caution` on `caution-ground` | `#7d5700` on `#fbefcf` | `#e6b450` on `#2e2409` |
+| `negative` on `negative-ground` | `#b3261e` on `#f9dfdc` | `#f0766b` on `#351512` |
+| `information` on `information-ground` | `#1a5fb4` on `#e0ebf8` | `#6eaaf5` on `#10243b` |
 | `mark` | `#d6402f` | `#ff6b5e`, as on the band |
-| `focus-gap` | `#111b26` | `#0d1622`: the ring is `0 0 0 2px focus-gap, 0 0 0 5px focus` in both |
+| `focus-gap` | `#111b26` | `#0b0b0c`: the ring is `0 0 0 2px focus-gap, 0 0 0 5px focus` in both |
 | `scrim` | `#111b26` | `#000000`, at 60% in both |
-| `daylight`, `platform`, `etch`, `slate` | deepened | their light tints: `#d3dee6`, `#eef4f8`, `#a9bac7`, `#2f4358` |
+| `daylight`, `platform`, `etch`, `slate` | deepened | neutral light tints: `#dcdce0`, `#f3f3f4`, `#b0b0b6`, `#303034` |
 | `sky`, `lilac`, `teal`, `peach`, `rose` | deepened | their light tints: `#7cc6ff`, `#b9a8ff`, `#56d1c4`, `#ffab7a`, `#f29bcb` |
 | `map-paper`, `map-ink`, `map-grid` | unchanged | unchanged: a map and the whiteboard are paper in both |
 
