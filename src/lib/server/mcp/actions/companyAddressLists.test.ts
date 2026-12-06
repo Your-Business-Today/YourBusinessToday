@@ -7,6 +7,7 @@ import { waitingActions } from './waitingActions';
 import type { McpCaller } from '../resolveMcpCaller';
 
 const { fixture } = vi.hoisted(() => ({ fixture: () => import('./companyScope.fixture') }));
+vi.mock('$lib/server/projects/getSetAsideProjectIds', () => ({ getSetAsideProjectIds: async () => [] }));
 vi.mock('$lib/server/conversations/getQuestionsWaitingOn', async () => (await fixture()).questionsModule);
 vi.mock('$lib/server/projects/getAssignedTasks', async () => (await fixture()).assignedModule);
 vi.mock('$lib/server/projects/getTasksToFollowUp', async () => (await fixture()).followUpsModule);

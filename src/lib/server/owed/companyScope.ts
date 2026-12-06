@@ -6,9 +6,10 @@ export type NamedCompany = { id: string; name: string };
 
 /**
  * Whose work a list shows: the projects it reads over, and the one organisation they belong to, or
- * null when the list runs across every organisation the person works for.
+ * null when the list runs across every organisation the person works for. The projects on hold or
+ * closed that were left out of it, when any were, are named so nothing on them slips back in.
  */
-export type CompanyScope = { projectIds: string[]; organisation: ScopedOrganisation | null };
+export type CompanyScope = { projectIds: string[]; organisation: ScopedOrganisation | null; setAsideProjectIds?: string[] };
 
 type OnAProject = { projectId: string | null };
 
@@ -33,12 +34,20 @@ export function isTodoOfScopeCompany(todo: TodoCompanyPlace, scope: CompanyScope
 
 /** A to-do shows in every list no organisation narrows, and in a narrowed one only when it is that company's. */
 export function isTodoInScope(todo: TodoCompanyPlace, scope: CompanyScope): boolean {
+	if (isSetAside(todo.projectId, scope)) return false;
 	if (scope.organisation === null) return true;
 	return isTodoOfScopeCompany(todo, scope);
 }
 
 /** Whether a project's work belongs in the list: every project's does when no organisation narrows it. */
 export function isProjectWithinScope(projectId: string, scope: CompanyScope): boolean {
+	if (isSetAside(projectId, scope)) return false;
 	if (scope.organisation === null) return true;
 	return scope.projectIds.includes(projectId);
+}
+
+/** Whether a project is one on hold or closed that the list left out. */
+function isSetAside(projectId: string | null, scope: CompanyScope): boolean {
+	const setAsideProjectIds = scope.setAsideProjectIds ?? [];
+	return projectId !== null && setAsideProjectIds.includes(projectId);
 }

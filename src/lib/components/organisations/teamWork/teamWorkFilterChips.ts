@@ -1,6 +1,7 @@
 import { internalStatusLabels } from '$lib/data/internalStatus';
-import { jobsShownBy, nobodyAssigned, type TeamWorkFilter, type TeamWorkFilterField } from '$lib/data/teamWorkFilter';
+import { everyJob as noFilter, jobsShownBy, nobodyAssigned, type TeamWorkFilter, type TeamWorkFilterField } from '$lib/data/teamWorkFilter';
 import { taskStatusOrder, doneTaskStatus } from '$lib/data/taskStatus';
+import { projectStandingLabels, projectStandingOrder } from '$lib/data/projectStanding';
 import type { TeamPerson } from '$lib/data/teamPeople';
 import type { TeamWorkItem } from '$lib/data/organisationTeamWork';
 
@@ -14,6 +15,11 @@ type Choice = { value: string; label: string; title: string };
 const openStatuses = taskStatusOrder.filter((status) => status !== doneTaskStatus);
 const fewestProductsWorthFiltering = 2;
 
+const standingChoices: Choice[] = projectStandingOrder.map((standing) => {
+	const label = projectStandingLabels[standing];
+	return { value: standing, label, title: `Open jobs on products that are ${label.toLowerCase()}` };
+});
+
 const statusChoices: Choice[] = openStatuses.map((status) => {
 	const label = internalStatusLabels[status];
 	return { value: status, label, title: `Open jobs marked ${label}` };
@@ -22,15 +28,25 @@ const statusChoices: Choice[] = openStatuses.map((status) => {
 /** The jobs the filter bar works from: the tab's, which its counts are of, and every tab's, which its choices come from. */
 export type FilterSource = { tabJobs: TeamWorkItem[]; everyJob: TeamWorkItem[]; people: TeamPerson[]; viewerId: string };
 
-/** The filter bar's groups: who has the jobs, their product, where they stand, each choice counting the tab's jobs it would show. */
+/**
+ * The filter bar's groups: whether their products are active, on hold or closed, who has the jobs, their product, where they stand,
+ * each choice counting the tab's jobs it would show. Only the people and products of the jobs standing as asked are offered.
+ */
 export function teamWorkFilterChips(source: FilterSource, filter: TeamWorkFilter): FilterChipGroup[] {
 	const chipsFor = (field: TeamWorkFilterField, choices: Choice[]) => choices.map((choice) => chipOf(source.tabJobs, filter, field, choice));
-	const productChoices = productChoicesOf(source.everyJob);
-	const assigned = { label: 'Next move', chips: chipsFor('assignedTo', assigneeChoicesOf(source)) };
+	const jobsStandingAsAsked = jobsShownBy(source.everyJob, { ...noFilter, standing: filter.standing });
+	const productChoices = productChoicesOf(jobsStandingAsAsked);
+	const standings = { label: 'Projects', chips: chipsFor('standing', standingChoices).map(withProductCleared) };
+	const assigned = { label: 'Next move', chips: chipsFor('assignedTo', assigneeChoicesOf({ ...source, everyJob: jobsStandingAsAsked })) };
 	const products = { label: 'Product', chips: chipsFor('productId', productChoices) };
 	const statuses = { label: 'Status', chips: chipsFor('status', statusChoices) };
 	const isProductWorthFiltering = productChoices.length >= fewestProductsWorthFiltering;
-	return isProductWorthFiltering ? [assigned, products, statuses] : [assigned, statuses];
+	return isProductWorthFiltering ? [standings, assigned, products, statuses] : [standings, assigned, statuses];
+}
+
+/** Moving between active, on hold and closed lets go of the product picked, which the new choice may not offer. */
+function withProductCleared(chip: FilterChip): FilterChip {
+	return { ...chip, nextFilter: { ...chip.nextFilter, productId: null } };
 }
 
 function chipOf(items: TeamWorkItem[], filter: TeamWorkFilter, field: TeamWorkFilterField, choice: Choice): FilterChip {
