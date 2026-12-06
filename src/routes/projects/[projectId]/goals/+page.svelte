@@ -3,7 +3,7 @@
 	import GoalListPanel from '$lib/components/goals/GoalListPanel.svelte';
 	import ProjectPageHeader from '$lib/components/projects/ProjectPageHeader.svelte';
 	import ProjectStatePanel from '$lib/components/projects/ProjectStatePanel.svelte';
-	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import { currentGoalHorizon, longTermGoalHorizon } from '$lib/data/goalHorizon';
 	import { departments } from '$lib/data/department';
 	import { developmentPages } from '$lib/components/projects/developmentPages';
@@ -22,7 +22,7 @@
 
 <div class={workspaceBodyClasses}>
 	<DevelopmentTabs projectId={project.id} selected={developmentPages.goals} counts={data.developmentTabCounts} />
-	<FlashMessage message={form?.message} />
+	<FormOutcomeNote message={form?.message} />
 	<ProjectStatePanel {projectState} {people} />
 	<div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
 		<GoalListPanel {goalSummaries} horizon={currentGoalHorizon} department={departments.development} />

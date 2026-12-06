@@ -7,9 +7,10 @@ import { noSuchPickedFirm } from '$lib/data/pickedProspects/pickedProspectAnswer
 import { normaliseCompanyNumber, validateCompanyNumber } from '$lib/data/prospectRules';
 import { readSkipNote } from '$lib/data/pipeline/skipNote';
 import { takeOutFirmDrafts } from '$lib/server/approaches/approachWriter';
+import { readFirmNames } from '$lib/server/register/readFirmNames';
 
-/** What a skip did: the firm it took off the list, how many unsent emails to it went with it, and whether a note saying why was kept. */
-export type Skipped = { companyNumber: string; draftsTakenOut: number; isNoteKept: boolean };
+/** What a skip did: the firm it took off the list, by number and by name, how many unsent emails to it went with it, and whether a note saying why was kept. */
+export type Skipped = { companyNumber: string; name: string; draftsTakenOut: number; isNoteKept: boolean };
 
 /** Who skips the firm, and why in their own words; the why may be left empty. */
 export type SkipAsked = { why: string; skippedBy: string };
@@ -32,5 +33,6 @@ export async function skipFirm(supabase: SupabaseClient, companyNumberAsked: str
 	if (error) throw error;
 	if (note.kept !== null) await insertContextText(supabase, companyNumber, note.kept, skippedBy);
 	const draftsTakenOut = await takeOutFirmDrafts(supabase, companyNumber);
-	return { companyNumber, draftsTakenOut, isNoteKept: note.kept !== null };
+	const [name] = await readFirmNames(supabase, [companyNumber]);
+	return { companyNumber, name, draftsTakenOut, isNoteKept: note.kept !== null };
 }

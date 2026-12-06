@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import { enhance } from '$app/forms';
 	import DisplayNameForm from '$lib/components/account/DisplayNameForm.svelte';
 	import Modal from '$lib/components/site/Modal.svelte';
@@ -34,9 +35,7 @@
 			</SubmitButton>
 		</form>
 	</div>
-	{#if form?.message}
-		<p class="rounded-md border border-positive bg-positive-ground px-5 py-4 text-positive">{form.message}</p>
-	{/if}
+	<FormOutcomeNote message={form?.message} />
 	<div class="flex items-center justify-between rounded-md border border-line bg-surface p-6">
 		<div>
 			<p class="font-display text-sm text-ink-subtle">Display name</p>

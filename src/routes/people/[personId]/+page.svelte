@@ -6,7 +6,7 @@
 	import CapturesSection from '$lib/components/captures/CapturesSection.svelte';
 	import AskClaudeToDraftApproach from '$lib/components/people/AskClaudeToDraftApproach.svelte';
 	import DangerConfirmModal from '$lib/components/site/DangerConfirmModal.svelte';
-	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import Modal from '$lib/components/site/Modal.svelte';
 	import PersonChangesPanel from '$lib/components/people/PersonChangesPanel.svelte';
 	import PersonCompanyList from '$lib/components/people/PersonCompanyList.svelte';
@@ -43,7 +43,7 @@
 		onDraftApproach={() => (isApproachModalOpen = true)}
 		onDelete={() => (isDeleteModalOpen = true)}
 	/>
-	<FormErrorNote message={form?.message ?? null} />
+	<FormOutcomeNote message={form?.message} />
 
 	<PersonAddAnything personId={person.id} />
 

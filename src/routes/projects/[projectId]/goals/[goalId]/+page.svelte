@@ -3,7 +3,7 @@
 	import ConversationThread from '$lib/components/conversations/ConversationThread.svelte';
 	import DangerConfirmModal from '$lib/components/site/DangerConfirmModal.svelte';
 	import EditGoalForm from '$lib/components/goals/EditGoalForm.svelte';
-	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import GoalAutocompletePanel from '$lib/components/goals/GoalAutocompletePanel.svelte';
 	import GoalDetailHeader from '$lib/components/goals/GoalDetailHeader.svelte';
 	import GoalMeasurePanel from '$lib/components/goals/GoalMeasurePanel.svelte';
@@ -33,7 +33,7 @@
 />
 
 <div class={workspaceBodyClasses}>
-	<FlashMessage message={form?.message} />
+	<FormOutcomeNote message={form?.message} />
 	<div class={dashboardGridClasses}>
 		<div class="flex min-w-0 flex-col gap-4">
 			<GoalMeasurePanel {goal} mapOrigin={data.mapOrigin} />

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
-	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import Modal from '$lib/components/site/Modal.svelte';
 	import NewOrganisationForm from '$lib/components/organisations/NewOrganisationForm.svelte';
 	import OrganisationRegister from '$lib/components/organisations/OrganisationRegister.svelte';
@@ -27,7 +27,7 @@
 <OrganisationsPageHeader canCreate={data.canCreate} onNewOrganisation={() => (isNewOrganisationModalOpen = true)} />
 
 <div class={workspaceBodyClasses}>
-	<FlashMessage message={form?.message} />
+	<FormOutcomeNote message={form?.message} />
 	{#if organisations.length === 0}
 		<EmptyState message={emptyMessage} />
 	{:else}
