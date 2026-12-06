@@ -3,6 +3,8 @@
 	import { fly } from 'svelte/transition';
 	import { page } from '$app/state';
 	import NavigationProgressLine from '$lib/components/site/NavigationProgressLine.svelte';
+	import NoticeTray from '$lib/components/site/NoticeTray.svelte';
+	import PageSkeleton from '$lib/components/site/PageSkeleton.svelte';
 	import PortalFrame from '$lib/components/frame/PortalFrame.svelte';
 	import PortalHeader from '$lib/components/portal/PortalHeader.svelte';
 	import SiteFooter from '$lib/components/site/SiteFooter.svelte';
@@ -11,6 +13,7 @@
 	import { viewKeyOf } from '$lib/client/viewTransition';
 	import { isFramedPage } from '$lib/components/frame/framedPaths';
 	import { isPortalPage } from '$lib/portal/portalPaths';
+	import { SlowNavigation } from '$lib/client/slowNavigation.svelte';
 
 	let { children, data } = $props();
 
@@ -18,14 +21,19 @@
 	const isFramed = $derived(isSignedIn && isFramedPage(page.url));
 	const isPortal = $derived(isPortalPage(page.url));
 	const viewKey = $derived(viewKeyOf(page.route, page.params));
+	const slowNavigation = new SlowNavigation();
 </script>
 
 {#snippet pageView()}
-	{#key viewKey}
-		<div in:fly={viewEntrance} class="flex flex-1 flex-col">
-			{@render children()}
-		</div>
-	{/key}
+	{#if slowNavigation.isShowingSkeleton}
+		<PageSkeleton />
+	{:else}
+		{#key viewKey}
+			<div in:fly={viewEntrance} class="flex flex-1 flex-col">
+				{@render children()}
+			</div>
+		{/key}
+	{/if}
 {/snippet}
 
 {#if isFramed}
@@ -55,3 +63,5 @@
 		<SiteFooter />
 	</div>
 {/if}
+
+<NoticeTray />

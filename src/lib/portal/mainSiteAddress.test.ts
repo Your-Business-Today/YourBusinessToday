@@ -23,6 +23,7 @@ const sectionsKeptOnTheMainSite = new Set([
 	'construction-demo',
 	'contact',
 	'demo',
+	'first-terms',
 	'jewel-demo',
 	'links',
 	'oauth',

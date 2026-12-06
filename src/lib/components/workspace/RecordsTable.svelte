@@ -1,6 +1,7 @@
 <script lang="ts" generics="Row">
 	import type { Snippet } from 'svelte';
-	import BrandSpinner from '$lib/components/site/BrandSpinner.svelte';
+	import EmptyState from '$lib/components/site/EmptyState.svelte';
+	import RecordsTableSkeleton from './RecordsTableSkeleton.svelte';
 	import RecordsTableHead from './RecordsTableHead.svelte';
 	import { rowLink } from '$lib/client/rowLink';
 	import { isBoxTicked, rowsInOrder, rowTargetOf, sortAfterPress, type RecordsColumn, type RecordsSort } from './recordsTable';
@@ -73,9 +74,9 @@
 	<RecordsTableHead {columns} {sort} {isSelectable} {isEverythingSelected} onSort={(key) => (sort = sortAfterPress(sort, key))} onSelectEverything={selectEverything} />
 	<tbody class={bodySectionClasses}>
 		{#if isLoading}
-			<tr><td colspan={columnCount} class="py-6"><div class="flex justify-center"><BrandSpinner size={32} /></div></td></tr>
+			<RecordsTableSkeleton {columnCount} />
 		{:else if shownRows.length === 0}
-			<tr><td colspan={columnCount} class="px-6 py-12 text-center text-chalk-subtle">{emptyMessage}</td></tr>
+			<tr><td colspan={columnCount}><EmptyState message={emptyMessage} /></td></tr>
 		{/if}
 		{#each isLoading ? [] : shownRows as row (keyOf(row))}
 			{@const key = keyOf(row)}
@@ -91,7 +92,7 @@
 		{/each}
 	</tbody>
 	{#if totals !== undefined}
-		<tfoot class="border-t border-hairline-strong bg-night font-semibold [&_td]:text-chalk">
+		<tfoot class="border-t border-line-strong bg-raised font-semibold [&_td]:text-ink">
 			<tr>{@render totals()}</tr>
 		</tfoot>
 	{/if}

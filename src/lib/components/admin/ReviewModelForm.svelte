@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import FormField from '$lib/components/site/FormField.svelte';
+	import SavedAt from '$lib/components/site/SavedAt.svelte';
 	import SubmitButton from '$lib/components/site/SubmitButton.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import type { BuildModelSettings } from '$lib/data/buildModels';
@@ -11,21 +12,18 @@
 	const tracker = new FormTracker();
 </script>
 
-<form method="POST" action="?/setReviewModel" use:enhance={tracker.submit()}
-	class="flex flex-wrap items-end gap-3">
-	<FormField label="Reviews local builds">
-		<select name="modelId" value={settings.reviewModelId}
-			class="min-w-48 rounded-full border border-hairline bg-night px-4 py-2 text-sm text-chalk
-				outline-none focus:border-go">
-			{#each settings.models as model (model.modelId)}
-				<option value={model.modelId}>{model.label}</option>
-			{/each}
-		</select>
-	</FormField>
-	<SubmitButton isSaving={tracker.isSaving} savingLabel="Saving…"
-		class="rounded-full border border-go/60 px-4 py-1.5 font-display text-sm text-go transition
-			hover:bg-go hover:text-night">
-		Save
-	</SubmitButton>
+<form method="POST" action="?/setReviewModel" use:enhance={tracker.submit(undefined, { shouldKeepFields: true })}
+	class="flex flex-col gap-3">
 	<FormErrorNote message={tracker.errorMessage} />
+	<div class="flex flex-wrap items-end gap-3">
+		<FormField label="Reviews local builds">
+			<select name="modelId" value={settings.reviewModelId} class="min-w-48">
+				{#each settings.models as model (model.modelId)}
+					<option value={model.modelId}>{model.label}</option>
+				{/each}
+			</select>
+		</FormField>
+		<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Save</SubmitButton>
+		<SavedAt savedAt={tracker.savedAt} />
+	</div>
 </form>

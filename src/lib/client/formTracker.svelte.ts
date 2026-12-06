@@ -7,13 +7,19 @@ type SubmitOptions = { shouldKeepFields?: boolean };
 
 const fallbackErrorMessage = 'Something went wrong — please try again.';
 
+const savedShownForMilliseconds = 2000;
+
 /**
  * Per-form save state: exposes isSaving while a submission is in flight,
+ * isSaved for two seconds after it succeeds with savedAt kept beside it,
  * blocks double submits, and captures the server's fail() message (or a
  * fallback) into errorMessage for inline display.
  */
 export class FormTracker {
 	isSaving = $state(false);
+	isSaved = $state(false);
+	savedAt = $state<Date | null>(null);
+	private savedTimer: ReturnType<typeof setTimeout> | undefined;
 	errorMessage = $state<string | null>(null);
 	failureData = $state<Record<string, unknown> | null>(null);
 
@@ -35,6 +41,7 @@ export class FormTracker {
 				return;
 			}
 			this.isSaving = true;
+			this.isSaved = false;
 			this.reset();
 			return async ({ update, result }) => {
 				try {
@@ -65,6 +72,14 @@ export class FormTracker {
 		await update({ reset: options.shouldKeepFields !== true });
 		this.errorMessage = errorMessageFor(result);
 		this.failureData = failureDataOf(result);
+		if (succeeded) this.showSaved();
+	}
+
+	private showSaved(): void {
+		clearTimeout(this.savedTimer);
+		this.isSaved = true;
+		this.savedAt = new Date();
+		this.savedTimer = setTimeout(() => (this.isSaved = false), savedShownForMilliseconds);
 	}
 }
 

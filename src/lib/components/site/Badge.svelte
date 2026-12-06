@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from './LineIcon.svelte';
 	import { badgeToneClasses, type BadgeTone } from './badgeTones';
 
 	let {
@@ -9,7 +10,7 @@
 	}: { label: string | number; tone?: BadgeTone; hasDot?: boolean; onOpen?: () => void } = $props();
 
 	const shapeClasses =
-		'inline-flex items-center gap-1 rounded px-2 py-0.5 font-display text-xs font-medium whitespace-nowrap';
+		'inline-flex items-center gap-1 rounded px-2 py-0.5 font-display text-xs font-semibold whitespace-nowrap';
 </script>
 
 {#snippet content()}
@@ -22,8 +23,8 @@
 {#if onOpen === undefined}
 	<span class={`${shapeClasses} ${badgeToneClasses[tone]}`}>{@render content()}</span>
 {:else}
-	<button type="button" onclick={onOpen} class={`${shapeClasses} ${badgeToneClasses[tone]} transition hover:text-chalk`}>
+	<button type="button" onclick={onOpen} class={`${shapeClasses} ${badgeToneClasses[tone]} transition hover:text-ink`}>
 		{@render content()}
-		<span aria-hidden="true">›</span>
+		<LineIcon kind="chevronRight" class="h-3 w-3" />
 	</button>
 {/if}

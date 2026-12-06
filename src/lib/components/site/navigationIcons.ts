@@ -1,11 +1,11 @@
 import { accountsFolderIconPaths } from './accountsFolderIcons';
 
-/** The side bar's icons: stroke paths on a 24 by 24 grid, drawn after Lucide's, one per page or folder they stand for. */
+/** The side bar's icons: stroke paths on a 24 by 24 grid, redrawn square cut from Lucide's, one per page or folder they stand for. */
 export const navigationIconPaths = {
 	...accountsFolderIconPaths,
 	bookOpen: [
 		'M12 7v14',
-		'M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'
+		'M3 18h-1v-1V4v-1h1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5h1v1v13v1h-1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'
 	],
 	brain: [
 		'M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z',
@@ -19,20 +19,20 @@ export const navigationIconPaths = {
 		'M19.967 17.484A4 4 0 0 1 18 18'
 	],
 	building: [
-		'M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z',
-		'M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2',
-		'M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2',
+		'M6 22V4v-2h2h8h2v2v18Z',
+		'M6 12H4h-2v2v6v2h2h2',
+		'M18 9h2h2v2v9v2h-2h-2',
 		'M10 6h4',
 		'M10 10h4',
 		'M10 14h4',
 		'M10 18h4'
 	],
-	chartColumn: ['M3 3v16a2 2 0 0 0 2 2h16', 'M18 17V9', 'M13 17V5', 'M8 17v-3'],
-	creditCard: ['M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2z', 'M2 10L22 10'],
+	chartColumn: ['M3 3v16v2h2h16', 'M18 17V9', 'M13 17V5', 'M8 17v-3'],
+	creditCard: ['M4 5h16h2v2v10v2h-2h-16h-2v-2v-10v-2h2z', 'M2 10L22 10'],
 	compass: ['m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z', 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0'],
-	fileText: ['M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z', 'M14 2v4a2 2 0 0 0 2 2h4', 'M10 9H8', 'M16 13H8', 'M16 17H8'],
+	fileText: ['M15 2H6h-2v2v16v2h2h12h2v-2V7Z', 'M14 2v4v2h2h4', 'M10 9H8', 'M16 13H8', 'M16 17H8'],
 	folderKanban: [
-		'M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z',
+		'M4 20h16h2v-2V8v-2h-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4h-2v2v13c0 1.1.9 2 2 2Z',
 		'M8 10v4',
 		'M12 10v2',
 		'M16 10v6'
@@ -45,35 +45,35 @@ export const navigationIconPaths = {
 		'M3 4h8'
 	],
 	house: [
-		'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8',
-		'M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'
+		'M15 21v-8v-1h-1h-4h-1v1v8',
+		'M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9v2h-2H5h-2v-2z'
 	],
 	layoutDashboard: [
-		'M4 3h5a1 1 0 0 1 1 1v7a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1z',
-		'M15 3h5a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z',
-		'M15 12h5a1 1 0 0 1 1 1v7a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1z',
-		'M4 16h5a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z'
+		'M4 3h5h1v1v7v1h-1h-5h-1v-1v-7v-1h1z',
+		'M15 3h5h1v1v3v1h-1h-5h-1v-1v-3v-1h1z',
+		'M15 12h5h1v1v7v1h-1h-5h-1v-1v-7v-1h1z',
+		'M4 16h5h1v1v3v1h-1h-5h-1v-1v-3v-1h1z'
 	],
 	listChecks: ['m3 17 2 2 4-4', 'm3 7 2 2 4-4', 'M13 6h8', 'M13 12h8', 'M13 18h8'],
-	messagesSquare: ['M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z', 'M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1'],
+	messagesSquare: ['M14 9v2h-2H6l-4 4V4v-2h2h8h2v2z', 'M18 9h2h2v2v11l-4-4h-6h-2v-2v-1'],
 	network: [
-		'M17 16h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1z',
-		'M3 16h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1z',
-		'M10 2h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1z',
-		'M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3',
+		'M17 16h4h1v1v4v1h-1h-4h-1v-1v-4v-1h1z',
+		'M3 16h4h1v1v4v1h-1h-4h-1v-1v-4v-1h1z',
+		'M10 2h4h1v1v4v1h-1h-4h-1v-1v-4v-1h1z',
+		'M5 16v-3v-1h1h12h1v1v3',
 		'M12 12V8'
 	],
 	plug: ['M12 22v-5', 'M9 8V2', 'M15 8V2', 'M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z'],
 	poundSterling: ['M18 7c0-5.333-8-5.333-8 0', 'M10 7v14', 'M6 21h12', 'M6 13h10'],
-	presentation: ['M2 3h20', 'M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3', 'm7 21 5-5 5 5'],
+	presentation: ['M2 3h20', 'M21 3v11v2h-2H5h-2v-2V3', 'm7 21 5-5 5 5'],
 	receipt: [
 		'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z',
 		'M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8',
 		'M12 17.5v-11'
 	],
 	swatchBook: [
-		'M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z',
-		'M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7',
+		'M11 17a4 4 0 0 1-8 0V5v-2h2h4h2v2Z',
+		'M16.7 13H19h2v2v4v2h-2H7',
 		'M 7 17h.01',
 		'm11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8'
 	],

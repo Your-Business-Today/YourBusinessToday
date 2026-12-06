@@ -24,12 +24,12 @@ export function newsletterEmailOf(issue: NewsletterIssueWording, toEmail: string
 
 /** The whole email page, as a reader's inbox and the connector's preview both show it. */
 export function newsletterHtml(issue: NewsletterIssueWording, leaveAddress: string): string {
-	return `<!doctype html><html><body style="margin:0;padding:0;background:${newsletterColours.paper};">
+	return `<!doctype html><html><body style="margin:0;padding:0;background:${newsletterColours.page};">
 ${previewLine(issue.previewText)}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${newsletterColours.paper};"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${newsletterColours.page};"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">
-<tr><td style="background:${newsletterColours.night};padding:20px 28px;">${masthead()}</td></tr>
-<tr><td style="background:${newsletterColours.sheet};padding:28px;">${renderNewsletterBody(issue.body)}</td></tr>
+<tr><td style="background:${newsletterColours.band};padding:20px 28px;border-radius:6px 6px 0 0;">${masthead()}</td></tr>
+<tr><td style="background:${newsletterColours.sheet};padding:28px;border:1px solid ${newsletterColours.line};border-top:0;border-radius:0 0 6px 6px;">${renderNewsletterBody(issue.body)}</td></tr>
 <tr><td style="padding:20px 28px;">${footer(leaveAddress)}</td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -40,9 +40,9 @@ function previewLine(previewText: string): string {
 }
 
 function masthead(): string {
-	const markStyle = `font-family:${newsletterFonts.display};font-size:22px;font-weight:600;color:${newsletterColours.chalk};text-decoration:none;`;
+	const markStyle = `font-family:${newsletterFonts.display};font-size:22px;font-weight:bold;color:${newsletterColours.bandInk};text-decoration:none;`;
 	const signupAddress = `${companyDetails.websiteUrl}${newsletterPath}`;
-	return `<a href="${signupAddress}" style="${markStyle}">${newsletterName}<span style="color:${newsletterColours.signal};">.</span></a>`;
+	return `<a href="${signupAddress}" style="${markStyle}">${newsletterName}<span style="color:${newsletterColours.markOnBand};">.</span></a>`;
 }
 
 function footer(leaveAddress: string): string {

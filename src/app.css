@@ -77,6 +77,37 @@
 	--color-google-red: #ea4335;
 
 	--animate-progress-line: progress-line 2.4s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+	--animate-spinner-turn: spinner-turn 0.7s linear infinite;
+	--animate-skeleton-breath: skeleton-breath 1.4s ease-in-out infinite;
+	--animate-tick-draw: tick-draw 0.24s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+	--animate-row-settle: row-settle 1.2s cubic-bezier(0.33, 1, 0.68, 1);
+	@keyframes spinner-turn {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+	@keyframes skeleton-breath {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		50% {
+			opacity: 0.55;
+		}
+	}
+	@keyframes tick-draw {
+		from {
+			stroke-dashoffset: 24;
+		}
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+	@keyframes row-settle {
+		from {
+			background-color: var(--color-information-ground);
+		}
+	}
 	@keyframes progress-line {
 		from {
 			width: 0;
@@ -120,6 +151,23 @@
 		box-shadow:
 			0 0 0 2px var(--color-focus-gap),
 			0 0 0 5px var(--color-focus);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-property: opacity !important;
+		scroll-behavior: auto !important;
+	}
+	.animate-skeleton-breath,
+	.animate-row-settle,
+	.animate-tick-draw {
+		animation: none !important;
+	}
+	.animate-spinner-turn {
+		animation-duration: 2.1s !important;
 	}
 }
 

@@ -6,7 +6,7 @@
 	{#if fact.href === undefined}
 		{fact.label}
 	{:else}
-		<a href={fact.href} target="_blank" rel="noopener" class="transition hover:text-go">
+		<a href={fact.href} target="_blank" rel="noopener" class="transition hover:text-action">
 			{fact.label} ↗
 		</a>
 	{/if}
