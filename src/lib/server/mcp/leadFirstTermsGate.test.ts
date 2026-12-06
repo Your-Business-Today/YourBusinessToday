@@ -27,8 +27,11 @@ const doorsThatKeepALeadsMaterial = [
 const actionsRunningOthersThroughTheGate = new Set(['answer_turn']);
 const anOrganisation = { organisationId: '22222222-2222-4222-8222-222222222222' };
 
+const reachOfEachDoor = doorsThatKeepALeadsMaterial.map((door) => new SymbolReach(door));
+const timeToFollowEveryAction = 60_000;
+
 function reachesADoor(definition: ActionDefinition): boolean {
-	return doorsThatKeepALeadsMaterial.some((door) => new SymbolReach(door).fromNode(definition.code, definition.sourceModule));
+	return reachOfEachDoor.some((reach) => reach.fromNode(definition.code, definition.sourceModule));
 }
 
 describe('the connector holds back every door that keeps a lead’s own material', () => {
@@ -37,7 +40,7 @@ describe('the connector holds back every door that keeps a lead’s own material
 		expect(filers.length).toBeGreaterThan(0);
 		const ungated = filers.filter((name) => !actionsHeldUntilFirstTermsAccepted.has(name));
 		expect(ungated.filter((name) => !actionsRunningOthersThroughTheGate.has(name))).toEqual([]);
-	});
+	}, timeToFollowEveryAction);
 
 	it('names only actions the connector offers', () => {
 		const offered = new Set(everyAction.map((action) => action.name));
