@@ -1,0 +1,19 @@
+/**
+ * The version of a lead's first terms in force, approved on 5 December 2026. A change to the wording is a new version,
+ * and a lead who accepted an older one accepts the new one before anything more of its systems is read.
+ */
+export const currentFirstTermsVersion = '1.0';
+
+export const firstTermsPublishedOn = '5 December 2026';
+
+export const firstTermsTitle = "Before we read your systems: Your Business Today's first terms";
+
+/** Where a lead opens its first terms: the link staff send, which needs no sign-in. */
+export const firstTermsPathPrefix = '/first-terms/';
+
+export function firstTermsPathOf(token: string): string {
+	return `${firstTermsPathPrefix}${token}`;
+}
+
+/** The connector action that makes the link, named wherever a refusal or a reader is pointed to it. */
+export const makeFirstTermsLinkActionName = 'make_lead_first_terms_link';
