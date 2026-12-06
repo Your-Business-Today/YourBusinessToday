@@ -17,3 +17,5 @@ export function firstTermsPathOf(token: string): string {
 
 /** The connector action that makes the link, named wherever a refusal or a reader is pointed to it. */
 export const makeFirstTermsLinkActionName = 'make_lead_first_terms_link';
+
+export const firstTermsVersionChanged = 'These terms have changed since this link was made. Ask us for a new link.';
