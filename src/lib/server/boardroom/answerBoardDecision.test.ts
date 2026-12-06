@@ -6,6 +6,8 @@ import { duringTheMeeting, meetingId, yourBusinessToday } from '$lib/data/boardr
 import type { BoardDecision, DecisionAnswer } from '$lib/data/boardroomDecision';
 import type { DecisionAnswerDraft } from '$lib/data/validateDecisionAnswer';
 
+vi.mock('$lib/server/payments/supabaseServiceClient', () => ({ supabaseServiceClient: () => ({}) }));
+
 const board = vi.hoisted(() => ({
 	decisions: [] as BoardDecision[],
 	answers: [] as DecisionAnswer[],

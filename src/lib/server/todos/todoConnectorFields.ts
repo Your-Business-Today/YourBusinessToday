@@ -28,8 +28,8 @@ export const todoPlaceFields = {
 export const todoCompanyFields = {
 	[companyFieldName]: textField(
 		'The company a to-do on no project belongs to: its organisation id, as list_organisations gives ' +
-			'it, one its owner is on. Give it when the job is one company’s, so it shows only in that ' +
-			'company’s lists. Never with a task or a to-do on a project: its project’s company is its own. ' +
-			'Empty for no company'
+			'it, one its owner is on as one of its people, Boardroom directors or portal contacts. Give it ' +
+			'when the job is one company’s, so it shows only in that company’s lists. Never with a task or ' +
+			'a to-do on a project: its project’s company is its own. Empty for no company'
 	)
 };
