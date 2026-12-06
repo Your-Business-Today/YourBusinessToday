@@ -1,8 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { workingDoctrine } from './workingDoctrine';
 import { todoWriteActions } from './actions/todoWriteActions';
 import { taskWriteActions } from './actions/taskWriteActions';
 import { dayToDayDataRule } from './ownerDoctrine';
+
+vi.mock('$lib/server/payments/supabaseServiceClient', () => ({ supabaseServiceClient: () => ({}) }));
 
 function guidanceOf(actions: { name: string; guidance?: string }[], name: string): string {
 	const action = actions.find((candidate) => candidate.name === name);
