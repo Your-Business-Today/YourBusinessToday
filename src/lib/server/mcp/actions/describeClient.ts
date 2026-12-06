@@ -18,7 +18,7 @@ import type { Premises } from '$lib/server/premises/premisesRecord';
 import type { OrganisationLink } from '$lib/server/onboarding/organisationLinks';
 
 /** The client as the register holds it: who brought it in, its own organisation, and the premises it was made from when it was made from one. */
-export type ClientOnRegister = { client: Client; broughtInBy: string; approval: string; organisation: OrganisationLink | null; premises: Premises[] };
+export type ClientOnRegister = { client: Client; broughtInBy: string; approval: string; organisation: OrganisationLink | null; firstTerms: string | null; premises: Premises[] };
 
 /** What is kept about a client beyond its own row: its contacts, projects, conversations, filed emails and latest quote. */
 export type ClientRecords = {
@@ -47,7 +47,7 @@ function describeClientLine(client: ClientSummary, approval: string | null): str
 }
 
 export function describeClientInFull(
-	{ client, broughtInBy, approval, organisation, premises }: ClientOnRegister,
+	{ client, broughtInBy, approval, organisation, firstTerms, premises }: ClientOnRegister,
 	{ contacts, projects, conversations, emails, quote }: ClientRecords
 ): string {
 	return [
@@ -57,6 +57,7 @@ export function describeClientInFull(
 		broughtInBy === '' ? 'Brought in by nobody named yet (set_client_brought_in_by)' : `Brought in by ${broughtInBy}`,
 		`On the register since ${formatBritishDate(client.createdAt)}`,
 		describeLeadOrganisation(organisation),
+		firstTerms,
 		describeContinuityCopy(client.continuityCopy),
 		'',
 		...describeCompanyProfile(client),

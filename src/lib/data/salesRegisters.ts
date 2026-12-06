@@ -32,6 +32,11 @@ export function registerOfStage(stage: ClientStage): SalesRegister {
 	return leadsRegister;
 }
 
+/** Whether a company at this stage has not signed: a lead, a prospect or a lead lost. */
+export function isOnLeadsRegister(stage: ClientStage): boolean {
+	return registerOfStage(stage) === leadsRegister;
+}
+
 /** The stage a register's tab asks for, or null for all of them; a stage of the other register reads as all. */
 export function stageOnRegister(register: SalesRegister, requested: string | null): ClientStage | null {
 	return register.stages.find((stage) => stage === requested) ?? null;

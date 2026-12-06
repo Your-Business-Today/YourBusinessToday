@@ -13,6 +13,8 @@ import { filedEmailLimits } from '$lib/data/filedEmailRules';
 import { readLeadQuote } from '$lib/server/leadQuotes/readLeadQuote';
 import { getPremisesForClient } from '$lib/server/premises/getPremisesForClient';
 import { findOrganisationLinkOfClient } from '$lib/server/onboarding/organisationLinks';
+import { readFirstTermsLinks } from '$lib/server/leadFirstTerms/readFirstTermsLinks';
+import { describeLeadFirstTerms } from './describeLeadFirstTerms';
 import { readClientResearchGuidance } from './companyResearchGuidance';
 import { objectSchema, readText, textField } from '../actionTypes';
 import type { McpAction } from '../actionTypes';
@@ -45,7 +47,7 @@ export const clientDetailActions: McpAction[] = [
 async function readClientInFull(caller: McpCaller, clientId: string): Promise<string> {
 	const client = await getClient(caller.supabase, clientId);
 	if (client === null) return noSuchClient;
-	const [contacts, projects, conversations, staffMembers, premises, emails, quote, organisation] = await Promise.all([
+	const [contacts, projects, conversations, staffMembers, premises, emails, quote, organisation, firstTermsLinks] = await Promise.all([
 		getContactsForClient(caller.supabase, client.id),
 		getProjectsForClient(caller.supabase, client.id),
 		getConversationsForClient(caller.supabase, client.id),
@@ -53,11 +55,13 @@ async function readClientInFull(caller: McpCaller, clientId: string): Promise<st
 		getPremisesForClient(caller.supabase, client.id),
 		getEmailsForClient(caller.supabase, client.id, filedEmailLimits.mostShownToClaude),
 		readLeadQuote(caller.supabase, client.id),
-		findOrganisationLinkOfClient(caller.supabase, client.id)
+		findOrganisationLinkOfClient(caller.supabase, client.id),
+		readFirstTermsLinks(caller.supabase, client.id)
 	]);
 	const broughtInBy = broughtInByName(staffMembers, client.ownerId);
 	const approval = (await describeApprovalsOf(caller.supabase, [client])).get(client.id) ?? '';
-	return describeClientInFull({ client, broughtInBy, approval, organisation, premises }, { contacts, projects, conversations, emails, quote });
+	const firstTerms = describeLeadFirstTerms(client, firstTermsLinks);
+	return describeClientInFull({ client, broughtInBy, approval, organisation, firstTerms, premises }, { contacts, projects, conversations, emails, quote });
 }
 
 async function readHistoryForClient(caller: McpCaller, clientId: string): Promise<string> {
