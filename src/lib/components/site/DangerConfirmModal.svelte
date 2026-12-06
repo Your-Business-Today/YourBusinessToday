@@ -41,16 +41,16 @@
 <svelte:window onkeydown={closeOnEscape} />
 
 {#if isOpen}
-	<div transition:fade={backdropFade} class="fixed inset-0 z-50 flex items-center justify-center bg-night/80 p-6">
+	<div transition:fade={backdropFade} class="fixed inset-0 z-50 flex items-center justify-center bg-scrim/60 p-6">
 		<div
 			role="alertdialog"
 			aria-modal="true"
 			aria-label={title}
 			in:fly={dialogRise}
-			class="max-h-full w-full max-w-md overflow-y-auto rounded-2xl border border-signal/40 bg-carriage p-6 shadow-2xl"
+			class="max-h-full w-full max-w-md overflow-y-auto rounded-md border border-negative bg-surface p-6"
 		>
-			<h2 class="font-display text-xl font-medium text-signal">{title}</h2>
-			<p class="mt-3 text-sm text-chalk/70">{description}</p>
+			<h2 class="font-display text-xl font-medium text-negative">{title}</h2>
+			<p class="mt-3 text-sm text-ink-muted">{description}</p>
 			<DangerConfirmForm {action} {fields} {submitLabel} {savingLabel} {confirmWord} onClose={close}>
 				{@render children?.()}
 			</DangerConfirmForm>

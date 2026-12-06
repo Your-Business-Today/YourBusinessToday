@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import ClientBroughtInByForm from './ClientBroughtInByForm.svelte';
 	import ClientPremises from './ClientPremises.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
@@ -24,25 +25,25 @@
 </script>
 
 <div class="flex flex-col gap-2">
-	<a href={register.path} class="font-display text-sm text-chalk/50 hover:text-chalk">← {register.title}</a>
+	<a href={register.path} class="inline-flex items-center gap-1 font-display text-sm text-ink-subtle hover:text-ink"><LineIcon kind="arrowLeft" class="h-4 w-4 shrink-0" />{register.title}</a>
 	<PageTitle>{client.name}</PageTitle>
-	<p class="text-chalk/70">
+	<p class="text-ink-muted">
 		{clientStageLabels[client.stage]} · {leadSourceLabels[client.leadSource]}
 		{#if parent !== null}
-			· Part of <a href={companyPagePath(parent)} class="hover:text-signal">{parent.name}</a>
+			· Part of <a href={companyPagePath(parent)} class="hover:text-negative">{parent.name}</a>
 		{/if}
 		{#if client.website !== ''}
-			· <a href={client.website} class="hover:text-signal">{client.website}</a>
+			· <a href={client.website} class="hover:text-negative">{client.website}</a>
 		{/if}
 	</p>
 	{#if approval !== ''}
-		<p class="text-sm text-chalk/60">{approval}</p>
+		<p class="text-sm text-ink-subtle">{approval}</p>
 	{/if}
 	<ClientPremises {premises} website={client.website} />
 	<ClientBroughtInByForm ownerId={client.ownerId} {staffMembers} />
 	{#if standing !== ''}
-		<p class="text-sm text-chalk/60">{standing}</p>
+		<p class="text-sm text-ink-subtle">{standing}</p>
 	{:else if figures !== null}
-		<a href={figures.sourceUrl} target="_blank" rel="noreferrer" class="text-sm text-chalk/60 hover:text-signal">{describeFiledFigures(figures)}</a>
+		<a href={figures.sourceUrl} target="_blank" rel="noreferrer" class="text-sm text-ink-subtle hover:text-negative">{describeFiledFigures(figures)}</a>
 	{/if}
 </div>

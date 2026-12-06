@@ -40,7 +40,7 @@
 
 <DashboardPanel isPadded>
 	{#snippet toolbar()}
-		<p class="text-sm text-chalk-subtle">{statusLine}</p>
+		<p class="text-sm text-ink-subtle">{statusLine}</p>
 	{/snippet}
 	<div class="flex flex-col gap-4">
 		<FormField label="Title">
@@ -55,7 +55,7 @@
 		{/if}
 		<FormErrorNote message={problem} />
 		{#if saver.notice !== null}
-			<p class="text-sm text-go" role="status">{saver.notice}</p>
+			<p class="text-sm text-positive" role="status">{saver.notice}</p>
 		{/if}
 		{#if !isArchived}
 			<div class="flex flex-wrap justify-end gap-2">

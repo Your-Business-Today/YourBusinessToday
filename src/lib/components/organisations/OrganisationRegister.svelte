@@ -5,7 +5,7 @@
 	let { organisations }: { organisations: OrganisationSummary[] } = $props();
 </script>
 
-<ul class="divide-y divide-hairline rounded-2xl border border-hairline bg-carriage">
+<ul class="divide-y divide-line rounded-md border border-line bg-surface">
 	{#each organisations as organisation (organisation.id)}
 		<OrganisationRow {organisation} />
 	{/each}

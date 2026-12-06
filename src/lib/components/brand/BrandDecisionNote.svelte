@@ -9,8 +9,8 @@
 </script>
 
 {#if entry.reason !== ''}
-	<p class="text-sm text-chalk-muted">{entry.reason}</p>
+	<p class="text-sm text-ink-muted">{entry.reason}</p>
 {/if}
 {#if setting !== ''}
-	<p class="text-xs text-chalk-subtle">{setting}</p>
+	<p class="text-xs text-ink-subtle">{setting}</p>
 {/if}

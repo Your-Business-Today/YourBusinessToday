@@ -24,7 +24,7 @@
 	{#snippet cells(page)}
 		<RecordsCell kind="link" href={pageHref(page)}>
 			<span class="block">{page.title}</span>
-			<span class="line-clamp-2 block text-xs font-normal text-chalk-subtle">{page.summary}</span>
+			<span class="line-clamp-2 block text-xs font-normal text-ink-subtle">{page.summary}</span>
 		</RecordsCell>
 		<RecordsCell label="Kind">{page.kind}</RecordsCell>
 		<RecordsCell isWideOnly>{formatBritishDate(page.updatedAt)}</RecordsCell>

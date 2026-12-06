@@ -19,7 +19,7 @@
 	<FormField label="Date">
 		<input type="date" name={fields.signedOn} required value={today} />
 	</FormField>
-	<label class="flex items-start gap-2 text-sm text-chalk/80">
+	<label class="flex items-start gap-2 text-sm text-ink-muted">
 		<input type="checkbox" name={fields.isAuthorisedToSign} required />
 		<span>I accept this document, version {versionNumber}, and I am authorised to sign it for my organisation.</span>
 	</label>

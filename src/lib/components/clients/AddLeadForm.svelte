@@ -11,9 +11,9 @@
 
 	const leadKinds = { company: 'company', person: 'person' } as const;
 
-	const toggleClasses = 'rounded-full px-3 py-1 font-display text-xs transition';
-	const chosenToggleClasses = `${toggleClasses} bg-chalk/10 text-chalk`;
-	const availableToggleClasses = `${toggleClasses} text-chalk/50 hover:text-chalk`;
+	const toggleClasses = 'rounded px-3 py-1 font-display text-xs transition';
+	const chosenToggleClasses = `${toggleClasses} bg-raised text-ink`;
+	const availableToggleClasses = `${toggleClasses} text-ink-subtle hover:text-ink`;
 
 	let leadKind = $state<LeadKind>('company');
 </script>
@@ -21,7 +21,7 @@
 <div class={panelClasses}>
 	<div class="flex flex-wrap items-center justify-between gap-3">
 		<h2 class="font-display text-lg">Add a lead</h2>
-		<div class="flex gap-1 rounded-full border border-hairline p-1" role="group" aria-label="Kind of lead">
+		<div class="flex gap-1 rounded-full border border-line p-1" role="group" aria-label="Kind of lead">
 			<button
 				type="button"
 				class={leadKind === 'company' ? chosenToggleClasses : availableToggleClasses}
@@ -56,10 +56,10 @@
 				<BroughtInBySelect chosenId={viewerId} {staffMembers} optionPrefix="Brought in by " />
 			</div>
 			<div class="flex flex-wrap items-center justify-between gap-3">
-				<p class="text-xs text-chalk/50">
+				<p class="text-xs text-ink-subtle">
 					Or let your own Claude do the reading:
-					<a href="/clients/research" class="text-chalk/80 hover:text-signal">research a company with your Claude</a>
-					· <a href="/clients/prospect" class="text-chalk/80 hover:text-signal">search Companies House</a>
+					<a href="/clients/research" class="text-ink-muted hover:text-negative">research a company with your Claude</a>
+					· <a href="/clients/prospect" class="text-ink-muted hover:text-negative">search Companies House</a>
 				</p>
 				<SubmitButton>Add as a lead</SubmitButton>
 			</div>

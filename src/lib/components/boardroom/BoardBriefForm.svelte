@@ -32,7 +32,7 @@
 		</FormField>
 	{/each}
 	{#if tracker.errorMessage !== null}
-		<p class="text-sm font-medium text-signal">{tracker.errorMessage}</p>
+		<p class="text-sm font-medium text-negative">{tracker.errorMessage}</p>
 	{/if}
 	<div class="flex justify-end">
 		<Button look="primary" type="submit" isSaving={tracker.isSaving}>

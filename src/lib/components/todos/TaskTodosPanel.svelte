@@ -20,14 +20,14 @@
 
 {#if todos.length > 0}
 	<DashboardPanel title="To-dos born out of this task" count={todos.length}>
-		<p class="px-4 pt-3 text-xs text-chalk/50">
+		<p class="px-4 pt-3 text-xs text-ink-subtle">
 			Jobs for people that never hold this task up. Each sits on its owner's own list.
 		</p>
 		<ul class={panelListClasses}>
 			{#each todos as todo (todo.id)}
 				<li class="flex flex-wrap items-center gap-3 px-4 py-2.5">
-					<span class="min-w-0 flex-1 text-sm text-chalk/90">{todo.title}</span>
-					<span class="text-xs text-chalk/50">{ownerName(todo)}</span>
+					<span class="min-w-0 flex-1 text-sm text-ink">{todo.title}</span>
+					<span class="text-xs text-ink-subtle">{ownerName(todo)}</span>
 					<TodoStatusForm todoId={todo.id} status={todo.status} />
 					<TodoDeleteButton {todo} />
 				</li>

@@ -12,7 +12,7 @@
 </script>
 
 <div class="flex flex-col gap-3">
-	<p class="text-xs text-chalk-subtle">
+	<p class="text-xs text-ink-subtle">
 		Briefs in: {briefedWords}.
 		{#if awaitedWords !== ''}
 			Not yet: {awaitedWords}.
@@ -23,7 +23,7 @@
 	{/if}
 	{#if briefing.canBrief}
 		<details>
-			<summary class="cursor-pointer text-sm font-medium text-chalk hover:text-go">{formTitle}</summary>
+			<summary class="cursor-pointer text-sm font-medium text-ink hover:text-action">{formTitle}</summary>
 			<div class="mt-3">
 				<BoardBriefForm {itemNumber} {ownBrief} />
 			</div>

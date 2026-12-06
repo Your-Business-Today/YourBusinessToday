@@ -22,15 +22,15 @@
 			<SupportTaskFacts {task} {raisedByName} />
 		{/if}
 		{#if storySentence !== null}
-			<p class="rounded-lg border border-caution/40 bg-caution/10 px-3 py-2 text-sm text-caution">
+			<p class="rounded-md border border-caution bg-caution-ground px-3 py-2 text-sm text-caution">
 				{storySentence}
 			</p>
 		{/if}
 		{#if task.details !== ''}
-			<ProseText text={task.details} class="text-sm text-chalk/80" />
+			<ProseText text={task.details} class="text-sm text-ink-muted" />
 		{/if}
 		{#if hasNothingWritten}
-			<p class="text-sm text-chalk/50">Nothing written yet — edit the task to describe the work.</p>
+			<p class="text-sm text-ink-subtle">Nothing written yet — edit the task to describe the work.</p>
 		{/if}
 	</div>
 </DashboardPanel>

@@ -65,12 +65,12 @@
 	<div class="px-3">
 		<TabStrip {tabs} bind:selectedKey />
 	</div>
-	<p class={['border-b border-hairline px-4 py-1.5 text-xs', isGoing ? 'text-go' : 'text-chalk-subtle']}>{note}</p>
+	<p class={['border-b border-line px-4 py-1.5 text-xs', isGoing ? 'text-positive' : 'text-ink-subtle']}>{note}</p>
 	<ol class="min-h-0 flex-1 overflow-y-auto" aria-busy={tracker.isSaving}>
 		{#each shown as { row, ranking }, index (row.companyNumber)}
 			{@render rankedRow({ row, ranking })}
 			{#if index === lastGoingToday}
-				<li class="border-b border-go/60 bg-go/5 px-4 py-1.5 text-xs text-go">{todaysLine}</li>
+				<li class="border-b border-positive bg-positive-ground px-4 py-1.5 text-xs text-positive">{todaysLine}</li>
 			{/if}
 		{/each}
 	</ol>

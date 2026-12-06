@@ -12,7 +12,7 @@
 
 <DashboardPanel title={words.headline}>
 	<div class="flex flex-wrap items-center gap-2">
-		<p class="text-sm text-chalk-muted">{words.detail}</p>
+		<p class="text-sm text-ink-muted">{words.detail}</p>
 		{#if hasReading && azureCost.isHalfOrMore}
 			<Badge label="Half the fee or more" tone="warning" hasDot />
 		{/if}

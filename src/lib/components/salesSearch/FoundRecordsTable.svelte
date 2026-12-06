@@ -15,7 +15,7 @@
 
 <RecordsTable label="What the search found" {columns} rows={found} keyOf={(record) => record.key} {emptyMessage}>
 	{#snippet cells(record)}
-		<RecordsCell kind="link"><a href={record.href} class="hover:text-signal">{record.name}</a></RecordsCell>
+		<RecordsCell kind="link"><a href={record.href} class="hover:text-negative">{record.name}</a></RecordsCell>
 		<RecordsCell kind="status" label="Where it is">{record.standing}</RecordsCell>
 		<RecordsCell label="Detail">{record.detail}</RecordsCell>
 	{/snippet}

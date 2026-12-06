@@ -17,7 +17,7 @@
 		rx="10"
 		fill="none"
 		stroke-dasharray={groupOutlineDashes}
-		class="stroke-chalk/40"
+		class="stroke-line-strong"
 	/>
-	<text x={placed.x + titleInset.x} y={placed.y + titleInset.y} class="fill-chalk/60 text-[11px] italic">{placed.title}</text>
+	<text x={placed.x + titleInset.x} y={placed.y + titleInset.y} class="fill-ink-subtle text-xs italic">{placed.title}</text>
 </g>

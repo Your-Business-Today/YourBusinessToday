@@ -9,8 +9,8 @@
 	<select
 		{name}
 		{value}
-		class="rounded-full border border-hairline bg-night px-3 py-1.5 text-sm text-chalk outline-none
-			focus:border-go"
+		class="rounded border border-line bg-surface px-3 py-1.5 text-sm text-ink outline-none
+			"
 	>
 		{#each fibonacciStoryPoints as points (points)}
 			<option value={points}>{points}</option>

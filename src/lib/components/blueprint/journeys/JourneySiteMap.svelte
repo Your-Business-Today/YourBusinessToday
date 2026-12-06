@@ -48,11 +48,11 @@
 	<JourneyMapPanel map={lineMap} {projectId} {roles} {chosenRole} selectedStationId={chosenView?.route} onChooseStation={chooseView} />
 {/if}
 {#if chosenView === undefined}
-	<p class="text-sm text-chalk-subtle">{journeySiteMapMessages.chooseView}</p>
+	<p class="text-sm text-ink-subtle">{journeySiteMapMessages.chooseView}</p>
 {:else}
 	<ViewPanel view={chosenView} {journeyMap} {colours} {siteMap} {mcpMap} {goals} />
 {/if}
 <DashboardPanel title="Every view" count={rows.length}>
-	<p class="border-b border-hairline px-6 py-3 text-sm text-chalk-muted">{faultSummary(faultCountsOf(rows))}</p>
+	<p class="border-b border-line px-6 py-3 text-sm text-ink-muted">{faultSummary(faultCountsOf(rows))}</p>
 	<JourneyViewsTable {rows} hrefOf={rowHref} />
 </DashboardPanel>

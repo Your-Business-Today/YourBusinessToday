@@ -55,7 +55,7 @@
 		<button type="button" onclick={onAddTask} class={headerPrimaryButtonClasses}>Add task</button>
 	{/snippet}
 	{#if project.description !== ''}
-		<p class="line-clamp-2 max-w-4xl text-sm text-chalk-subtle">{project.description}</p>
+		<p class="line-clamp-2 max-w-4xl text-sm text-ink-subtle">{project.description}</p>
 	{/if}
 	<HeaderFacts {facts} />
 </ProjectPageHeader>

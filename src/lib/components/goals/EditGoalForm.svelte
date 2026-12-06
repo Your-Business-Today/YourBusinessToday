@@ -34,7 +34,7 @@
 		<GoalHorizonField horizon={goal.horizon} />
 		<PriorityField priority={goal.priority} among={goalPriorityScope(goal.horizon)} />
 	</div>
-	<p class="text-xs text-chalk/50">
+	<p class="text-xs text-ink-subtle">
 		A goal with tasks is met when every task under it is done, and open again when one is not.
 		Dropped stays until you change it. A goal moved to the other horizon goes last among the
 		goals there.
@@ -42,7 +42,7 @@
 	<FormErrorNote message={tracker.errorMessage} />
 	<SubmitButton
 		isSaving={tracker.isSaving}
-		class="self-end rounded-full bg-go px-6 py-2.5 font-display text-sm font-medium text-night
+		class="self-end rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink
 			transition hover:brightness-110"
 	>
 		Save

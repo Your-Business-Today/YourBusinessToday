@@ -19,8 +19,8 @@
 	const isCurrent = $derived(status === task.status);
 
 	function optionClasses(): string {
-		if (isCurrent) return 'border-go bg-go/10 text-go';
-		return 'border-hairline text-chalk/80 hover:border-go hover:text-go';
+		if (isCurrent) return 'border-positive bg-positive-ground text-positive';
+		return 'border-line text-ink-muted hover:border-action hover:text-action';
 	}
 </script>
 
@@ -30,12 +30,12 @@
 	<button
 		type="submit"
 		disabled={isCurrent || isSaving}
-		class={`w-full rounded-xl border px-4 py-3 text-left font-display text-sm transition
+		class={`w-full rounded-md border px-4 py-3 text-left font-display text-sm transition
 			disabled:cursor-default ${optionClasses()}`}
 	>
 		{taskStatusLabelFor(task.kind, status)}
 		{#if isCurrent}
-			<span class="ml-2 text-xs text-chalk/50">current</span>
+			<span class="ml-2 text-xs text-ink-subtle">current</span>
 		{/if}
 	</button>
 </form>

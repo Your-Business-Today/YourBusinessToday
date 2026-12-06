@@ -9,7 +9,7 @@
 	<span class="flex min-w-0 flex-col">
 		<span class="truncate">{name}</span>
 		{#if caption !== ''}
-			<span class="truncate text-xs font-normal text-chalk-subtle">{caption}</span>
+			<span class="truncate text-xs font-normal text-ink-subtle">{caption}</span>
 		{/if}
 	</span>
 </span>

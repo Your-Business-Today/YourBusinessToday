@@ -11,8 +11,8 @@
 	const starClasses = $derived(isPriority ? 'size-3.5 fill-current' : 'size-3.5');
 	const markClasses = $derived(
 		isPriority
-			? 'border-caution/60 bg-caution/10 px-2 text-caution hover:bg-caution/20'
-			: 'border-transparent px-1 text-chalk-faint hover:text-caution'
+			? 'border-caution bg-caution-ground px-2 text-caution hover:bg-caution-ground'
+			: 'border-transparent px-1 text-ink-faint hover:text-caution'
 	);
 </script>
 

@@ -11,13 +11,13 @@
 		<p class="truncate font-display">
 			{user.email}
 			{#if user.isAdmin}
-				<span class="ml-2 rounded-full bg-signal/15 px-2 py-0.5 text-xs text-signal">admin</span>
+				<span class="ml-2 rounded bg-negative-ground px-2 py-0.5 text-xs text-negative">admin</span>
 			{/if}
 			{#if user.isStaff}
-				<span class="ml-2 rounded-full bg-go/15 px-2 py-0.5 text-xs text-go">staff</span>
+				<span class="ml-2 rounded bg-positive-ground px-2 py-0.5 text-xs text-positive">staff</span>
 			{/if}
 			{#if user.isRestricted}
-				<span class="ml-2 rounded-full bg-caution/15 px-2 py-0.5 text-xs text-caution">
+				<span class="ml-2 rounded bg-caution-ground px-2 py-0.5 text-xs text-caution">
 					restricted
 				</span>
 			{/if}

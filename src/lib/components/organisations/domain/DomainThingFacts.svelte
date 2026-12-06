@@ -11,19 +11,19 @@
 {#if hasOpening || identity !== null || keptIn !== null || group !== undefined}
 	<dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
 		{#if hasOpening}
-			<dt class="font-display text-xs text-chalk/50">What it is</dt>
+			<dt class="font-display text-xs text-ink-subtle">What it is</dt>
 			<dd class="min-w-0 break-words">{opening}</dd>
 		{/if}
 		{#if identity !== null}
-			<dt class="font-display text-xs text-chalk/50">What makes one</dt>
+			<dt class="font-display text-xs text-ink-subtle">What makes one</dt>
 			<dd class="min-w-0 break-words">{identity}</dd>
 		{/if}
 		{#if keptIn !== null}
-			<dt class="font-display text-xs text-chalk/50">Kept in</dt>
+			<dt class="font-display text-xs text-ink-subtle">Kept in</dt>
 			<dd class="min-w-0 break-words">{keptIn}</dd>
 		{/if}
 		{#if group !== undefined}
-			<dt class="font-display text-xs text-chalk/50">Group</dt>
+			<dt class="font-display text-xs text-ink-subtle">Group</dt>
 			<dd class="min-w-0 break-words"><a href={domainThingHref(group.slug)} class="hover:underline">{group.title}</a></dd>
 		{/if}
 	</dl>

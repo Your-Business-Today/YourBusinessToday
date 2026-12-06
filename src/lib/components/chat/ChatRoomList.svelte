@@ -10,9 +10,9 @@
 		openRoomId
 	}: { organisationId: string; rooms: ChatRoomWithUnread[]; openRoomId: string } = $props();
 
-	const roomLinkClasses = 'flex items-center justify-between gap-3 px-4 py-3 text-sm transition hover:bg-carriage-raised hover:text-chalk';
-	const openRoomClasses = 'bg-carriage-raised font-medium text-chalk';
-	const otherRoomClasses = 'text-chalk-muted';
+	const roomLinkClasses = 'flex items-center justify-between gap-3 px-4 py-3 text-sm transition hover:bg-raised hover:text-ink';
+	const openRoomClasses = 'bg-raised font-medium text-ink';
+	const otherRoomClasses = 'text-ink-muted';
 </script>
 
 <nav aria-label="Rooms">

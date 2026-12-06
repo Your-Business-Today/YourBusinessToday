@@ -25,7 +25,7 @@
 		<Button href={contentPlanPathOf(organisation.id)}>The month’s plan</Button>
 		<Button href={brandLibraryPathOf(organisation.id)}>Photos and videos</Button>
 	{/snippet}
-	<p class="text-sm text-chalk-muted">
+	<p class="text-sm text-ink-muted">
 		{organisation.name}’s brand as it holds everywhere, and why each part was decided. Your Claude changes it through the
 		Your Business Today connector; this page shows it.
 	</p>

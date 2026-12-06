@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	let {
 		pageNumber = $bindable(),
 		pageCount
@@ -17,23 +18,23 @@
 			<button
 				type="button"
 				onclick={() => (pageNumber -= 1)}
-				class="rounded-full border border-hairline px-4 py-1.5 font-display text-sm text-chalk/70
-					transition hover:border-go hover:text-go"
+				class="inline-flex items-center gap-1 rounded border border-line px-4 py-1.5 font-display text-sm text-ink-muted
+					transition hover:border-action hover:text-action"
 			>
-				← Previous
+				<LineIcon kind="arrowLeft" class="h-4 w-4 shrink-0" />Previous
 			</button>
 		{:else}
 			<span></span>
 		{/if}
-		<span class="font-display text-sm text-chalk/50">Page {pageNumber} of {pageCount}</span>
+		<span class="font-display text-sm text-ink-subtle">Page {pageNumber} of {pageCount}</span>
 		{#if hasNextPage}
 			<button
 				type="button"
 				onclick={() => (pageNumber += 1)}
-				class="rounded-full border border-hairline px-4 py-1.5 font-display text-sm text-chalk/70
-					transition hover:border-go hover:text-go"
+				class="inline-flex items-center gap-1 rounded border border-line px-4 py-1.5 font-display text-sm text-ink-muted
+					transition hover:border-action hover:text-action"
 			>
-				Next →
+				Next<LineIcon kind="arrowRight" class="h-4 w-4 shrink-0" />
 			</button>
 		{:else}
 			<span></span>

@@ -12,13 +12,13 @@
 	let isModalOpen = $state(false);
 </script>
 
-<div class="flex items-center justify-between gap-3 border-t border-hairline px-4 py-3 text-sm">
-	<p class="font-display text-chalk/70">{autocompleteSentence(task.autocompleteSetting, isGoalAutocomplete)}</p>
+<div class="flex items-center justify-between gap-3 border-t border-line px-4 py-3 text-sm">
+	<p class="font-display text-ink-muted">{autocompleteSentence(task.autocompleteSetting, isGoalAutocomplete)}</p>
 	<button
 		type="button"
 		onclick={() => (isModalOpen = true)}
-		class="shrink-0 rounded-full border border-hairline px-3 py-1 font-display text-xs text-chalk/70
-			transition hover:border-go hover:text-go"
+		class="shrink-0 rounded border border-line px-3 py-1 font-display text-xs text-ink-muted
+			transition hover:border-action hover:text-action"
 	>
 		Change
 	</button>

@@ -11,13 +11,13 @@
 <li class="flex flex-col gap-3 px-4 py-4">
 	<div class="flex flex-wrap items-center justify-between gap-2">
 		<div class="flex min-w-0 flex-col gap-0.5">
-			<a href={portalProjectPath(project.id)} class="truncate font-display transition hover:text-go">
+			<a href={portalProjectPath(project.id)} class="truncate font-display transition hover:text-action">
 				{project.name}
 			</a>
 			<PortalEnvironmentLink environmentUrl={project.environmentUrl} />
 		</div>
 		<div class="flex items-center gap-3">
-			<span class="font-display text-xs text-chalk/60 tabular-nums">
+			<span class="font-display text-xs text-ink-subtle tabular-nums">
 				{project.completionPercent}% done
 			</span>
 			<ProjectStatusBadge status={project.status} />

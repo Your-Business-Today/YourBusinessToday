@@ -6,4 +6,4 @@
 	}: { entityName: string; label?: string; onSelect: (entityName: string) => void } = $props();
 </script>
 
-<button type="button" class="text-go hover:underline" onclick={() => onSelect(entityName)}>{label}</button>
+<button type="button" class="text-positive hover:underline" onclick={() => onSelect(entityName)}>{label}</button>

@@ -64,15 +64,15 @@
 
 <div
 	class={[
-		'flex flex-col items-center gap-4 rounded-2xl border-2 border-dashed px-6 py-10 text-center transition',
-		isDraggedOver ? 'border-go bg-go/10' : 'border-hairline bg-carriage'
+		'flex flex-col items-center gap-4 rounded-md border-2 border-dashed px-6 py-10 text-center transition',
+		isDraggedOver ? 'border-positive bg-positive-ground' : 'border-line bg-surface'
 	]}
 >
-	<p class="text-chalk/70">Drop files anywhere on this page, or</p>
+	<p class="text-ink-muted">Drop files anywhere on this page, or</p>
 	<div class="flex flex-wrap justify-center gap-3">
 		<label
-			class="cursor-pointer rounded-lg bg-go px-6 py-3 font-display font-medium text-night transition
-				focus-within:ring-2 focus-within:ring-chalk hover:brightness-110"
+			class="cursor-pointer rounded-md bg-action px-6 py-3 font-display font-medium text-action-ink transition
+				focus-within:ring-2 focus-within:ring-ink hover:brightness-110"
 		>
 			<input type="file" multiple onchange={takeChosenFiles} class="sr-only" />
 			Choose files
@@ -80,8 +80,8 @@
 		<button
 			type="button"
 			onclick={pasteFromClipboard}
-			class="rounded-lg border border-hairline px-6 py-3 font-display font-medium text-chalk transition
-				hover:border-chalk/60 focus-visible:ring-2 focus-visible:ring-chalk"
+			class="rounded-md border border-line px-6 py-3 font-display font-medium text-ink transition
+				hover:border-line-strong focus-visible:ring-2 focus-visible:ring-ink"
 		>
 			Paste image
 		</button>
@@ -89,7 +89,7 @@
 	{#if pasteNote !== null}
 		<p class="text-sm text-caution">{pasteNote}</p>
 	{/if}
-	<p class="text-xs text-chalk/50">
+	<p class="text-xs text-ink-subtle">
 		{attachmentLimitDescription()} Each one goes straight onto the task, at full quality.
 	</p>
 </div>

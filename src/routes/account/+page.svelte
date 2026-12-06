@@ -21,25 +21,25 @@
 	<div class="flex flex-wrap items-end justify-between gap-4">
 		<div class="flex flex-col gap-1">
 			<PageTitle>Account</PageTitle>
-			<p class="text-chalk/70">{data.userEmail}</p>
+			<p class="text-ink-muted">{data.userEmail}</p>
 		</div>
 		<form method="POST" action="?/signOut" use:enhance={signOutTracker.submit()}>
 			<SubmitButton
 				isSaving={signOutTracker.isSaving}
 				savingLabel="Signing out…"
-				class="rounded-full border border-hairline px-6 py-2.5 font-display text-sm text-chalk/80
-					transition hover:border-signal hover:text-signal"
+				class="rounded border border-line px-6 py-2.5 font-display text-sm text-ink-muted
+					transition hover:border-negative hover:text-negative"
 			>
 				Sign out
 			</SubmitButton>
 		</form>
 	</div>
 	{#if form?.message}
-		<p class="rounded-2xl border border-go/50 bg-go/10 px-5 py-4 text-go">{form.message}</p>
+		<p class="rounded-md border border-positive bg-positive-ground px-5 py-4 text-positive">{form.message}</p>
 	{/if}
-	<div class="flex items-center justify-between rounded-2xl border border-hairline bg-carriage p-6">
+	<div class="flex items-center justify-between rounded-md border border-line bg-surface p-6">
 		<div>
-			<p class="font-display text-sm tracking-widest text-chalk/50 uppercase">Display name</p>
+			<p class="font-display text-sm text-ink-subtle">Display name</p>
 			<p class="font-display text-lg">
 				{data.displayName !== '' ? data.displayName : 'Not set'}
 			</p>
@@ -47,8 +47,8 @@
 		<button
 			type="button"
 			onclick={() => (isProfileModalOpen = true)}
-			class="rounded-full border border-hairline px-6 py-2.5 font-display text-sm text-chalk/80
-				transition hover:border-go hover:text-go"
+			class="rounded border border-line px-6 py-2.5 font-display text-sm text-ink-muted
+				transition hover:border-action hover:text-action"
 		>
 			Edit profile
 		</button>

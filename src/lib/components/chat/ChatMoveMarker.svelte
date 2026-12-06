@@ -8,8 +8,8 @@
 	const sentence = $derived(movedAwaySentence(marker));
 </script>
 
-<li class="flex flex-wrap items-center justify-center gap-x-1.5 px-4 py-2 text-xs text-chalk-subtle">
-	<a href={chatRoomPath(organisationId, marker.toRoomId)} class="font-display text-chalk-muted underline-offset-2 hover:text-go hover:underline">
+<li class="flex flex-wrap items-center justify-center gap-x-1.5 px-4 py-2 text-xs text-ink-subtle">
+	<a href={chatRoomPath(organisationId, marker.toRoomId)} class="font-display text-ink-muted underline-offset-2 hover:text-action hover:underline">
 		{sentence}
 	</a>
 	<time datetime={marker.movedAt}>· {formatBritishDateTime(marker.movedAt)}</time>

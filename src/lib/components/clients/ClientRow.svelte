@@ -27,11 +27,11 @@
 
 <li class="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
 	<div class="min-w-0">
-		<a href={companyPagePath(client)} class="font-display hover:text-signal">{client.name}</a>
-		<p class="text-xs text-chalk/50">
+		<a href={companyPagePath(client)} class="font-display hover:text-negative">{client.name}</a>
+		<p class="text-xs text-ink-subtle">
 			{describe(client)}
 			{#if client.awaitingAnswerCount > 0}
-				· <span class="text-signal">{client.awaitingAnswerCount} awaiting an answer</span>
+				· <span class="text-negative">{client.awaitingAnswerCount} awaiting an answer</span>
 			{/if}
 		</p>
 	</div>

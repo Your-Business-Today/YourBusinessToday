@@ -42,7 +42,7 @@
 			{/each}
 		</ul>
 	{/if}
-	<div class="border-t border-hairline p-4">
+	<div class="border-t border-line p-4">
 		<ConversationComposer {people} {viewerId} />
 	</div>
 </DashboardPanel>

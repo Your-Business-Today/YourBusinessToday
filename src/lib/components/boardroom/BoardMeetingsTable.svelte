@@ -21,7 +21,7 @@
 >
 	{#snippet cells(row)}
 		<td class={[bodyCellClasses, cellKindClasses.link]}>
-			<a href={boardMeetingPathOf(organisationId, row.id)} class="hover:text-go">{row.when}</a>
+			<a href={boardMeetingPathOf(organisationId, row.id)} class="hover:text-action">{row.when}</a>
 		</td>
 		<td class={[bodyCellClasses, cellKindClasses.status]}><MeetingStageBadge stage={row.stage} /></td>
 		<td class={[bodyCellClasses, cellKindClasses.text, wideOnlyCellClasses]}>{row.chairName}</td>

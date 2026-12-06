@@ -16,9 +16,9 @@
 	{#if hasSummary}
 		<SummaryPoints points={summaryPoints} />
 	{:else if isResearched}
-		<p class="text-sm text-chalk/50">Not summed up yet. A Claude keeps it from the five findings, in the same points as every other firm.</p>
+		<p class="text-sm text-ink-subtle">Not summed up yet. A Claude keeps it from the five findings, in the same points as every other firm.</p>
 		<div><CopyTextButton text={summaryPromptOf([card])} label="Copy prompt to summarise it" /></div>
 	{:else}
-		<p class="text-sm text-chalk/50">Not summed up yet. It is written once all five findings are kept.</p>
+		<p class="text-sm text-ink-subtle">Not summed up yet. It is written once all five findings are kept.</p>
 	{/if}
 </div>

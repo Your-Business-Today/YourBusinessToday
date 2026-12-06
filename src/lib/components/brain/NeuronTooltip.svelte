@@ -27,10 +27,10 @@
 </script>
 
 <div
-	class="pointer-events-none absolute z-10 max-w-56 -translate-y-full rounded-lg border
-		border-hairline bg-night/85 px-3 py-2 backdrop-blur"
+	class="pointer-events-none absolute z-10 max-w-56 -translate-y-full rounded-md border
+		border-line bg-surface px-3 py-2"
 	style={`left: ${hover.x + 14}px; top: ${hover.y - 10}px`}
 >
-	<p class="font-display text-sm text-chalk">{title}</p>
-	<p class="text-xs text-chalk/50">{caption}</p>
+	<p class="font-display text-sm text-ink">{title}</p>
+	<p class="text-xs text-ink-subtle">{caption}</p>
 </div>

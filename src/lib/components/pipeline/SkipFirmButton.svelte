@@ -20,7 +20,7 @@
 <Modal title={`Skip ${name}?`} bind:isOpen={isAsking} maxWidthClass="max-w-lg">
 	<form method="POST" action="?/skip" use:enhance={tracker.submit(() => (isAsking = false))} class="flex flex-col gap-4">
 		<input type="hidden" name="companyNumber" value={companyNumber} />
-		<p class="text-sm text-chalk/70">It comes off the Pipeline for good and is not researched or written to again. Any unsent email to it is taken out.</p>
+		<p class="text-sm text-ink-muted">It comes off the Pipeline for good and is not researched or written to again. Any unsent email to it is taken out.</p>
 		<FormField label="Why skip it?" hint="Kept on the firm as a note. Leave it empty to skip without one.">
 			<textarea name="why" rows={reasonRows} maxlength={longestSkipReason} placeholder="Part of a national chain; the decisions are made at head office…"></textarea>
 		</FormField>

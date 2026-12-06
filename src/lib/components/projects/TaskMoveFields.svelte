@@ -37,7 +37,7 @@
 
 {#if isLeavingTheProject}
 	<ul
-		class="flex list-disc flex-col gap-2 rounded-2xl border border-caution/40 bg-caution/10
+		class="flex list-disc flex-col gap-2 rounded-md border border-caution bg-caution-ground
 			py-4 pr-5 pl-9 text-sm text-caution"
 	>
 		{#each taskMoveWarnings as warning (warning)}

@@ -12,10 +12,10 @@
 		<p class={panelEmptyClasses}>Where this page came from is not recorded.</p>
 	{:else}
 		<div class="flex flex-col gap-2 px-6 py-4 text-sm">
-			<p class="font-display text-chalk">{source.title}</p>
-			<p class="text-chalk-muted">{source.summary}</p>
-			<p class="break-words text-chalk-subtle">{source.origin}</p>
-			<p class="text-xs text-chalk-subtle">Filed {formatBritishDate(source.filedAt)}</p>
+			<p class="font-display text-ink">{source.title}</p>
+			<p class="text-ink-muted">{source.summary}</p>
+			<p class="break-words text-ink-subtle">{source.origin}</p>
+			<p class="text-xs text-ink-subtle">Filed {formatBritishDate(source.filedAt)}</p>
 		</div>
 	{/if}
 </DashboardPanel>

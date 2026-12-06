@@ -22,7 +22,7 @@
 		aria-label={label}
 		aria-expanded={isOpen}
 		aria-controls={panelId}
-		class="shrink-0 rounded p-0.5 text-chalk/40 transition hover:bg-carriage hover:text-chalk"
+		class="shrink-0 rounded p-0.5 text-ink-faint transition hover:bg-surface hover:text-ink"
 	>
 		<ChevronIcon {isOpen} />
 	</button>

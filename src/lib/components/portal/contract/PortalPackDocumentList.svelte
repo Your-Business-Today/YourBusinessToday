@@ -14,8 +14,8 @@
 <ol class="flex flex-col gap-3">
 	{#each documents as document (document.documentId)}
 		<li class="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-			<a href={portalContractDocumentPath(document.documentId)} class="text-chalk underline hover:text-signal">{document.title}</a>
-			<span class="text-chalk-subtle">{standingOf(document)}</span>
+			<a href={portalContractDocumentPath(document.documentId)} class="text-ink underline hover:text-negative">{document.title}</a>
+			<span class="text-ink-subtle">{standingOf(document)}</span>
 		</li>
 	{/each}
 </ol>

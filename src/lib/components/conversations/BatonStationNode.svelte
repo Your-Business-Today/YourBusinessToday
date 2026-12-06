@@ -4,16 +4,16 @@
 	let { station, accent }: { station: BatonStation; accent: string } = $props();
 
 	const holdingClasses: Record<string, string> = {
-		signal: 'border-signal bg-signal/20 text-signal ring-4 ring-signal/20',
-		caution: 'border-caution bg-caution/20 text-caution ring-4 ring-caution/20',
-		go: 'border-go bg-go/20 text-go ring-4 ring-go/20',
-		hairline: 'border-hairline text-chalk/60'
+		signal: 'border-negative bg-negative-ground text-negative ring-4 ring-negative',
+		caution: 'border-caution bg-caution-ground text-caution ring-4 ring-caution',
+		go: 'border-positive bg-positive-ground text-positive ring-4 ring-positive',
+		hairline: 'border-line text-ink-subtle'
 	};
 	const stateClasses = $derived.by(() => {
 		if (station.state === stationStates.holding) return `${holdingClasses[accent]} animate-pulse`;
-		if (station.state === stationStates.spoke) return 'border-chalk/50 bg-carriage text-chalk';
-		if (station.state === stationStates.next) return 'border-dashed border-chalk/30 text-chalk/40';
-		return 'border-chalk/15 text-chalk/35';
+		if (station.state === stationStates.spoke) return 'border-line-strong bg-surface text-ink';
+		if (station.state === stationStates.next) return 'border-dashed border-line text-ink-faint';
+		return 'border-line text-ink-faint';
 	});
 	const mark = $derived(station.isClaude ? '✦' : station.label.charAt(0).toUpperCase());
 	const caption = $derived.by(() => {
@@ -31,9 +31,9 @@
 	>
 		{mark}
 	</span>
-	<span class="w-full truncate text-xs text-chalk/80" title={station.label}>{station.label}</span>
+	<span class="w-full truncate text-xs text-ink-muted" title={station.label}>{station.label}</span>
 	{#if caption !== ''}
-		<span class="font-display text-[0.65rem] tracking-widest text-chalk/40 uppercase">
+		<span class="font-display text-xs text-ink-faint">
 			{caption}
 		</span>
 	{/if}

@@ -23,13 +23,13 @@
 </script>
 
 <section class="flex flex-col gap-3">
-	<h2 class="font-display text-lg text-chalk">Latest pack — {stage}</h2>
-	<p class="text-sm text-chalk/60">Prepared {preparedAt}. Each document is kept on the organisation, where a change to this client's copy is kept as a new version.</p>
+	<h2 class="font-display text-lg text-ink">Latest pack — {stage}</h2>
+	<p class="text-sm text-ink-subtle">Prepared {preparedAt}. Each document is kept on the organisation, where a change to this client's copy is kept as a new version.</p>
 	{#if sending !== null}
-		<p class="text-sm text-chalk/60">Last sent to {sending.sentTo} on {formatUkDateTime(sending.sentAt)}.</p>
+		<p class="text-sm text-ink-subtle">Last sent to {sending.sentTo} on {formatUkDateTime(sending.sentAt)}.</p>
 	{/if}
 	{#if countersignature !== null}
-		<p class="text-sm text-chalk/60">
+		<p class="text-sm text-ink-subtle">
 			Countersigned for {companyDetails.legalName} by {countersignature.signerName}, {countersignature.signerPosition}, on
 			{formatBritishDate(countersignature.signedOn)}. Each document's signed PDF is kept as its newest version.
 		</p>
@@ -39,17 +39,17 @@
 			{@const openBlanks = document.openBlanks}
 			{@const signature = document.signature}
 			{@const signedCopyVersion = document.signedCopyVersion}
-			<li class="text-sm text-chalk/80">
-				<a href={`${documentsHref}/${document.documentId}`} class="underline hover:text-chalk">{document.title}</a>
-				<span class="text-chalk/50">, version {document.versionNumber}</span>
+			<li class="text-sm text-ink-muted">
+				<a href={`${documentsHref}/${document.documentId}`} class="underline hover:text-ink">{document.title}</a>
+				<span class="text-ink-subtle">, version {document.versionNumber}</span>
 				{#if signature !== null}
-					<span class="text-chalk/50"> — signed by {signature.signerName}</span>
+					<span class="text-ink-subtle"> — signed by {signature.signerName}</span>
 				{/if}
 				{#if signedCopyVersion !== null}
-					<a href={signedCopyHref(document.documentId, signedCopyVersion)} class="underline hover:text-chalk">— signed PDF</a>
+					<a href={signedCopyHref(document.documentId, signedCopyVersion)} class="underline hover:text-ink">— signed PDF</a>
 				{/if}
 				{#if openBlanks.length > 0}
-					<span class="text-signal"> — still open: {bracketedBlanks(openBlanks)}</span>
+					<span class="text-negative"> — still open: {bracketedBlanks(openBlanks)}</span>
 				{/if}
 			</li>
 		{/each}

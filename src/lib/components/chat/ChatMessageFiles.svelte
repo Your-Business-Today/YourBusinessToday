@@ -25,8 +25,8 @@
 	<ul class="flex flex-col gap-1" aria-label="Files">
 		{#each otherFiles as file (file.id)}
 			<li class="text-sm">
-				<a href={chatFilePath(organisationId, file.id)} class="font-display text-chalk-muted underline-offset-2 hover:text-go hover:underline">{file.fileName}</a>
-				<span class="text-chalk-faint">· {describeByteCount(file.sizeBytes)}</span>
+				<a href={chatFilePath(organisationId, file.id)} class="font-display text-ink-muted underline-offset-2 hover:text-action hover:underline">{file.fileName}</a>
+				<span class="text-ink-faint">· {describeByteCount(file.sizeBytes)}</span>
 			</li>
 		{/each}
 	</ul>

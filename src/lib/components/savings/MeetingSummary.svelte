@@ -17,6 +17,6 @@
 	}
 </script>
 
-<p class="text-chalk">{meeting}</p>
-<p class="text-chalk/70">When they replied: {invitation.replySummary}</p>
-{#if fixFirst !== undefined}<p class="text-chalk/70">What they would fix first: {fixFirst}</p>{/if}
+<p class="text-ink">{meeting}</p>
+<p class="text-ink-muted">When they replied: {invitation.replySummary}</p>
+{#if fixFirst !== undefined}<p class="text-ink-muted">What they would fix first: {fixFirst}</p>{/if}

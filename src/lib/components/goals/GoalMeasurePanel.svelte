@@ -13,12 +13,12 @@
 <DashboardPanel title="Measure">
 	<div class="flex flex-col gap-2 px-4 py-3">
 		{#if goal.measure === ''}
-			<p class="text-sm text-chalk/50">No measure written yet — how will we know it is met?</p>
+			<p class="text-sm text-ink-subtle">No measure written yet — how will we know it is met?</p>
 		{:else}
-			<ProseText text={goal.measure} class="text-sm text-chalk/80" />
+			<ProseText text={goal.measure} class="text-sm text-ink-muted" />
 		{/if}
 		{#if origin !== null}
-			<a href={origin.href} class="text-xs text-chalk/60 transition hover:text-go">{origin.label}</a>
+			<a href={origin.href} class="text-xs text-ink-subtle transition hover:text-action">{origin.label}</a>
 		{/if}
 	</div>
 </DashboardPanel>

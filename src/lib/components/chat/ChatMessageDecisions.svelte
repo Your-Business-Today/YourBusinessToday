@@ -10,7 +10,7 @@
 <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
 	{#each decisions as decision (decision.id)}
 		{@const badge = decisionStatusBadges[decision.status]}
-		<a href={`#${decisionAnchor(decision.id)}`} class="font-display text-chalk-muted underline-offset-2 hover:text-go hover:underline">
+		<a href={`#${decisionAnchor(decision.id)}`} class="font-display text-ink-muted underline-offset-2 hover:text-action hover:underline">
 			⚑ Decision raised here: {badge.label}
 		</a>
 	{/each}

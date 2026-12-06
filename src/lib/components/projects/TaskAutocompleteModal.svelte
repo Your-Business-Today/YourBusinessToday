@@ -35,13 +35,13 @@
 
 <Modal title="Autocomplete" bind:isOpen>
 	<div class="flex flex-col gap-4">
-		<p class="text-sm text-chalk/60">{task.title}</p>
-		<p class="text-xs text-chalk/45">
+		<p class="text-sm text-ink-subtle">{task.title}</p>
+		<p class="text-xs text-ink-subtle">
 			When it is on, an AI running on a schedule may take this task through to a merged pull request
 			without asking. {autocompleteSentence(task.autocompleteSetting, isGoalAutocomplete)}
 		</p>
 		{#if !canTurnOnAutocomplete}
-			<p class="text-xs text-chalk/45">{staffOnlyAutocompleteRefusal}</p>
+			<p class="text-xs text-ink-subtle">{staffOnlyAutocompleteRefusal}</p>
 		{/if}
 		<FormErrorNote message={tracker.errorMessage} />
 		<div class="grid grid-cols-3 gap-2" class:animate-pulse={tracker.isSaving}>

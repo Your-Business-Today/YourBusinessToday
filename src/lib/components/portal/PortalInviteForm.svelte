@@ -22,7 +22,7 @@
 		<SmallCapsField label="Role (optional)">
 			<input name="role" maxlength={portalPersonLimits.roleLength} class={fieldClasses} />
 		</SmallCapsField>
-		<label class="flex items-center gap-2 text-sm text-chalk/80">
+		<label class="flex items-center gap-2 text-sm text-ink-muted">
 			<input name="isAdministrator" type="checkbox" />
 			Make them an administrator too
 		</label>

@@ -33,8 +33,8 @@
 <WorkspaceHeader crumbs={projectCrumbs(project, parentTask)} title={task.title}>
 	{#snippet badge()}
 		<span
-			class="shrink-0 rounded-full border border-hairline px-2.5 py-0.5 font-display text-xs
-				whitespace-nowrap text-chalk/70"
+			class="shrink-0 rounded border border-line px-2.5 py-0.5 font-display text-xs
+				whitespace-nowrap text-ink-muted"
 		>
 			{taskStatusLabelFor(task.kind, task.status)}
 		</span>

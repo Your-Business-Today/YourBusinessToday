@@ -10,8 +10,8 @@
 <ul class={channelListClasses}>
 	{#each channels as channel (channel.id)}
 		<li class="flex flex-col gap-1">
-			<span class="font-semibold text-chalk">{channel.medium}</span>
-			<span class="whitespace-pre-line break-words text-chalk-muted">{channel.caption || noCaptionYet}</span>
+			<span class="font-semibold text-ink">{channel.medium}</span>
+			<span class="whitespace-pre-line break-words text-ink-muted">{channel.caption || noCaptionYet}</span>
 			<a href={contentPiecePathOf(organisationId, channel.id)} class="text-sm hover:underline">{askForChange}</a>
 		</li>
 	{/each}

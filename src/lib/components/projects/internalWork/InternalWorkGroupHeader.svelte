@@ -27,7 +27,7 @@
 		>
 			<ChevronIcon isOpen={!isFolded} />
 			{group.label}
-			<span class="text-xs font-normal text-chalk-subtle">{group.openItemCount} open</span>
+			<span class="text-xs font-normal text-ink-subtle">{group.openItemCount} open</span>
 		</button>
 	</h3>
 	<Button onclick={onAddItem} look="ghost">+ Add item</Button>

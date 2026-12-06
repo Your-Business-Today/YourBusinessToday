@@ -54,10 +54,10 @@
 <DashboardPanel>
 	{#snippet toolbar()}
 		{#if hasPurpose}
-			<p class="text-sm text-chalk-subtle">{room.purpose}</p>
+			<p class="text-sm text-ink-subtle">{room.purpose}</p>
 		{/if}
 		{#if room.isArchived}
-			<p class="text-sm text-chalk-subtle">This room is archived: what was said in it stays here to read, and nothing more can be said.</p>
+			<p class="text-sm text-ink-subtle">This room is archived: what was said in it stays here to read, and nothing more can be said.</p>
 		{/if}
 		{#if hasMessages}
 			<ChatMoveControl roomName={room.name} {selection} {chosenIds} {destinations} />

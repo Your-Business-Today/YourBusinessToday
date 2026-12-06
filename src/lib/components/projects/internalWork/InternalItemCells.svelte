@@ -53,7 +53,7 @@
 		type="button"
 		onclick={() => actions.onChangeGoal(task)}
 		title={goalTitle ?? 'Choose a goal'}
-		class={['line-clamp-2 max-w-64 text-left text-sm transition hover:text-chalk', goalTitle === null && 'text-chalk-subtle']}
+		class={['line-clamp-2 max-w-64 text-left text-sm transition hover:text-ink', goalTitle === null && 'text-ink-subtle']}
 	>
 		{goalTitle ?? 'No goal'}
 	</button>

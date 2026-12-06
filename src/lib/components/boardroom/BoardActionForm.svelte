@@ -33,7 +33,7 @@
 	</div>
 	<ActionPlaceFields projects={choices.projects} />
 	{#if tracker.errorMessage !== null}
-		<p class="text-sm font-medium text-signal">{tracker.errorMessage}</p>
+		<p class="text-sm font-medium text-negative">{tracker.errorMessage}</p>
 	{/if}
 	<div>
 		<Button type="submit" isSaving={tracker.isSaving}>Record the action</Button>

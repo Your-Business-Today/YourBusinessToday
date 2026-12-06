@@ -11,8 +11,8 @@
 	};
 
 	const stateClasses = {
-		[chosenFileStates.sending]: 'text-chalk-subtle',
-		[chosenFileStates.arrived]: 'text-go',
+		[chosenFileStates.sending]: 'text-ink-subtle',
+		[chosenFileStates.arrived]: 'text-positive',
 		[chosenFileStates.refused]: 'text-caution'
 	};
 </script>
@@ -21,7 +21,7 @@
 	<ul class="flex flex-col gap-1" aria-label="Files chosen for this message" aria-live="polite">
 		{#each chosen as file (file.key)}
 			<li class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-				<span class="min-w-0 truncate font-display text-chalk">{file.fileName}</span>
+				<span class="min-w-0 truncate font-display text-ink">{file.fileName}</span>
 				<span class={stateClasses[file.state]}>{stateLabels[file.state]}</span>
 				<Button onclick={() => onTakeOff(file.key)} label={`Take ${file.fileName} off`}>Take off</Button>
 				{#if file.problem !== null}

@@ -8,15 +8,15 @@
 	const keptLine = $derived(`Version ${brief.version}, written ${brief.writtenWhen}. Only you see it.`);
 </script>
 
-<div class="flex flex-col gap-2 border-l-2 border-go pl-3">
-	<p class="text-sm font-medium text-chalk">Your brief</p>
+<div class="flex flex-col gap-2 border-l-2 border-positive pl-3">
+	<p class="text-sm font-medium text-ink">Your brief</p>
 	<dl class="flex flex-col gap-2 text-sm">
 		{#each boardBriefParts as part (part.name)}
 			<div class="flex flex-col gap-0.5">
-				<dt class="text-chalk-subtle">{part.label}</dt>
-				<dd class="break-words whitespace-pre-wrap text-chalk">{brief[part.name] ?? nothingSaid}</dd>
+				<dt class="text-ink-subtle">{part.label}</dt>
+				<dd class="break-words whitespace-pre-wrap text-ink">{brief[part.name] ?? nothingSaid}</dd>
 			</div>
 		{/each}
 	</dl>
-	<p class="text-xs text-chalk-subtle">{keptLine}</p>
+	<p class="text-xs text-ink-subtle">{keptLine}</p>
 </div>

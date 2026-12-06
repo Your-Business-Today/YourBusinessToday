@@ -8,10 +8,10 @@
 </script>
 
 {#if hasBrains}
-	<p class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-hairline px-4 py-3 text-sm text-chalk/60">
+	<p class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-4 py-3 text-sm text-ink-subtle">
 		<span>Questions asked of</span>
 		{#each brains as brain (brain.chatbotId)}
-			<a class="text-chalk/80 underline-offset-2 transition hover:text-go hover:underline" href={addresses.chatbotQuestions(brain.chatbotId)}>{brain.name}</a>
+			<a class="text-ink-muted underline-offset-2 transition hover:text-action hover:underline" href={addresses.chatbotQuestions(brain.chatbotId)}>{brain.name}</a>
 		{/each}
 	</p>
 {/if}

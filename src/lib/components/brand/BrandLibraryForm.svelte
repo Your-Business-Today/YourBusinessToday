@@ -48,9 +48,9 @@
 		<input type="date" name="takenOn" min={LibraryLimits.earliestTakenOn} max={today} required />
 	</FormField>
 	<fieldset class="flex flex-col gap-2">
-		<legend class="mb-1 text-sm font-medium text-chalk-subtle">May it be posted?</legend>
+		<legend class="mb-1 text-sm font-medium text-ink-subtle">May it be posted?</legend>
 		{#each postingFootings as footing (footing)}
-			<label class="flex items-start gap-2 text-sm text-chalk-muted">
+			<label class="flex items-start gap-2 text-sm text-ink-muted">
 				<input type="radio" name="posting" value={footing} bind:group={posting} class="mt-1" required />
 				{postingFootingLabels[footing]}
 			</label>

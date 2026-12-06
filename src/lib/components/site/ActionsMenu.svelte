@@ -1,6 +1,6 @@
 <script module lang="ts">
 	export const menuItemClasses =
-		'block w-full rounded px-3 py-2 text-left font-display text-sm text-chalk-muted transition hover:bg-carriage-raised hover:text-chalk';
+		'block w-full rounded px-3 py-2 text-left font-display text-sm text-ink-muted transition hover:bg-raised hover:text-ink';
 </script>
 
 <script lang="ts">
@@ -25,9 +25,9 @@
 	let menuElement: HTMLElement | undefined = $state();
 
 	const wideTriggerClasses =
-		'inline-flex items-center gap-1 rounded-lg border border-hairline bg-night/60 px-3 py-1.5 font-display text-sm whitespace-nowrap text-chalk/80 transition hover:border-go hover:text-go';
+		'inline-flex items-center gap-1 rounded-md border border-line bg-page px-3 py-1.5 font-display text-sm whitespace-nowrap text-ink-muted transition hover:border-action hover:text-action';
 	const compactTriggerClasses =
-		'inline-flex h-8 w-8 items-center justify-center rounded-full text-lg leading-none text-chalk/50 transition hover:bg-night hover:text-go';
+		'inline-flex h-8 w-8 items-center justify-center rounded-full text-lg leading-none text-ink-subtle transition hover:bg-page hover:text-action';
 	const triggerClasses = $derived(isCompact ? compactTriggerClasses : wideTriggerClasses);
 
 	function closeOnOutsideClick(event: MouseEvent) {
@@ -58,8 +58,8 @@
 		<div
 			role="menu"
 			transition:fly={menuDrop}
-			class={`absolute top-full right-0 z-10 mt-2 flex ${menuWidthClass} flex-col rounded-lg border
-				border-hairline-strong bg-carriage p-1`}
+			class={`absolute top-full right-0 z-10 mt-2 flex ${menuWidthClass} flex-col rounded-md border
+				border-line-strong bg-surface p-1`}
 		>
 			{@render children()}
 		</div>

@@ -6,9 +6,9 @@
 	let { turn }: { turn: TaskTurn } = $props();
 
 	const noteClasses = $derived.by(() => {
-		if (turn.isOnViewer) return 'border-signal/50 bg-signal/10 text-signal';
-		if (turn.isOnClaude) return 'border-caution/40 bg-caution/10 text-caution';
-		return 'border-hairline text-chalk/75';
+		if (turn.isOnViewer) return 'border-negative bg-negative-ground text-negative';
+		if (turn.isOnClaude) return 'border-caution bg-caution-ground text-caution';
+		return 'border-line text-ink-muted';
 	});
 	const holderLabel = $derived(turn.isOnViewer && !turn.isOnClaude ? 'You' : turn.holder);
 	const isInFlight = $derived(turn.stage === turnStages.sent);
@@ -16,7 +16,7 @@
 
 <span
 	title={turn.headline}
-	class={`inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2 py-1 font-display
+	class={`inline-flex max-w-full items-center gap-1.5 rounded-md border px-2 py-1 font-display
 		text-xs ${noteClasses}`}
 >
 	<span aria-hidden="true" class:animate-pulse={isInFlight}>{turn.isOnClaude ? '✦' : '●'}</span>

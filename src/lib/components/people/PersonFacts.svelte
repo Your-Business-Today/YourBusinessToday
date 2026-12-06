@@ -14,17 +14,17 @@
 	);
 </script>
 
-<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-chalk/60">
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-subtle">
 	<WarmthPill warmth={person.warmth} />
 	<span>{seniorityLabels[person.seniority]}</span>
 	{#if person.isDecisionMaker}
-		<span class="text-go">Decision maker</span>
+		<span class="text-positive">Decision maker</span>
 	{/if}
 	<span>{lastContacted}</span>
 </div>
 {#if person.nextAction !== ''}
-	<p class="text-sm text-chalk/80">
-		<span class="text-chalk/50">Next:</span>
+	<p class="text-sm text-ink-muted">
+		<span class="text-ink-subtle">Next:</span>
 		{person.nextAction}{nextActionDue}
 	</p>
 {/if}

@@ -20,7 +20,7 @@
 <div class="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-16">
 	<div class="flex flex-col gap-2">
 		<PageTitle>Scoreboard</PageTitle>
-		<p class="text-chalk/70">
+		<p class="text-ink-muted">
 			Last week, {week}, down the sales journey, read from the site's own records. The same table is emailed to every director at seven
 			each Monday morning. A stalled step moved nothing while firms waited at it: its owner is beside it.
 		</p>

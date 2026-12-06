@@ -5,15 +5,15 @@
 	let { row, isOpen, onToggle }: { row: CoverageRow; isOpen: boolean; onToggle: (key: string) => void } = $props();
 
 	const indentClasses: Record<CoverageLevel, string> = {
-		[coverageLevels.territory]: 'font-display text-base text-chalk',
-		[coverageLevels.district]: 'pl-6 text-chalk',
-		[coverageLevels.sector]: 'pl-16 text-chalk-muted'
+		[coverageLevels.territory]: 'font-display text-base text-ink',
+		[coverageLevels.district]: 'pl-6 text-ink',
+		[coverageLevels.sector]: 'pl-16 text-ink-muted'
 	};
 </script>
 
 <div class={['flex items-center gap-2', indentClasses[row.level]]}>
 	{#if row.isOpenable}
-		<button type="button" aria-expanded={isOpen} aria-label={`${isOpen ? 'Close' : 'Open'} ${row.label}`} onclick={() => onToggle(row.key)} class="flex items-center gap-2 hover:text-signal">
+		<button type="button" aria-expanded={isOpen} aria-label={`${isOpen ? 'Close' : 'Open'} ${row.label}`} onclick={() => onToggle(row.key)} class="flex items-center gap-2 hover:text-negative">
 			<ChevronIcon {isOpen} />
 			<span>{row.label}</span>
 		</button>
@@ -21,6 +21,6 @@
 		<span>{row.label}</span>
 	{/if}
 	{#if row.detail !== ''}
-		<span class="text-sm font-normal text-chalk-subtle">{row.detail}</span>
+		<span class="text-sm font-normal text-ink-subtle">{row.detail}</span>
 	{/if}
 </div>

@@ -11,12 +11,12 @@
 	<dl class="mt-4 flex flex-col gap-5">
 		{#each skillArea.skills as skill (skill.name)}
 			<div class="flex flex-col gap-1">
-				<dt class="font-mono text-sm text-chalk">
+				<dt class="font-mono text-sm text-ink">
 					{skill.name}{skill.isWrite ? ' — changes records' : ' — only reads'}
 				</dt>
-				<dd class="text-chalk/80">{skill.summary}</dd>
+				<dd class="text-ink-muted">{skill.summary}</dd>
 				{#if skill.howItWorks !== null}
-					<dd class="text-sm text-chalk/60">How it goes about it: {skill.howItWorks}</dd>
+					<dd class="text-sm text-ink-subtle">How it goes about it: {skill.howItWorks}</dd>
 				{/if}
 			</div>
 		{/each}

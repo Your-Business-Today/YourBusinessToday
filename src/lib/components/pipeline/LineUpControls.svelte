@@ -13,7 +13,7 @@
 	<input type="hidden" name="companyNumber" value={companyNumber} />
 	{#if isLinedUp}
 		<Button type="submit" look="secondary" isSaving={tracker.isSaving} savingLabel="Standing down…">Stand down</Button>
-		<span class="text-xs text-go">Lined up: it goes in the next sending, {nextSending}.</span>
+		<span class="text-xs text-positive">Lined up: it goes in the next sending, {nextSending}.</span>
 	{:else}
 		<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Lining up…">Line up to send</Button>
 	{/if}

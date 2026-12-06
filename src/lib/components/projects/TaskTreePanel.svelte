@@ -64,14 +64,14 @@
 		<BacklogFilterBar {backlog} people={sources.people} viewerId={sources.viewerId} />
 	{/snippet}
 	{#if currentGroups.length === 0}
-		<p class="px-4 py-10 text-center text-sm text-chalk/60">{emptyStateMessage}</p>
+		<p class="px-4 py-10 text-center text-sm text-ink-subtle">{emptyStateMessage}</p>
 	{:else}
 		<TaskGroupSections groups={currentGroups} {backlog} {projectId} {actions} />
 	{/if}
 </DashboardPanel>
 {#if longTermGroups.length > 0}
 	<DashboardPanel title="Long term" count={countAcross(longTermGroups)}>
-		<p class="border-b border-hairline px-4 py-2.5 text-xs text-chalk/50">{longTermNote}</p>
+		<p class="border-b border-line px-4 py-2.5 text-xs text-ink-subtle">{longTermNote}</p>
 		<TaskGroupSections groups={longTermGroups} {backlog} {projectId} {actions} />
 	</DashboardPanel>
 {/if}

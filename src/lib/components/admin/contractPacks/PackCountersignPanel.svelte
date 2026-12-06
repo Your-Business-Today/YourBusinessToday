@@ -26,8 +26,8 @@
 </script>
 
 <section class="flex flex-col gap-3">
-	<h2 class="font-display text-lg text-chalk">Countersign for {companyDetails.legalName}</h2>
-	<p class="text-sm text-chalk/70">
+	<h2 class="font-display text-lg text-ink">Countersign for {companyDetails.legalName}</h2>
+	<p class="text-sm text-ink-muted">
 		The client has signed every document. Countersigning keeps each one as a dated, signed PDF of the version the client
 		signed, on their organisation's documents, and the pack moves to countersigned.
 	</p>

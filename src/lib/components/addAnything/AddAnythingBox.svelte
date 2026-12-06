@@ -45,9 +45,9 @@
 		<textarea onpaste={takeCarriedFile} bind:value={text} rows={noteRows} maxlength={contextLimits.longestBody} placeholder="A link, a note, who they know…"></textarea>
 	</FormField>
 	{#if carried !== null}
-		<p class="flex items-center gap-3 text-sm text-chalk/70">
+		<p class="flex items-center gap-3 text-sm text-ink-muted">
 			Screenshot ready: {carried.name}
-			<button type="button" onclick={() => (carried = null)} class="text-xs text-chalk-subtle hover:text-signal">Remove</button>
+			<button type="button" onclick={() => (carried = null)} class="text-xs text-ink-subtle hover:text-negative">Remove</button>
 		</p>
 	{/if}
 	<FormField label="Or choose a file">

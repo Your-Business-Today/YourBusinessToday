@@ -15,7 +15,7 @@
 <div class="flex flex-col gap-4 p-6">
 	<div class="flex flex-wrap items-center gap-2">
 		<Badge label={standing.badgeLabel} tone={standing.badgeTone} hasDot />
-		<p class={['text-sm', standing.isFailing ? 'text-signal' : 'text-chalk-subtle']}>{standing.sentence}</p>
+		<p class={['text-sm', standing.isFailing ? 'text-negative' : 'text-ink-subtle']}>{standing.sentence}</p>
 	</div>
 	<FlashMessage message={feedMessage} />
 	{#if canManage}
@@ -28,6 +28,6 @@
 			</form>
 		{/if}
 	{:else}
-		<p class="text-sm text-chalk-faint">Someone who manages the organisation connects its bank.</p>
+		<p class="text-sm text-ink-faint">Someone who manages the organisation connects its bank.</p>
 	{/if}
 </div>

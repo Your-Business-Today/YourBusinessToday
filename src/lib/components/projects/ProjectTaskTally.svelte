@@ -15,7 +15,7 @@
 	const tally = $derived(taskTallyLine(openTaskCount, taskCount));
 </script>
 
-<span class="flex flex-wrap gap-x-2 font-display text-xs text-chalk/50">
+<span class="flex flex-wrap gap-x-2 font-display text-xs text-ink-subtle">
 	<span>{tally}</span>
 	<AssignedToYouNote {assignedTaskCount} />
 </span>

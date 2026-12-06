@@ -13,7 +13,7 @@
 	method="POST"
 	action="?/addChecklistItem"
 	use:enhance={tracker.submit()}
-	class="flex flex-col gap-2 border-t border-hairline px-4 py-2.5"
+	class="flex flex-col gap-2 border-t border-line px-4 py-2.5"
 >
 	<div class="flex items-center gap-2">
 		<input type="hidden" name="checklistId" value={checklistId} />
@@ -21,14 +21,14 @@
 			name="description"
 			required
 			placeholder="Add an item"
-			class="flex-1 rounded-xl border border-hairline bg-night px-4 py-2 text-sm text-chalk
-				outline-none focus:border-go"
+			class="flex-1 rounded-md border border-line bg-surface px-4 py-2 text-sm text-ink
+				outline-none "
 		/>
 		<SubmitButton
 			isSaving={tracker.isSaving}
 			savingLabel="Adding…"
-			class="rounded-full border border-hairline px-4 py-1.5 font-display text-sm text-chalk/70
-				transition hover:border-go hover:text-go"
+			class="rounded border border-line px-4 py-1.5 font-display text-sm text-ink-muted
+				transition hover:border-action hover:text-action"
 		>
 			Add
 		</SubmitButton>

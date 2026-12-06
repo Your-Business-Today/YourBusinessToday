@@ -26,7 +26,7 @@
 		title={toggleLabel}
 		aria-label={toggleLabel}
 		aria-expanded={isOpen}
-		class={['mt-0.5 shrink-0 rounded p-0.5 transition hover:text-chalk', hasTodos || isOpen ? 'text-chalk-muted' : 'text-chalk-subtle/40']}
+		class={['mt-0.5 shrink-0 rounded p-0.5 transition hover:text-ink', hasTodos || isOpen ? 'text-ink-muted' : 'text-chalk-subtle/40']}
 	>
 		<ChevronIcon {isOpen} />
 	</button>
@@ -34,13 +34,13 @@
 		href={taskPagePath(sheetTarget)}
 		onclick={(event) => taskSheet.openOnPlainClick(event, sheetTarget)}
 		title={task.title}
-		class="line-clamp-2 font-display leading-snug transition hover:text-go"
+		class="line-clamp-2 font-display leading-snug transition hover:text-action"
 	>
 		{task.title}
 	</a>
 	<PriorityMarkToggle taskId={task.id} isPriority={task.isPriority} />
 	{#if hasTodos}
-		<span class="mt-0.5 shrink-0 whitespace-nowrap rounded-full bg-night/60 px-2 py-px text-xs tabular-nums text-chalk-subtle">
+		<span class="mt-0.5 shrink-0 whitespace-nowrap rounded bg-page px-2 py-px text-xs tabular-nums text-ink-subtle">
 			{todoWords}
 		</span>
 	{/if}

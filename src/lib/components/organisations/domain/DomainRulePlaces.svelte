@@ -5,7 +5,7 @@
 
 	let { places, organisationId }: { places: RulePlace[]; organisationId: string } = $props();
 
-	const linkClasses = 'text-chalk transition hover:text-go';
+	const linkClasses = 'text-ink transition hover:text-action';
 </script>
 
 <span class="flex flex-wrap gap-x-3 gap-y-1">

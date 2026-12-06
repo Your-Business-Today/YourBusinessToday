@@ -10,7 +10,7 @@
 	{#each sequence.steps as step, stepIndex (step.stepNumber)}
 		{#if stepIndex > 0}
 			<li aria-hidden="true" class="relative mt-[1.1rem] h-0.5 min-w-6 flex-1">
-				<span class="absolute inset-0 rounded-full bg-chalk/20"></span>
+				<span class="absolute inset-0 rounded-full bg-raised"></span>
 			</li>
 		{/if}
 		<SequenceStepNode {step} />

@@ -20,8 +20,8 @@
 
 	const optionClasses = $derived(
 		isChosen
-			? 'border-go bg-go/10 text-go'
-			: 'border-hairline text-chalk/80 hover:border-go hover:text-go'
+			? 'border-positive bg-positive-ground text-positive'
+			: 'border-line text-ink-muted hover:border-action hover:text-action'
 	);
 </script>
 
@@ -31,15 +31,15 @@
 	<button
 		type="submit"
 		disabled={isChosen || tracker.isSaving}
-		class={`w-full rounded-xl border px-4 py-3 text-left font-display text-sm transition
+		class={`w-full rounded-md border px-4 py-3 text-left font-display text-sm transition
 			disabled:cursor-default ${optionClasses}`}
 	>
 		{goalChoice.title}
 		{#if goalChoice.isLongTerm}
-			<span class="ml-2 text-xs text-chalk/50">long term</span>
+			<span class="ml-2 text-xs text-ink-subtle">long term</span>
 		{/if}
 		{#if isChosen}
-			<span class="ml-2 text-xs text-chalk/50">current</span>
+			<span class="ml-2 text-xs text-ink-subtle">current</span>
 		{/if}
 	</button>
 </form>

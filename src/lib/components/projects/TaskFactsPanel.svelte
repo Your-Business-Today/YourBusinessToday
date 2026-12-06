@@ -39,17 +39,17 @@
 <DashboardPanel title="Details">
 	<dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 px-4 py-3 text-sm">
 		{#each facts as fact (fact.label)}
-			<dt class="font-display text-xs text-chalk/50">{fact.label}</dt>
+			<dt class="font-display text-xs text-ink-subtle">{fact.label}</dt>
 			<dd class="min-w-0 font-display break-words">{fact.value}</dd>
 		{/each}
-		<dt class="font-display text-xs text-chalk/50">Marked</dt>
+		<dt class="font-display text-xs text-ink-subtle">Marked</dt>
 		<dd class="flex font-display"><PriorityMarkToggle taskId={task.id} isPriority={task.isPriority} /></dd>
-		<dt class="font-display text-xs text-chalk/50">Due</dt>
+		<dt class="font-display text-xs text-ink-subtle">Due</dt>
 		<dd class="font-display">
 			{#if task.dueDate !== null}
 				<TaskDueDate dueDate={task.dueDate} isDone={isTaskDone(task.status)} />
 			{:else}
-				<span class="text-chalk/50">—</span>
+				<span class="text-ink-subtle">—</span>
 			{/if}
 		</dd>
 	</dl>

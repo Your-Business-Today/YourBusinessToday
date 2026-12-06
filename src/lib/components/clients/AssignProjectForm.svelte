@@ -8,7 +8,7 @@
 </script>
 
 {#if projects.length === 0}
-	<p class="text-sm text-chalk/60">Every project already belongs to someone.</p>
+	<p class="text-sm text-ink-subtle">Every project already belongs to someone.</p>
 {:else}
 	<form method="POST" action="?/assignProject" class="flex flex-col gap-4">
 		<FormField label="Project">

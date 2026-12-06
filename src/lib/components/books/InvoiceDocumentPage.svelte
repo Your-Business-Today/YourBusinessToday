@@ -39,7 +39,7 @@
 				<Button href={pdfHref}>Download PDF</Button>
 				<Button look="primary" onclick={printOrSave}>Print</Button>
 			{/snippet}
-			<p class="text-sm text-chalk-subtle">From {seller.name} to {customer.name}, as it prints on A4.</p>
+			<p class="text-sm text-ink-subtle">From {seller.name} to {customer.name}, as it prints on A4.</p>
 		</WorkspaceHeader>
 	</div>
 	<div class={`${workspaceBodyClasses} print:p-0`}>

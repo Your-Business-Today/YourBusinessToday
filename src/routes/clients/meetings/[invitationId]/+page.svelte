@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import GivesBackList from '$lib/components/savings/GivesBackList.svelte';
 	import MeetingSummary from '$lib/components/savings/MeetingSummary.svelte';
@@ -19,7 +20,7 @@
 
 <div class="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-16">
 	<div class="flex flex-col gap-2">
-		<a href={leadAddress} class="font-display text-sm text-chalk/50 hover:text-chalk">← The lead</a>
+		<a href={leadAddress} class="inline-flex items-center gap-1 font-display text-sm text-ink-subtle hover:text-ink"><LineIcon kind="arrowLeft" class="h-4 w-4 shrink-0" />The lead</a>
 		<PageTitle>{firmName}</PageTitle>
 		<MeetingSummary {invitation} />
 	</div>

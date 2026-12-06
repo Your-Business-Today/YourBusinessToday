@@ -9,7 +9,7 @@
 </script>
 
 {#if badge === null}
-	<span class="text-chalk-subtle">{pictureNotSaid}</span>
+	<span class="text-ink-subtle">{pictureNotSaid}</span>
 {:else}
 	<span title={picture.needed ?? undefined}><Badge {...badge} hasDot /></span>
 {/if}

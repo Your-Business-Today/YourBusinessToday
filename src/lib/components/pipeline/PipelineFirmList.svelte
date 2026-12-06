@@ -12,18 +12,18 @@
 <ul class="flex max-h-[70vh] flex-col overflow-y-auto md:h-full md:max-h-none">
 	{#each rows as row (row.companyNumber)}
 		{@const isOpen = row.companyNumber === openCompanyNumber}
-		<li use:showWhenOpen={isOpen} class="border-b border-hairline last:border-b-0">
+		<li use:showWhenOpen={isOpen} class="border-b border-line last:border-b-0">
 			<a
 				href={pipelineHref(row.stage, row.companyNumber, districts)}
 				data-sveltekit-noscroll
 				aria-current={isOpen ? 'true' : undefined}
-				class="flex min-w-0 flex-col border-l-2 px-4 py-2.5 transition hover:bg-carriage-raised"
-				class:border-go={isOpen}
-				class:bg-carriage-raised={isOpen}
+				class="flex min-w-0 flex-col border-l-2 px-4 py-2.5 transition hover:bg-raised"
+				class:border-positive={isOpen}
+				class:bg-raised={isOpen}
 				class:border-transparent={!isOpen}
 			>
-				<span class="truncate font-display text-sm font-semibold text-chalk">{row.name}</span>
-				<span class="text-xs text-chalk-subtle">{row.pickedFrom}</span>
+				<span class="truncate font-display text-sm font-semibold text-ink">{row.name}</span>
+				<span class="text-xs text-ink-subtle">{row.pickedFrom}</span>
 			</a>
 		</li>
 	{/each}

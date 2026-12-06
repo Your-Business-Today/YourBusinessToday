@@ -25,7 +25,7 @@
 
 <Modal title={researchTopicLabels[topic]} bind:isOpen>
 	<form method="POST" action="?/keepProspectFinding" use:enhance={tracker.submit(() => (isOpen = false), { shouldKeepFields: true })} class="flex flex-col gap-4">
-		<p class="text-sm text-chalk/70">From {researchTopicSources[topic]}. Saving replaces what is kept.</p>
+		<p class="text-sm text-ink-muted">From {researchTopicSources[topic]}. Saving replaces what is kept.</p>
 		<input type="hidden" name="companyNumber" value={companyNumber} />
 		<input type="hidden" name="topic" value={topic} />
 		<FormField label="What we found">
@@ -35,7 +35,7 @@
 			<input name="sourceUrl" type="url" required maxlength={researchLimits.longestSourceUrl} value={kept?.sourceUrl ?? ''} />
 		</FormField>
 		<FormErrorNote message={tracker.errorMessage} />
-		<SubmitButton isSaving={tracker.isSaving} savingLabel="Keeping…" class="self-end rounded-full bg-go px-6 py-2.5 font-display text-sm font-medium text-night transition hover:brightness-110">
+		<SubmitButton isSaving={tracker.isSaving} savingLabel="Keeping…" class="self-end rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink transition hover:brightness-110">
 			Keep it
 		</SubmitButton>
 	</form>

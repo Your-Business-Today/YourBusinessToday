@@ -12,11 +12,11 @@
 
 <li class="flex flex-col gap-0.5">
 	<div class="flex flex-wrap items-center gap-2">
-		<span class="text-sm text-chalk">{directorName}</span>
+		<span class="text-sm text-ink">{directorName}</span>
 		<Badge label={badge.label} tone={badge.tone} />
-		<span class="text-xs text-chalk-subtle">{when}</span>
+		<span class="text-xs text-ink-subtle">{when}</span>
 	</div>
 	{#if words !== null}
-		<p class="text-sm break-words whitespace-pre-wrap text-chalk-muted">{words}</p>
+		<p class="text-sm break-words whitespace-pre-wrap text-ink-muted">{words}</p>
 	{/if}
 </li>

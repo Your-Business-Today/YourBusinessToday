@@ -17,12 +17,12 @@
 	const ownerNames = $derived(owners.map((owner) => owner.name).join(', '));
 </script>
 
-<li class="flex flex-col gap-2 rounded-lg border border-hairline bg-night/40 p-3">
+<li class="flex flex-col gap-2 rounded-md border border-line bg-page p-3">
 	<a
 		href={taskPagePath(sheetTarget)}
 		onclick={(event) => taskSheet.openOnPlainClick(event, sheetTarget)}
 		title={task.title}
-		class="line-clamp-3 font-display text-sm leading-snug transition hover:text-go"
+		class="line-clamp-3 font-display text-sm leading-snug transition hover:text-action"
 	>
 		{task.title}
 	</a>
@@ -37,7 +37,7 @@
 			{#each owners as owner (owner.id)}
 				<PersonInitials name={owner.name} />
 			{:else}
-				<span class="text-xs text-chalk-faint">No owner</span>
+				<span class="text-xs text-ink-faint">No owner</span>
 			{/each}
 		</span>
 		<StatusSelect action="?/setStatus" {record} choices={taskStatusChoices} current={task.status} label={`Move “${task.title}” to another column`} />

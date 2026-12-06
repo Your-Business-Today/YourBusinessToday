@@ -16,9 +16,9 @@
 	const isKeptInItsOwnRight = $derived(placed.kind === domainEntityKinds.record && !placed.isNested);
 
 	function boxClasses(): string {
-		if (isSelected) return 'fill-go stroke-go';
-		if (isRelated) return 'fill-night stroke-caution';
-		return 'fill-night stroke-hairline hover:stroke-go';
+		if (isSelected) return 'fill-positive stroke-positive';
+		if (isRelated) return 'fill-page stroke-caution';
+		return 'fill-page stroke-line hover:stroke-positive';
 	}
 
 	function selectOnEnter(event: KeyboardEvent) {
@@ -39,7 +39,7 @@
 	<text
 		x={placed.x + labelInset.x}
 		y={placed.y + labelInset.y}
-		class={['pointer-events-none text-[12px]', isSelected ? 'fill-night font-medium' : 'fill-chalk/85']}
+		class={['pointer-events-none text-[12px]', isSelected ? 'fill-page font-medium' : 'fill-ink']}
 	>
 		{isKeptInItsOwnRight ? rootMark : ''}{placed.title}
 	</text>

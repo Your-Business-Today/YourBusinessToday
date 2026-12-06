@@ -6,8 +6,8 @@
 	let { given }: { given: Record<string, string> } = $props();
 </script>
 
-<form method="POST" action="?/accept" class="flex flex-col gap-4 border-t border-hairline pt-6">
-	<p class="text-chalk/70">To accept these terms for your business, give your own name and your role in it.</p>
+<form method="POST" action="?/accept" class="flex flex-col gap-4 border-t border-line pt-6">
+	<p class="text-ink-muted">To accept these terms for your business, give your own name and your role in it.</p>
 	<FormField label="Your name">
 		<input
 			name={firstTermsFields.name}

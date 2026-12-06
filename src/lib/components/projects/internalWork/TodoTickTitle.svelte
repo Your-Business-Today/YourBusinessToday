@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import { enhance } from '$app/forms';
 	import { isTodoOpen, todoStatuses } from '$lib/data/todo';
 	import { saveInPlace } from '$lib/client/fieldForms';
@@ -20,11 +21,11 @@
 		aria-label={tickLabel}
 		title={tickLabel}
 		class={[
-			'flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border text-[0.65rem]',
-			isDone ? 'border-go bg-go text-night' : 'border-hairline-strong hover:border-go'
+			'flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border text-xs',
+			isDone ? 'border-positive bg-action text-action-ink' : 'border-line-strong hover:border-action'
 		]}
 	>
-		{isDone ? '✓' : ''}
+		{#if isDone}<LineIcon kind="tick" class="h-3.5 w-3.5 shrink-0" />{/if}
 	</button>
-	<span class={['min-w-0 text-sm', isDone ? 'text-chalk-subtle line-through' : 'text-chalk-muted']}>{todo.title}</span>
+	<span class={['min-w-0 text-sm', isDone ? 'text-ink-subtle line-through' : 'text-ink-muted']}>{todo.title}</span>
 </form>

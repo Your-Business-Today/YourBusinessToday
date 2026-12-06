@@ -2,7 +2,7 @@
 	let { documentHtml }: { documentHtml: string } = $props();
 </script>
 
-<div class="document-prose flex flex-col gap-4 text-chalk/80 print:text-black">
+<div class="document-prose flex flex-col gap-4 text-ink-muted print:text-black">
 	{@html documentHtml}
 </div>
 
@@ -11,19 +11,19 @@
 		font-family: var(--font-display);
 		font-size: 2.25rem;
 		line-height: 1.2;
-		color: var(--color-chalk);
+		color: var(--color-ink);
 	}
 	.document-prose :global(h2) {
 		font-family: var(--font-display);
 		font-size: 1.4rem;
 		margin-top: 1.5rem;
-		color: var(--color-chalk);
+		color: var(--color-ink);
 	}
 	.document-prose :global(h3) {
 		font-family: var(--font-display);
 		font-size: 1.1rem;
 		margin-top: 1rem;
-		color: var(--color-chalk);
+		color: var(--color-ink);
 	}
 	.document-prose :global(ul),
 	.document-prose :global(ol) {
@@ -37,7 +37,7 @@
 		list-style: decimal;
 	}
 	.document-prose :global(blockquote) {
-		border-left: 3px solid var(--color-hairline);
+		border-left: 3px solid var(--color-line);
 		padding-left: 1rem;
 	}
 	.document-prose :global(table) {
@@ -47,13 +47,13 @@
 	}
 	.document-prose :global(th),
 	.document-prose :global(td) {
-		border: 1px solid var(--color-hairline);
+		border: 1px solid var(--color-line);
 		padding: 0.4rem 0.6rem;
 		text-align: left;
 		vertical-align: top;
 	}
 	.document-prose :global(hr) {
-		border-color: var(--color-hairline);
+		border-color: var(--color-line);
 	}
 	@media print {
 		.document-prose :global(h1),

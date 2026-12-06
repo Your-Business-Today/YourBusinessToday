@@ -22,23 +22,23 @@
 </script>
 
 <section class="flex flex-col gap-3">
-	<h2 class="font-display text-lg text-chalk">Send it to the client</h2>
+	<h2 class="font-display text-lg text-ink">Send it to the client</h2>
 	{#if typeof sending === 'string'}
-		<p class="text-sm text-chalk/70">{sending}</p>
+		<p class="text-sm text-ink-muted">{sending}</p>
 	{:else}
 		{@const contact = sending.contact}
-		<dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-chalk/80">
-			<dt class="text-chalk/50">From</dt>
+		<dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-ink-muted">
+			<dt class="text-ink-subtle">From</dt>
 			<dd>{sending.from}</dd>
-			<dt class="text-chalk/50">To</dt>
+			<dt class="text-ink-subtle">To</dt>
 			<dd>{contact.name} &lt;{contact.email}&gt;</dd>
-			<dt class="text-chalk/50">Subject</dt>
+			<dt class="text-ink-subtle">Subject</dt>
 			<dd>{sending.subject}</dd>
-			<dt class="text-chalk/50">Link</dt>
+			<dt class="text-ink-subtle">Link</dt>
 			<dd class="break-all">{sending.packUrl}</dd>
 		</dl>
-		<p class="text-sm text-chalk/60">One email, with one link to these documents in their client portal:</p>
-		<ol class="list-decimal pl-5 text-sm text-chalk/80">
+		<p class="text-sm text-ink-subtle">One email, with one link to these documents in their client portal:</p>
+		<ol class="list-decimal pl-5 text-sm text-ink-muted">
 			{#each sending.documents as document (document.title)}
 				<li>{document.title}, version {document.versionNumber}</li>
 			{/each}

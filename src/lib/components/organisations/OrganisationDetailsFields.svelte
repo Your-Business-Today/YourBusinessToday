@@ -16,7 +16,7 @@
 </FormField>
 {#each groups as group (group.key)}
 	<fieldset class="min-w-0">
-		<legend class="mb-4 font-display text-lg font-semibold text-chalk">{group.title}</legend>
+		<legend class="mb-4 font-display text-lg font-semibold text-ink">{group.title}</legend>
 		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 			{#each group.fields as field (field.key)}
 				<OrganisationDetailInput {field} value={details[field.key]} />

@@ -22,7 +22,7 @@
 </script>
 
 <DashboardPanel title={project.name} count={countLabel}>
-	<ul class="flex flex-col divide-y divide-hairline/70">
+	<ul class="flex flex-col divide-y divide-line">
 		{#each goals as goal (goal.id)}
 			<AutocompleteRow
 				href={`${projectHref}/goals/${goal.id}`}
@@ -40,7 +40,7 @@
 			/>
 		{/each}
 		{#if isEmpty}
-			<li class="px-4 py-3 text-sm text-chalk/50">No open goals, and no task with its own setting.</li>
+			<li class="px-4 py-3 text-sm text-ink-subtle">No open goals, and no task with its own setting.</li>
 		{/if}
 	</ul>
 </DashboardPanel>

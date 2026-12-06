@@ -39,7 +39,7 @@
 
 <Modal title="Change goal" bind:isOpen>
 	<div class="flex flex-col gap-4">
-		<p class="text-sm text-chalk/60">{taskTitle}</p>
+		<p class="text-sm text-ink-subtle">{taskTitle}</p>
 		<FormErrorNote message={tracker.errorMessage} />
 		<div class="flex flex-col gap-2" class:animate-pulse={tracker.isSaving}>
 			{#each goalChoices as goalChoice (goalChoice.id ?? 'no-goal')}

@@ -23,18 +23,18 @@
 <section class="flex flex-col gap-4">
 	<h2 class="font-display text-xl">Network</h2>
 	{#if shown.length === 0}
-		<p class="text-sm text-chalk/50">
+		<p class="text-sm text-ink-subtle">
 			Nobody yet. Hand your Claude a screenshot of mutual connections, a team page or recommendations and it records who they know.
 		</p>
 	{/if}
 	<ul class="flex flex-col gap-2 text-sm">
 		{#each shown as { connection, other } (connection.id)}
 			{@const page = endPage(other)}
-			<li class="flex flex-wrap gap-x-3 text-chalk/60">
+			<li class="flex flex-wrap gap-x-3 text-ink-subtle">
 				{#if page === null}
-					<span class="text-chalk">{other.name}</span>
+					<span class="text-ink">{other.name}</span>
 				{:else}
-					<a href={page} class="text-chalk hover:text-signal">{other.name}</a>
+					<a href={page} class="text-ink hover:text-negative">{other.name}</a>
 				{/if}
 				<span>{connectionPhrase(connection)}</span>
 				{#if connection.captureId !== null}

@@ -17,7 +17,7 @@
 </svelte:head>
 
 <LeadWorkspaceHeader company={client} shownTab={leadTabKeys.domain}>
-	<p class="text-sm text-chalk-subtle">{messages.introduction}</p>
+	<p class="text-sm text-ink-subtle">{messages.introduction}</p>
 </LeadWorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

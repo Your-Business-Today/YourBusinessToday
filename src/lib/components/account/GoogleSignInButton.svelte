@@ -6,8 +6,8 @@
 	<input type="hidden" name="next" value={next} />
 	<button
 		type="submit"
-		class="flex w-full items-center justify-center gap-3 rounded-full border border-hairline
-			px-7 py-3 font-display text-sm text-chalk/90 transition hover:border-chalk/40"
+		class="flex w-full items-center justify-center gap-3 rounded border border-line
+			px-7 py-3 font-display text-sm text-ink transition hover:border-line-strong"
 	>
 		<svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true">
 			<path

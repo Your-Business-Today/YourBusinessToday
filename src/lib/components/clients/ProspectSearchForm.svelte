@@ -22,7 +22,7 @@
 		</FormField>
 		<SubmitButton>Search</SubmitButton>
 	</div>
-	<p class="text-xs text-chalk/50">
+	<p class="text-xs text-ink-subtle">
 		Active companies only, straight from the Companies House register. Separate SIC codes with
 		commas.
 	</p>

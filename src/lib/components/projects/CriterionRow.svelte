@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import { enhance } from '$app/forms';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import type { AcceptanceCriterion } from '$lib/server/projects/criterionRecord';
@@ -17,12 +18,12 @@
 			disabled={tracker.isSaving}
 			aria-label={criterion.isMet ? 'Mark as not met' : 'Mark as met'}
 			class={`flex h-6 w-6 items-center justify-center rounded-full border text-xs transition
-				${criterion.isMet ? 'border-go bg-go/20 text-go' : 'border-hairline text-chalk/40 hover:border-go'}`}
+				${criterion.isMet ? 'border-positive bg-positive-ground text-positive' : 'border-line text-ink-faint hover:border-action'}`}
 		>
-			{criterion.isMet ? '✓' : ''}
+			{#if criterion.isMet}<LineIcon kind="tick" class="h-3.5 w-3.5 shrink-0" />{/if}
 		</button>
 	</form>
-	<p class={`flex-1 text-sm ${criterion.isMet ? 'text-chalk/50 line-through' : 'text-chalk/90'}`}>
+	<p class={`flex-1 text-sm ${criterion.isMet ? 'text-ink-subtle line-through' : 'text-ink'}`}>
 		{criterion.description}
 	</p>
 	<form method="POST" action="?/deleteCriterion" use:enhance={tracker.submit()}>
@@ -31,9 +32,9 @@
 			type="submit"
 			disabled={tracker.isSaving}
 			aria-label="Delete criterion"
-			class="px-1 text-chalk/40 transition hover:text-signal"
+			class="inline-flex items-center gap-1 px-1 text-ink-faint transition hover:text-negative"
 		>
-			✕
+			<LineIcon kind="close" class="h-4 w-4 shrink-0" />
 		</button>
 	</form>
 </li>
