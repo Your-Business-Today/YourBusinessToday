@@ -16,6 +16,7 @@ What the audit leaves out, on purpose, is listed under *By design* at the end: s
 | US-004 | open one notification and have it marked read | anyone | write | `openNotification` | `mark_notification_read` | `/notifications` |
 | US-005 | mark every notification read | anyone | write | `markAllRead` | `mark_all_notifications_read` | `/notifications` |
 | US-006 | see everything that needs me in one answer | anyone | read | `/` and `/projects` | `list_waiting_on_me` `read_ybt_summary` | `/projects` |
+| US-006a | see what needs me at one company only, at an address I can bookmark for it | anyone | read | `/projects?organisationId=` load | `list_waiting_on_me` `read_ybt_summary` `read_open_work`, each given `organisationId` | `/projects` |
 
 ## 02-projects
 

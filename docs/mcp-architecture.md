@@ -212,6 +212,10 @@ and refuses another `organisationId` by name; one who does not, or an unknown id
 tool call refused alike. Writes, a to-do's company among them, are left as they are.
 `get_current_context` names the company, the organisation's Details tab shows the address to
 copy and `read_organisation` gives it, both from `companyConnectorAddressOf`.
+The site narrows to a company by the same rule: the projects page reads the company its address
+names (`/projects?organisationId=<organisation id>`, else the side bar's pick) and builds its scope
+with `companyScopeAmong` (`src/lib/server/owed/companyProjects.ts`), the function `readCompanyScope`
+calls, so the asks waiting on a person at one company are the same items on either.
 
 Tables: `client_api_tokens` (0036), `oauth_clients`, `oauth_authorization_codes`,
 `oauth_tokens` (0038).
