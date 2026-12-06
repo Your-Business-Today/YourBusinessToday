@@ -24,7 +24,8 @@ async function sweepIfDue(companyNumber: string): Promise<void> {
 	const supabase = supabaseServiceClient();
 	const company = await readCompanyToCheck(supabase, companyNumber);
 	if (company === null) return;
-	if (!isDueACheck(company.filingsCheckedAt, Date.now())) return;
+	const isDue = isDueACheck(company.filingsCheckedAt, Date.now());
+	if (!isDue) return;
 	await sweepCompanyFilings(supabase, company);
 }
 
