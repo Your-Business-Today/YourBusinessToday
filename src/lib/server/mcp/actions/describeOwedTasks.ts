@@ -12,30 +12,35 @@ export const unnamedAccountNotice =
 	'the first name people write in task titles for them and call this again with name. They can ' +
 	'set their name once at https://www.yourbusiness.today/account so it is found every time.';
 
-/** The tasks a person owes, each with its project and the latest message said on it. */
-export function describeOwedTasks(owed: OwedTasks): string[] {
-	const assignedHeading = countedHeading('Tasks assigned to you', owed.assigned);
-	return [
-		assignedHeading,
-		...owed.assigned.map((task) => owedTaskLine(task, owed)),
-		'',
-		...followUpSection(owed),
-		...namedSection(owed)
-	];
+export const assignedTasksHeading = 'Tasks assigned to you';
+
+export const followUpTasksHeading = 'Tasks back with you: an ask of yours answered, or a job you raised that nobody took';
+
+/** The heading over the tasks whose title names the person without being assigned to them. */
+export function namedTasksHeading(titleName: string): string {
+	return `Tasks that name ${titleName}, not assigned to you`;
 }
 
-function followUpSection(owed: OwedTasks): string[] {
+/** The tasks a person owes, each with its project and the latest message said on it. */
+export function describeOwedTasks(owed: OwedTasks): string[] {
+	return [...assignedSection(owed), ...followUpSection(owed), ...namedSection(owed)];
+}
+
+export function assignedSection(owed: OwedTasks): string[] {
+	const heading = countedHeading(assignedTasksHeading, owed.assigned);
+	return [heading, ...owed.assigned.map((task) => owedTaskLine(task, owed)), ''];
+}
+
+export function followUpSection(owed: OwedTasks): string[] {
 	const { followUps } = owed;
 	if (followUps.length === 0) return [];
-	const heading = countedHeading('Tasks back with you: an ask of yours answered, or a job you raised that nobody took', followUps);
+	const heading = countedHeading(followUpTasksHeading, followUps);
 	return [heading, ...followUps.map((task) => owedTaskLine(task, owed)), ''];
 }
 
-function namedSection(owed: OwedTasks): string[] {
-	if (owed.name === null) {
-		return [unnamedAccountNotice];
-	}
-	const heading = countedHeading(`Tasks that name ${owed.name}, not assigned to you`, owed.named);
+export function namedSection(owed: OwedTasks): string[] {
+	if (owed.name === null) return [unnamedAccountNotice];
+	const heading = countedHeading(namedTasksHeading(owed.name), owed.named);
 	return [heading, ...owed.named.map((task) => owedTaskLine(task, owed))];
 }
 

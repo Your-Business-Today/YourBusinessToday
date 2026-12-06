@@ -8,10 +8,18 @@ import type { DocumentInputRequest } from '$lib/projectDocuments/documentInputRe
 import type { McpCaller } from '../resolveMcpCaller';
 import type { NamedOrganisation } from '$lib/data/organisationNames';
 
-/** Input asked of the caller on one document they reach: whose document it is, and the line that says so. */
-export type InputWaiting = { owner: DocumentOwner; ownerName: string; line: string };
+/** Input asked of the caller on one document they reach: whose document it is, who asked, when, and what. */
+export type InputWaiting = {
+	requestId: string;
+	owner: DocumentOwner;
+	ownerName: string;
+	documentTitle: string;
+	askerName: string;
+	askedAt: string;
+	question: string;
+};
 
-const heading = '## Input asked of you on documents';
+export const inputWaitingHeading = 'Input asked of you on documents';
 const someoneGone = 'Someone no longer here';
 
 /** The input still asked of the caller on documents they reach, each with who asked, the question and how to answer it. */
@@ -25,7 +33,7 @@ export async function readInputWaiting(caller: McpCaller): Promise<InputWaiting[
 
 export function describeInputWaiting(waiting: InputWaiting[]): string[] {
 	if (waiting.length === 0) return [];
-	return [heading, ...waiting.map((each) => each.line), ''];
+	return [`## ${inputWaitingHeading}`, ...waiting.map(inputWaitingLine), ''];
 }
 
 /** The input asked on documents of the scope's projects, or of the organisation it is narrowed to. */
@@ -49,7 +57,12 @@ async function waitingOnDocument(caller: McpCaller, request: DocumentInputReques
 	if (found === null) return null;
 	const askerName = askers.find((asker) => asker.id === request.askedBy)?.name ?? someoneGone;
 	const { document, reached } = found;
-	const place = `"${document.title}" on ${reached.name} (${documentsPageAddress(document.owner)})`;
-	const line = `- ${askerName} asked on ${request.createdAt} for your input on ${place}: "${request.question}" — answer with answer_document_input, request id ${request.id}`;
-	return { owner: document.owner, ownerName: reached.name, line };
+	const { id: requestId, createdAt: askedAt, question } = request;
+	return { requestId, owner: document.owner, ownerName: reached.name, documentTitle: document.title, askerName, askedAt, question };
+}
+
+function inputWaitingLine(waiting: InputWaiting): string {
+	const place = `"${waiting.documentTitle}" on ${waiting.ownerName} (${documentsPageAddress(waiting.owner)})`;
+	const asked = `- ${waiting.askerName} asked on ${waiting.askedAt} for your input on ${place}: "${waiting.question}"`;
+	return `${asked} — answer with answer_document_input, request id ${waiting.requestId}`;
 }
