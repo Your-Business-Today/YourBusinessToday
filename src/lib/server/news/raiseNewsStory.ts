@@ -1,4 +1,5 @@
-import { addTodo } from '$lib/server/todos/saveTodo';
+import { addRaisedTodo } from '$lib/server/todos/raiseCompanyTodo';
+import { companyHeldBy } from '$lib/server/todos/companyTodoHolder';
 import { newsSourceLabels, type NewsStory } from '$lib/data/news/newsStoryRules';
 import { storyRaiseRefusals, type StoryRaise } from '$lib/data/news/storyRaiseRules';
 import { findNewsStory } from './findNewsStory';
@@ -15,7 +16,10 @@ export type RaisedStory = { message: string };
 const raisedAsTodo = 'Added to your to-dos, with the story’s link.';
 const raisedAsTask = 'Raised as a task on the project, with the story’s link.';
 
-/** Raises the story as the person's to-do or, through the door's own raiser, as a task, carrying its link either way. */
+/**
+ * Raises the story as the person's to-do, carrying the news's company where they may hold it, or, through the
+ * door's own raiser, as a task, carrying its link either way.
+ */
 export async function raiseNewsStory(
 	supabase: SupabaseClient,
 	reader: NewsReader,
@@ -26,8 +30,9 @@ export async function raiseNewsStory(
 	if (story === null) return { refusal: storyRaiseRefusals.story };
 	const details = storyRaiseDetails(story);
 	if (raise.projectId === null) {
-		const place = { ownerAccountId: reader.accountId, projectId: null, taskId: null };
-		await addTodo(supabase, place, { title: raise.title, notes: details }, reader.accountId);
+		const organisationId = await companyHeldBy(reader.accountId, reader.organisationId);
+		const place = { ownerAccountId: reader.accountId, projectId: null, taskId: null, organisationId };
+		await addRaisedTodo(supabase, place, { title: raise.title, notes: details }, reader.accountId);
 		return { message: raisedAsTodo };
 	}
 	const refusal = await raiseTask(raise.projectId, raise.title, details);

@@ -3,6 +3,8 @@ import { emailPathwayActions } from './emailPathwayActions';
 import { filedEmailRefusals } from '$lib/server/filedEmails/filedEmailRefusals';
 import type { McpCaller } from '../resolveMcpCaller';
 
+vi.mock('$lib/server/payments/supabaseServiceClient', () => ({ supabaseServiceClient: () => ({}) }));
+
 const staff = { accountId: 'staff-1', supabase: {} } as unknown as McpCaller;
 const acme = { id: 'client-acme', name: 'Acme Ltd', stage: 'client' };
 const acmeProject = { id: 'project-acme', name: 'Acme bookings', clientId: acme.id };

@@ -1,4 +1,5 @@
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
+import { companyColumnFor, insertRaisedTodos, type RaisedTodoRow } from '$lib/server/todos/raiseCompanyTodo';
 import { ukClockAt } from '$lib/data/ukClock';
 import { ukMeetingDay, ukMeetingTime } from '$lib/data/ukMeetingTime';
 import type { BoardroomDirector } from '$lib/data/boardroomDirector';
@@ -26,24 +27,30 @@ function briefingNotes(occasion: BriefingOccasion): string {
 	);
 }
 
-/**
- * A to-do on each director's own list to brief their Claude. A to-do on someone else's list hangs
- * under a project task in the to-do rule, so these are written on the server, after the director gate.
- */
-export async function addBriefingTodos(occasion: BriefingOccasion, directors: BoardroomDirector[]): Promise<number> {
-	const owners = directors.flatMap((director) => (director.accountId === null ? [] : [director.accountId]));
-	if (owners.length === 0) return 0;
+async function briefingRow(occasion: BriefingOccasion, owner: string): Promise<RaisedTodoRow> {
 	const meeting = occasion.meeting;
 	const meetingClock = ukClockAt(new Date(meeting.meetsAt));
-	const rows = owners.map((owner) => ({
+	const company = await companyColumnFor(owner, meeting.organisationId);
+	return {
 		owner_account_id: owner,
 		title: briefingTitle(meeting),
 		notes: briefingNotes(occasion),
 		due_date: meetingClock.date,
-		created_by: occasion.calledBy
-	}));
-	const serviceClient = supabaseServiceClient();
-	const { error } = await serviceClient.from('todos').insert(rows);
+		created_by: occasion.calledBy,
+		...company
+	};
+}
+
+/**
+ * A to-do on each director's own list to brief their Claude, carrying the meeting's company where the director
+ * may hold it. A to-do on someone else's list hangs under a project task in the to-do rule, so these are written
+ * on the server, after the director gate.
+ */
+export async function addBriefingTodos(occasion: BriefingOccasion, directors: BoardroomDirector[]): Promise<number> {
+	const owners = directors.flatMap((director) => (director.accountId === null ? [] : [director.accountId]));
+	if (owners.length === 0) return 0;
+	const rows = await Promise.all(owners.map((owner) => briefingRow(occasion, owner)));
+	const { error } = await insertRaisedTodos(supabaseServiceClient(), rows);
 	if (error) throw error;
 	return owners.length;
 }
