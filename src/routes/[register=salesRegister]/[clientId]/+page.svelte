@@ -11,6 +11,7 @@
 	import ClientContinuityCopySection from '$lib/components/clients/ClientContinuityCopySection.svelte';
 	import LeadConversationsSection from '$lib/components/clients/conversations/LeadConversationsSection.svelte';
 	import PreOnboardingSection from '$lib/components/clients/PreOnboardingSection.svelte';
+	import LeadFirstTermsSection from '$lib/components/clients/firstTerms/LeadFirstTermsSection.svelte';
 	import FiledEmailsSection from '$lib/components/clients/emails/FiledEmailsSection.svelte';
 	import CompanyProfileForm from '$lib/components/clients/CompanyProfileForm.svelte';
 	import LeadTabs from '$lib/components/clients/leadTabs/LeadTabs.svelte';
@@ -64,6 +65,8 @@
 	<LeadConversationsSection conversations={data.conversations} people={data.people} staffMembers={data.staffMembers} viewerId={data.viewerId} />
 
 	<PreOnboardingSection invitations={data.preOnboarding} />
+
+	<LeadFirstTermsSection stage={client.stage} links={data.firstTermsLinks} />
 
 	<FiledEmailsSection emails={data.emails} />
 

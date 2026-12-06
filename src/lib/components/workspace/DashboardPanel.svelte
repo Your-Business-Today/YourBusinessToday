@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Badge from '$lib/components/site/Badge.svelte';
-	import BrandSpinner from '$lib/components/site/BrandSpinner.svelte';
+	import StatusIcon from '$lib/components/site/StatusIcon.svelte';
+	import Skeleton from '$lib/components/site/Skeleton.svelte';
 
 	let {
 		title = '',
@@ -34,11 +35,11 @@
 	);
 </script>
 
-<section {id} class={`flex min-w-0 flex-col overflow-hidden border border-hairline bg-carriage ${panelClasses}`}>
+<section {id} class={`flex min-w-0 flex-col overflow-hidden rounded-md border border-line bg-surface ${panelClasses}`}>
 	{#if title !== ''}
-		<div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline px-6 py-4">
+		<div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-6 py-4">
 			<div class="flex min-w-0 items-center gap-2">
-				<h2 class="font-display text-lg font-semibold text-chalk">{title}</h2>
+				<h2 class="font-display text-lg font-bold text-ink">{title}</h2>
 				{#if count !== null}
 					<Badge label={count} />
 				{/if}
@@ -49,14 +50,14 @@
 		</div>
 	{/if}
 	{#if toolbar !== undefined}
-		<div class="border-b border-hairline px-6 py-3">{@render toolbar()}</div>
+		<div class="border-b border-line px-6 py-3">{@render toolbar()}</div>
 	{/if}
 	{#if errorMessage !== ''}
-		<p role="alert" class="border-b border-hairline px-6 py-3 text-sm text-signal">{errorMessage}</p>
+		<p role="alert" class="flex items-start gap-2 border-b border-line bg-negative-ground px-6 py-3 text-sm font-medium text-negative"><StatusIcon kind="error" class="mt-px h-4 w-4" />{errorMessage}</p>
 	{/if}
 	<div class={bodyClasses}>
 		{#if isLoading}
-			<div class="flex justify-center p-6"><BrandSpinner size={32} /></div>
+			<Skeleton />
 		{:else}
 			{@render children()}
 		{/if}

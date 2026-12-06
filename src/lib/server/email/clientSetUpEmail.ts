@@ -1,6 +1,7 @@
 import { arrivalButtonLabel, renderInviteEmail } from './inviteEmailShell';
 import { onePrompt } from '$lib/onboarding/onboarding';
 import { escapeHtml } from '$lib/data/escapeHtml';
+import { emailStyles } from './emailLook';
 
 export type SetUpEmail = {
 	personName: string;
@@ -34,10 +35,9 @@ function arrivalStep(isNewAccount: boolean): string {
 }
 
 function promptHtml(): string {
-	return `<p style="margin:24px 0 8px;font-size:15px;line-height:1.6;color:#c9d2e6;">
+	return `<p style="${emailStyles.text}margin:24px 0 8px;">
 			Once your Claude is connected, paste this one prompt into a new chat. It maps how your business works,
 			and you can run it again whenever your business changes.
 		</p>
-		<pre style="margin:0;padding:16px;white-space:pre-wrap;font-size:13px;line-height:1.5;color:#eef1f8;
-			background-color:#0b0e16;border:1px solid #242c40;border-radius:8px;">${escapeHtml(onePrompt)}</pre>`;
+		<pre style="${emailStyles.prompt}">${escapeHtml(onePrompt)}</pre>`;
 }

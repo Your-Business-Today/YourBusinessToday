@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import ButtonState from './ButtonState.svelte';
 	import { classesForButton } from './buttonClasses';
 	import type { ButtonLook, ButtonSize } from './buttonLooks';
 
@@ -14,7 +15,9 @@
 		isDestructive = false,
 		isIconOnly = false,
 		isSaving = false,
+		isSaved = false,
 		savingLabel = 'Saving…',
+		savedLabel = 'Saved',
 		disabled = false,
 		onclick,
 		children
@@ -29,7 +32,9 @@
 		isDestructive?: boolean;
 		isIconOnly?: boolean;
 		isSaving?: boolean;
+		isSaved?: boolean;
 		savingLabel?: string;
+		savedLabel?: string;
 		disabled?: boolean;
 		onclick?: (event: MouseEvent) => void;
 		children: Snippet;
@@ -40,16 +45,9 @@
 
 {#if href === undefined}
 	<button {type} {name} {value} {onclick} disabled={isSaving || disabled} aria-busy={isSaving} aria-label={label} class={classes}>
-		{#if isSaving}
-			<span
-				class="h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent"
-				aria-hidden="true"
-			></span>
-			{savingLabel}
-		{:else}
-			{@render children()}
-		{/if}
+		<ButtonState {isSaving} {isSaved} {savingLabel} {savedLabel} {children} />
 	</button>
+	<span class="sr-only" aria-live="polite">{isSaved ? savedLabel : ''}</span>
 {:else}
 	<a {href} {onclick} aria-label={label} class={classes}>{@render children()}</a>
 {/if}

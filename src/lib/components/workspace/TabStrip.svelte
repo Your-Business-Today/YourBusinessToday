@@ -8,10 +8,10 @@
 	let { tabs, selectedKey = $bindable() }: { tabs: Tab[]; selectedKey: string } = $props();
 
 	const tabClasses =
-		'-mb-px inline-flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-3 font-display text-sm font-medium whitespace-nowrap transition md:py-2';
-	const pickedClasses = 'border-go text-chalk';
-	const unpickedClasses = 'border-transparent text-chalk-faint hover:text-chalk';
-	const dividerClasses = 'mx-2 my-auto h-4 w-px shrink-0 bg-hairline-strong';
+		'-mb-px inline-flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-3 font-display text-sm font-semibold whitespace-nowrap transition md:py-2';
+	const pickedClasses = 'border-action text-ink';
+	const unpickedClasses = 'border-transparent text-ink-subtle hover:text-ink';
+	const dividerClasses = 'mx-2 my-auto h-4 w-px shrink-0 bg-line-strong';
 </script>
 
 {#snippet tabContent(tab: Tab)}
@@ -21,7 +21,7 @@
 	{/if}
 {/snippet}
 
-<div role="tablist" class="scrollbar-hidden flex gap-1 overflow-x-auto border-b border-hairline">
+<div role="tablist" class="scrollbar-hidden flex gap-1 overflow-x-auto border-b border-line">
 	{#each tabs as tab (tab.key)}
 		{@const isSelected = tab.key === selectedKey}
 		{@const classes = [tabClasses, isSelected ? pickedClasses : unpickedClasses]}

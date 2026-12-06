@@ -11,6 +11,6 @@ export const badgeToneClasses: Record<BadgeTone, string> = {
   warning: "bg-caution-ground text-caution",
   negative: "bg-negative-ground text-negative",
   progress: "bg-information-ground text-information",
-  notStarted: "bg-etch/10 text-etch",
-  neutral: "bg-carriage-raised text-chalk-subtle",
+  notStarted: "border border-line bg-surface text-ink-subtle",
+  neutral: "bg-raised text-ink-subtle",
 };

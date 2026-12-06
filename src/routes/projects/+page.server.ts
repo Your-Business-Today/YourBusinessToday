@@ -5,10 +5,11 @@ import { getLatestKitVersion } from '$lib/server/kit/kitVersions';
 import { getAssignedTaskCounts } from '$lib/server/projects/getAssignedTaskCounts';
 import { getOrganisations } from '$lib/server/organisations/getOrganisations';
 import { getPickableOrganisations } from '$lib/server/organisations/leadOrganisations';
-import { matchesOrganisationFilter, pickedOrganisationFilter } from '$lib/data/organisationFilter';
+import { companyFilterOf } from '$lib/data/companyFilter';
 import { getProjectsForUser } from '$lib/server/projects/getProjectsForUser';
 import { getTasksWaitingOnYou } from '$lib/server/conversations/getTasksWaitingOnYou';
 import { parseRank } from '$lib/server/ordering/rankInput';
+import { projectsPageWithin, readProjectsPageScope } from '$lib/server/projects/projectsPageScope';
 import { projectsTabCookie, rememberedProjectsTab } from '$lib/data/projectsTab';
 import { projectOrderActions } from './projectOrderActions';
 import { readOrganisationChoice } from '$lib/server/organisations/organisationChoiceForm';
@@ -20,22 +21,25 @@ import { parseProjectDetailsForm } from '$lib/server/projects/projectDetailsForm
 import { saveProjectDetails } from '$lib/server/projects/saveProjectDetails';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ locals, parent, cookies }) => {
+export const load: PageServerLoad = async ({ locals, parent, cookies, url }) => {
 	const user = await requireUser(locals);
 	const { supabase } = locals;
 	const assignedTaskCounts = getAssignedTaskCounts(supabase, user.id);
-	const [everyWaitingTask, everyProject, organisations, latestKitVersion, layout] = await Promise.all([
+	const readScope = async () => {
+		const layout = await parent();
+		return readProjectsPageScope(supabase, user.id, url, layout.framePicks);
+	};
+	const [everyWaitingTask, everyProject, organisations, latestKitVersion, scope] = await Promise.all([
 		getTasksWaitingOnYou(supabase, user.id),
 		getProjectsForUser(supabase, user.id, assignedTaskCounts),
 		getPickableOrganisations(supabase),
 		getLatestKitVersion(supabase),
-		parent()
+		readScope()
 	]);
-	const pickedOrganisation = pickedOrganisationFilter(layout.framePicks);
-	const projects = everyProject.filter((project) => matchesOrganisationFilter(project.organisationId, pickedOrganisation));
-	const waitingTasks = everyWaitingTask.filter((task) => matchesOrganisationFilter(task.organisationId, pickedOrganisation));
+	const { projects, waitingTasks } = projectsPageWithin(everyProject, everyWaitingTask, scope);
+	const companyFilter = companyFilterOf(organisations, scope.organisation);
 	const rememberedTab = rememberedProjectsTab(cookies.get(projectsTabCookie));
-	return { waitingTasks, projects, organisations, latestKitVersion, rememberedTab };
+	return { waitingTasks, projects, organisations, latestKitVersion, rememberedTab, companyFilter };
 };
 
 export const actions: Actions = {

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
+	import CompanyFilterChips from '$lib/components/projects/CompanyFilterChips.svelte';
 	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
 	import Modal from '$lib/components/site/Modal.svelte';
 	import NewProjectForm from '$lib/components/projects/NewProjectForm.svelte';
@@ -48,6 +49,7 @@
 
 <div class={workspaceBodyClasses}>
 	<FlashMessage message={form?.message} />
+	<CompanyFilterChips filter={data.companyFilter} />
 	<ProjectBoard
 		{listView}
 		waitingTasks={data.waitingTasks}
