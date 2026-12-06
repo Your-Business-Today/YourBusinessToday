@@ -42,6 +42,13 @@ describe('how an approach must read', () => {
 	it('refuses a guess instead of an inference', () => {
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nMy guess is each job starts as a call.')).toContain('guesses');
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nI imagine the paperwork takes time.')).toContain('guesses');
-		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nFrom your website it looks like each job starts as a call.')).toBeNull();
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nFirms like yours usually start each job as a call.')).toBeNull();
+	});
+
+	it('refuses an email that says where its research was read', () => {
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nFrom your website, you design substations.')).toContain('where it was read');
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nI saw you won an award.')).toContain('where it was read');
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nCompanies House shows two directors.')).toContain('where it was read');
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nCould I come to your site next week?')).toBeNull();
 	});
 });

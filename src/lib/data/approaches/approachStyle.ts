@@ -6,6 +6,7 @@ import { paragraphsOf } from './paragraphFindings';
  * dashes, and written as the meeting host, never as James. A draft that breaks one is refused, never mended. Each part
  * of the case is prose (James, 5 Dec 2026), so no paragraph opens with a label of up to three words. Becoming AI-first is a whole-business partnership,
  * so the close never offers to automate one thing first, and the email never counts our clients (James, 5 Dec 2026).
+ * It never says where its research was read, such as "from your website" (James, 6 Dec 2026).
  */
 export const approachStyle = { longestSentenceWords: 25, longestLabelWords: 3 } as const;
 
@@ -16,6 +17,7 @@ const sentenceEnd = /[.!?]\s+|\n+/;
 const nothingDrafted = ' Nothing was drafted.';
 const oneWordSentence = /^[^\s.:!?]+\.\s+\S/;
 const roughFigure = /\b(around|about|roughly|approximately|nearly|almost|some)\s+£?\d/i;
+const namedSource = /\b(web ?site|web ?pages?|your pages|linkedin|companies house|I (saw|read|noticed|came across))\b/i;
 const guessing = /\b(my guess|I expect|I imagine|I suspect|I would guess|I'd guess)\b/i;
 const piecemealClose = /\b(automate first|automate one|what we would automate)\b/i;
 const fewClients = /\b(the )?(two|2) businesses\b/i;
@@ -43,8 +45,10 @@ export function approachStyleRefusal(subject: string, body: string): string | nu
 	if (labelled !== null) return `A paragraph opens with a label: "${labelled.slice(0, 40)}". Open it with a sentence that makes the point.${nothingDrafted}`;
 	const filler = paragraphsOf(body).find((paragraph) => fillerOpening.test(paragraph));
 	if (filler !== undefined) return `A paragraph opens with a filler: "${filler.slice(0, 40)}". Open it with a strong sentence that carries its idea.${nothingDrafted}`;
+	const source = namedSource.exec(text);
+	if (source !== null) return `The email says where it was read: "${source[0]}". Say what we understand about the firm without naming the source, such as "Firms like yours usually".${nothingDrafted}`;
 	const guess = guessing.exec(text);
-	if (guess !== null) return `The email guesses: "${guess[0]}". Say it as read from their pages, such as "From your website it looks like".${nothingDrafted}`;
+	if (guess !== null) return `The email guesses: "${guess[0]}". Say it with confidence, such as "Firms like yours usually".${nothingDrafted}`;
 	const piecemeal = piecemealClose.exec(text);
 	if (piecemeal !== null) return `The email offers to automate one thing first: "${piecemeal[0]}". Ask for a meeting to discuss partnering to take the whole firm AI-first.${nothingDrafted}`;
 	const few = fewClients.exec(text);

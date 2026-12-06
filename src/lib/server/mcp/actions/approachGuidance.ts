@@ -19,6 +19,15 @@ const linkedFirms =
 	'opening paragraph and the subject as its own pages do, and word the case for the business as a whole. Draft ' +
 	'it once, for one of them: the others are then covered and are not drafted for.';
 
+const scaleOfTheDetail =
+	'read its size from the numbers finding first. A large firm, with many staff, several offices or divisions, or ' +
+	'national and major schemes, is spoken to about its line of work as a whole and the challenges of running work ' +
+	'of that kind at that size. Never list its flagship projects, schemes or clients: one project is a small part of ' +
+	'a big firm and a list of them reads as copied. A small firm is named by its specific focus only where that ' +
+	'really is its core business, such as a venue that hosts weddings. Either way, follow it with the work that ' +
+	'usually sits behind it, inferred from what they publish and never as who does it. Never run off a list of ' +
+	'its projects, sites or clients.';
+
 const shapeOfTheEmail =
 	'Name the firm everywhere by the name it trades under, as its customers know it from its own website and ' +
 	'signage, such as "Elmfield House Dental". Never by its registered name with Ltd or Limited, and never by a ' +
@@ -26,8 +35,8 @@ const shapeOfTheEmail =
 	'trading name, draft nothing and say so, for a person to find it. ' +
 	'The email runs in this order. Greet the person its pages name as running it, by first name, or the firm when ' +
 	`they name nobody. Open with one paragraph: who ${senderFirstName} is, the message, and that he would love this firm ` +
-	'to be the next. Show you have looked in the same paragraph: two or three specific things from the findings, and ' +
-	'the work that usually sits behind them, inferred from what they publish and never as who does it. Then the three parts of the case, ' +
+	'to be the next. Show you understand the firm in the same paragraph, pitched to its scale: ' + scaleOfTheDetail +
+	' Then the three parts of the case, ' +
 	'one paragraph each, in this order: the race, the savings, the growth. Each is three to five short sentences of ' +
 	'plain prose worded for this firm and its trade, never left general. Each opens with a strong sentence that ' +
 	'carries its idea on its own, such as "An AI-first business costs less to run." Never open one with a heading or ' +
@@ -45,9 +54,9 @@ const shapeOfTheEmail =
 const approvedPattern =
 	'This one, to a wedding and events venue that is also a masonic centre, is the pattern. Take its shape and its ' +
 	`voice, never its sentences: "Hi Faye,\n\nI'm ${senderFirstName} from Your Business Today. We are based in south ` +
-	'London. We turn businesses into AI-first companies. I would love Glenmore House to be the next one. From your ' +
-	'website you have a lot going on. Weddings and conferences in the Elizabethan Suite. The Sunday carvery. Lodges ' +
-	'using the temples. Venues like yours usually check, price and chase every enquiry by hand.\n\n' +
+	'London. We turn businesses into AI-first companies. I would love Glenmore House to be the next one. Glenmore ' +
+	'House hosts weddings and lodge meetings under one roof. Venues like yours usually check, price and chase every ' +
+	'enquiry by hand. That tends to mean a full diary held together by people.\n\n' +
 	'Every business is now in a race to become AI-first. Over time the ones that get there lead their industry. ' +
 	'Whoever does it first tends to win, because the gains of AI compound. They can also price below everyone else. ' +
 	'I would like that to be Glenmore House among the venues around Surbiton.\n\nAn AI-first business costs less to run. Once ' +
