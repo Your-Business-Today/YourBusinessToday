@@ -7,7 +7,7 @@ import { buildableLine, complexityLine, storyLine } from './describeTaskWork';
 import { branchLine } from './describeBranch';
 import { fixCauseLines } from './repeatFixLines';
 import { repositoryLine } from './describeRepository';
-import { lifecycleLines } from './describeLifecycle';
+import { lifecycleLines, workLeftLine } from './describeLifecycle';
 import { checklistLines, criterionLines } from './describeTaskPlan';
 import { sequenceLines } from './describeSequence';
 import { accountNameLookup } from '$lib/data/accountNames';
@@ -28,6 +28,7 @@ export function describeTask(workspace: TaskWorkspace): string {
 	const { task, project } = workspace;
 	return [
 		headline(task),
+		workLeftLine(workspace.lifecycleSteps),
 		`Project: ${project.name} (id: ${project.id})`,
 		departmentLine(task.department),
 		repositoryLine(project),

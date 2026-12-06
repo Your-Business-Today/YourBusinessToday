@@ -13,7 +13,9 @@ const board = vi.hoisted(() => ({
 	checks: [] as CommitCheck[],
 	promotedTaskIds: new Set<string>(),
 	live: [] as { taskId: string; liveAt: string; sentence: string }[],
-	done: [] as string[]
+	done: [] as string[],
+	workLeft: new Map<string, { note: string }>(),
+	keptOpen: [] as { taskId: string; sentence: string }[]
 }));
 
 vi.mock('./readMergeDeploys', () => ({ readRecentMerges: async () => ({ merges: board.merges, checks: board.checks }) }));
@@ -24,6 +26,11 @@ vi.mock('./markTaskLive', () => ({
 }));
 vi.mock('$lib/server/projects/updateTaskStatus', () => ({ updateTaskStatus: async (_supabase: unknown, taskId: string) => void board.done.push(taskId) }));
 vi.mock('$lib/server/conversations/postMessage', () => ({ postMessage: async () => undefined }));
+vi.mock('$lib/server/lifecycle/readWorkLeft', () => ({ readWorkLeft: async (_supabase: unknown, taskId: string) => board.workLeft.get(taskId) ?? null }));
+vi.mock('$lib/server/lifecycle/keepTaskOpenForWorkLeft', () => ({
+	keepTaskOpenForWorkLeft: async (_supabase: unknown, notice: { taskId: string; sentence: string }) =>
+		void board.keptOpen.push({ taskId: notice.taskId, sentence: notice.sentence })
+}));
 
 const updates = { update: () => ({ eq: async () => ({ error: null }) }) };
 const supabase = { from: () => updates } as unknown as SupabaseClient;
@@ -45,7 +52,9 @@ describe('bringing a promotion live once its deploy has finished', () => {
 			checks: [],
 			promotedTaskIds: new Set(['first', 'second']),
 			live: [],
-			done: []
+			done: [],
+			workLeft: new Map(),
+			keptOpen: []
 		})
 	);
 
@@ -71,5 +80,17 @@ describe('bringing a promotion live once its deploy has finished', () => {
 		await bringMergesLive(supabase, portal);
 		expect(board.done).toEqual(['urgent']);
 		expect(board.live).toEqual([]);
+	});
+
+	it('keeps a task open when its lifecycle says parts are still left, and says what shipped and what is left', async () => {
+		board.merges = [merge('partial', fixCommit)];
+		board.promotedTaskIds = new Set();
+		board.checks = [check(fixCommit, 'Deploy static site', 'passed')];
+		board.workLeft.set('partial', { note: 'points 4 and 5' });
+		await bringMergesLive(supabase, portal);
+		expect(board.done).toEqual([]);
+		expect(board.keptOpen.map((entry) => entry.taskId)).toEqual(['partial']);
+		expect(board.keptOpen[0].sentence).toContain('that part is live');
+		expect(board.keptOpen[0].sentence).toContain('Still left: points 4 and 5');
 	});
 });

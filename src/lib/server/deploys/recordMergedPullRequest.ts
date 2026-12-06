@@ -1,23 +1,26 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { awaitMergeDeploy } from '$lib/server/mergeDeploys/awaitMergeDeploy';
-import { awaitingDeployMessage, stagingMergeMessage } from '$lib/server/mergeDeploys/mergeDeployMessages';
+import {
+	awaitingDeployMessage,
+	mergedPartMessage,
+	stagedPartMessage,
+	stagingMergeMessage
+} from '$lib/server/mergeDeploys/mergeDeployMessages';
 import { bringMergesLive } from '$lib/server/mergeDeploys/bringMergesLive';
 import { postMessage } from '$lib/server/conversations/postMessage';
+import { finishMergedWork, type MergeSentences } from '$lib/server/lifecycle/finishMergedWork';
 import { recordTaskStaged } from '$lib/server/projects/recordTaskStaged';
-import { updateTaskStatus } from '$lib/server/projects/updateTaskStatus';
 import type { Project } from '$lib/server/projects/projectRecord';
 import type { ProjectTask } from '$lib/server/projects/taskRecord';
 import type { PullRequestEvent } from './readPullRequestEvent';
 import { supportTaskKind } from '$lib/data/taskKind';
-import { doneTaskStatus } from '$lib/data/taskStatus';
 import { isStagingBranch } from '$lib/data/stagingBranch';
-
-const nobodySignedIn = null;
 
 /**
  * A merged pull request on a task's branch: into staging it marks the task done and staged at once, since the
  * promotion is the deploy that takes it live; into the default branch it marks the task done once the merge's
- * checks there pass, or at once where none report. A support task is told, and left for its answer.
+ * checks there pass, or at once where none report. A task whose lifecycle says parts are still left stays open
+ * instead. A support task is told, and left for its answer.
  */
 export async function recordMergedPullRequest(
 	supabase: SupabaseClient,
@@ -36,7 +39,8 @@ export async function recordMergedPullRequest(
 		return;
 	}
 	if (isStaged) {
-		await finishTask(supabase, task, project, stagingMergeMessage(merged, project));
+		const sentences = { finished: stagingMergeMessage(merged, project), shipped: stagedPartMessage(merged, project) };
+		await finishOnTask(supabase, task, project, sentences);
 		return;
 	}
 	const isAwaitingDeploy = await awaitMergeDeploy(supabase, task.id, project, pullRequest);
@@ -45,12 +49,12 @@ export async function recordMergedPullRequest(
 		await bringMergesLive(supabase, project);
 		return;
 	}
-	await finishTask(supabase, task, project, `${merged}, so this task is done.`);
+	const sentences = { finished: `${merged}, so this task is done.`, shipped: mergedPartMessage(merged) };
+	await finishOnTask(supabase, task, project, sentences);
 }
 
-async function finishTask(supabase: SupabaseClient, task: ProjectTask, project: Project, sentence: string) {
-	await updateTaskStatus(supabase, task.id, doneTaskStatus, nobodySignedIn);
-	await postMessage(supabase, { taskId: task.id }, project.ownerId, sentence);
+async function finishOnTask(supabase: SupabaseClient, task: ProjectTask, project: Project, sentences: MergeSentences) {
+	await finishMergedWork(supabase, { taskId: task.id, authorAccountId: project.ownerId, ...sentences });
 }
 
 /** The branch a merge landed on: the one GitHub named, or the default branch when it named none. */
