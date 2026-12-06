@@ -1,6 +1,6 @@
 import { validateRecordId } from '$lib/data/isUuid';
 import { currentFirstTermsVersion } from '$lib/data/leadFirstTerms/firstTermsVersion';
-import { leadsRegister, registerOfStage } from '$lib/data/salesRegisters';
+import { isOnLeadsRegister } from '$lib/data/salesRegisters';
 import { getClient } from '$lib/server/clients/getClient';
 import { firstTermsLinkColumns, firstTermsLinksTable, parseFirstTermsLinkRow } from './firstTermsLinkRecord';
 import type { FirstTermsLink } from '$lib/data/leadFirstTerms/firstTermsLink';
@@ -22,7 +22,7 @@ export async function makeFirstTermsLink(supabase: SupabaseClient, request: Firs
 	if (idRefusal !== null) return { refusal: idRefusal };
 	const company = await getClient(supabase, request.clientId);
 	if (company === null) return { refusal: 'No company on the register has that id. Call list_clients to see them.' };
-	if (registerOfStage(company.stage) !== leadsRegister) return { refusal: `${company.name} has signed, so it needs no first terms: its contract pack covers what we read.` };
+	if (!isOnLeadsRegister(company.stage)) return { refusal: `${company.name} has signed, so it needs no first terms: its contract pack covers what we read.` };
 	const existing = await readLinkInForce(supabase, company.id);
 	if (existing !== null) return { companyName: company.name, link: existing, isNew: false };
 	const made = await insertLinkInForce(supabase, request);

@@ -1,3 +1,5 @@
+import { companyDetails } from '$lib/data/companyDetails';
+
 /**
  * The version of a lead's first terms in force, approved on 5 December 2026. A change to the wording is a new version,
  * and a lead who accepted an older one accepts the new one before anything more of its systems is read.
@@ -11,8 +13,9 @@ export const firstTermsTitle = "Before we read your systems: Your Business Today
 /** Where a lead opens its first terms: the link staff send, which needs no sign-in. */
 export const firstTermsPathPrefix = '/first-terms/';
 
-export function firstTermsPathOf(token: string): string {
-	return `${firstTermsPathPrefix}${token}`;
+/** The whole address of a lead's link, as staff copy it to send. */
+export function firstTermsAddressOf(token: string): string {
+	return `${companyDetails.websiteUrl}${firstTermsPathPrefix}${token}`;
 }
 
 /** The connector action that makes the link, named wherever a refusal or a reader is pointed to it. */

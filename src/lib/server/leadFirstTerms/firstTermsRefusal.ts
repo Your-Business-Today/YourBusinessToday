@@ -1,7 +1,7 @@
 import { companyDetails } from '$lib/data/companyDetails';
 import { currentFirstTermsVersion, firstTermsPublishedOn, makeFirstTermsLinkActionName } from '$lib/data/leadFirstTerms/firstTermsVersion';
 import { isAcceptedInForce, latestAccepted, type FirstTermsLink } from '$lib/data/leadFirstTerms/firstTermsLink';
-import { companyPagePath, leadsRegister, registerOfStage } from '$lib/data/salesRegisters';
+import { companyPagePath, isOnLeadsRegister } from '$lib/data/salesRegisters';
 import type { ClientStage } from '$lib/data/clientLifecycle';
 
 /** The company an organisation is linked to, as far as the first terms need it. */
@@ -14,8 +14,7 @@ export type HeldCompany = { id: string; name: string; stage: ClientStage };
  */
 export function refusalForCompany(company: HeldCompany | null, links: FirstTermsLink[] | null): string | null {
 	if (company === null || links === null) return null;
-	const isLead = registerOfStage(company.stage) === leadsRegister;
-	if (!isLead) return null;
+	if (!isOnLeadsRegister(company.stage)) return null;
 	if (links.some(isAcceptedInForce)) return null;
 	return firstTermsRefusal(company, latestAccepted(links));
 }
