@@ -34,7 +34,7 @@
 					<input name="detail" required maxlength={longestExitStepDetail} />
 				</FormField>
 			{/if}
-			<SubmitButton isSaving={tracker.isSaving}>{row.pressLabel}</SubmitButton>
+			<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved}>{row.pressLabel}</SubmitButton>
 		</form>
 	{/if}
 </li>

@@ -25,5 +25,5 @@
 	<FormField label="Since" hint="YYYY or YYYY-MM">
 		<input name="since" pattern={'[0-9]{4}(-(0[1-9]|1[0-2]))?'} placeholder="2019" />
 	</FormField>
-	<Button type="submit" isSaving={tracker.isSaving}>Add connection</Button>
+	<Button type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Add connection</Button>
 </form>

@@ -22,7 +22,7 @@
 		<StarlingTokenForm isConnected={standing.isConnected} />
 		{#if standing.isConnected}
 			<form method="POST" action="?/disconnectStarling" use:enhance={disconnecting.submit()}>
-				<Button type="submit" look="ghost" isDestructive isSaving={disconnecting.isSaving} savingLabel="Disconnecting…">
+				<Button type="submit" look="ghost" isDestructive isSaving={disconnecting.isSaving} isSaved={disconnecting.isSaved} savingLabel="Disconnecting…">
 					Disconnect Starling and delete the token
 				</Button>
 			</form>

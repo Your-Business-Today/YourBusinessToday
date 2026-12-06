@@ -20,7 +20,7 @@
 
 	let draft = $state(untrack(() => $state.snapshot(initialDraft)));
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Billing schedule saved' });
 	const action = $derived(scheduleId === null ? '?/setUpBilling' : '?/changeBilling');
 	const postedSchedule = $derived(JSON.stringify(fieldsOfDraft(draft)));
 </script>
@@ -33,5 +33,5 @@
 	<BillingScheduleSettingsFields bind:draft today={billing.today} />
 	<BillingScheduleLineRows bind:draft incomeAccounts={billing.incomeAccounts} costCentres={billing.costCentres} />
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} class={organisationSubmitClasses}>Save billing</SubmitButton>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} class={organisationSubmitClasses}>Save billing</SubmitButton>
 </form>

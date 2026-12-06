@@ -1,11 +1,12 @@
 import type { ActionResult, SubmitFunction } from '@sveltejs/kit';
 import { actionResultTypes } from './actionResultTypes';
+import { noticeBoard } from './notices.svelte';
+import { errorMessageFor, failureDataOf } from './actionResultReading';
 
 type FormUpdate = (options?: { reset?: boolean }) => Promise<void>;
 type SuccessStep = () => unknown;
 type SubmitOptions = { shouldKeepFields?: boolean };
-
-const fallbackErrorMessage = 'Something went wrong — please try again.';
+type TrackerOptions = { doneNotice?: string };
 
 const savedShownForMilliseconds = 2000;
 
@@ -13,9 +14,16 @@ const savedShownForMilliseconds = 2000;
  * Per-form save state: exposes isSaving while a submission is in flight,
  * isSaved for two seconds after it succeeds with savedAt kept beside it,
  * blocks double submits, and captures the server's fail() message (or a
- * fallback) into errorMessage for inline display.
+ * fallback) into errorMessage for inline display. A form whose work finishes
+ * and leaves the page gives a doneNotice, announced when it succeeds.
  */
 export class FormTracker {
+	private readonly doneNotice: string | undefined;
+
+	constructor(options: TrackerOptions = {}) {
+		this.doneNotice = options.doneNotice;
+	}
+
 	isSaving = $state(false);
 	isSaved = $state(false);
 	savedAt = $state<Date | null>(null);
@@ -80,19 +88,6 @@ export class FormTracker {
 		this.isSaved = true;
 		this.savedAt = new Date();
 		this.savedTimer = setTimeout(() => (this.isSaved = false), savedShownForMilliseconds);
+		if (this.doneNotice !== undefined) noticeBoard.announce({ message: this.doneNotice });
 	}
-}
-
-function errorMessageFor(result: ActionResult): string | null {
-	if (result.type === actionResultTypes.failure) {
-		const failureData = result.data as { message?: unknown } | undefined;
-		return typeof failureData?.message === 'string' ? failureData.message : fallbackErrorMessage;
-	}
-	if (result.type === actionResultTypes.error) return fallbackErrorMessage;
-	return null;
-}
-
-function failureDataOf(result: ActionResult): Record<string, unknown> | null {
-	if (result.type !== actionResultTypes.failure) return null;
-	return (result.data as Record<string, unknown> | undefined) ?? null;
 }

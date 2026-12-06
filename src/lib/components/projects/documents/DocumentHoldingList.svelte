@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import ReachableDocumentRow from './ReachableDocumentRow.svelte';
 	import { documentsHrefOf } from '$lib/projectDocuments/documentOwner';
 	import type { DocumentHolding } from '$lib/projectDocuments/reachableDocuments';
@@ -13,6 +14,8 @@
 	<ul class="flex flex-col divide-y divide-line border border-line bg-surface">
 		{#each holding.documents as document (document.id)}
 			<ReachableDocumentRow {document} />
+		{:else}
+			<li><EmptyState message="No documents here yet." /></li>
 		{/each}
 	</ul>
 </section>

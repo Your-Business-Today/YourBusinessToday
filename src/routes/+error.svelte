@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { primaryButtonClasses, quietButtonClasses } from '$lib/components/site/formStyles';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
+	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 
 	const notFound = 404;
 	const pageError = $derived(page.error);
@@ -20,14 +21,12 @@
 
 <div class="mx-auto flex max-w-md flex-col gap-6 px-6 py-16">
 	<div class="flex flex-col gap-2">
-		<p class="font-display text-xs text-ink-faint">{page.status}</p>
+		<p class="font-figures text-xs text-ink-subtle">{page.status}</p>
 		<PageTitle>{heading}</PageTitle>
 		<p class="text-ink-muted">{explanation}</p>
 	</div>
 	{#if !isNotFound}
-		<p role="alert" class="rounded-md border border-caution bg-caution-ground px-4 py-3 text-sm text-caution">
-			{pageError?.message}
-		</p>
+		<FormErrorNote message={pageError?.message ?? null} />
 	{/if}
 	<div class="flex flex-wrap gap-3">
 		<a href="/" class={primaryButtonClasses}>Go to the home page</a>

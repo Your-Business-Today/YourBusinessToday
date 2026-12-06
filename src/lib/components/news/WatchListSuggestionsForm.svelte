@@ -21,5 +21,5 @@
 		{/each}
 	</ul>
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} class={organisationSubmitClasses}>Watch the ticked ones</SubmitButton>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} class={organisationSubmitClasses}>Watch the ticked ones</SubmitButton>
 </form>

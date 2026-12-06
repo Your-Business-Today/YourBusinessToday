@@ -20,7 +20,7 @@
 		<p class="text-sm font-medium text-negative">{tracker.errorMessage}</p>
 	{/if}
 	<div class="flex flex-wrap gap-2">
-		<Button look="primary" type="submit" name={seatControlFields.answer} value={yesOrNo.yes} isSaving={tracker.isSaving}>Yes, say it</Button>
+		<Button look="primary" type="submit" name={seatControlFields.answer} value={yesOrNo.yes} isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Yes, say it</Button>
 		<Button type="submit" name={seatControlFields.answer} value={yesOrNo.no} disabled={tracker.isSaving}>No, keep it unsaid</Button>
 	</div>
 </form>

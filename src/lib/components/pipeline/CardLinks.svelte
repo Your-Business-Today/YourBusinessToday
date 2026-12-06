@@ -32,7 +32,7 @@
 				<form method="POST" action="?/unlinkFirms" use:enhance={unlinkTracker.submit()}>
 					<input type="hidden" name="companyNumber" value={companyNumber} />
 					<input type="hidden" name="otherCompanyNumber" value={firm.companyNumber} />
-					<Button type="submit" look="ghost" isSaving={unlinkTracker.isSaving} savingLabel="Unlinking…">Unlink</Button>
+					<Button type="submit" look="ghost" isSaving={unlinkTracker.isSaving} isSaved={unlinkTracker.isSaved} savingLabel="Unlinking…">Unlink</Button>
 				</form>
 			</li>
 		{/each}
@@ -42,6 +42,6 @@
 		<FormField label="Link a picked firm by company number">
 			<input type="text" name="otherCompanyNumber" maxlength={companyNumberLength} required />
 		</FormField>
-		<Button type="submit" look="ghost" isSaving={linkTracker.isSaving} savingLabel="Linking…">Link</Button>
+		<Button type="submit" look="ghost" isSaving={linkTracker.isSaving} isSaved={linkTracker.isSaved} savingLabel="Linking…">Link</Button>
 	</form>
 </div>

@@ -9,7 +9,7 @@
 	let { members, onTransferred }: { members: ProjectPerson[]; onTransferred: () => void } =
 		$props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Ownership transferred' });
 </script>
 
 <form
@@ -37,7 +37,7 @@
 	</p>
 	<FormErrorNote message={tracker.errorMessage} />
 	<SubmitButton
-		isSaving={tracker.isSaving}
+		isSaving={tracker.isSaving} isSaved={tracker.isSaved}
 		savingLabel="Transferring…"
 		class="self-end rounded border border-line-strong bg-surface px-6 py-2.5 font-display text-sm font-medium text-caution
 			transition"

@@ -3,6 +3,8 @@
 	import ButtonState from './ButtonState.svelte';
 	import { classesForButton } from './buttonClasses';
 	import type { ButtonLook, ButtonSize } from './buttonLooks';
+	import { NativeSubmission } from '$lib/client/nativeSubmission.svelte';
+	import { doneWordFor } from './doneWords';
 
 	let {
 		look = 'secondary',
@@ -17,7 +19,7 @@
 		isSaving = false,
 		isSaved = false,
 		savingLabel = 'Saving…',
-		savedLabel = 'Saved',
+		savedLabel,
 		disabled = false,
 		onclick,
 		children
@@ -41,13 +43,16 @@
 	} = $props();
 
 	const classes = $derived(classesForButton({ look, size, isDestructive, isIconOnly }));
+	const nativeSubmission = new NativeSubmission();
+	const isWorking = $derived(isSaving || nativeSubmission.isSending);
+	const doneWord = $derived(savedLabel ?? doneWordFor(savingLabel));
 </script>
 
 {#if href === undefined}
-	<button {type} {name} {value} {onclick} disabled={isSaving || disabled} aria-busy={isSaving} aria-label={label} class={classes}>
-		<ButtonState {isSaving} {isSaved} {savingLabel} {savedLabel} {children} />
+	<button {type} {name} {value} {onclick} {@attach (button) => nativeSubmission.watch(button)} disabled={isWorking || disabled} aria-busy={isWorking} aria-label={label} class={classes}>
+		<ButtonState isSaving={isWorking} {isSaved} {savingLabel} savedLabel={doneWord} {children} />
 	</button>
-	<span class="sr-only" aria-live="polite">{isSaved ? savedLabel : ''}</span>
+	<span class="sr-only" aria-live="polite">{isSaved ? doneWord : ''}</span>
 {:else}
 	<a {href} {onclick} aria-label={label} class={classes}>{@render children()}</a>
 {/if}

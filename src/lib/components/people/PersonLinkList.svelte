@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import PersonLinkChip from './PersonLinkChip.svelte';
 	import SubmitButton from '$lib/components/site/SubmitButton.svelte';
 	import { inputClasses, quietButtonClasses } from '$lib/components/site/formStyles';
@@ -11,6 +12,8 @@
 	<ul class="flex flex-wrap gap-2">
 		{#each links as link (link.id)}
 			<PersonLinkChip {link} />
+		{:else}
+			<li><EmptyState message="No links yet." /></li>
 		{/each}
 	</ul>
 	<form method="POST" action="?/addLink" class="flex flex-wrap items-center gap-2">

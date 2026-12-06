@@ -13,7 +13,7 @@
 	let { document }: { document: KeptDocument } = $props();
 
 	const { longestTitle, longestSummary } = DocumentLimits;
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Document details saved' });
 
 	let isChanging = $state(false);
 
@@ -34,6 +34,6 @@
 		</FormField>
 		<DocumentStandingFields status={document.status} flow={document.flow} />
 		<FormErrorNote message={tracker.errorMessage} />
-		<div class="flex justify-end"><SubmitButton isSaving={tracker.isSaving}>Save</SubmitButton></div>
+		<div class="flex justify-end"><SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Save</SubmitButton></div>
 	</form>
 </Modal>

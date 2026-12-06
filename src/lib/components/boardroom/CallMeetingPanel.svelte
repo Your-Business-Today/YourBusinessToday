@@ -51,7 +51,7 @@
 		{/each}
 		<div class="flex flex-wrap justify-between gap-2 border-t border-line pt-3">
 			<Button onclick={addItem}>Add an item</Button>
-			<Button look="primary" type="submit" isSaving={tracker.isSaving} savingLabel="Calling…">Call the meeting</Button>
+			<Button look="primary" type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Calling…">Call the meeting</Button>
 		</div>
 	</form>
 </DashboardPanel>

@@ -15,7 +15,7 @@
 		onMoved
 	}: { roomName: string; chosenIds: string[]; destinations: ListedChatRoom[]; onMoved: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Moved' });
 	const nowhereToGo = 'This organisation has no other open room to move them to.';
 	const hasNowhereToGo = $derived(destinations.length === 0);
 	const choiceRefusal = $derived(chosenCountRefusal(chosenIds.length) ?? (hasNowhereToGo ? nowhereToGo : null));
@@ -43,7 +43,7 @@
 		</select>
 	</FormField>
 	<FormErrorNote message={shownRefusal} />
-	<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Moving…" disabled={!canMove}>
+	<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Moving…" disabled={!canMove}>
 		Move them
 	</Button>
 </form>

@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { FormTracker } from '$lib/client/formTracker.svelte';
+	import ButtonState from '$lib/components/site/ButtonState.svelte';
+	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import { enhance } from '$app/forms';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
@@ -14,7 +17,7 @@
 
 	let { data, form } = $props();
 
-	let isReading = $state(false);
+	const tracker = new FormTracker();
 
 	const { entries, latestKitVersion, projectsWithoutRepository } = $derived(data.register);
 	const behindCount = $derived(entries.filter((entry) => entry.standing === 'behind').length);
@@ -35,17 +38,13 @@
 		<form
 			method="POST"
 			action="?/readKitVersions"
-			use:enhance={() => {
-				isReading = true;
-				return async ({ update }) => {
-					await update();
-					isReading = false;
-				};
-			}}
+			use:enhance={tracker.submit()}
+			class="flex flex-col items-end gap-2"
 		>
-			<button type="submit" disabled={isReading} class={headerPrimaryButtonClasses}>
-				{isReading ? 'Reading…' : 'Read versions now'}
+			<button type="submit" disabled={tracker.isSaving} aria-busy={tracker.isSaving} class={`inline-flex items-center gap-2 ${headerPrimaryButtonClasses}`}>
+				<ButtonState isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Reading…" savedLabel="Read">Read versions now</ButtonState>
 			</button>
+			<FormErrorNote message={tracker.errorMessage} />
 		</form>
 	{/snippet}
 	<p class="text-sm text-ink-subtle">

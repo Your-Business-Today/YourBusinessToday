@@ -25,7 +25,7 @@
 		</div>
 		<form method="POST" action="?/signOut" use:enhance={signOutTracker.submit()}>
 			<SubmitButton
-				isSaving={signOutTracker.isSaving}
+				isSaving={signOutTracker.isSaving} isSaved={signOutTracker.isSaved}
 				savingLabel="Signing out…"
 				class="rounded border border-line px-6 py-2.5 font-display text-sm text-ink-muted
 					transition hover:border-negative hover:text-negative"

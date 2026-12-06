@@ -29,6 +29,6 @@
 	</FormField>
 	<FormErrorNote message={tracker.errorMessage} />
 	<div class="flex flex-wrap gap-2">
-		<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Checking with Starling…">{saveLabel}</Button>
+		<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Checking with Starling…">{saveLabel}</Button>
 	</div>
 </form>

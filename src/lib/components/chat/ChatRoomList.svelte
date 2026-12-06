@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import ChatUnreadBadge from './ChatUnreadBadge.svelte';
 	import { chatRoomPath } from '$lib/data/chat/chatPaths';
 	import { panelListClasses } from '$lib/components/workspace/workspaceStyles';
@@ -29,6 +30,8 @@
 					<ChatUnreadBadge unreadCount={room.unreadCount} />
 				</a>
 			</li>
+		{:else}
+			<li><EmptyState message="No rooms yet." /></li>
 		{/each}
 	</ul>
 </nav>

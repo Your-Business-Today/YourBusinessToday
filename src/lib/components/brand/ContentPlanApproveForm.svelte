@@ -20,6 +20,6 @@
 	{/each}
 	<FormErrorNote message={tracker.errorMessage} />
 	<div class="flex justify-end">
-		<Button type="submit" look="primary" isSaving={tracker.isSaving}>{approveAllLabelOf(pieces.length)}</Button>
+		<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>{approveAllLabelOf(pieces.length)}</Button>
 	</div>
 </form>

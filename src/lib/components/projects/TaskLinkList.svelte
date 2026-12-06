@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import TaskKindPill from './TaskKindPill.svelte';
 	import { isTaskDone } from '$lib/data/taskStatus';
 	import { panelListClasses } from '$lib/components/workspace/workspaceStyles';
@@ -25,5 +26,7 @@
 				</span>
 			</a>
 		</li>
+	{:else}
+		<li><EmptyState message="No tasks under this goal yet." /></li>
 	{/each}
 </ul>

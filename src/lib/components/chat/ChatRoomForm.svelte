@@ -16,7 +16,7 @@
 		onSaved
 	}: { action: string; room: ChatRoom | null; parentChoices: ChatRoom[]; submitLabel: string; onSaved: () => void } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Room saved' });
 	const isGeneral = $derived(room?.isGeneral ?? false);
 	const nameHint = $derived(isGeneral ? chatRoomPlacementRefusals.generalKeepsItsName : '');
 	const choices = $derived(parentChoices.filter((choice) => choice.id !== room?.id));
@@ -43,5 +43,5 @@
 		</FormField>
 	{/if}
 	<FormErrorNote message={tracker.errorMessage} />
-	<Button type="submit" look="primary" isSaving={tracker.isSaving}>{submitLabel}</Button>
+	<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>{submitLabel}</Button>
 </form>

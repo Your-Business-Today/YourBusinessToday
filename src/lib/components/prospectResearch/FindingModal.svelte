@@ -15,7 +15,7 @@
 		isOpen = $bindable()
 	}: { companyNumber: string; topic: ResearchTopic; kept: ProspectFinding | null; isOpen: boolean } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Finding saved' });
 	const findingRows = 5;
 
 	$effect(() => {
@@ -35,7 +35,7 @@
 			<input name="sourceUrl" type="url" required maxlength={researchLimits.longestSourceUrl} value={kept?.sourceUrl ?? ''} />
 		</FormField>
 		<FormErrorNote message={tracker.errorMessage} />
-		<SubmitButton isSaving={tracker.isSaving} savingLabel="Keeping…" class="self-end rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink transition hover:brightness-110">
+		<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Keeping…" class="self-end rounded bg-action px-6 py-2.5 font-display text-sm font-medium text-action-ink transition hover:brightness-110">
 			Keep it
 		</SubmitButton>
 	</form>

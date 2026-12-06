@@ -34,7 +34,7 @@
 			<FormField label="Say something" hint="What to change, what to keep, or a question for whoever works on it next.">
 				<textarea name="message" rows={messageRows} maxlength={discussionLimits.longestBody} required placeholder="Open with the award instead; the second paragraph runs long…"></textarea>
 			</FormField>
-			<div><Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Posting…">Post</Button></div>
+			<div><Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Posting…">Post</Button></div>
 			<FormErrorNote message={tracker.errorMessage} />
 		</form>
 	{/if}

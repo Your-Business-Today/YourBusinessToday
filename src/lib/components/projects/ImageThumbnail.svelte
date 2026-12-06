@@ -6,7 +6,7 @@
 
 <span class={`relative block shrink-0 ${sizeClasses}`}>
 	{#if !isLoaded}
-		<span aria-hidden="true" class="absolute inset-0 animate-pulse rounded-md bg-raised"></span>
+		<span aria-hidden="true" class="absolute inset-0 animate-skeleton-breath rounded-md bg-raised"></span>
 	{/if}
 	<img
 		{src}

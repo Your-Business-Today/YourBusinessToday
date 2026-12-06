@@ -46,5 +46,5 @@
 		</FormField>
 	{/if}
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} class={`${confirmButtonClasses} self-start`}>Save</SubmitButton>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} class={`${confirmButtonClasses} self-start`}>Save</SubmitButton>
 </form>
