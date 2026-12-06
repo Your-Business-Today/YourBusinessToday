@@ -6,7 +6,7 @@ Generated 2026-12-06 from refactor/round-21, replacing the baseline after round 
 
 **Code quality score 99.9% → 99.9%.** Prose 99.8% → 100%: accessor names 8 → 0, tangled conditions 1 → 0, and repeated literals 2 → 0. Duplication is 0.19% → 0.18%, with 56 clones before. Every utility step in the plan is done. **0 of 7,072 source files are over the 100-line limit (0.0%)**; the worst file is 0 lines.
 
-The widgets' designs: there is a design index. The brand sheet is \`docs/design/brand.md\`, and the site has never been checked against it. 9 of the 14 catalogue widgets have a design sheet, and the widgets were last checked against those sheets on 2026-12-06. A round reports these and does not run them. To run them, say *"Check the site against the brand"* or *"Check the widgets against their designs"* (widget-design).
+The widgets' designs: there is a design index. The brand sheet is `docs/design/brand.md`, and the site has never been checked against it. 9 of the 14 catalogue widgets have a design sheet, and the widgets were last checked against those sheets on 2026-12-06. A round reports these and does not run them. To run them, say *"Check the site against the brand"* or *"Check the widgets against their designs"* (widget-design).
 
 ## Code quality score
 
