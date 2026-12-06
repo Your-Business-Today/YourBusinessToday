@@ -1,4 +1,5 @@
 <script lang="ts">
+	import WorkingSpinner from '$lib/components/site/WorkingSpinner.svelte';
 	import { enhance } from '$app/forms';
 	import LineIcon from '$lib/components/site/LineIcon.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
@@ -26,9 +27,9 @@
 		aria-label={buttonLabel}
 		aria-pressed={isPriority}
 		class={['flex items-center gap-1 rounded-full border py-0.5 font-display text-xs whitespace-nowrap transition', markClasses]}
-		class:animate-pulse={tracker.isSaving}
+		aria-busy={tracker.isSaving}
 	>
-		<LineIcon kind="star" class={starClasses} />
+		{#if tracker.isSaving}<WorkingSpinner />{:else}<LineIcon kind="star" class={starClasses} />{/if}
 		{#if isPriority}
 			<span>{priorityMarkLabel}</span>
 		{/if}

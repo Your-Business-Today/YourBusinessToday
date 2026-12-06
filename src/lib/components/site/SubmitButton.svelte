@@ -2,13 +2,15 @@
 	import type { Snippet } from 'svelte';
 	import ButtonState from './ButtonState.svelte';
 	import { classesForButton } from './buttonClasses';
+	import { NativeSubmission } from '$lib/client/nativeSubmission.svelte';
+	import { doneWordFor } from './doneWords';
 
 	let {
 		isSaving = false,
 		isSaved = false,
 		disabled = false,
 		savingLabel = 'Saving…',
-		savedLabel = 'Saved',
+		savedLabel,
 		class: buttonClasses = classesForButton({ look: 'primary', size: 'small', isDestructive: false, isIconOnly: false }),
 		children
 	}: {
@@ -20,14 +22,19 @@
 		class?: string;
 		children: Snippet;
 	} = $props();
+
+	const nativeSubmission = new NativeSubmission();
+	const isWorking = $derived(isSaving || nativeSubmission.isSending);
+	const doneWord = $derived(savedLabel ?? doneWordFor(savingLabel));
 </script>
 
 <button
 	type="submit"
-	disabled={isSaving || disabled}
-	aria-busy={isSaving}
+	{@attach (button) => nativeSubmission.watch(button)}
+	disabled={isWorking || disabled}
+	aria-busy={isWorking}
 	class={`inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:cursor-not-allowed ${buttonClasses}`}
 >
-	<ButtonState {isSaving} {isSaved} {savingLabel} {savedLabel} {children} />
+	<ButtonState isSaving={isWorking} {isSaved} {savingLabel} savedLabel={doneWord} {children} />
 </button>
-<span class="sr-only" aria-live="polite">{isSaved ? savedLabel : ''}</span>
+<span class="sr-only" aria-live="polite">{isSaved ? doneWord : ''}</span>

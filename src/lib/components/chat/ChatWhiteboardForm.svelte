@@ -15,6 +15,6 @@
 	</FormField>
 	<FormErrorNote message={tracker.errorMessage} />
 	<div class="flex justify-end">
-		<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Starting…">New whiteboard</Button>
+		<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Starting…">New whiteboard</Button>
 	</div>
 </form>

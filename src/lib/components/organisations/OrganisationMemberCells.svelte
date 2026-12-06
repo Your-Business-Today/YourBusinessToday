@@ -32,7 +32,7 @@
 			<form method="POST" action="?/setManager" use:enhance={tracker.submit()}>
 				<input type="hidden" name="accountId" value={member.id} />
 				<input type="hidden" name="isManager" value={isManagerAfterToggle} />
-				<Button type="submit" isSaving={tracker.isSaving}>{standingToggleLabel}</Button>
+				<Button type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>{standingToggleLabel}</Button>
 			</form>
 			<Button look="ghost" onclick={() => onRemove(member)}>Remove</Button>
 		</span>

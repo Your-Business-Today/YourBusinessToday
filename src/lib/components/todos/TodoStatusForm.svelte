@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { FormTracker } from '$lib/client/formTracker.svelte';
+	import FieldSaveState from '$lib/components/site/FieldSaveState.svelte';
 	import { enhance } from '$app/forms';
 	import { todoStatusLabels, todoStatusOrder, type TodoStatus } from '$lib/data/todo';
 
@@ -8,9 +10,11 @@
 		const select = event.currentTarget as HTMLSelectElement;
 		select.form?.requestSubmit();
 	}
+
+	const tracker = new FormTracker();
 </script>
 
-<form method="POST" action="?/updateTodo" use:enhance>
+<form method="POST" action="?/updateTodo" use:enhance={tracker.submit(undefined, { shouldKeepFields: true })} class="flex flex-wrap items-center gap-2">
 	<input type="hidden" name="todoId" value={todoId} />
 	<select
 		name="status"
@@ -23,4 +27,5 @@
 			<option value={option}>{todoStatusLabels[option]}</option>
 		{/each}
 	</select>
+	<FieldSaveState {tracker} />
 </form>

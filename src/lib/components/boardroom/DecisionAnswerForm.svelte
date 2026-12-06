@@ -22,7 +22,7 @@
 	{/if}
 	<p class="text-xs text-ink-subtle">Your answer is your own, given once and kept as you give it.</p>
 	<div class="flex flex-wrap gap-2">
-		<Button look="primary" type="submit" name={decisionAnswerFields.answer} value={decisionAnswers.agrees} isSaving={tracker.isSaving}>I agree</Button>
+		<Button look="primary" type="submit" name={decisionAnswerFields.answer} value={decisionAnswers.agrees} isSaving={tracker.isSaving} isSaved={tracker.isSaved}>I agree</Button>
 		<Button type="submit" name={decisionAnswerFields.answer} value={decisionAnswers.disagrees} disabled={tracker.isSaving}>I disagree</Button>
 		<Button type="submit" name={decisionAnswerFields.answer} value={decisionAnswers.abstains} disabled={tracker.isSaving}>I abstain</Button>
 	</div>

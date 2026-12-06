@@ -22,7 +22,7 @@
 		isOpen: boolean;
 	} = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Priority changed' });
 
 	$effect(() => {
 		if (!isOpen) tracker.reset();
@@ -50,7 +50,7 @@
 			>
 				Cancel
 			</button>
-			<SubmitButton isSaving={tracker.isSaving}>Save</SubmitButton>
+			<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Save</SubmitButton>
 		</div>
 	</form>
 </Modal>

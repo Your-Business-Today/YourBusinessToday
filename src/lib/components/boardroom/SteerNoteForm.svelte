@@ -17,6 +17,6 @@
 		<p class="text-sm font-medium text-negative">{tracker.errorMessage}</p>
 	{/if}
 	<div class="flex justify-end">
-		<Button look="primary" type="submit" isSaving={tracker.isSaving}>Send the note</Button>
+		<Button look="primary" type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Send the note</Button>
 	</div>
 </form>

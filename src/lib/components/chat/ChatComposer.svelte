@@ -29,6 +29,6 @@
 	{/key}
 	<FormErrorNote message={tracker.errorMessage} />
 	<div class="flex justify-end">
-		<Button type="submit" look="primary" isSaving={tracker.isSaving} savingLabel="Sending…" disabled={isSendingFiles}>Send</Button>
+		<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Sending…" disabled={isSendingFiles}>Send</Button>
 	</div>
 </form>

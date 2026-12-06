@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import { formatBritishDate } from '$lib/data/britishDate';
 	import { summariseEventDetail } from '$lib/data/eventDetailSummary';
 	import { clientEventLabels } from '$lib/data/clientEventLabels';
@@ -15,5 +16,7 @@
 			<span class="text-ink">{clientEventLabels[event.kind]}</span>
 			<span>{summariseEventDetail(event.detail)}</span>
 		</li>
+	{:else}
+		<li><EmptyState message="Nothing has happened with this client yet." /></li>
 	{/each}
 </ol>

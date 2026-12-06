@@ -23,7 +23,7 @@
 		children: Snippet;
 	} = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Task raised' });
 
 	const similarTasks = $derived(readSimilarTasks(tracker.failureData));
 </script>

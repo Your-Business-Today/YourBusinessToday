@@ -1,4 +1,6 @@
 <script lang="ts">
+	import ButtonState from '$lib/components/site/ButtonState.svelte';
+	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import { enhance } from '$app/forms';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { headerButtonClasses } from '$lib/components/workspace/workspaceStyles';
@@ -6,7 +8,7 @@
 
 	let { defaultBranch }: { defaultBranch: string } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Deploy started' });
 	const purpose = $derived(`Open the pull request from ${stagingBranch} into ${defaultBranch} now, merging itself at green`);
 </script>
 
@@ -15,12 +17,12 @@
 		type="submit"
 		disabled={tracker.isSaving}
 		title={purpose}
-		class={headerButtonClasses}
-		class:animate-pulse={tracker.isSaving}
+		aria-busy={tracker.isSaving}
+		class={`inline-flex items-center gap-2 ${headerButtonClasses}`}
 	>
-		{tracker.isSaving ? 'Deploying…' : 'Deploy now'}
+		<ButtonState isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Deploying…" savedLabel="Deploying">
+			Deploy now
+		</ButtonState>
 	</button>
-	{#if tracker.errorMessage !== null}
-		<p role="alert" class="text-xs text-caution">{tracker.errorMessage}</p>
-	{/if}
+	<FormErrorNote message={tracker.errorMessage} />
 </form>

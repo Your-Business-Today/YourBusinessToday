@@ -20,7 +20,7 @@
 			<form method="POST" action="?/setDirector" use:enhance={tracker.submit()} class="inline-flex">
 				<input type="hidden" name="accountId" value={director.accountId} />
 				<input type="hidden" name="isDirector" value="false" />
-				<Button type="submit" isSaving={tracker.isSaving}>Stand down</Button>
+				<Button type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Stand down</Button>
 			</form>
 		{/if}
 	</RecordsCell>

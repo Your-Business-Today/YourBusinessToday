@@ -46,12 +46,12 @@
 	{#if isReadyToSend(confirmation)}
 		<form method="POST" action="?/sendServiceEndConfirmation" use:enhance={tracker.submit()}>
 			<input type="hidden" name="confirmationId" value={confirmation.id} />
-			<SubmitButton isSaving={tracker.isSaving} savingLabel="Sending…">Send it</SubmitButton>
+			<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Sending…">Send it</SubmitButton>
 		</form>
 	{/if}
 	{#if isHeld}
 		<form method="POST" action="?/reworkServiceEndConfirmation" use:enhance={tracker.submit()}>
-			<SubmitButton isSaving={tracker.isSaving} savingLabel="Working it out…">Work it out again</SubmitButton>
+			<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Working it out…">Work it out again</SubmitButton>
 		</form>
 	{/if}
 </article>

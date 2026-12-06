@@ -28,7 +28,7 @@
 			placeholder="runs on, e.g. Claude Opus 5.5" class={fieldClass} />
 		<PointsSelect name="leastPoints" label="from" value={model.leastPoints} />
 		<PointsSelect name="mostPoints" label="to" value={model.mostPoints} />
-		<SubmitButton isSaving={tracker.isSaving} savingLabel="Saving…"
+		<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Saving…"
 			class="rounded border border-positive px-4 py-1.5 font-display text-sm text-positive transition
 				hover:bg-raised hover:text-ink">
 			{isNew ? 'Add' : 'Save'}

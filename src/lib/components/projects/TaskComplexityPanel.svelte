@@ -38,7 +38,7 @@
 		</div>
 		<p class="text-xs text-ink-subtle">{formulaNote} {complexityFormula}.</p>
 		<FormErrorNote message={tracker.errorMessage} />
-		<SubmitButton isSaving={tracker.isSaving} savingLabel="Saving…" class={`self-start ${confirmButtonClasses}`}>
+		<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Saving…" class={`self-start ${confirmButtonClasses}`}>
 			Set points from measures
 		</SubmitButton>
 	</form>

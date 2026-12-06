@@ -24,7 +24,7 @@
 		{/if}
 		{#if actions.canRaiseAgain}
 			<form method="POST" action="?/raiseActions" use:enhance={raising.submit()}>
-				<Button type="submit" isSaving={raising.isSaving}>Raise what is not on its board</Button>
+				<Button type="submit" isSaving={raising.isSaving} isSaved={raising.isSaved}>Raise what is not on its board</Button>
 			</form>
 		{/if}
 		{#if raising.errorMessage !== null}

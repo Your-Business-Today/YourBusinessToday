@@ -9,7 +9,7 @@
 
 	let { entry, isOpen = $bindable() }: { entry: PlanEntry | null; isOpen: boolean } = $props();
 
-	const tracker = new FormTracker();
+	const tracker = new FormTracker({ doneNotice: 'Moved' });
 	const close = () => (isOpen = false);
 </script>
 
@@ -26,7 +26,7 @@
 			<FormErrorNote message={tracker.errorMessage} />
 			<div class="flex flex-wrap justify-end gap-2">
 				<Button onclick={close} disabled={tracker.isSaving}>Cancel</Button>
-				<Button type="submit" look="primary" isSaving={tracker.isSaving}>Move it</Button>
+				<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Move it</Button>
 			</div>
 		</form>
 	{/if}

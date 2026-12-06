@@ -23,7 +23,7 @@
 		class={fieldClasses}
 	></textarea>
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} savingLabel="Sending…" class={`${quietButtonClasses} self-start`}>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Sending…" class={`${quietButtonClasses} self-start`}>
 		Send reply
 	</SubmitButton>
 </form>
