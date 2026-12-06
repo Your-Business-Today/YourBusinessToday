@@ -41,7 +41,7 @@ export async function findKeptDocument(supabase: SupabaseClient, owner: Document
 }
 
 /** The owner's kept documents in the order they are listed, as many as the page shows. */
-export async function readKeptDocuments(supabase: SupabaseClient, owner: DocumentOwner): Promise<KeptDocument[]> {
+export async function readDocumentsKeptFor(supabase: SupabaseClient, owner: DocumentOwner): Promise<KeptDocument[]> {
 	const { data, error } = await supabase
 		.from(documentTable)
 		.select(projectDocumentColumns)

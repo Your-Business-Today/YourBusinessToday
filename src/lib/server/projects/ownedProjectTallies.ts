@@ -12,7 +12,7 @@ export type TaskTally = {
 export type ProjectTally = TaskTally & { longTermGoalCount: number };
 
 /** Each owned project's figures for the projects list, keyed by project id, counted by the database. */
-export async function getOwnedProjectTallies(
+export async function getTalliesOfOwnedProjects(
 	supabase: SupabaseClient,
 	ownerId: string
 ): Promise<Map<string, ProjectTally>> {

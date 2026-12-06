@@ -1,7 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import { downloadWrittenDocument } from './downloadWrittenDocument';
 import { findDocumentVersion, readDocumentVersions, readVersionMarkdown } from './findDocumentVersions';
-import { findKeptDocument, readDocumentMarkdown, readKeptDocuments } from './findProjectDocuments';
+import { findKeptDocument, readDocumentMarkdown, readDocumentsKeptFor } from './findProjectDocuments';
 import { projectDocumentBucket } from './projectDocumentFiles';
 import { readDocumentInput } from './readDocumentInput';
 import { renderDocumentHtml } from './renderDocumentHtml';
@@ -19,7 +19,7 @@ type PageEvent = { locals: App.Locals; params: Record<string, string>; url: URL 
 /** The owner's documents, for its Documents page. */
 export async function loadDocumentShelf(reachOwner: ReachPageOwner, { locals, params }: PageEvent) {
 	const pageOwner = await reachOwner(locals, params);
-	return { pageOwner, documents: await readKeptDocuments(locals.supabase, pageOwner.owner) };
+	return { pageOwner, documents: await readDocumentsKeptFor(locals.supabase, pageOwner.owner) };
 }
 
 async function requireDocument(reachOwner: ReachPageOwner, { locals, params }: PageEvent): Promise<{ pageOwner: DocumentPageOwner; document: KeptDocument }> {

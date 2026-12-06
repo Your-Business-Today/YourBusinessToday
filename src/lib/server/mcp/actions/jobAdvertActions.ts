@@ -39,7 +39,7 @@ export const jobAdvertActions: McpAction[] = [
 		summary: 'the job adverts kept on one company on the clients register, each with its board page, its posted date when shown, when it was found, and whether it is a role our software replaces or amplifies',
 		guidance: `${whyAdvertsMatter} This reads what staff Claudes have saved and searches nothing; to look again, search the job boards yourself and save with save_company_job_adverts.`,
 		inputSchema: objectSchema({ clientId: clientIdField }, ['clientId']),
-		run: async (caller, input) => readKeptAdverts(caller, readText(input, 'clientId'))
+		run: async (caller, input) => readAdvertsKeptForClient(caller, readText(input, 'clientId'))
 	},
 	{
 		name: 'save_company_job_adverts',
@@ -53,7 +53,7 @@ export const jobAdvertActions: McpAction[] = [
 	}
 ];
 
-async function readKeptAdverts(caller: McpCaller, clientId: string): Promise<string> {
+async function readAdvertsKeptForClient(caller: McpCaller, clientId: string): Promise<string> {
 	const idRefusal = validateRecordId('clientId', clientId);
 	if (idRefusal !== null) return idRefusal;
 	const client = await getClient(caller.supabase, clientId);

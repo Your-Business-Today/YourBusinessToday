@@ -17,7 +17,7 @@ vi.mock('../projectAccess', () => ({
 	reachableProject: async (_caller: unknown, projectId: string) => (projectId === harbourId ? harbour : null)
 }));
 vi.mock('$lib/server/projectVideos/findProjectVideos', () => ({
-	readKeptVideos: async () => [signingIn],
+	readVideosKeptOnProject: async () => [signingIn],
 	findKeptVideo: async (_supabase: unknown, _projectId: string, id: string) => (id === videoId ? signingIn : null)
 }));
 vi.mock('$lib/server/projectVideos/grantVideoUpload', () => ({

@@ -16,7 +16,7 @@ const world = { kept: [] as unknown[], granted: [] as unknown[], changed: [] as 
 vi.mock('../projectAccess', () => ({ noReachableProject: 'No project you are on has that id.', reachableProject: async (_caller: unknown, id: string) => (id === harbourId ? { id, name: 'Harbour' } : null) }));
 vi.mock('../organisationAccess', () => ({ noSuchOrganisation: 'No organisation of yours has that id.', reachableOrganisation: async (_caller: unknown, id: string) => (id === acmeId ? { id, name: 'Acme' } : null) }));
 vi.mock('$lib/server/projectDocuments/findProjectDocuments', () => ({
-	readKeptDocuments: async (_supabase: unknown, owner: { kind: string }) => (owner.kind === 'project' ? [spec, guide] : []),
+	readDocumentsKeptFor: async (_supabase: unknown, owner: { kind: string }) => (owner.kind === 'project' ? [spec, guide] : []),
 	findKeptDocument: async (_supabase: unknown, _owner: unknown, id: string) => [spec, guide].find((document) => document.id === id) ?? null
 }));
 vi.mock('$lib/server/projectDocuments/findDocumentVersions', () => ({
