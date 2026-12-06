@@ -32,8 +32,8 @@ const trailAt = (access: FrameAccess, path: string) => viewAt(access, path).trai
 
 describe('frameViewFor', () => {
 	it('gives a member of staff the sales registers only where the picked organisation has Sales switched on', () => {
-		expect(salesViewAt(staff, '/').links.map(({ label }) => label)).toEqual(['Projects', ...salesJourneyLabels]);
-		expect(labelsFor(staff)).toEqual(['Projects']);
+		expect(salesViewAt(staff, '/').links.map(({ label }) => label)).toEqual(['Projects', 'Waiting on you', ...salesJourneyLabels]);
+		expect(labelsFor(staff)).toEqual(['Projects', 'Waiting on you']);
 	});
 
 	it('puts what sits above an organisation in the top-right menu, with Admin for an administrator only', () => {
@@ -43,7 +43,7 @@ describe('frameViewFor', () => {
 	});
 
 	it('gives someone who is neither staff nor a client contact their projects, and their organisations in the menu', () => {
-		expect(labelsFor(member)).toEqual(['Projects']);
+		expect(labelsFor(member)).toEqual(['Projects', 'Waiting on you']);
 		expect(menuLabelsFor(member)).toEqual(['Account']);
 		expect(menuLabelsFor({ ...member, hasOrganisations: true })).toEqual(['Organisations', 'Account']);
 	});
@@ -65,6 +65,7 @@ describe('frameViewFor', () => {
 
 	it('heads the notifications page, and falls back to the company name', () => {
 		expect(trailAt(staff, '/notifications')).toMatchObject({ heading: 'Notifications' });
+		expect(viewAt(member, '/waiting-on-you?organisationId=harbour')).toMatchObject({ currentHref: '/waiting-on-you', trail: { heading: 'Waiting on you' } });
 		expect(viewAt(staff, '/notifications').currentHref).toBe('/notifications');
 		expect(trailAt(member, '/clients')).toMatchObject({ heading: 'Your Business Today' });
 	});
@@ -85,7 +86,7 @@ describe('frameViewFor', () => {
 		const picks = { ...noPicks, organisationLinks, moduleLinks, homePath: '/projects' };
 		const view = frameViewFor(staff, siteUrl('/projects/harbour-site/tasks/one'), picks);
 		const labels = view.links.map(({ label }) => label);
-		expect(labels).toEqual(['Overview', 'Projects', 'Accounts', ...salesJourneyLabels]);
+		expect(labels).toEqual(['Overview', 'Projects', 'Accounts', 'Waiting on you', ...salesJourneyLabels]);
 		expect(labels.filter((label) => label === 'Projects')).toHaveLength(1);
 		expect(view.currentHref).toBe('/projects');
 		expect(view.homePath).toBe('/projects');
