@@ -31,6 +31,7 @@
 	<FlashMessage message={form?.message} />
 	<OrganisationOverviewTabs
 		{organisation}
+		connectorAddress={data.connectorAddress}
 		members={data.members}
 		accountClosures={data.accountClosures ?? []}
 		modules={data.modules}

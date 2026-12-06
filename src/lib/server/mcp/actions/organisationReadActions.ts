@@ -9,6 +9,7 @@ import { moduleListSentence } from '$lib/data/organisationModules';
 import { usableModules } from '$lib/data/organisationModuleAccess';
 import { canReachOrganisation, noSuchOrganisation, reachableOrganisation } from '../organisationAccess';
 import { objectSchema, readText } from '../actionTypes';
+import { companyConnectorLine } from './companyConnectorLine';
 import { organisationIdField } from './organisationDetailsFields';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -35,7 +36,8 @@ export const organisationReadActions: McpAction[] = [
 		isWrite: false,
 		summary:
 			'one organisation in full: the details we hold about it (company, invoicing, contract and data protection), ' +
-			'which modules are switched on, its directors when Boardroom is on, its people and their standing, and its projects',
+			'which modules are switched on, its directors when Boardroom is on, its people and their standing, its projects, ' +
+			'and the connector address fixed to it',
 		inputSchema: objectSchema({ organisationId: organisationIdField }, ['organisationId']),
 		run: async (caller, input) => {
 			const organisation = await reachableOrganisation(caller, readText(input, 'organisationId'));
@@ -56,5 +58,5 @@ async function describeInFull(caller: McpCaller, organisation: Organisation): Pr
 	const modulesLine = `Modules switched on: ${moduleListSentence(modules)}`;
 	const directorsLines = modules.includes('boardroom') ? [`Directors: ${directorListSentence(directors)}`] : [];
 	const description = describeOrganisationInFull(organisation, members, projects);
-	return [description, '', modulesLine, ...directorsLines].join('\n');
+	return [description, '', modulesLine, ...directorsLines, companyConnectorLine(organisation)].join('\n');
 }

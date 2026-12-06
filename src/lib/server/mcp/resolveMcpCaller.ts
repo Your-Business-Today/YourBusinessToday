@@ -5,8 +5,10 @@ import { resolveAccountStanding, type AccountStanding } from './resolveAccountSt
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { oauthTokenKinds } from '$lib/server/oauth/oauthTokens';
+import type { NamedCompany } from '$lib/server/owed/companyScope';
 
-export type McpCaller = AccountStanding & { supabase: SupabaseClient };
+/** The account calling, and the company its connector address is fixed to when it came in by one. */
+export type McpCaller = AccountStanding & { supabase: SupabaseClient; fixedCompany?: NamedCompany };
 
 const accessTokenPrefix = 'ybt_at_';
 

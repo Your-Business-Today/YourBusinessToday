@@ -3,6 +3,7 @@ import { chatDoctrine } from './chatDoctrine';
 import { clientContactsOf } from './clientContactAccess';
 import { countOf } from '$lib/data/countOf';
 import { domainRunLine } from './domainRunLine';
+import { fixedCompanyLine } from './companyConnection';
 import { getOrganisations } from '$lib/server/organisations/getOrganisations';
 import { organisationNameLookup } from '$lib/data/organisationNames';
 import { raisingDoctrine } from './raisingDoctrine';
@@ -19,6 +20,7 @@ export async function describeContext(caller: McpCaller): Promise<string> {
 	const nameOf = await organisationNamesFor(caller, memberships);
 	return [
 		`Signed in as ${caller.email}.`,
+		fixedCompanyLine(caller),
 		projectsLine(caller),
 		organisationsLine(memberships, nameOf),
 		workflowMapRunLine(memberships, nameOf),
