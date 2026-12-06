@@ -1,14 +1,21 @@
+import { projectStandings } from './projectStanding';
 import type { TeamWorkItem } from './organisationTeamWork';
 
 /** What the assignee filter asks for to see the jobs nobody has taken. */
 export const nobodyAssigned = 'nobody';
 
-/** What narrows the Tasks page's list: whose move the job is, its product and where it stands. Null lets every job through. */
-export type TeamWorkFilter = { assignedTo: string | null; productId: string | null; status: string | null };
+/**
+ * What narrows the Tasks page's list: whose move the job is, its product, where it stands, and whether its product is active,
+ * on hold or closed. Null lets every job through.
+ */
+export type TeamWorkFilter = { assignedTo: string | null; productId: string | null; status: string | null; standing: string | null };
 
 export type TeamWorkFilterField = keyof TeamWorkFilter;
 
-export const everyJob: TeamWorkFilter = { assignedTo: null, productId: null, status: null };
+export const everyJob: TeamWorkFilter = { assignedTo: null, productId: null, status: null, standing: null };
+
+/** What the Tasks page and read_team_work show until asked otherwise: the jobs on active products alone. */
+export const activeJobs: TeamWorkFilter = { ...everyJob, standing: projectStandings.active };
 
 /** The jobs the filter lets through, in the order given. */
 export function jobsShownBy(items: TeamWorkItem[], filter: TeamWorkFilter): TeamWorkItem[] {
@@ -19,7 +26,8 @@ function isShownBy(item: TeamWorkItem, filter: TeamWorkFilter): boolean {
 	const isWithAskedPerson = isMoveAsAsked(item, filter.assignedTo);
 	const isOnAskedProduct = isAsked(item.productId, filter.productId);
 	const isAtAskedStatus = isAsked(item.status, filter.status);
-	return isWithAskedPerson && isOnAskedProduct && isAtAskedStatus;
+	const isOnProductStandingAsAsked = isAsked(item.productStanding, filter.standing);
+	return isWithAskedPerson && isOnAskedProduct && isAtAskedStatus && isOnProductStandingAsAsked;
 }
 
 function isAsked(value: string | null, asked: string | null): boolean {

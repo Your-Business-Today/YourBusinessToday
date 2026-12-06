@@ -1,6 +1,6 @@
 import { canReachProject, noReachableProject } from '../projectAccess';
 import { companyScopeFields } from './companyScopeField';
-import { readCompanyScope } from '../companyScopeAccess';
+import { includeOnHoldFieldName, readCompanyScope } from '../companyScopeAccess';
 import { readOptionalText, textField } from '../actionTypes';
 import type { AgendaFocus } from '$lib/server/agent/agendaOrder';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -12,11 +12,15 @@ export const turnFocusFields = {
 	...companyScopeFields
 };
 
-/** The focus as sent, or a refusal when the project or the company is not one the caller can reach. */
+/**
+ * The focus as sent, or a refusal when the project or the company is not one the caller can reach. A project
+ * named is talked about whether or not it is on hold or closed.
+ */
 export async function readTurnFocus(caller: McpCaller, input: Record<string, unknown>): Promise<AgendaFocus | string> {
 	const projectId = readOptionalText(input, 'projectId');
 	if (projectId !== null && !canReachProject(caller, projectId)) return noReachableProject;
-	const companyScope = await readCompanyScope(caller, input);
+	const scopeAsked = projectId === null ? input : { ...input, [includeOnHoldFieldName]: true };
+	const companyScope = await readCompanyScope(caller, scopeAsked);
 	if (typeof companyScope === 'string') return companyScope;
 	const isBugsOnly = input.bugsOnly === true || input.bugsOnly === 'true';
 	return { projectId, isBugsOnly, companyScope };

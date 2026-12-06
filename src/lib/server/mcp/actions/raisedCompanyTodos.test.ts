@@ -10,6 +10,7 @@ import { waitingActions } from './waitingActions';
 
 const { fixture, raised } = vi.hoisted(() => ({ fixture: () => import('./companyScope.fixture'), raised: [] as Record<string, unknown>[] }));
 const tableOfRaisedTodos = { from: () => ({ insert: async (rows: Record<string, unknown>[]) => ({ error: null, count: raised.push(...rows) }) }) };
+vi.mock('$lib/server/projects/getSetAsideProjectIds', () => ({ getSetAsideProjectIds: async () => [] }));
 vi.mock('$lib/server/payments/supabaseServiceClient', () => ({ supabaseServiceClient: () => tableOfRaisedTodos }));
 vi.mock('$lib/server/todos/companyTodoHolder', () => ({ companyHeldBy: async (_: string, organisationId: string) => organisationId }));
 vi.mock('$lib/server/todos/getTodos', () => ({ getTodosOwnedBy: async () => raised.map(asRead) }));

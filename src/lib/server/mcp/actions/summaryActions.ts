@@ -7,6 +7,7 @@ import { readCompanyScope } from '../companyScopeAccess';
 import { readYbtSummary } from './ybtSummary';
 import { companiesOfTodos, splitByCompany } from '$lib/server/owed/companyGroups';
 import { titleNameField } from './waitingActions';
+import { setAsideNote } from './setAsideNote';
 import type { McpAction } from '../actionTypes';
 
 export const summaryActions: McpAction[] = [
@@ -42,7 +43,7 @@ export const summaryActions: McpAction[] = [
 			const request = { titleName: readOptionalText(input, 'name'), scope, isOnlyAskedByViewer: isNarrowedToOwnAsks(input) };
 			const whole = await readYbtSummary(caller, request);
 			const groups = await splitByCompany(caller.supabase, scope, companiesOfTodos(whole.todos));
-			return describeYbtSummary(whole, groups, scope, caller.accountId);
+			return describeYbtSummary(whole, groups, scope, caller.accountId) + setAsideNote(scope);
 		}
 	}
 ];

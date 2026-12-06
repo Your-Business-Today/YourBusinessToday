@@ -5,7 +5,7 @@ import { taskItemsOf } from '$lib/data/teamWorkItems';
 import { departments } from '$lib/data/department';
 import { taskStatuses } from '$lib/data/taskStatus';
 
-const harbour = { id: 'harbour', name: 'Harbour site' };
+const harbour = { id: 'harbour', name: 'Harbour site', status: 'building' as const };
 
 function taskOf(id: string, department: (typeof departments)[keyof typeof departments], dueDate: string | null) {
 	return { id, projectId: harbour.id, department, title: id, status: taskStatuses.backlog, dueDate };

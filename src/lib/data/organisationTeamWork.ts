@@ -1,12 +1,13 @@
 import { internalDepartments } from './boardSide';
 import { teamWorkAreaLabels, teamWorkAreaOrder, type TeamWorkArea } from './teamWorkArea';
 import type { Department } from './department';
+import type { ProjectStanding } from './projectStanding';
 import type { TaskStatus } from './taskStatus';
 
 /**
  * One item on the organisation's Tasks page: a team job, a question waiting on someone on build work, or input asked on a
- * document. It says what it is, where it sits, on which product, who has it, whose move it is, when it is due and where it opens.
- * Input asked on a document has no status, and its owner is the person asked.
+ * document. It says what it is, where it sits, on which product and how that product stands, who has it, whose move it is, when
+ * it is due and where it opens. Input asked on a document has no status, and its owner is the person asked.
  */
 export type TeamWorkItem = {
 	id: string;
@@ -16,6 +17,7 @@ export type TeamWorkItem = {
 	dueDate: string | null;
 	productId: string;
 	productName: string;
+	productStanding: ProjectStanding;
 	assigneeIds: string[];
 	nextActionIds: string[];
 	href: string;

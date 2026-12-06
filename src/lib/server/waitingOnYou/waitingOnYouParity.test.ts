@@ -6,13 +6,13 @@ import { nothingWaiting } from '$lib/server/mcp/actions/describeWaitingQuestions
 import { waitingActions } from '$lib/server/mcp/actions/waitingActions';
 import { waitingSectionKinds } from '$lib/server/mcp/actions/waitingSections';
 import type { WaitingOnYouPage, WaitingPanel } from '$lib/data/waitingOnYou';
-
 const { fixture } = vi.hoisted(() => ({ fixture: () => import('./waitingOnYou.fixture') }));
 vi.mock('$lib/server/mcp/resolveAccountStanding', async () => (await fixture()).standingModule);
 vi.mock('$lib/server/payments/supabaseServiceClient', async () => (await fixture()).serviceModule);
 vi.mock('$lib/server/organisations/leadOrganisations', async () => (await fixture()).pickableModule);
 vi.mock('$lib/server/conversations/getQuestionsWaitingOn', async () => (await fixture()).questionsModule);
 vi.mock('$lib/server/projects/getAssignedTasks', async () => (await fixture()).assignedModule);
+vi.mock('$lib/server/projects/getSetAsideProjectIds', () => ({ getSetAsideProjectIds: async () => [] }));
 vi.mock('$lib/server/projects/getTasksToFollowUp', async () => (await fixture()).followUpsModule);
 vi.mock('$lib/server/projects/getTasksNamingPerson', async () => (await fixture()).namingModule);
 vi.mock('$lib/server/todos/getTodos', async () => (await fixture()).todosModule);

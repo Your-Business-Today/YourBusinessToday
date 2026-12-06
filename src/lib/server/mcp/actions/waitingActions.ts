@@ -3,6 +3,7 @@ import { describeWaitingOnMe } from './describeWaitingOnMe';
 import { readCompanyScope } from '../companyScopeAccess';
 import { readWaitingOnMeAnswer } from './waitingOnMeAnswer';
 import { objectSchema, readOptionalText, textField } from '../actionTypes';
+import { setAsideNote } from './setAsideNote';
 import type { McpAction } from '../actionTypes';
 
 export const titleNameField = textField(
@@ -37,7 +38,7 @@ export const waitingActions: McpAction[] = [
 			const scope = await readCompanyScope(caller, input);
 			if (typeof scope === 'string') return scope;
 			const answer = await readWaitingOnMeAnswer(caller, readOptionalText(input, 'name'), scope);
-			return describeWaitingOnMe(answer, scope, caller.accountId);
+			return describeWaitingOnMe(answer, scope, caller.accountId) + setAsideNote(scope);
 		}
 	}
 ];
