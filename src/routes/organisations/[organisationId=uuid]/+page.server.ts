@@ -16,13 +16,14 @@ import { readAccountClosuresOf } from '$lib/server/accountClosure/readAccountClo
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { requireOrganisationAccess } from '$lib/server/auth/requireOrganisationAccess';
 import { usableModules } from '$lib/data/organisationModuleAccess';
+import { companyConnectorAddressFor } from '$lib/server/oauth/connectorAddress';
 import type { Actions, PageServerLoad } from './$types';
 
 const longestExportSeconds = 300;
 
 export const config = { maxDuration: longestExportSeconds };
 
-export const load: PageServerLoad = async ({ locals, params }) => {
+export const load: PageServerLoad = async ({ locals, params, url }) => {
 	const { organisation, canManage, isStaff, visitor } = await requireOrganisationAccess(locals, params.organisationId);
 	const [members, switchedOn, directors, billing, exports, serviceEnding, accountClosures] = await Promise.all([
 		getMembersOfOrganisation(locals.supabase, organisation.id),
@@ -36,6 +37,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	const modules = usableModules(visitor, { organisation, switchedOn });
 	return {
 		organisation,
+		connectorAddress: companyConnectorAddressFor(url, organisation.id),
 		members,
 		modules,
 		directors: modules.includes('boardroom') ? sittingDirectors(directors) : [],

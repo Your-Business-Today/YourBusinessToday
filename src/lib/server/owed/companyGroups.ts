@@ -2,6 +2,7 @@ import { getOrganisationsOfProjects } from '$lib/server/organisations/getOrganis
 import type { CompanyScope, ScopedOrganisation } from './companyScope';
 import type { NamedOrganisation } from '$lib/data/organisationNames';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Todo } from '$lib/server/todos/todoRecord';
 
 export const underNoCompany = 'Projects under no company';
 
@@ -21,6 +22,14 @@ export async function splitByCompany(
 	const organisationByProject = await getOrganisationsOfProjects(supabase, scope.projectIds);
 	const groups = groupsOf(scope.projectIds, organisationByProject);
 	return withOrganisations(groups, otherOrganisations).sort(byName);
+}
+
+/** The companies the to-dos on no project carry, for a list to give each its heading. */
+export function companiesOfTodos(todos: Todo[]): NamedOrganisation[] {
+	return todos.flatMap(({ organisationId, organisationName }) => {
+		if (organisationId === null) return [];
+		return [{ id: organisationId, name: organisationName ?? '' }];
+	});
 }
 
 function groupsOf(projectIds: string[], organisationByProject: Map<string, NamedOrganisation | null>): CompanyScope[] {

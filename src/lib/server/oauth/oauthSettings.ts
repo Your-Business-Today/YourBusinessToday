@@ -26,11 +26,17 @@ export function authorizationServerMetadata(origin: string): Record<string, unkn
 	};
 }
 
-export function protectedResourceMetadata(origin: string): Record<string, unknown> {
+/** The metadata a client reads to sign in to a connector address: the plain one, or one fixed to a company. */
+export function protectedResourceMetadata(origin: string, resourcePath = protectedResourcePath): Record<string, unknown> {
 	return {
-		resource: `${origin}${protectedResourcePath}`,
+		resource: `${origin}${resourcePath}`,
 		authorization_servers: [origin],
 		scopes_supported: [supportedScope],
 		bearer_methods_supported: ['header']
 	};
+}
+
+/** Where a client finds the metadata of a connector address, as RFC 9728 places it and the 401 points to it. */
+export function protectedResourceMetadataAddress(origin: string, resourcePath: string): string {
+	return `${origin}/.well-known/oauth-protected-resource${resourcePath}`;
 }

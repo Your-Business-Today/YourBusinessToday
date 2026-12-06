@@ -1,5 +1,5 @@
 import { objectSchema, textField } from '../actionTypes';
-import { todoFields, todoPlaceFields } from '$lib/server/todos/todoConnectorFields';
+import { todoCompanyFields, todoFields, todoPlaceFields } from '$lib/server/todos/todoConnectorFields';
 import { dayToDayDataRule } from '../ownerDoctrine';
 import { createTaskFields } from './createTaskFields';
 import { filedEmailDirections } from '$lib/data/filedEmailRules';
@@ -48,7 +48,7 @@ export const emailPathwayActions: McpAction[] = [
 		isWrite: true,
 		summary: 'put a to-do on someone’s own list from an email in a Gmail inbox, its notes naming the email, with the email kept as its source',
 		guidance: todoGuidance,
-		inputSchema: objectSchema({ ...todoFields, ...todoPlaceFields, ...emailFields }, ['title', ...requiredEmailFields]),
+		inputSchema: objectSchema({ ...todoFields, ...todoPlaceFields, ...todoCompanyFields, ...emailFields }, ['title', ...requiredEmailFields]),
 		run: async (caller, input) => addTodoFromEmail(caller, input)
 	}
 ];

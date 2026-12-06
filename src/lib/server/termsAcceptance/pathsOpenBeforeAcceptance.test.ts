@@ -12,7 +12,8 @@ describe('isOpenBeforeAcceptingTerms', () => {
 			'/account/sign-in',
 			'/account/set-password',
 			'/auth/confirm',
-			'/api/mcp'
+			'/api/mcp',
+			'/api/mcp/organisations/6f1c2d3e-0000-4000-8000-000000000001'
 		]) {
 			expect(isOpenBeforeAcceptingTerms(path)).toBe(true);
 		}

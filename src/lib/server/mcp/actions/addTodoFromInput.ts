@@ -1,6 +1,7 @@
 import { addTodo } from '$lib/server/todos/saveTodo';
 import { validateTodoChanges } from '$lib/data/validateTodo';
 import { chooseTodoPlace } from './todoPlace';
+import { chooseTodoCompany } from '$lib/server/todos/todoCompany';
 import type { McpCaller } from '../resolveMcpCaller';
 import type { Todo } from '$lib/server/todos/todoRecord';
 
@@ -11,5 +12,7 @@ export async function addTodoFromInput(caller: McpCaller, input: Record<string, 
 	if (changes.title === undefined) return 'A to-do needs a title.';
 	const place = await chooseTodoPlace(caller, input);
 	if (typeof place === 'string') return place;
-	return addTodo(caller.supabase, place, { ...changes, title: changes.title }, caller.accountId);
+	const company = await chooseTodoCompany(caller.supabase, place, input);
+	if (typeof company === 'string') return company;
+	return addTodo(caller.supabase, { ...place, ...company }, { ...changes, title: changes.title }, caller.accountId);
 }

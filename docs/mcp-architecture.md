@@ -137,6 +137,10 @@ the help list all read it.
 
 ```
 src/routes/api/mcp/+server.ts               POST — the whole protocol surface
+src/routes/api/mcp/organisations/[organisationId=uuid]/+server.ts
+                                            the same surface, fixed to one company
+src/lib/server/mcp/connectorDoor.ts         what every connector address does with a POST
+src/lib/server/mcp/connectorDoors.ts        the plain address and the company address
 src/lib/server/mcp/readMcpRequest.ts        parse one JSON-RPC message
 src/lib/server/mcp/mcpMethods.ts            initialize | ping | tools/list | tools/call | resources/list | resources/read
 src/lib/server/mcp/mcpResources.ts          the pages a host draws, fetched by address
@@ -194,6 +198,20 @@ themselves, for MCP clients that take a bearer header and nothing else. It resol
 the contact's account and from there to their memberships, so it reaches exactly what
 signing in would, and a restricted account's token stops working the day the account is
 restricted.
+
+**A connector address fixed to one company** — `/api/mcp/organisations/<organisation id>`,
+for a person who keeps one Claude Project per company. It answers exactly as `/api/mcp`
+does, through the same handler, with the same account tokens: a token names an account and
+no resource, so nothing in authorize or token changes, and the company comes from the
+address, never the token. It publishes its own metadata at
+`/.well-known/oauth-protected-resource/api/mcp/organisations/<organisation id>`, whose
+`resource` is that address, and its 401 points there. A caller who reaches the company
+(`reachableOrganisation`) is carried as `fixedCompany`, so `readCompanyScope` narrows what is
+waiting on them, the summary, the turn and the count of open work to it with nothing passed,
+and refuses another `organisationId` by name; one who does not, or an unknown id, has every
+tool call refused alike. Writes, a to-do's company among them, are left as they are.
+`get_current_context` names the company, the organisation's Details tab shows the address to
+copy and `read_organisation` gives it, both from `companyConnectorAddressOf`.
 
 Tables: `client_api_tokens` (0036), `oauth_clients`, `oauth_authorization_codes`,
 `oauth_tokens` (0038).
