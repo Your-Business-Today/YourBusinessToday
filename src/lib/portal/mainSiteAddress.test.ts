@@ -54,6 +54,8 @@ describe('portalPageInsteadOf', () => {
 	it('sends a signed-in page at the main site to the same path and query on the portal', () => {
 		const projects = new URL('https://www.yourbusiness.today/projects?tab=live');
 		expect(portalPageInsteadOf(projects)).toBe('https://portal.yourbusiness.today/projects?tab=live');
+		const waiting = new URL('https://yourbusiness.today/waiting-on-you?organisationId=o1');
+		expect(portalPageInsteadOf(waiting)).toBe('https://portal.yourbusiness.today/waiting-on-you?organisationId=o1');
 		const signIn = new URL('https://yourbusiness.today/account/sign-in?next=%2Fportal');
 		expect(portalPageInsteadOf(signIn)).toBe('https://portal.yourbusiness.today/account/sign-in?next=%2Fportal');
 	});

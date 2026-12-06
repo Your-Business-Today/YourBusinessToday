@@ -1,42 +1,26 @@
-import { askSections } from './describeAskSections';
 import { atCompany, companyHeading, companySpanLine, noCompanyTodoSection } from './companyHeadings';
-import { companyParts, isAcrossCompanies, todosOnNoCompany } from '$lib/server/owed/companyParts';
-import { countWaitingOnMe, waitingOnMeWithin, type WaitingOnMe } from './waitingOnMe';
-import { describeInputWaiting } from './describeInputWaiting';
-import { describeOwedTasks } from './describeOwedTasks';
-import { describeTasklessGoals } from './describeTasklessGoals';
-import { describeTodos, todoLine } from './describeTodos';
-import { nothingWaiting } from './describeWaitingQuestions';
+import { describeWaitingSections } from './describeWaitingSection';
+import { todoLine } from './describeTodos';
 import type { CompanyScope } from '$lib/server/owed/companyScope';
+import type { WaitingOnMeAnswer } from './waitingOnMeAnswer';
 
 const everythingHeading = 'Everything that needs you, across every project you are on.';
 
 /** The whole list, as one answer when it is one company's work, else company by company. */
-export function describeWaitingOnMe(whole: WaitingOnMe, groups: CompanyScope[], scope: CompanyScope, viewerId: string): string {
-	const parts = companyParts(whole, groups, waitingOnMeWithin, countWaitingOnMe);
-	if (!isAcrossCompanies(parts)) return [headingFor(scope), '', ...waitingSections(whole, viewerId)].join('\n');
-	const companies = parts.flatMap(({ organisation, share }) => [companyHeading(organisation), ...waitingSections(share, viewerId), '']);
-	const unplaced = noCompanyTodoSection(todosOnNoCompany(whole.todos, groups), todoLine);
-	return [everythingHeading, companySpanLine(parts.length), '', ...companies, ...unplaced].join('\n');
+export function describeWaitingOnMe(answer: WaitingOnMeAnswer, scope: CompanyScope, viewerId: string): string {
+	if (!answer.isAcrossCompanies) return [waitingOnMeHeadingFor(scope), '', ...describeWaitingSections(answer.sections, viewerId)].join('\n');
+	const { companies, todosOnNoCompany } = answer;
+	const companyLines = companies.flatMap(({ organisation, sections }) => [
+		companyHeading(organisation),
+		...describeWaitingSections(sections, viewerId),
+		''
+	]);
+	const unplaced = noCompanyTodoSection(todosOnNoCompany, todoLine);
+	return [everythingHeading, companySpanLine(companies.length), '', ...companyLines, ...unplaced].join('\n');
 }
 
-function headingFor(scope: CompanyScope): string {
+/** What the list says it holds: everything across every project, or one company's. */
+export function waitingOnMeHeadingFor(scope: CompanyScope): string {
 	if (scope.organisation === null) return everythingHeading;
 	return `Everything that needs you${atCompany(scope)}, across every project of it you are on.`;
-}
-
-function waitingSections(share: WaitingOnMe, viewerId: string): string[] {
-	const { waiting } = share;
-	const { questions: asks } = waiting;
-	const isNothingAsked = asks.length === 0;
-	const questions = isNothingAsked ? [nothingWaiting, ''] : askSections(waiting, viewerId);
-	return [
-		...describeTasklessGoals(share.goals),
-		...questions,
-		...describeInputWaiting(share.documentInput),
-		'## Your to-dos',
-		...describeTodos(share.todos),
-		'',
-		...describeOwedTasks(share.owed)
-	];
 }

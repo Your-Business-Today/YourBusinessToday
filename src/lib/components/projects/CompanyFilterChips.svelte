@@ -1,19 +1,29 @@
 <script lang="ts">
 	import { filterChipClasses } from './filterChipClasses';
-	import { hasCompaniesToChoose, projectsHrefFor, type CompanyFilter } from '$lib/data/companyFilter';
+	import { companyHrefOn, hasCompaniesToChoose, projectsPath, type CompanyFilter } from '$lib/data/companyFilter';
 
-	let { filter }: { filter: CompanyFilter } = $props();
+	let {
+		filter,
+		path = projectsPath,
+		everyCompanyLabel = null
+	}: { filter: CompanyFilter; path?: string; everyCompanyLabel?: string | null } = $props();
 
 	const isChoosable = $derived(hasCompaniesToChoose(filter));
+	const isEveryCompanyChosen = $derived(filter.chosenId === null);
 </script>
 
 {#if isChoosable}
 	<div role="group" aria-label="Filter by company" class="flex flex-wrap items-center gap-2">
 		<span class="text-xs text-ink-subtle">Company</span>
+		{#if everyCompanyLabel !== null}
+			<a href={path} aria-current={isEveryCompanyChosen ? 'page' : undefined} class={filterChipClasses(isEveryCompanyChosen)}>
+				{everyCompanyLabel}
+			</a>
+		{/if}
 		{#each filter.companies as company (company.id)}
 			{@const isChosen = company.id === filter.chosenId}
 			<a
-				href={projectsHrefFor(company)}
+				href={companyHrefOn(path, company)}
 				aria-current={isChosen ? 'page' : undefined}
 				class={filterChipClasses(isChosen)}
 			>

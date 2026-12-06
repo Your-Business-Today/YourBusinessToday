@@ -7,7 +7,7 @@ export type CompanyChoice = { id: string; name: string };
 /** The companies a person can choose between, and the one the list shows, or null for every company. */
 export type CompanyFilter = { companies: CompanyChoice[]; chosenId: string | null };
 
-const projectsPath = '/projects';
+export const projectsPath = '/projects';
 
 export function companyFilterOf(companies: CompanyChoice[], chosen: { id: string | null } | null): CompanyFilter {
 	const choices = companies.map(({ id, name }) => ({ id, name }));
@@ -20,8 +20,13 @@ export function hasCompaniesToChoose(filter: CompanyFilter): boolean {
 	return companies.length > 1;
 }
 
-/** The address of the projects page narrowed to one company, which keeps the choice in a bookmark. */
-export function projectsHrefFor(company: CompanyChoice): string {
+/** The address of a page narrowed to one company, which keeps the choice in a bookmark. */
+export function companyHrefOn(path: string, company: CompanyChoice): string {
 	const query = new URLSearchParams({ [companyFieldName]: company.id });
-	return `${projectsPath}?${query}`;
+	return `${path}?${query}`;
+}
+
+/** The address of the projects page narrowed to one company. */
+export function projectsHrefFor(company: CompanyChoice): string {
+	return companyHrefOn(projectsPath, company);
 }

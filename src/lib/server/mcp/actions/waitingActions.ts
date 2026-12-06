@@ -1,9 +1,7 @@
 import { companyScopeFields } from './companyScopeField';
 import { describeWaitingOnMe } from './describeWaitingOnMe';
-import { organisationsAsking } from './describeInputWaiting';
 import { readCompanyScope } from '../companyScopeAccess';
-import { readWaitingOnMe } from './waitingOnMe';
-import { companiesOfTodos, splitByCompany } from '$lib/server/owed/companyGroups';
+import { readWaitingOnMeAnswer } from './waitingOnMeAnswer';
 import { objectSchema, readOptionalText, textField } from '../actionTypes';
 import { setAsideNote } from './setAsideNote';
 import type { McpAction } from '../actionTypes';
@@ -39,10 +37,8 @@ export const waitingActions: McpAction[] = [
 		run: async (caller, input) => {
 			const scope = await readCompanyScope(caller, input);
 			if (typeof scope === 'string') return scope;
-			const whole = await readWaitingOnMe(caller, readOptionalText(input, 'name'), scope);
-			const otherCompanies = [...organisationsAsking(whole.documentInput), ...companiesOfTodos(whole.todos)];
-			const groups = await splitByCompany(caller.supabase, scope, otherCompanies);
-			return describeWaitingOnMe(whole, groups, scope, caller.accountId) + setAsideNote(scope);
+			const answer = await readWaitingOnMeAnswer(caller, readOptionalText(input, 'name'), scope);
+			return describeWaitingOnMe(answer, scope, caller.accountId) + setAsideNote(scope);
 		}
 	}
 ];

@@ -16,6 +16,7 @@ import {
 	portalWorkflowMapPath
 } from '$lib/portal/portalPaths';
 import { everySalesFrameLink, salesJourneyFrameLinks } from './salesJourneyLinks';
+import { waitingOnYouLabel, waitingOnYouPath } from '$lib/data/waitingOnYou';
 import type { FrameLink } from './frameGroups';
 import type { SalesJourneyCounts } from '$lib/data/salesJourney';
 
@@ -40,6 +41,10 @@ const portalPeopleLink: FrameLink = { href: portalPeoplePath, label: 'People', i
 
 const workProjectsLink: FrameLink = { ...projectsLink, icon: 'folderKanban', group: 'work' };
 
+const waitingOnYouLink: FrameLink = { href: waitingOnYouPath, label: waitingOnYouLabel, icon: 'listChecks', group: 'work' };
+
+const workLinks: FrameLink[] = [workProjectsLink, waitingOnYouLink];
+
 /**
  * The side bar's links beyond the picked organisation's own: work inside an organisation, and nothing above one.
  * The sales journey is listed only to staff, and only where the picked organisation has Sales switched on.
@@ -51,8 +56,8 @@ export function frameLinksFor(
 ): FrameLink[] {
 	if (access.isPortalAccount) return portalLinksFor(access.isPortalAdministrator);
 	const { isStaff } = siteAccessOf(access);
-	if (!isStaff || !isSalesSwitchedOn) return [workProjectsLink];
-	return [workProjectsLink, ...salesJourneyFrameLinks(salesJourneyCounts)];
+	if (!isStaff || !isSalesSwitchedOn) return workLinks;
+	return [...workLinks, ...salesJourneyFrameLinks(salesJourneyCounts)];
 }
 
 /** The sales pages that head their own page for staff wherever the side bar leaves them out; nobody else has any. */
