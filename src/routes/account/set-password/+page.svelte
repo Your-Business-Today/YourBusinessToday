@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { fieldClasses } from '$lib/components/site/formStyles';
-	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import { primaryButtonClasses } from '$lib/components/account/accountFormStyles';
 	import SmallCapsField from '$lib/components/site/SmallCapsField.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
@@ -39,7 +39,7 @@
 				class={fieldClasses}
 			/>
 		</SmallCapsField>
-		<FormErrorNote message={form?.message ?? null} />
+		<FormOutcomeNote message={form?.message} />
 		<button type="submit" class={primaryButtonClasses}>Save password</button>
 	</form>
 </div>

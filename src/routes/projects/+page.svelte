@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import CompanyFilterChips from '$lib/components/projects/CompanyFilterChips.svelte';
-	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import Modal from '$lib/components/site/Modal.svelte';
 	import NewProjectForm from '$lib/components/projects/NewProjectForm.svelte';
 	import PriorityModal from '$lib/components/site/PriorityModal.svelte';
@@ -48,7 +48,7 @@
 <ProjectsPageHeader onNewProject={() => (isNewProjectModalOpen = true)} />
 
 <div class={workspaceBodyClasses}>
-	<FlashMessage message={form?.message} />
+	<FormOutcomeNote message={form?.message} />
 	<CompanyFilterChips filter={data.companyFilter} />
 	<ProjectBoard
 		{listView}

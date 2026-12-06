@@ -1,6 +1,6 @@
 <script lang="ts">
 	import DangerConfirmModal from '$lib/components/site/DangerConfirmModal.svelte';
-	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import OrganisationOverviewTabs from '$lib/components/organisations/OrganisationOverviewTabs.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { headerDangerButtonClasses, workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
@@ -28,7 +28,7 @@
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
-	<FlashMessage message={form?.message} />
+	<FormOutcomeNote message={form?.message} />
 	<OrganisationOverviewTabs
 		{organisation}
 		connectorAddress={data.connectorAddress}

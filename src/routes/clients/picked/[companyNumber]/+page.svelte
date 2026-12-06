@@ -3,7 +3,7 @@
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import FirmActions from '$lib/components/pipeline/FirmActions.svelte';
 	import FirmCardView from '$lib/components/pipeline/FirmCardView.svelte';
-	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import PickedFirmDirectorsTable from '$lib/components/clients/PickedFirmDirectorsTable.svelte';
 	import { describeEmailFinding } from '$lib/data/pickedProspects/pickedProspect';
@@ -38,7 +38,7 @@
 			<a href={`/clients/${prospect.clientId}`} class="text-sm text-positive hover:underline">Open it on the register</a>
 		{/if}
 	</div>
-	<FormErrorNote message={form?.message ?? null} />
+	<FormOutcomeNote message={form?.message} />
 
 	{#if card !== null}
 		<DashboardPanel>

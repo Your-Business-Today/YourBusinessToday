@@ -2,7 +2,7 @@
 	import BatchResearchPrompt from '$lib/components/pipeline/BatchResearchPrompt.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
-	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
+	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import PickedFromNote from '$lib/components/pipeline/PickedFromNote.svelte';
 	import PickMoreProspectsForm from '$lib/components/clients/PickMoreProspectsForm.svelte';
@@ -52,7 +52,7 @@
 		<div class="w-full sm:w-96"><SalesSearchBox /></div>
 		<PickMoreProspectsForm />
 	</div>
-	<FormErrorNote message={form?.message ?? null} />
+	<FormOutcomeNote message={form?.message} />
 
 	<DashboardPanel>
 		{#if narrowing !== null}
