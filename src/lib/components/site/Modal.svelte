@@ -26,7 +26,7 @@
 <svelte:window onkeydown={closeOnEscape} />
 
 {#if isOpen}
-	<div transition:fade={backdropFade} class="fixed inset-0 z-50 flex items-center justify-center bg-night/70 p-4">
+	<div transition:fade={backdropFade} class="fixed inset-0 z-50 flex items-center justify-center bg-scrim/60 p-4">
 		<div
 			role="dialog"
 			aria-modal="true"
@@ -34,8 +34,8 @@
 			tabindex="-1"
 			use:focusTrap
 			in:fly={dialogRise}
-			class={`flex max-h-full w-full ${maxWidthClass} flex-col gap-8 rounded-lg border border-hairline-strong
-				bg-night p-5 shadow-2xl outline-none md:p-8`}
+			class={`flex max-h-full w-full ${maxWidthClass} flex-col gap-8 rounded-md border border-line-strong
+				bg-surface p-5 outline-none md:p-8`}
 		>
 			<ModalHeader {title} onClose={close} />
 			<div class="-mx-1 min-h-0 overflow-y-auto px-1">{@render children()}</div>

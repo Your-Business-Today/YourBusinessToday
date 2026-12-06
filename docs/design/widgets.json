@@ -3,18 +3,135 @@
   "brandSources": [
     "src/app.css",
     "src/lib/client/motion.ts",
-    "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)"
+    "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+    "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
   ],
   "brandCheckedAt": "",
   "widgets": {
-    "PortalFrame": { "design": ["Your-Business-Today/jewel-portal: jpms/Layout/"], "sheet": "docs/design/widgets/PortalFrame.md", "checkedAt": "2026-12-04", "checkedAgainst": "" },
-    "DashboardPanel": { "design": ["Your-Business-Today/jewel-portal: jpms/Styles/app.tailwind.css .panel"], "sheet": "docs/design/widgets/DashboardPanel.md", "checkedAt": "2026-11-10", "checkedAgainst": "d9cdd3b" },
-    "RecordsTable": { "design": ["Your-Business-Today/jewel-portal: jpms/Styles/app.tailwind.css .data-table"], "sheet": "docs/design/widgets/RecordsTable.md", "checkedAt": "2026-11-10", "checkedAgainst": "d9cdd3b" },
-    "FormField": { "design": ["Your-Business-Today/jewel-portal: jpms/Styles/app.tailwind.css .field"], "sheet": "docs/design/widgets/FormField.md", "checkedAt": "2026-11-10", "checkedAgainst": "d9cdd3b" },
-    "Button": { "design": ["Your-Business-Today/jewel-portal: jpms/Styles/app.tailwind.css .btn"], "sheet": "docs/design/widgets/Button.md", "checkedAt": "2026-11-10", "checkedAgainst": "d9cdd3b" },
-    "Modal": { "design": ["Your-Business-Today/jewel-portal: jpms/Styles/app.tailwind.css .modal-panel"], "sheet": "docs/design/widgets/Modal.md", "checkedAt": "2026-11-10", "checkedAgainst": "d9cdd3b" },
-    "TabStrip": { "design": ["Your-Business-Today/jewel-portal: jpms/Styles/app.tailwind.css .tab"], "sheet": "docs/design/widgets/TabStrip.md", "checkedAt": "2026-11-10", "checkedAgainst": "d9cdd3b" },
-    "Badge": { "design": ["Your-Business-Today/jewel-portal: docs/ui/widget-catalogue.md Pill"], "sheet": "docs/design/widgets/Badge.md", "checkedAt": "2026-11-10", "checkedAgainst": "d9cdd3b" },
-    "LineMap": { "design": ["/mnt/project-files/workflow-map/workflow-map-after.png", "/mnt/project-files/workflow-map/prototype/linemap.js"], "sheet": "docs/design/widgets/LineMap.md", "checkedAt": "2026-11-13", "checkedAgainst": "" }
+    "PortalFrame": {
+      "design": [
+        "Your-Business-Today/jewel-portal: jpms/Layout/"
+      ],
+      "sheet": "docs/design/widgets/PortalFrame.md",
+      "checkedAt": "2026-12-04",
+      "checkedAgainst": ""
+    },
+    "DashboardPanel": {
+      "design": [
+        "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+        "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
+      ],
+      "sheet": "docs/design/widgets/DashboardPanel.md",
+      "checkedAt": "2026-12-06",
+      "checkedAgainst": ""
+    },
+    "RecordsTable": {
+      "design": [
+        "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+        "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
+      ],
+      "sheet": "docs/design/widgets/RecordsTable.md",
+      "checkedAt": "2026-12-06",
+      "checkedAgainst": ""
+    },
+    "FormField": {
+      "design": [
+        "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+        "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
+      ],
+      "sheet": "docs/design/widgets/FormField.md",
+      "checkedAt": "2026-12-06",
+      "checkedAgainst": ""
+    },
+    "Button": {
+      "design": [
+        "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+        "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
+      ],
+      "sheet": "docs/design/widgets/Button.md",
+      "checkedAt": "2026-12-06",
+      "checkedAgainst": ""
+    },
+    "Modal": {
+      "design": [
+        "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+        "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
+      ],
+      "sheet": "docs/design/widgets/Modal.md",
+      "checkedAt": "2026-12-06",
+      "checkedAgainst": ""
+    },
+    "TabStrip": {
+      "design": [
+        "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+        "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
+      ],
+      "sheet": "docs/design/widgets/TabStrip.md",
+      "checkedAt": "2026-12-06",
+      "checkedAgainst": ""
+    },
+    "Badge": {
+      "design": [
+        "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+        "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
+      ],
+      "sheet": "docs/design/widgets/Badge.md",
+      "checkedAt": "2026-12-06",
+      "checkedAgainst": ""
+    },
+    "LineMap": {
+      "design": [
+        "/mnt/project-files/workflow-map/workflow-map-after.png",
+        "/mnt/project-files/workflow-map/prototype/linemap.js"
+      ],
+      "sheet": "docs/design/widgets/LineMap.md",
+      "checkedAt": "2026-11-13",
+      "checkedAgainst": ""
+    },
+    "StatTile": {
+      "design": [
+        "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+        "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
+      ],
+      "sheet": "docs/design/widgets/StatTile.md",
+      "checkedAt": "2026-12-06",
+      "checkedAgainst": ""
+    },
+    "Notice": {
+      "design": [
+        "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+        "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
+      ],
+      "sheet": "docs/design/widgets/Notice.md",
+      "checkedAt": "2026-12-06",
+      "checkedAgainst": ""
+    },
+    "Skeleton": {
+      "design": [
+        "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+        "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
+      ],
+      "sheet": "docs/design/widgets/Skeleton.md",
+      "checkedAt": "2026-12-06",
+      "checkedAgainst": ""
+    },
+    "EmptyState": {
+      "design": [
+        "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+        "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
+      ],
+      "sheet": "docs/design/widgets/EmptyState.md",
+      "checkedAt": "2026-12-06",
+      "checkedAgainst": ""
+    },
+    "Icons": {
+      "design": [
+        "https://claude.ai/artifact/QdA1syU67qfNvpUaRDVe2c (Head Office, chosen by James on 4 Dec 2026)",
+        "https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6 (the experience, chosen by James on 4 Dec 2026)"
+      ],
+      "sheet": "docs/design/widgets/Icons.md",
+      "checkedAt": "2026-12-06",
+      "checkedAgainst": ""
+    }
   }
 }

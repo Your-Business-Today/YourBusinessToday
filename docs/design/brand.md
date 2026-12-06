@@ -148,14 +148,40 @@ A field stands 40 tall and a button 36 (44 on a phone, a thumb's target). The to
 | `rowMove` | 250 | A row moving in a list |
 | `tabSwap` | 150 | A tab's pane replacing the last |
 | `viewEntrance` | 220, rises 10 | A view replacing the last |
+| `pressDown` | 80, to 97% | A button giving under the finger |
+| `spinnerTurn` | 700 a turn, linear | The working spinner on a button |
+| `progressLine` | after 150, runs over 2400 | The 3px `action` line under the band while a page loads |
+| `skeletonBreath` | 1400 a breath | A skeleton standing in for what is loading |
+| `noticeArrive` | 200, rises 12 | A notice arriving in the bottom corner |
+| `noticeLeave` | 150 | A notice fading as it leaves |
+| `tickDraw` | 240 | The tick drawing itself as a button turns to Saved |
+| `rowSettle` | 1200 | The `information-ground` tint fading from a row that has just arrived |
 
-What never animates: a figure changing, a colour flashing, anything bouncing or looping except the spinner.
+The pace is brisk: nothing waits on a movement.
+
+What never animates: a figure changing, a colour flashing (the one tint that fades from a row that has just arrived is allowed), anything bouncing or looping except the spinner and the skeleton.
+
+**Less motion.** A device that asks for less motion (`prefers-reduced-motion`) gets plain fades: every distance in `motion.ts` is nothing there, `app.css` lets only opacity transition, the skeleton stops breathing, the tick and the row's tint appear at once, and the spinner turns three times slower.
+
+## Feedback
+
+James asked on 4 Dec 2026 for YBT to "feel like an experience, a user always informed, if waiting then show spinner", and chose the recommended set (https://claude.ai/artifact/14xCTcezGAvVsK4V6U33C6).
+
+- **Waiting for a page: the progress line.** The side bar's picked link and the crumb move at once; a 3px `action` line runs under the band after 150ms (`NavigationProgressLine`); a move to another page slower than about 320ms shows the page's skeleton (`PageSkeleton`). Nothing covers the app while it loads.
+- **Waiting in place: the skeleton**, never a lone spinner. A panel and a table show `Skeleton` and `RecordsTableSkeleton` while they load.
+- **Waiting on a button: the spinner and "Saving…"**, with the button disabled.
+- **Good news: in place for a save, a notice for the rest.** A save turns its button to the tick and "Saved" for two seconds, with "Saved at 14:02" beside it (`FormTracker.isSaved`, `savedAt`, `SavedAt`). Something that finishes and leaves (sent, created, deleted with Undo) raises a notice (`noticeBoard.announce`), which rises into the bottom corner, says what happened with its status icon, can carry Undo and leaves after five seconds.
+- **Bad news is never a notice.** It stays on the form in `negative`: the error summary (`FormErrorNote`) at the top, which takes the keyboard's focus, and the error beside the field.
+- **Every list has its states**: loading, nothing yet, nothing matches and could not load, each with its next step (`EmptyState`).
+
+## Icons
+
+One square cut set (`docs/design/widgets/Icons.md`): on the 24 grid, 1.5 stroke, square ends, mitred joins, straight edges wherever the thing is not round, drawn by `LineIcon`. Done, caution, error and information are solid shapes with the mark cut out, drawn by `StatusIcon` in their tones. No page types a character for an icon: arrows, crosses, ticks and warnings come from the set.
 
 ## Still to move
 
-The story "YBT looks like a plain, professional business system" is built in five chunks. This sheet and the frame are the first. Until the others land, these stand as they were, drawn in the new colours through the old names:
+The story "YBT looks like a plain, professional business system" is built in six chunks. The brand sheet, the frame, dark mode and the shared widgets are done. Until the others land, these stand as they were, drawn in the new colours through the old names:
 
-- **The shared widgets** (`Button`, `Badge`, `FormField`, `Modal`, `TabStrip`, `DashboardPanel`, `RecordsTable`, `StatTile`) and their sheets in `docs/design/widgets`: the primary button is still `go`, so it is green until it moves to `action`; tints other than the badges' are still opacities.
-- **The signed-in pages**: opacities of `chalk` as tones, corners larger than the brand's, capitalised labels and `signal` filled buttons.
+- **The signed-in pages**: opacities of `chalk` as tones, corners larger than the brand's, capitalised labels, `signal` filled buttons, typed characters for icons, and forms that do not yet say Saving and Saved.
 - **The public pages**: their header is not yet the band, and their accents are still `signal`.
 - **Emails and the favicon**: still the dark look.

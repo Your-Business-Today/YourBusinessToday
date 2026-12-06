@@ -13,12 +13,12 @@
 </script>
 
 <label class={['form-field flex flex-col gap-1', hasError && 'has-error', extraClasses]}>
-	<span class="form-field-label text-sm font-medium text-chalk-subtle">{label}</span>
+	<span class="form-field-label text-sm font-semibold text-ink-subtle">{label}</span>
 	{@render children()}
 	{#if hasError}
-		<span class="text-xs font-medium text-signal">{errorMessage}</span>
+		<span class="text-xs font-medium text-negative">{errorMessage}</span>
 	{:else if hint !== ''}
-		<span class="text-xs font-medium text-chalk-faint">{hint}</span>
+		<span class="text-xs font-medium text-ink-faint">{hint}</span>
 	{/if}
 </label>
 
@@ -28,34 +28,30 @@
 	}
 
 	.form-field > :global(:is(input:not([type='checkbox'], [type='radio'], [type='file']), select, textarea)) {
-		border: 1px solid var(--color-hairline-strong);
+		border: 1px solid var(--color-line-strong);
 		border-radius: calc(var(--spacing) * 1);
-		background-color: var(--color-carriage-raised);
-		padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+		background-color: var(--color-surface);
+		padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
 		font-size: var(--text-base);
 		line-height: var(--text-base--line-height);
-		color: var(--color-chalk);
+		color: var(--color-ink);
 		outline: none;
 	}
 
 	.form-field > :global(:is(input:not([type='checkbox'], [type='radio'], [type='file']), select)) {
-		height: calc(var(--spacing) * 11);
+		height: calc(var(--spacing) * 10);
 		padding-block: 0;
 	}
 
 	.form-field > :global(:is(input, select, textarea)::placeholder) {
-		color: var(--color-chalk-faint);
-	}
-
-	.form-field > :global(:is(input, select, textarea):focus) {
-		border-color: var(--color-go);
+		color: var(--color-ink-faint);
 	}
 
 	.form-field > :global(:is(input, select, textarea):disabled) {
-		color: var(--color-chalk-faint);
+		color: var(--color-ink-faint);
 	}
 
 	.has-error > :global(:is(input, select, textarea)) {
-		border-color: var(--color-signal);
+		border-color: var(--color-negative);
 	}
 </style>

@@ -4,7 +4,6 @@ import {
   buttonSizeClasses,
   destructiveClasses,
   iconButtonSizeClasses,
-  largeSecondaryBorderClasses,
   type ButtonLook,
   type ButtonSize,
 } from "./buttonLooks";
@@ -20,12 +19,10 @@ export function classesForButton(style: ButtonStyle): string {
   const sizeClasses = style.isIconOnly
     ? iconButtonSizeClasses[style.size]
     : buttonSizeClasses[style.size];
-  const isLargeSecondary = style.look === "secondary" && style.size === "large";
   return [
     buttonBaseClasses,
     sizeClasses,
     buttonLookClasses[style.look],
-    isLargeSecondary ? largeSecondaryBorderClasses : "",
     style.isDestructive ? destructiveClasses : "",
   ].join(" ");
 }
