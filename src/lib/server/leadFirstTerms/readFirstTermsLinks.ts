@@ -8,7 +8,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
  * Every first terms link made for a company, the latest first; null until the migration that keeps them has run, when
  * nobody could have made or accepted one, so nobody is held back and the lead's page and read_client say so.
  */
-export async function readFirstTermsLinksOfClient(supabase: SupabaseClient, clientId: string): Promise<FirstTermsLink[] | null> {
+export async function readFirstTermsLinks(supabase: SupabaseClient, clientId: string): Promise<FirstTermsLink[] | null> {
 	const { data, error } = await supabase
 		.from(firstTermsLinksTable)
 		.select(firstTermsLinkColumns)
@@ -20,7 +20,7 @@ export async function readFirstTermsLinksOfClient(supabase: SupabaseClient, clie
 }
 
 /** The link a token names, read as the service since whoever opens it is not signed in; null for a token that names none. */
-export async function readFirstTermsLinkByToken(serviceSupabase: SupabaseClient, token: string): Promise<FirstTermsLink | null> {
+export async function readFirstTermsLink(serviceSupabase: SupabaseClient, token: string): Promise<FirstTermsLink | null> {
 	if (!isUuid(token)) return null;
 	const { data, error } = await serviceSupabase.from(firstTermsLinksTable).select(firstTermsLinkColumns).eq('token', token).maybeSingle();
 	if (error) throw error;

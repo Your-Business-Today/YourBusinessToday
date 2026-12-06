@@ -31,7 +31,7 @@ export const actions: Actions = {
 		const given = givenValues(await request.formData());
 		const acceptance = validateFirstTermsAcceptance(given);
 		if (typeof acceptance === 'string') return fail(badRequest, { message: acceptance, given });
-		await acceptFirstTerms(serviceSupabase, view.link.id, acceptance);
+		await acceptFirstTerms(serviceSupabase, view.linkId, acceptance);
 		const accepted = await readFirstTermsPage(serviceSupabase, params.token);
 		return { acceptance: accepted?.acceptance ?? null };
 	}

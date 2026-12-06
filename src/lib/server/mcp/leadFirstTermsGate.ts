@@ -26,7 +26,7 @@ export const actionsHeldUntilFirstTermsAccepted: ReadonlySet<string> = new Set([
 ]);
 
 /** Null when the action may run, else why not: its organisation is a lead's that has not accepted the first terms in force. */
-export async function refusalUntilLeadAcceptsFirstTerms(actionName: string, input: Record<string, unknown>): Promise<string | null> {
+export async function firstTermsRefusalOf(actionName: string, input: Record<string, unknown>): Promise<string | null> {
 	if (!actionsHeldUntilFirstTermsAccepted.has(actionName)) return null;
 	return refusalUntilFirstTermsAccepted(readText(input, moduleOrganisationField));
 }

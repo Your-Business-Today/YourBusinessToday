@@ -10,7 +10,7 @@ vi.mock('$lib/server/leadFirstTerms/firstTermsHold', () => ({ refusalUntilFirstT
 
 const { actionsFor } = await import('./actionRegistry');
 const { runAction } = await import('./runAction');
-const { actionsHeldUntilFirstTermsAccepted, refusalUntilLeadAcceptsFirstTerms } = await import('./leadFirstTermsGate');
+const { actionsHeldUntilFirstTermsAccepted, firstTermsRefusalOf } = await import('./leadFirstTermsGate');
 
 const anAdministrator = { isAdmin: true, isStaff: true } as AccountStanding;
 const everyAction = actionsFor(anAdministrator, null);
@@ -46,9 +46,9 @@ describe('the connector holds back every door that keeps a lead’s own material
 
 	it('asks the first terms of every held action, and of no other', async () => {
 		for (const name of actionsHeldUntilFirstTermsAccepted) {
-			expect(await refusalUntilLeadAcceptsFirstTerms(name, anOrganisation), name).toBe(heldBack);
+			expect(await firstTermsRefusalOf(name, anOrganisation), name).toBe(heldBack);
 		}
-		expect(await refusalUntilLeadAcceptsFirstTerms('read_workflow_map', anOrganisation)).toBeNull();
+		expect(await firstTermsRefusalOf('read_workflow_map', anOrganisation)).toBeNull();
 	});
 
 	it('refuses a held action at the dispatcher, before it runs', async () => {

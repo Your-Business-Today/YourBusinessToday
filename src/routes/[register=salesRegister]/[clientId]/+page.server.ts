@@ -27,12 +27,11 @@ import { loadOrganisationSalespeople } from '$lib/server/salesPeople/loadOrganis
 import { requireSalesSwitchedOn } from '$lib/server/salesPeople/requireSalesSwitchedOn';
 import { leadConversationActions } from './leadConversationActions';
 import { getEmailsForClient } from '$lib/server/filedEmails/getFiledEmails';
-import { getPreOnboardingForClient } from '$lib/server/preOnboarding/getPreOnboardingForClient';
+import { readBeforeSigning } from '$lib/server/leadFirstTerms/readBeforeSigning';
 import { filedEmailActions } from './filedEmailActions';
 import { broughtInByActions } from './broughtInByActions';
 import { leadOrganisationActions } from './leadOrganisationActions';
 import { leadFirstTermsActions } from './leadFirstTermsActions';
-import { readFirstTermsLinksOfClient } from '$lib/server/leadFirstTerms/readFirstTermsLinks';
 import { findOrganisationOfClient } from '$lib/server/onboarding/findOrganisationOfClient';
 import { describeApprovalsOf } from '$lib/server/clients/describeApprovalsOf';
 import { keepOnItsRegister } from '$lib/server/salesRegisters/keepOnItsRegister';
@@ -44,7 +43,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 	if (client === null) error(404, 'That company could not be found');
 	await requireSalesSwitchedOn(locals, client.keptByOrganisationId);
 	keepOnItsRegister(url, params.register, client.stage);
-	const [people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, registerCompany, jobAdverts, conversations, staffMembers, premises, emails, organisationId, preOnboarding, network, firstTermsLinks] =
+	const [people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, registerCompany, jobAdverts, conversations, staffMembers, premises, emails, organisationId, beforeSigning, network] =
 		await Promise.all([
 			getPeopleForClient(locals.supabase, client.id),
 			getProjectsForClient(locals.supabase, client.id),
@@ -62,12 +61,11 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 			getPremisesForClient(locals.supabase, client.id),
 			getEmailsForClient(locals.supabase, client.id),
 			findOrganisationOfClient(locals.supabase, client.id),
-			getPreOnboardingForClient(locals.supabase, client.id),
-			networkOfLead(locals.supabase, client.id),
-			readFirstTermsLinksOfClient(locals.supabase, client.id)
+			readBeforeSigning(locals.supabase, client.id),
+			networkOfLead(locals.supabase, client.id)
 		]);
 	const approval = (await describeApprovalsOf(locals.supabase, [client])).get(client.id) ?? '';
-	return { client, approval, people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, ...filedStandingOf(registerCompany), canImportOfficers: canImportOfficersOf(client), jobAdverts, conversations, emails, staffMembers, premises, organisationId, preOnboarding, firstTermsLinks, ...network, viewerId: viewer.id };
+	return { client, approval, people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, ...filedStandingOf(registerCompany), canImportOfficers: canImportOfficersOf(client), jobAdverts, conversations, emails, staffMembers, premises, organisationId, ...beforeSigning, ...network, viewerId: viewer.id };
 };
 
 function canImportOfficersOf(client: NonNullable<Awaited<ReturnType<typeof getClient>>>): boolean {

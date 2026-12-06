@@ -2,7 +2,7 @@ import { isUuid } from '$lib/data/isUuid';
 import { getClient } from '$lib/server/clients/getClient';
 import { findOrganisationLinkById } from '$lib/server/onboarding/organisationLinks';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
-import { readFirstTermsLinksOfClient } from './readFirstTermsLinks';
+import { readFirstTermsLinks } from './readFirstTermsLinks';
 import { refusalForCompany, type HeldCompany } from './firstTermsRefusal';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -16,7 +16,7 @@ export async function refusalUntilFirstTermsAccepted(organisationId: string): Pr
 	const service = supabaseServiceClient();
 	const company = await companyOfOrganisation(service, organisationId);
 	if (company === null) return null;
-	const links = await readFirstTermsLinksOfClient(service, company.id);
+	const links = await readFirstTermsLinks(service, company.id);
 	return refusalForCompany(company, links);
 }
 

@@ -13,7 +13,7 @@ import { filedEmailLimits } from '$lib/data/filedEmailRules';
 import { readLeadQuote } from '$lib/server/leadQuotes/readLeadQuote';
 import { getPremisesForClient } from '$lib/server/premises/getPremisesForClient';
 import { findOrganisationLinkOfClient } from '$lib/server/onboarding/organisationLinks';
-import { readFirstTermsLinksOfClient } from '$lib/server/leadFirstTerms/readFirstTermsLinks';
+import { readFirstTermsLinks } from '$lib/server/leadFirstTerms/readFirstTermsLinks';
 import { describeLeadFirstTerms } from './describeLeadFirstTerms';
 import { readClientResearchGuidance } from './companyResearchGuidance';
 import { objectSchema, readText, textField } from '../actionTypes';
@@ -56,7 +56,7 @@ async function readClientInFull(caller: McpCaller, clientId: string): Promise<st
 		getEmailsForClient(caller.supabase, client.id, filedEmailLimits.mostShownToClaude),
 		readLeadQuote(caller.supabase, client.id),
 		findOrganisationLinkOfClient(caller.supabase, client.id),
-		readFirstTermsLinksOfClient(caller.supabase, client.id)
+		readFirstTermsLinks(caller.supabase, client.id)
 	]);
 	const broughtInBy = broughtInByName(staffMembers, client.ownerId);
 	const approval = (await describeApprovalsOf(caller.supabase, [client])).get(client.id) ?? '';

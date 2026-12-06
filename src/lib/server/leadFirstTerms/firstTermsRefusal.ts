@@ -1,6 +1,6 @@
 import { companyDetails } from '$lib/data/companyDetails';
 import { currentFirstTermsVersion, firstTermsPublishedOn, makeFirstTermsLinkActionName } from '$lib/data/leadFirstTerms/firstTermsVersion';
-import { isAcceptedInForce, latestAccepted, type FirstTermsLink } from '$lib/data/leadFirstTerms/firstTermsLink';
+import { isAcceptedInForce, latestAccepted, type AcceptedVersion, type FirstTermsLink } from '$lib/data/leadFirstTerms/firstTermsLink';
 import { companyPagePath, isOnLeadsRegister } from '$lib/data/salesRegisters';
 import type { ClientStage } from '$lib/data/clientLifecycle';
 
@@ -19,7 +19,7 @@ export function refusalForCompany(company: HeldCompany | null, links: FirstTerms
 	return firstTermsRefusal(company, latestAccepted(links));
 }
 
-function firstTermsRefusal(company: HeldCompany, earlier: FirstTermsLink | null): string {
+function firstTermsRefusal(company: HeldCompany, earlier: AcceptedVersion | null): string {
 	const leadPage = `${companyDetails.websiteUrl}${companyPagePath(company)}`;
 	return [
 		`${company.name} has not accepted Your Business Today's first terms, version ${currentFirstTermsVersion} of ${firstTermsPublishedOn}, so nothing of its systems can be read or filed yet.`,
