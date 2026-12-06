@@ -50,5 +50,7 @@ describe('how an approach must read', () => {
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nI saw you won an award.')).toContain('where it was read');
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nCompanies House shows two directors.')).toContain('where it was read');
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nCould I come to your site next week?')).toBeNull();
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nYour news page shows a lot moving.')).toContain('where it was read');
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nWe build the website your clients see.')).toBeNull();
 	});
 });

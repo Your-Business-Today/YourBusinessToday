@@ -17,7 +17,8 @@ const sentenceEnd = /[.!?]\s+|\n+/;
 const nothingDrafted = ' Nothing was drafted.';
 const oneWordSentence = /^[^\s.:!?]+\.\s+\S/;
 const roughFigure = /\b(around|about|roughly|approximately|nearly|almost|some)\s+£?\d/i;
-const namedSource = /\b(web ?site|web ?pages?|your pages|linkedin|companies house|I (saw|read|noticed|came across))\b/i;
+const namedSource =
+	/\b((from|on|across|according to|reading|looking at) (your|the) (web ?site|web ?pages|pages|stories|news)|your (web ?site|news|projects?|about|stories) (page )?(shows|says|lists|mentions|covers)|your (pages|news page|projects page|about page|reviews)|linkedin|companies house|I (saw|read|noticed|came across))\b/i;
 const guessing = /\b(my guess|I expect|I imagine|I suspect|I would guess|I'd guess)\b/i;
 const piecemealClose = /\b(automate first|automate one|what we would automate)\b/i;
 const fewClients = /\b(the )?(two|2) businesses\b/i;
