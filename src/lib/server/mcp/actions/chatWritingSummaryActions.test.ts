@@ -6,17 +6,12 @@ import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import { chatMessageRefusals } from '$lib/data/chat/chatMessageRules';
 import { chatSummaryRefusals } from '$lib/data/chat/chatSummaryRules';
 import { elsewhereRoomId, finance, nigelOnTheConnector, oldRoom, chatModules } from './chatConnectorWorld.fixture';
+import { chatSummaryDatabase, type ChatSummaryWritten } from '$lib/server/chat/chatSummaryDatabase.fixture';
 import type { McpCaller } from '../resolveMcpCaller';
 
-const written = { inserts: [] as Record<string, unknown>[] };
-
 const latestMessageAt = '2026-11-22T09:30:00.123456+00:00';
-const latest = { select: () => latest, eq: () => latest, order: () => latest, limit: () => latest, maybeSingle: async () => ({ data: { created_at: latestMessageAt }, error: null }) };
-const inserting = (row: Record<string, unknown>) => {
-	written.inserts.push(row);
-	return { select: () => ({ single: async () => ({ data: { id: 's1', created_at: '2026-11-22T10:00:00Z', ...row }, error: null }) }) };
-};
-const database = { from: (table: string) => (table === 'chat_messages' ? latest : { insert: inserting }) };
+const written: ChatSummaryWritten = { inserts: [], latest: latestMessageAt };
+const database = chatSummaryDatabase(written);
 const nigel = { ...nigelOnTheConnector, supabase: database } as unknown as McpCaller;
 
 const record = (input: Record<string, unknown>) => runChatWriting(nigel, 'record_chat_summary', input);

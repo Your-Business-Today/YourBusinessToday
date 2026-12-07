@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { brandLibraryActions } from './brandLibraryActions';
 import { isGatedByModuleRule, moduleNotSwitchedOn } from '../organisationModuleGate';
 import { kitchenId, libraryWorld, resetLibraryWorld } from './brandLibraryFixtures';
+import { runLibraryActionAs } from './runLibraryAction.fixture';
 import type { McpCaller } from '../resolveMcpCaller';
 
 const nigelOnJewel = {
@@ -11,10 +12,7 @@ const nigelOnJewel = {
 	organisationMemberships: [{ organisationId: 'jewel', accountId: 'nigel', isManager: false }]
 } as McpCaller;
 
-function runLibraryAction(name: string, input: Record<string, unknown> = {}): Promise<string> {
-	const action = brandLibraryActions.find((candidate) => candidate.name === name)!;
-	return action.run(nigelOnJewel, { organisationId: 'jewel', ...input }).then(String);
-}
+const runLibraryAction = (name: string, input: Record<string, unknown> = {}) => runLibraryActionAs(nigelOnJewel, name, input);
 
 describe('reading a brand’s photos and videos over the connector', () => {
 	beforeEach(() => resetLibraryWorld());

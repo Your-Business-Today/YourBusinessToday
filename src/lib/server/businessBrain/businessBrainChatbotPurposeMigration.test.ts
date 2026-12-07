@@ -2,12 +2,11 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { businessBrainChatbotLimits } from '$lib/data/businessBrainChatbotRules';
 import { findDataLoss } from '$lib/server/migrations/migrationDataLoss';
+import { managerRule, moduleRule } from './businessBrainMigrationRules.fixture';
 
 const migrationFile = 'migrations/0200_business_brain_chatbot_purpose.sql';
 const migration = readFileSync(migrationFile, 'utf8');
 const statements = migration.replace(/--.*$/gm, '');
-const moduleRule = "public.can_use_organisation_module(organisation_id, 'business_brain')";
-const managerRule = 'public.can_manage_organisation(organisation_id)';
 
 describe('the chatbot purpose migration', () => {
 	it('takes away nothing already there', () => {

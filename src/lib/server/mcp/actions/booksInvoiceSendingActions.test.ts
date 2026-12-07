@@ -1,18 +1,10 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { blankOrganisationDetails } from '$lib/data/organisationRules';
-import type { TransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
+import './booksJewelMocks';
+import './booksOutboxMocks';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { outbox } from './booksOutbox.fixture';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
 import { nigelAccountId } from './booksLedgerCalls.fixture';
 import { heldInvoice, holdDraftInvoice, invoiceId, runOnTheLedger as run } from './booksInvoicePostingWorld.fixture';
-
-const outbox = vi.hoisted(() => ({ emails: [] as TransactionalEmail[], delivery: 'sent' as 'sent' | 'skipped' | 'failed' }));
-vi.mock('$lib/server/email/sendTransactionalEmail', () => ({
-	sendTransactionalEmail: async (email: TransactionalEmail) => (outbox.emails.push(email), outbox.delivery)
-}));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ ...blankOrganisationDetails, id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 const companyEmail = 'accounts@jewel.example';
 

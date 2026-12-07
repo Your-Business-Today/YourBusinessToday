@@ -3,12 +3,10 @@ import { deletePerson } from '$lib/server/people/deletePerson';
 import { describePeopleList } from './describePeople';
 import { getCompaniesForPerson } from '$lib/server/people/getCompaniesForPerson';
 import { getPeople } from '$lib/server/people/getPeople';
-import { getPerson } from '$lib/server/people/getPerson';
 import { newPersonFields, personIdField } from './personFieldSchema';
-import { noSuchPerson } from './describePerson';
+import { personOnRegister } from './personOnRegister';
 import { objectSchema, readText } from '../actionTypes';
 import { validatePersonFields } from '$lib/data/validatePersonFields';
-import { validateRecordId } from '$lib/data/isUuid';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
@@ -60,10 +58,8 @@ async function addToRegister(caller: McpCaller, input: Record<string, unknown>):
 }
 
 async function deleteFromRegister(caller: McpCaller, personId: string): Promise<string> {
-	const idRefusal = validateRecordId('personId', personId);
-	if (idRefusal !== null) return idRefusal;
-	const person = await getPerson(caller.supabase, personId);
-	if (person === null) return noSuchPerson;
+	const person = await personOnRegister(caller, personId);
+	if (typeof person === 'string') return person;
 	const companies = await getCompaniesForPerson(caller.supabase, person.id);
 	await deletePerson(caller.supabase, person.id);
 	return `${person.name} is deleted from the People register, with their links and notes, and taken off ${companiesCount(companies.length)}.`;

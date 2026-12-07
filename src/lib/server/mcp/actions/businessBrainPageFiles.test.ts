@@ -1,3 +1,4 @@
+import './businessBrainJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { businessBrainActions } from './businessBrainActions';
 import { sourceFileIdsRefusal } from '$lib/data/businessBrainFileRules';
@@ -10,10 +11,6 @@ const brain = vi.hoisted(() => ({
 	revisePage: vi.fn()
 }));
 
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async () => ({ id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['business_brain'] }));
 vi.mock('$lib/server/businessBrain/ensureBusinessBrainPart', () => ({ ensureBusinessBrainPart: async () => 'part-1' }));
 vi.mock('$lib/server/businessBrain/fileBusinessBrainSource', () => ({ fileBusinessBrainSource: async () => 'source-1' }));
 vi.mock('$lib/server/businessBrain/fileBusinessBrainPage', () => ({

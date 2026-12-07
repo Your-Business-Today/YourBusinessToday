@@ -1,5 +1,6 @@
 import { domainQuestionKindNames, domainQuestionsShown, type DomainQuestion } from '$lib/data/domainQuestions';
 import { domainRunActionName } from './domainRunActionName';
+import { numberedQuestionLines } from './numberedQuestionLines';
 
 /** The ranked questions the site found in the domain, the first twelve listed to be asked in order, with how many more wait. */
 export function domainQuestionsSection(questions: DomainQuestion[]): string {
@@ -8,13 +9,7 @@ export function domainQuestionsSection(questions: DomainQuestion[]): string {
 	const heading =
 		`**The domain fails ${questions.length} tests of a complete model.** Ask these in this order, one at a time, most important first; ` +
 		'each answer filed closes its question, and what you conclude without being told is filed in the page’s assumed, never as fact:';
-	const lines = shown.map((question, index) => `   ${index + 1}. ${question.question}`);
-	return [heading, ...lines, ...moreQuestions(questions.length - shown.length)].join('\n');
-}
-
-function moreQuestions(moreCount: number): string[] {
-	if (moreCount === 0) return [];
-	return [`   And ${moreCount} more, which the next run lists once these are filed.`];
+	return [heading, ...numberedQuestionLines(shown, questions.length)].join('\n');
 }
 
 /** What filing answers of the domain's questions: how many are still open and the first three. */

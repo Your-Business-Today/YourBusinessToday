@@ -1,4 +1,4 @@
-import { contributionStances } from '$lib/data/boardroomRoom';
+import { parseWhatIsSaid } from './boardroomRoomRecord';
 import {
 	allSeatSettings,
 	heldAnswers,
@@ -34,12 +34,7 @@ export function parseHeldContributionRecord(row: Record<string, unknown>, answer
 	return {
 		id: row.id as string,
 		agendaItemId: row.agenda_item_id as string,
-		stance: contributionStances.find((stance) => stance === row.stance) ?? 'comments',
-		words: String(row.words ?? ''),
-		wording: (row.wording as string | null) ?? null,
-		onProposalId: (row.on_proposal_id as string | null) ?? null,
-		correctsId: (row.corrects_id as string | null) ?? null,
-		replacesDecisionId: (row.replaces_decision_id as string | null) ?? null,
+		...parseWhatIsSaid(row),
 		heldAt: row.created_at as string,
 		answer
 	};

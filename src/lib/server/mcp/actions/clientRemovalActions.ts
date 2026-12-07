@@ -1,8 +1,6 @@
 import { deleteClientRecord } from '$lib/server/clients/deleteClientRecord';
-import { getClient } from '$lib/server/clients/getClient';
-import { noSuchClient } from './describeClient';
-import { objectSchema, readText, textField } from '../actionTypes';
-import { validateRecordId } from '$lib/data/isUuid';
+import { clientOnRegister } from './clientOnRegister';
+import { objectSchema, textField } from '../actionTypes';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
@@ -24,11 +22,8 @@ export const clientRemovalActions: McpAction[] = [
 ];
 
 async function deleteFromRegister(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
-	const clientId = readText(input, 'clientId');
-	const idRefusal = validateRecordId('clientId', clientId);
-	if (idRefusal !== null) return idRefusal;
-	const client = await getClient(caller.supabase, clientId);
-	if (client === null) return noSuchClient;
+	const client = await clientOnRegister(caller, input);
+	if (typeof client === 'string') return client;
 	const refusal = await deleteClientRecord(caller.supabase, client, caller.accountId);
 	if (refusal !== null) return refusal;
 	return `${client.name} is deleted from the register, and the deletion is recorded under your name.`;

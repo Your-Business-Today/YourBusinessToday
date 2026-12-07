@@ -2,7 +2,7 @@ import { attachedAs, refusedBecause, uploadBoxOutcomes } from './uploadBoxOutcom
 import { describeByteCount, maxAttachmentByteCount, maxInlineAttachmentByteCount } from '$lib/data/taskAttachmentRules';
 import { findHeldUpload } from '$lib/server/heldUploads/findHeldUpload';
 import { isUuid } from '$lib/data/isUuid';
-import { namedFile, notStartedHere, tooBigToRelay } from './uploadBoxFileSteps';
+import { namedFile, notStartedHere, readInlineUpload } from './uploadBoxFileSteps';
 import { openHeldUploadGrant } from '$lib/server/heldUploads/openHeldUploadGrant';
 import { readText } from '../actionTypes';
 import { recordHeldUpload } from '$lib/server/heldUploads/recordHeldUpload';
@@ -54,13 +54,10 @@ const recordHeld: HeldBoxStep = async (caller, input) => {
 };
 
 const attachHeld: HeldBoxStep = async (caller, input) => {
-	const bytes = Buffer.from(readText(input, 'contentBase64'), 'base64');
-	const upload = { ...namedFile(input), byteCount: bytes.byteLength };
-	const problem = validateAttachmentUpload(upload);
-	if (problem !== null) return refusedBecause(problem);
-	if (upload.byteCount > maxInlineAttachmentByteCount) return refusedBecause(tooBigToRelay);
-	const uploadId = await storeHeldUpload(caller.supabase, caller.accountId, { ...upload, bytes });
-	return attachedAs({ attachmentId: uploadId, filename: upload.filename, byteCount: upload.byteCount });
+	const file = readInlineUpload(input);
+	if (typeof file === 'string') return refusedBecause(file);
+	const uploadId = await storeHeldUpload(caller.supabase, caller.accountId, file);
+	return attachedAs({ attachmentId: uploadId, filename: file.filename, byteCount: file.byteCount });
 };
 
 export const heldStepsByName: Record<UploadBoxStepName, HeldBoxStep> = {

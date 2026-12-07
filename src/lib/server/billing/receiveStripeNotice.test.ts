@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { readStripeNotice, type StripeEventDelivery, type StripeNotice } from '$lib/data/billing/stripeNotice';
+import '$lib/server/mcp/actions/booksYourBusinessTodayMocks';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ledgerTables } from '$lib/server/mcp/actions/booksLedgerDatabase.fixture';
 import {
 	accountIdOfCode,
@@ -7,31 +7,17 @@ import {
 	holdDraftInvoice,
 	invoiceId,
 	journalsOfKind,
-	organisationId,
 	postedLines,
-	runOnTheLedger,
-	ledgerSupabase
+	runOnTheLedger
 } from '$lib/server/mcp/actions/booksInvoicePostingWorld.fixture';
-import { receiveStripeNotice } from './receiveStripeNotice';
-import { stripeBooksPoster } from './stripeBooksPoster';
-import { stripeEventBookStandIn } from './stripeEventBook.fixture';
+import { keptStripeEvents, poster, receive, receiveThrough, startStripeEvents, theInvoice, wholeInvoicePence } from './stripeBooksWorld.fixture';
 import { paidCheckout } from './stripeDeliveries.fixture';
-import type { SupabaseClient } from '@supabase/supabase-js';
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({ getOrganisation: async (_supabase: unknown, id: string) => ({ id, name: 'YBT' }) }));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
-
-const theInvoice = { invoiceId, organisationId };
-const wholeInvoicePence = 102050;
-let events = stripeEventBookStandIn();
-const poster = stripeBooksPoster(ledgerSupabase as unknown as SupabaseClient);
-const receive = (delivery: StripeEventDelivery) => receiveStripeNotice(events.book, poster, readStripeNotice(delivery) as StripeNotice);
 
 describe('a payment made through Stripe', () => {
 	beforeEach(async () => {
 		holdDraftInvoice();
 		await runOnTheLedger('issue_invoice', { invoiceId });
-		events = stripeEventBookStandIn();
+		startStripeEvents();
 	});
 
 	it('posts into the bank and off trade debtors on the day it was paid, and marks the invoice paid', async () => {
@@ -58,7 +44,7 @@ describe('a payment made through Stripe', () => {
 			}
 		]);
 		expect(heldInvoice().status).toBe('paid');
-		expect(events.kept).toEqual([
+		expect(keptStripeEvents()).toEqual([
 			expect.objectContaining({
 				eventId: 'evt_paid',
 				outcome: 'posted',
@@ -82,9 +68,9 @@ describe('a payment made through Stripe', () => {
 			...poster,
 			recordPayment: async () => Promise.reject(new Error('connection lost'))
 		};
-		const notice = readStripeNotice(paidCheckout('evt_paid', theInvoice, wholeInvoicePence)) as StripeNotice;
-		await expect(receiveStripeNotice(events.book, failingPoster, notice)).rejects.toThrow('connection lost');
-		expect(events.kept).toEqual([
+		const delivery = paidCheckout('evt_paid', theInvoice, wholeInvoicePence);
+		await expect(receiveThrough(failingPoster, delivery)).rejects.toThrow('connection lost');
+		expect(keptStripeEvents()).toEqual([
 			expect.objectContaining({
 				outcome: 'failed',
 				amountPence: wholeInvoicePence

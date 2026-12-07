@@ -1,3 +1,4 @@
+import './businessBrainJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { clientWork, clientWorkGlossary, contextMap, contractStack, fileDomain, invoicesPassed, job, linksKept, money, signedWord } from './businessBrainDomainFixtures';
 
@@ -6,11 +7,6 @@ const brain = vi.hoisted(() => ({
 	sources: [] as Record<string, unknown>[]
 }));
 
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, organisationId: string) =>
-		organisationId === 'jewel' ? { id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' } : null
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['business_brain'] }));
 vi.mock('$lib/server/workflowMap/readTodaysWorkflowMap', () => ({ readTodaysWorkflowMap: async () => null }));
 vi.mock('$lib/server/businessBrain/ensureBusinessBrainPart', () => ({ ensureBusinessBrainPart: async () => 'expertise' }));
 vi.mock('$lib/server/businessBrain/fileBusinessBrainSource', () => ({

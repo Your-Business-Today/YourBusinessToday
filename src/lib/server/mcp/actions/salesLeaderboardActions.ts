@@ -1,11 +1,10 @@
-import { getClient } from '$lib/server/clients/getClient';
+import { clientOnRegister } from './clientOnRegister';
 import { loadSalesLeaderboard } from '$lib/server/salesLeaderboard/loadSalesLeaderboard';
 import { resolveSalesperson } from '$lib/server/salesPeople/resolveSalesperson';
 import { salesNotSwitchedOn, salesOrganisationWithId } from './salesOrganisation';
 import { setClientOwner } from '$lib/server/clients/setClientOwner';
 import { validateRecordId } from '$lib/data/isUuid';
 import { describeSalesStandings } from './describeSalesStandings';
-import { noSuchClient } from './describeClient';
 import { objectSchema, readText, textField } from '../actionTypes';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -46,11 +45,8 @@ export const salesLeaderboardActions: McpAction[] = [
 ];
 
 async function setBroughtInBy(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
-	const clientId = readText(input, 'clientId');
-	const idRefusal = validateRecordId('clientId', clientId);
-	if (idRefusal !== null) return idRefusal;
-	const client = await getClient(caller.supabase, clientId);
-	if (client === null) return noSuchClient;
+	const client = await clientOnRegister(caller, input);
+	if (typeof client === 'string') return client;
 	const organisation = await salesOrganisationWithId(caller, client.keptByOrganisationId);
 	if (organisation === null) return salesNotSwitchedOn;
 	const owner = await resolveSalesperson(caller.supabase, organisation.id, readText(input, 'broughtInBy'), caller.accountId);

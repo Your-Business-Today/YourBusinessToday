@@ -1,28 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { doubles } from '$lib/server/onboarding/leadOrganisationDoubles.fixture';
+import '$lib/server/onboarding/leadOrganisationMocks';
 import type { McpCaller } from '../resolveMcpCaller';
-
-const doubles = vi.hoisted(() => ({
-	getClient: vi.fn(),
-	setOrganisationModule: vi.fn(),
-	findOrganisationLinkById: vi.fn(),
-	findOrganisationLinkOfClient: vi.fn(),
-	findTopOrganisationNamed: vi.fn(),
-	linkOrganisationToClient: vi.fn(),
-	createOrganisationForClient: vi.fn()
-}));
-
-vi.mock('$lib/server/payments/supabaseServiceClient', () => ({ supabaseServiceClient: () => ({}) }));
-vi.mock('$lib/server/clients/getClient', () => ({ getClient: doubles.getClient }));
-vi.mock('$lib/server/organisations/setOrganisationModule', () => ({ setOrganisationModule: doubles.setOrganisationModule }));
-vi.mock('$lib/server/onboarding/organisationLinks', () => ({
-	findOrganisationLinkById: doubles.findOrganisationLinkById,
-	findOrganisationLinkOfClient: doubles.findOrganisationLinkOfClient,
-	findTopOrganisationNamed: doubles.findTopOrganisationNamed
-}));
-vi.mock('$lib/server/onboarding/leadOrganisationRows', () => ({
-	linkOrganisationToClient: doubles.linkOrganisationToClient,
-	createOrganisationForClient: doubles.createOrganisationForClient
-}));
 
 const { leadOrganisationActions } = await import('./leadOrganisationActions');
 

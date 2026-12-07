@@ -1,42 +1,21 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import './booksJewelSwitchableMocks';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { switchedOnModules } from './booksSwitchedOnModules.fixture';
 import { booksActions } from './booksActions';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
+import { booksSettingsDatabase, type BooksSettingsWorld } from './booksSettingsDatabase.fixture';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
 const organisationId = '00000000-0000-4000-8000-0000000000a1';
 
-const switchedOnModules = vi.hoisted(() => ({ current: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => switchedOnModules.current }));
-
 const blankDetails = { company_name: '', company_address: '', company_email: '', payment_instructions: '' };
 const blankBank = { bank_account_name: '', bank_account_number: '', bank_sort_code: '' };
 const numberingDefaults = { payment_terms_days: 30, financial_year_start_month: 4, invoice_prefix: 'INV', next_invoice_number: 1 };
 const columnDefaults = { ...blankDetails, ...blankBank, ...numberingDefaults };
-const books = { settingsRow: null as Record<string, unknown> | null, highestInvoice: null as { invoice_number: number } | null };
+const books: BooksSettingsWorld = { settingsRow: null, highestInvoice: null };
 const upserts: Record<string, unknown>[] = [];
-const booksDatabase = {
-	from: (table: string) => {
-		const answer = table === 'books_invoices' ? books.highestInvoice : books.settingsRow;
-		const chain = {
-			select: () => chain,
-			eq: () => chain,
-			order: () => chain,
-			limit: () => chain,
-			maybeSingle: () => chain,
-			upsert: (row: Record<string, unknown>) => {
-				upserts.push(row);
-				books.settingsRow = { ...columnDefaults, ...books.settingsRow, ...row };
-				return chain;
-			},
-			then: (resolve: (value: unknown) => unknown) => resolve({ data: answer, error: null })
-		};
-		return chain;
-	}
-};
+const booksDatabase = booksSettingsDatabase(books, upserts, columnDefaults);
 const nigel = {
 	accountId: 'nigel',
 	isStaff: false,

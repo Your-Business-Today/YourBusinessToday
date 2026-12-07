@@ -1,14 +1,10 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import '$lib/server/mcp/actions/booksYourBusinessTodayMocks';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { clearLedgerTables } from '$lib/server/mcp/actions/booksLedgerDatabase.fixture';
 import { bankLineSupabase, organisationId, runOnTheBankLines as run } from '$lib/server/mcp/actions/booksBankLineDatabase.fixture';
 import { holdReconciledBooks, statementLines } from '$lib/server/mcp/actions/booksBankReconciliationWorld.fixture';
 import { readBankPage } from './bankPage';
 import type { SupabaseClient } from '@supabase/supabase-js';
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 const coffee = { date: '2026-11-09', counterparty: 'COSTA COFFEE', reference: '', kind: 'CONTACTLESS', amount: -3.45, balanceAfter: 970.15 };
 
