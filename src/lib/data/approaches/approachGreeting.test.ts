@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { greetedNameOf, greetingRefusal, isMailboxOf } from './approachGreeting';
+import { greetedNameOf, greetingFittedTo, greetingRefusal, isMailboxOf } from './approachGreeting';
 
 const body = (greeting: string) => `${greeting}\n\nI'm Nigel from Your Business Today.\n\nNigel Reilly`;
 
@@ -39,5 +39,16 @@ describe('a greeting that fits its address', () => {
 	it('keeps a name on the person’s own mailbox, and a generic greeting anywhere', () => {
 		expect(greetingRefusal(body('Hi Alex,'), 'alex@sheengate.co.uk')).toBeNull();
 		expect(greetingRefusal(body('Hello,'), 'sales@sheengate.co.uk')).toBeNull();
+	});
+});
+
+describe('a greeting fitted to a new address', () => {
+	it('swaps a name the address does not carry for the generic greeting', () => {
+		expect(greetingFittedTo(body('Hi Alex,'), 'sales@sheengate.co.uk')).toBe(body('Hello,'));
+	});
+
+	it('leaves a greeting that already fits', () => {
+		expect(greetingFittedTo(body('Hi Alex,'), 'alex@sheengate.co.uk')).toBe(body('Hi Alex,'));
+		expect(greetingFittedTo(body('Hello,'), 'alex@sheengate.co.uk')).toBe(body('Hello,'));
 	});
 });

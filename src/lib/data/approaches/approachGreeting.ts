@@ -40,3 +40,15 @@ export function greetingRefusal(body: string, toEmail: string): string | null {
 		`when the name is in the address. Open with "${genericGreeting}" instead.${nothingDrafted}`
 	);
 }
+
+/** The body with its greeting swapped for the generic one, everything after it kept as written. */
+export function withGenericGreeting(body: string): string {
+	const [, ...afterGreeting] = paragraphsOf(body);
+	return [genericGreeting, ...afterGreeting].join('\n\n');
+}
+
+/** The body as it reads to the address: its greeting made generic when it names someone the address does not. */
+export function greetingFittedTo(body: string, toEmail: string): string {
+	const isFitting = greetingRefusal(body, toEmail) === null;
+	return isFitting ? body : withGenericGreeting(body);
+}
