@@ -18,9 +18,13 @@ export function currentTurn(messages: TurnMessage[]): ConversationTurn | null {
 
 /** The latest message that asks someone a question they have not spoken on since. */
 export function openQuestion(messages: TurnMessage[]): TurnMessage | null {
+	return openQuestions(messages).at(-1) ?? null;
+}
+
+/** Every message that asks someone a question they have not spoken on since, oldest first. */
+export function openQuestions<Message extends TurnMessage>(messages: Message[]): Message[] {
 	const questions = messages.filter((message) => message.awaiting !== null);
-	const stillOpen = questions.filter((question) => !hasBeenAnswered(question, messages));
-	return stillOpen.at(-1) ?? null;
+	return questions.filter((question) => !hasBeenAnswered(question, messages));
 }
 
 function hasBeenAnswered(question: TurnMessage, messages: TurnMessage[]): boolean {

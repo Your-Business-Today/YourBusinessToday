@@ -1,8 +1,8 @@
 import { askKindLabels, type AskKind } from '$lib/data/askKind';
 import { accountNameLookup } from '$lib/data/accountNames';
 import { formatBritishDate } from '$lib/data/britishDate';
-import { handOffLabel } from '$lib/data/turnLabels';
-import { currentTurn } from '$lib/data/currentTurn';
+import { handOffLabel, type NameOf } from '$lib/data/turnLabels';
+import { openHandOffs, type OpenHandOff } from '$lib/data/openHandOffs';
 import { postedViaChannels } from '$lib/data/conversationTurn';
 import { withAuthorNames, type NamedMessage } from '$lib/server/conversations/withAuthorNames';
 import type { Account } from '$lib/server/accounts/accountRecord';
@@ -38,9 +38,15 @@ function askKindNote(askKind: AskKind | null): string {
 }
 
 function batonLine(messages: ConversationMessage[], accounts: Account[]): string {
-	const turn = currentTurn(messages);
-	if (turn === null || turn.awaiting === null) return 'Baton: nobody is waiting on anything.';
-	const holder = handOffLabel(turn.awaiting, accountNameLookup(accounts), nobodyViewing);
-	const pickedUp = turn.pickedUpAt === null ? 'not picked up yet' : 'picked up';
-	return `Baton: waiting on ${holder} since ${formatBritishDate(turn.since)}, ${pickedUp}.`;
+	const holders = openHandOffs(messages);
+	if (holders.length === 0) return 'Baton: nobody is waiting on anything.';
+	const nameOf = accountNameLookup(accounts);
+	const waits = holders.map((holder) => waitPhrase(holder, nameOf));
+	return `Baton: waiting on ${waits.join('; and on ')}.`;
+}
+
+function waitPhrase(holder: OpenHandOff, nameOf: NameOf): string {
+	const name = handOffLabel(holder.handOff, nameOf, nobodyViewing);
+	const pickedUp = holder.isPickedUp ? 'picked up' : 'not picked up yet';
+	return `${name} since ${formatBritishDate(holder.since)}, ${pickedUp}`;
 }
