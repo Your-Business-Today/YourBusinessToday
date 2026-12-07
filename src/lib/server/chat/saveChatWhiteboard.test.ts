@@ -1,13 +1,11 @@
+import './financeAndOldRoomMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { saveChatWhiteboard } from './saveChatWhiteboard';
 import { chatWhiteboardRefusals } from '$lib/data/chat/chatWhiteboardRules';
 import { chatMessageRefusals } from '$lib/data/chat/chatMessageRules';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-const finance = { id: 'finance', name: 'Finance', purpose: '', parentRoomId: null, isGeneral: false, isArchived: false };
-const oldRoom = { ...finance, id: 'old', name: 'Old', isArchived: true };
 const names: Record<string, string> = { james: 'James', sam: 'Sam' };
-vi.mock('./readChatRooms', () => ({ readChatRooms: async () => [finance, oldRoom] }));
 vi.mock('./nameChatWhiteboards', () => ({ nameWhiteboard: async (board: { lastSavedByAccountId: string }) => ({ ...board, lastSavedByName: names[board.lastSavedByAccountId] }) }));
 
 const openedAt = '2026-11-23T13:30:00.123456+00:00';
