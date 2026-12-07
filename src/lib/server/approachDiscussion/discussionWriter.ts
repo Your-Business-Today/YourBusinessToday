@@ -32,16 +32,16 @@ export async function readMessageRows(supabase: SupabaseClient, approachId: stri
 	return data;
 }
 
-/** An email waiting to go, with the wording it holds now. */
-export type WaitingEmail = { approachId: string; wording: ReplacedWording };
+/** An email waiting to go, with the wording it holds now and the address it goes to. */
+export type WaitingEmail = { approachId: string; wording: ReplacedWording; toEmail: string };
 
 /** The email waiting to go to any of the firms named, the latest written; null when none waits. */
 export async function findWaitingEmail(supabase: SupabaseClient, companyNumbers: string[]): Promise<WaitingEmail | null> {
-	const waiting = supabase.from(approachTables.approaches).select('id, subject, body').in('company_number', companyNumbers).in('state', waitingToGo);
+	const waiting = supabase.from(approachTables.approaches).select('id, subject, body, to_email').in('company_number', companyNumbers).in('state', waitingToGo);
 	const { data, error } = await waiting.order('drafted_at', { ascending: false }).limit(1).maybeSingle();
 	if (error) throw error;
 	if (data === null) return null;
-	return { approachId: data.id as string, wording: { subject: data.subject as string, body: data.body as string } };
+	return { approachId: data.id as string, wording: { subject: data.subject as string, body: data.body as string }, toEmail: data.to_email as string };
 }
 
 /** The wording one email waiting to go holds now; null when it has gone or been taken out. */
