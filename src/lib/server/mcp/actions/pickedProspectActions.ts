@@ -49,7 +49,8 @@ export const pickedProspectActions: McpAction[] = [
 		guidance:
 			'Business-contact data only: an address the firm publishes for itself, such as office@ or the director’s work address on ' +
 			'its own site. Never an address from somewhere else about a person, never a guess at a pattern, and never a page behind a ' +
-			'login: LinkedIn, X, Facebook and Instagram are refused. Recording again replaces what was kept.',
+			'login: LinkedIn, X, Facebook and Instagram are refused. An address at a free mailbox provider such as gmail.com is refused: ' +
+			'a firm with no domain of its own is not approached, so record no email. Recording again replaces what was kept.',
 		inputSchema: objectSchema(
 			{
 				companyNumber: textField('The firm’s company number, as list_picked_prospects gives it'),

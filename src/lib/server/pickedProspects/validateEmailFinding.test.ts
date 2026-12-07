@@ -21,6 +21,10 @@ describe('an email found for a picked firm', () => {
 		expect(readEmailFinding('office@brightwell-joinery.co.uk', 'https://www.linkedin.com/company/brightwell')).toContain('behind a login');
 	});
 
+	it('refuses an address at a free mailbox provider, since a firm with no domain of its own is not approached', () => {
+		expect(readEmailFinding('infomadadeli@gmail.com', contactPage)).toContain('free mailbox provider');
+	});
+
 	it('refuses an address longer than its column holds', () => {
 		const longAddress = `${'a'.repeat(250)}@b.co`;
 		expect(readEmailFinding(longAddress, contactPage)).toContain('longer than an email address can be');
