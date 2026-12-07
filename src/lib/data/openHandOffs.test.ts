@@ -24,12 +24,12 @@ describe('everyone a thread is waiting on', () => {
 
 	it('names both people when open asks wait on two, first asked first', () => {
 		const holders = openHandOffs([asked(jeremy, '2026-12-01'), asked(nigel, '2026-12-02')]);
-		expect(holders.map((holder) => holder.handOff.accountId)).toEqual([jeremy, nigel]);
+		expect(holders.map(({ handOff }) => handOff.accountId)).toEqual([jeremy, nigel]);
 	});
 
 	it('drops the person who has answered and keeps the one who has not', () => {
 		const messages = [asked(jeremy, '2026-12-01'), asked(nigel, '2026-12-02'), said(nigel, '2026-12-03')];
-		expect(openHandOffs(messages).map((holder) => holder.handOff.accountId)).toEqual([jeremy]);
+		expect(openHandOffs(messages).map(({ handOff }) => handOff.accountId)).toEqual([jeremy]);
 	});
 
 	it('names one person once however many asks wait on them, since the first', () => {
@@ -40,7 +40,7 @@ describe('everyone a thread is waiting on', () => {
 
 	it('keeps a person and their Claude apart', () => {
 		const messages = [asked(jeremy, '2026-12-01'), asked(jeremy, '2026-12-02', awaitingKinds.claude)];
-		const kinds = openHandOffs(messages).map((holder) => holder.handOff.kind);
+		const kinds = openHandOffs(messages).map(({ handOff }) => handOff.kind);
 		expect(kinds).toEqual([awaitingKinds.person, awaitingKinds.claude]);
 	});
 
