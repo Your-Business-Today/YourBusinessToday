@@ -1,12 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
-import { blankOrganisationDetails } from '$lib/data/organisationRules';
+import './booksJewelMocks';
+import { describe, expect, it } from 'vitest';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
 import { heldInvoice, holdDraftInvoice, invoiceId, runOnTheLedger as run } from './booksInvoicePostingWorld.fixture';
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ ...blankOrganisationDetails, id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 describe('send_invoice where email is not set up', () => {
 	it('answers that email is not set up here and keeps a skipped sending', async () => {

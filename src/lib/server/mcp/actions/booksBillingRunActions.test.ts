@@ -1,18 +1,10 @@
+import './booksYourBusinessTodayMocks';
+import './booksOutboxMocks';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { blankOrganisationDetails } from '$lib/data/organisationRules';
-import type { TransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
+import { outbox } from './booksOutbox.fixture';
 import { archivedCustomerId } from './booksBillingScheduleWorld.fixture';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
 import { heldSchedule, holdBooksForTheRun, monthlyFees, raisedInvoices, run, sendings } from './booksBillingRunWorld.fixture';
-
-const outbox = vi.hoisted(() => ({ emails: [] as TransactionalEmail[], delivery: 'sent' as 'sent' | 'skipped' | 'failed' }));
-vi.mock('$lib/server/email/sendTransactionalEmail', () => ({
-	sendTransactionalEmail: async (email: TransactionalEmail) => (outbox.emails.push(email), outbox.delivery)
-}));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ ...blankOrganisationDetails, id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 const firstOfDecember = new Date('2026-12-01T09:00:00Z');
 

@@ -1,15 +1,11 @@
+import './booksYourBusinessTodayMocks';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { blankOrganisationDetails } from '$lib/data/organisationRules';
 import { billingSchedulesSource } from '$lib/server/watch/billingSchedulesSource';
 import { databaseStepStanding, standDatabaseStepsDown } from './booksLedgerCalls.fixture';
 import { holdBooksForTheRun, monthlyFees, raisedInvoices, run, runSupabase, sendings } from './booksBillingRunWorld.fixture';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 vi.mock('$lib/server/email/sendTransactionalEmail', () => ({ sendTransactionalEmail: async () => 'sent' }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ ...blankOrganisationDetails, id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 const knock = () => billingSchedulesSource.run(runSupabase as unknown as SupabaseClient, { resumeMarker: '', wasLastRunFinished: true }, async () => {});
 
