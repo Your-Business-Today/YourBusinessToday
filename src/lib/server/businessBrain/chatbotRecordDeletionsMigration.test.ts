@@ -4,7 +4,7 @@ import { businessBrainChatbotLimits } from '$lib/data/businessBrainChatbotRules'
 import { chatbotRecordDeletionReasons, chatbotRecordKeepingLimits } from '$lib/data/chatbotRecordKeepingRules';
 import { findDataLoss } from '$lib/server/migrations/migrationDataLoss';
 import { managerRule, moduleRule } from './businessBrainMigrationRules.fixture';
-import { expectReadOnlyUnder } from '$lib/server/migrations/migrationStatements.fixture';
+import { expectReadOnlyUnder } from '$lib/server/testing/migrationExpectations';
 
 const migrationFile = 'migrations/0292_business_brain_chatbot_record_deletions.sql';
 const migration = readFileSync(migrationFile, 'utf8');

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { businessBrainFileLimits } from '$lib/data/businessBrainFileRules';
 import { businessBrainFilesBucket } from './businessBrainFileStorage';
-import { tablesCreatedIn } from '$lib/server/migrations/migrationStatements.fixture';
+import { tablesCreatedIn } from '$lib/server/testing/migrationStatements';
 
 const migration = readFileSync('migrations/0157_business_brain_files.sql', 'utf8');
 const statements = migration.replace(/--.*$/gm, '');

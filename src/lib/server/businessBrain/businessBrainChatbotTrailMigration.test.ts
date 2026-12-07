@@ -5,7 +5,8 @@ import { businessBrainChatbotLimits } from '$lib/data/businessBrainChatbotRules'
 import { businessBrainReadLimits, businessBrainPartKinds } from '$lib/data/businessBrainRules';
 import { findDataLoss } from '$lib/server/migrations/migrationDataLoss';
 import { managerRule, moduleRule, oldBrainTablePattern } from './businessBrainMigrationRules.fixture';
-import { expectReadOnlyUnder, tablesCreatedIn } from '$lib/server/migrations/migrationStatements.fixture';
+import { expectReadOnlyUnder } from '$lib/server/testing/migrationExpectations';
+import { tablesCreatedIn } from '$lib/server/testing/migrationStatements';
 
 const migrationFile = 'migrations/0175_business_brain_chatbot_questions.sql';
 const migration = readFileSync(migrationFile, 'utf8');

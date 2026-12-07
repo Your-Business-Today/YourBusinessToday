@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { businessBrainChatbotLimits } from '$lib/data/businessBrainChatbotRules';
 import { findDataLoss } from '$lib/server/migrations/migrationDataLoss';
 import { managerRule, moduleRule, oldBrainTablePattern } from './businessBrainMigrationRules.fixture';
-import { policiesIn, tablesCreatedIn } from '$lib/server/migrations/migrationStatements.fixture';
+import { policiesIn, tablesCreatedIn } from '$lib/server/testing/migrationStatements';
 
 const migrationFile = 'migrations/0161_business_brain_chatbots.sql';
 const migration = readFileSync(migrationFile, 'utf8');

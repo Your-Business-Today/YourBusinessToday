@@ -1,24 +1,10 @@
+import './brandDraftingMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { builtInTraits } from '$lib/brand/traits/traitCatalogue';
 import { contentPiece, contentPieceId } from './brandContentFixtures';
+import { draftingWorld } from './brandDraftingWorld';
 import { runContentAction } from './brandContentTestWorld';
 
-vi.mock('$env/static/public', () => ({ PUBLIC_SUPABASE_URL: 'https://files.example/', PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'a-key' }));
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
-
-const world = vi.hoisted(() => ({ stage: 'idea' as string | null, redrafted: [] as unknown[], kept: [] as unknown[] }));
-vi.mock('$lib/server/organisations/getOrganisation', async () => {
-	const { jewel } = await import('./brandContentFixtures');
-	return { getOrganisation: async () => jewel };
-});
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['brand'] }));
-vi.mock('$lib/server/brandKits/loadBrandKit', () => ({ loadBrandKit: async () => ({ catalogue: builtInTraits, decisions: [] }) }));
-vi.mock('$lib/server/brandKits/keepBrandSummary', () => ({ findBrandSummary: async () => 'Fire safety, plainly said' }));
-vi.mock('$lib/server/brandContent/keepContentPiece', async (importOriginal) => ({
-	...(await importOriginal<object>()),
-	keepContentPiece: async (_supabase: unknown, piece: unknown) => `piece-${world.kept.push(piece)}`
-}));
+const world = vi.hoisted(() => ({ stage: 'idea' as string | null, redrafted: [] as unknown[] }));
 vi.mock('$lib/server/brandContent/findContentPiece', () => ({
 	findContentPiece: async () => (world.stage === null ? null : { piece: { ...contentPiece, stage: world.stage }, reviews: [] })
 }));
@@ -30,13 +16,16 @@ vi.mock('$lib/server/brandContent/findContentPieceStage', () => ({ findContentPi
 const changes = { contentPieceId, caption: 'Shut it behind you' };
 
 describe('drafting a piece already on the plan again', () => {
-	beforeEach(() => Object.assign(world, { stage: 'idea', redrafted: [], kept: [] }));
+	beforeEach(() => {
+		Object.assign(world, { stage: 'idea', redrafted: [] });
+		draftingWorld.kept = [];
+	});
 
 	it('writes an idea up on its planned day, rather than starting a new piece', async () => {
 		const answer = await runContentAction('draft_content', { ...changes, script: 'A door closes.' });
 		expect(answer).toContain('Wrote up the idea as “Fire doors”');
 		expect(world.redrafted[0]).toMatchObject({ organisationId: 'jewel', contentPieceId, kind: null });
-		expect(world.kept).toHaveLength(0);
+		expect(draftingWorld.kept).toHaveLength(0);
 	});
 
 	it('changes a drafted piece with what is given and keeps what is left out', async () => {

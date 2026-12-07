@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { boardPaperFileKinds, boardPaperLimits } from '$lib/data/boardroomPaperRules';
 import { boardroomPapersBucket } from './boardroomPaperStorage';
-import { tablesCreatedIn } from '$lib/server/migrations/migrationStatements.fixture';
+import { tablesCreatedIn } from '$lib/server/testing/migrationStatements';
 
 const migration = readFileSync('migrations/0160_boardroom_agenda_papers.sql', 'utf8');
 const statements = migration.replace(/--.*$/gm, '');
