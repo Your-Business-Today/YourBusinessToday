@@ -1,3 +1,4 @@
+import './businessBrainJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { chatbotRecordKeepingActions } from './chatbotRecordKeepingActions';
 import { keptDaysRefusal } from '$lib/server/businessBrain/validateChatbotRecordKeeping';
@@ -8,8 +9,6 @@ import type { McpCaller } from '../resolveMcpCaller';
 
 const record = vi.hoisted(() => ({ questionIds: [] as string[], deleted: [] as Record<string, unknown>[], keptDays: [] as (number | null)[] }));
 
-vi.mock('$lib/server/organisations/getOrganisation', () => ({ getOrganisation: async () => ({ id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' }) }));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['business_brain'] }));
 vi.mock('$lib/server/businessBrain/deleteChatbotQuestion', async (original) => ({
 	...(await original<object>()),
 	isQuestionOnTheRecord: async (_supabase: unknown, _organisationId: string, questionId: string) => record.questionIds.includes(questionId),

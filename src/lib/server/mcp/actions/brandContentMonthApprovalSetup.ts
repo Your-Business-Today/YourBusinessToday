@@ -1,11 +1,6 @@
-import './brandJewelMocks';
+import './brandBuiltInKitMocks';
 import { vi } from 'vitest';
 
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['brand'] }));
-vi.mock('$lib/server/brandKits/loadBrandKit', async () => {
-	const { builtInTraits } = await import('$lib/brand/traits/traitCatalogue');
-	return { loadBrandKit: async () => ({ catalogue: builtInTraits, decisions: [] }) };
-});
 vi.mock('$lib/server/brandContent/findPostPictures', () => ({
 	findPostPictures: async () => new Map([['doors', { needed: 'The team at a fire door', expectedFrom: 'Site team', chosen: [] }]])
 }));

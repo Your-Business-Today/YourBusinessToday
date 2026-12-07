@@ -1,3 +1,4 @@
+import './businessBrainJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { chatbotId, chatbotReading, membersDatabase, personSignedInAs, processPageId, stuartOnSiteTeam } from './chatbotReadingFixtures';
 import { chatbotTrailActions } from './businessBrainChatbotTrailActions';
@@ -14,8 +15,6 @@ vi.mock('$lib/server/businessBrain/recordChatbotAnswer', () => ({
 	isQuestionAnswered: async (_supabase: unknown, questionId: string) => trail.answers.some((answer) => answer.questionId === questionId),
 	recordChatbotAnswer: async (_supabase: unknown, _place: unknown, _asker: unknown, given: Record<string, unknown>) => void trail.answers.push(given)
 }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({ getOrganisation: async () => ({ id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' }) }));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['business_brain'] }));
 vi.mock('$lib/server/businessBrain/readBusinessBrainChatbots', async () => {
 	const { siteTeam } = await import('./businessBrainChatbotFixtures');
 	return { readBusinessBrainChatbots: async () => [siteTeam] };

@@ -1,3 +1,4 @@
+import './businessBrainJewelMocks';
 import { describe, expect, it, vi } from 'vitest';
 import { businessBrainDomainActions } from './businessBrainDomainActions';
 import { invoicesPassed, signedWord } from './businessBrainDomainFixtures';
@@ -6,10 +7,6 @@ import type { McpCaller } from '../resolveMcpCaller';
 
 const filed = vi.hoisted(() => ({ pages: [] as Record<string, unknown>[] }));
 
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async () => ({ id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['business_brain'] }));
 vi.mock('$lib/server/businessBrain/readDomainPages', async () => {
 	const { readDomainPageFacts } = await import('$lib/data/businessBrainDomainFacts');
 	return { readDomainPages: async () => filed.pages.map((page) => ({ ...page, facts: readDomainPageFacts(page.facts) })) };

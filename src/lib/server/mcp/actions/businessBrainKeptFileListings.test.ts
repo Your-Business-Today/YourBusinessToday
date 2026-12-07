@@ -1,3 +1,4 @@
+import './businessBrainJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { brainAction as action, nigelOnJewel, openingHours, pageId, staffHandbook } from './businessBrainReadingFixtures';
 import { handbookFileId, handbookPdf, sitePhoto } from './businessBrainKeptFileFixtures';
@@ -7,10 +8,6 @@ const brain = vi.hoisted(() => ({
 	kept: { keptCount: 0, unnamed: [] as unknown[], unnamedCount: 0 }
 }));
 
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async () => ({ id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['business_brain'] }));
 vi.mock('$lib/server/businessBrain/readBusinessBrainIndex', () => ({ readBusinessBrainIndex: async () => ({ entries: [openingHours], pageCount: 1 }) }));
 vi.mock('$lib/server/businessBrain/readBusinessBrainPageWhole', () => ({
 	readBusinessBrainPageWhole: async () => ({ ...openingHours, parentPageId: null, body: 'Eight to six.', facts: {}, source: staffHandbook })
