@@ -4,6 +4,7 @@ import { insertApproach } from './approachWriter';
 import { openBatchId } from './approachBatchWriter';
 import { readFirmsToCover } from '$lib/server/prospectLinks/readLinkGroups';
 import { researchGap } from '$lib/server/prospectResearch/researchGap';
+import { greetingRefusal } from '$lib/data/approaches/approachGreeting';
 import type { ApproachWording } from './validateApproachDraft';
 
 export const notReadyToApproach =
@@ -17,14 +18,16 @@ export type DraftedApproach = { batchId: string; toEmail: string; coveredCompany
 
 /**
  * Adds the approach to the open batch, addressed to the email kept for the firm and regarding every firm it is
- * linked with; nothing is sent. Refused until all five findings are kept, naming the ones missing. Answers where it
- * landed, or the refusal.
+ * linked with; nothing is sent. Refused until all five findings are kept, naming the ones missing, and when its greeting
+ * names someone the address does not. Answers where it landed, or the refusal.
  */
 export async function draftApproach(supabase: SupabaseClient, wording: ApproachWording, draftedBy: string): Promise<DraftedApproach | string> {
 	const gap = await researchGap(supabase, wording.companyNumber);
 	if (gap !== null) return gap;
 	const picked = await getReadyToApproach(supabase, wording.companyNumber);
 	if (picked === null) return notReadyToApproach;
+	const greetingMisfit = greetingRefusal(wording.body, picked.email);
+	if (greetingMisfit !== null) return greetingMisfit;
 	const [batchId, coveredCompanyNumbers] = await Promise.all([openBatchId(supabase), readFirmsToCover(supabase, wording.companyNumber)]);
 	await insertApproach(supabase, batchId, { ...wording, toEmail: picked.email, coveredCompanyNumbers }, draftedBy);
 	return { batchId, toEmail: picked.email, coveredCompanyNumbers };

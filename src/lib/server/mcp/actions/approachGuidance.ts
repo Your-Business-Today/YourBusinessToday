@@ -1,5 +1,6 @@
 import { approachesPerDay } from '$lib/data/approaches/approachRules';
 import { aiFirstMessage, senderVoice } from './aiFirstMessage';
+import { genericGreeting } from '$lib/data/approaches/approachGreeting';
 import { salesMeetingHost } from '$lib/data/preOnboarding/salesMeetingHost';
 
 const sender = salesMeetingHost.name;
@@ -33,8 +34,10 @@ const shapeOfTheEmail =
 	'signage, such as "Elmfield House Dental". Never by its registered name with Ltd or Limited, and never by a ' +
 	'building, house name or address line from Companies House, such as "Elmfield House". When its pages give no ' +
 	'trading name, draft nothing and say so, for a person to find it. ' +
-	'The email runs in this order. Greet the person its pages name as running it, by first name, or the firm when ' +
-	`they name nobody. Open with one paragraph: who ${senderFirstName} is, the message, and that he would love this firm ` +
+	'The email runs in this order. Greet the person its pages name as running it by first name only when the email ' +
+	'goes to their own mailbox, their name in the address such as alex@ or alex.smith@. When it goes to a shared ' +
+	`address such as sales@, info@, hello@ or enquiries@, or the pages name nobody, open with "${genericGreeting}" and no ` +
+	`name: a name on a shared inbox is refused. Open with one paragraph: who ${senderFirstName} is, the message, and that he would love this firm ` +
 	'to be the next. Show you understand the firm in the same paragraph, pitched to its scale: ' + scaleOfTheDetail +
 	' Then the three parts of the case, ' +
 	'one paragraph each, in this order: the race, the savings, the growth. Each is three to five short sentences of ' +
