@@ -27,6 +27,16 @@ export function namedFile(input: Record<string, unknown>) {
 	return { filename: readText(input, 'filename'), mimeType: readText(input, 'mimeType') };
 }
 
+/** A small file sent as base64 through the connector, named and measured with its bytes, or why it cannot be taken. */
+export function readInlineUpload(input: Record<string, unknown>) {
+	const bytes = Buffer.from(readText(input, 'contentBase64'), 'base64');
+	const upload = { ...namedFile(input), byteCount: bytes.byteLength };
+	const problem = validateAttachmentUpload(upload);
+	if (problem !== null) return problem;
+	if (upload.byteCount > maxInlineAttachmentByteCount) return tooBigToRelay;
+	return { ...upload, bytes };
+}
+
 /** Opens a one-time link in storage for a file the box will send there itself. */
 export const grantBoxUpload: UploadBoxStep = async (caller, task, input) => {
 	const upload = { ...namedFile(input), byteCount: Number(input.byteCount) };
@@ -53,12 +63,8 @@ export const recordBoxUpload: UploadBoxStep = async (caller, task, input) => {
 
 /** Takes a small file's bytes through the connector, for a host that will not let the box reach storage. */
 export const attachBoxFile: UploadBoxStep = async (caller, task, input) => {
-	const bytes = Buffer.from(readText(input, 'contentBase64'), 'base64');
-	const upload = { ...namedFile(input), byteCount: bytes.byteLength };
-	const problem = validateAttachmentUpload(upload);
-	if (problem !== null) return refusedBecause(problem);
-	if (upload.byteCount > maxInlineAttachmentByteCount) return refusedBecause(tooBigToRelay);
-	const file = { ...upload, bytes };
+	const file = readInlineUpload(input);
+	if (typeof file === 'string') return refusedBecause(file);
 	const attachmentId = await storeTaskAttachment(caller.supabase, task.id, caller.accountId, file);
-	return attachedAs({ attachmentId, filename: upload.filename, byteCount: upload.byteCount });
+	return attachedAs({ attachmentId, filename: file.filename, byteCount: file.byteCount });
 };

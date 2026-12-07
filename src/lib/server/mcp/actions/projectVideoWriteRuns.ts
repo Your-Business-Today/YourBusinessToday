@@ -2,10 +2,10 @@ import { changeVideoDetails, removeProjectVideo } from '$lib/server/projectVideo
 import { validateVideoChanges } from '$lib/projectVideos/validateVideoDetails';
 import { validateVideoGiven } from '$lib/projectVideos/validateVideoGiven';
 import { describeVideoRecording, describeVideoUpload } from './describeVideoUpload';
-import { findKeptVideo } from '$lib/server/projectVideos/findProjectVideos';
+import { keptProjectVideo } from './keptProjectVideo';
 import { grantVideoUpload } from '$lib/server/projectVideos/grantVideoUpload';
 import { noReachableProject, reachableProject } from '../projectAccess';
-import { noSuchVideo, videosPageAddress } from './describeProjectVideos';
+import { videosPageAddress } from './describeProjectVideos';
 import { readText } from '../actionTypes';
 import { recordVideoUpload } from '$lib/server/projectVideos/recordVideoUpload';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -36,10 +36,9 @@ export async function recordProjectVideo(caller: McpCaller, input: Input): Promi
 export async function updateProjectVideo(caller: McpCaller, input: Input): Promise<string> {
 	const changes = validateVideoChanges(input);
 	if (typeof changes === 'string') return `Not changed: ${changes}. Nothing was changed.`;
-	const project = await reachableProject(caller, readText(input, 'projectId'));
-	if (project === null) return noReachableProject;
-	const video = await findKeptVideo(caller.supabase, project.id, readText(input, 'videoId'));
-	if (video === null) return noSuchVideo;
+	const kept = await keptProjectVideo(caller, input);
+	if (typeof kept === 'string') return kept;
+	const { project, video } = kept;
 	await changeVideoDetails(caller.supabase, video, changes);
 	const library = changes.library ?? video.library;
 	return `"${changes.title ?? video.title}" is changed: ${Object.keys(changes).join(', ')}. It shows at ${videosPageAddress(project, library)}.`;
@@ -47,10 +46,9 @@ export async function updateProjectVideo(caller: McpCaller, input: Input): Promi
 
 /** Takes a video and its files out of the project's library. */
 export async function deleteProjectVideo(caller: McpCaller, input: Input): Promise<string> {
-	const project = await reachableProject(caller, readText(input, 'projectId'));
-	if (project === null) return noReachableProject;
-	const video = await findKeptVideo(caller.supabase, project.id, readText(input, 'videoId'));
-	if (video === null) return noSuchVideo;
+	const kept = await keptProjectVideo(caller, input);
+	if (typeof kept === 'string') return kept;
+	const { project, video } = kept;
 	await removeProjectVideo(caller.supabase, video);
 	const { videosAre } = videoLibraryWords[video.library];
 	return `"${video.title}" and its files are out of ${project.name}'s ${videosAre}.`;
