@@ -114,7 +114,7 @@ All code follows the conventions in [CLAUDE.md](./CLAUDE.md).
 <sub>measured 2026-12-07 · project-process kit 1.61.0</sub>
 </td></tr></table>
 
-7,904 files · backend 2,146 · frontend 1,473 · shared 1,365 · tests 1,345 · api 950 · database 340 · tooling 170 · docs 96 · infrastructure 19
+7,907 files · backend 2,146 · frontend 1,473 · shared 1,366 · tests 1,347 · api 950 · database 340 · tooling 170 · docs 96 · infrastructure 19
 
 The site by route: 106 routes, 945 components, 0 pieces of markup written by hand where a widget should be — [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md), refreshed alone by *"Run the widget identification"*.
 
@@ -126,24 +126,24 @@ Brand and widget designs: brand checked never, 9 widget sheets checked 2026-12-0
 | Element | Reading | Score | Weight | 0% at |
 | --- | --- | --- | --- | --- |
 | **Standard baseline checks** | | **99.9%** | **60** | |
-| Files over the line limit | 0 in 7112 files | 100.0% | 10 | 50% of files |
+| Files over the line limit | 0 in 7115 files | 100.0% | 10 | 50% of files |
 | Worst file, in limits over | 0 | 100.0% | 5 | 9 |
-| Functions over the line limit | 0 in 11104 functions | 100.0% | 8 | 25% of functions |
-| Else blocks | 0 in 10418 branches | 100.0% | 5 | 50% of branches |
+| Functions over the line limit | 0 in 11113 functions | 100.0% | 8 | 25% of functions |
+| Else blocks | 0 in 10420 branches | 100.0% | 5 | 50% of branches |
 | Duplication % | 0.03 | 99.9% | 8 | 20 |
-| Explanatory comment lines | 0 in 269.01 thousand lines | 100.0% | 4 | 50 per thousand lines |
-| Inline magic values | 0 in 269.01 thousand lines | 100.0% | 4 | 20 per thousand lines |
-| Orphan components and functions | 0 in 12061 components and functions | 100.0% | 4 | 10% of components and functions |
-| Long member chain lines | 0 in 269.01 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Deeply indented lines | 0 in 269.01 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Overlong function names | 0 in 11104 functions | 100.0% | 4 | 10% of functions |
+| Explanatory comment lines | 0 in 269.15 thousand lines | 100.0% | 4 | 50 per thousand lines |
+| Inline magic values | 0 in 269.15 thousand lines | 100.0% | 4 | 20 per thousand lines |
+| Orphan components and functions | 0 in 12070 components and functions | 100.0% | 4 | 10% of components and functions |
+| Long member chain lines | 0 in 269.15 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Deeply indented lines | 0 in 269.15 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Overlong function names | 0 in 11113 functions | 100.0% | 4 | 10% of functions |
 | **Design pattern file count** | | **100.0%** | **10** | |
 | Files the patterns predict but are missing | 0 in 341 predicted files | 100.0% | 10 | 50% of predicted files |
 | Entities outside their expected file count | not measured | not measured | — | 50% of entities |
 | **Prose** | | **100.0%** | **20** | |
-| Conditions with calls tangled inside calls | 0 in 10418 branches | 100.0% | 8 | 25% of branches |
-| Conditions compared to a raw literal | 0 in 10418 branches | 100.0% | 6 | 25% of branches |
-| Accessor names that want to be a property | 0 in 11104 functions | 100.0% | 6 | 10% of functions |
+| Conditions with calls tangled inside calls | 0 in 10420 branches | 100.0% | 8 | 25% of branches |
+| Conditions compared to a raw literal | 0 in 10420 branches | 100.0% | 6 | 25% of branches |
+| Accessor names that want to be a property | 0 in 11113 functions | 100.0% | 6 | 10% of functions |
 | **Widget adoption** | | **100.0%** | **8** | |
 | Markup written by hand where a widget should be | 0 in 722 widget slots | 100.0% | 8 | 50% of widget slots |
 | **Input validation** | | **100.0%** | **8** | |
@@ -154,20 +154,20 @@ Each element scores 100% with no offenders and falls in a straight line to 0% wh
 </details>
 
 <details>
-<summary><strong>The repository by area: 7,904 files</strong></summary>
+<summary><strong>The repository by area: 7,907 files</strong></summary>
 
 | Area | Files | Of which audited source | Source lines |
 | --- | --- | --- | --- |
 | backend | 2,146 | 2,133 | 72,556 |
 | frontend | 1,473 | 1,343 | 44,568 |
-| shared | 1,365 | 1,346 | 47,755 |
-| tests | 1,345 | 1,324 | 61,492 |
-| api | 950 | 949 | 42,013 |
+| shared | 1,366 | 1,347 | 47,790 |
+| tests | 1,347 | 1,326 | 61,583 |
+| api | 950 | 949 | 42,025 |
 | database | 340 | 8 | 254 |
 | tooling | 170 | 9 | 370 |
 | docs | 96 | 0 | 0 |
 | infrastructure | 19 | 0 | 0 |
-| **whole repository** | **7,904** | **7,112** | **269,008** |
+| **whole repository** | **7,907** | **7,115** | **269,146** |
 
 </details>
 

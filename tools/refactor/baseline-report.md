@@ -1,10 +1,10 @@
 # Refactor audit — baseline after round 22
 
-Generated 2026-12-07 from refactor/round-22, replacing the baseline after round 21 (a0e935aa).
+Generated 2026-12-07 from refactor/round-22 with staging at 1781ba7e merged in, replacing the baseline after round 21 (a0e935aa).
 
 ## Headline
 
-**Code quality score 99.9% → 99.9%.** Duplication is 0.18% → 0.03%: 54 clone pairs became 11, and 503 repeated lines became 76. Every other figure held at zero. **0 of 7,112 source files are over the 100-line limit (0.0%)**; the worst file is 0 lines.
+**Code quality score 99.9% → 99.9%.** Duplication is 0.18% → 0.03%: 54 clone pairs became 11, and 503 repeated lines became 76. Every other figure held at zero. **0 of 7,115 source files are over the 100-line limit (0.0%)**; the worst file is 0 lines.
 
 The widgets' designs: there is a design index. The brand sheet is `docs/design/brand.md`, and the site has never been checked against it. 9 of the 14 catalogue widgets have a design sheet, and the widgets were last checked against those sheets on 2026-12-06. A round reports these and does not run them. To run them, say *"Check the site against the brand"* or *"Check the widgets against their designs"* (widget-design).
 
@@ -13,24 +13,24 @@ The widgets' designs: there is a design index. The brand sheet is `docs/design/b
 | Element | Reading | Score | Weight | 0% at |
 | --- | --- | --- | --- | --- |
 | **Standard baseline checks** | | **99.9%** | **60** | |
-| Files over the line limit | 0 in 7112 files | 100.0% | 10 | 50% of files |
+| Files over the line limit | 0 in 7115 files | 100.0% | 10 | 50% of files |
 | Worst file, in limits over | 0 | 100.0% | 5 | 9 |
-| Functions over the line limit | 0 in 11104 functions | 100.0% | 8 | 25% of functions |
-| Else blocks | 0 in 10418 branches | 100.0% | 5 | 50% of branches |
+| Functions over the line limit | 0 in 11113 functions | 100.0% | 8 | 25% of functions |
+| Else blocks | 0 in 10420 branches | 100.0% | 5 | 50% of branches |
 | Duplication % | 0.03 | 99.9% | 8 | 20 |
-| Explanatory comment lines | 0 in 269.01 thousand lines | 100.0% | 4 | 50 per thousand lines |
-| Inline magic values | 0 in 269.01 thousand lines | 100.0% | 4 | 20 per thousand lines |
-| Orphan components and functions | 0 in 12061 components and functions | 100.0% | 4 | 10% of components and functions |
-| Long member chain lines | 0 in 269.01 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Deeply indented lines | 0 in 269.01 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Overlong function names | 0 in 11104 functions | 100.0% | 4 | 10% of functions |
+| Explanatory comment lines | 0 in 269.15 thousand lines | 100.0% | 4 | 50 per thousand lines |
+| Inline magic values | 0 in 269.15 thousand lines | 100.0% | 4 | 20 per thousand lines |
+| Orphan components and functions | 0 in 12070 components and functions | 100.0% | 4 | 10% of components and functions |
+| Long member chain lines | 0 in 269.15 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Deeply indented lines | 0 in 269.15 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Overlong function names | 0 in 11113 functions | 100.0% | 4 | 10% of functions |
 | **Design pattern file count** | | **100.0%** | **10** | |
 | Files the patterns predict but are missing | 0 in 341 predicted files | 100.0% | 10 | 50% of predicted files |
 | Entities outside their expected file count | not measured | not measured | — | 50% of entities |
 | **Prose** | | **100.0%** | **20** | |
-| Conditions with calls tangled inside calls | 0 in 10418 branches | 100.0% | 8 | 25% of branches |
-| Conditions compared to a raw literal | 0 in 10418 branches | 100.0% | 6 | 25% of branches |
-| Accessor names that want to be a property | 0 in 11104 functions | 100.0% | 6 | 10% of functions |
+| Conditions with calls tangled inside calls | 0 in 10420 branches | 100.0% | 8 | 25% of branches |
+| Conditions compared to a raw literal | 0 in 10420 branches | 100.0% | 6 | 25% of branches |
+| Accessor names that want to be a property | 0 in 11113 functions | 100.0% | 6 | 10% of functions |
 | **Widget adoption** | | **100.0%** | **8** | |
 | Markup written by hand where a widget should be | 0 in 722 widget slots | 100.0% | 8 | 50% of widget slots |
 | **Input validation** | | **100.0%** | **8** | |
@@ -42,22 +42,22 @@ Each element scores 100% with no offenders and falls in a straight line to 0% wh
 
 | Check | Key figures |
 | --- | --- |
-| fileLength | limit: 100, filesOverLimit: 0, totalFiles: 7112, totalLines: 269008, worstFileLines: 0, worstFileTimesOverLimit: 0.0 |
-| functionShape | limit: 30, functionsOverLimit: 0, totalFunctions: 11104, elseBlocks: 0, ifBlocks: 10418, measurementIsHeuristic: True |
+| fileLength | limit: 100, filesOverLimit: 0, totalFiles: 7115, totalLines: 269146, worstFileLines: 0, worstFileTimesOverLimit: 0.0 |
+| functionShape | limit: 30, functionsOverLimit: 0, totalFunctions: 11113, elseBlocks: 0, ifBlocks: 10420, measurementIsHeuristic: True |
 | functionNames | overlongFunctionNames: 0, maxWords: 5, maxLength: 40 |
 | accessorNames | gluedAccessorNames: 0, measurementIsHeuristic: True |
-| duplication | clones: 11, duplicatedLines: 76, totalLines: 272313, duplicatedPercentage: 0.03 |
+| duplication | clones: 11, duplicatedLines: 76, totalLines: 272451, duplicatedPercentage: 0.03 |
 | naming | bannedAbbreviationHits: 208, unprefixedBooleans: 15 |
 | comments | explanatoryCommentLines: 0, filesWithComments: 0, taskMarkers: 0 |
 | magicValues | inlineHexColours: 0, inlineStyleAttributes: 0, repeatedStringLiterals: 0 |
 | prose | longMemberChainLines: 0, deeplyIndentedLines: 0, overlongLines: 1349, measurementIsHeuristic: True |
 | conditions | tangledConditionLines: 0, literalComparisonLines: 0, measurementIsHeuristic: True |
-| orphans | orphanFunctions: 0, functionsExamined: 11104 |
+| orphans | orphanFunctions: 0, functionsExamined: 11113 |
 | designPatterns | roleFamilies: 332, predictedFiles: 341, predictedFilesMissing: 0, entities: 0, entitiesOutOfRange: 0, entitiesAccepted: 0, measurementIsHeuristic: True |
 | inventory | pages: 107, components: 957, orphanComponents: 0, averagePageLines: 41 |
 | siteDefinition | routes: 106, views: 1067, siteComponents: 945, catalogue: 14, widgetUsages: 722, handRolledElements: 0, widgetSlots: 722, viewsWithHandRolled: 0, boxedContentWidgets: 0, designSheets: 9, designsLastChecked: 2026-12-06, brandCheckedAt: never |
 | inputValidation | schemaTables: 308, limitedColumns: 0, writeDoors: 565, unvalidatedDoors: 0, looserLimits: 0 |
-| fileAreas | totalFiles: 7904, backend: 2146, frontend: 1473, shared: 1365, tests: 1345, api: 950, database: 340, tooling: 170, docs: 96, infrastructure: 19 |
+| fileAreas | totalFiles: 7907, backend: 2146, frontend: 1473, shared: 1366, tests: 1347, api: 950, database: 340, tooling: 170, docs: 96, infrastructure: 19 |
 
 ## Round 22 — the repeated test setup and six repeated lookups get one home each
 
@@ -79,7 +79,7 @@ The plan had one step, the Pass 5 sweep of duplication to zero. The gate was gre
   - **Lead organisations, chat, brand and the business brain:** `leadOrganisationMocks`, `financeAndOldRoomMocks`, `chatSummaryDatabase.fixture`, `brandBuiltInKitMocks`, `brandDraftingMocks`, `businessBrainJewelMocks`, `domainPage.fixture`, `domainFiling.fixture` and `runLibraryAction.fixture`.
 - **Put back:** none.
 - **Held:** every ratcheted figure, with the gate green after each pass: files and functions over the limit, else blocks, comments, magic values, member chains, deep indentation, overlong names, orphans, the predicted files, widget adoption and input validation. All 565 write doors still check their input. The doors that now call a shared lookup refuse exactly what they refused before.
-- **Division signature:** 32 files were added, each a fixture, a mocks module or a small named module, and none is over the limit. Source files went from 7,072 at the last baseline to 7,112; the other eight came from features merged since.
+- **Division signature:** 32 files were added, each a fixture, a mocks module or a small named module, and none is over the limit. Source files went from 7,072 at the last baseline to 7,115; the other eleven came from features merged since.
 - **Left for the next round:** 11 clone pairs of six to eight lines, all in tests and their fixtures. Each is a run of mocks that reads the test's own world (the boardroom, brand content and business brain page tests), or a block of imports two tests happen to share.
 
 ## The journey so far
