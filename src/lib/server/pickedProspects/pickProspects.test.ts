@@ -9,11 +9,15 @@ const fake = vi.hoisted(() => ({
 	register: new Map<string, RegisterCompany>(),
 	suppressed: new Set<string>(),
 	inserted: [] as Record<string, unknown>[],
-	readAfter: [] as string[]
+	readAfter: [] as string[],
+	readingsPerPass: 500
 }));
 
 vi.mock('./prospectCandidates', async (original) => ({
 	...(await original<typeof import('./prospectCandidates')>()),
+	get readingsPerPass() {
+		return fake.readingsPerPass;
+	},
 	readReadingsInTheBand: async (_supabase: unknown, readAfter: string) => {
 		fake.readAfter.push(readAfter);
 		return fake.readings.filter((reading) => reading.readAt > readAfter);
@@ -23,7 +27,7 @@ vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({ readRegis
 vi.mock('$lib/server/register/registerWriter', () => ({ readSuppressedCompanies: async () => fake.suppressed }));
 vi.mock('./pickedProspectWriter', () => ({ insertPickedProspects: async (_supabase: unknown, rows: Record<string, unknown>[]) => fake.inserted.push(...rows) }));
 
-const { pickProspects } = await import('./pickProspects');
+const { pickProspects, pickProspectsWithin } = await import('./pickProspects');
 
 const supabase = {} as SupabaseClient;
 const progress = async () => {};
@@ -47,6 +51,7 @@ beforeEach(() => {
 	fake.suppressed = new Set();
 	fake.inserted = [];
 	fake.readAfter = [];
+	fake.readingsPerPass = 500;
 });
 
 describe('YBT picking prospects by itself', () => {
@@ -66,5 +71,13 @@ describe('YBT picking prospects by itself', () => {
 		await pickProspects(supabase, { resumeMarker: '2026-11-14T12:00:00Z', wasLastRunFinished: true }, progress);
 		expect(fake.readAfter).toEqual(['2026-11-14T12:00:00Z']);
 		expect(fake.inserted).toEqual([]);
+	});
+
+	it('stops when its time is up and says it is not finished, so the next run carries on from its marker', async () => {
+		fake.readingsPerPass = 1;
+		const timeAlreadySpent = -1;
+		const outcome = await pickProspectsWithin(timeAlreadySpent)(supabase, { resumeMarker: '', wasLastRunFinished: true }, progress);
+		expect(fake.readAfter).toHaveLength(1);
+		expect(outcome).toMatchObject({ resumeMarker: '2026-11-14T12:03:00Z', isFinished: false });
 	});
 });

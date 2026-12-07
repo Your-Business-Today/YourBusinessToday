@@ -8,15 +8,22 @@ import type { AccountsReading } from '$lib/data/accountsReadingRules';
 import type { WatchOutcome } from '$lib/server/watch/watchRunLog';
 import type { WatchProgress, WatchStart } from '$lib/server/watch/watchSource';
 
-const timeBudgetMilliseconds = 240_000;
+const morningRunMilliseconds = 240_000;
+
+/** The morning's picker, given the time a watch run has. */
+export const pickProspects = pickProspectsWithin(morningRunMilliseconds);
 
 /**
  * Picks every firm whose accounts reading, kept since the last run, puts it in the band, from the readings the accounts
- * sweep and the cash screens already keep: nobody chooses them. The marker is the time the last reading taken was kept.
+ * sweep and the cash screens already keep: nobody chooses them. The marker is the time the last reading taken was kept,
+ * so a picker stopped by its time carries on from there at its next run.
  */
-export async function pickProspects(supabase: SupabaseClient, start: WatchStart, progress: WatchProgress): Promise<WatchOutcome> {
+export function pickProspectsWithin(timeBudgetMilliseconds: number) {
+	return (supabase: SupabaseClient, start: WatchStart, progress: WatchProgress) => pickUntil(supabase, start, progress, Date.now() + timeBudgetMilliseconds);
+}
+
+async function pickUntil(supabase: SupabaseClient, start: WatchStart, progress: WatchProgress, stopAt: number): Promise<WatchOutcome> {
 	const suppressed = await readSuppressedCompanies(supabase);
-	const stopAt = Date.now() + timeBudgetMilliseconds;
 	let readAfter = start.resumeMarker === '' ? beforeAnyReading : start.resumeMarker;
 	let pickedCount = 0;
 	for (;;) {
