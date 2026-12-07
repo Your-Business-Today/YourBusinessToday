@@ -14,11 +14,12 @@ type ReplyFacts = Pick<PipelineFacts, 'hasReplied' | 'replySummary' | 'meetingAt
 
 /** Every picked firm with what is known of its way through the pipeline, linked firms sharing one email and one reply, the newest picked first. */
 export async function readPipelineFacts(supabase: SupabaseClient): Promise<PipelineFacts[]> {
-	const [picked, approaches, replies, findingCounts, suppressed, groups, ranks] = await Promise.all([
+	const [picked, approaches, replies, findingCounts, fits, suppressed, groups, ranks] = await Promise.all([
 		readEveryRow((first, last) => supabase.from('picked_prospects').select('company_number, picked_at, email').order('picked_at', { ascending: false }).range(first, last)),
 		readLatestApproaches(supabase),
 		readReplies(supabase),
 		readFindingCounts(supabase),
+		readFits(supabase),
 		readSuppressedCompanies(supabase),
 		readLinkGroups(supabase),
 		readReadyRanks(supabase)
@@ -26,7 +27,7 @@ export async function readPipelineFacts(supabase: SupabaseClient): Promise<Pipel
 	const firms = picked.map((row) => {
 		const companyNumber = row.company_number as string;
 		const firm = { companyNumber, pickedAt: row.picked_at as string, hasEmail: (row.email ?? '') !== '' };
-		const kept = { findingCount: findingCounts.get(companyNumber) ?? 0, isSuppressed: suppressed.has(companyNumber) };
+		const kept = { findingCount: findingCounts.get(companyNumber) ?? 0, fit: fits.get(companyNumber) ?? null, isSuppressed: suppressed.has(companyNumber) };
 		return { ...firm, ...nothingYet, ...kept, ...approaches.get(companyNumber), readyRank: ranks.get(companyNumber) ?? null, ...replies.get(companyNumber) };
 	});
 	return shareGroupFacts(firms, groups);
@@ -62,4 +63,9 @@ async function readFindingCounts(supabase: SupabaseClient): Promise<Map<string, 
 	const counts = new Map<string, number>();
 	for (const row of rows) counts.set(row.company_number as string, (counts.get(row.company_number as string) ?? 0) + 1);
 	return counts;
+}
+
+async function readFits(supabase: SupabaseClient): Promise<Map<string, number>> {
+	const rows = await readEveryRow((first, last) => supabase.from('prospect_summaries').select('company_number, fit').range(first, last));
+	return new Map(rows.map((row) => [row.company_number as string, Number(row.fit)]));
 }

@@ -12,6 +12,7 @@ export type PipelineFacts = {
 	pickedAt: string;
 	hasEmail: boolean;
 	findingCount: number;
+	fit: number | null;
 	isSuppressed: boolean;
 	approachState: ApproachState | null;
 	isWrittenFromResearch: boolean;
@@ -30,6 +31,7 @@ export type PipelineFacts = {
 /** The facts of a firm picked and nothing more, for the reader to fill in from what it found. */
 export const nothingYet = {
 	findingCount: 0,
+	fit: null,
 	isSuppressed: false,
 	approachState: null,
 	isWrittenFromResearch: false,
