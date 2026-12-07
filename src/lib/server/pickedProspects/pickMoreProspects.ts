@@ -5,10 +5,16 @@ import { getPatch } from '$lib/server/patches/getPatch';
 import { isCompaniesHouseConfigured } from '$lib/server/companiesHouse/companiesHouseRequest';
 import { mostPickedListed, readPickedProspects } from './readPickedProspects';
 import { pickedListings } from '$lib/data/pickedProspects/pickedListing';
+import { pickMorePickingMilliseconds } from '$lib/data/pickedProspects/pickMoreTiming';
+import { pickProspectsWithin } from './pickProspects';
 import { prospectPickingSource } from '$lib/server/watch/prospectPickingSource';
 import { screenToCarryOn } from '$lib/server/coverage/screenToCarryOn';
 import { runWatchSource } from '$lib/server/watch/runWatchSource';
+import type { WatchSource } from '$lib/server/watch/watchSource';
 import type { PickMoreReport, ScreenReadForPicking } from '$lib/data/pickedProspects/pickMoreAnswer';
+
+/** The morning's picker under its own name, so it carries on from the same marker, given only the time a person waits. */
+const pickerForNow: WatchSource = { ...prospectPickingSource, run: pickProspectsWithin(pickMorePickingMilliseconds) };
 
 /**
  * Picks more firms now rather than waiting for the morning: reads more of the screen whose turn it is in the covering order, so more accounts
@@ -17,7 +23,7 @@ import type { PickMoreReport, ScreenReadForPicking } from '$lib/data/pickedProsp
 export async function pickMoreProspects(supabase: SupabaseClient, stopReadingAt: number): Promise<PickMoreReport> {
 	const screenRead = await readMoreOfWaitingScreen(supabase, stopReadingAt);
 	const pickedBefore = await countPickedProspects(supabase);
-	await runWatchSource(supabase, prospectPickingSource);
+	await runWatchSource(supabase, pickerForNow);
 	const newlyPickedCount = (await countPickedProspects(supabase)) - pickedBefore;
 	const isAnyNew = newlyPickedCount > 0;
 	const newlyPicked = isAnyNew ? await readPickedProspects(supabase, pickedListings.all, Math.min(newlyPickedCount, mostPickedListed)) : [];
