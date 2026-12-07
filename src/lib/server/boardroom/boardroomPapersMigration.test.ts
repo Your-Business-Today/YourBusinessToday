@@ -2,18 +2,14 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { boardPaperFileKinds, boardPaperLimits } from '$lib/data/boardroomPaperRules';
 import { boardroomPapersBucket } from './boardroomPaperStorage';
+import { tablesCreatedIn } from '$lib/server/migrations/migrationStatements.fixture';
 
 const migration = readFileSync('migrations/0160_boardroom_agenda_papers.sql', 'utf8');
 const statements = migration.replace(/--.*$/gm, '');
-const createdTablePattern = /create table if not exists public\.(\w+)/g;
-
-function createdTables(): string[] {
-	return [...statements.matchAll(createdTablePattern)].map((match) => match[1]);
-}
 
 describe('the board papers migration', () => {
 	it('creates only a table of its own, named boardroom', () => {
-		expect(createdTables()).toEqual(['boardroom_agenda_papers']);
+		expect(tablesCreatedIn(statements)).toEqual(['boardroom_agenda_papers']);
 	});
 
 	it('lets only the board’s directors read, and gives nobody a way to write or delete by a policy', () => {

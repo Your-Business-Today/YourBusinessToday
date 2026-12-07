@@ -2,18 +2,14 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { businessBrainFileLimits } from '$lib/data/businessBrainFileRules';
 import { businessBrainFilesBucket } from './businessBrainFileStorage';
+import { tablesCreatedIn } from '$lib/server/migrations/migrationStatements.fixture';
 
 const migration = readFileSync('migrations/0157_business_brain_files.sql', 'utf8');
 const statements = migration.replace(/--.*$/gm, '');
-const createdTablePattern = /create table if not exists public\.(\w+)/g;
-
-function createdTables(): string[] {
-	return [...statements.matchAll(createdTablePattern)].map((match) => match[1]);
-}
 
 describe('the Your Business Brain files migration', () => {
 	it('creates only tables of its own, named business_brain', () => {
-		expect(createdTables()).toEqual(['business_brain_files', 'business_brain_page_files']);
+		expect(tablesCreatedIn(statements)).toEqual(['business_brain_files', 'business_brain_page_files']);
 	});
 
 	it('lets people read only behind the one module rule, and gives nobody a way to write or delete', () => {
