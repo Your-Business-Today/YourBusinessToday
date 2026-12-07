@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ChangeAddressModal from './ChangeAddressModal.svelte';
 	import AddAnythingBox from '$lib/components/addAnything/AddAnythingBox.svelte';
 	import { describeRegarding } from '$lib/data/prospectLinks/linkedFirm';
 	import { firmContextActions } from '$lib/data/prospectContext/firmContextActions';
@@ -18,7 +19,10 @@
 		<p class="text-sm text-ink-subtle">Not written yet. It is written from the findings once all five are kept.</p>
 		<AddAnythingBox actions={firmContextActions(companyNumber)} />
 	{:else}
-		<h3 class="font-display text-xs font-semibold text-ink-subtle">The email, to {approach.toEmail}{describeRegarding(regarding)}</h3>
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<h3 class="font-display text-xs font-semibold text-ink-subtle">The email, to {approach.toEmail}{describeRegarding(regarding)}</h3>
+			<ChangeAddressModal {companyNumber} toEmail={approach.toEmail} />
+		</div>
 		<p class="font-display text-sm font-semibold text-ink">{approach.subject}</p>
 		{#each lines as { paragraph, number }, index (index)}
 			<p class="text-sm whitespace-pre-line text-ink-muted">
