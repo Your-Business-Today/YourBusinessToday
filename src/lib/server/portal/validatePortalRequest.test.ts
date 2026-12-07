@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { formDataOf } from '$lib/tests/formDataOf';
 import { portalRequestLimits } from '$lib/portal/portalRequest';
 import { formValues, inputValues } from './portalFormReading';
 import {
@@ -10,9 +11,7 @@ import {
 const requestId = '3f0c1b2a-5d4e-4f6a-8b9c-0d1e2f3a4b5c';
 
 function formOf(fields: Record<string, string>) {
-	const formData = new FormData();
-	for (const [name, value] of Object.entries(fields)) formData.set(name, value);
-	return formValues(formData);
+	return formValues(formDataOf(fields));
 }
 
 describe('a request a client types on the portal', () => {

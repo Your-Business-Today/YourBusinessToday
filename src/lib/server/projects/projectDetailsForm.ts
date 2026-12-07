@@ -13,11 +13,11 @@ export function parseProjectDetailsForm(formData: FormData): ProjectDetailsEdit 
 		defaultBranch: text(formData, 'defaultBranch') || defaultBranchWhenUnset,
 		refactorEveryDeploys: readDeploysBetweenRefactors(text(formData, 'refactorEveryDeploys')),
 		deployStagingAt: text(formData, 'deployStagingAt'),
-		database: readDatabaseForm(formData)
+		database: readDatabaseFromForm(formData)
 	});
 }
 
-function readDatabaseForm(formData: FormData): ProjectDetailsClaim['database'] {
+function readDatabaseFromForm(formData: FormData): ProjectDetailsClaim['database'] {
 	return {
 		kind: text(formData, 'databaseKind'),
 		server: text(formData, 'databaseServer'),

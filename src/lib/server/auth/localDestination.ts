@@ -1,5 +1,5 @@
 import { getMemberProjectIds } from '$lib/server/members/getMemberProjectIds';
-import { getOwnedProjectIds } from '$lib/server/projects/getOwnedProjectIds';
+import { getProjectIdsOwnedBy } from '$lib/server/projects/getProjectIdsOwnedBy';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export const defaultDestination = '/';
@@ -17,7 +17,7 @@ export async function homeDestinationFor(
 	userId: string
 ): Promise<string> {
 	const [ownedProjectIds, memberProjectIds] = await Promise.all([
-		getOwnedProjectIds(supabase, userId),
+		getProjectIdsOwnedBy(supabase, userId),
 		getMemberProjectIds(supabase, userId)
 	]);
 	if (ownedProjectIds.length + memberProjectIds.length > 0) return projectsDestination;

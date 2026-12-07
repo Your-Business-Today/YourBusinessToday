@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import feedFixture from './fixtures/gazetteFeed.json';
 import noticeFixture from './fixtures/noticeData.json';
-import { companyNumberInData } from './readNoticeCompanyNumber';
+import { companyNumberInData } from './readCompanyNumberOfNotice';
 import { entriesIn, parseGazetteNotice } from './gazetteNoticeRecord';
 
 describe('parseGazetteNotice', () => {

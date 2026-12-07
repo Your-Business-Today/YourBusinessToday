@@ -2,6 +2,14 @@ import { claimLeaseMinutes, claimPhrase, standingClaim, type Claim } from '$lib/
 import { lifecycleOutcomeLabels, lifecycleStepLabels } from '$lib/data/lifecycleStep';
 import type { LifecycleMark } from '$lib/server/lifecycle/getLifecycleMarks';
 import type { LifecycleStep } from '$lib/server/lifecycle/lifecycleStepRecord';
+import { partsLeftAfterMerge, workLeftSentence } from '$lib/data/workLeft';
+
+/** The parts a release left after some of the task's work merged, said at the top of the task. */
+export function workLeftLine(steps: LifecycleStep[]): string | null {
+	const workLeft = partsLeftAfterMerge(steps);
+	if (workLeft === null) return null;
+	return `Part of this task has merged and parts are still left. ${workLeftSentence(workLeft)}`;
+}
 
 /** "Building by Claude cloud session (claude-opus-5-5), 17 Oct 2026 08:10: note" */
 export function lifecycleStepPhrase(step: LifecycleStep): string {

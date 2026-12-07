@@ -1,6 +1,6 @@
 import { describeVideo, describeVideoLibraries, noSuchVideo } from './describeProjectVideos';
 import { fetchLinkLifetimeMinutes, signFetchLink } from '$lib/server/storage/signFetchLink';
-import { findKeptVideo, readKeptVideos } from '$lib/server/projectVideos/findProjectVideos';
+import { findKeptVideo, readVideosKeptOnProject } from '$lib/server/projectVideos/findProjectVideos';
 import { noReachableProject, reachableProject } from '../projectAccess';
 import { projectVideoBucket } from '$lib/server/projectVideos/projectVideoStorage';
 import { readText } from '../actionTypes';
@@ -12,7 +12,7 @@ type Input = Record<string, unknown>;
 export async function listProjectVideos(caller: McpCaller, input: Input): Promise<string> {
 	const project = await reachableProject(caller, readText(input, 'projectId'));
 	if (project === null) return noReachableProject;
-	return describeVideoLibraries(project, await readKeptVideos(caller.supabase, project.id));
+	return describeVideoLibraries(project, await readVideosKeptOnProject(caller.supabase, project.id));
 }
 
 /** One of the project's videos in full, with a short-lived link to fetch its film. */

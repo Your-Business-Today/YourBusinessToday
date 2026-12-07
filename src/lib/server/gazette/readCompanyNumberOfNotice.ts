@@ -4,7 +4,7 @@ import { gazetteOrigin, requestGazette } from './requestGazette';
 const companyNumberKey = 'companyNumber';
 
 /** The company number from the notice's own linked data, which names the company the notice is about. */
-export async function readNoticeCompanyNumber(noticeId: string): Promise<string> {
+export async function readCompanyNumberOfNotice(noticeId: string): Promise<string> {
 	const body = await requestGazette(new URL(`/notice/${noticeId}/data.jsonld`, gazetteOrigin));
 	return companyNumberInData(body);
 }

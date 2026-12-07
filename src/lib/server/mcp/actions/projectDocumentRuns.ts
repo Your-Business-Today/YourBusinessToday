@@ -1,5 +1,5 @@
 import { describeOwnedDocuments } from './describeOwnedDocuments';
-import { findKeptDocument, readKeptDocuments } from '$lib/server/projectDocuments/findProjectDocuments';
+import { findKeptDocument, readDocumentsKeptFor } from '$lib/server/projectDocuments/findProjectDocuments';
 import { noSuchDocumentIn, type DocumentHome, type ReachedOwner } from './documentHomes';
 import { readDocumentInFull } from './readDocumentInFull';
 import { readText } from '../actionTypes';
@@ -27,7 +27,7 @@ export function listDocumentsRun(home: DocumentHome) {
 	return async (caller: McpCaller, input: Input): Promise<string> => {
 		const reached = await reachNamedOwner(caller, home, input);
 		if (reached === null) return home.unreachable;
-		return describeOwnedDocuments(home, reached, await readKeptDocuments(caller.supabase, reached.owner));
+		return describeOwnedDocuments(home, reached, await readDocumentsKeptFor(caller.supabase, reached.owner));
 	};
 }
 
