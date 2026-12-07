@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { untrack, type Snippet } from 'svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import ButtonState from '$lib/components/site/ButtonState.svelte';
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
@@ -9,7 +9,7 @@
 	type Props = { action: string; savingLabel: string; doneNotice?: string; children: Snippet };
 	let { action, savingLabel, doneNotice, children }: Props = $props();
 
-	const tracker = new FormTracker({ doneNotice });
+	const tracker = new FormTracker({ doneNotice: untrack(() => doneNotice) });
 </script>
 
 <form method="POST" {action} use:enhance={tracker.submit()} class="flex flex-col items-start gap-2">

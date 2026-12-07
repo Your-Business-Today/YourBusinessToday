@@ -1,4 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import './booksJewelSwitchableMocks';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { switchedOnModules } from './booksSwitchedOnModules.fixture';
 import { booksActions } from './booksActions';
 import { moduleNotSwitchedOn } from '../organisationModuleGate';
 import type { McpAction } from '../actionTypes';
@@ -7,12 +9,6 @@ import type { McpCaller } from '../resolveMcpCaller';
 const organisationId = '00000000-0000-4000-8000-0000000000a1';
 const bankId = '00000000-0000-4000-8000-000000001200';
 const salesId = '00000000-0000-4000-8000-000000004000';
-
-const switchedOnModules = vi.hoisted(() => ({ current: [] as string[] }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => switchedOnModules.current }));
 
 const writes: string[] = [];
 const nothingHeld = {

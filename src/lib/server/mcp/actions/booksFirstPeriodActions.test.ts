@@ -1,6 +1,7 @@
 import './booksYourBusinessTodayMocks';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { booksActions } from './booksActions';
+import { booksSettingsDatabase, type BooksSettingsWorld } from './booksSettingsDatabase.fixture';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
@@ -8,27 +9,9 @@ const organisationId = '00000000-0000-4000-8000-0000000000a1';
 
 const augustYearStart = { company_name: 'Your Business Today Ltd', invoice_prefix: 'INV', next_invoice_number: 4, financial_year_start_month: 8 };
 const noFirstPeriod = { first_period_start: null, first_period_end: null };
-const books = { settingsRow: null as Record<string, unknown> | null };
+const books: BooksSettingsWorld = { settingsRow: null, highestInvoice: null };
 const upserts: Record<string, unknown>[] = [];
-const booksDatabase = {
-	from: (table: string) => {
-		const answer = table === 'books_invoices' ? null : books.settingsRow;
-		const chain = {
-			select: () => chain,
-			eq: () => chain,
-			order: () => chain,
-			limit: () => chain,
-			maybeSingle: () => chain,
-			upsert: (row: Record<string, unknown>) => {
-				upserts.push(row);
-				books.settingsRow = { ...books.settingsRow, ...row };
-				return chain;
-			},
-			then: (resolve: (value: unknown) => unknown) => resolve({ data: answer, error: null })
-		};
-		return chain;
-	}
-};
+const booksDatabase = booksSettingsDatabase(books, upserts);
 const james = { accountId: 'james', isStaff: true, supabase: booksDatabase, organisationMemberships: [] } as unknown as McpCaller;
 
 const changeSettings = booksActions.find((action) => action.name === 'change_books_settings') as McpAction;
