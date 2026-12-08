@@ -20,8 +20,10 @@ describe('paragraph findings', () => {
 		expect(readParagraphFindings(body, ['none', 'rumour', 'the_numbers', 'none'])).toContain('"rumour" is not a finding');
 	});
 
-	it('refuses an email that uses fewer than two findings', () => {
-		expect(readParagraphFindings(body, ['none', 'what_they_do', 'what_they_do', 'none'])).toContain('uses 1 of');
+	it('refuses an email shaped by fewer than two findings, without asking it to show that we looked', () => {
+		const refusal = readParagraphFindings(body, ['none', 'what_they_do', 'what_they_do', 'none']);
+		expect(refusal).toContain('1 of the firm\'s findings shaped the email; at least 2 must');
+		expect(refusal).not.toContain('we looked');
 	});
 
 	it('shows an older draft with no findings as none', () => {

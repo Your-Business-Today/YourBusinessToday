@@ -28,7 +28,7 @@ export const pickedProspectActions: McpAction[] = [
 		guidance:
 			'The weekday run works in this order. First, with needingEmail true: for each firm, find its own website from its name ' +
 			'and registered address, read its public pages (contact, about, the footer) and keep one business email address with the ' +
-			'page it was read on, with record_prospect_email; when its own pages give none, record that, with the page looked at. ' +
+			'page it was read on, with record_prospect_email; when its own pages give none, record that, with the page looked at. A firm whose pages show it breaks a picking rule (a person is the product, it builds systems, rules run it, little information moves) is skipped with skip_prospect, naming the rule, and nothing more is done for it. ' +
 			'Then find_linked_prospects, called until it answers that every firm is read, so firms that are one business are linked ' +
 			'before anything is written to them. Second, with needingResearch true: for each firm, read_prospect_research says which of the five findings are missing, ' +
 			'and each is read from its own page and kept with save_prospect_finding; read_pipeline for the firm lists what was added ' +

@@ -1,11 +1,7 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import { tick } from 'svelte';
 	import ReadyRankingRow from './ReadyRankingRow.svelte';
 	import TickedLineUpBar from './TickedLineUpBar.svelte';
 	import { TickedFirms } from '$lib/client/tickedFirms.svelte';
-	import { DragToPlace } from '$lib/client/dragToPlace.svelte';
-	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { describeTodaysLine } from '$lib/data/approachRanking/readyRanking';
 	import TabStrip from '$lib/components/workspace/TabStrip.svelte';
 	import { describeLinedUpPart, draftedPartNote, readySectionTabs } from '$lib/data/pipeline/readySectionTabs';
@@ -32,37 +28,13 @@
 	const isTicking = $derived(!isShowingLinedUp && drafted.length > 0);
 	const shownNumbers = $derived(shown.map(({ row }) => row.companyNumber));
 	const ticked = new TickedFirms();
-	const drag = new DragToPlace();
-	const tracker = new FormTracker();
-	let moveForm: HTMLFormElement;
-	let move = $state({ companyNumber: '', place: '' });
-
-	async function moveDropped(place: number, event: DragEvent): Promise<void> {
-		const dropped = drag.drop(place, event);
-		if (dropped === null) return;
-		move = { companyNumber: dropped.key, place: String(dropped.place) };
-		await tick();
-		moveForm.requestSubmit();
-	}
 </script>
 
-<form bind:this={moveForm} method="POST" action="?/rank" use:enhance={tracker.submit()} hidden>
-	<input type="hidden" name="companyNumber" value={move.companyNumber} />
-	<input type="hidden" name="place" value={move.place} />
-</form>
 {#snippet rankedRow({ row, ranking }: RankedRow)}
-	{@const { place } = ranking}
 	<ReadyRankingRow
 		{row}
 		{ranking}
 		isOpen={row.companyNumber === openCompanyNumber}
-		dropSide={drag.sideAt(place)}
-		events={{
-			onpickedup: (event) => drag.pickUp(row.companyNumber, place, event),
-			onhovered: (event) => drag.hover(place, event),
-			ondropped: (event) => moveDropped(place, event),
-			onletgo: () => drag.letGo()
-		}}
 		tick={isTicking ? { isTicked: ticked.isTicked(row.companyNumber), ontoggled: () => ticked.toggle(row.companyNumber) } : null}
 	/>
 {/snippet}
@@ -75,7 +47,7 @@
 	{#if isTicking}
 		<TickedLineUpBar {ticked} shown={shownNumbers} />
 	{/if}
-	<ol class="min-h-0 flex-1 overflow-y-auto" aria-busy={tracker.isSaving}>
+	<ol class="min-h-0 flex-1 overflow-y-auto">
 		{#each shown as { row, ranking }, index (row.companyNumber)}
 			{@render rankedRow({ row, ranking })}
 			{#if index === lastGoingToday}

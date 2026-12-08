@@ -15,7 +15,7 @@ export const approachActions: McpAction[] = [
 		audience: 'staff',
 		isWrite: true,
 		summary:
-			'draft the approach email to a firm YBT picked, written from its five research findings and naming the one each paragraph used, ' +
+			'draft the approach email to a firm YBT picked, shaped by its five research findings without reciting them and naming the one behind each paragraph, ' +
 			'one email regarding every firm it is linked with; ' +
 			'it then waits at Ready to send on the Pipeline; refused until all five are kept; it sends nothing',
 		guidance: draftProspectApproachGuidance,
