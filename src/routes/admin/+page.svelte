@@ -28,6 +28,12 @@
 				>
 					Client documents
 				</a>
+				<a
+					href="/admin/trust-facts"
+					class="font-display text-xs text-ink-subtle underline transition hover:text-ink"
+				>
+					Trust and security facts
+				</a>
 			</div>
 		</div>
 		<p class="text-ink-muted">
