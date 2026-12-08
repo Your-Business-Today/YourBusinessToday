@@ -47,11 +47,13 @@ const shapeOfTheEmail =
 	'there are the savings." or "That is where the growth comes from." Close keen to ' +
 	'start, in one paragraph: we start from how the firm really runs and build its own software on top of that. ' +
 	'Becoming AI-first changes the whole business, so it is a partnership and never done one process at a time. ' +
-	'The one ask is a meeting, at their place where the findings give one, to discuss whether we partner together ' +
-	'to take the firm AI-first. Never offer to look at one process, nor to come back with what we would automate ' +
+	`${senderFirstName} would love to talk about whether we partner together to take the firm AI-first. The one ask is ` +
+	'light: end by inviting a reply, such as "If that interests you, just reply to this email." He takes it from the ' +
+	'reply, so never ask to come over, visit or meet, never name a place, a day or a week, and never push. Never offer to ' +
+	'look at one process, nor to come back with what we would automate ' +
 	`first. Sign it "${sender}" and "Your Business ` +
 	'Today" on the line below. Never write as James or sign as James: every approach is from ' +
-	`${sender}, who takes the meeting. About 250 words. The subject names the firm and what it becomes, such as "Making ` +
+	`${sender}, who answers every reply. About 250 words. The subject names the firm and what it becomes, such as "Making ` +
 	'Glenmore House an AI-first venue".';
 
 const approvedPattern =
@@ -70,8 +72,8 @@ const approvedPattern =
 	'and the chasing. They do what Glenmore House does today at a bigger scale. They do it to a higher standard too. ' +
 	'More weddings and more lodge nights, run better, by the same team.\n\nWe start with how Glenmore House really ' +
 	'runs. Then we build your own software on top of it. Becoming AI-first changes the whole business. It is not ' +
-	'something done a little at a time. I would like to meet you to discuss whether we partner together to take ' +
-	`Glenmore House AI-first. Could I come to The Crescent next week?\n\n${sender}\nYour Business Today"`;
+	'something done a little at a time. I would love to talk about whether we partner together to take Glenmore ' +
+	`House AI-first. If that interests you, just reply to this email.\n\n${sender}\nYour Business Today"`;
 
 const whatTheSiteAdds =
 	'No attachments and no links: the site adds who we are and the opt-out line beneath every email. This only ' +

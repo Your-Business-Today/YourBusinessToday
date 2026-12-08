@@ -6,7 +6,8 @@ import { paragraphsOf } from './paragraphFindings';
  * dashes, and written as the meeting host, never as James. A draft that breaks one is refused, never mended. Each part
  * of the case is prose (James, 5 Dec 2026), so no paragraph opens with a label of up to three words. Becoming AI-first is a whole-business partnership,
  * so the close never offers to automate one thing first, and the email never counts our clients (James, 5 Dec 2026).
- * It never says where its research was read, such as "from your website" (James, 6 Dec 2026).
+ * It never says where its research was read, such as "from your website" (James, 6 Dec 2026). The close invites a
+ * reply and never asks to come over or meet, since the meeting host takes it from the reply (James, 8 Dec 2026).
  */
 export const approachStyle = { longestSentenceWords: 25, longestLabelWords: 3 } as const;
 
@@ -20,6 +21,7 @@ const roughFigure = /\b(around|about|roughly|approximately|nearly|almost|some)\s
 const namedSource = /\b(web ?site|web ?pages?|your pages|linkedin|companies house|I (saw|read|noticed|came across))\b/i;
 const guessing = /\b(my guess|I expect|I imagine|I suspect|I would guess|I'd guess)\b/i;
 const piecemealClose = /\b(automate first|automate one|what we would automate)\b/i;
+const visitAsk = /\b((could|can|may|might) (I|we) (come|visit|pop|drop|meet)|come (over|round|by|and see)|pop (in|over|round|by)|drop (in|by)|visit (you|your)|meet (you|in person|up)|in person|next week)\b/i;
 const fewClients = /\b(the )?(two|2) businesses\b/i;
 const fillerOpening = /^(then|also|next|plus|and|so|that is where)\b/i;
 const shortLabel = new RegExp(`^(\\S+\\s+){0,${approachStyle.longestLabelWords - 1}}\\S+:\\s+\\S`);
@@ -51,6 +53,8 @@ export function approachStyleRefusal(subject: string, body: string): string | nu
 	if (guess !== null) return `The email guesses: "${guess[0]}". Say it with confidence, such as "Firms like yours usually".${nothingDrafted}`;
 	const piecemeal = piecemealClose.exec(text);
 	if (piecemeal !== null) return `The email offers to automate one thing first: "${piecemeal[0]}". Ask for a meeting to discuss partnering to take the whole firm AI-first.${nothingDrafted}`;
+	const visit = visitAsk.exec(text);
+	if (visit !== null) return `The email asks to visit or meet: "${visit[0]}". Invite a reply instead, such as "If that interests you, just reply to this email."${nothingDrafted}`;
 	const few = fewClients.exec(text);
 	if (few !== null) return `The email says "${few[0]}", which reads as though we have only two clients. Say we already do this for a number of UK businesses.${nothingDrafted}`;
 	const rough = roughFigure.exec(text);
