@@ -2,7 +2,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { clearLinedUp, readLinedUp, writeLinedUp } from './lineUpWriter';
 import { emailOrderOf, emailedFirmOf } from '$lib/data/approachRanking/readyOrder';
 import { normaliseCompanyNumber, validateCompanyNumber } from '$lib/data/prospectRules';
-import { notLinedUp, type LineUpOutcome } from '$lib/data/approaches/describeLineUp';
+import { describeTickedNotReady, describeTooManyTicked, notLinedUp, type LineUpOutcome } from '$lib/data/approaches/describeLineUp';
+import { mostRowsShown } from '$lib/data/pipeline/pipelineView';
 import { readReadyOrder } from '$lib/server/approachRanking/readReadyOrder';
 import { readTodaysSending } from '$lib/server/approaches/readTodaysSending';
 import { roomLeftToday } from '$lib/data/approaches/sendingWarmUp';
@@ -22,6 +23,27 @@ export async function lineUpFirm(supabase: SupabaseClient, companyNumberAsked: s
 	const found = await findEmailedFirm(supabase, companyNumberAsked);
 	if (typeof found === 'string') return found;
 	return { linedUp: await writeLinedUp(supabase, [found.emailedFirm], staffId), stoodDown: 0 };
+}
+
+/** The emails ready for the firms ticked, each once; or why the whole lot is refused. */
+async function findTickedEmails(supabase: SupabaseClient, companyNumbersAsked: string[]): Promise<{ emailedFirms: string[] } | string> {
+	if (companyNumbersAsked.length === 0) return notLinedUp.noneTicked;
+	if (companyNumbersAsked.length > mostRowsShown) return describeTooManyTicked(mostRowsShown);
+	const companyNumbers = companyNumbersAsked.map(normaliseCompanyNumber);
+	const notANumber = companyNumbers.map(validateCompanyNumber).find((problem) => problem !== null) ?? null;
+	if (notANumber !== null) return notANumber;
+	const ready = await readReadyOrder(supabase);
+	const emailedFirmByCompany = new Map(ready.map((facts) => [facts.companyNumber, emailedFirmOf(facts)]));
+	const notReadyCount = companyNumbers.filter((companyNumber) => !emailedFirmByCompany.has(companyNumber)).length;
+	if (notReadyCount > 0) return describeTickedNotReady(notReadyCount);
+	return { emailedFirms: [...new Set(companyNumbers.map((companyNumber) => emailedFirmByCompany.get(companyNumber) ?? companyNumber))] };
+}
+
+/** Lines up the emails ready for every firm a person ticked on the Pipeline, all or none. */
+export async function lineUpTickedFirms(supabase: SupabaseClient, companyNumbersAsked: string[], staffId: string): Promise<LineUpOutcome | string> {
+	const found = await findTickedEmails(supabase, companyNumbersAsked);
+	if (typeof found === 'string') return found;
+	return { linedUp: await writeLinedUp(supabase, found.emailedFirms, staffId), stoodDown: 0 };
 }
 
 /** Takes the email ready for a firm back out of the hourly sendings; it stays at Ready to send. */

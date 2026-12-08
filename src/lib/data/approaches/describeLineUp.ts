@@ -4,8 +4,19 @@ import { sendingHoursInWords } from './sendingHours';
 export type LineUpOutcome = { linedUp: number; stoodDown: number };
 
 export const notLinedUp = {
-	notReady: 'That firm has no email at Ready to send, so there is nothing to line up. Nothing was changed.'
+	notReady: 'That firm has no email at Ready to send, so there is nothing to line up. Nothing was changed.',
+	noneTicked: 'No firm was ticked, so nothing was lined up.'
 } as const;
+
+/** Why a ticked lot was refused whole: some of the firms ticked have no email at Ready to send. */
+export function describeTickedNotReady(notReadyCount: number): string {
+	return `${notReadyCount} of the firms ticked have no email at Ready to send now, so nothing was lined up. Reload the page and tick again.`;
+}
+
+/** Why a ticked lot was refused whole: more were ticked than one page lists. */
+export function describeTooManyTicked(mostAtOnce: number): string {
+	return `At most ${mostAtOnce} emails can be lined up at once, so nothing was lined up.`;
+}
 
 /** When the lined up emails go, for the page and the connector. */
 export const whenLinedUpGoes = `Lined up emails go out ${sendingHoursInWords}, in ranked order and within the day's limit.`;

@@ -2,6 +2,8 @@
 	import { enhance } from '$app/forms';
 	import { tick } from 'svelte';
 	import ReadyRankingRow from './ReadyRankingRow.svelte';
+	import TickedLineUpBar from './TickedLineUpBar.svelte';
+	import { TickedFirms } from '$lib/client/tickedFirms.svelte';
 	import { DragToPlace } from '$lib/client/dragToPlace.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { describeTodaysLine } from '$lib/data/approachRanking/readyRanking';
@@ -27,6 +29,9 @@
 	const note = $derived(isShowingLinedUp ? describeLinedUpPart(linedUp.length, nextSending) : draftedPartNote);
 	const lastGoingToday = $derived(isShowingLinedUp && linedUp.length > roomToday ? roomToday - 1 : noLine);
 	const todaysLine = $derived(describeTodaysLine(roomToday));
+	const isTicking = $derived(!isShowingLinedUp && drafted.length > 0);
+	const shownNumbers = $derived(shown.map(({ row }) => row.companyNumber));
+	const ticked = new TickedFirms();
 	const drag = new DragToPlace();
 	const tracker = new FormTracker();
 	let moveForm: HTMLFormElement;
@@ -58,6 +63,7 @@
 			ondropped: (event) => moveDropped(place, event),
 			onletgo: () => drag.letGo()
 		}}
+		tick={isTicking ? { isTicked: ticked.isTicked(row.companyNumber), ontoggled: () => ticked.toggle(row.companyNumber) } : null}
 	/>
 {/snippet}
 
@@ -66,6 +72,9 @@
 		<TabStrip {tabs} bind:selectedKey />
 	</div>
 	<p class={['border-b border-line px-4 py-1.5 text-xs', isGoing ? 'text-positive' : 'text-ink-subtle']}>{note}</p>
+	{#if isTicking}
+		<TickedLineUpBar {ticked} shown={shownNumbers} />
+	{/if}
 	<ol class="min-h-0 flex-1 overflow-y-auto" aria-busy={tracker.isSaving}>
 		{#each shown as { row, ranking }, index (row.companyNumber)}
 			{@render rankedRow({ row, ranking })}
