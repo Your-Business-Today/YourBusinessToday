@@ -16,6 +16,7 @@ export const sectionsServedOnlyAtThePortal = new Set([
 	'people',
 	'portal',
 	'projects',
+	'security',
 	'waiting-on-you'
 ]);
 
