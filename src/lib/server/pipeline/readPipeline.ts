@@ -4,6 +4,7 @@ import { emailOrderOf, emailedFirmOf, inRankedOrder, placesOf } from '$lib/data/
 import { mostRowsShown, type PipelineRow, type PipelineView } from '$lib/data/pipeline/pipelineView';
 import { emailedElsewhere, pickedFromLine, pipelineLineOf, sharedLine } from '$lib/data/pipeline/pipelineLine';
 import { pipelineStages, type PipelineStage } from '$lib/data/pipeline/pipelineStages';
+import { inFitOrder } from '$lib/data/pipeline/researchingOrder';
 import { readPipelineFacts } from './readPipelineFacts';
 import { readRankedOn } from '$lib/server/approachRanking/readRankedOn';
 import { readRegisterCompaniesByNumber } from '$lib/server/register/readRegisterCompaniesByNumber';
@@ -39,8 +40,14 @@ function outcodeOf(register: Register, facts: PipelineFacts): string {
 	return company?.outcode ?? '';
 }
 
+const stageOrders: Partial<Record<PipelineStage, (firms: PipelineFacts[]) => PipelineFacts[]>> = {
+	[pipelineStages.readyToSend]: inRankedOrder,
+	[pipelineStages.researching]: inFitOrder
+};
+
 function inStageOrder(firms: PipelineFacts[], stage: PipelineStage): PipelineFacts[] {
-	return stage === pipelineStages.readyToSend ? inRankedOrder(firms) : firms;
+	const order = stageOrders[stage];
+	return order === undefined ? firms : order(firms);
 }
 
 async function withRanking(supabase: SupabaseClient, rows: PipelineRow[], atStage: PipelineFacts[], stage: PipelineStage): Promise<PipelineRow[]> {
