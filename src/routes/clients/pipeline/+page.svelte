@@ -6,6 +6,7 @@
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import PickedFromNote from '$lib/components/pipeline/PickedFromNote.svelte';
 	import PickMoreProspectsForm from '$lib/components/clients/PickMoreProspectsForm.svelte';
+	import PipelineFilters from '$lib/components/pipeline/PipelineFilters.svelte';
 	import PipelineFirmList from '$lib/components/pipeline/PipelineFirmList.svelte';
 	import PipelineReadingPanel from '$lib/components/pipeline/PipelineReadingPanel.svelte';
 	import ReadyRankingList from '$lib/components/pipeline/ReadyRankingList.svelte';
@@ -18,21 +19,27 @@
 	import { fillWindowBelow } from '$lib/client/fillWindowBelow';
 	import { roomLeftToday } from '$lib/data/approaches/sendingWarmUp';
 	import { linedUpFirst } from '$lib/data/pipeline/readySections';
+	import { PipelineFilter } from '$lib/client/pipelineFilter.svelte';
 	import { steppingAt, type FirmStepping } from '$lib/data/pipeline/pipelineStepping';
 
 	let { data, form } = $props();
 
 	const { view, card, sending, nextSending, isAdmin } = $derived(data);
 	const { stage, counts, countAtStage, narrowing } = $derived(view);
-	const rows = $derived(stage === pipelineStages.readyToSend ? linedUpFirst(view.rows) : view.rows);
+	const stageRows = $derived(stage === pipelineStages.readyToSend ? linedUpFirst(view.rows) : view.rows);
+	const filter = new PipelineFilter();
+	$effect(() => {
+		if (stage) filter.clear();
+	});
+	const rows = $derived(filter.rowsShown(stageRows));
 	const openCompanyNumber = $derived(card?.companyNumber ?? null);
 	const isReadyStage = $derived(stage === pipelineStages.readyToSend);
 	const isRankedList = $derived(isReadyStage && narrowing === null);
 	const isResearchingStage = $derived(stage === pipelineStages.researching);
-	const isListCut = $derived(rows.length < countAtStage);
+	const isListCut = $derived(stageRows.length < countAtStage);
 	const roomToday = $derived(roomLeftToday(sending.limit, sending.sentToday));
 	const openRanking = $derived(rows.find((row) => row.companyNumber === openCompanyNumber)?.ranking ?? null);
-	const linedUpCount = $derived(rows.filter(({ ranking }) => ranking !== null && ranking.isLinedUp).length);
+	const linedUpCount = $derived(stageRows.filter(({ ranking }) => ranking !== null && ranking.isLinedUp).length);
 	const listWidth = $derived(isRankedList ? 'md:grid-cols-[22rem_minmax(0,1fr)]' : 'md:grid-cols-[16rem_minmax(0,1fr)]');
 	let steppingBefore: FirmStepping | null = null;
 	const stepping = $derived.by(() => {
@@ -62,15 +69,20 @@
 		{#if isReadyStage}
 			<SendingStrip {sending} readyCount={countAtStage} {linedUpCount} {nextSending} {isAdmin}>
 				{#snippet tools()}
-					<SummariseReadyPrompt {rows} />
+					<SummariseReadyPrompt rows={stageRows} />
 				{/snippet}
 			</SendingStrip>
 		{/if}
 		{#if isResearchingStage}
-			<BatchResearchPrompt {rows} />
+			<BatchResearchPrompt rows={stageRows} />
 		{/if}
-		{#if rows.length === 0}
+		{#if isReadyStage || isResearchingStage}
+			<PipelineFilters rows={stageRows} {filter} />
+		{/if}
+		{#if stageRows.length === 0}
 			<EmptyState message={`No firm is at ${pipelineStageLabels[stage]} now.`} />
+		{:else if rows.length === 0}
+			<EmptyState message="No firm here is in the fit and cash picked." />
 		{:else}
 			<div use:fillWindowBelow class={['grid grid-cols-1 divide-y divide-line md:grid-rows-[minmax(0,1fr)] md:divide-x md:divide-y-0', listWidth]}>
 				{#if isRankedList}
@@ -82,7 +94,7 @@
 			</div>
 		{/if}
 		{#if isListCut}
-			<p class="px-6 py-3 text-xs text-ink-subtle">Showing the first {rows.length} of {countAtStage}.</p>
+			<p class="px-6 py-3 text-xs text-ink-subtle">Showing the first {stageRows.length} of {countAtStage}.</p>
 		{/if}
 	</DashboardPanel>
 </div>

@@ -67,7 +67,7 @@ function namedRows(firms: PipelineFacts[], stage: PipelineStage, register: Regis
 		const ownLine = pipelineLineOf(facts, stage);
 		const line = emailed === null ? ownLine : sharedLine(nameOf(emailed), ownLine);
 		const pickedFrom = pickedFromLine(outcodeOf(register, facts), facts.pickedAt);
-		return { companyNumber: facts.companyNumber, name: nameOf(facts.companyNumber), stage, line, pickedFrom, ranking: null };
+		return { companyNumber: facts.companyNumber, name: nameOf(facts.companyNumber), stage, line, pickedFrom, fit: facts.fit, ranking: null };
 	});
 }
 
