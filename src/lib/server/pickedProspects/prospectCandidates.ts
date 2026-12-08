@@ -3,6 +3,7 @@ import { accountsOutcomes, type AccountsReading } from '$lib/data/accountsReadin
 import { accountsReadingColumns, parseAccountsReading } from '$lib/server/register/accountsReadingRecord';
 import { isActiveStatus, isLimitedCompanyNumber, prospectPicking } from '$lib/data/pickedProspects/pickedProspectRules';
 import { isNonTradingCategory } from '$lib/data/registerRules';
+import { isInATradeNotApproached } from '$lib/data/pickedProspects/tradesNotApproached';
 import type { RegisterCompany } from '$lib/server/register/registerCompanyRecord';
 
 /** How many accounts readings one pass of the picker takes at a time. */
@@ -27,10 +28,11 @@ export async function readReadingsInTheBand(supabase: SupabaseClient, readAfter:
 	return data.map(parseAccountsReading);
 }
 
-/** A register company YBT may approach: an active limited company that trades, not gone and not asked to be left alone. */
+/** A register company YBT may approach: an active limited company that trades, not gone, not in a trade YBT leaves alone and not asked to be left alone. */
 export function isPickable(company: RegisterCompany, suppressed: Set<string>): boolean {
 	const isTrading = !isNonTradingCategory(company.accountCategory);
 	const isStillThere = !company.isGone && isActiveStatus(company.companyStatus);
 	const isLimited = isLimitedCompanyNumber(company.companyNumber);
-	return isTrading && isStillThere && isLimited && !suppressed.has(company.companyNumber);
+	const isInAnApproachedTrade = !isInATradeNotApproached(company.sicCodes);
+	return isTrading && isStillThere && isLimited && isInAnApproachedTrade && !suppressed.has(company.companyNumber);
 }
