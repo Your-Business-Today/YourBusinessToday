@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { cashOf } from '$lib/data/cashScreenEvidence.fixture';
 import { parseRegisterCompanyRecord, type RegisterCompany } from '$lib/server/register/registerCompanyRecord';
-import { tradesNotApproached } from '$lib/data/pickedProspects/tradesNotApproached';
+import { personIsTheProductTrades } from '$lib/data/pickedProspects/tradesNotApproached';
 import type { AccountsReading } from '$lib/data/accountsReadingRules';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -70,7 +70,7 @@ describe('YBT picking prospects by itself', () => {
 
 	it('never picks a care home, a hospital or a GP surgery', async () => {
 		const careHome = companyOf(activeLimited, 'Active');
-		fake.register.set(activeLimited, { ...careHome, sicCodes: [tradesNotApproached.residentialCareForTheElderlyAndDisabled] });
+		fake.register.set(activeLimited, { ...careHome, sicCodes: [personIsTheProductTrades.residentialCareForTheElderlyAndDisabled] });
 		await pickProspects(supabase, { resumeMarker: '', wasLastRunFinished: true }, progress);
 		expect(fake.inserted).toEqual([]);
 	});

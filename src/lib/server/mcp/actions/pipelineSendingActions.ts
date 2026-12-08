@@ -40,7 +40,7 @@ export const pipelineSendingActions: McpAction[] = [
 		audience: 'staff',
 		isWrite: true,
 		summary: 'takes a picked firm off the Pipeline for good, as its Skip does: it is not researched, written to or sent again, and any unsent email to it is taken out',
-		guidance: 'When the person says a firm is not worth approaching. Give why in their words when they say it: it is kept on the firm as a note. It cannot be undone from the site.',
+		guidance: 'When the person says a firm is not worth approaching, or when the research run finds that a firm breaks a picking rule: a person is the product, it builds systems, rules run it, or little information moves through it. Give why in the person\'s words, or name the rule the firm breaks: it is kept on the firm as a note. It cannot be undone from the site.',
 		inputSchema: objectSchema({ companyNumber: companyNumberField, why: whySkippedField }, ['companyNumber']),
 		run: async (caller, input) => skip(caller, input)
 	}

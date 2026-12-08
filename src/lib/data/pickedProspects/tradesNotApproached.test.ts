@@ -1,49 +1,42 @@
 import { describe, expect, it } from 'vitest';
-import { inPersonTrades, isTradeNotApproached, softwareHouseTrades, tradesNotApproached } from './tradesNotApproached';
+import { buildsSystemsTrades, isTradeNotApproached, personIsTheProductTrades, rulesRunItTrades } from './tradesNotApproached';
 
-const dentalPractice = '86230';
 const lettingAgent = '68100';
-const securityHardware = '80200';
-const itConsultancy = '62020';
+const securitySystems = '80200';
 const hotel = '55100';
 const eventCatering = '56210';
 
 describe('the trades YBT never picks', () => {
-	it('take in care homes, hospitals and GP surgeries', () => {
-		expect(isTradeNotApproached([tradesNotApproached.residentialCareForTheElderlyAndDisabled])).toBe(true);
-		expect(isTradeNotApproached([tradesNotApproached.hospitals])).toBe(true);
-		expect(isTradeNotApproached([tradesNotApproached.generalPractice])).toBe(true);
+	it('take in a firm whose product is a person: care, health, restaurants, gyms, salons, schools and nurseries', () => {
+		expect(isTradeNotApproached([personIsTheProductTrades.residentialCareForTheElderlyAndDisabled])).toBe(true);
+		expect(isTradeNotApproached([personIsTheProductTrades.dentalPractice])).toBe(true);
+		expect(isTradeNotApproached([personIsTheProductTrades.licensedRestaurants])).toBe(true);
+		expect(isTradeNotApproached([personIsTheProductTrades.fitnessFacilities])).toBe(true);
+		expect(isTradeNotApproached([personIsTheProductTrades.hairdressingAndBeauty])).toBe(true);
+		expect(isTradeNotApproached([personIsTheProductTrades.childDayCare])).toBe(true);
+		expect(isTradeNotApproached([personIsTheProductTrades.primaryEducation])).toBe(true);
+	});
+
+	it('take in a firm that builds systems, even beside another trade', () => {
+		expect(isTradeNotApproached([buildsSystemsTrades.businessSoftwareDevelopment])).toBe(true);
+		expect(isTradeNotApproached([securitySystems, buildsSystemsTrades.businessSoftwareDevelopment])).toBe(true);
+		expect(isTradeNotApproached([buildsSystemsTrades.otherInformationTechnologyServices])).toBe(true);
+	});
+
+	it('take in a firm that rules run: public bodies, trade bodies and charities', () => {
+		expect(isTradeNotApproached([rulesRunItTrades.businessAndEmployersOrganisations])).toBe(true);
+		expect(isTradeNotApproached([rulesRunItTrades.otherSocialWorkWithoutAccommodation])).toBe(true);
 	});
 
 	it('take in a firm when any one of its codes is such a trade', () => {
-		expect(isTradeNotApproached([lettingAgent, tradesNotApproached.otherResidentialCare])).toBe(true);
+		expect(isTradeNotApproached([lettingAgent, personIsTheProductTrades.otherResidentialCare])).toBe(true);
 	});
 
-	it('leave dental practices and other trades to be picked', () => {
-		expect(isTradeNotApproached([dentalPractice])).toBe(false);
+	it('leave other trades, hotels and event caterers to be picked', () => {
 		expect(isTradeNotApproached([lettingAgent])).toBe(false);
-		expect(isTradeNotApproached([])).toBe(false);
-	});
-
-	it('take in a software house, a firm whose every code is software', () => {
-		expect(isTradeNotApproached([softwareHouseTrades.businessSoftwareDevelopment])).toBe(true);
-		expect(isTradeNotApproached([softwareHouseTrades.businessSoftwareDevelopment, softwareHouseTrades.otherSoftwarePublishing])).toBe(true);
-	});
-
-	it('leave a firm whose software sits beside another trade, and IT consultancies, to be picked', () => {
-		expect(isTradeNotApproached([securityHardware, softwareHouseTrades.businessSoftwareDevelopment])).toBe(false);
-		expect(isTradeNotApproached([itConsultancy])).toBe(false);
-	});
-
-	it('take in the in-person trades: restaurants, gyms, climbing walls, salons', () => {
-		expect(isTradeNotApproached([inPersonTrades.licensedRestaurants])).toBe(true);
-		expect(isTradeNotApproached([inPersonTrades.fitnessFacilities])).toBe(true);
-		expect(isTradeNotApproached([inPersonTrades.sportsFacilities, inPersonTrades.otherAmusementAndRecreation])).toBe(true);
-		expect(isTradeNotApproached([inPersonTrades.hairdressingAndBeauty])).toBe(true);
-	});
-
-	it('leave hotels and event caterers to be picked', () => {
+		expect(isTradeNotApproached([securitySystems])).toBe(false);
 		expect(isTradeNotApproached([hotel])).toBe(false);
 		expect(isTradeNotApproached([eventCatering])).toBe(false);
+		expect(isTradeNotApproached([])).toBe(false);
 	});
 });
