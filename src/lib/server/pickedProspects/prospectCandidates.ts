@@ -3,7 +3,7 @@ import { accountsOutcomes, type AccountsReading } from '$lib/data/accountsReadin
 import { accountsReadingColumns, parseAccountsReading } from '$lib/server/register/accountsReadingRecord';
 import { isActiveStatus, isLimitedCompanyNumber, prospectPicking } from '$lib/data/pickedProspects/pickedProspectRules';
 import { isNonTradingCategory } from '$lib/data/registerRules';
-import { isInATradeNotApproached } from '$lib/data/pickedProspects/tradesNotApproached';
+import { isTradeNotApproached } from '$lib/data/pickedProspects/tradesNotApproached';
 import type { RegisterCompany } from '$lib/server/register/registerCompanyRecord';
 
 /** How many accounts readings one pass of the picker takes at a time. */
@@ -33,6 +33,6 @@ export function isPickable(company: RegisterCompany, suppressed: Set<string>): b
 	const isTrading = !isNonTradingCategory(company.accountCategory);
 	const isStillThere = !company.isGone && isActiveStatus(company.companyStatus);
 	const isLimited = isLimitedCompanyNumber(company.companyNumber);
-	const isInAnApproachedTrade = !isInATradeNotApproached(company.sicCodes);
+	const isInAnApproachedTrade = !isTradeNotApproached(company.sicCodes);
 	return isTrading && isStillThere && isLimited && isInAnApproachedTrade && !suppressed.has(company.companyNumber);
 }

@@ -15,6 +15,6 @@ export const tradesNotApproached = {
 
 const sicCodesNotApproached: ReadonlySet<string> = new Set(Object.values(tradesNotApproached));
 
-export function isInATradeNotApproached(sicCodes: string[]): boolean {
+export function isTradeNotApproached(sicCodes: string[]): boolean {
 	return sicCodes.some((sicCode) => sicCodesNotApproached.has(sicCode.trim()));
 }
