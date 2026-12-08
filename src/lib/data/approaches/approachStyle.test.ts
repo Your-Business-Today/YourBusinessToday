@@ -49,6 +49,13 @@ describe('how an approach must read', () => {
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nFrom your website, you design substations.')).toContain('where it was read');
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nI saw you won an award.')).toContain('where it was read');
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nCompanies House shows two directors.')).toContain('where it was read');
-		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nCould I come to your site next week?')).toBeNull();
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nYour site teams run on paper.')).toBeNull();
+	});
+
+	it('refuses a close that asks to come over or meet, and keeps one inviting a reply', () => {
+		expect(approachStyleRefusal(subject, 'Could I come over to West Molesey next week?')).toContain('visit or meet');
+		expect(approachStyleRefusal(subject, 'I would like to meet you to discuss it.')).toContain('visit or meet');
+		expect(approachStyleRefusal(subject, 'Could I come to The Crescent?')).toContain('visit or meet');
+		expect(approachStyleRefusal(subject, 'If that interests you, just reply to this email.')).toBeNull();
 	});
 });
