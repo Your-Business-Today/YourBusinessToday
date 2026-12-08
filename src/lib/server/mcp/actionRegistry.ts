@@ -34,6 +34,7 @@ import { linkPersonActions } from './actions/linkPersonActions';
 import { supportTaskActions } from './actions/supportTaskActions';
 import { taskActions } from './actions/taskActions';
 import { todoActions } from './actions/todoActions';
+import { trustFactActions } from './actions/trustFactActions';
 import { waitingActions } from './actions/waitingActions';
 import { actionAudiences, type ActionArea, type McpAction } from './actionTypes';
 import type { AccountStanding } from './resolveAccountStanding';
@@ -67,6 +68,7 @@ const everyAction: McpAction[] = [
 	...portalActions,
 	...serverErrorActions,
 	...dataInventoryActions,
+	...trustFactActions,
 	...conversationActions,
 	...waitingActions,
 	...summaryActions,

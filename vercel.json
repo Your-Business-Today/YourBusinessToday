@@ -12,6 +12,10 @@
 			"schedule": "0 6 * * *"
 		},
 		{
+			"path": "/api/watch/trust_facts",
+			"schedule": "10 6 * * *"
+		},
+		{
 			"path": "/api/watch/fill_territories",
 			"schedule": "20 2 * * *"
 		},
