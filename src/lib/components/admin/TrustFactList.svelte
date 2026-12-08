@@ -19,12 +19,10 @@
 	<ul class="flex flex-col divide-y divide-line">
 		{#each facts as fact (fact.key)}
 			<li class="flex flex-col gap-1 px-5 py-4">
-				<div class="flex items-baseline justify-between gap-3">
-					<span class="font-display text-xs text-ink-subtle">{fact.key}</span>
-					{#if fact.hasLapsed}
-						<Badge label="Lapsed, off the page" tone="warning" />
-					{/if}
-				</div>
+				<span class="font-display text-xs text-ink-subtle">{fact.key}</span>
+				{#if fact.hasLapsed}
+					<Badge label="Lapsed, off the page" tone="warning" />
+				{/if}
 				<p class="text-ink">{fact.statement}</p>
 				<p class="text-xs text-ink-faint">
 					{checkedLine(fact)}

@@ -6,6 +6,8 @@
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 
 	let { data, form } = $props();
+
+	const facts = $derived(data.facts);
 </script>
 
 <svelte:head>
@@ -23,8 +25,8 @@
 		</p>
 	</div>
 	<FormOutcomeNote message={form?.message} />
-	<DashboardPanel title="Recorded" count={`${data.facts.length} of ${data.factCount}`}>
-		<TrustFactList facts={data.facts} />
+	<DashboardPanel title="Recorded" count={`${facts.length} of ${data.factCount}`}>
+		<TrustFactList {facts} />
 	</DashboardPanel>
 	<DashboardPanel title="Record a fact" isPadded>
 		<TrustFactForm />
