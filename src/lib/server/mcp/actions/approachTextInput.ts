@@ -13,8 +13,8 @@ export const approachTextProperties = {
 		type: 'array',
 		items: { type: 'string', enum: findingNames },
 		description:
-			`For each paragraph of the body, in order, the finding it was written from: one of ${findingNames.join(', ')}. ` +
-			'At least two different findings must be used.'
+			`For each paragraph of the body, in order, the finding that shaped it, whether or not a fact from it is said: one of ${findingNames.join(', ')}. ` +
+			'At least two different findings must shape the email.'
 	}
 };
 

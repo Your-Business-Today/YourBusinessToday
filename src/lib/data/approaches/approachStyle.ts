@@ -8,6 +8,7 @@ import { paragraphsOf } from './paragraphFindings';
  * so the close never offers to automate one thing first, and the email never counts our clients (James, 5 Dec 2026).
  * It never says where its research was read, such as "from your website" (James, 6 Dec 2026). The close invites a
  * reply and never asks to come over or meet, since the meeting host takes it from the reply (James, 8 Dec 2026).
+ * It never congratulates: news about the firm is the reason for what we would change, or is left out (James, 8 Dec 2026).
  */
 export const approachStyle = { longestSentenceWords: 25, longestLabelWords: 3 } as const;
 
@@ -20,6 +21,7 @@ const oneWordSentence = /^[^\s.:!?]+\.\s+\S/;
 const roughFigure = /\b(around|about|roughly|approximately|nearly|almost|some)\s+£?\d/i;
 const namedSource = /\b(web ?site|web ?pages?|your pages|linkedin|companies house|I (saw|read|noticed|came across))\b/i;
 const guessing = /\b(my guess|I expect|I imagine|I suspect|I would guess|I'd guess)\b/i;
+const congratulation = /\b(congratulat\w*|congrats|well done (on|for))\b/i;
 const piecemealClose = /\b(automate first|automate one|what we would automate)\b/i;
 const visitAsk = /\b((could|can|may|might) (I|we) (come|visit|pop|drop|meet)|come (over|round|by|and see)|pop (in|over|round|by)|drop (in|by)|visit (you|your)|meet (you|in person|up)|in person|next week)\b/i;
 const fewClients = /\b(the )?(two|2) businesses\b/i;
@@ -48,11 +50,13 @@ export function approachStyleRefusal(subject: string, body: string): string | nu
 	const filler = paragraphsOf(body).find((paragraph) => fillerOpening.test(paragraph));
 	if (filler !== undefined) return `A paragraph opens with a filler: "${filler.slice(0, 40)}". Open it with a strong sentence that carries its idea.${nothingDrafted}`;
 	const source = namedSource.exec(text);
-	if (source !== null) return `The email says where it was read: "${source[0]}". Say what we understand about the firm without naming the source, such as "Firms like yours usually".${nothingDrafted}`;
+	if (source !== null) return `The email says where it was read: "${source[0]}". Say what would change at the firm, never where it was read.${nothingDrafted}`;
 	const guess = guessing.exec(text);
-	if (guess !== null) return `The email guesses: "${guess[0]}". Say it with confidence, such as "Firms like yours usually".${nothingDrafted}`;
+	if (guess !== null) return `The email guesses: "${guess[0]}". Keep the inference to ourselves and say with confidence what would change.${nothingDrafted}`;
+	const praise = congratulation.exec(text);
+	if (praise !== null) return `The email congratulates: "${praise[0]}". Give news as the reason for what would change, or leave it out.${nothingDrafted}`;
 	const piecemeal = piecemealClose.exec(text);
-	if (piecemeal !== null) return `The email offers to automate one thing first: "${piecemeal[0]}". Ask for a meeting to discuss partnering to take the whole firm AI-first.${nothingDrafted}`;
+	if (piecemeal !== null) return `The email offers to automate one thing first: "${piecemeal[0]}". Offer to talk about partnering to take the whole firm AI-first.${nothingDrafted}`;
 	const visit = visitAsk.exec(text);
 	if (visit !== null) return `The email asks to visit or meet: "${visit[0]}". Invite a reply instead, such as "If that interests you, just reply to this email."${nothingDrafted}`;
 	const few = fewClients.exec(text);

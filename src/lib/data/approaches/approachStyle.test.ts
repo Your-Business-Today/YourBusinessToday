@@ -31,18 +31,28 @@ describe('how an approach must read', () => {
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nAn AI-first business costs less to run. A team your size feels it.')).toBeNull();
 	});
 
-	it('refuses a close that offers to automate one thing first', () => {
-		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nI will come back with what we would automate first.')).toContain('automate one thing first');
+	it('refuses a close that offers to automate one thing first, without asking for a meeting instead', () => {
+		const refusal = approachStyleRefusal(subject, 'Hi Mark,\n\nI will come back with what we would automate first.');
+		expect(refusal).toContain('automate one thing first');
+		expect(refusal).not.toContain('meeting');
 	});
 
 	it('refuses a count of our clients that reads as only two', () => {
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nThe two businesses we already run this way save more.')).toContain('only two clients');
 	});
 
-	it('refuses a guess instead of an inference', () => {
+	it('refuses a guess and keeps a plain statement of what would change', () => {
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nMy guess is each job starts as a call.')).toContain('guesses');
 		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nI imagine the paperwork takes time.')).toContain('guesses');
-		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nFirms like yours usually start each job as a call.')).toBeNull();
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nA new job can be booked and priced from the first call.')).toBeNull();
+	});
+
+	it('refuses a congratulation, and tells no writer to describe the firm back to itself', () => {
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nCongratulations on the FEDESSA Innovation Award.')).toContain('congratulates');
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nWell done on the new office.')).toContain('congratulates');
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nMore sites to commission is work that has to scale.')).toBeNull();
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nMy guess is each job starts as a call.')).not.toContain('Firms like yours');
+		expect(approachStyleRefusal(subject, 'Hi Mark,\n\nFrom your website, you design substations.')).not.toContain('Firms like yours');
 	});
 
 	it('refuses an email that says where its research was read', () => {
