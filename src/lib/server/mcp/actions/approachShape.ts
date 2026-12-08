@@ -35,11 +35,12 @@ const sizeOfTheFirm =
 const theCase =
 	'Then the three parts of the case, one paragraph each, in this order: the race, the savings, the growth. Each is ' +
 	'three to five short sentences of plain prose. The race opens on what we believe of every business, then says ' +
-	'what winning it means in this firm’s trade. The savings and the growth say what changes for this firm, in its ' +
-	'own words for its work. That we would love it to be this firm is said once, in the opening, and not again. Each ' +
-	'opens with a strong sentence that carries its idea on its own, such as "An AI-first business costs less to run." ' +
-	'Never open one with a heading or a one-word label such as "Efficiency." or "The savings:", nor with a filler ' +
-	'that only leads in, such as "Then there are the savings." or "That is where the growth comes from."';
+	'what winning it means in this firm’s trade, a keener price than its rivals included. The savings and the growth ' +
+	'say what changes for this firm, in its own words for its work. That we would love it to be this firm is said ' +
+	'once, in the opening, and not again. Each opens with a strong sentence that carries its idea on its own, such as ' +
+	'"An AI-first business costs less to run." Never open one with a heading or a one-word label such as ' +
+	'"Efficiency." or "The savings:", nor with a filler that only leads in, such as "Then there are the savings." or ' +
+	'"That is where the growth comes from."';
 
 const theClose =
 	'Close keen to start, in one paragraph: we start from how the firm really runs and build its own software on top ' +
@@ -64,9 +65,9 @@ export const approvedPattern =
 	'London. We turn businesses into AI-first companies. I would love Glenmore House to be the next one. The place ' +
 	'to begin would be the enquiry. A wedding enquiry can be checked against the diary, priced and answered straight ' +
 	'away. Lodge meetings can sit in the same diary, so a wedding is never offered a date the lodge holds.\n\n' +
-	'Every business is now in a race to become AI-first. Over time the ones that get there lead their industry. ' +
-	'Whoever does it first tends to win, because the gains of AI compound. They can also price below everyone else. ' +
-	'For a venue that means answering every couple first and offering a keener price for every date.\n\n' +
+	'Every business is now in a race to become AI-first. Whoever gets there first in a market tends to win, because ' +
+	'the gains of AI compound. For a venue that means answering every couple first and offering a keener price for ' +
+	'every date.\n\n' +
 	'An AI-first business costs less to run. Once enquiries, the diary and quotes run through one harness, some of ' +
 	'the software you pay for can often go. We already do this for a number of UK businesses. Each saves more than ' +
 	'it spends with us, before staff costs are counted. On staff, the cost comes down to the people needed to keep a ' +
