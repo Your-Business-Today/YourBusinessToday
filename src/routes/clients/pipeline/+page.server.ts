@@ -1,3 +1,4 @@
+import { addressFormActions } from '$lib/server/approaches/addressFormActions';
 import { approachFormActions } from '$lib/server/approaches/approachFormActions';
 import { contextFormActions } from '$lib/server/prospectContext/contextFormActions';
 import { lineUpFormActions } from '$lib/server/approachLineUp/lineUpFormActions';
@@ -19,4 +20,4 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	return { ...page, isAdmin: flags.isAdmin };
 };
 
-export const actions: Actions = { ...linkFormActions, ...approachFormActions, ...lineUpFormActions, ...contextFormActions, ...replyFormActions, ...pickMoreFormActions, ...pickedProspectFormActions };
+export const actions: Actions = { ...linkFormActions, ...approachFormActions, ...addressFormActions, ...lineUpFormActions, ...contextFormActions, ...replyFormActions, ...pickMoreFormActions, ...pickedProspectFormActions };

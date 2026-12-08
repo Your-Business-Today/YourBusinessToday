@@ -1,12 +1,9 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import './financeAndOldRoomMocks';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { createChatWhiteboard } from './createChatWhiteboard';
 import { chatWhiteboardRefusals } from '$lib/data/chat/chatWhiteboardRules';
 import { chatMessageRefusals } from '$lib/data/chat/chatMessageRules';
 import type { SupabaseClient } from '@supabase/supabase-js';
-
-const finance = { id: 'finance', name: 'Finance', purpose: '', parentRoomId: null, isGeneral: false, isArchived: false };
-const oldRoom = { ...finance, id: 'old', name: 'Old', isArchived: true };
-vi.mock('./readChatRooms', () => ({ readChatRooms: async () => [finance, oldRoom] }));
 
 const inserts: Record<string, unknown>[] = [];
 

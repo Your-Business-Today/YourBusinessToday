@@ -1,12 +1,8 @@
+import './booksYourBusinessTodayMocks';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { blankOrganisationDetails } from '$lib/data/organisationRules';
 import { heldSchedule, holdBooksForTheRun, monthlyFees, raisedInvoices, run } from './booksBillingRunWorld.fixture';
 
 vi.mock('$lib/server/email/sendTransactionalEmail', () => ({ sendTransactionalEmail: async () => 'sent' }));
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ ...blankOrganisationDetails, id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 async function raiseOn(day: string, schedule: Record<string, unknown>): Promise<Record<string, unknown>> {
 	vi.setSystemTime(new Date('2026-11-13T09:00:00Z'));

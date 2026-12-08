@@ -2,6 +2,7 @@ import { personNoteTitles } from '$lib/data/personNoteKind';
 import { describePersonInFull, noSuchPerson } from './describePerson';
 import { getCompaniesForPerson } from '$lib/server/people/getCompaniesForPerson';
 import { getPerson } from '$lib/server/people/getPerson';
+import { personOnRegister } from './personOnRegister';
 import { getProfileFacts } from '$lib/server/network/getProfileFacts';
 import { describeProfileFacts } from './describeProfileFacts';
 import { describePersonNetwork } from './networkActions';
@@ -13,7 +14,6 @@ import { exampleLinkLabel, personResearchLimits } from '$lib/data/personResearch
 import { readPersonGuidance, savePersonResearchGuidance } from './personResearchGuidance';
 import { savePersonFindings } from '$lib/server/people/research/savePersonFindings';
 import { validatePersonResearch } from '$lib/server/people/research/validatePersonResearch';
-import { validateRecordId } from '$lib/data/isUuid';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
@@ -72,10 +72,8 @@ export const personResearchActions: McpAction[] = [
 ];
 
 async function readPersonInFull(caller: McpCaller, personId: string): Promise<string> {
-	const idRefusal = validateRecordId('personId', personId);
-	if (idRefusal !== null) return idRefusal;
-	const person = await getPerson(caller.supabase, personId);
-	if (person === null) return noSuchPerson;
+	const person = await personOnRegister(caller, personId);
+	if (typeof person === 'string') return person;
 	const companies = await getCompaniesForPerson(caller.supabase, person.id);
 	const events = await getPersonEventsForClients(caller.supabase, companies.map((company) => company.id));
 	const facts = await getProfileFacts(caller.supabase, person.id);

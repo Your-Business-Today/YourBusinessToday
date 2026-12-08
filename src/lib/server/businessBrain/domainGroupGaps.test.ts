@@ -1,21 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { firstDomainFilingGap } from './domainFilingGaps';
-import { readDomainPageFacts } from '$lib/data/businessBrainDomainFacts';
-import type { DomainFilingGiven, DomainPageWriteGiven } from '$lib/data/businessBrainDomainRules';
-import type { DomainPage } from '$lib/data/organisationDomain';
-import type { DomainPageKind } from '$lib/data/businessBrainDomain';
-
-function filed(slug: string, kind: DomainPageKind, facts: Record<string, unknown> = {}): DomainPage {
-	return { pageId: `page-${slug}`, parentPageId: null, kind, slug, title: slug, summary: '', facts: readDomainPageFacts(facts) };
-}
+import { filed, filing } from './domainFiling.fixture';
+import type { DomainPageWriteGiven } from '$lib/data/businessBrainDomainRules';
 
 function group(slug: string, memberSlugs: string[]): DomainPageWriteGiven {
 	const facts = { fields: [], statuses: [], aggregateRootSlug: 'lead', memberSlugs };
 	return { kind: 'aggregate', slug, title: slug, summary: '', body: 'What changes together', contextSlug: 'winning-clients', facts };
-}
-
-function filing(pages: DomainPageWriteGiven[]): DomainFilingGiven {
-	return { source: { title: 'Handbook' } as DomainFilingGiven['source'], contexts: [], pages, retires: [] };
 }
 
 const winningClients = filed('winning-clients', 'bounded_context');

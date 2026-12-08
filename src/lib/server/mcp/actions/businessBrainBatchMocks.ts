@@ -1,10 +1,6 @@
+import './businessBrainJewelMocks';
 import { vi } from 'vitest';
 
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, organisationId: string) =>
-		organisationId === 'jewel' ? { id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' } : null
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['business_brain'] }));
 vi.mock('$lib/server/businessBrain/ensureBusinessBrainPart', () => ({ ensureBusinessBrainPart: async () => 'part-1' }));
 vi.mock('$lib/server/businessBrain/fileBusinessBrainSource', async () => {
 	const { brain } = await import('./businessBrainBatchWorld');

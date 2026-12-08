@@ -111,12 +111,12 @@ All code follows the conventions in [CLAUDE.md](./CLAUDE.md).
 
 <table><tr><td align="center">
 <strong>Code quality score</strong><h2>99.9%</h2>
-<sub>measured 2026-12-06 · project-process kit 1.61.0</sub>
+<sub>measured 2026-12-07 · project-process kit 1.61.0</sub>
 </td></tr></table>
 
-7,864 files · backend 2,131 · frontend 1,469 · shared 1,364 · tests 1,343 · api 932 · database 340 · tooling 170 · docs 96 · infrastructure 19
+7,907 files · backend 2,146 · frontend 1,473 · shared 1,366 · tests 1,347 · api 950 · database 340 · tooling 170 · docs 96 · infrastructure 19
 
-The site by route: 106 routes, 942 components, 0 pieces of markup written by hand where a widget should be — [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md), refreshed alone by *"Run the widget identification"*.
+The site by route: 106 routes, 945 components, 0 pieces of markup written by hand where a widget should be — [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md), refreshed alone by *"Run the widget identification"*.
 
 Brand and widget designs: brand checked never, 9 widget sheets checked 2026-12-06 — say *"Check the site against the brand"* or *"Check the widgets against their designs"* (the `widget-design` skill; every widget's standing is in [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md)).
 
@@ -126,48 +126,48 @@ Brand and widget designs: brand checked never, 9 widget sheets checked 2026-12-0
 | Element | Reading | Score | Weight | 0% at |
 | --- | --- | --- | --- | --- |
 | **Standard baseline checks** | | **99.9%** | **60** | |
-| Files over the line limit | 0 in 7072 files | 100.0% | 10 | 50% of files |
+| Files over the line limit | 0 in 7115 files | 100.0% | 10 | 50% of files |
 | Worst file, in limits over | 0 | 100.0% | 5 | 9 |
-| Functions over the line limit | 0 in 11083 functions | 100.0% | 8 | 25% of functions |
-| Else blocks | 0 in 10410 branches | 100.0% | 5 | 50% of branches |
-| Duplication % | 0.18 | 99.1% | 8 | 20 |
-| Explanatory comment lines | 0 in 268.84 thousand lines | 100.0% | 4 | 50 per thousand lines |
-| Inline magic values | 0 in 268.84 thousand lines | 100.0% | 4 | 20 per thousand lines |
-| Orphan components and functions | 0 in 12037 components and functions | 100.0% | 4 | 10% of components and functions |
-| Long member chain lines | 0 in 268.84 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Deeply indented lines | 0 in 268.84 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Overlong function names | 0 in 11083 functions | 100.0% | 4 | 10% of functions |
+| Functions over the line limit | 0 in 11113 functions | 100.0% | 8 | 25% of functions |
+| Else blocks | 0 in 10420 branches | 100.0% | 5 | 50% of branches |
+| Duplication % | 0.03 | 99.9% | 8 | 20 |
+| Explanatory comment lines | 0 in 269.15 thousand lines | 100.0% | 4 | 50 per thousand lines |
+| Inline magic values | 0 in 269.15 thousand lines | 100.0% | 4 | 20 per thousand lines |
+| Orphan components and functions | 0 in 12070 components and functions | 100.0% | 4 | 10% of components and functions |
+| Long member chain lines | 0 in 269.15 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Deeply indented lines | 0 in 269.15 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Overlong function names | 0 in 11113 functions | 100.0% | 4 | 10% of functions |
 | **Design pattern file count** | | **100.0%** | **10** | |
 | Files the patterns predict but are missing | 0 in 341 predicted files | 100.0% | 10 | 50% of predicted files |
 | Entities outside their expected file count | not measured | not measured | — | 50% of entities |
 | **Prose** | | **100.0%** | **20** | |
-| Conditions with calls tangled inside calls | 0 in 10410 branches | 100.0% | 8 | 25% of branches |
-| Conditions compared to a raw literal | 0 in 10410 branches | 100.0% | 6 | 25% of branches |
-| Accessor names that want to be a property | 0 in 11083 functions | 100.0% | 6 | 10% of functions |
+| Conditions with calls tangled inside calls | 0 in 10420 branches | 100.0% | 8 | 25% of branches |
+| Conditions compared to a raw literal | 0 in 10420 branches | 100.0% | 6 | 25% of branches |
+| Accessor names that want to be a property | 0 in 11113 functions | 100.0% | 6 | 10% of functions |
 | **Widget adoption** | | **100.0%** | **8** | |
-| Markup written by hand where a widget should be | 0 in 723 widget slots | 100.0% | 8 | 50% of widget slots |
+| Markup written by hand where a widget should be | 0 in 722 widget slots | 100.0% | 8 | 50% of widget slots |
 | **Input validation** | | **100.0%** | **8** | |
-| Doors that write without checking their input against the columns | 0 in 561 write doors | 100.0% | 8 | 50% of write doors |
+| Doors that write without checking their input against the columns | 0 in 565 write doors | 100.0% | 8 | 50% of write doors |
 
 Each element scores 100% with no offenders and falls in a straight line to 0% when its offenders, measured against the size of the codebase, reach the figure in the last column. The score is the weighted average of the elements that could be measured; an element that could not be measured lends its weight to the rest. Weights and zero points are set in `tools/refactor/rules.json` under `score.elements`. The offenders behind every reading are in `tools/refactor/audit-output/audit.json` once the audit has run there; git ignores it.
 
 </details>
 
 <details>
-<summary><strong>The repository by area: 7,864 files</strong></summary>
+<summary><strong>The repository by area: 7,907 files</strong></summary>
 
 | Area | Files | Of which audited source | Source lines |
 | --- | --- | --- | --- |
-| backend | 2,131 | 2,118 | 72,282 |
-| frontend | 1,469 | 1,339 | 44,559 |
-| shared | 1,364 | 1,345 | 47,719 |
-| tests | 1,343 | 1,322 | 61,801 |
-| api | 932 | 931 | 41,855 |
+| backend | 2,146 | 2,133 | 72,556 |
+| frontend | 1,473 | 1,343 | 44,568 |
+| shared | 1,366 | 1,347 | 47,790 |
+| tests | 1,347 | 1,326 | 61,583 |
+| api | 950 | 949 | 42,025 |
 | database | 340 | 8 | 254 |
 | tooling | 170 | 9 | 370 |
 | docs | 96 | 0 | 0 |
 | infrastructure | 19 | 0 | 0 |
-| **whole repository** | **7,864** | **7,072** | **268,840** |
+| **whole repository** | **7,907** | **7,115** | **269,146** |
 
 </details>
 
@@ -176,7 +176,7 @@ Each element scores 100% with no offenders and falls in a straight line to 0% wh
 
 **Pass 5 — The sweep to zero**
 
-1. Duplication %: 0.18 to zero. Scores 99.1% at weight 8; the offenders are in audit.json under details.duplication, fifty at a time.
+1. Duplication %: 0.03 to zero. Scores 99.9% at weight 8; the offenders are in audit.json under details.duplication, fifty at a time.
 
 The whole plan, with the measured detail, is in [`tools/refactor/refactor-plan.md`](tools/refactor/refactor-plan.md).
 

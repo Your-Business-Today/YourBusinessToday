@@ -1,31 +1,16 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import './financeAndOldRoomMocks';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { recordChatSummary } from './recordChatSummary';
 import { chatMessageRefusals } from '$lib/data/chat/chatMessageRules';
 import { chatSummaryRefusals } from '$lib/data/chat/chatSummaryRules';
+import { chatSummaryDatabase, type ChatSummaryWritten } from './chatSummaryDatabase.fixture';
 import type { SupabaseClient } from '@supabase/supabase-js';
-
-const finance = { id: 'finance', name: 'Finance', purpose: '', parentRoomId: null, isGeneral: false, isArchived: false };
-const oldRoom = { ...finance, id: 'old', name: 'Old', isArchived: true };
-vi.mock('./readChatRooms', () => ({ readChatRooms: async () => [finance, oldRoom] }));
 
 const nigelOnJewel = { organisationId: 'jewel', accountId: 'nigel', postedVia: 'claude' as const };
 const latestMessageAt = '2026-11-22T09:30:00.123456+00:00';
-const written = { inserts: [] as Record<string, unknown>[], latest: null as string | null };
+const written: ChatSummaryWritten = { inserts: [], latest: null };
 
-function serviceRole() {
-	const latest = {
-		select: () => latest,
-		eq: () => latest,
-		order: () => latest,
-		limit: () => latest,
-		maybeSingle: async () => ({ data: written.latest === null ? null : { created_at: written.latest }, error: null })
-	};
-	const inserting = (row: Record<string, unknown>) => {
-		written.inserts.push(row);
-		return { select: () => ({ single: async () => ({ data: { id: 's1', created_at: '2026-11-22T10:00:00Z', ...row }, error: null }) }) };
-	};
-	return { from: (table: string) => (table === 'chat_messages' ? latest : { insert: inserting }) } as unknown as SupabaseClient;
-}
+const serviceRole = () => chatSummaryDatabase(written) as unknown as SupabaseClient;
 
 const record = (roomId: string, input: Record<string, unknown>) => recordChatSummary(serviceRole(), nigelOnJewel, roomId, input);
 

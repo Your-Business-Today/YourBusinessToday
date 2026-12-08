@@ -1,4 +1,5 @@
 import { fail } from '@sveltejs/kit';
+import { documentGivenOnPage } from './documentGivenOnPage';
 import { documentPageUploadActions } from './documentPageUploadActions';
 import { findKeptDocument } from './findProjectDocuments';
 import { keepWrittenDocument } from './keepProjectDocument';
@@ -7,7 +8,6 @@ import { checkMarkdown } from '$lib/projectDocuments/documentFieldChecks';
 import { readDocumentForm } from './readDocumentForm';
 import { changeDocumentDetails, removeProjectDocument } from './changeProjectDocument';
 import { validateDocumentDetailChanges } from '$lib/projectDocuments/validateDocumentDetails';
-import { validateDocumentGiven } from '$lib/projectDocuments/validateDocumentGiven';
 import type { DocumentPageRequest, ReachPageOwner } from './documentPageOwner';
 
 const badRequest = 400;
@@ -22,8 +22,8 @@ function writingActions(reachOwner: ReachPageOwner) {
 	return {
 		writeDocument: async ({ locals, params, request }: DocumentPageRequest) => {
 			const { owner, accountId } = await reachOwner(locals, params);
-			const given = validateDocumentGiven(readDocumentForm(await request.formData()));
-			if (typeof given === 'string') return fail(badRequest, { message: `Not added: ${given}.` });
+			const given = await documentGivenOnPage(request);
+			if ('status' in given) return given;
 			const { details, content } = given;
 			if (!('markdown' in content)) return fail(badRequest, { message: 'A written document needs its text.' });
 			await keepWrittenDocument(locals.supabase, { owner, accountId }, details, content.markdown);

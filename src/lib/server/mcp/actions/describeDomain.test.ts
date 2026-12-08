@@ -1,15 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { describeDomain } from './describeDomain';
 import { organisationDomainOf } from '$lib/server/businessBrain/organisationDomainOf';
-import { readDomainPageFacts } from '$lib/data/businessBrainDomainFacts';
+import { page } from './domainPage.fixture';
 import type { DomainHolder } from './domainHolder';
-import type { DomainPage } from '$lib/data/organisationDomain';
-import type { DomainPageKind } from '$lib/data/businessBrainDomain';
 import type { SupabaseClient } from '@supabase/supabase-js';
-
-function page(slug: string, kind: DomainPageKind, parentPageId: string | null, facts: Record<string, unknown> = {}): DomainPage {
-	return { pageId: slug, parentPageId, kind, slug, title: `The ${slug}`, summary: `About ${slug}`, facts: readDomainPageFacts(facts) };
-}
 
 const holder = { name: 'Jewel', brainName: 'Your Business Brain', address: '/organisations/jewel/domain', scope: { organisationId: 'jewel', projectId: null } } as DomainHolder;
 const noDatabase = {} as SupabaseClient;

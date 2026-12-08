@@ -1,6 +1,7 @@
 import { actionResultTypes } from '$lib/client/actionResultTypes';
 import { DocumentLimits } from '$lib/projectDocuments/documentLimits';
 import { postAction, uploadOutcomeStatuses, uploadThroughSignedLink, type SignedUploadActions } from '$lib/components/projects/uploadThroughSignedLink';
+import { describedAs } from '$lib/components/projects/describedFormFields';
 
 /** The Documents page's form actions that sign a file's upload link and record what was sent to it. */
 export const documentUploadActions: SignedUploadActions = { grant: '?/grantDocument', record: '?/recordDocument', idField: 'documentId' };
@@ -9,12 +10,6 @@ const writeAction = '?/writeDocument';
 const describedFields = ['title', 'summary', 'section', 'status', 'flow'];
 const markdownFilename = /\.(md|markdown)$/i;
 const { largestByteCount, largestMegabytes } = DocumentLimits;
-
-/** What the form says of the document: each described field as typed. */
-function describedAs(formData: FormData): Record<string, string> {
-	const given = describedFields.map((field) => [field, formData.get(field)] as const);
-	return Object.fromEntries(given.filter(([, value]) => typeof value === 'string')) as Record<string, string>;
-}
 
 /**
  * Adds the chosen file with what the form says of it: a Markdown file as a written document, read online,
@@ -26,7 +21,7 @@ export async function addProjectDocument(form: HTMLFormElement): Promise<string 
 	const isFileChosen = file instanceof File && file.size > 0;
 	if (!isFileChosen) return 'Choose a file to add.';
 	if (file.size > largestByteCount) return `That file is too large: a document may be at most ${largestMegabytes} MB.`;
-	const described = describedAs(formData);
+	const described = describedAs(formData, describedFields);
 	if (markdownFilename.test(file.name)) return writeFromMarkdownFile(file, described);
 	const outcome = await uploadThroughSignedLink(file, documentUploadActions, described);
 	if (outcome.status === uploadOutcomeStatuses.failed) return outcome.message;

@@ -3,18 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { boardRecordSources } from '$lib/data/boardroomRecordPaper';
 import { boardRecordPaperLimits } from '$lib/data/boardroomRecordPaperRules';
 import { recordPapersTable } from './getBoardroomRecordPapers';
+import { tablesCreatedIn } from '$lib/server/testing/migrationStatements';
 
 const migration = readFileSync('migrations/0162_boardroom_record_papers.sql', 'utf8');
 const statements = migration.replace(/--.*$/gm, '');
-const createdTablePattern = /create table if not exists public\.(\w+)/g;
-
-function createdTables(): string[] {
-	return [...statements.matchAll(createdTablePattern)].map((match) => match[1]);
-}
 
 describe('the record papers migration', () => {
 	it('creates only a table of its own, named boardroom, under the name the service reads', () => {
-		expect(createdTables()).toEqual([recordPapersTable]);
+		expect(tablesCreatedIn(statements)).toEqual([recordPapersTable]);
 	});
 
 	it('holds the same sources and limits as the service checks', () => {

@@ -22,18 +22,25 @@ export function parseBoardroomRoomRecord(row: Record<string, unknown>): Boardroo
 	};
 }
 
+/** What a director says on an item, read from the row of a contribution made or of one held unsaid. */
+export function parseWhatIsSaid(row: Record<string, unknown>) {
+	return {
+		stance: contributionStances.find((stance) => stance === row.stance) ?? 'comments',
+		words: String(row.words ?? ''),
+		wording: (row.wording as string | null) ?? null,
+		onProposalId: (row.on_proposal_id as string | null) ?? null,
+		correctsId: (row.corrects_id as string | null) ?? null,
+		replacesDecisionId: (row.replaces_decision_id as string | null) ?? null
+	};
+}
+
 export function parseBoardContributionRecord(row: Record<string, unknown>): BoardContribution {
 	return {
 		id: row.id as string,
 		agendaItemId: row.agenda_item_id as string,
 		directorId: row.director_id as string,
 		round: Number(row.round),
-		stance: contributionStances.find((stance) => stance === row.stance) ?? 'comments',
-		words: String(row.words ?? ''),
-		wording: (row.wording as string | null) ?? null,
-		onProposalId: (row.on_proposal_id as string | null) ?? null,
-		correctsId: (row.corrects_id as string | null) ?? null,
-		replacesDecisionId: (row.replaces_decision_id as string | null) ?? null,
+		...parseWhatIsSaid(row),
 		createdAt: row.created_at as string
 	};
 }

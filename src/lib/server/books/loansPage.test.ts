@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import '$lib/server/mcp/actions/booksYourBusinessTodayMocks';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { booksActions } from '$lib/server/mcp/actions/booksActions';
 import { holdThreePartnersLoans, loanOrganisationId as organisationId } from '$lib/server/mcp/actions/booksLoanWorld.fixture';
 import { loanDatabase } from '$lib/server/mcp/actions/booksLoanSteps.fixture';
@@ -6,11 +7,6 @@ import type { McpAction } from '$lib/server/mcp/actionTypes';
 import type { McpCaller } from '$lib/server/mcp/resolveMcpCaller';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { readLoanRows } from './loansPage';
-
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async (_supabase: unknown, id: string) => ({ id, parentOrganisationId: null, name: 'Your Business Today' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['books'] }));
 
 const nigel = {
 	accountId: 'nigel',

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T19:14:04+00:00",
+  "generatedAt": "2026-12-07T05:07:43+00:00",
   "kitVersion": "1.61.0",
   "score": {
     "overall": 99.9,
@@ -40,7 +40,7 @@
         "unit": "files",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 7072,
+        "measuredAgainst": 7115,
         "score": 100.0
       },
       {
@@ -64,7 +64,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 11083,
+        "measuredAgainst": 11113,
         "score": 100.0
       },
       {
@@ -76,7 +76,7 @@
         "unit": "branches",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 10410,
+        "measuredAgainst": 10420,
         "score": 100.0
       },
       {
@@ -87,9 +87,9 @@
         "zeroAt": 20,
         "unit": "",
         "isMeasured": true,
-        "offenders": 0.18,
+        "offenders": 0.03,
         "measuredAgainst": 1,
-        "score": 99.1
+        "score": 99.9
       },
       {
         "key": "comments",
@@ -100,7 +100,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 268.84,
+        "measuredAgainst": 269.15,
         "score": 100.0
       },
       {
@@ -112,7 +112,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 268.84,
+        "measuredAgainst": 269.15,
         "score": 100.0
       },
       {
@@ -124,7 +124,7 @@
         "unit": "components and functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 12037,
+        "measuredAgainst": 12070,
         "score": 100.0
       },
       {
@@ -136,7 +136,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 268.84,
+        "measuredAgainst": 269.15,
         "score": 100.0
       },
       {
@@ -148,7 +148,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 268.84,
+        "measuredAgainst": 269.15,
         "score": 100.0
       },
       {
@@ -160,7 +160,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 11083,
+        "measuredAgainst": 11113,
         "score": 100.0
       },
       {
@@ -195,7 +195,7 @@
         "unit": "branches",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 10410,
+        "measuredAgainst": 10420,
         "score": 100.0
       },
       {
@@ -207,7 +207,7 @@
         "unit": "branches",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 10410,
+        "measuredAgainst": 10420,
         "score": 100.0
       },
       {
@@ -219,7 +219,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 11083,
+        "measuredAgainst": 11113,
         "score": 100.0
       },
       {
@@ -231,7 +231,7 @@
         "unit": "widget slots",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 723,
+        "measuredAgainst": 722,
         "score": 100.0
       },
       {
@@ -243,7 +243,7 @@
         "unit": "write doors",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 561,
+        "measuredAgainst": 565,
         "score": 100.0
       }
     ]
@@ -252,17 +252,17 @@
     "fileLength": {
       "limit": 100,
       "filesOverLimit": 0,
-      "totalFiles": 7072,
-      "totalLines": 268840,
+      "totalFiles": 7115,
+      "totalLines": 269146,
       "worstFileLines": 0,
       "worstFileTimesOverLimit": 0.0
     },
     "functionShape": {
       "limit": 30,
       "functionsOverLimit": 0,
-      "totalFunctions": 11083,
+      "totalFunctions": 11113,
       "elseBlocks": 0,
-      "ifBlocks": 10410,
+      "ifBlocks": 10420,
       "measurementIsHeuristic": true
     },
     "functionNames": {
@@ -275,13 +275,13 @@
       "measurementIsHeuristic": true
     },
     "duplication": {
-      "clones": 54,
-      "duplicatedLines": 503,
-      "totalLines": 272197,
-      "duplicatedPercentage": 0.18
+      "clones": 11,
+      "duplicatedLines": 76,
+      "totalLines": 272451,
+      "duplicatedPercentage": 0.03
     },
     "naming": {
-      "bannedAbbreviationHits": 215,
+      "bannedAbbreviationHits": 208,
       "unprefixedBooleans": 15
     },
     "comments": {
@@ -297,7 +297,7 @@
     "prose": {
       "longMemberChainLines": 0,
       "deeplyIndentedLines": 0,
-      "overlongLines": 1350,
+      "overlongLines": 1349,
       "measurementIsHeuristic": true
     },
     "conditions": {
@@ -307,10 +307,10 @@
     },
     "orphans": {
       "orphanFunctions": 0,
-      "functionsExamined": 11083
+      "functionsExamined": 11113
     },
     "designPatterns": {
-      "roleFamilies": 329,
+      "roleFamilies": 332,
       "predictedFiles": 341,
       "predictedFilesMissing": 0,
       "entities": 0,
@@ -320,18 +320,18 @@
     },
     "inventory": {
       "pages": 107,
-      "components": 954,
+      "components": 957,
       "orphanComponents": 0,
       "averagePageLines": 41
     },
     "siteDefinition": {
       "routes": 106,
-      "views": 1064,
-      "siteComponents": 942,
+      "views": 1067,
+      "siteComponents": 945,
       "catalogue": 14,
-      "widgetUsages": 723,
+      "widgetUsages": 722,
       "handRolledElements": 0,
-      "widgetSlots": 723,
+      "widgetSlots": 722,
       "viewsWithHandRolled": 0,
       "boxedContentWidgets": 0,
       "designSheets": 9,
@@ -341,17 +341,17 @@
     "inputValidation": {
       "schemaTables": 308,
       "limitedColumns": 0,
-      "writeDoors": 561,
+      "writeDoors": 565,
       "unvalidatedDoors": 0,
       "looserLimits": 0
     },
     "fileAreas": {
-      "totalFiles": 7864,
-      "backend": 2131,
-      "frontend": 1469,
-      "shared": 1364,
-      "tests": 1343,
-      "api": 932,
+      "totalFiles": 7907,
+      "backend": 2146,
+      "frontend": 1473,
+      "shared": 1366,
+      "tests": 1347,
+      "api": 950,
       "database": 340,
       "tooling": 170,
       "docs": 96,
@@ -364,8 +364,8 @@
       "summary": {
         "limit": 100,
         "filesOverLimit": 0,
-        "totalFiles": 7072,
-        "totalLines": 268840,
+        "totalFiles": 7115,
+        "totalLines": 269146,
         "worstFileLines": 0,
         "worstFileTimesOverLimit": 0.0
       },
@@ -376,9 +376,9 @@
       "summary": {
         "limit": 30,
         "functionsOverLimit": 0,
-        "totalFunctions": 11083,
+        "totalFunctions": 11113,
         "elseBlocks": 0,
-        "ifBlocks": 10410,
+        "ifBlocks": 10420,
         "measurementIsHeuristic": true
       },
       "offenders": []
@@ -403,7 +403,7 @@
     "naming": {
       "name": "naming",
       "summary": {
-        "bannedAbbreviationHits": 215,
+        "bannedAbbreviationHits": 208,
         "unprefixedBooleans": 15
       },
       "offenders": {
@@ -715,7 +715,7 @@
       "summary": {
         "longMemberChainLines": 0,
         "deeplyIndentedLines": 0,
-        "overlongLines": 1350,
+        "overlongLines": 1349,
         "measurementIsHeuristic": true
       },
       "offenders": {
@@ -941,14 +941,14 @@
       "name": "orphans",
       "summary": {
         "orphanFunctions": 0,
-        "functionsExamined": 11083
+        "functionsExamined": 11113
       },
       "offenders": []
     },
     "designPatterns": {
       "name": "designPatterns",
       "summary": {
-        "roleFamilies": 329,
+        "roleFamilies": 332,
         "predictedFiles": 341,
         "predictedFilesMissing": 0,
         "entities": 0,
@@ -990,7 +990,7 @@
           "branch": 5,
           "brief": 9,
           "business": 5,
-          "button": 15,
+          "button": 16,
           "by": 4,
           "campaign": 4,
           "card": 29,
@@ -1049,7 +1049,7 @@
           "event": 12,
           "facts": 35,
           "field": 31,
-          "fields": 75,
+          "fields": 77,
           "figures": 5,
           "file": 15,
           "files": 16,
@@ -1059,7 +1059,7 @@
           "finding": 5,
           "findings": 6,
           "firm": 4,
-          "fixture": 62,
+          "fixture": 73,
           "fixtures": 28,
           "for": 12,
           "form": 107,
@@ -1101,7 +1101,7 @@
           "limit": 4,
           "limits": 16,
           "line": 27,
-          "lines": 19,
+          "lines": 20,
           "link": 30,
           "links": 26,
           "list": 61,
@@ -1119,7 +1119,7 @@
           "message": 9,
           "messages": 7,
           "minutes": 7,
-          "mocks": 18,
+          "mocks": 27,
           "mockup": 4,
           "modal": 17,
           "model": 8,
@@ -1130,12 +1130,13 @@
           "navigation": 4,
           "network": 7,
           "node": 5,
-          "note": 18,
+          "note": 19,
           "notes": 5,
           "notice": 8,
           "notices": 4,
           "of": 20,
           "on": 6,
+          "open": 4,
           "options": 5,
           "order": 16,
           "organisation": 26,
@@ -1144,7 +1145,7 @@
           "outcome": 7,
           "owner": 10,
           "pack": 9,
-          "page": 40,
+          "page": 41,
           "pages": 11,
           "panel": 65,
           "paper": 12,
@@ -1187,10 +1188,10 @@
           "records": 6,
           "refusal": 18,
           "refusals": 10,
-          "register": 12,
+          "register": 14,
           "report": 5,
           "request": 29,
-          "requests": 7,
+          "requests": 8,
           "research": 4,
           "review": 9,
           "rhythm": 4,
@@ -1230,6 +1231,7 @@
           "standings": 5,
           "state": 7,
           "statement": 6,
+          "statements": 4,
           "station": 6,
           "stations": 9,
           "status": 11,
@@ -1249,10 +1251,10 @@
           "tables": 4,
           "tabs": 19,
           "targets": 5,
-          "task": 29,
+          "task": 30,
           "tasks": 17,
           "terms": 6,
-          "test": 1299,
+          "test": 1303,
           "text": 16,
           "tiles": 5,
           "time": 7,
@@ -1273,6 +1275,7 @@
           "uploads": 4,
           "version": 9,
           "versions": 8,
+          "video": 4,
           "view": 11,
           "views": 10,
           "visitor": 4,
@@ -1282,8 +1285,8 @@
           "within": 4,
           "wording": 5,
           "words": 48,
-          "work": 10,
-          "world": 5,
+          "work": 11,
+          "world": 6,
           "writer": 24,
           "writes": 5,
           "xml": 4
@@ -1363,7 +1366,7 @@
       "name": "inventory",
       "summary": {
         "pages": 107,
-        "components": 954,
+        "components": 957,
         "orphanComponents": 0,
         "averagePageLines": 41
       },
@@ -1999,15 +2002,15 @@
           },
           {
             "component": "src/lib/components/site/Button.svelte",
-            "reusedBy": 113
+            "reusedBy": 112
           },
           {
             "component": "src/lib/components/site/FormErrorNote.svelte",
-            "reusedBy": 96
+            "reusedBy": 95
           },
           {
             "component": "src/lib/components/site/FormField.svelte",
-            "reusedBy": 84
+            "reusedBy": 83
           },
           {
             "component": "src/lib/components/site/SubmitButton.svelte",
@@ -2126,10 +2129,6 @@
             "reusedBy": 6
           },
           {
-            "component": "src/lib/components/site/ButtonState.svelte",
-            "reusedBy": 6
-          },
-          {
             "component": "src/lib/components/site/ChevronIcon.svelte",
             "reusedBy": 6
           },
@@ -2147,6 +2146,10 @@
           },
           {
             "component": "src/lib/components/projects/internalWork/PriorityField.svelte",
+            "reusedBy": 5
+          },
+          {
+            "component": "src/lib/components/site/ButtonState.svelte",
             "reusedBy": 5
           },
           {
@@ -2550,6 +2553,10 @@
             "reusedBy": 2
           },
           {
+            "component": "src/lib/components/portal/contract/PackSignerFields.svelte",
+            "reusedBy": 2
+          },
+          {
             "component": "src/lib/components/projects/BacklogFilterBar.svelte",
             "reusedBy": 2
           },
@@ -2671,6 +2678,10 @@
           },
           {
             "component": "src/lib/components/site/PortalLink.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/site/QuietActionButton.svelte",
             "reusedBy": 2
           },
           {
@@ -5190,6 +5201,10 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/projects/TaskWorkLeftNote.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/projects/TeamPickerFieldset.svelte",
             "reusedBy": 1
           },
@@ -5817,12 +5832,12 @@
       "name": "siteDefinition",
       "summary": {
         "routes": 106,
-        "views": 1064,
-        "siteComponents": 942,
+        "views": 1067,
+        "siteComponents": 945,
         "catalogue": 14,
-        "widgetUsages": 723,
+        "widgetUsages": 722,
         "handRolledElements": 0,
-        "widgetSlots": 723,
+        "widgetSlots": 722,
         "viewsWithHandRolled": 0,
         "boxedContentWidgets": 0,
         "designSheets": 9,
@@ -6004,25 +6019,25 @@
           "route": "/[register=salesRegister]/[clientId]",
           "file": "src/routes/[register=salesRegister]/[clientId]/+page.svelte",
           "definition": "ClientHeader, LeadTabs, FormOutcomeNote, ?data.organisationId === null: OpenLeadOrganisationButton, CompanyJobAdverts, CompanyProfileForm, ClientPeopleSection, NetworkSection, CapturesSection, LeadConversationsSection, PreOnboardingSection, LeadFirstTermsSection, FiledEmailsSection, ClientGroupSection, ClientProjectsSection, ClientContinuityCopySection, ClientSupportSection, ClientObservations, ClientEventLedger, ClientDeletion",
-          "expanded": "ClientHeader=( LineIcon, PageTitle, ClientPremises=( ?listedPage !== '': ListedWebsite ), ClientBroughtInByForm=( FormField{ BroughtInBySelect }, FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ) ), LeadTabs=( TabStrip ), FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), ?data.organisationId === null: OpenLeadOrganisationButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ), FormErrorNote=( ?message !== null: StatusIcon ) ), CompanyJobAdverts=( FindJobAdvertsButton=( Modal{ AskClaudeToFindJobAdverts=( CopyTextButton ) } ), (n) JobAdvertRow ), CompanyProfileForm=( FormErrorNote=( ?message !== null: StatusIcon ), FormField, [ FormField CompanyPlaceFields=( (2) FormField ) FormField CompanyScaleFields=( (2) FormField ) ], CompanyNarrativeFields=( (2) FormField ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), ClientPeopleSection=( ClientPeopleActions=( ?canImportOfficers: SubmitButton=( ButtonState ) ), (n) PersonCard=( ?canInvite: SubmitButton=( ButtonState ), PersonFacts=( WarmthPill ), PersonLinkList=( [ (n) PersonLinkChip EmptyState ], SubmitButton ), PersonNoteTimeline=( ProseText, SubmitButton ) ), Modal{ NewContactForm=( (4) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ClientSetUpForm=( (2) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ?personBeingEdited !== null: PersonFieldsForm=( FormErrorNote=( ?message !== null: StatusIcon ), [ FormField ?contactId !== null: FormField (2) FormField PersonProfileFields=( (5) FormField ) ], SubmitButton=( ButtonState ) ) }, Modal{ ?personToApproach !== null: AskClaudeToDraftApproach=( CopyTextButton ) } ), NetworkSection=( ?connection.captureId !== null: CaptureSourceLink, ?route !== undefined: WarmestRouteSection=( ( (n) LineIcon, LineIcon ) ) ), CapturesSection, LeadConversationsSection=( LeadConversationTable=( RecordsTable{ (6) RecordsCell } ), Modal{ LeadConversationForm=( (6) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ?conversationBeingRead !== null: LeadConversationRead } ), PreOnboardingSection=( ?hasReplied: (n) PreOnboardingReplyPanel=( DashboardPanel{ Badge, ?invitation.answeredAt !== null: PreOnboardingAnswersList } ) ), LeadFirstTermsSection=( ?isShown: DashboardPanel, ?address !== null: FirstTermsLinkField=( FormField ), ?canMakeLink: MakeFirstTermsLinkButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ), FormErrorNote=( ?message !== null: StatusIcon ) ) ), FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ Button } ) } ), ClientGroupSection=( ?children.length > 0: StagePill, ?children.length === 0 && parent\u2026: GroupUnderForm=( SubmitButton=( ButtonState ) ) ), ClientProjectsSection=( ClientProjectList, Modal{ AssignProjectForm=( FormField, (2) FormField, SubmitButton=( ButtonState ) ) } ), ClientContinuityCopySection=( [ (3) FormField ], SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), ClientSupportSection=( SupportTaskTable=( RecordsTable{ (4) RecordsCell } ) ), ClientObservations=( ?observations.length > 0: (n) ObservationRow ), ClientEventLedger=( EmptyState ), ClientDeletion=( DangerConfirmModal=( DangerConfirmForm=( FormErrorNote, SubmitButton ) ) )"
+          "expanded": "ClientHeader=( LineIcon, PageTitle, ClientPremises=( ?listedPage !== '': ListedWebsite ), ClientBroughtInByForm=( FormField{ BroughtInBySelect }, FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ) ), LeadTabs=( TabStrip ), FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), ?data.organisationId === null: OpenLeadOrganisationButton=( QuietActionButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ), FormErrorNote=( ?message !== null: StatusIcon ) ) ), CompanyJobAdverts=( FindJobAdvertsButton=( Modal{ AskClaudeToFindJobAdverts=( CopyTextButton ) } ), (n) JobAdvertRow ), CompanyProfileForm=( FormErrorNote=( ?message !== null: StatusIcon ), FormField, [ FormField CompanyPlaceFields=( (2) FormField ) FormField CompanyScaleFields=( (2) FormField ) ], CompanyNarrativeFields=( (2) FormField ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), ClientPeopleSection=( ClientPeopleActions=( ?canImportOfficers: SubmitButton=( ButtonState ) ), (n) PersonCard=( ?canInvite: SubmitButton=( ButtonState ), PersonFacts=( WarmthPill ), PersonLinkList=( [ (n) PersonLinkChip EmptyState ], SubmitButton ), PersonNoteTimeline=( ProseText, SubmitButton ) ), Modal{ NewContactForm=( (4) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ClientSetUpForm=( (2) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ?personBeingEdited !== null: PersonFieldsForm=( FormErrorNote=( ?message !== null: StatusIcon ), [ FormField ?contactId !== null: FormField (2) FormField PersonProfileFields=( (5) FormField ) ], SubmitButton=( ButtonState ) ) }, Modal{ ?personToApproach !== null: AskClaudeToDraftApproach=( CopyTextButton ) } ), NetworkSection=( ?connection.captureId !== null: CaptureSourceLink, ?route !== undefined: WarmestRouteSection=( ( (n) LineIcon, LineIcon ) ) ), CapturesSection, LeadConversationsSection=( LeadConversationTable=( RecordsTable{ (6) RecordsCell } ), Modal{ LeadConversationForm=( (6) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ?conversationBeingRead !== null: LeadConversationRead } ), PreOnboardingSection=( ?hasReplied: (n) PreOnboardingReplyPanel=( DashboardPanel{ Badge, ?invitation.answeredAt !== null: PreOnboardingAnswersList } ) ), LeadFirstTermsSection=( ?isShown: DashboardPanel, ?address !== null: FirstTermsLinkField=( FormField ), ?canMakeLink: MakeFirstTermsLinkButton=( QuietActionButton=( ButtonState, FormErrorNote ) ) ), FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ Button } ) } ), ClientGroupSection=( ?children.length > 0: StagePill, ?children.length === 0 && parent\u2026: GroupUnderForm=( SubmitButton=( ButtonState ) ) ), ClientProjectsSection=( ClientProjectList, Modal{ AssignProjectForm=( FormField, (2) FormField, SubmitButton=( ButtonState ) ) } ), ClientContinuityCopySection=( [ (3) FormField ], SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), ClientSupportSection=( SupportTaskTable=( RecordsTable{ (4) RecordsCell } ) ), ClientObservations=( ?observations.length > 0: (n) ObservationRow ), ClientEventLedger=( EmptyState ), ClientDeletion=( DangerConfirmModal=( DangerConfirmForm=( FormErrorNote, SubmitButton ) ) )"
         },
         {
           "route": "/[register=salesRegister]/[clientId]/brain",
           "file": "src/routes/[register=salesRegister]/[clientId]/brain/+page.svelte",
           "definition": "LeadWorkspaceHeader, ( ?organisationId === null || brai\u2026: NoLeadOrganisation | BusinessBrainBody )",
-          "expanded": "LeadWorkspaceHeader=( WorkspaceHeader{ LeadTabs=( TabStrip ) } ), ( ?organisationId === null || brai\u2026: NoLeadOrganisation=( EmptyState, [ OpenLeadOrganisationButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ), FormErrorNote=( ?message !== null: StatusIcon ) ) CopyTextButton ] ) | BusinessBrainBody=( TabStrip, DashboardPanel{ ( ?shownTab === businessBrainTabKe\u2026: ( BusinessBrainDrawn=( BrainConstellation=( ?hasNeurons: ConstellationOverlays ) ), BusinessBrainQuestionRecordLinks ) | ?shownTab === businessBrainTabKe\u2026: BusinessBrainFilesTable=( RecordsTable{ RecordsCell, RecordsCell{ ( ?file.isNamedByPage: Badge | Badge ) }, (2) RecordsCell } ) | ?shownTab === businessBrainTabKe\u2026: BusinessBrainPagesTable=( RecordsTable{ (3) RecordsCell } ) ) } ) )"
+          "expanded": "LeadWorkspaceHeader=( WorkspaceHeader{ LeadTabs=( TabStrip ) } ), ( ?organisationId === null || brai\u2026: NoLeadOrganisation=( EmptyState, [ OpenLeadOrganisationButton=( QuietActionButton=( ButtonState, FormErrorNote ) ) CopyTextButton ] ) | BusinessBrainBody=( TabStrip, DashboardPanel{ ( ?shownTab === businessBrainTabKe\u2026: ( BusinessBrainDrawn=( BrainConstellation=( ?hasNeurons: ConstellationOverlays ) ), BusinessBrainQuestionRecordLinks ) | ?shownTab === businessBrainTabKe\u2026: BusinessBrainFilesTable=( RecordsTable{ RecordsCell, RecordsCell{ ( ?file.isNamedByPage: Badge | Badge ) }, (2) RecordsCell } ) | ?shownTab === businessBrainTabKe\u2026: BusinessBrainPagesTable=( RecordsTable{ (3) RecordsCell } ) ) } ) )"
         },
         {
           "route": "/[register=salesRegister]/[clientId]/brand-kit",
           "file": "src/routes/[register=salesRegister]/[clientId]/brand-kit/+page.svelte",
           "definition": "LeadWorkspaceHeader, ( ?kit === null: NoLeadOrganisation | BrandKitPanels )",
-          "expanded": "LeadWorkspaceHeader=( WorkspaceHeader{ LeadTabs=( TabStrip ) } ), ( ?kit === null: NoLeadOrganisation=( EmptyState, [ OpenLeadOrganisationButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ), FormErrorNote=( ?message !== null: StatusIcon ) ) CopyTextButton ] ) | BrandKitPanels=( DashboardPanel{ BrandSwatches=( BrandDecisionNote ) }, (2) DashboardPanel{ BrandKitList=( BrandDecisionNote ) }, DashboardPanel{ BrandChannelTable=( RecordsTable{ (5) RecordsCell } ) }, (4) DashboardPanel{ BrandKitList=( BrandDecisionNote ) } ) )"
+          "expanded": "LeadWorkspaceHeader=( WorkspaceHeader{ LeadTabs=( TabStrip ) } ), ( ?kit === null: NoLeadOrganisation=( EmptyState, [ OpenLeadOrganisationButton=( QuietActionButton=( ButtonState, FormErrorNote ) ) CopyTextButton ] ) | BrandKitPanels=( DashboardPanel{ BrandSwatches=( BrandDecisionNote ) }, (2) DashboardPanel{ BrandKitList=( BrandDecisionNote ) }, DashboardPanel{ BrandChannelTable=( RecordsTable{ (5) RecordsCell } ) }, (4) DashboardPanel{ BrandKitList=( BrandDecisionNote ) } ) )"
         },
         {
           "route": "/[register=salesRegister]/[clientId]/domain",
           "file": "src/routes/[register=salesRegister]/[clientId]/domain/+page.svelte",
           "definition": "LeadWorkspaceHeader, ( ?organisation === null || readin\u2026: NoLeadOrganisation | OrganisationDomainBody )",
-          "expanded": "LeadWorkspaceHeader=( WorkspaceHeader{ LeadTabs=( TabStrip ) } ), ( ?organisation === null || readin\u2026: NoLeadOrganisation=( EmptyState, [ OpenLeadOrganisationButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ), FormErrorNote=( ?message !== null: StatusIcon ) ) CopyTextButton ] ) | OrganisationDomainBody=( ( ?!isBrainOpen: EmptyState | ?domain === null: EmptyState ), TabStrip, ( ?shownTab === domainTabKeys.map: DomainMapPane=( DomainExplorer=( DomainDiagramKey, DomainMap, ( ?chosenEntity === undefined: EmptyState | EntityPanel ) ), DashboardPanel{ DomainAreasTable=( RecordsTable{ (3) RecordsCell } ) }, DashboardPanel{ DomainAreaRelationshipsTable=( RecordsTable{ (4) RecordsCell } ) } ) | ?shownTab === domainTabKeys.thin\u2026: DomainThingsPane=( DashboardPanel{ DomainThingsTable=( RecordsTable{ (5) RecordsCell } ) }, ?openedThing !== undefined && th\u2026: DomainThingPanels=( DashboardPanel{ DomainThingFacts, ?isEvent: DomainEventFacts }, ( ?isGroup: DashboardPanel{ DomainGroupMembersTable } | ?hasLifecycle: DashboardPanel{ DomainThingLifecycleTable } ), DashboardPanel{ DomainThingExamplesTable }, DashboardPanel{ DomainThingFieldsTable }, DashboardPanel{ DomainRulesTable }, DashboardPanel{ DomainThingStationsTable }, DashboardPanel{ DomainThingSourcesTable } ) ) | ?shownTab === domainTabKeys.rules: DashboardPanel{ DomainRulesTable=( RecordsTable{ (2) RecordsCell, RecordsCell{ DomainRulePlaces }, RecordsCell } ) } | ?shownTab === domainTabKeys.ques\u2026: DashboardPanel{ DomainQuestionsTable=( RecordsTable{ (4) RecordsCell } ) } | DashboardPanel{ DomainWordsTable=( RecordsTable{ (2) RecordsCell, RecordsCell{ DomainWordNames }, (3) RecordsCell } ) } ) ) )"
+          "expanded": "LeadWorkspaceHeader=( WorkspaceHeader{ LeadTabs=( TabStrip ) } ), ( ?organisation === null || readin\u2026: NoLeadOrganisation=( EmptyState, [ OpenLeadOrganisationButton=( QuietActionButton=( ButtonState, FormErrorNote ) ) CopyTextButton ] ) | OrganisationDomainBody=( ( ?!isBrainOpen: EmptyState | ?domain === null: EmptyState ), TabStrip, ( ?shownTab === domainTabKeys.map: DomainMapPane=( DomainExplorer=( DomainDiagramKey, DomainMap, ( ?chosenEntity === undefined: EmptyState | EntityPanel ) ), DashboardPanel{ DomainAreasTable=( RecordsTable{ (3) RecordsCell } ) }, DashboardPanel{ DomainAreaRelationshipsTable=( RecordsTable{ (4) RecordsCell } ) } ) | ?shownTab === domainTabKeys.thin\u2026: DomainThingsPane=( DashboardPanel{ DomainThingsTable=( RecordsTable{ (5) RecordsCell } ) }, ?openedThing !== undefined && th\u2026: DomainThingPanels=( DashboardPanel{ DomainThingFacts, ?isEvent: DomainEventFacts }, ( ?isGroup: DashboardPanel{ DomainGroupMembersTable } | ?hasLifecycle: DashboardPanel{ DomainThingLifecycleTable } ), DashboardPanel{ DomainThingExamplesTable }, DashboardPanel{ DomainThingFieldsTable }, DashboardPanel{ DomainRulesTable }, DashboardPanel{ DomainThingStationsTable }, DashboardPanel{ DomainThingSourcesTable } ) ) | ?shownTab === domainTabKeys.rules: DashboardPanel{ DomainRulesTable=( RecordsTable{ (2) RecordsCell, RecordsCell{ DomainRulePlaces }, RecordsCell } ) } | ?shownTab === domainTabKeys.ques\u2026: DashboardPanel{ DomainQuestionsTable=( RecordsTable{ (4) RecordsCell } ) } | DashboardPanel{ DomainWordsTable=( RecordsTable{ (2) RecordsCell, RecordsCell{ DomainWordNames }, (3) RecordsCell } ) } ) ) )"
         },
         {
           "route": "/[register=salesRegister]/[clientId]/quote",
@@ -6034,7 +6049,7 @@
           "route": "/[register=salesRegister]/[clientId]/workflow-map",
           "file": "src/routes/[register=salesRegister]/[clientId]/workflow-map/+page.svelte",
           "definition": "LeadWorkspaceHeader, ( ?!hasOrganisation: NoLeadOrganisation | ?maps === null || openingStage =\u2026: EmptyState | WorkflowMapView )",
-          "expanded": "LeadWorkspaceHeader=( WorkspaceHeader{ LeadTabs=( TabStrip ) } ), ( ?!hasOrganisation: NoLeadOrganisation=( EmptyState, [ OpenLeadOrganisationButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ), FormErrorNote=( ?message !== null: StatusIcon ) ) CopyTextButton ] ) | ?maps === null || openingStage =\u2026: EmptyState | WorkflowMapView=( ?tabs !== null: TabStrip, ( ?shownStage !== null && shownLin\u2026: ( WorkflowMapPanel=( DashboardPanel{ LineMap, WorkflowMapLegend=( (n) LegendSample ) } ), ?details !== null: StationPanel=( DashboardPanel{ [ (2) StationColumn{ (n) StationFlowItem } StationColumn{ StationPlaceLine } StationColumn{ StationDomainColumn } ] } ) ) | WorkflowMapTablePane=( MapChangesTable=( RecordsTable{ (5) RecordsCell } ), MapProductsTable=( RecordsTable{ (4) RecordsCell } ), PeopleInTheLoopTable=( RecordsTable{ (4) RecordsCell } ), MapQuestionsTable=( RecordsTable{ (4) RecordsCell } ), DashboardPanel ) ) ) )"
+          "expanded": "LeadWorkspaceHeader=( WorkspaceHeader{ LeadTabs=( TabStrip ) } ), ( ?!hasOrganisation: NoLeadOrganisation=( EmptyState, [ OpenLeadOrganisationButton=( QuietActionButton=( ButtonState, FormErrorNote ) ) CopyTextButton ] ) | ?maps === null || openingStage =\u2026: EmptyState | WorkflowMapView=( ?tabs !== null: TabStrip, ( ?shownStage !== null && shownLin\u2026: ( WorkflowMapPanel=( DashboardPanel{ LineMap, WorkflowMapLegend=( (n) LegendSample ) } ), ?details !== null: StationPanel=( DashboardPanel{ [ (2) StationColumn{ (n) StationFlowItem } StationColumn{ StationPlaceLine } StationColumn{ StationDomainColumn } ] } ) ) | WorkflowMapTablePane=( MapChangesTable=( RecordsTable{ (5) RecordsCell } ), MapProductsTable=( RecordsTable{ (4) RecordsCell } ), PeopleInTheLoopTable=( RecordsTable{ (4) RecordsCell } ), MapQuestionsTable=( RecordsTable{ (4) RecordsCell } ), DashboardPanel ) ) ) )"
         },
         {
           "route": "/about",
@@ -6082,7 +6097,7 @@
           "route": "/admin/documents/client-packs",
           "file": "src/routes/admin/documents/client-packs/+page.svelte",
           "definition": "LineIcon, PageTitle, OrganisationPicker, ?picked !== null: ( ?pack !== null: ContractPackSummary, ?pack !== null && data.isAwaitin\u2026: PackCountersignPanel, ?sending !== null: PackSendingPanel ), ContractPackForm",
-          "expanded": "LineIcon, PageTitle, OrganisationPicker=( [ FormField Button ] ), ?picked !== null: ( ?pack !== null: ContractPackSummary=( PackCommentList ), ?pack !== null && data.isAwaitin\u2026: PackCountersignPanel=( (3) FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ), ?sending !== null: PackSendingPanel=( Button, FormErrorNote=( ?message !== null: StatusIcon ) ) ), ContractPackForm=( (2) PackChoiceList, (n) FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button )"
+          "expanded": "LineIcon, PageTitle, OrganisationPicker=( [ FormField Button ] ), ?picked !== null: ( ?pack !== null: ContractPackSummary=( PackCommentList ), ?pack !== null && data.isAwaitin\u2026: PackCountersignPanel=( PackSignerFields=( (3) FormField ), Button, FormErrorNote=( ?message !== null: StatusIcon ) ), ?sending !== null: PackSendingPanel=( Button, FormErrorNote=( ?message !== null: StatusIcon ) ) ), ContractPackForm=( (2) PackChoiceList, (n) FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button )"
         },
         {
           "route": "/admin/stripe-payments",
@@ -6454,7 +6469,7 @@
           "route": "/portal/contract/[documentId=uuid]",
           "file": "src/routes/portal/contract/[documentId=uuid]/+page.svelte",
           "definition": "WorkspaceHeader, DocumentProse, PackCommentList, FormErrorNote, PackCommentForm, ?signature === null: PackSignForm",
-          "expanded": "WorkspaceHeader, DocumentProse, PackCommentList, FormErrorNote=( ?message !== null: StatusIcon ), PackCommentForm=( FormErrorNote=( ?message !== null: StatusIcon ), (2) FormField, Button ), ?signature === null: PackSignForm=( FormErrorNote=( ?message !== null: StatusIcon ), (3) FormField, Button )"
+          "expanded": "WorkspaceHeader, DocumentProse, PackCommentList, FormErrorNote=( ?message !== null: StatusIcon ), PackCommentForm=( FormErrorNote=( ?message !== null: StatusIcon ), (2) FormField, Button ), ?signature === null: PackSignForm=( FormErrorNote=( ?message !== null: StatusIcon ), PackSignerFields=( (3) FormField ), Button )"
         },
         {
           "route": "/portal/news",
@@ -6561,8 +6576,8 @@
         {
           "route": "/projects/[projectId]/tasks/[taskId]",
           "file": "src/routes/projects/[projectId]/tasks/[taskId]/+page.svelte",
-          "definition": "TaskDetailHeader{ FormOutcomeNote, TaskWaitingNote, TaskStoryPanel, ?isAwaitingResolution: ResolveSupportTaskForm, AcceptanceCriteriaSection, SubtaskList{ TaskSequencePanel, TaskTodosPanel, ChecklistSection, TaskAttachmentsSection, ConversationThread }, TaskAside, TaskPageModals }",
-          "expanded": "TaskDetailHeader=( WorkspaceHeader{ TaskKindPill } ){ FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), TaskWaitingNote=( ?waitedFor !== null: TaskReferenceLink ), TaskStoryPanel=( DashboardPanel{ ?isSupportTask: SupportTaskFacts=( ?task.resolution !== '': ProseText ), ?task.details !== '': ProseText } ), ?isAwaitingResolution: ResolveSupportTaskForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), AcceptanceCriteriaSection=( DashboardPanel{ (n) CriterionRow=( [ ( ?tracker.isSaving: WorkingSpinner | ?criterion.isMet: LineIcon ) LineIcon ?tracker.errorMessage !== null: FormErrorNote=( ?message !== null: StatusIcon ) ] ) }, Modal{ SmallCapsField=( FormField ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) } ), SubtaskList=( DashboardPanel{ TaskLinkList=( TaskKindPill, EmptyState ) } ){ TaskSequencePanel=( DashboardPanel{ SequenceTrack=( (n) SequenceStepNode=( TaskReferenceLink{ ?look.isTicked: LineIcon }, TaskReferenceLink ) ) } ), TaskTodosPanel=( ?todos.length > 0: DashboardPanel, TodoStatusForm=( FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ), TodoDeleteButton=( [ ?tracker.isSaving: WorkingSpinner LineIcon ], FormErrorNote=( ?message !== null: StatusIcon ) ) ), ChecklistSection=( DashboardPanel{ (n) ChecklistPanel=( LineIcon, ?items.length > 0: (n) ChecklistItemRow=( [ ( ?tracker.isSaving: WorkingSpinner | ?item.isDone: LineIcon ) LineIcon ?tracker.errorMessage !== null: FormErrorNote ] ), AddChecklistItemForm=( SubmitButton, FormErrorNote ), RenameChecklistModal=( Modal{ SmallCapsField, FormErrorNote, SubmitButton } ), DangerConfirmModal=( DangerConfirmForm ) ) }, Modal{ SmallCapsField=( FormField ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) } ), TaskAttachmentsSection=( DashboardPanel{ (n) AttachmentRow=( [ AttachmentThumbnail=( ?isImage: ImageThumbnail ) LineIcon ], ?canPreview: AttachmentPreviewModal=( Modal ), DangerConfirmModal=( DangerConfirmForm ) ), ?errorMessage !== null: FormErrorNote=( ?message !== null: StatusIcon ) } ), ConversationThread=( DashboardPanel{ ConversationBaton=( ?stations.length > 0: BatonTrack=( (n) BatonStationNode ) ), (n) MessageRow=( ?handOff !== null: LineIcon, ProseText ), ConversationComposer=( FormErrorNote=( ?message !== null: StatusIcon ), [ HandOffPicker=( (2) FormField ) SubmitButton=( ButtonState ) ] ) } ) }, TaskAside=( TaskFactsPanel=( DashboardPanel{ PriorityMarkToggle=( ( ?tracker.isSaving: WorkingSpinner | LineIcon ) ), ?task.dueDate !== null: TaskDueDate, TaskAutocompleteFact=( TaskAutocompleteModal ) } ), TaskComplexityPanel=( DashboardPanel{ [ (3) TaskComplexityCount=( FormField ) ], FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) } ), TaskBranchPanel=( DashboardPanel{ TaskBranchLinks=( ( ?branchAddress === null: LineIcon | (2) LineIcon ), ?task.pullRequestUrl !== '': LineIcon ), ?isEditing: TaskBranchForm=( FormErrorNote, SubmitButton ) } ), LifecyclePanel=( DashboardPanel{ (n) LifecycleStepItem=( [ ?branchAddress !== null: (2) LineIcon ?step.runUrl !== '': LineIcon ] ) } ), ConversationParticipantsPanel=( DashboardPanel{ (n) ParticipantChip=( LineIcon ), ?outsiders.length > 0: AddParticipantForm=( SubmitButton ) } ) ), TaskPageModals=( Modal{ TaskEditForm=( (2) SmallCapsField=( FormField ), TaskStatusAndDueFields=( [ (2) SmallCapsField ] ), TaskPlanningFields=( [ (2) SmallCapsField ] ), TaskSequenceField=( SmallCapsField ), PriorityField=( [ PriorityControls FieldSaveState ] ), TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), TaskDepartmentField=( SmallCapsField ), TaskMoveFields=( SmallCapsField, SmallCapsField ), UserStoryFields=( ?isUserStory: [ (3) FormField ] ), TeamPickerFieldset, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) }, Modal{ NewTaskForm=( NewTaskFormShell=( NewTaskFormFooter ){ SmallCapsField=( FormField ), NewTaskDetailsField=( SmallCapsField ), NewTaskDueDateField=( SmallCapsField ), ?!isSubtask: NewTaskStoryFields, TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), ?sequenceChoices.length > 0: TaskSequenceField=( SmallCapsField ) } ) }, DeleteTaskModal=( ( ?isTaskDone(task.status): Modal | DangerConfirmModal=( DangerConfirmForm ){ SmallCapsField=( FormField ) } ) ) ) }"
+          "definition": "TaskDetailHeader{ FormOutcomeNote, TaskWorkLeftNote, TaskWaitingNote, TaskStoryPanel, ?isAwaitingResolution: ResolveSupportTaskForm, AcceptanceCriteriaSection, SubtaskList{ TaskSequencePanel, TaskTodosPanel, ChecklistSection, TaskAttachmentsSection, ConversationThread }, TaskAside, TaskPageModals }",
+          "expanded": "TaskDetailHeader=( WorkspaceHeader{ TaskKindPill } ){ FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), TaskWorkLeftNote, TaskWaitingNote=( ?waitedFor !== null: TaskReferenceLink ), TaskStoryPanel=( DashboardPanel{ ?isSupportTask: SupportTaskFacts=( ?task.resolution !== '': ProseText ), ?task.details !== '': ProseText } ), ?isAwaitingResolution: ResolveSupportTaskForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), AcceptanceCriteriaSection=( DashboardPanel{ (n) CriterionRow=( [ ( ?tracker.isSaving: WorkingSpinner | ?criterion.isMet: LineIcon ) LineIcon ?tracker.errorMessage !== null: FormErrorNote=( ?message !== null: StatusIcon ) ] ) }, Modal{ SmallCapsField=( FormField ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) } ), SubtaskList=( DashboardPanel{ TaskLinkList=( TaskKindPill, EmptyState ) } ){ TaskSequencePanel=( DashboardPanel{ SequenceTrack=( (n) SequenceStepNode=( TaskReferenceLink{ ?look.isTicked: LineIcon }, TaskReferenceLink ) ) } ), TaskTodosPanel=( ?todos.length > 0: DashboardPanel, TodoStatusForm=( FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ), TodoDeleteButton=( [ ?tracker.isSaving: WorkingSpinner LineIcon ], FormErrorNote=( ?message !== null: StatusIcon ) ) ), ChecklistSection=( DashboardPanel{ (n) ChecklistPanel=( LineIcon, ?items.length > 0: (n) ChecklistItemRow=( [ ( ?tracker.isSaving: WorkingSpinner | ?item.isDone: LineIcon ) LineIcon ?tracker.errorMessage !== null: FormErrorNote ] ), AddChecklistItemForm=( SubmitButton, FormErrorNote ), RenameChecklistModal=( Modal{ SmallCapsField, FormErrorNote, SubmitButton } ), DangerConfirmModal=( DangerConfirmForm ) ) }, Modal{ SmallCapsField=( FormField ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) } ), TaskAttachmentsSection=( DashboardPanel{ (n) AttachmentRow=( [ AttachmentThumbnail=( ?isImage: ImageThumbnail ) LineIcon ], ?canPreview: AttachmentPreviewModal=( Modal ), DangerConfirmModal=( DangerConfirmForm ) ), ?errorMessage !== null: FormErrorNote=( ?message !== null: StatusIcon ) } ), ConversationThread=( DashboardPanel{ ConversationBaton=( ?stations.length > 0: BatonTrack=( (n) BatonStationNode ) ), (n) MessageRow=( ?handOff !== null: LineIcon, ProseText ), ConversationComposer=( FormErrorNote=( ?message !== null: StatusIcon ), [ HandOffPicker=( (2) FormField ) SubmitButton=( ButtonState ) ] ) } ) }, TaskAside=( TaskFactsPanel=( DashboardPanel{ PriorityMarkToggle=( ( ?tracker.isSaving: WorkingSpinner | LineIcon ) ), ?task.dueDate !== null: TaskDueDate, TaskAutocompleteFact=( TaskAutocompleteModal ) } ), TaskComplexityPanel=( DashboardPanel{ [ (3) TaskComplexityCount=( FormField ) ], FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) } ), TaskBranchPanel=( DashboardPanel{ TaskBranchLinks=( ( ?branchAddress === null: LineIcon | (2) LineIcon ), ?task.pullRequestUrl !== '': LineIcon ), ?isEditing: TaskBranchForm=( FormErrorNote, SubmitButton ) } ), LifecyclePanel=( DashboardPanel{ (n) LifecycleStepItem=( [ ?branchAddress !== null: (2) LineIcon ?step.runUrl !== '': LineIcon ] ) } ), ConversationParticipantsPanel=( DashboardPanel{ (n) ParticipantChip=( LineIcon ), ?outsiders.length > 0: AddParticipantForm=( SubmitButton ) } ) ), TaskPageModals=( Modal{ TaskEditForm=( (2) SmallCapsField=( FormField ), TaskStatusAndDueFields=( [ (2) SmallCapsField ] ), TaskPlanningFields=( [ (2) SmallCapsField ] ), TaskSequenceField=( SmallCapsField ), PriorityField=( [ PriorityControls FieldSaveState ] ), TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), TaskDepartmentField=( SmallCapsField ), TaskMoveFields=( SmallCapsField, SmallCapsField ), UserStoryFields=( ?isUserStory: [ (3) FormField ] ), TeamPickerFieldset, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) }, Modal{ NewTaskForm=( NewTaskFormShell=( NewTaskFormFooter ){ SmallCapsField=( FormField ), NewTaskDetailsField=( SmallCapsField ), NewTaskDueDateField=( SmallCapsField ), ?!isSubtask: NewTaskStoryFields, TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), ?sequenceChoices.length > 0: TaskSequenceField=( SmallCapsField ) } ) }, DeleteTaskModal=( ( ?isTaskDone(task.status): Modal | DangerConfirmModal=( DangerConfirmForm ){ SmallCapsField=( FormField ) } ) ) ) }"
         },
         {
           "route": "/projects/[projectId]/videos/[[library=videoLibrary]]",
@@ -6642,7 +6657,7 @@
           "component": "FormErrorNote",
           "file": "src/lib/components/site/FormErrorNote.svelte",
           "definition": "?message !== null: StatusIcon",
-          "usedBy": 96
+          "usedBy": 95
         },
         {
           "component": "SubmitButton",
@@ -6765,12 +6780,6 @@
           "usedBy": 6
         },
         {
-          "component": "ButtonState",
-          "file": "src/lib/components/site/ButtonState.svelte",
-          "definition": "( ?isSaving: WorkingSpinner | ?isSaved: SavedTick )",
-          "usedBy": 6
-        },
-        {
           "component": "ChevronIcon",
           "file": "src/lib/components/site/ChevronIcon.svelte",
           "definition": "LineIcon",
@@ -6781,6 +6790,12 @@
           "file": "src/lib/components/taxCalculator/SectionHeading.svelte",
           "definition": "",
           "usedBy": 6
+        },
+        {
+          "component": "ButtonState",
+          "file": "src/lib/components/site/ButtonState.svelte",
+          "definition": "( ?isSaving: WorkingSpinner | ?isSaved: SavedTick )",
+          "usedBy": 5
         },
         {
           "component": "LeadWorkspaceHeader",
@@ -7337,7 +7352,7 @@
         {
           "component": "OpenLeadOrganisationButton",
           "file": "src/lib/components/clients/leadTabs/OpenLeadOrganisationButton.svelte",
-          "definition": "ButtonState, FormErrorNote",
+          "definition": "QuietActionButton",
           "usedBy": 2
         },
         {
@@ -7368,6 +7383,12 @@
           "component": "PackCommentList",
           "file": "src/lib/components/portal/contract/PackCommentList.svelte",
           "definition": "",
+          "usedBy": 2
+        },
+        {
+          "component": "PackSignerFields",
+          "file": "src/lib/components/portal/contract/PackSignerFields.svelte",
+          "definition": "(3) FormField",
           "usedBy": 2
         },
         {
@@ -7428,6 +7449,12 @@
           "component": "ProspectResultTable",
           "file": "src/lib/components/clients/ProspectResultTable.svelte",
           "definition": "[ (2) ( ProspectSeedFields, SubmitButton ) ]",
+          "usedBy": 2
+        },
+        {
+          "component": "QuietActionButton",
+          "file": "src/lib/components/site/QuietActionButton.svelte",
+          "definition": "ButtonState, FormErrorNote",
           "usedBy": 2
         },
         {
@@ -10055,7 +10082,7 @@
         {
           "component": "MakeFirstTermsLinkButton",
           "file": "src/lib/components/clients/firstTerms/MakeFirstTermsLinkButton.svelte",
-          "definition": "ButtonState, FormErrorNote",
+          "definition": "QuietActionButton",
           "usedBy": 1
         },
         {
@@ -10535,7 +10562,7 @@
         {
           "component": "PackCountersignPanel",
           "file": "src/lib/components/admin/contractPacks/PackCountersignPanel.svelte",
-          "definition": "(3) FormField, Button, FormErrorNote",
+          "definition": "PackSignerFields, Button, FormErrorNote",
           "usedBy": 1
         },
         {
@@ -10547,7 +10574,7 @@
         {
           "component": "PackSignForm",
           "file": "src/lib/components/portal/contract/PackSignForm.svelte",
-          "definition": "FormErrorNote, (3) FormField, Button",
+          "definition": "FormErrorNote, PackSignerFields, Button",
           "usedBy": 1
         },
         {
@@ -11991,6 +12018,12 @@
           "usedBy": 1
         },
         {
+          "component": "TaskWorkLeftNote",
+          "file": "src/lib/components/projects/TaskWorkLeftNote.svelte",
+          "definition": "",
+          "usedBy": 1
+        },
+        {
           "component": "TaxRegionField",
           "file": "src/lib/components/taxCalculator/TaxRegionField.svelte",
           "definition": "FormField",
@@ -12295,12 +12328,12 @@
     "fileAreas": {
       "name": "fileAreas",
       "summary": {
-        "totalFiles": 7864,
-        "backend": 2131,
-        "frontend": 1469,
-        "shared": 1364,
-        "tests": 1343,
-        "api": 932,
+        "totalFiles": 7907,
+        "backend": 2146,
+        "frontend": 1473,
+        "shared": 1366,
+        "tests": 1347,
+        "api": 950,
         "database": 340,
         "tooling": 170,
         "docs": 96,
@@ -12309,33 +12342,33 @@
       "offenders": [
         {
           "area": "backend",
-          "files": 2131,
-          "sourceFiles": 2118,
-          "sourceLines": 72282
+          "files": 2146,
+          "sourceFiles": 2133,
+          "sourceLines": 72556
         },
         {
           "area": "frontend",
-          "files": 1469,
-          "sourceFiles": 1339,
-          "sourceLines": 44559
+          "files": 1473,
+          "sourceFiles": 1343,
+          "sourceLines": 44568
         },
         {
           "area": "shared",
-          "files": 1364,
-          "sourceFiles": 1345,
-          "sourceLines": 47719
+          "files": 1366,
+          "sourceFiles": 1347,
+          "sourceLines": 47790
         },
         {
           "area": "tests",
-          "files": 1343,
-          "sourceFiles": 1322,
-          "sourceLines": 61801
+          "files": 1347,
+          "sourceFiles": 1326,
+          "sourceLines": 61583
         },
         {
           "area": "api",
-          "files": 932,
-          "sourceFiles": 931,
-          "sourceLines": 41855
+          "files": 950,
+          "sourceFiles": 949,
+          "sourceLines": 42025
         },
         {
           "area": "database",
@@ -12368,7 +12401,7 @@
       "summary": {
         "schemaTables": 308,
         "limitedColumns": 0,
-        "writeDoors": 561,
+        "writeDoors": 565,
         "unvalidatedDoors": 0,
         "looserLimits": 0
       },
@@ -12380,71 +12413,71 @@
     "duplication": {
       "name": "duplication",
       "summary": {
-        "clones": 54,
-        "duplicatedLines": 503,
-        "totalLines": 272197,
-        "duplicatedPercentage": 0.18
+        "clones": 11,
+        "duplicatedLines": 76,
+        "totalLines": 272451,
+        "duplicatedPercentage": 0.03
       },
       "offenders": [
         {
-          "file": "src/lib/server/mcp/actions/companyAddressLists.test.ts",
-          "duplicatedLineInstances": 87
+          "file": "src/lib/server/mcp/actions/brandContentReadActions.test.ts",
+          "duplicatedLineInstances": 13
+        },
+        {
+          "file": "src/lib/server/boardroom/addBoardroomRecordPaper.test.ts",
+          "duplicatedLineInstances": 8
+        },
+        {
+          "file": "src/lib/server/boardroom/briefBoardroomItem.test.ts",
+          "duplicatedLineInstances": 8
+        },
+        {
+          "file": "src/lib/server/brandFilm/filmMakingDoors.test.ts",
+          "duplicatedLineInstances": 8
+        },
+        {
+          "file": "src/lib/server/brandFilm/filmMakingPictures.test.ts",
+          "duplicatedLineInstances": 8
+        },
+        {
+          "file": "src/lib/server/boardroom/changeBoardroomAgenda.test.ts",
+          "duplicatedLineInstances": 7
+        },
+        {
+          "file": "src/lib/server/boardroom/readItemInTheRoom.test.ts",
+          "duplicatedLineInstances": 7
+        },
+        {
+          "file": "src/lib/server/mcp/actions/booksLoanBudgetActions.test.ts",
+          "duplicatedLineInstances": 7
+        },
+        {
+          "file": "src/lib/server/mcp/actions/booksLoanSpendActions.test.ts",
+          "duplicatedLineInstances": 7
+        },
+        {
+          "file": "src/lib/server/mcp/actions/brandContentChannelActions.test.ts",
+          "duplicatedLineInstances": 7
+        },
+        {
+          "file": "src/lib/server/mcp/actions/businessBrainActions.test.ts",
+          "duplicatedLineInstances": 7
+        },
+        {
+          "file": "src/lib/server/mcp/actions/businessBrainPageFiles.test.ts",
+          "duplicatedLineInstances": 7
         },
         {
           "file": "src/lib/server/mcp/actions/companyAddressSummary.test.ts",
-          "duplicatedLineInstances": 67
-        },
-        {
-          "file": "src/lib/server/mcp/actions/companyScopedLists.test.ts",
-          "duplicatedLineInstances": 60
+          "duplicatedLineInstances": 7
         },
         {
           "file": "src/lib/server/mcp/actions/companyScopedSummary.test.ts",
-          "duplicatedLineInstances": 54
+          "duplicatedLineInstances": 7
         },
         {
-          "file": "src/lib/server/businessBrain/businessBrainChatbotTrailMigration.test.ts",
-          "duplicatedLineInstances": 23
-        },
-        {
-          "file": "src/lib/server/mcp/actions/companyTodos.test.ts",
-          "duplicatedLineInstances": 23
-        },
-        {
-          "file": "src/lib/server/mcp/actions/booksSettingsActions.test.ts",
-          "duplicatedLineInstances": 19
-        },
-        {
-          "file": "src/lib/server/mcp/actions/booksActions.test.ts",
-          "duplicatedLineInstances": 18
-        },
-        {
-          "file": "src/lib/server/billing/receiveStripeNotice.test.ts",
-          "duplicatedLineInstances": 17
-        },
-        {
-          "file": "src/lib/server/billing/settleStripePayment.test.ts",
-          "duplicatedLineInstances": 17
-        },
-        {
-          "file": "src/lib/server/mcp/actions/raisedCompanyTodos.test.ts",
-          "duplicatedLineInstances": 17
-        },
-        {
-          "file": "src/lib/components/clients/firstTerms/MakeFirstTermsLinkButton.svelte",
-          "duplicatedLineInstances": 15
-        },
-        {
-          "file": "src/lib/components/clients/leadTabs/OpenLeadOrganisationButton.svelte",
-          "duplicatedLineInstances": 15
-        },
-        {
-          "file": "src/lib/server/chat/createChatWhiteboard.test.ts",
-          "duplicatedLineInstances": 15
-        },
-        {
-          "file": "src/lib/server/mcp/actions/booksBillingRunActions.test.ts",
-          "duplicatedLineInstances": 15
+          "file": "src/lib/server/projects/projectsPageCompanyFilter.test.ts",
+          "duplicatedLineInstances": 7
         }
       ]
     }

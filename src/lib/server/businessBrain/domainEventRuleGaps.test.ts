@@ -1,21 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { firstDomainFilingGap } from './domainFilingGaps';
-import { readDomainPageFacts } from '$lib/data/businessBrainDomainFacts';
-import type { DomainFilingGiven, DomainPageWriteGiven } from '$lib/data/businessBrainDomainRules';
+import { filed, filing } from './domainFiling.fixture';
+import type { DomainPageWriteGiven } from '$lib/data/businessBrainDomainRules';
 import type { DomainPageFactsGiven } from '$lib/data/businessBrainDomainFactsGiven';
-import type { DomainPage } from '$lib/data/organisationDomain';
 import type { DomainPageKind } from '$lib/data/businessBrainDomain';
-
-function filed(slug: string, kind: DomainPageKind, facts: Record<string, unknown> = {}): DomainPage {
-	return { pageId: `page-${slug}`, parentPageId: null, kind, slug, title: slug, summary: '', facts: readDomainPageFacts(facts) };
-}
 
 function written(slug: string, kind: DomainPageKind, facts: DomainPageFactsGiven | null): DomainPageWriteGiven {
 	return { kind, slug, title: slug, summary: '', body: 'Body', contextSlug: 'client-work', facts };
-}
-
-function filing(pages: DomainPageWriteGiven[]): DomainFilingGiven {
-	return { source: { title: 'Handbook' } as DomainFilingGiven['source'], contexts: [], pages, retires: [] };
 }
 
 const glossaryTerms = [{ word: 'Accounts clerk', meaning: 'Who raises invoices', isRole: true, otherNames: ['Bookkeeper'] }, { word: 'payment terms', meaning: 'Days to pay' }];

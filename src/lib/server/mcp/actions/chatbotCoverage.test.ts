@@ -1,3 +1,4 @@
+import './businessBrainJewelMocks';
 import './chatbotTrailMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { noSuchPageThroughChatbot, partOutsideChatbot } from './describeChatbotReading';
@@ -5,10 +6,6 @@ import { chatbotId, chatbotReading, ladderRule, membersDatabase, payrollContacts
 
 const brain = vi.hoisted(() => ({ page: null as unknown, partsListed: [] as unknown[], partsSearched: [] as unknown[] }));
 
-vi.mock('$lib/server/organisations/getOrganisation', () => ({
-	getOrganisation: async () => ({ id: 'jewel', parentOrganisationId: null, name: 'Jewel Enterprises' })
-}));
-vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => ['business_brain'] }));
 vi.mock('$lib/server/businessBrain/readBusinessBrainChatbots', async () => {
 	const { siteTeam: chatbot } = await import('./businessBrainChatbotFixtures');
 	return { readBusinessBrainChatbots: async () => [chatbot] };

@@ -23,11 +23,12 @@ export async function replaceDraftWording(supabase: SupabaseClient, redraft: App
 	return data.length > 0;
 }
 
-/** The firm a draft is written to, or null when there is no such draft. */
-export async function getDraftCompanyNumber(supabase: SupabaseClient, approachId: string): Promise<string | null> {
-	const { data, error } = await supabase.from(approachTables.approaches).select('company_number').eq('id', approachId).maybeSingle();
+/** The firm a draft is written to and the address it goes to, or null when there is no such draft. */
+export async function getDraftAddressee(supabase: SupabaseClient, approachId: string): Promise<{ companyNumber: string; toEmail: string } | null> {
+	const { data, error } = await supabase.from(approachTables.approaches).select('company_number, to_email').eq('id', approachId).maybeSingle();
 	if (error) throw error;
-	return (data?.company_number as string | undefined) ?? null;
+	if (data === null) return null;
+	return { companyNumber: data.company_number as string, toEmail: data.to_email as string };
 }
 
 /** The firm among those named that has been written to already, and when; null when no email to any of them has gone. */
