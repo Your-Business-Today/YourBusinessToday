@@ -25,13 +25,34 @@ export const softwareHouseTrades = {
 	otherSoftwarePublishing: '58290'
 } as const;
 
-const sicCodesNotApproached: ReadonlySet<string> = new Set(Object.values(tradesNotApproached));
+/**
+ * The in-person trades, whose product is a person serving a customer face to face: restaurants, cafés, pubs and bars,
+ * gyms and sports centres, hair, beauty and spas. Their work is the human experience, not the back office YBT
+ * harnesses (James, 8 Dec 2026, skipping a restaurant and a gym). A firm with any one of these codes is left out.
+ */
+export const inPersonTrades = {
+	licensedRestaurants: '56101',
+	unlicensedRestaurantsAndCafes: '56102',
+	takeAwayFoodShops: '56103',
+	licensedClubs: '56301',
+	publicHousesAndBars: '56302',
+	sportsFacilities: '93110',
+	sportsClubs: '93120',
+	fitnessFacilities: '93130',
+	otherSportsActivities: '93199',
+	amusementParks: '93210',
+	otherAmusementAndRecreation: '93290',
+	hairdressingAndBeauty: '96020',
+	physicalWellBeing: '96040'
+} as const;
+
+const sicCodesNotApproached: ReadonlySet<string> = new Set([...Object.values(tradesNotApproached), ...Object.values(inPersonTrades)]);
 const softwareHouseSicCodes: ReadonlySet<string> = new Set(Object.values(softwareHouseTrades));
 
 export function isTradeNotApproached(sicCodes: string[]): boolean {
 	const trimmedCodes = sicCodes.map((sicCode) => sicCode.trim());
-	const isInCareOrHealth = trimmedCodes.some((sicCode) => sicCodesNotApproached.has(sicCode));
-	return isInCareOrHealth || isSoftwareHouse(trimmedCodes);
+	const isInAnExcludedTrade = trimmedCodes.some((sicCode) => sicCodesNotApproached.has(sicCode));
+	return isInAnExcludedTrade || isSoftwareHouse(trimmedCodes);
 }
 
 function isSoftwareHouse(sicCodes: string[]): boolean {
