@@ -55,7 +55,7 @@ export const prospectingDoctrine = [
 	'   link, note or file with the Add anything box on the Pipeline; add_prospect_context does the',
 	'   same here, and add_person_connection keeps who a person knows. read_prospect_research gives them and',
 	'   the warmest way in; draft_prospect_approach is refused until all five are kept, and the',
-	'   email is written from them, naming the finding each paragraph used. save_prospect_summary,',
+	'   email is shaped by them and never recites them, naming the finding behind each paragraph. save_prospect_summary,',
 	'   once all five are kept, email or not, keeps the firm summed up in the same points as every other firm, the kind of business,',
 	'   who decides, what we would automate first, where cash and staff are heading and its fit,',
 	'   which people rank Ready to send on beside its key financials. Each email waiting to go has a',

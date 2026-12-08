@@ -16,12 +16,12 @@ export const approachRedraftActions: McpAction[] = [
 		audience: 'staff',
 		isWrite: true,
 		summary:
-			'replace the subject and body of one approach email not yet sent, written from its firm’s five research findings; ' +
+			'replace the subject and body of one approach email not yet sent, shaped by its firm’s five research findings without reciting them; ' +
 			'refused until all five are kept; it sends nothing',
 		guidance:
 			'read_prospect_research for the firm first, and keep any finding still missing with save_prospect_finding. Then write the ' +
 			'new email from the findings as draft_prospect_approach’s guidance says, taking in what the person added, and name ' +
-			'the finding each paragraph used. An email written before the research, or before its firm was linked with another, ' +
+			'the finding behind each paragraph. An email written before the research, or before its firm was linked with another, ' +
 			'is rewritten this way: read_pipeline for the firm names its linked companies, and the one email is regarding them ' +
 			'all, each named, written from the research of each. It then waits at Ready to send. The rewrite is kept in the ' +
 			'email’s discussion with the wording it replaced: say in whatChanged what you changed and why, in a sentence or two, ' +

@@ -17,7 +17,7 @@ const whoWeAreAndHowWeWrite =
 	' ' +
 	aiFirstMessage +
 	` Open with who ${salesMeetingHost.name} is and the message,` +
-	' tie what we know of their business to the benefits that fit it, and ' +
+	' say what it would change in their business, in their own words for their work, and ' +
 	'ask for a short conversation. Address the person by first name. ' +
 	approachNetworkSentence;
 

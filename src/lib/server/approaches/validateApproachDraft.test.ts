@@ -25,7 +25,7 @@ describe('reading an approach draft', () => {
 		expect(readApproachWording('01234567', { subject: 'Your quotes', body: longBody, paragraphFindings })).toContain(`at most ${approachLimits.longestBody}`);
 	});
 
-	it('refuses an email that does not say which finding each paragraph used', () => {
+	it('refuses an email that does not say which finding shaped each paragraph', () => {
 		expect(readApproachWording('01234567', { subject: 'Your quotes', body, paragraphFindings: [] })).toContain('the body has 3');
 	});
 });

@@ -10,8 +10,9 @@ export function paragraphsOf(body: string): string[] {
 const howToName = `one of ${[...researchTopicOrder, noFindingUsed].join(', ')}`;
 
 /**
- * Which finding each paragraph of the body used, in order; or the refusal naming what is wrong. An email has to
- * visibly use the research, so at least two different findings must be named.
+ * Which finding shaped each paragraph of the body, in order; or the refusal naming what is wrong. The research decides
+ * what an email says and is never recited in it (James, 8 Dec 2026), so a paragraph names the finding behind it whether
+ * or not a fact from it is said, and at least two different findings must be named.
  */
 export function readParagraphFindings(body: string, named: string[]): ParagraphFinding[] | string {
 	const paragraphCount = paragraphsOf(body).length;
@@ -22,7 +23,7 @@ export function readParagraphFindings(body: string, named: string[]): ParagraphF
 	const findings = named as ParagraphFinding[];
 	const usedCount = new Set(findings.filter((finding) => finding !== noFindingUsed)).size;
 	if (usedCount < fewestFindingsUsed)
-		return `The email uses ${usedCount} of the firm's findings; it must use at least ${fewestFindingsUsed}, so the reader sees we looked. Nothing was drafted.`;
+		return `${usedCount} of the firm's findings shaped the email; at least ${fewestFindingsUsed} must, so it fits this firm alone. Nothing was drafted.`;
 	return findings;
 }
 
