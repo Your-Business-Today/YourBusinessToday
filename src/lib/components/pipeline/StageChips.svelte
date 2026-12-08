@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { districtsAsked, pipelineHref, pipelineStageLabels, shownStages, type PipelineStage } from '$lib/data/pipeline/pipelineStages';
+	import { districtsAsked, pipelineHref, pipelineStageLabels, chipStages, type PipelineStage } from '$lib/data/pipeline/pipelineStages';
 
 	let { current, byStage }: { current: PipelineStage; byStage: Record<PipelineStage, number> } = $props();
 
@@ -11,7 +11,7 @@
 </script>
 
 <nav aria-label="Stages" class="flex gap-2 overflow-x-auto border-b border-line px-6 py-2">
-	{#each shownStages as stage (stage)}
+	{#each chipStages as stage (stage)}
 		<a
 			href={pipelineHref(stage, null, districts)}
 			aria-current={stage === current ? 'page' : undefined}

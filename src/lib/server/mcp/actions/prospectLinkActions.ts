@@ -22,13 +22,15 @@ export const prospectLinkActions: McpAction[] = [
 		isWrite: true,
 		summary:
 			'reads from Companies House the directors of the next picked firms not read yet and keeps them, so firms sharing a director are linked, ' +
-			'then lists every group of picked firms linked as one business; it sends nothing',
+			'and skips any whose filings show red flags, then lists every group of picked firms linked as one business; it sends nothing',
 		guidance:
 			'Picked firms are linked by themselves when they share a contact email, a business email domain or a current ' +
 			'director. Call it again until it answers that every firm’s directors are read. One email is written regarding ' +
-			'all the firms of a group, and an email written for one of them alone goes back to Researching to be rewritten.',
+			'all the firms of a group, and an email written for one of them alone goes back to Researching to be rewritten. ' +
+			'A firm whose last three years of filings hold a gazette notice of strike-off, two or more sets of accounts filed ' +
+			'on one day, or two or more directors gone is skipped by itself, with its red flags kept on its card.',
 		inputSchema: objectSchema({}),
-		run: async (caller) => describeLinkSearch(await findLinkedProspects(caller.supabase))
+		run: async (caller) => describeLinkSearch(await findLinkedProspects(caller.supabase, caller.accountId))
 	},
 	{
 		name: 'link_prospects',

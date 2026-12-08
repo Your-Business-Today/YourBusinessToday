@@ -3,6 +3,7 @@ import { approachStates } from '$lib/data/approaches/approachRules';
 import { approachTables } from './approachRecord';
 import { discussionKinds } from '$lib/data/approachDiscussion/discussionRules';
 import { findWaitingEmail, insertMessage, type Speaker, type WaitingEmail } from '$lib/server/approachDiscussion/discussionWriter';
+import { keepingLinedUp } from '$lib/server/approachLineUp/keepLinedUp';
 import { greetingFittedTo } from '$lib/data/approaches/approachGreeting';
 import { noEmailToDiscuss } from '$lib/server/approachDiscussion/postApproachMessage';
 import { readApproachAddress } from '$lib/data/approaches/approachAddress';
@@ -37,10 +38,14 @@ async function writeAddress(supabase: SupabaseClient, email: WaitingEmail, addre
 	const isGreetingChanged = body !== replaced.body;
 	const isUnchanged = !isGreetingChanged && address === email.toEmail;
 	if (isUnchanged) return `The email already goes to ${address} and its greeting fits it. Nothing was changed.`;
-	const update = supabase.from(approachTables.approaches).update({ to_email: address, body }).eq('id', email.approachId);
-	const { error } = await update.in('state', waitingToGo);
-	if (error) throw error;
+	await keepingLinedUp(supabase, email.approachId, () => writeAddressAndBody(supabase, email.approachId, address, body));
 	const said = describeAddressChange(address, isGreetingChanged);
 	await insertMessage(supabase, { approachId: email.approachId, kind: discussionKinds.redrafted, body: said, replaced }, speaker);
 	return { said };
+}
+
+async function writeAddressAndBody(supabase: SupabaseClient, approachId: string, address: string, body: string): Promise<void> {
+	const update = supabase.from(approachTables.approaches).update({ to_email: address, body }).eq('id', approachId);
+	const { error } = await update.in('state', waitingToGo);
+	if (error) throw error;
 }

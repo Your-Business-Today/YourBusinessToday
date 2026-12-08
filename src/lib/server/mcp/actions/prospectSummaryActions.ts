@@ -19,6 +19,8 @@ export const prospectSummaryActions: McpAction[] = [
 			'would automate first, where its cash and staff are heading, and its fit from 1 to 5 with the reason; saving again replaces it',
 		guidance:
 			'Written from the firm’s five findings, read with read_pipeline for the firm, and refused until all five are kept. ' +
+			'Save it as soon as all five are kept, whether or not the firm has an email: Researching lists the best fit first, ' +
+			'and marks a firm of fit 4 or 5 with no email for a person to find one by hand. ' +
 			'It is what people rank the firms at Ready to send on, so say each point the same way for every firm, in a few plain ' +
 			`words, and never a figure that is not on the record. Fit: ${fitMeaning}. read_pipeline for the firm gives its key ` +
 			'financials beside the summary.',

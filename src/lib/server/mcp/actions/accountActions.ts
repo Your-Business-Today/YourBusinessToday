@@ -2,6 +2,7 @@ import { accountAdminActions } from './accountAdminActions';
 import { getDisplayNameOf } from '$lib/server/auth/getDisplayNameOf';
 import { displayNameMaxLength, validateDisplayName } from '$lib/data/displayNameRules';
 import { notificationActions } from './notificationActions';
+import { trustFactActions } from './trustFactActions';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { saveDisplayNameFor } from '$lib/server/auth/saveDisplayNameFor';
 import type { McpAction } from '../actionTypes';
@@ -26,11 +27,14 @@ export const accountActions: McpAction[] = [
 		audience: 'everyone',
 		isWrite: true,
 		summary: 'change the name you go by on the site, as the account page does; blank goes back to your email',
-		inputSchema: objectSchema({ displayName: textField(`The name, at most ${displayNameMaxLength} characters`) }, ['displayName']),
+		inputSchema: objectSchema({ displayName: textField(`The name, at most ${displayNameMaxLength} characters`) }, [
+			'displayName'
+		]),
 		run: async (caller, input) => changeDisplayName(caller, readText(input, 'displayName'))
 	},
 	...notificationActions,
-	...accountAdminActions
+	...accountAdminActions,
+	...trustFactActions
 ];
 
 async function describeAccount(caller: McpCaller): Promise<string> {

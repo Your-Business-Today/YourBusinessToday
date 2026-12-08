@@ -3,6 +3,7 @@ import { formatBritishDate, formatUkDayAndTime } from '../britishDate';
 import { pipelineStages, type PipelineStage } from './pipelineStages';
 import { researchProgress } from '../prospectResearch/prospectFinding';
 import { researchTopicOrder } from '../prospectResearch/researchTopics';
+import { needsEmailFoundByHand } from './researchingOrder';
 import type { PipelineFacts } from './pipelineFacts';
 
 type LineWriter = (facts: PipelineFacts) => string;
@@ -11,8 +12,13 @@ function researchingLine(facts: PipelineFacts): string {
 	const isStillResearching = facts.findingCount < researchTopicOrder.length;
 	if (isStillResearching) return researchProgress(facts.findingCount);
 	if (facts.approachState !== null) return draftedLine(facts);
-	if (!facts.hasEmail) return 'Researched. No email on its own pages yet.';
+	if (needsEmailFoundByHand(facts)) return `Researched, fit ${facts.fit} of 5. No email on its own pages: find one by hand.`;
+	if (!facts.hasEmail) return `Researched${fitWords(facts)}. No email on its own pages yet.`;
 	return 'Researched. The email is written next.';
+}
+
+function fitWords({ fit }: PipelineFacts): string {
+	return fit === null ? '' : `, fit ${fit} of 5`;
 }
 
 function draftedLine(facts: PipelineFacts): string {

@@ -21,6 +21,9 @@ export const shownStages: PipelineStage[] = [
 	pipelineStages.meetingBooked
 ];
 
+/** The tabs across the Pipeline: the stages in order, then the firms skipped off it. */
+export const chipStages: PipelineStage[] = [...shownStages, pipelineStages.skipped];
+
 export const pipelineStageLabels: Record<PipelineStage, string> = {
 	[pipelineStages.researching]: 'Researching',
 	[pipelineStages.readyToSend]: 'Ready to send',

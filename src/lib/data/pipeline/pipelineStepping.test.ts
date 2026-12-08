@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { pipelineStages } from './pipelineStages';
 import { steppingAt } from './pipelineStepping';
 
-const rows = ['01111111', '02222222', '03333333'].map((companyNumber) => ({ companyNumber, name: companyNumber, stage: pipelineStages.readyToSend, line: '', pickedFrom: '', ranking: null }));
+const rows = ['01111111', '02222222', '03333333'].map((companyNumber) => ({ companyNumber, name: companyNumber, stage: pipelineStages.readyToSend, line: '', pickedFrom: '', fit: null, ranking: null }));
 
 describe('stepping through the firms at a stage', () => {
 	it('knows the firms either side of the open one and where it sits', () => {
