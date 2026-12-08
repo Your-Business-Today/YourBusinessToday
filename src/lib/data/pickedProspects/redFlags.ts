@@ -16,7 +16,7 @@ function strikeOffNotices(filings: FlaggableFiling[]): string[] {
 	return notices.length === 0 ? [] : [`a gazette notice of strike-off on ${notices[0].filedOn}`];
 }
 
-function accountsCaughtUpInOneDay(filings: FlaggableFiling[]): string[] {
+function catchUpFilings(filings: FlaggableFiling[]): string[] {
 	const accountsByDay = new Map<string, number>();
 	for (const filing of filings.filter((each) => each.kind === filingKinds.accounts)) accountsByDay.set(filing.filedOn, (accountsByDay.get(filing.filedOn) ?? 0) + 1);
 	const catchUps = [...accountsByDay].filter(([, count]) => count >= redFlagRules.accountsFiledInOneDay);
@@ -32,7 +32,7 @@ function directorsComingAndGoing(filings: FlaggableFiling[], since: string): str
 export function redFlagsOf(filings: FlaggableFiling[], now: number = Date.now()): string[] {
 	const since = daysAgo(redFlagRules.lookBackDays, now);
 	const recent = filings.filter((filing) => filing.filedOn !== '' && filing.filedOn >= since);
-	return [...strikeOffNotices(recent), ...accountsCaughtUpInOneDay(recent), ...directorsComingAndGoing(recent, since)];
+	return [...strikeOffNotices(recent), ...catchUpFilings(recent), ...directorsComingAndGoing(recent, since)];
 }
 
 /** The note kept on a firm skipped for its red flags, in the words a person reads on its card. */

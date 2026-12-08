@@ -19,6 +19,7 @@ export function readEmailFinding(email: string, sourceUrl: string): EmailFinding
 	const address = email.toLowerCase();
 	const addressRefusal = validateOneAddress(address);
 	if (addressRefusal !== null) return `email: ${addressRefusal}`;
-	if (isFreeMailDomain(domainOfEmail(address))) return freeMailRefusal;
+	const domain = domainOfEmail(address);
+	if (isFreeMailDomain(domain)) return freeMailRefusal;
 	return { email: address, emailSourceUrl: sourceUrl };
 }

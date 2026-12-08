@@ -19,8 +19,10 @@ export async function findLinkedProspects(supabase: SupabaseClient, readBy: stri
 	let countSkippedForRedFlags = 0;
 	for (const companyNumber of toRead) {
 		const isRead = await keepFirmDirectors(supabase, companyNumber);
-		countRead += isRead ? 1 : 0;
-		countSkippedForRedFlags += isRead && (await skipRedFlaggedFirm(supabase, companyNumber, readBy)) ? 1 : 0;
+		if (!isRead) continue;
+		countRead += 1;
+		const isSkipped = await skipRedFlaggedFirm(supabase, companyNumber, readBy);
+		countSkippedForRedFlags += isSkipped ? 1 : 0;
 	}
 	const groups = await namedGroups(supabase, await readLinkGroups(supabase));
 	return { isCompaniesHouseReadable: isReadable, countRead, countSkippedForRedFlags, countStillToRead: countWaiting - countRead, groups };
