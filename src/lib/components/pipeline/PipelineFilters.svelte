@@ -21,14 +21,7 @@
 			<div class={groupClasses} role="group" aria-label="Fit">
 				<span class={labelClasses}>Fit</span>
 				{#each fitChoices as choice (choice.label)}
-					<CountedFilterChip
-						label={choice.label}
-						title={choice.fit === null ? 'Show every fit' : `Show the firms of fit ${choice.label}`}
-						count={choice.count}
-						countTone="plain"
-						isSelected={filter.fitShown === choice.fit}
-						onToggle={() => filter.pickFit(choice.fit)}
-					/>
+					<CountedFilterChip label={choice.label} title={choice.fit === null ? 'Show every fit' : `Show the firms of fit ${choice.label}`} count={choice.count} countTone="plain" isSelected={filter.fitShown === choice.fit} onToggle={() => filter.pickFit(choice.fit)} />
 				{/each}
 			</div>
 		{/if}
@@ -36,14 +29,7 @@
 			<div class={groupClasses} role="group" aria-label="Cash">
 				<span class={labelClasses}>Cash</span>
 				{#each cashBands as band (band.key)}
-					<CountedFilterChip
-						label={band.label}
-						title={`Show the firms with ${band.label} cash`}
-						count={bandCounts.get(band.key) ?? 0}
-						countTone="plain"
-						isSelected={filter.bandShown === band}
-						onToggle={() => filter.pickBand(band)}
-					/>
+					<CountedFilterChip label={band.label} title={`Show the firms with ${band.label} cash`} count={bandCounts.get(band.key) ?? 0} countTone="plain" isSelected={filter.bandShown === band} onToggle={() => filter.pickBand(band)} />
 				{/each}
 			</div>
 		{/if}
