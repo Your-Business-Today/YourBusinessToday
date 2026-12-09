@@ -10,7 +10,7 @@ export const privacySecuritySections: LegalSection[] = [
 			'Nobody gets in without signing in, with Google, Microsoft or an email and password. Passwords are kept by the sign-in service in hashed form, never readable by us, and the tokens you grant to connect Claude are kept only as one-way hashes.',
 			'Access is checked before anything is read. Every table in the database has row-level security switched on, and the portal and the connector check what a person may see before they read a record, so a person sees only what their role and their projects allow, whichever way they come in.',
 			'Our staff see a client’s work only on the projects they own or are on the team of, and their Claude assistant has no more access than they do.',
-			'Changes are recorded with who made them, and the record of questions asked through a chatbot cannot be changed or deleted.',
+			'Changes are recorded with who made them. An entry on the record of questions asked through a chatbot is never changed, only the business can delete one, and each deletion is recorded.',
 			'The database is backed up every day.',
 			'Card details never reach us: they are taken and held by Stripe.'
 		]
