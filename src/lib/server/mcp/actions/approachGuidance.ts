@@ -38,7 +38,7 @@ export const draftProspectApproachGuidance = draftProspectApproachGuidanceFrom({
 	shape: firstSalesSkillWording.approach_shape
 });
 
-/** The guidance in the sales skills' wording as saved now, which staff change on the Skills page or with save_sales_skill. */
+/** The guidance in the sales skills' wording as saved now, which staff change on the Skills page or with save_approach_skill. */
 export async function readDraftProspectApproachGuidance(supabase: SupabaseClient): Promise<string> {
 	const [voice, shape] = await Promise.all([
 		readSalesSkillWording(supabase, salesSkillKeys.approachVoice),

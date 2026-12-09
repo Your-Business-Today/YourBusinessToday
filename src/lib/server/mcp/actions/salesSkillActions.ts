@@ -10,7 +10,7 @@ import { salesSkillReadingActions } from './salesSkillReadingActions';
 /** Staff change a sales skill's wording over the connector, as on the Skills page; every save is kept. */
 const salesSkillWritingActions: McpAction[] = [
 	{
-		name: 'save_sales_skill',
+		name: 'save_approach_skill',
 		area: 'clients',
 		audience: 'staff',
 		isWrite: true,
@@ -26,14 +26,14 @@ const salesSkillWritingActions: McpAction[] = [
 		run: saveSkill
 	},
 	{
-		name: 'restore_sales_skill_version',
+		name: 'restore_approach_skill_version',
 		area: 'clients',
 		audience: 'staff',
 		isWrite: true,
 		summary: 'put an earlier wording of a sales skill back in use, saved again as its latest version',
 		guidance: salesSkillGuidance,
 		inputSchema: objectSchema(
-			{ [salesSkillFields.versionId]: textField('The version to put back, as list_sales_skill_history gives it') },
+			{ [salesSkillFields.versionId]: textField('The version to put back, as list_approach_skill_history gives it') },
 			[salesSkillFields.versionId]
 		),
 		run: restoreVersion

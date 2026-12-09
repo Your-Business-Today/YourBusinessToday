@@ -13,7 +13,7 @@ const keyField = textField(`The skill, one of: ${everySalesSkillKey.join(', ')}`
 /** The sales skills that write to prospects, read by staff over the connector as on the Skills page. */
 export const salesSkillReadingActions: McpAction[] = [
 	{
-		name: 'list_sales_skills',
+		name: 'list_approach_skills',
 		area: 'clients',
 		audience: 'staff',
 		isWrite: false,
@@ -23,20 +23,20 @@ export const salesSkillReadingActions: McpAction[] = [
 		run: async (caller) => (await readSalesSkills(caller.supabase)).map(describeSkill).join('\n')
 	},
 	{
-		name: 'read_sales_skill',
+		name: 'read_approach_skill',
 		area: 'clients',
 		audience: 'staff',
 		isWrite: false,
 		summary: 'the whole wording of one sales skill as it stands, or of one earlier version of it',
 		guidance: salesSkillGuidance,
 		inputSchema: objectSchema(
-			{ [salesSkillFields.key]: keyField, [salesSkillFields.versionId]: textField('An earlier version, as list_sales_skill_history gives it; leave out for the wording now') },
+			{ [salesSkillFields.key]: keyField, [salesSkillFields.versionId]: textField('An earlier version, as list_approach_skill_history gives it; leave out for the wording now') },
 			[salesSkillFields.key]
 		),
 		run: readSkill
 	},
 	{
-		name: 'list_sales_skill_history',
+		name: 'list_approach_skill_history',
 		area: 'clients',
 		audience: 'staff',
 		isWrite: false,

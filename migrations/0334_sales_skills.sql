@@ -4,7 +4,7 @@
 -- so make a skills section and move the skill into the database, this way nigel can update the sales skill directly
 -- via mcp" (James, 9 Dec 2026). Each save is a new row; the latest row of a skill is the wording
 -- draft_prospect_approach and save_person_approach hand out. Staff read and save them on /clients/skills or through
--- the connector (save_sales_skill, restore_sales_skill_version). Rows are never updated or deleted, so the history
+-- the connector (save_approach_skill, restore_approach_skill_version). Rows are never updated or deleted, so the history
 -- is the way back. The keys mirror src/lib/data/salesSkills/salesSkillKeys.ts and the length
 -- src/lib/data/salesSkills/salesSkillRules.ts, which the doors check first.
 --
