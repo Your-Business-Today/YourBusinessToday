@@ -10,17 +10,24 @@ export function listActions(caller: McpCaller, argumentValues: Record<string, un
 	return actions.map(summariseAction).join('\n');
 }
 
-export function describeAction(caller: McpCaller, argumentValues: Record<string, unknown>): string {
+export async function describeAction(caller: McpCaller, argumentValues: Record<string, unknown>): Promise<string> {
 	const action = findAction(String(argumentValues.name ?? ''), caller);
 	if (action === null) return 'There is no action by that name that you can run.';
+	const guidance = await guidanceOf(action, caller);
 	return [
 		`${action.name} — ${action.summary}`,
 		`Area: ${action.area}. ${runsThrough(action)}`,
-		action.guidance === undefined ? null : `\nHow we work: ${action.guidance}`,
+		guidance === undefined ? null : `\nHow we work: ${guidance}`,
 		`\nInput schema:\n${JSON.stringify(action.inputSchema, null, 2)}`
 	]
 		.filter((line) => line !== null)
 		.join('\n');
+}
+
+/** The action's guidance, read afresh where it is kept in the database, as the sales skills are. */
+async function guidanceOf(action: McpAction, caller: McpCaller): Promise<string | undefined> {
+	if (action.readGuidance === undefined) return action.guidance;
+	return action.readGuidance(caller);
 }
 
 function summariseAction(action: McpAction): string {

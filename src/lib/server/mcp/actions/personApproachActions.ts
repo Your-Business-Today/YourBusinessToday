@@ -5,7 +5,7 @@ import { noSuchPerson } from './describePerson';
 import { objectSchema, proseField, textField } from '../actionTypes';
 import { personApproachLimits } from '$lib/data/personApproachRules';
 import { savePersonApproach } from '$lib/server/people/approach/savePersonApproach';
-import { savePersonApproachGuidance } from './personApproachGuidance';
+import { readSavePersonApproachGuidance } from './personApproachGuidance';
 import { validatePersonApproach } from '$lib/server/people/approach/validatePersonApproach';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -28,7 +28,7 @@ export const personApproachActions: McpAction[] = [
 		audience: 'staff',
 		isWrite: true,
 		summary: 'save the first approach you drafted to a person — an opening message and a call plan — to their notes on the People register',
-		guidance: savePersonApproachGuidance,
+		readGuidance: (caller) => readSavePersonApproachGuidance(caller.supabase),
 		inputSchema: approachSchema,
 		run: async (caller, input) => saveApproachOnPerson(caller, input)
 	}

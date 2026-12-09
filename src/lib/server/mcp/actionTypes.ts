@@ -30,6 +30,7 @@ export type McpAction = {
 	isWrite: boolean;
 	summary: string;
 	guidance?: string;
+	readGuidance?: (caller: McpCaller) => Promise<string>;
 	inputSchema: Record<string, unknown>;
 	module?: OrganisationModule;
 	run: (caller: McpCaller, input: Record<string, unknown>) => Promise<McpToolAnswer>;

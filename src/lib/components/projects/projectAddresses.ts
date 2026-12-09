@@ -6,6 +6,7 @@ export const projectSegments = {
 	staged: 'staged',
 	deploys: 'deploys',
 	videos: 'videos',
+	brand: 'brand',
 	documents: 'documents',
 	deleted: 'deleted',
 	goals: 'goals',

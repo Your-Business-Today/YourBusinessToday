@@ -1,6 +1,6 @@
 # Master Services Agreement
 
-**Version 1.5 — 17 November 2026**
+**Version 1.6 — 9 December 2026**
 
 This agreement is made on [Date of the MSA] between:
 
@@ -29,6 +29,8 @@ YBT learns how a business runs and then builds and runs the software that runs i
   1.2 **Order of precedence.** If there is a conflict, it is resolved in this order: (a) Schedule 1 (Data Processing Agreement), so far as the conflict concerns personal data; (b) the clauses of this agreement; (c) the other schedules; (d) the Order Form. An Order Form overrides this agreement only where it names the clause it is changing and says that it is doing so.
 
   1.3 **No other terms.** No terms printed on, attached to or referred to in a purchase order, supplier portal, invoice or any other document of yours apply, even if we accept or act on that document. A purchase order is for your internal reference only. We will not start work against a purchase order without your written confirmation that this agreement governs it.
+
+  1.4 **The Platform's terms of service.** Your users' use of the Platform is also governed by the terms of service published at yourbusiness.today, which each user accepts when they sign in. If they conflict with this agreement, its schedules or an Order Form, these documents win.
 
 ## 2. Definitions
 
@@ -85,7 +87,7 @@ YBT learns how a business runs and then builds and runs the software that runs i
 
 6.4 **Your AI accounts and connected systems.** You are responsible for your own accounts with AI providers, for what your users' AI assistants do through the connector to the Solution or the Platform while signed in as each user (which is what that user could do themselves), and for the outside systems you connect to the Solution or the Platform, such as Xero and Microsoft 365, and the terms you hold with their providers. Those providers are your suppliers, not YBT's sub-processors.
 
-6.5 **Software, not advice.** YBT supplies software. It does not give accounting, tax, legal, fire safety or other professional advice, and nothing the Solution, the Platform or an AI assistant produces is that advice. You check AI output before you rely on it, and you remain responsible for your own filings, returns, certificates and records.
+6.5 **Software, not advice.** The Solution and the Platform are software. Nothing they or an AI assistant produce is accounting, tax, legal, fire safety or other professional advice from YBT. What YBT tells you in consultancy work ordered on an Order Form is given with the reasonable skill and care in clause 4.4, and is not that advice either. You check AI output before you rely on it, and you remain responsible for your own filings, returns, certificates and records.
 
 ## 7. Fees and payment
 
@@ -204,7 +206,7 @@ YBT learns how a business runs and then builds and runs the software that runs i
 
 16.3 **Assignment.** Neither of us may transfer this agreement without the other's written consent, which is not to be unreasonably withheld, except that YBT may transfer it to a successor under Schedule 4.
 
-16.4 **Entire agreement.** This agreement is the whole agreement between us about its subject and replaces anything said or written before. Neither of us has relied on anything that is not in it. Nothing limits liability for fraud.
+16.4 **Entire agreement.** This agreement is the whole agreement between us about its subject, except the Platform's terms of service under clause 1.4, and replaces anything said or written before. Neither of us has relied on anything that is not in it. Nothing limits liability for fraud.
 
 16.5 **Variation and waiver.** A change to this agreement is effective only if in writing and signed by both of us. Not enforcing a right is not a waiver of it.
 
@@ -219,6 +221,15 @@ YBT learns how a business runs and then builds and runs the software that runs i
 16.10 **Settling a dispute.** If a dispute arises, either of us may give the other written notice of it, and a director (or, for a Client that is not a company, the Client or a partner) of each side will meet or talk within ten Business Days to try to settle it. If they cannot, we will try mediation with a mediator we agree, or one appointed by the Centre for Effective Dispute Resolution, before either of us goes to court. Nothing in this clause stops either of us seeking urgent relief from a court at any time.
 
 16.11 **Following the law.** Each of us will comply with the laws that apply to it in performing this agreement, including the Bribery Act 2010, and will not offer, give or accept any bribe in connection with it.
+
+## Changes in this version
+
+Version 1.6, 9 December 2026, brings this agreement into line with the Platform's terms of service of 26 November 2026:
+
+- clause 1.4 is new: your users' use of the Platform is also governed by the Platform's terms of service, and this agreement, its schedules and an Order Form win where they conflict;
+- clause 16.4 (entire agreement) leaves out the Platform's terms of service under clause 1.4;
+- clause 6.5 (software, not advice) says that nothing the Solution, the Platform or an AI assistant produces is professional advice from YBT, and that consultancy work ordered on an Order Form is given with the skill and care in clause 4.4 and is not that advice either;
+- Schedule 1, Annex A, adds the questions asked through the Client's chatbots onto Your Business Brain to the types of personal data, and says how long those records are kept and that the Client can delete them.
 
 ## Signed
 

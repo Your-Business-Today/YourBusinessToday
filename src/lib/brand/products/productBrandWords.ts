@@ -6,3 +6,6 @@ export function productBrandIntroOf(organisationName: string, productName: strin
 	if (summary === null) return `${productName} has no brand of its own yet, so this is ${organisationName}’s. ${changedThroughConnector}`;
 	return `${summary} ${followsOrganisation} ${changedThroughConnector}`;
 }
+
+/** What a product's Brand tab says when its organisation's Brand is not switched on for the person. */
+export const brandSwitchedOff = 'Brand is not switched on for this product’s organisation, so it has no brand to show here.';
