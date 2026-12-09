@@ -43,13 +43,10 @@ describe('currentProjectPage', () => {
 		expect(currentProjectPage(harbour, addressOf('/projects/harbour-site/workflow-map'))).toBe(projectPages.workflowMap);
 	});
 
-	it('puts the documents, and one open to read, under Documents', () => {
+	it('puts the documents, and one open to read, under Documents, and the product’s brand under Brand', () => {
+		expect(currentProjectPage(harbour, addressOf('/projects/harbour-site/brand'))).toBe(projectPages.brand);
 		expect(currentProjectPage(harbour, addressOf('/projects/harbour-site/documents'))).toBe(projectPages.documents);
 		expect(currentProjectPage(harbour, addressOf('/projects/harbour-site/documents/one'))).toBe(projectPages.documents);
-	});
-
-	it('puts the product’s brand under Brand', () => {
-		expect(currentProjectPage(harbour, addressOf('/projects/harbour-site/brand'))).toBe(projectPages.brand);
 	});
 
 	it('puts the tutorial videos, and a video on screen, under Videos', () => {
