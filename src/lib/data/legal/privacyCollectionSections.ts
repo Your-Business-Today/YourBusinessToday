@@ -7,7 +7,7 @@ export const privacyCollectionSections: LegalSection[] = [
 		heading: 'Who we are',
 		paragraphs: [
 			`${companyDetails.legalName}, a company registered in England and Wales under number ${companyDetails.registrationNumber} with its registered office at ${companyDetails.registeredAddress}, is the data controller for the personal information described in this statement, except the information we process for a business that is our client, which is set out under ‘What we process for your business’ below. For anything in this statement, write to ${companyDetails.consultingEmail}.`,
-			'The promise, stated once here and meant everywhere: what we learn about your business is used to do your work and nothing else. It is never sold, never pooled with another client’s, never used to train anything for anybody else, and it leaves with you when you go.'
+			'The promise, stated once here and meant everywhere: what we learn about your business is used to do your work and nothing else. It is never sold, never pooled with another client’s, and it leaves with you when you go. We never use your data to train an AI model.'
 		]
 	},
 	{
@@ -37,7 +37,8 @@ export const privacyCollectionSections: LegalSection[] = [
 	{
 		heading: 'AI processing',
 		paragraphs: [
-			'The portal sends nothing to an AI model itself. Our staff work with their own Claude assistant, which reaches the portal through our connector with exactly the access of the member of staff using it: when they ask it to research a business, draft a message or work a request, it reads the records that work needs and Anthropic processes them to produce the answer.'
+			'The portal sends nothing to an AI model itself. Our staff work with their own Claude assistant, which reaches the portal through our connector with exactly the access of the member of staff using it: when they ask it to research a business, draft a message or work a request, it reads the records that work needs and Anthropic processes them to produce the answer.',
+			'The portal does not make a decision about a person that has a legal or similarly significant effect on them without a person checking it.'
 		]
 	}
 ];

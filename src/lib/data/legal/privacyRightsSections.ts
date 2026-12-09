@@ -9,7 +9,7 @@ export const privacyRightsSections: LegalSection[] = [
 			'What we process for a business is kept as that business decides and deleted as our agreement with it says: when the engagement ends, the business gets a full export, and we delete the data within 30 days of delivering it, with backups expiring after that. The files a business attached in the portal go with it, even where the message they were attached to stays in the record of our work.',
 			'Enquiries and client register records are kept while we are working with, or still hoping to work with, the business concerned, and are reviewed at least every two years. The records that tax and accounting law requires are kept for six years and no longer. Server logs are kept for no more than thirty days.',
 			'The email address and figures given for a tax deadlines email are not kept: they are used to send that one email and dropped. Resend keeps its own record of the emails it sends, and if a send fails our server logs note the address, for no more than thirty days like every server log.',
-			'The record of questions asked through a chatbot is kept for as long as the business keeps its Your Business Brain, and is deleted with the rest of its data when the engagement ends. Until then nothing in the portal changes or deletes it, not even for the business’s own managers, because its whole purpose is to show afterwards exactly what was asked and answered.'
+			'The record of questions asked through a chatbot is kept for as long as the business keeps its Your Business Brain, or any shorter period it sets, and is deleted with the rest of its data when the engagement ends. An entry on it is never changed. Only the business can delete entries, and each deletion is recorded.'
 		]
 	},
 	{
