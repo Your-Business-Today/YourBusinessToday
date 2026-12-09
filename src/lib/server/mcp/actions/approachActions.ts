@@ -1,6 +1,6 @@
 import { describeCoverage } from '$lib/data/prospectLinks/describeCoverage';
 import { draftApproach } from '$lib/server/approaches/draftApproach';
-import { draftProspectApproachGuidance } from './approachGuidance';
+import { readDraftProspectApproachGuidance } from './approachGuidance';
 import { approachTextProperties, approachTextRequired, paragraphFindingsNotAList, emailFieldsSent } from './approachTextInput';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { readApproachWording } from '$lib/server/approaches/validateApproachDraft';
@@ -18,7 +18,7 @@ export const approachActions: McpAction[] = [
 			'draft the approach email to a firm YBT picked, shaped by its five research findings without reciting them and naming the one behind each paragraph, ' +
 			'one email regarding every firm it is linked with; ' +
 			'it then waits at Ready to send on the Pipeline; refused until all five are kept; it sends nothing',
-		guidance: draftProspectApproachGuidance,
+		readGuidance: (caller) => readDraftProspectApproachGuidance(caller.supabase),
 		inputSchema: objectSchema(
 			{ companyNumber: textField('The firm’s company number, as list_picked_prospects gives it'), ...approachTextProperties },
 			['companyNumber', ...approachTextRequired]

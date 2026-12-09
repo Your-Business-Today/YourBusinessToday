@@ -1,6 +1,8 @@
 import { approachesPerDay } from '$lib/data/approaches/approachRules';
-import { aiFirstMessage, senderVoice } from './aiFirstMessage';
-import { approvedPattern, shapeOfTheEmail } from './approachShape';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { salesSkillKeys } from '$lib/data/salesSkills/salesSkillKeys';
+import { firstSalesSkillWording } from '$lib/server/salesSkills/firstWording/firstSalesSkillWording';
+import { readSalesSkillWording } from '$lib/server/salesSkills/readSalesSkills';
 
 const whenItRuns =
 	'Run on a schedule after list_picked_prospects with readyToApproach true. For each firm, read_prospect_research ' +
@@ -23,5 +25,24 @@ const whatTheSiteAdds =
 	'drafts: the email waits at Ready to send on the Pipeline for Send, or for the weekday run when automatic sending ' +
 	`is on, and no more go in a day than the sending address can take: ten a day in its first week, rising to ${approachesPerDay}.`;
 
-/** How a scheduled Claude writes the approach email to a firm YBT picked: the meeting host selling the AI-first message to that firm. */
-export const draftProspectApproachGuidance = [whenItRuns, linkedFirms, senderVoice, aiFirstMessage, shapeOfTheEmail, approvedPattern, whatTheSiteAdds].join(' ');
+type ApproachSkills = { voice: string; shape: string };
+
+/** How a scheduled Claude writes the approach email to a firm YBT picked, in the sales skills' wording given. */
+export function draftProspectApproachGuidanceFrom({ voice, shape }: ApproachSkills): string {
+	return [whenItRuns, linkedFirms, voice, shape, whatTheSiteAdds].join(' ');
+}
+
+/** The guidance in the sales skills' first wording, as it stood before they moved into the database. */
+export const draftProspectApproachGuidance = draftProspectApproachGuidanceFrom({
+	voice: firstSalesSkillWording.approach_voice,
+	shape: firstSalesSkillWording.approach_shape
+});
+
+/** The guidance in the sales skills' wording as saved now, which staff change on the Skills page or with save_sales_skill. */
+export async function readDraftProspectApproachGuidance(supabase: SupabaseClient): Promise<string> {
+	const [voice, shape] = await Promise.all([
+		readSalesSkillWording(supabase, salesSkillKeys.approachVoice),
+		readSalesSkillWording(supabase, salesSkillKeys.approachShape)
+	]);
+	return draftProspectApproachGuidanceFrom({ voice, shape });
+}

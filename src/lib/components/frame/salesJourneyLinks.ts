@@ -1,5 +1,5 @@
 import { countAtStep, salesJourneySteps, startingStepOf, type SalesJourneyCounts, type SalesJourneyStep } from '$lib/data/salesJourney';
-import { salesTools, territoriesPath, type SalesTool } from '$lib/data/salesTools';
+import { salesSkillsPath, salesTools, territoriesPath, type SalesTool } from '$lib/data/salesTools';
 import { scoreboardPath } from '$lib/data/salesScoreboard/scoreboardWeekWords';
 import type { FrameLink, FrameStepMark } from './frameGroups';
 import type { LineIconKind } from '$lib/components/site/lineIcons';
@@ -8,7 +8,7 @@ const salesGroup = 'sales';
 
 const stepIcons: Record<number, LineIconKind> = { 1: 'listChecks', 2: 'target', 3: 'building' };
 
-const toolIcons: Record<string, LineIconKind> = { [scoreboardPath]: 'chartColumn', [territoriesPath]: 'globe' };
+const toolIcons: Record<string, LineIconKind> = { [scoreboardPath]: 'chartColumn', [territoriesPath]: 'globe', [salesSkillsPath]: 'bookOpen' };
 
 const fallbackIcon: LineIconKind = 'compass';
 
