@@ -1,6 +1,6 @@
 # Schedule 1 — Data Processing Agreement
 
-**Version 1.5 — 2 December 2026**
+**Version 1.6 — 9 December 2026**
 
 This schedule forms part of the Master Services Agreement between Your Business Today Ltd ("**YBT**") and [Client legal name] (the "**Client**"). It is the contract required by Article 28(3) of the UK GDPR. Where it conflicts with anything else in the agreement about personal data, this schedule wins. In this schedule, "**data protection law**" means the UK GDPR and the Data Protection Act 2018, as amended or replaced from time to time, and any other law on the processing of personal data that applies to the services; other words have the meaning given in the Master Services Agreement.
 
@@ -68,10 +68,10 @@ YBT will:
 | Duration                                  | For the term of the agreement, and afterwards until the data is returned and deleted under Schedule 4.                                                                                                                                                                                 |
 | Nature of the processing                  | Collection through the Solution, storage, hosting, backup, retrieval, organisation, display, transmission, export, correction and deletion; and reading by the AI sessions YBT's people work with while they build and support the Solution (Annex B, point 9).                                            |
 | Purpose                                   | To provide the Solution and the services to the Client.                                                                                                                                                                                                                                |
-| Types of personal data                    | [Names; work contact details (email, phone); job titles; records of work done, messages and files that the Client's users put into the Solution; sign-in and access logs. Add anything specific to this client.]                                                                       |
+| Types of personal data                    | [Names; work contact details (email, phone); job titles; records of work done, messages and files that the Client's users put into the Solution; sign-in and access logs; questions asked through the Client's chatbots onto Your Business Brain, with who asked, when, what was read and the answer reported. Add anything specific to this client.]                                                                       |
 | Special category or criminal offence data | [None. If the Solution will hold any, list it here and the additional measures agreed.]                                                                                                                                                                                                |
 | Categories of data subject                | [The Client's staff and contractors; the Client's customers and suppliers; other people named in records the Client keeps in the Solution.]                                                                                                                                            |
-| Retention                                 | As set by the Client. By default, records are kept while the Solution is live and deleted under Schedule 4 when the agreement ends. Point-in-time backups expire 35 days after they are taken; weekly long-term backups after 12 weeks, and monthly long-term backups after 12 months. |
+| Retention                                 | As set by the Client. By default, records are kept while the Solution is live and deleted under Schedule 4 when the agreement ends. Point-in-time backups expire 35 days after they are taken; weekly long-term backups after 12 weeks, and monthly long-term backups after 12 months. Chatbot question records are kept while the Client's Your Business Brain exists, or any shorter period the Client sets, and the Client can delete them. |
 
 ## Annex B — Security measures
 
@@ -97,6 +97,10 @@ YBT will:
 | Vercel Inc.                                            | YBT's platform at yourbusiness.today: running the application that serves those records    | London, United Kingdom. Vercel support staff may access remotely from elsewhere.                                                                   | Vercel's data processing addendum with the UK Addendum                                                      |
 
 _Last updated 16 November 2026. YBT keeps this register current and gives notice of changes under section 3.2._
+
+## Changes in this version
+
+Version 1.6, 9 December 2026, brings this schedule into line with the Platform's terms of service of 26 November 2026: Annex A adds the questions asked through the Client's chatbots onto Your Business Brain, with who asked, when, what was read and the answer reported, to the types of personal data, and says that those records are kept while the Client's Your Business Brain exists, or any shorter period the Client sets, and that the Client can delete them.
 
 ## Signed
 
