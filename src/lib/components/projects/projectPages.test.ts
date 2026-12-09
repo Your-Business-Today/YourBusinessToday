@@ -23,8 +23,10 @@ describe('projectPageLinks', () => {
 		expect(projectPageLinks(harbour, true).map(({ label }) => label)).toEqual(['Task Management', 'Documents']);
 	});
 
-	it('leaves Task Management off a product under an organisation, whose Tasks page holds the team’s jobs', () => {
-		expect(projectPageLinks(harbour, false, true).map(({ label }) => label)).toEqual(['Development', 'Videos', 'Documents', 'Workflow map']);
+	it('leaves Task Management off a product under an organisation, whose Tasks page holds the team’s jobs, and gives it a Brand', () => {
+		const links = projectPageLinks(harbour, false, true);
+		expect(links.map(({ label }) => label)).toEqual(['Development', 'Videos', 'Brand', 'Documents', 'Workflow map']);
+		expect(links[2].href).toBe('/projects/harbour-site/brand');
 	});
 });
 
@@ -44,6 +46,10 @@ describe('currentProjectPage', () => {
 	it('puts the documents, and one open to read, under Documents', () => {
 		expect(currentProjectPage(harbour, addressOf('/projects/harbour-site/documents'))).toBe(projectPages.documents);
 		expect(currentProjectPage(harbour, addressOf('/projects/harbour-site/documents/one'))).toBe(projectPages.documents);
+	});
+
+	it('puts the product’s brand under Brand', () => {
+		expect(currentProjectPage(harbour, addressOf('/projects/harbour-site/brand'))).toBe(projectPages.brand);
 	});
 
 	it('puts the tutorial videos, and a video on screen, under Videos', () => {
