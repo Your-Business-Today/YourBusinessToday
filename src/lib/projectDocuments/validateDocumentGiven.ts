@@ -1,6 +1,8 @@
 import { DocumentLimits, documentFileTypes } from './documentLimits';
 import { checkMarkdown } from './documentFieldChecks';
 import { isWholeNumberWithin } from '$lib/data/fieldChecks';
+import { brandFilesSection } from '$lib/brand/files/brandFileSlots';
+import { validateBrandPlacement } from '$lib/brand/files/brandPlacement';
 import { validateDocumentDetails } from './validateDocumentDetails';
 import type { DocumentContent, DocumentFileGiven, DocumentGiven } from './projectDocument';
 
@@ -16,6 +18,8 @@ export function validateDocumentGiven(input: Input): DocumentGiven | string {
 	if (typeof details === 'string') return details;
 	const content = validateDocumentContent(input);
 	if (typeof content === 'string') return content;
+	const isBrandFile = 'file' in content && content.file.brandPlacement !== undefined;
+	if (isBrandFile) return { details: { ...details, section: brandFilesSection }, content };
 	return { details, content };
 }
 
@@ -23,10 +27,19 @@ function validateDocumentContent(input: Input): DocumentContent | string {
 	const isWritten = input.markdown !== undefined;
 	const isFile = input.filename !== undefined;
 	if (isWritten === isFile) return contentRefusal;
-	if (isFile) return validateDocumentFile(input);
+	if (isFile) return validatePlacedFile(input);
 	const markdown = checkMarkdown(input.markdown);
 	if ('refusal' in markdown) return markdown.refusal;
 	return { markdown: markdown.value };
+}
+
+function validatePlacedFile(input: Input): { file: DocumentFileGiven } | string {
+	const given = validateDocumentFile(input);
+	if (typeof given === 'string') return given;
+	const placement = validateBrandPlacement(input, given.file);
+	if (typeof placement === 'string') return placement;
+	if (placement === null) return given;
+	return { file: { ...given.file, brandPlacement: placement } };
 }
 
 /** A file as described, each value checked against its column, or the first that does not fit. */

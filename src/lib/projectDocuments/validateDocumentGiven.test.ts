@@ -25,7 +25,7 @@ describe('a new project document as described', () => {
 	it('refuses by name a value its column cannot hold', () => {
 		expect(validateDocumentGiven({ title: '', markdown: 'x' })).toMatch(/^title/);
 		expect(validateDocumentGiven({ title: 'Spec', markdown: '   ' })).toMatch(/^markdown/);
-		expect(validateDocumentGiven({ title: 'Spec', ...pdf, mimeType: 'application/zip' })).toMatch(/^mimeType/);
+		expect(validateDocumentGiven({ title: 'Spec', ...pdf, mimeType: 'application/x-msdownload' })).toMatch(/^mimeType/);
 		expect(validateDocumentGiven({ title: 'Spec', ...pdf, byteCount: 26 * 1024 * 1024 })).toMatch(/^byteCount/);
 		expect(validateDocumentGiven({ title: 'Spec', markdown: 'x', position: -1 })).toMatch(/^position/);
 	});

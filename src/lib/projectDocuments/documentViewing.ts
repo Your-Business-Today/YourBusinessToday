@@ -2,7 +2,7 @@
 export const documentViewLinkLifetimeSeconds = 3 * 60 * 60;
 
 const pdfType = 'application/pdf';
-const pictureTypes = new Set(['image/png', 'image/jpeg', 'image/webp']);
+const pictureTypes = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/svg+xml']);
 
 /** How a file shows on its page: a PDF in a reader, a picture as itself, anything else only by download. */
 export type FileViewing = 'pdf' | 'picture' | 'download';

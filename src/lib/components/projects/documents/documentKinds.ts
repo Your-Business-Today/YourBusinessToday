@@ -12,7 +12,11 @@ const kindOfType: Record<string, string> = {
 	'text/csv': 'CSV',
 	'image/png': 'Picture',
 	'image/jpeg': 'Picture',
-	'image/webp': 'Picture'
+	'image/webp': 'Picture',
+	'image/gif': 'Picture',
+	'image/svg+xml': 'Picture',
+	'application/zip': 'ZIP',
+	'application/x-zip-compressed': 'ZIP'
 };
 
 const fallbackKind = 'File';

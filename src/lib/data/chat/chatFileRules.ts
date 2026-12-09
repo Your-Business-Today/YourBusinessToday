@@ -1,4 +1,4 @@
-import { documentFileTypes } from '$lib/projectDocuments/documentLimits';
+import { firstDocumentFileTypes } from '$lib/projectDocuments/documentLimits';
 
 const megabyte = 1024 * 1024;
 const largestMegabytes = 25;
@@ -22,7 +22,7 @@ export const chatPictureTypes = ['image/jpeg', 'image/png', 'image/webp', 'image
 export const chatPicturesShownInRoom: readonly string[] = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
 /** Every kind a message may carry: the pictures, and the documents a project already keeps (PDF, Office, text, CSV, Markdown). */
-export const chatFileTypes: readonly string[] = [...new Set<string>([...chatPictureTypes, ...documentFileTypes])];
+export const chatFileTypes: readonly string[] = [...new Set<string>([...chatPictureTypes, ...firstDocumentFileTypes])];
 
 /** One file on a message, as the room and the connector tell of it. */
 export type ChatMessageFile = { id: string; storagePath: string; fileName: string; contentType: string; sizeBytes: number };

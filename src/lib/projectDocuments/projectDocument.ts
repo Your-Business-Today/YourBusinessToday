@@ -1,4 +1,5 @@
 import type { DocumentFlow, DocumentStatus } from './documentStanding';
+import type { BrandPlacement } from '$lib/brand/files/brandPlacement';
 import type { DocumentOwner } from './documentOwner';
 
 /** What a document is called, where it sits and where it stands: the words a person reads, the order it is listed in, its status and whether it is an input or an output. */
@@ -11,8 +12,8 @@ export type DocumentDetails = {
 	flow: DocumentFlow;
 };
 
-/** A file as described before it is sent. */
-export type DocumentFileGiven = { filename: string; mimeType: string; byteCount: number };
+/** A file as described before it is sent, and which brand file it is when it is one. */
+export type DocumentFileGiven = { filename: string; mimeType: string; byteCount: number; brandPlacement?: BrandPlacement };
 
 /** What a new document holds: its text, written in Markdown, or a file to be sent. */
 export type DocumentContent = { markdown: string } | { file: DocumentFileGiven };

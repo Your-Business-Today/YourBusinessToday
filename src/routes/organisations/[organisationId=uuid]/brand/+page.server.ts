@@ -3,15 +3,23 @@ import { findProductBrands } from '$lib/server/brandKits/findProductBrands';
 import { organisationHolder } from '$lib/server/brandKits/brandHolder';
 import { readBrandKitPage } from '$lib/server/brandKits/readBrandKitPage';
 import { readPiecesAwaitingApproval } from '$lib/server/brandContent/readPiecesAwaitingApproval';
-import type { PageServerLoad } from './$types';
+import { documentOwnerKinds } from '$lib/projectDocuments/documentOwner';
+import { documentPageActions } from '$lib/server/projectDocuments/documentPageActions';
+import { loadBrandFileStandings } from '$lib/server/brandFiles/loadBrandFileStandings';
+import { reachOrganisationPage } from '$lib/server/projectDocuments/documentPageOwner';
+import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, params, parent }) => {
 	const { brandOrganisation } = await parent();
-	const [kit, awaitingApproval, campaigns, products] = await Promise.all([
+	const organisationOwner = { kind: documentOwnerKinds.organisation, id: params.organisationId };
+	const [kit, awaitingApproval, campaigns, products, files] = await Promise.all([
 		readBrandKitPage(locals.supabase, organisationHolder(brandOrganisation)),
 		readPiecesAwaitingApproval(locals.supabase, params.organisationId),
 		findCampaigns(locals.supabase, params.organisationId),
-		findProductBrands(locals.supabase, params.organisationId)
+		findProductBrands(locals.supabase, params.organisationId),
+		loadBrandFileStandings(locals.supabase, organisationOwner, null)
 	]);
-	return { kit, awaitingApproval, campaigns, products };
+	return { kit, awaitingApproval, campaigns, products, files };
 };
+
+export const actions = documentPageActions(reachOrganisationPage) satisfies Actions;
