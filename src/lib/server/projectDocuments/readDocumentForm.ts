@@ -1,5 +1,5 @@
-const wordFields = ['title', 'summary', 'section', 'status', 'flow', 'markdown', 'filename', 'mimeType', 'documentId'] as const;
-const numberFields = ['byteCount', 'position'] as const;
+const wordFields = ['title', 'summary', 'section', 'status', 'flow', 'markdown', 'filename', 'mimeType', 'documentId', 'brandSlot'] as const;
+const numberFields = ['byteCount', 'position', 'widthPixels', 'heightPixels'] as const;
 
 /**
  * What a Documents page form sent, as the checks read a connector call: each field as typed, a count as a

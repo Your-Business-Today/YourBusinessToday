@@ -20,8 +20,8 @@ export const DocumentLimits = {
 /** The type a document written in Markdown is kept and downloaded as. */
 export const markdownType = 'text/markdown';
 
-/** The files a project document may be: Markdown, PDF, the Office documents, plain text, CSV and pictures. */
-export const documentFileTypes = [
+/** The files a document could be when 0268 made the table: Markdown, PDF, the Office documents, plain text, CSV and pictures. */
+export const firstDocumentFileTypes = [
 	markdownType,
 	'application/pdf',
 	'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -33,6 +33,12 @@ export const documentFileTypes = [
 	'image/jpeg',
 	'image/webp'
 ] as const;
+
+/** The brand files migration 0335 let documents be as well: a logo drawn as SVG, a moving GIF, and a kit sent as a ZIP, as Windows names it too. */
+export const brandFileTypes = ['image/svg+xml', 'image/gif', 'application/zip', 'application/x-zip-compressed'] as const;
+
+/** The files a document may be. */
+export const documentFileTypes = [...firstDocumentFileTypes, ...brandFileTypes] as const;
 
 /** The section a document sits in when none is named. */
 export const defaultDocumentSection = 'General';

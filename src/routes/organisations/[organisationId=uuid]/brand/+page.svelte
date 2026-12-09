@@ -1,6 +1,7 @@
 <script lang="ts">
 	import BrandAwaitingTable from '$lib/components/brand/BrandAwaitingTable.svelte';
 	import BrandCampaignTable from '$lib/components/brand/BrandCampaignTable.svelte';
+	import BrandFilesPanels from '$lib/components/brand/files/BrandFilesPanels.svelte';
 	import BrandKitPanels from '$lib/components/brand/BrandKitPanels.svelte';
 	import ProductBrandTable from '$lib/components/brand/ProductBrandTable.svelte';
 	import Button from '$lib/components/site/Button.svelte';
@@ -13,7 +14,7 @@
 
 	let { data } = $props();
 
-	const { brandOrganisation: organisation, kit, awaitingApproval, campaigns, products } = $derived(data);
+	const { brandOrganisation: organisation, kit, awaitingApproval, campaigns, products, files } = $derived(data);
 </script>
 
 <svelte:head>
@@ -47,4 +48,5 @@
 			</DashboardPanel>
 		{/snippet}
 	</BrandKitPanels>
+	<BrandFilesPanels {files} ownerName={organisation.name} />
 </div>

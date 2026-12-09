@@ -43,11 +43,18 @@ export async function grantDocumentUpload(
 		filename: file.filename,
 		mime_type: file.mimeType,
 		storage_path: storagePath,
-		expires_at: new Date(Date.now() + documentUploadLinkLifetimeHours * millisecondsInAnHour).toISOString()
+		expires_at: new Date(Date.now() + documentUploadLinkLifetimeHours * millisecondsInAnHour).toISOString(),
+		...brandPlacementColumns(file)
 	};
 	const { error } = await supabase.from(documentTable).insert(row);
 	if (error !== null) throw error;
 	return { documentId, uploadUrl: await signUploadLink(supabase, projectDocumentBucket, storagePath) };
+}
+
+function brandPlacementColumns(file: DocumentFileGiven): Record<string, unknown> {
+	const placement = file.brandPlacement;
+	if (placement === undefined) return {};
+	return { brand_slot: placement.slotKey, width_pixels: placement.widthPixels, height_pixels: placement.heightPixels };
 }
 
 function detailColumns(adder: DocumentAdder, documentId: string, details: DocumentDetails): Record<string, unknown> {

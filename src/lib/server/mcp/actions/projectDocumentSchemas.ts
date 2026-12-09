@@ -1,5 +1,6 @@
 import { DocumentLimits, documentFileTypes } from '$lib/projectDocuments/documentLimits';
 import { documentFlows, documentStatuses } from '$lib/projectDocuments/documentStanding';
+import { brandPlacementFields } from './brandFileFields';
 import { objectSchema, textField } from '../actionTypes';
 import { type DocumentHome } from './documentHomes';
 
@@ -33,7 +34,7 @@ export function documentActionSchemas(home: DocumentHome) {
 	return {
 		list: objectSchema(ownerField, [home.idField]),
 		read: objectSchema({ ...ownedDocument, ...versionField }, required),
-		add: objectSchema({ ...ownerField, ...detailFields, markdown, ...fileFields }, [home.idField, 'title']),
+		add: objectSchema({ ...ownerField, ...detailFields, markdown, ...fileFields, ...brandPlacementFields }, [home.idField, 'title']),
 		record: objectSchema({ ...ownerField, documentId: textField(`The documentId ${names.add} or ${names.update} gave`) }, required),
 		update: objectSchema({ ...ownedDocument, ...detailFields, markdown: newMarkdown, ...fileFields }, required),
 		remove: objectSchema(ownedDocument, required)

@@ -81,7 +81,7 @@ describe('a product’s and an organisation’s documents over the connector', (
 	});
 
 	it('refuses by name a value that does not fit, keeping nothing, and an owner the person cannot reach', async () => {
-		expect(await runDocumentAction('add_project_document', { title: 'Spec', filename: 'a.zip', mimeType: 'application/zip', byteCount: 9 })).toContain('Not added: mimeType');
+		expect(await runDocumentAction('add_project_document', { title: 'Spec', filename: 'a.exe', mimeType: 'application/x-msdownload', byteCount: 9 })).toContain('Not added: mimeType');
 		expect(await runDocumentAction('add_project_document', { title: 'Spec', markdown: 'x', status: 'final' })).toContain('Not added: status');
 		expect(await runDocumentAction('add_project_document', { title: 'Spec', markdown: 'x', projectId: specId })).toContain('No project you are on');
 		expect(await runDocumentAction('add_organisation_document', { title: 'Spec', markdown: 'x', organisationId: specId })).toContain('No organisation of yours');
