@@ -12,6 +12,7 @@ import { inboxTriageActions } from './inboxTriageActions';
 import { followUpActions } from './followUpActions';
 import { peopleRegisterActions } from './peopleRegisterActions';
 import { personApproachActions } from './personApproachActions';
+import { salesSkillActions } from './salesSkillActions';
 import { personLinkActions } from './personLinkActions';
 import { personResearchActions } from './personResearchActions';
 import { captureActions } from './captureActions';
@@ -79,6 +80,7 @@ export const clientActions: McpAction[] = [
 	...networkActions,
 	...neverApproachActions,
 	...personApproachActions,
+	...salesSkillActions,
 	...clientProjectActions,
 	...clientRemovalActions,
 	...clientDocumentActions,
