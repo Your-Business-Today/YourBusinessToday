@@ -16,14 +16,16 @@ const noLimitStated = 'Up to 25 MB';
 
 /** The size a slot's picture is made at, in words. */
 export function slotSizeWords(slot: BrandFileSlot): string {
-	if (slot.size === null) return anySize;
-	return `${slot.size.width} × ${slot.size.height} px`;
+	const { size } = slot;
+	if (size === null) return anySize;
+	return `${size.width} × ${size.height} px`;
 }
 
 /** The types a slot's file may be, in words. */
 export function slotTypeWords(slot: BrandFileSlot): string {
-	if (slot.fileTypes.length === 0) return anyDocument;
-	return [...new Set(slot.fileTypes.map((type) => typeWords[type] ?? type))].join(', ');
+	const { fileTypes } = slot;
+	if (fileTypes.length === 0) return anyDocument;
+	return [...new Set(fileTypes.map((type) => typeWords[type] ?? type))].join(', ');
 }
 
 /** The most a slot's file may weigh, in words. */

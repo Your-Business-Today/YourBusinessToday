@@ -8,27 +8,28 @@
 
 	let { files, ownerName, fallbackName = null }: { files: BrandFilesPage; ownerName: string; fallbackName?: string | null } = $props();
 
+	const { slots, ownFiles, fallbackDocuments } = $derived(files);
 	const listClasses = 'flex flex-col divide-y divide-line';
 </script>
 
 <DashboardPanel title="Brand files, platform by platform">
-	<BrandFileTable standings={files.slots} {fallbackName} />
+	<BrandFileTable standings={slots} {fallbackName} />
 </DashboardPanel>
-<DashboardPanel title="{ownerName}’s brand files" count={files.ownFiles.length}>
-	{#if files.ownFiles.length === 0}
+<DashboardPanel title="{ownerName}’s brand files" count={ownFiles.length}>
+	{#if ownFiles.length === 0}
 		<p class="px-5 py-4 text-sm text-ink-muted">None kept yet. Add one with the form, or have your Claude add it through the connector.</p>
 	{:else}
 		<ul class={listClasses}>
-			{#each files.ownFiles as document (document.id)}
+			{#each ownFiles as document (document.id)}
 				<DocumentRow {document} />
 			{/each}
 		</ul>
 	{/if}
 </DashboardPanel>
-{#if fallbackName !== null && files.fallbackDocuments.length > 0}
-	<DashboardPanel title="{fallbackName}’s other brand documents" count={files.fallbackDocuments.length}>
+{#if fallbackName !== null && fallbackDocuments.length > 0}
+	<DashboardPanel title="{fallbackName}’s other brand documents" count={fallbackDocuments.length}>
 		<ul class={listClasses}>
-			{#each files.fallbackDocuments as document (document.id)}
+			{#each fallbackDocuments as document (document.id)}
 				<ReachableDocumentRow {document} />
 			{/each}
 		</ul>

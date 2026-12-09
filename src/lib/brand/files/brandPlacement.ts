@@ -25,8 +25,9 @@ export function validateBrandPlacement(input: Input, file: DocumentFileGiven): B
 }
 
 function refusalOfFile(slot: BrandFileSlot, file: DocumentFileGiven): string | null {
-	const isAnyType = slot.fileTypes.length === 0;
-	if (!isAnyType && !slot.fileTypes.includes(file.mimeType)) return `${slot.label} (${slot.platform}) must be ${slot.fileTypes.join(' or ')}`;
+	const { fileTypes } = slot;
+	const isAnyType = fileTypes.length === 0;
+	if (!isAnyType && !fileTypes.includes(file.mimeType)) return `${slot.label} (${slot.platform}) must be ${fileTypes.join(' or ')}`;
 	if (slot.largestMegabytes === null) return null;
 	const isTooHeavy = file.byteCount > slot.largestMegabytes * megabyte;
 	if (isTooHeavy) return `${slot.label} (${slot.platform}) may be at most ${slot.largestMegabytes} MB`;

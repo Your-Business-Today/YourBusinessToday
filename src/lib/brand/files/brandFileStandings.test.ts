@@ -18,9 +18,9 @@ describe('brandFileStandingsOf', () => {
 		const header = slots.find(({ slot }) => slot.key === 'x-header');
 		const logo = slots.find(({ slot }) => slot.key === 'logo');
 		const favicon = slots.find(({ slot }) => slot.key === 'favicon');
-		expect(header?.own?.id).toBe('new-header');
+		expect(header?.own).toBe(own[1]);
 		expect(logo?.own).toBeNull();
-		expect(logo?.fallback?.id).toBe('company-logo');
+		expect(logo?.fallback).toBe(company[1]);
 		expect(favicon?.own ?? favicon?.fallback ?? null).toBeNull();
 	});
 

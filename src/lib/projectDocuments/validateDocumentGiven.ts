@@ -18,7 +18,7 @@ export function validateDocumentGiven(input: Input): DocumentGiven | string {
 	if (typeof details === 'string') return details;
 	const content = validateDocumentContent(input);
 	if (typeof content === 'string') return content;
-	const isBrandFile = 'file' in content && content.file.brandPlacement !== undefined;
+	const isBrandFile = 'file' in content && isBrandPlaced(content.file);
 	if (isBrandFile) return { details: { ...details, section: brandFilesSection }, content };
 	return { details, content };
 }
@@ -31,6 +31,10 @@ function validateDocumentContent(input: Input): DocumentContent | string {
 	const markdown = checkMarkdown(input.markdown);
 	if ('refusal' in markdown) return markdown.refusal;
 	return { markdown: markdown.value };
+}
+
+function isBrandPlaced(file: DocumentFileGiven): boolean {
+	return file.brandPlacement !== undefined;
 }
 
 function validatePlacedFile(input: Input): { file: DocumentFileGiven } | string {
