@@ -1,15 +1,16 @@
-import { error } from '@sveltejs/kit';
-import { readProductBrand } from '$lib/server/brandKits/readProductBrand';
-import { requireProjectAccess } from '$lib/server/auth/requireProjectAccess';
+import { findBrandSummary } from '$lib/server/brandKits/keepBrandSummary';
+import { productBrand } from '$lib/server/brandKits/brandKitOwner';
+import { productHolder } from '$lib/server/brandKits/brandHolder';
+import { readBrandKitPage } from '$lib/server/brandKits/readBrandKitPage';
 import type { PageServerLoad } from './$types';
 
-const notFound = 404;
-
-/** A product's Brand tab: its own brand over its organisation's. A project under no organisation has no brand to read over. */
-export const load: PageServerLoad = async ({ locals, params }) => {
-	const { project } = await requireProjectAccess(locals, params.projectId);
-	const { organisationId } = project;
-	if (organisationId === null) error(notFound, 'A project under no organisation has no brand of its own');
-	const brand = await readProductBrand(locals, { id: project.id, name: project.name }, organisationId);
-	return { project, brand };
+/** A product's Brand tab: its own brand, read over its organisation's. */
+export const load: PageServerLoad = async ({ locals, parent }) => {
+	const { project, brandOrganisation } = await parent();
+	const product = { id: project.id, name: project.name };
+	const [kit, summary] = await Promise.all([
+		readBrandKitPage(locals.supabase, productHolder(brandOrganisation, product)),
+		findBrandSummary(locals.supabase, productBrand(project.id))
+	]);
+	return { kit, summary };
 };
