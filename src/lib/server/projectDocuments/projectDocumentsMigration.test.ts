@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DocumentLimits, documentFileTypes } from '$lib/projectDocuments/documentLimits';
+import { DocumentLimits, firstDocumentFileTypes } from '$lib/projectDocuments/documentLimits';
 import { projectDocumentBucket } from './projectDocumentFiles';
 
 const migration = readFileSync('migrations/0268_project_documents.sql', 'utf8');
@@ -23,8 +23,8 @@ describe('the project documents migration', () => {
 
 	it('keeps files in a private bucket at the size and types the app checks', () => {
 		expect(statements).toContain(`values ('${projectDocumentBucket}', '${projectDocumentBucket}', false, ${DocumentLimits.largestByteCount},`);
-		expect(statements.replace(/\s+/g, ' ')).toContain(`array[${quotedList(documentFileTypes)}]`);
-		expect(statements).toContain(`mime_type in (${quotedList(documentFileTypes)})`);
+		expect(statements.replace(/\s+/g, ' ')).toContain(`array[${quotedList(firstDocumentFileTypes)}]`);
+		expect(statements).toContain(`mime_type in (${quotedList(firstDocumentFileTypes)})`);
 	});
 
 	it('holds each column to the limit the app checks', () => {

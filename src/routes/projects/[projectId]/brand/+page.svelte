@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BrandFilesPanels from '$lib/components/brand/files/BrandFilesPanels.svelte';
 	import BrandKitPanels from '$lib/components/brand/BrandKitPanels.svelte';
 	import ProjectPageHeader from '$lib/components/projects/ProjectPageHeader.svelte';
 	import { brandPathOf } from '$lib/components/brand/brandKitPageWords';
@@ -7,7 +8,7 @@
 
 	let { data } = $props();
 
-	const { project, brandOrganisation: organisation, kit, summary } = $derived(data);
+	const { project, brandOrganisation: organisation, kit, summary, files } = $derived(data);
 </script>
 
 <svelte:head>
@@ -22,5 +23,6 @@
 </ProjectPageHeader>
 
 <div class={workspaceBodyClasses}>
+	<BrandFilesPanels {files} ownerName={project.name} fallbackName={organisation.name} />
 	<BrandKitPanels {kit} />
 </div>

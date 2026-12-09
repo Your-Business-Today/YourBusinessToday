@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { chatFileRefusal, validateChatFileFacts } from './chatFileChecks';
 import { chatFileLimits, chatFileRefusals, chatFileTypes, fileEmptyRefusal, fileKindRefusal, fileTooLargeRefusal } from './chatFileRules';
-import { documentFileTypes } from '$lib/projectDocuments/documentLimits';
+import { firstDocumentFileTypes } from '$lib/projectDocuments/documentLimits';
 
 const photo = { fileName: 'slab.jpg', contentType: 'image/jpeg', sizeBytes: 2_000_000 };
 
@@ -10,8 +10,8 @@ describe('chatFileRefusal', () => {
 		expect(chatFileRefusal(photo)).toBeNull();
 		expect(chatFileRefusal({ ...photo, contentType: 'image/heic' })).toBeNull();
 		expect(chatFileRefusal({ ...photo, contentType: 'image/gif' })).toBeNull();
-		for (const contentType of documentFileTypes) expect(chatFileRefusal({ ...photo, contentType })).toBeNull();
-		expect(chatFileTypes).toEqual(expect.arrayContaining([...documentFileTypes]));
+		for (const contentType of firstDocumentFileTypes) expect(chatFileRefusal({ ...photo, contentType })).toBeNull();
+		expect(chatFileTypes).toEqual(expect.arrayContaining([...firstDocumentFileTypes]));
 	});
 
 	it('takes a file of the largest size and refuses a byte more, by its name and the limit', () => {
