@@ -63,7 +63,8 @@ async function readSkill(caller: McpCaller, input: Record<string, unknown>): Pro
 	const skill = await skillNamed(caller, input);
 	if (skill === null) return salesSkillRefusals.keyUnknown;
 	const versionId = readOptionalText(input, salesSkillFields.versionId);
-	if (versionId === null) return `${skill.title} (${savedLineOf(skill.history[0])}):\n\n${skill.wording}`;
+	const [latest] = skill.history;
+	if (versionId === null) return `${skill.title} (${savedLineOf(latest)}):\n\n${skill.wording}`;
 	const version = await readSalesSkillVersion(caller.supabase, versionId);
 	if (version === null || version.key !== skill.key) return salesSkillRefusals.versionUnknown;
 	return `${skill.title}, version ${version.id} (${savedLineOf(version)}):\n\n${version.wording}`;
@@ -72,11 +73,13 @@ async function readSkill(caller: McpCaller, input: Record<string, unknown>): Pro
 async function listHistory(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
 	const skill = await skillNamed(caller, input);
 	if (skill === null) return salesSkillRefusals.keyUnknown;
-	if (skill.history.length === 0) return `${skill.title} has only its first wording, not yet saved in the database.`;
-	return skill.history.map(describeVersion).join('\n');
+	const { history, title } = skill;
+	if (history.length === 0) return `${title} has only its first wording, not yet saved in the database.`;
+	return history.map(describeVersion).join('\n');
 }
 
 function describeVersion(version: SalesSkillVersion, index: number): string {
+	const { id, wording } = version;
 	const standing = index === 0 ? ' (in use now)' : '';
-	return `- ${version.id}: ${savedLineOf(version)}, ${version.wording.length} characters${standing}`;
+	return `- ${id}: ${savedLineOf(version)}, ${wording.length} characters${standing}`;
 }
