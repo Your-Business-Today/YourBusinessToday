@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { agentSkillsOnProject } from './agentSkillsOnProject';
+import { agentSkillsOnProject, type AgentSkillHistory } from './agentSkillsOnProject';
 import { aCadenceChange, aLiveProject, aRun } from './testing/agentSkillFixtures';
 
 const now = new Date('2026-12-03T09:00:00Z');
-const noHistory = { cadenceChanges: [], runs: [] };
+const noHistory: AgentSkillHistory = { cadenceChanges: [], runs: [] };
 
-function projectReviewOn(project = aLiveProject(), history = noHistory) {
+function projectReviewOn(project = aLiveProject(), history: AgentSkillHistory = noHistory) {
 	return agentSkillsOnProject(project, history, now).find((skill) => skill.key === 'project_review')!;
 }
 
