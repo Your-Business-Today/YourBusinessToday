@@ -67,7 +67,13 @@
 		"read_newsletter_issue": {"isWrite": false, "inputs": {"issueId": "string"}, "required": ["issueId"]},
 		"read_newsletter_skill": {"isWrite": false, "inputs": {}, "required": []},
 		"send_newsletter_issue": {"isWrite": true, "inputs": {"issueId": "string"}, "required": ["issueId"]},
-		"send_newsletter_test": {"isWrite": true, "inputs": {"issueId": "string", "toEmail": "string"}, "required": ["issueId", "toEmail"]}
+		"send_newsletter_test": {"isWrite": true, "inputs": {"issueId": "string", "toEmail": "string"}, "required": ["issueId", "toEmail"]},
+		"list_agent_skills": {"isWrite": false, "inputs": {"projectId": "string"}, "required": []},
+		"read_agent_skill": {"isWrite": false, "inputs": {"key": "string", "projectId": "string"}, "required": ["key"]},
+		"list_agent_skill_runs": {"isWrite": false, "inputs": {"key": "string", "projectId": "string"}, "required": ["projectId"]},
+		"list_agent_skills_due": {"isWrite": false, "inputs": {}, "required": []},
+		"record_agent_skill_run": {"isWrite": true, "inputs": {"key": "string", "needsAttention": "boolean", "outcome": "string", "projectId": "string", "reportUrl": "string"}, "required": ["projectId", "key", "outcome"]},
+		"set_agent_skill_cadence": {"isWrite": true, "inputs": {"cadence": "string", "key": "string", "projectId": "string"}, "required": ["projectId", "key", "cadence"]}
 	},
 	"namesFromElsewhere": {
 		"mergeable_state": "a field of GitHub's pull request, read when a workflow never starts",
@@ -84,6 +90,8 @@
 		"message_coordinator": "a tool of a Claude project thread",
 		"migration_run_id": "the column that pairs a migration run's two row count readings",
 		"newsletter_sendings": "the table that records each address an issue of YBT Weekly went to",
+		"agent_skill_runs": "the table that keeps each run of an agent skill on a project, the latest being its last run",
+		"agent_skill_cadences": "the table that keeps how often a project expects each agent skill, the latest row in force",
 		"newsletter_sign_ups": "the table that is YBT Weekly's mailing list",
 		"project_deploy_windows": "the table of deploy windows",
 		"read_code_quality_score": "a tool on the project-process server",

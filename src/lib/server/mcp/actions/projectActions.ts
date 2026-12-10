@@ -1,3 +1,4 @@
+import { agentSkillActions } from './agentSkillActions';
 import { blueprintRefreshActions } from './blueprintRefreshActions';
 import { deployActions } from './deployActions';
 import { deployHistoryActions } from './deployHistoryActions';
@@ -28,5 +29,6 @@ export const projectActions: McpAction[] = [
 	...deployHistoryActions,
 	...projectRemovalActions,
 	...projectOrderActions,
-	...projectOwnershipActions
+	...projectOwnershipActions,
+	...agentSkillActions
 ];

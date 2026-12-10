@@ -18,6 +18,7 @@ import { assignedElsewhere } from '$lib/data/assignedElsewhere';
 import { assignedElsewhereLinks } from '$lib/components/projects/assignedElsewhereLinks';
 import { tabsShownWith } from '$lib/data/departmentBoard';
 import { nextActionIdsOf, taskIdsWithMoveOf } from '$lib/data/nextActionIds';
+import { agentSkillFactsFor } from '$lib/server/agentSkills/agentSkillHeaderFacts';
 import type { Actions, PageServerLoad } from './$types';
 
 const seeOther = 303;
@@ -47,6 +48,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 		developmentTabCounts: developmentTabCountsOf(departmentTabs, stagedTaskCount, designRequestCountOf(projectTasks)),
 		...buildBoard,
 		viewerId: user.id,
+		agentSkillFacts: await agentSkillFactsFor(locals, project),
 		assignedElsewhere: assignedElsewhereLinks(project, elsewhere, shownSides)
 	};
 };
