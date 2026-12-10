@@ -4,6 +4,7 @@
 	import TabStrip from '$lib/components/workspace/TabStrip.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { currentProjectPage, projectPageLinks } from './projectPages';
+	import { withAgentSkillsPage } from './agentSkillsPage';
 	import type { Project } from '$lib/server/projects/projectRecord';
 	import type { Snippet } from 'svelte';
 
@@ -15,8 +16,10 @@
 		children
 	}: { project: Project; isInternalProject?: boolean; badges?: Snippet; actions?: Snippet; children?: Snippet } = $props();
 
-	const { url } = $derived(page);
-	const pageLinks = $derived(projectPageLinks(project.id, isInternalProject, project.organisationId !== null));
+	const { url, data: pageData } = $derived(page);
+	const viewer = $derived({ isStaff: pageData.isStaff === true, isAdmin: pageData.isAdmin === true });
+	const productLinks = $derived(projectPageLinks(project.id, isInternalProject, project.organisationId !== null));
+	const pageLinks = $derived(withAgentSkillsPage(productLinks, project.id, viewer, isInternalProject));
 	const hasOtherPages = $derived(pageLinks.length > 1);
 	const pageTabs = $derived(pageLinks.map(({ key, label, href }) => ({ key, label, count: null, href })));
 	const selectedKey = $derived(currentProjectPage(project.id, url));

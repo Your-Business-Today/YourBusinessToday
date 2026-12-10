@@ -6,7 +6,7 @@ import type { FramePickOption } from '$lib/components/frame/framePicks';
 import type { OpenProject } from '$lib/components/frame/frameTrail';
 
 /** The top tabs of a product: building it, the team's own jobs on it, and its part of the organisation's workflow map. */
-export type ProjectPage = 'development' | 'task-management' | 'videos' | 'brand' | 'documents' | 'workflow-map';
+export type ProjectPage = 'development' | 'task-management' | 'videos' | 'brand' | 'documents' | 'workflow-map' | 'agent-skills';
 
 export const projectPages = {
 	development: 'development',
@@ -14,7 +14,8 @@ export const projectPages = {
 	videos: 'videos',
 	brand: 'brand',
 	documents: 'documents',
-	workflowMap: 'workflow-map'
+	workflowMap: 'workflow-map',
+	agentSkills: 'agent-skills'
 } as const;
 
 export type ProjectPageLink = { key: ProjectPage; label: string; href: string };
@@ -47,9 +48,9 @@ export function projectPageLinks(projectId: string, isInternalProject = false, i
 	return [development, taskManagement, videos, documents, workflowMap];
 }
 
-const pagesOfTheirOwn = [projectPages.workflowMap, projectPages.videos, projectPages.brand, projectPages.documents];
+const pagesOfTheirOwn = [projectPages.workflowMap, projectPages.videos, projectPages.brand, projectPages.documents, projectPages.agentSkills];
 
-/** The top tab a page sits under: Workflow map, Videos, Brand and Documents for theirs, Task Management for the team's jobs, Development for the rest. */
+/** The top tab a page sits under: Workflow map, Videos, Brand, Documents and Agent skills for theirs, Task Management for the team's jobs, Development for the rest. */
 export function currentProjectPage(projectId: string, address: URL): ProjectPage {
 	const ownPage = pagesOfTheirOwn.find((page) => isAtOrUnder(address.pathname, projectHref(projectId, page)));
 	if (ownPage !== undefined) return ownPage;

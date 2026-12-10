@@ -56,6 +56,7 @@
 	organisations={data.organisations}
 	latestKitVersion={data.latestKitVersion}
 	isInternalProject={data.isInternalProject}
+	agentSkillFacts={data.agentSkillFacts}
 	onAddTask={openNewTaskModal}
 />
 

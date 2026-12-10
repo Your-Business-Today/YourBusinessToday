@@ -9,7 +9,7 @@
 	import ProjectPageHeader from './ProjectPageHeader.svelte';
 	import { headerPrimaryButtonClasses } from '$lib/components/workspace/workspaceStyles';
 	import { organisationNameLookup } from '$lib/data/organisationNames';
-	import { projectHeaderFacts } from '$lib/data/projectHeaderFacts';
+	import { projectHeaderFacts, type ProjectHeaderFact } from '$lib/data/projectHeaderFacts';
 	import type { Organisation } from '$lib/server/organisations/organisationRecord';
 	import type { Project } from '$lib/server/projects/projectRecord';
 
@@ -18,12 +18,14 @@
 		organisations,
 		latestKitVersion,
 		isInternalProject,
+		agentSkillFacts = [],
 		onAddTask
 	}: {
 		project: Project;
 		organisations: Organisation[];
 		latestKitVersion: string;
 		isInternalProject: boolean;
+		agentSkillFacts?: ProjectHeaderFact[];
 		onAddTask: () => void;
 	} = $props();
 
@@ -32,7 +34,7 @@
 	const { framePicks } = $derived(page.data);
 	const pickedOrganisationId = $derived(framePicks?.pickedOrganisationId ?? null);
 	const organisationName = $derived(organisationNameLookup(organisations)(project.organisationId));
-	const facts = $derived(projectHeaderFacts(project, { organisationName, pickedOrganisationId }));
+	const facts = $derived([...projectHeaderFacts(project, { organisationName, pickedOrganisationId }), ...agentSkillFacts]);
 </script>
 
 <ProjectPageHeader {project} {isInternalProject}>

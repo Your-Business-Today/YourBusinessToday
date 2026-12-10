@@ -1,6 +1,7 @@
 import { inboxCommand } from './ybtInboxCommand';
 import { salesCommands } from './ybtSalesCommands';
 import { newsletterCommand } from './ybtNewsletterCommand';
+import { agentSkillCommands } from './ybtAgentSkillCommands';
 import { showEverythingRequest } from '$lib/data/personRequests';
 import type { YbtCommand } from './ybtCommand';
 
@@ -73,7 +74,8 @@ const namedCommands: YbtCommand[] = [
 	},
 	inboxCommand,
 	...salesCommands,
-	newsletterCommand
+	newsletterCommand,
+	...agentSkillCommands
 ];
 
 /** Each command as the context and the help command list it: the tag, then what it does. */
