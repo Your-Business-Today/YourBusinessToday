@@ -90,6 +90,8 @@
 		"message_coordinator": "a tool of a Claude project thread",
 		"migration_run_id": "the column that pairs a migration run's two row count readings",
 		"newsletter_sendings": "the table that records each address an issue of YBT Weekly went to",
+		"agent_skill_runs": "the table that keeps each run of an agent skill on a project, the latest being its last run",
+		"agent_skill_cadences": "the table that keeps how often a project expects each agent skill, the latest row in force",
 		"newsletter_sign_ups": "the table that is YBT Weekly's mailing list",
 		"project_deploy_windows": "the table of deploy windows",
 		"read_code_quality_score": "a tool on the project-process server",
