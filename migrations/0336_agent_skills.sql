@@ -13,7 +13,7 @@
 --
 -- Rows are never updated or deleted, so the history is the record. skill_key is checked for shape only: the
 -- door checks it against the registry, so a new skill needs no migration. The limits mirror
--- src/lib/data/agentSkills/agentSkillRunRules.ts and agentSkillCadence.ts; agentSkillMigration.test.ts holds
+-- src/lib/data/agentSkills/agentSkillRules.ts and agentSkillCadence.ts; agentSkillMigration.test.ts holds
 -- them to the same values. Staff who can reach the project read and write; nobody else sees a row.
 --
 -- Adds only: two new tables, nothing existing is changed. Safe to re-run.

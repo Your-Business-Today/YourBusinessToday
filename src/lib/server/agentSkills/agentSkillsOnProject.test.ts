@@ -26,15 +26,15 @@ describe('a project’s agent skills', () => {
 	it('takes the latest run as the last run', () => {
 		const history = { cadenceChanges: [], runs: [aRun({ id: 'latest' }), aRun({ id: 'older', runAt: '2026-11-01T09:00:00Z' })] };
 		const skill = projectReviewOn(aLiveProject(), history);
-		expect(skill.lastRun?.id).toBe('latest');
-		expect(skill.standing.kind).toBe('up_to_date');
+		expect(skill.lastRun).toMatchObject({ id: 'latest' });
+		expect(skill.standing).toMatchObject({ kind: 'up_to_date' });
 	});
 
 	it('ignores runs of another project and of a key no longer served', () => {
 		const history = { cadenceChanges: [], runs: [aRun({ projectId: 'elsewhere' }), aRun({ skillKey: 'retired_skill' })] };
 		const skill = projectReviewOn(aLiveProject(), history);
 		expect(skill.lastRun).toBeNull();
-		expect(skill.standing.kind).toBe('never_run');
+		expect(skill.standing).toEqual({ kind: 'never_run' });
 		expect(agentSkillsOnProject(aLiveProject(), history, now).map((each) => each.key)).not.toContain('retired_skill');
 	});
 

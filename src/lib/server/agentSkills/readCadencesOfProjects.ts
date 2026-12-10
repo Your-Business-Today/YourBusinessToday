@@ -5,7 +5,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 const mostChangesRead = 500;
 
 /** Every change of how often the given projects expect their skills, newest first. */
-export async function readAgentSkillCadences(supabase: SupabaseClient, projectIds: string[]): Promise<AgentSkillCadenceChange[]> {
+export async function readCadencesOfProjects(supabase: SupabaseClient, projectIds: string[]): Promise<AgentSkillCadenceChange[]> {
 	if (projectIds.length === 0) return [];
 	const { data, error } = await supabase
 		.from(agentSkillCadenceTable)

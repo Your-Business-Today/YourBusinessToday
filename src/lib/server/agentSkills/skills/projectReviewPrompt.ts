@@ -1,4 +1,4 @@
-import { agentSkillRunLimits } from '$lib/data/agentSkills/agentSkillRunRules';
+import { agentSkillRunLimits } from '$lib/data/agentSkills/agentSkillRules';
 
 const beforeYouStart = `How to run the Project review. Follow every line.
 

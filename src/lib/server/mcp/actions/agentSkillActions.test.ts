@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { agentSkillActions } from './agentSkillActions';
 import { reportLinkRefusal, findAgentSkill } from '$lib/server/agentSkills/agentSkills';
-import { agentSkillRefusals } from '$lib/data/agentSkills/agentSkillRunRules';
+import { agentSkillRefusals } from '$lib/data/agentSkills/agentSkillRules';
 import { harbourId } from '$lib/server/agentSkills/testing/agentSkillFixtures';
 import type { McpCaller } from '../resolveMcpCaller';
 
@@ -12,8 +12,8 @@ vi.mock('../projectAccess', async () => {
 	return { noReachableProject: 'No project you are on has that id.', reachableProject: async (_caller: unknown, given: string) => (given === id ? liveProject() : null) };
 });
 vi.mock('$lib/server/auth/getDisplayNameOf', () => ({ getDisplayNameOf: async () => 'Joe Bloggs' }));
-vi.mock('$lib/server/agentSkills/readAgentSkillCadences', () => ({ readAgentSkillCadences: async () => [] }));
-vi.mock('$lib/server/agentSkills/readAgentSkillRuns', () => ({ readRunsOfProjects: async () => [], readAgentSkillRuns: async () => [] }));
+vi.mock('$lib/server/agentSkills/readCadencesOfProjects', () => ({ readCadencesOfProjects: async () => [] }));
+vi.mock('$lib/server/agentSkills/readAgentSkillRuns', () => ({ readRunsOfProjects: async () => [], readRunsOnProject: async () => [] }));
 
 function insertingSupabase() {
 	return {

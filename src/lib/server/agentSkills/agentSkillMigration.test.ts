@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { agentSkillCadenceOrder } from '$lib/data/agentSkills/agentSkillCadence';
-import { agentSkillKeyPattern, agentSkillRunLimits } from '$lib/data/agentSkills/agentSkillRunRules';
+import { agentSkillKeyPattern, agentSkillRunLimits } from '$lib/data/agentSkills/agentSkillRules';
 
 const migration = readFileSync('migrations/0336_agent_skills.sql', 'utf8');
 

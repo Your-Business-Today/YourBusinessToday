@@ -1,5 +1,5 @@
 import { agentSkillKeyRefusal, findAgentSkill } from '$lib/server/agentSkills/agentSkills';
-import { readAgentSkillRuns } from '$lib/server/agentSkills/readAgentSkillRuns';
+import { readRunsOnProject } from '$lib/server/agentSkills/readAgentSkillRuns';
 import { readAgentSkillsOnProject } from '$lib/server/agentSkills/readAgentSkillsOnProjects';
 import { objectSchema, readOptionalText, readText } from '../actionTypes';
 import { noReachableProject, reachableProject } from '../projectAccess';
@@ -64,6 +64,6 @@ async function listRuns(caller: McpCaller, projectId: string, key: string | null
 	const project = await reachableProject(caller, projectId);
 	if (project === null) return noReachableProject;
 	if (key !== null && findAgentSkill(key) === null) return agentSkillKeyRefusal;
-	const runs = await readAgentSkillRuns(caller.supabase, project.id, key ?? undefined);
+	const runs = await readRunsOnProject(caller.supabase, project.id, key ?? undefined);
 	return describeRuns(runs);
 }

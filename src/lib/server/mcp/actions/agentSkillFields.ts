@@ -1,5 +1,5 @@
 import { agentSkillCadenceOrder } from '$lib/data/agentSkills/agentSkillCadence';
-import { agentSkillRunLimits } from '$lib/data/agentSkills/agentSkillRunRules';
+import { agentSkillRunLimits } from '$lib/data/agentSkills/agentSkillRules';
 import { everyAgentSkillKey } from '$lib/server/agentSkills/agentSkills';
 import { textField } from '../actionTypes';
 

@@ -33,6 +33,7 @@ function projectLines({ project, skills }: ProjectSkills): string[] {
 }
 
 function lastRunPhrase(skill: AgentSkillOnProject): string {
-	if (skill.lastRun === null) return '';
-	return `, last run ${formatBritishDate(skill.lastRun.runAt)}`;
+	const { lastRun } = skill;
+	if (lastRun === null) return '';
+	return `, last run ${formatBritishDate(lastRun.runAt)}`;
 }

@@ -10,7 +10,7 @@ import type { Project } from '$lib/server/projects/projectRecord';
 const noFacts: ProjectHeaderFact[] = [];
 
 /** One quiet header fact for each skill overdue or never run on the project, for the team alone; none before 0336 has run. */
-export async function readAgentSkillHeaderFacts(locals: App.Locals, project: Project): Promise<ProjectHeaderFact[]> {
+export async function agentSkillFactsFor(locals: App.Locals, project: Project): Promise<ProjectHeaderFact[]> {
 	const flags = await getProfileFlags(locals.supabase);
 	const isTeam = flags.isStaff || flags.isAdmin;
 	if (!isTeam) return noFacts;

@@ -6,7 +6,7 @@ export const mostRunsShown = 20;
 const mostRunsReadForLatest = 500;
 
 /** A project's runs, newest first: of every skill, or of one. */
-export async function readAgentSkillRuns(supabase: SupabaseClient, projectId: string, skillKey?: string): Promise<AgentSkillRun[]> {
+export async function readRunsOnProject(supabase: SupabaseClient, projectId: string, skillKey?: string): Promise<AgentSkillRun[]> {
 	let query = supabase.from(agentSkillRunTable).select(agentSkillRunColumns).eq('project_id', projectId);
 	if (skillKey !== undefined) query = query.eq('skill_key', skillKey);
 	const { data, error } = await query.order('run_at', { ascending: false }).limit(mostRunsShown);

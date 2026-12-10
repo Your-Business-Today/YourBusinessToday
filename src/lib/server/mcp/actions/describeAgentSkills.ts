@@ -10,7 +10,8 @@ const noRunsYet = 'No agent skill has been run on this project yet.';
 /** Every skill YBT serves, with how often it starts and the command that runs it. */
 export function describeEverySkill(): string {
 	const lines = agentSkills.map(
-		(skill) => `- ${skill.key}: ${skill.title}. ${skill.purpose} Starts ${agentSkillCadenceLabels[skill.startingCadence].toLowerCase()} where it fits. Command ${commandPrefix}${skill.command.name}.`
+		({ key, title, purpose, startingCadence, command }) =>
+			`- ${key}: ${title}. ${purpose} Starts ${agentSkillCadenceLabels[startingCadence].toLowerCase()} where it fits. Command ${commandPrefix}${command.name}.`
 	);
 	return ['Agent skills:', ...lines].join('\n');
 }

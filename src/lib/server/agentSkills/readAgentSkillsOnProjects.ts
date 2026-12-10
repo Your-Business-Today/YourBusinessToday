@@ -1,4 +1,4 @@
-import { readAgentSkillCadences } from './readAgentSkillCadences';
+import { readCadencesOfProjects } from './readCadencesOfProjects';
 import { readRunsOfProjects } from './readAgentSkillRuns';
 import { agentSkillsOnProject } from './agentSkillsOnProject';
 import { isWaitingToRun } from '$lib/data/agentSkills/agentSkillStanding';
@@ -11,7 +11,7 @@ export type ProjectSkills = { project: Project; skills: AgentSkillOnProject[] };
 /** Every given project with each registered skill as it stands there now. */
 export async function readAgentSkillsOnProjects(supabase: SupabaseClient, projects: Project[], now = new Date()): Promise<ProjectSkills[]> {
 	const projectIds = projects.map((project) => project.id);
-	const [cadenceChanges, runs] = await Promise.all([readAgentSkillCadences(supabase, projectIds), readRunsOfProjects(supabase, projectIds)]);
+	const [cadenceChanges, runs] = await Promise.all([readCadencesOfProjects(supabase, projectIds), readRunsOfProjects(supabase, projectIds)]);
 	return projects.map((project) => ({ project, skills: agentSkillsOnProject(project, { cadenceChanges, runs }, now) }));
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { agentSkillRefusals, agentSkillRunLimits, validateAgentSkillCadence, validateAgentSkillRun } from './agentSkillRunRules';
+import { agentSkillRefusals, agentSkillRunLimits, validateAgentSkillCadence, validateAgentSkillRun } from './agentSkillRules';
 
 const report = 'https://claude.ai/artifact/report';
 const goodRun = { outcome: 'Steady: two quotes wait on Jeremy.', reportUrl: report, needsAttention: true };

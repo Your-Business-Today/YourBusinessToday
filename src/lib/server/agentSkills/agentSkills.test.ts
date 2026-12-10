@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { agentSkillKeyPattern } from '$lib/data/agentSkills/agentSkillRunRules';
+import { agentSkillKeyPattern } from '$lib/data/agentSkills/agentSkillRules';
 import { agentSkillActions } from '$lib/server/mcp/actions/agentSkillActions';
 import { agentSkills, everyAgentSkillKey } from './agentSkills';
 
@@ -13,12 +13,14 @@ describe('the agent skills YBT serves', () => {
 	});
 
 	it.each(agentSkills)('gives $title a ybt- command and a prompt that records its run', (skill) => {
-		expect(skill.command.name).toMatch(/^ybt-/);
+		const { command } = skill;
+		expect(command.name).toMatch(/^ybt-/);
 		expect(skill.prompt).toContain('record_agent_skill_run');
 	});
 
 	it.each(agentSkills)('names in $title only agent skill actions the connector offers', (skill) => {
-		const named = [...`${skill.prompt} ${skill.command.text}`.matchAll(actionNamed)].map(([name]) => name);
+		const { prompt, command } = skill;
+		const named = [...`${prompt} ${command.text}`.matchAll(actionNamed)].map(([name]) => name);
 		named.forEach((name) => expect(offeredNames.has(name)).toBe(true));
 	});
 
