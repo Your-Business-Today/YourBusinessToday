@@ -3,7 +3,7 @@ import { longestSendingBackReason } from './approvalDecisions';
 
 /** Why an approval or a sending back was refused, each naming what it takes. */
 export const approvalRefusals = {
-	reasonMissing: 'reason is needed when a record is sent back: say what must change.',
+	reasonMissing: 'reason is needed when a record is sent back or held: say what must change.',
 	reasonTooLong: `reason is at most ${longestSendingBackReason} characters.`,
 	notADraftInvoice: 'Only a draft invoice waits for approval; this one is already issued, paid or void.',
 	needsNoApproval: 'The organisation needs nobody to approve this kind of record, so there is nothing to decide. set_record_approver changes that.'

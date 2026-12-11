@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { approvalRefusals } from '$lib/data/books/approvals/approvalRefusals';
-import type { ApprovableRecordKind } from '$lib/data/books/approvals/approvalDecisions';
+import type { ApprovableRecordKind, ApprovalDecision } from '$lib/data/books/approvals/approvalDecisions';
 import { InvoiceStatuses } from '$lib/data/books/invoiceStatuses';
 import { validateRecordId } from '$lib/data/isUuid';
 import { BooksRefusal, refuseWhen } from '$lib/server/books/booksRefusal';
@@ -12,8 +12,8 @@ import { invoiceFingerprintOf, scheduleFingerprintOf } from './approvalStandings
 import { passApproverGate, type DecisionAsked } from './approverGate';
 
 async function keep(supabase: SupabaseClient, asked: DecisionAsked, kind: ApprovableRecordKind, record: { id: string; fingerprint: string }) {
-	const decider = await passApproverGate(supabase, asked);
-	const kept = { organisationId: asked.organisationId, kind, recordIds: [record.id], decision: asked.decision, reason: asked.reason.trim() };
+	const decider = await passApproverGate(supabase, asked, 'invoice');
+	const kept = { organisationId: asked.organisationId, kind, recordIds: [record.id], decision: asked.decision as ApprovalDecision, reason: asked.reason.trim() };
 	await keepDecision(supabase, { ...kept, role: decider.role, fingerprint: record.fingerprint, decidedBy: asked.accountId, decidedByName: decider.name });
 }
 
