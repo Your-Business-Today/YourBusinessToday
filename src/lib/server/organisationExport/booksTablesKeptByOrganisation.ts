@@ -39,5 +39,7 @@ export const booksTablesKeptByOrganisation = [
 	'books_bills',
 	'books_bill_decisions',
 	'books_pay_runs',
-	'books_pay_run_bills'
+	'books_pay_run_bills',
+	'books_supplier_statements',
+	'books_supplier_statement_lines'
 ];

@@ -10,6 +10,7 @@ import { booksOrganisationField } from './booksFields';
 import { supplierEmailField, supplierGroupField, supplierIdField } from '$lib/server/books/suppliers/supplierActionFields';
 import { supplierLimits } from '$lib/data/books/suppliers/supplierRules';
 import { booksBillActions } from './booksBillActions';
+import { booksStatementActions } from './booksStatementActions';
 import type { McpCaller } from '../resolveMcpCaller';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
 
@@ -85,5 +86,6 @@ export const booksSupplierActions: McpAction[] = [
 		]),
 		run: async (caller, input, organisation) => answerOrRefusal(booksRefusalOpenings.changing, () => runChange(caller, input, organisation))
 	}),
-	...booksBillActions
+	...booksBillActions,
+	...booksStatementActions
 ];
