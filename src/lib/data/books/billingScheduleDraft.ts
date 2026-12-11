@@ -1,11 +1,7 @@
-import { invoiceLineTotal } from './customerBalance';
-import { sumMoney } from './money';
+import { blankLineDraft, fieldsOfLines, linesTotal, type BillingLineDraft } from './billingLineDraft';
 import { monthOfDay, shiftMonth } from './monthKey';
 import { BillingCovers, BillingFrequencies, type BillingCover, type BillingFrequency } from './billingSchedule';
 import type { ScheduleToSummarise } from './billingScheduleSummary';
-
-/** One line of a schedule as the form holds it while a person types: every figure as it was typed. */
-export type BillingLineDraft = { description: string; quantity: string; unitPrice: string; incomeAccountId: string; costCentreId: string };
 
 /** A schedule as the form holds it: its settings and lines as typed, an empty box meaning none. */
 export type BillingScheduleDraft = {
@@ -25,11 +21,6 @@ const leftEmpty = '';
 const firstOfTheMonth = '01';
 
 const nextMonth = 1;
-
-/** A new line, posting to the income account the books offer first. */
-export function blankLineDraft(incomeAccountId: string): BillingLineDraft {
-	return { description: leftEmpty, quantity: '1', unitPrice: leftEmpty, incomeAccountId, costCentreId: leftEmpty };
-}
 
 /** A new schedule: monthly in advance from the first of next month, with one line, and sending left for the person to tick. */
 export function blankScheduleDraft(today: string, incomeAccountId: string): BillingScheduleDraft {
@@ -70,11 +61,7 @@ export function draftOfSchedule(schedule: ScheduleToSummarise): BillingScheduleD
 
 /** What the lines come to as typed, or null while a figure is not yet a number. */
 export function draftTotal(draft: BillingScheduleDraft): number | null {
-	const amounts = draft.lines.map((line) => invoiceLineTotal(Number(line.quantity), Number(line.unitPrice)));
-	const isEveryFigureTyped = draft.lines.every((line) => line.quantity !== leftEmpty && line.unitPrice !== leftEmpty);
-	const isEveryAmountANumber = amounts.every((amount) => Number.isFinite(amount));
-	if (!isEveryFigureTyped || !isEveryAmountANumber) return null;
-	return sumMoney(amounts);
+	return linesTotal(draft.lines);
 }
 
 /**
@@ -87,6 +74,6 @@ export function fieldsOfDraft(draft: BillingScheduleDraft): Record<string, unkno
 		...settings,
 		paymentTermsDays: paymentTermsDays === leftEmpty ? null : Number(paymentTermsDays),
 		endsOn: endsOn === leftEmpty ? null : endsOn,
-		lines: lines.map((line) => ({ ...line, costCentreId: line.costCentreId === leftEmpty ? null : line.costCentreId }))
+		lines: fieldsOfLines(lines)
 	};
 }
