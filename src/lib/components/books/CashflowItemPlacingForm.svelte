@@ -22,6 +22,7 @@
 		{/each}
 	</select>
 	<input type="number" name="dayOfMonth" min={dayOfMonthLimits.first} max={dayOfMonthLimits.last} value={shown.dayOfMonth} class="w-16" aria-label="Day of the month" />
+	<label class="flex items-center gap-1 text-sm"><input type="checkbox" name="isProposed" checked={shown.isProposed} /> Proposed</label>
 	<Button type="submit" isSaving={placingItem.isSaving} isSaved={placingItem.isSaved} savingLabel="Placing…">Place</Button>
 	<FormErrorNote message={placingItem.errorMessage} />
 </form>

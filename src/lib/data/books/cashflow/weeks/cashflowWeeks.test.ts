@@ -20,24 +20,26 @@ describe('the thirteen weeks', () => {
 	it('land each item on its day of the month, in its group, or in receipts or overheads until placed', () => {
 		const weeks = forecastWeeksFrom('2026-12-11');
 		const span = { firstDay: weeks[0], lastDay: lastDayOfWeeks(weeks) };
-		const placings = new Map([['rent', { group: 'staff' as const, dayOfMonth: 15 }]]);
+		const placings = new Map([['rent', { group: 'staff' as const, dayOfMonth: 15, isProposed: false }]]);
 		const entries = weekEntriesOfItems({ items: [item('rent', 'out', 900), item('fees', 'in', 400)], placings, costCentres: new Map() }, span);
 		expect(entries.filter((entry) => entry.source === 'rent').map((entry) => entry.day)).toEqual(['2026-12-15', '2027-01-15', '2027-02-15']);
 		expect(entries.find((entry) => entry.source === 'fees')).toMatchObject({ day: '2027-01-01', group: 'receipts' });
-		const grid = buildCashflowWeeks(100, weeks, entries);
+		const grid = buildCashflowWeeks({ openingBalance: 100, isCountingProposed: true }, weeks, entries);
 		const [, secondWeek] = grid.weeks;
 		expect(secondWeek).toMatchObject({ weekOf: '2026-12-14', moneyOut: 900, closingBalance: -800, groups: { staff: 900 } });
 		expect(firstWeekOverdrawn(grid)).toBe('2026-12-14');
 	});
 
 	it('shows no balance when it is one cost centre alone', () => {
-		expect(buildCashflowWeeks(null, ['2026-12-07'], []).weeks[0].closingBalance).toBeNull();
+		const [onlyWeek] = buildCashflowWeeks({ openingBalance: null, isCountingProposed: true }, ['2026-12-07'], []).weeks;
+		expect(onlyWeek.closingBalance).toBeNull();
 	});
 });
 
 describe('placing an item', () => {
 	it('takes a group and a day every month has, refusing others', () => {
-		expect(readItemPlacing({ group: 'labour', dayOfMonth: 28 })).toEqual({ group: 'labour', dayOfMonth: 28 });
+		expect(readItemPlacing({ group: 'labour', dayOfMonth: 28 })).toEqual({ group: 'labour', dayOfMonth: 28, isProposed: false });
+		expect(readItemPlacing({ group: 'labour', isProposed: 'yes' })).toContain('isProposed');
 		expect(readItemPlacing({ group: 'wages', dayOfMonth: 1 })).toContain('group is one of');
 		expect(readItemPlacing({ group: 'labour', dayOfMonth: 31 })).toContain('dayOfMonth');
 	});
