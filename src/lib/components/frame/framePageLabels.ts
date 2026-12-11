@@ -12,6 +12,7 @@ export const framePageLabels = {
 	payRuns: 'Pay runs',
 	agedDebts: 'Aged debts',
 	chases: 'Chases',
+	margins: 'Margins',
 	domain: 'Domain',
 	workflowMap: 'Workflow map'
 } as const;

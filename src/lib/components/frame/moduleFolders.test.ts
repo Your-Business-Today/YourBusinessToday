@@ -23,6 +23,7 @@ describe('moduleFrameLinks', () => {
 			{ href: '/organisations/harbour/books/aged-debts', label: 'Aged debts', icon: 'handshake' },
 			{ href: '/organisations/harbour/books/chases', label: 'Chases', icon: 'phone' },
 			{ href: '/organisations/harbour/books/costs', label: 'Costs', icon: 'receipt' },
+			{ href: '/organisations/harbour/books/margins', label: 'Margins', icon: 'chartColumn' },
 			{ href: '/organisations/harbour/books/suppliers', label: 'Suppliers', icon: 'users' },
 			{ href: '/organisations/harbour/books/payables', label: 'Payables', icon: 'creditCard' },
 			{ href: '/organisations/harbour/books/pay-runs', label: 'Pay runs', icon: 'listChecks' },

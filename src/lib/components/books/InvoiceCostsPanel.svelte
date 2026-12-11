@@ -3,10 +3,13 @@
 	import { formatBritishDate } from '$lib/data/britishDate';
 	import { formatPoundsAndPence } from '$lib/data/books/money';
 	import type { InvoiceCosts } from '$lib/data/books/costMapping/invoiceCosts';
+	import { marginWords } from '$lib/data/books/margins/describeMargins';
+	import { marginOf } from '$lib/data/books/margins/margins';
 
-	let { carried, costHrefOf }: { carried: InvoiceCosts; costHrefOf: (expenseId: string) => string } = $props();
+	let { carried, revenue, costHrefOf }: { carried: InvoiceCosts; revenue: number; costHrefOf: (expenseId: string) => string } = $props();
 
 	const { costs, total } = $derived(carried);
+	const margin = $derived(marginWords(marginOf(revenue, total)));
 </script>
 
 <DashboardPanel title="Costs it carries" count={costs.length}>
@@ -17,5 +20,6 @@
 			<p class="text-ink-subtle">No cost is mapped to this invoice yet.</p>
 		{/each}
 		{#if costs.length > 0}<p class="font-medium">{formatPoundsAndPence(total)} in all</p>{/if}
+		<p class="text-ink-subtle">This invoice {margin}.</p>
 	</div>
 </DashboardPanel>

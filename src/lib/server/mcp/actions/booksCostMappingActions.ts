@@ -12,6 +12,7 @@ import { objectSchema, type McpAction } from '../actionTypes';
 import { answerOrRefusal, booksRefusalOpenings } from './booksAnswer';
 import { booksOrganisationField } from './booksFields';
 import { invoiceIdField } from './booksInvoiceFields';
+import { booksMarginActions } from './booksMarginActions';
 
 const organisationId = booksOrganisationField;
 const { expenseId, allocations } = costMappingFields;
@@ -68,5 +69,6 @@ export const booksCostMappingActions: McpAction[] = [
 				if (document === null) throw new BooksRefusal(`No invoice ${input.invoiceId} is in this organisation's books; list_invoices lists them.`);
 				return describeInvoiceCosts(document.printedNumber, await readInvoiceCosts(caller.supabase, organisation.id, document.invoiceId));
 			})
-	})
+	}),
+	...booksMarginActions
 ];
