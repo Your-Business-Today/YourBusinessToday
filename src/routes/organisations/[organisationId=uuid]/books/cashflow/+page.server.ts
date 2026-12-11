@@ -6,7 +6,9 @@ import { readCostProjections } from '$lib/server/books/costProjectionReading';
 import { costProjectionRowsOf } from '$lib/data/books/page/costProjectionRows';
 import { describeMonth } from '$lib/data/books/monthKey';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
-import type { PageServerLoad } from './$types';
+import { pressing } from '$lib/server/books/presses/booksPress';
+import { moneyOutPresses } from '$lib/server/books/presses/moneyOutPresses';
+import type { Actions, PageServerLoad } from './$types';
 
 /** The layout has already let the person into the organisation's books, so the service client may read its forecast. */
 export const load: PageServerLoad = async ({ parent }) => {
@@ -27,3 +29,8 @@ export const load: PageServerLoad = async ({ parent }) => {
 		loanBudgets: loanBudgetPanelsOf(loanBudgets)
 	};
 };
+
+export const actions = {
+	addCashflowItem: pressing(moneyOutPresses.addCashflowItem),
+	changeCashflowItem: pressing(moneyOutPresses.changeCashflowItem)
+} satisfies Actions;
