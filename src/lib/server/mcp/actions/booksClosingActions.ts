@@ -7,6 +7,7 @@ import { objectSchema, textField } from '../actionTypes';
 import { answerOrRefusal, booksRefusalOpenings } from './booksAnswer';
 import { booksOrganisationField } from './booksFields';
 import type { McpAction } from '../actionTypes';
+import { booksFinalisingActions } from './booksFinalisingActions';
 
 const todayOnUkClock = (): string => ukClockAt(new Date()).date;
 
@@ -49,5 +50,6 @@ export const booksClosingActions: McpAction[] = [
 				const closedTo = describeMonth(latest.closed_to_month.slice(0, 7));
 				return `${organisation.name}'s books are closed to the end of ${closedTo}, by ${latest.closed_by_name} at ${latest.closed_at}.`;
 			})
-	})
+	}),
+	...booksFinalisingActions
 ];
