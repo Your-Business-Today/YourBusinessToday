@@ -1,5 +1,5 @@
 import { dayInWords } from '$lib/data/serviceEnding/dayInWords';
-import { noDeadlinesMessage, readAtWords, standingOf } from '$lib/components/deadlines/companyDeadlinesWords';
+import { noDeadlinesMessage, readAtWords, registrationsSentence, standingOf } from '$lib/components/deadlines/companyDeadlinesWords';
 import type { CompanyDeadline } from '$lib/data/companyDeadlines/companyDeadline';
 import type { CompanyDeadlinesView } from '$lib/data/companyDeadlines/companyDeadlinesView';
 
@@ -9,9 +9,9 @@ const calendarOnly = 'Your Business Today shows these dates; it files and pays n
 export function describeCompanyDeadlines(organisationName: string, view: CompanyDeadlinesView): string {
 	const heading = `${organisationName}'s filing and payment deadlines, soonest first. ${readAtWords(view.readAt)}`;
 	const notice = view.notice === '' ? [] : [`Not read: ${view.notice}`];
-	const { deadlines } = view;
+	const { deadlines, registrations } = view;
 	const lines = deadlines.length === 0 ? [noDeadlinesMessage] : deadlines.map(deadlineLine);
-	return [heading, ...notice, ...lines, calendarOnly].join('\n');
+	return [heading, registrationsSentence(registrations), ...notice, ...lines, calendarOnly].join('\n');
 }
 
 function deadlineLine(deadline: CompanyDeadline): string {

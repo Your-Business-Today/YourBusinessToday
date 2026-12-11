@@ -17,6 +17,21 @@ export const statutoryDateSources = {
 		rule: 'The deadline for your tax return is 12 months after the end of the accounting period it covers.',
 		checkedOn: '2026-12-10'
 	},
+	vatReturn: {
+		url: 'https://www.gov.uk/submit-vat-return',
+		rule: 'The deadline for submitting your return online is usually one calendar month and 7 days after the end of an accounting period. This is also the deadline for paying HMRC.',
+		checkedOn: '2026-12-11'
+	},
+	payePayment: {
+		url: 'https://www.gov.uk/pay-paye-tax',
+		rule: 'Pay by the 22nd of the next tax month if you pay monthly, or the 22nd after the end of the quarter if you pay quarterly.',
+		checkedOn: '2026-12-11'
+	},
+	cisReturn: {
+		url: 'https://www.gov.uk/what-you-must-do-as-a-cis-contractor/file-your-monthly-returns',
+		rule: 'The monthly return must reach HMRC by the 19th of every month following the last tax month.',
+		checkedOn: '2026-12-11'
+	},
 	annualAccounts: {
 		url: 'https://find-and-update.company-information.service.gov.uk/',
 		rule: 'Read from the company’s record at Companies House: the date its next accounts are due.',

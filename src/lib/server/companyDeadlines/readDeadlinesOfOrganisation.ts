@@ -1,20 +1,21 @@
-import { companyDeadlines } from '$lib/data/companyDeadlines/companyDeadlines';
-import { findKeptCompanyDates, isReadingOf } from './keptCompanyDates';
-import { refreshCompanyDates, registeredNumberOf, type DatedOrganisation } from './refreshCompanyDates';
+import { taxRegistrationDeadlines } from '$lib/data/companyDeadlines/taxRegistrationDeadlines';
+import { findTaxRegistrations } from './keptTaxRegistrations';
+import { readRegisterDeadlines } from './readRegisterDeadlines';
+import type { CompanyDeadline } from '$lib/data/companyDeadlines/companyDeadline';
 import type { CompanyDeadlinesView } from '$lib/data/companyDeadlines/companyDeadlinesView';
-import type { CompanyDatesReading } from '$lib/data/companyDeadlines/companyStatutoryDates';
+import type { DatedOrganisation } from './refreshCompanyDates';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-/** The kept dates' deadlines, read from Companies House first when nothing is kept for the company number the organisation now has. */
+/** Every deadline of the organisation, soonest first: its Companies House dates and those that follow from its tax registrations. */
 export async function readDeadlinesOfOrganisation(supabase: SupabaseClient, organisation: DatedOrganisation, today: string): Promise<CompanyDeadlinesView> {
-	const kept = await findKeptCompanyDates(supabase, organisation.id);
-	const isKeptForThisCompany = kept !== null && isReadingOf(kept, registeredNumberOf(organisation));
-	if (isKeptForThisCompany) return viewOf(kept, today, kept.readRefusal);
-	const refreshed = await refreshCompanyDates(supabase, organisation);
-	if (typeof refreshed !== 'string') return viewOf(refreshed, today, '');
-	return { deadlines: [], readAt: null, notice: refreshed };
+	const [register, registrations] = await Promise.all([
+		readRegisterDeadlines(supabase, organisation, today),
+		findTaxRegistrations(supabase, organisation.id)
+	]);
+	const deadlines = [...register.deadlines, ...taxRegistrationDeadlines(registrations, today)].sort(bySoonest);
+	return { ...register, deadlines, registrations };
 }
 
-export function viewOf(reading: CompanyDatesReading, today: string, notice: string): CompanyDeadlinesView {
-	return { deadlines: companyDeadlines(reading.dates, today), readAt: reading.readAt, notice };
+function bySoonest(earlier: CompanyDeadline, later: CompanyDeadline): number {
+	return earlier.dueOn.localeCompare(later.dueOn);
 }

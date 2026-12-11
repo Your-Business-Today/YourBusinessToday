@@ -1,5 +1,6 @@
 <script lang="ts">
 	import CompanyDeadlinesPanel from '$lib/components/deadlines/CompanyDeadlinesPanel.svelte';
+	import TaxRegistrationsForm from '$lib/components/deadlines/TaxRegistrationsForm.svelte';
 	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { deadlinesIntroduction, deadlinesTitle } from '$lib/components/deadlines/companyDeadlinesWords';
@@ -9,6 +10,7 @@
 	let { data, form } = $props();
 
 	const { deadlinesOrganisation: organisation, view } = $derived(data);
+	const registrationsRefusal = $derived(form?.registrationsRefusal ?? '');
 </script>
 
 <svelte:head>
@@ -22,4 +24,5 @@
 <div class={workspaceBodyClasses}>
 	<FlashMessage message={form?.message} />
 	<CompanyDeadlinesPanel {view} />
+	<TaxRegistrationsForm registrations={view.registrations} refusal={registrationsRefusal} />
 </div>
