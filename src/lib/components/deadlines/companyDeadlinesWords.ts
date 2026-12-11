@@ -10,6 +10,9 @@ export const readAgainLabel = 'Read again from Companies House';
 export const readingLabel = 'Reading…';
 export const readAgainDone = 'Read again from Companies House.';
 export const noDeadlinesMessage = 'No deadlines yet: Companies House holds no dates for this company, and it is registered for no VAT, PAYE or CIS.';
+export const dueSoonPanelTitle = 'Due in the next 14 days';
+export const markDoneLabel = 'Mark done';
+export const markedDone = 'Marked done: it will not be warned of again.';
 export const registrationsSaved = 'Saved what the company is registered for.';
 
 export function deadlinesIntroduction(organisationName: string): string {
@@ -22,12 +25,14 @@ export function readAtWords(readAt: string | null): string {
 }
 
 const standingWords = {
+	done: 'Done',
 	overdue: 'Overdue',
 	[deadlineOrigins.companiesHouse]: 'Companies House',
 	[deadlineOrigins.workedOut]: 'Worked from year end'
 };
 
 export function standingOf(deadline: CompanyDeadline): string {
+	if (deadline.isDone) return standingWords.done;
 	if (deadline.isOverdue) return standingWords.overdue;
 	return standingWords[deadline.origin];
 }

@@ -5,12 +5,12 @@
 	import { deadlinesPanelTitle, readAgainLabel, readAtWords, readingLabel } from './companyDeadlinesWords';
 	import type { CompanyDeadlinesView } from '$lib/data/companyDeadlines/companyDeadlinesView';
 
-	let { view }: { view: CompanyDeadlinesView } = $props();
+	let { view, refusal = '' }: { view: CompanyDeadlinesView; refusal?: string } = $props();
 
 	const { deadlines, readAt, notice } = $derived(view);
 </script>
 
-<DashboardPanel title={deadlinesPanelTitle} count={deadlines.length} errorMessage={notice}>
+<DashboardPanel title={deadlinesPanelTitle} count={deadlines.length} errorMessage={refusal === '' ? notice : refusal}>
 	{#snippet actions()}
 		<form method="POST" action="?/readAgain">
 			<Button type="submit" savingLabel={readingLabel}>{readAgainLabel}</Button>

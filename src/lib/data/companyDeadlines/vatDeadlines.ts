@@ -40,6 +40,7 @@ function deadlineOfPeriod(periodEndMonth: MonthCount): CompanyDeadline {
 		dueOn: dayOfMonth(periodEndMonth + monthsAfterPeriodEnd + 1, dueDayOfMonth),
 		detail: `For the VAT period ending ${dayInWords(periodEndsOn)}. The payment must reach HMRC by the same day, even on a weekend or bank holiday.`,
 		isOverdue: false,
+		isDone: false,
 		origin: deadlineOrigins.workedOut,
 		...citing(statutoryDateSources.vatReturn)
 	};
