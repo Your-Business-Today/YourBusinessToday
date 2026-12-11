@@ -35,6 +35,6 @@
 		{/key}
 	</DashboardPanel>
 	<DashboardPanel title="Pay runs">
-		<PayRunsTable {runs} />
+		<PayRunsTable {runs} organisationId={booksOrganisation.id} />
 	</DashboardPanel>
 </div>

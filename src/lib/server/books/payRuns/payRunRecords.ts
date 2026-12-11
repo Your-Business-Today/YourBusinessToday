@@ -1,23 +1,32 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { sumMoney } from '$lib/data/books/money';
 import type { PayRun, PayRunEntry } from '$lib/data/books/payRuns/payRun';
-import { liveRunStatuses, type PayRunStatus } from '$lib/data/books/payRuns/payRunRules';
+import { drawnUpRun, liveRunStatuses, type PayRunStatus } from '$lib/data/books/payRuns/payRunRules';
 import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const payRunsTable = 'books_pay_runs';
 export const payRunBillsTable = 'books_pay_run_bills';
 
-type PayRunRow = { id: string; pay_on: string; status: PayRunStatus; drawn_up_by_name: string; drawn_up_at: string };
+type PayRunRow = {
+	id: string;
+	pay_on: string;
+	status: PayRunStatus;
+	drawn_up_by_name: string;
+	drawn_up_at: string;
+	approved_by_name: string;
+	approved_at: string | null;
+};
 type PayRunBillRow = { pay_run_id: string; expense_id: string; payee: string; amount: number | string };
 
-const runColumns = 'id, pay_on, status, drawn_up_by_name, drawn_up_at';
+const runColumns = 'id, pay_on, status, drawn_up_by_name, drawn_up_at, approved_by_name, approved_at';
 
 const entryOf = (row: PayRunBillRow): PayRunEntry => ({ expenseId: row.expense_id, payee: row.payee, amount: Number(row.amount) });
 
 function runOf(row: PayRunRow, billRows: PayRunBillRow[]): PayRun {
 	const bills = billRows.filter((bill) => bill.pay_run_id === row.id).map(entryOf);
 	const total = sumMoney(bills.map((bill) => bill.amount));
-	return { id: row.id, payOn: row.pay_on, status: row.status, drawnUpByName: row.drawn_up_by_name, drawnUpAt: row.drawn_up_at, bills, billCount: bills.length, total };
+	const kept = { id: row.id, payOn: row.pay_on, status: row.status, drawnUpByName: row.drawn_up_by_name, drawnUpAt: row.drawn_up_at };
+	return { ...kept, approvedByName: row.approved_by_name, approvedAt: row.approved_at, bills, billCount: bills.length, total };
 }
 
 async function readRunBills(supabase: SupabaseClient, runIds: string[]): Promise<PayRunBillRow[]> {
@@ -42,4 +51,17 @@ export async function findPayRuns(supabase: SupabaseClient, organisationId: stri
 export function billsInLiveRuns(runs: PayRun[]): Set<string> {
 	const live = runs.filter((run) => liveRunStatuses.includes(run.status));
 	return new Set(live.flatMap((run) => run.bills.map((bill) => bill.expenseId)));
+}
+
+/** The organisation's pay run with that id, or null when its books hold none. */
+export async function findPayRun(supabase: SupabaseClient, organisationId: string, payRunId: string): Promise<PayRun | null> {
+	const runs = await findPayRuns(supabase, organisationId);
+	return runs.find((run) => run.id === payRunId) ?? null;
+}
+
+/** Whether the cost is in a run still waiting for a director, so it is paid only by that run's approval. */
+export async function isInRunAwaitingApproval(supabase: SupabaseClient, organisationId: string, expenseId: string): Promise<boolean> {
+	const runs = await findPayRuns(supabase, organisationId);
+	const waiting = runs.filter((run) => run.status === drawnUpRun);
+	return waiting.some((run) => run.bills.some((bill) => bill.expenseId === expenseId));
 }

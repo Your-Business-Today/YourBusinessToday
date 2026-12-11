@@ -49,3 +49,11 @@ describe('0343 holds the same lists and limits as the door', () => {
 		expect(migration).toContain(`char_length(payee) between 1 and ${longestPayee}`);
 	});
 });
+
+describe('0344 keeps who approved a run and when', () => {
+	const migration = readFileSync('migrations/0344_books_pay_run_approvals.sql', 'utf8');
+
+	it('adds the approver, their name and the time to the runs', () => {
+		['approved_by uuid', 'approved_by_name text', 'approved_at timestamptz'].forEach((column) => expect(migration).toContain(`add column if not exists ${column}`));
+	});
+});

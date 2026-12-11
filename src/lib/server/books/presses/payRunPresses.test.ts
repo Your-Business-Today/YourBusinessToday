@@ -14,7 +14,7 @@ describe('every press on the Pay runs page', () => {
 	const form = formHoldingEverything();
 
 	it.each(Object.entries(payRunPresses))('%s runs a connector action that writes and takes every field it sends', (_, press) => {
-		const parity = pressParityOf(press, form);
+		const parity = pressParityOf(press, form, { payRunId: '00000000-0000-4000-8000-000000000344' });
 		expect(parity.isWrite).toBe(true);
 		expect(parity.namesNotTaken).toEqual([]);
 	});

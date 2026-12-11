@@ -7,6 +7,7 @@ import { booksOrganisationField } from './booksFields';
 import { approvalDecisionAction, type DecisionTarget } from './booksApprovalDecisionAction';
 import { booksBillApprovalActions } from './booksBillApprovalActions';
 import { booksPayRunActions } from './booksPayRunActions';
+import { booksPayRunApprovalActions } from './booksPayRunApprovalActions';
 
 const decidingOnlyOnTheirWord =
 	'Decide only when the person, who holds the approving role, says to, after reading the record back to them. ' +
@@ -36,5 +37,6 @@ export const booksApprovalActions: McpAction[] = [
 	approvalDecisionAction('approve_billing_schedule', decided(approvedDecision, targets.schedule)),
 	approvalDecisionAction('send_billing_schedule_back', decided(sentBackDecision, targets.schedule)),
 	...booksBillApprovalActions,
-	...booksPayRunActions
+	...booksPayRunActions,
+	...booksPayRunApprovalActions
 ];
