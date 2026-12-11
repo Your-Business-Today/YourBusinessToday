@@ -8,9 +8,10 @@
 	import { formatPoundsAndPence } from '$lib/data/books/money';
 	import type { PayRun } from '$lib/data/books/payRuns/payRun';
 	import { drawnUpRun, payRunStatusLabels, type PayRunStatus } from '$lib/data/books/payRuns/payRunRules';
+	import { booksPayRunPathOf } from '$lib/data/books/page/booksPaths';
 	import BooksPressButton from './BooksPressButton.svelte';
 
-	let { runs }: { runs: PayRun[] } = $props();
+	let { runs, organisationId }: { runs: PayRun[]; organisationId: string } = $props();
 
 	const emptyMessage = 'No pay run is drawn up yet. Choose a day above and tick the payees to pay.';
 	const statusTones: Record<PayRunStatus, BadgeTone> = { drawn_up: 'progress', withdrawn: 'neutral', approved: 'positive' };
@@ -27,7 +28,7 @@
 
 <RecordsTable label="Pay runs" {columns} rows={runs} keyOf={(run) => run.id} {emptyMessage} isCardsOnPhone>
 	{#snippet cells(run)}
-		<RecordsCell label="Pays on">{formatBritishDate(run.payOn)}</RecordsCell>
+		<RecordsCell label="Pays on"><a href={booksPayRunPathOf(organisationId, run.id)} class="font-semibold underline">{formatBritishDate(run.payOn)}</a></RecordsCell>
 		<RecordsCell label="Payees" isWideOnly>{payeesOf(run)}</RecordsCell>
 		<RecordsCell kind="figure" label="Total">{formatPoundsAndPence(run.total)}</RecordsCell>
 		<RecordsCell kind="status" label="Stands"><Badge label={payRunStatusLabels[run.status]} tone={statusTones[run.status]} hasDot /></RecordsCell>

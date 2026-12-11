@@ -9,6 +9,7 @@ const newRecordSegment = 'new';
 const newScheduleSegment = 'new-schedule';
 const costsSegment = 'costs';
 const suppliersSegment = 'suppliers';
+const payRunsSegment = 'pay-runs';
 
 /** The books page of an organisation, as the side bar opens it. */
 export function booksPathOf(organisationId: string): string {
@@ -73,4 +74,13 @@ export function booksSuppliersPathOf(organisationId: string): string {
 
 export function booksSupplierPathOf(organisationId: string, supplierId: string): string {
 	return `${booksSuppliersPathOf(organisationId)}/${supplierId}`;
+}
+
+/** The organisation's pay runs, and one run with each bill it pays. */
+export function booksPayRunsPathOf(organisationId: string): string {
+	return `${booksPathOf(organisationId)}/${payRunsSegment}`;
+}
+
+export function booksPayRunPathOf(organisationId: string, payRunId: string): string {
+	return `${booksPayRunsPathOf(organisationId)}/${payRunId}`;
 }

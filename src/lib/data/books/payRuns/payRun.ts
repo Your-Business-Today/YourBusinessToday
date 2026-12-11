@@ -10,7 +10,15 @@ export type PayRun = {
 	status: PayRunStatus;
 	drawnUpByName: string;
 	drawnUpAt: string;
+	approvedByName: string;
+	approvedAt: string | null;
 	bills: PayRunEntry[];
 	billCount: number;
 	total: number;
 };
+
+/** One bill of a run as its page shows it: what it was for and when it was paid, read from the books now. */
+export type PayRunLine = PayRunEntry & { description: string; paidOn: string | null };
+
+/** A run with each of its bills as the books hold them now. */
+export type PayRunInFull = { run: PayRun; lines: PayRunLine[] };
