@@ -44,7 +44,8 @@ export async function readCashflowForecast(supabase: SupabaseClient, organisatio
 	return { asAt, forecast: buildCashflowForecast(openingBalance, months, entries), entries, items, loanBudgets };
 }
 
-async function findSchedulesToForecast(supabase: SupabaseClient, organisationId: string): Promise<ScheduleToForecast[]> {
+/** Every billing schedule as the forecast reads it, with the name of the customer it bills. */
+export async function findSchedulesToForecast(supabase: SupabaseClient, organisationId: string): Promise<ScheduleToForecast[]> {
 	const [schedules, customers] = await Promise.all([findBillingSchedules(supabase, organisationId, everyCustomer), findCustomers(supabase, organisationId)]);
 	const customerNames = new Map(customers.map((customer) => [customer.id, customer.name]));
 	return schedules.map((schedule) => ({ ...schedule, customerName: customerNames.get(schedule.customerId) ?? schedule.title }));

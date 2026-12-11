@@ -5,6 +5,8 @@
 	import Button from '$lib/components/site/Button.svelte';
 	import CashflowItemModal from '$lib/components/books/CashflowItemModal.svelte';
 	import CashflowForecastTable from '$lib/components/books/CashflowForecastTable.svelte';
+	import CashflowWeeksTable from '$lib/components/books/CashflowWeeksTable.svelte';
+	import CostCentreFilter from '$lib/components/books/CostCentreFilter.svelte';
 	import CashflowItemsTable from '$lib/components/books/CashflowItemsTable.svelte';
 	import CostProjectionTable from '$lib/components/books/CostProjectionTable.svelte';
 	import LoanBudgetLinesTable from '$lib/components/books/LoanBudgetLinesTable.svelte';
@@ -17,6 +19,7 @@
 	const pressMessage = $derived(form?.pressMessage);
 	let isAddingItem = $state(false);
 	const { standing, months, items, loanBudgets, projections, projectionMonthInWords, booksOrganisation } = $derived(data);
+	const { weeks, weeksStanding, costCentres, chosenCostCentreId, placings } = $derived(data);
 </script>
 
 <svelte:head>
@@ -32,6 +35,11 @@
 
 <div class={workspaceBodyClasses}>
 	<FlashMessage message={pressMessage} />
+	<DashboardPanel title="Thirteen weeks" count={weeks.length}>
+		<CostCentreFilter {costCentres} chosen={chosenCostCentreId} />
+		<p class="mb-3 text-sm text-ink-subtle">{weeksStanding}</p>
+		<CashflowWeeksTable {weeks} />
+	</DashboardPanel>
 	<DashboardPanel title="Twelve-month forecast" count={months.length}>
 		<CashflowForecastTable {months} />
 	</DashboardPanel>
@@ -39,7 +47,7 @@
 		<CostProjectionTable {projections} byMonthInWords={projectionMonthInWords} />
 	</DashboardPanel>
 	<DashboardPanel title="Forecast items" count={items.length}>
-		<CashflowItemsTable {items} />
+		<CashflowItemsTable {items} {placings} />
 	</DashboardPanel>
 	{#each loanBudgets as budget (budget.id)}
 		<DashboardPanel title="Loan budget: {budget.title}" count={budget.lineCount}>
