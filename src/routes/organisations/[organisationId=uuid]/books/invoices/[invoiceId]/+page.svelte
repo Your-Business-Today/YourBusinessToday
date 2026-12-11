@@ -7,7 +7,7 @@
 
 	let { data, form } = $props();
 
-	const { document, booksOrganisation, invoicesHref, pdfHref, redating } = $derived(data);
+	const { document, booksOrganisation, invoicesHref, pdfHref, redating, approval } = $derived(data);
 	const crumbs = $derived([{ label: framePageLabels.invoices, href: invoicesHref }]);
 	const redateMessage = $derived(form?.redateMessage);
 	const pressMessage = $derived(form?.pressMessage);
@@ -18,7 +18,7 @@
 	{#snippet besideTheDocument()}
 		<div class="flex flex-col gap-6">
 			{#if hasPresses || pressMessage !== undefined}
-				<InvoicePressesPanel {document} {pressMessage} />
+				<InvoicePressesPanel {document} {pressMessage} {approval} />
 			{/if}
 			<InvoiceDateHistoryPanel {redating} issueDate={document.issueDate} {redateMessage} />
 		</div>

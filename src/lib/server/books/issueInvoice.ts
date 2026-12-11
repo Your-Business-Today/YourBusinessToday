@@ -9,6 +9,7 @@ import { findHeldInvoice, type HeldInvoice } from './heldInvoice';
 import { invoiceMoveWords, invoiceTarget } from './invoiceSteps';
 import { isJournalPosted, journalArgument, prepareStepJournal } from './journalStep';
 import { findOrOpenSystemAccount } from './systemAccounts';
+import { refuseUnapprovedIssue } from './approvals/issueApproval';
 
 const issueStep = 'issue_books_invoice';
 
@@ -16,11 +17,12 @@ const issueStep = 'issue_books_invoice';
  * Issues one of the organisation's draft invoices: the sale posts to the ledger on the day the invoice is dated, the
  * customer owing its total on trade debtors and each line credited to its income account, and the invoice is issued
  * with the journal that posted it, in one step of the database. A draft whose customer, date or lines changed meanwhile,
- * or that is no longer a draft, is refused and nothing is posted.
+ * or that is no longer a draft, is refused and nothing is posted; so is a draft still awaiting its approval.
  */
 export async function issueInvoice(supabase: SupabaseClient, organisationId: string, invoiceId: unknown): Promise<HeldInvoice> {
 	const invoice = await findHeldInvoice(supabase, organisationId, invoiceId);
 	refuseWhen(issueRefusal(invoice));
+	await refuseUnapprovedIssue(supabase, organisationId, invoice);
 	const debtorsAccountId = await findOrOpenSystemAccount(supabase, organisationId, SystemAccounts.tradeDebtors);
 	const journal = await prepareStepJournal(supabase, organisationId, {
 		journalDate: invoice.issueDate,

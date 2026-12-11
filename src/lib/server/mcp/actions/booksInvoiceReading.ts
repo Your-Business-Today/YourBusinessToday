@@ -12,6 +12,7 @@ import { describeSendings } from './describeInvoiceSendings';
 import { describeDateChanges } from './describeInvoiceDateChanges';
 import { describeInvoiceOrigin } from './describeScheduledInvoices';
 import { describeTakeBacks } from './describeInvoiceTakeBacks';
+import { approvalLinesOf } from './describeInvoiceApproval';
 
 /**
  * The invoice in full as the person knows it, with any payment taken back off it, every change of its date, every time
@@ -28,7 +29,8 @@ export async function readInvoiceInFull(supabase: SupabaseClient, organisationId
 	]);
 	if (invoice === null) throw new BooksRefusal(`No invoice ${invoiceId} is in this organisation's books; list_invoices lists them.`);
 	const document = `Opens as a document at ${booksInvoiceAddressOf(organisationId, invoiceId)}`;
-	const described = [describeInvoiceInFull(invoice, namings), ...describeTakeBacks(takeBacks), ...origin, ...describeDateChanges(dateChanges)];
+	const approval = await approvalLinesOf(supabase, organisationId, invoice);
+	const described = [describeInvoiceInFull(invoice, namings), ...approval, ...describeTakeBacks(takeBacks), ...origin, ...describeDateChanges(dateChanges)];
 	return [...described, ...describeSendings(invoice.status, sendings), document].join('\n');
 }
 
