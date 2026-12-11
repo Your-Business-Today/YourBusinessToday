@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { booksActions } from '$lib/server/mcp/actions/booksActions';
 import { blankScheduleDraft, fieldsOfDraft } from '$lib/data/books/billingScheduleDraft';
 import { billingFormFields } from '$lib/data/books/billingScheduleFormField';
 import { moneyInPresses } from './moneyInPresses';
+import { pressParityOf } from './pressParity.fixture';
 
 const anyId = '00000000-0000-4000-8000-000000004000';
 const everyTypedName = ['name', 'contactName', 'email', 'address', 'customerId', 'issueDate', 'dueDate', 'reference', 'notes', 'to', 'paidOn', 'amount', 'endsOn'];
@@ -20,10 +20,8 @@ describe('every money-in press on the site', () => {
 	const form = formHoldingEverything();
 
 	it.each(Object.entries(moneyInPresses))('%s runs a connector action that writes and takes every field it sends', (_, press) => {
-		const action = booksActions.find((candidate) => candidate.name === press.actionName);
-		expect(action?.isWrite).toBe(true);
-		const fields = press.fieldsOf(form, { invoiceId: anyId });
-		const taken = Object.keys((action?.inputSchema.properties ?? {}) as Record<string, unknown>);
-		expect(Object.keys(fields).filter((name) => !taken.includes(name))).toEqual([]);
+		const parity = pressParityOf(press, form, { invoiceId: anyId });
+		expect(parity.isWrite).toBe(true);
+		expect(parity.namesNotTaken).toEqual([]);
 	});
 });

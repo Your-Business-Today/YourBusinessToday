@@ -5,8 +5,10 @@
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
 	import { formatBritishDate } from '$lib/data/britishDate';
 	import type { BankLineRow } from '$lib/data/books/page/bankLineRows';
+	import type { BankMatchChoices } from '$lib/data/books/presses/moneyOutChoices';
+	import BankLineMatchCell from './BankLineMatchCell.svelte';
 
-	let { lines, emptyMessage }: { lines: BankLineRow[]; emptyMessage: string } = $props();
+	let { lines, emptyMessage, choices }: { lines: BankLineRow[]; emptyMessage: string; choices: BankMatchChoices } = $props();
 
 	const columns: RecordsColumn<BankLineRow>[] = [
 		{ key: 'date', label: 'Date' },
@@ -15,7 +17,8 @@
 		{ key: 'moneyIn', label: 'In', isFigure: true },
 		{ key: 'moneyOut', label: 'Out', isFigure: true },
 		{ key: 'balance', label: 'Balance', isFigure: true, isWideOnly: true },
-		{ key: 'matchedTo', label: 'Matched to', isWideOnly: true }
+		{ key: 'matchedTo', label: 'Matched to', isWideOnly: true },
+		{ key: 'match', label: 'Match' }
 	];
 </script>
 
@@ -28,5 +31,10 @@
 		<StatementFigureCell amount={line.moneyOut} />
 		<StatementFigureCell amount={line.balance} />
 		<RecordsCell label="Matched to" isWideOnly>{line.matchedTo}</RecordsCell>
+		<RecordsCell label="Match">
+			{#if !line.isMatched}
+				<BankLineMatchCell {line} {choices} />
+			{/if}
+		</RecordsCell>
 	{/snippet}
 </RecordsTable>

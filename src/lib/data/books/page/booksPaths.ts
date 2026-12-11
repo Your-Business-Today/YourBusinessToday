@@ -5,8 +5,9 @@ import { spanQueryOf, type EntriesSpan } from './booksPeriodQuery';
 const accountsSegment = 'accounts';
 const invoicesSegment = 'invoices';
 const invoicePdfSegment = 'pdf';
-const newInvoiceSegment = 'new';
+const newRecordSegment = 'new';
 const newScheduleSegment = 'new-schedule';
+const costsSegment = 'costs';
 
 /** The books page of an organisation, as the side bar opens it. */
 export function booksPathOf(organisationId: string): string {
@@ -31,12 +32,22 @@ export function booksInvoicesPathOf(organisationId: string): string {
 
 /** The page where a person drafts an invoice to one of the organisation's customers. */
 export function booksNewInvoicePathOf(organisationId: string): string {
-	return `${booksInvoicesPathOf(organisationId)}/${newInvoiceSegment}`;
+	return `${booksInvoicesPathOf(organisationId)}/${newRecordSegment}`;
 }
 
 /** The page where a person sets up what one of the organisation's customers is billed again and again. */
 export function booksNewSchedulePathOf(organisationId: string): string {
 	return `${booksInvoicesPathOf(organisationId)}/${newScheduleSegment}`;
+}
+
+/** The page listing the organisation's costs, those owed first. */
+export function booksCostsPathOf(organisationId: string): string {
+	return `${booksPathOf(organisationId)}/${costsSegment}`;
+}
+
+/** The page where a person records a cost from a supplier. */
+export function booksNewCostPathOf(organisationId: string): string {
+	return `${booksCostsPathOf(organisationId)}/${newRecordSegment}`;
 }
 
 /** The page that shows one of the organisation's invoices as a document, to the people keeping its books. */

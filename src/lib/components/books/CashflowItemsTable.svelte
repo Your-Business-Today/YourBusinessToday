@@ -4,11 +4,12 @@
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
 	import { formatPoundsAndPence } from '$lib/data/books/money';
 	import type { CashflowItemRow } from '$lib/data/books/page/cashflowRows';
+	import CashflowItemChangeCell from './CashflowItemChangeCell.svelte';
 
 	let { items }: { items: CashflowItemRow[] } = $props();
 
 	const emptyMessage =
-		'No forecast items are kept yet. Your Claude adds the money the directors expect in and out through the Your Business Today connector; running billing schedules count by themselves.';
+		'No forecast items are kept yet. Add the money the directors expect in and out here, or your Claude adds it through the Your Business Today connector; running billing schedules count by themselves.';
 
 	const columns: RecordsColumn<CashflowItemRow>[] = [
 		{ key: 'title', label: 'Item', sortValue: (item) => item.title },
@@ -16,7 +17,8 @@
 		{ key: 'amount', label: 'Amount', isFigure: true, sortValue: (item) => item.amount },
 		{ key: 'repeats', label: 'How often', isWideOnly: true, sortValue: (item) => item.repeats },
 		{ key: 'months', label: 'Months', isWideOnly: true },
-		{ key: 'notes', label: 'Notes', isWideOnly: true }
+		{ key: 'notes', label: 'Notes', isWideOnly: true },
+		{ key: 'change', label: 'Change' }
 	];
 </script>
 
@@ -28,5 +30,6 @@
 		<RecordsCell label="How often" isWideOnly>{item.repeats}</RecordsCell>
 		<RecordsCell label="Months" isWideOnly>{item.months}</RecordsCell>
 		<RecordsCell label="Notes" isWideOnly>{item.notes}</RecordsCell>
+		<RecordsCell label="Change"><CashflowItemChangeCell {item} /></RecordsCell>
 	{/snippet}
 </RecordsTable>

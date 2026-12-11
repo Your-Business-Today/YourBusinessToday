@@ -1,6 +1,9 @@
 <script lang="ts">
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
+	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
+	import Button from '$lib/components/site/Button.svelte';
+	import CashflowItemModal from '$lib/components/books/CashflowItemModal.svelte';
 	import CashflowForecastTable from '$lib/components/books/CashflowForecastTable.svelte';
 	import CashflowItemsTable from '$lib/components/books/CashflowItemsTable.svelte';
 	import CostProjectionTable from '$lib/components/books/CostProjectionTable.svelte';
@@ -8,9 +11,11 @@
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
-	let { data } = $props();
+	let { data, form } = $props();
 
 	const cashflowTitle = framePageLabels.cashflow;
+	const pressMessage = $derived(form?.pressMessage);
+	let isAddingItem = $state(false);
 	const { standing, months, items, loanBudgets, projections, projectionMonthInWords, booksOrganisation } = $derived(data);
 </script>
 
@@ -19,10 +24,14 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} title={cashflowTitle}>
+	{#snippet actions()}
+		<Button look="primary" onclick={() => (isAddingItem = true)}>Add a forecast item</Button>
+	{/snippet}
 	<p class="text-sm text-ink-subtle">{standing}</p>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
+	<FlashMessage message={pressMessage} />
 	<DashboardPanel title="Twelve-month forecast" count={months.length}>
 		<CashflowForecastTable {months} />
 	</DashboardPanel>
@@ -39,3 +48,5 @@
 		</DashboardPanel>
 	{/each}
 </div>
+
+<CashflowItemModal item={null} bind:isOpen={isAddingItem} />

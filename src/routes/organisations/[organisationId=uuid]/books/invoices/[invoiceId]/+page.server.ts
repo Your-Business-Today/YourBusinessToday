@@ -3,7 +3,8 @@ import { requireOrganisationModule } from '$lib/server/auth/requireOrganisationM
 import { requireBooksInvoiceDocument } from '$lib/server/books/booksInvoiceDocument';
 import { readInvoiceRedating, redateInvoiceFromForm } from '$lib/server/books/invoiceRedatingPage';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
-import { pressing } from '$lib/server/books/presses/moneyInActions';
+import { pressing } from '$lib/server/books/presses/booksPress';
+import { moneyInPresses } from '$lib/server/books/presses/moneyInPresses';
 import type { Actions, PageServerLoad } from './$types';
 
 /**
@@ -24,8 +25,8 @@ export const actions: Actions = {
 		const form = await request.formData();
 		return redateInvoiceFromForm(supabaseServiceClient(), organisation.id, params.invoiceId, form, user.id);
 	},
-	issueInvoice: pressing('issueInvoice'),
-	sendInvoice: pressing('sendInvoice'),
-	voidInvoice: pressing('voidInvoice'),
-	recordPayment: pressing('recordPayment')
+	issueInvoice: pressing(moneyInPresses.issueInvoice),
+	sendInvoice: pressing(moneyInPresses.sendInvoice),
+	voidInvoice: pressing(moneyInPresses.voidInvoice),
+	recordPayment: pressing(moneyInPresses.recordPayment)
 };
