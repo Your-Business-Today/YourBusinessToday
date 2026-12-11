@@ -1,10 +1,11 @@
 import { moduleAction } from '../organisationModuleGate';
 import { objectSchema } from '../actionTypes';
-import { deadlinesOrganisationField, taxRegistrationFields } from './companyDeadlineSchemas';
-import { readDeadlinesAgainRun, readDeadlinesRun, setTaxRegistrationsRun } from './companyDeadlineRuns';
+import { deadlinesOrganisationField, markedDeadlineFields, taxRegistrationFields } from './companyDeadlineSchemas';
+import { markDeadlineDoneRun, readDeadlinesAgainRun, readDeadlinesRun, setTaxRegistrationsRun } from './companyDeadlineRuns';
 import type { McpAction } from '../actionTypes';
 
 const organisationOnly = objectSchema({ organisationId: deadlinesOrganisationField }, ['organisationId']);
+const markedInput = objectSchema({ organisationId: deadlinesOrganisationField, ...markedDeadlineFields }, ['organisationId', 'deadlineKey', 'dueOn']);
 const registrationsInput = objectSchema({ organisationId: deadlinesOrganisationField, ...taxRegistrationFields }, ['organisationId', 'vatPeriods', 'payePayments', 'isCisContractor']);
 
 export const companyDeadlineActions: McpAction[] = [
@@ -36,5 +37,15 @@ export const companyDeadlineActions: McpAction[] = [
 		guidance: 'Ask the person rather than guess: read_company_deadlines says what is set now. YBT shows the deadlines; it files and pays nothing.',
 		inputSchema: registrationsInput,
 		run: setTaxRegistrationsRun
+	}),
+	moduleAction('deadlines', {
+		name: 'mark_company_deadline_done',
+		area: 'deadlines',
+		audience: 'everyone',
+		isWrite: true,
+		summary: "mark one of an organisation's deadlines done once it is filed or paid, so it stops warning; its key and day come from read_company_deadlines",
+		guidance: 'Mark a deadline done only when the person says it has been filed or paid. YBT files and pays nothing.',
+		inputSchema: markedInput,
+		run: markDeadlineDoneRun
 	})
 ];

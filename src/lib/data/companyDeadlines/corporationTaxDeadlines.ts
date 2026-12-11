@@ -28,7 +28,7 @@ function deadlinesOfPeriod(period: CorporationTaxDates): CompanyDeadline[] {
 		dueOn: period.returnDueOn,
 		...citing(statutoryDateSources.companyTaxReturn)
 	};
-	const workedOut = { detail: periodWords, isOverdue: false, origin: deadlineOrigins.workedOut };
+	const workedOut = { detail: periodWords, isOverdue: false, isDone: false, origin: deadlineOrigins.workedOut };
 	return [
 		{ ...payment, ...workedOut },
 		{ ...taxReturn, ...workedOut }

@@ -60,6 +60,7 @@ function deadlineIn(kind: MonthlyDeadline, month: MonthCount): CompanyDeadline {
 		dueOn,
 		detail: kind.detailOf(dayOfMonth(month, taxMonthEndDay)),
 		isOverdue: false,
+		isDone: false,
 		origin: deadlineOrigins.workedOut,
 		...citing(kind.source)
 	};

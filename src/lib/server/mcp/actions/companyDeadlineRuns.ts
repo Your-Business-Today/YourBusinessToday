@@ -1,7 +1,8 @@
 import { ukClockAt } from '$lib/data/ukClock';
-import { readAgainDone, registrationsSaved } from '$lib/components/deadlines/companyDeadlinesWords';
+import { markedDone, readAgainDone, registrationsSaved } from '$lib/components/deadlines/companyDeadlinesWords';
 import { readDeadlinesOfOrganisation } from '$lib/server/companyDeadlines/readDeadlinesOfOrganisation';
 import { refreshCompanyDates } from '$lib/server/companyDeadlines/refreshCompanyDates';
+import { markDeadlineDone } from '$lib/server/companyDeadlines/markDeadlineDone';
 import { saveTaxRegistrations } from '$lib/server/companyDeadlines/saveTaxRegistrations';
 import { describeCompanyDeadlines } from './describeCompanyDeadlines';
 import type { ModuleActionDefinition } from '../organisationModuleGate';
@@ -30,4 +31,11 @@ export const setTaxRegistrationsRun: ModuleRun = async (caller, input, organisat
 	if (typeof saved === 'string') return saved;
 	const view = await readDeadlinesOfOrganisation(caller.supabase, organisation, today());
 	return `${registrationsSaved}\n${describeCompanyDeadlines(organisation.name, view)}`;
+};
+
+export const markDeadlineDoneRun: ModuleRun = async (caller, input, organisation) => {
+	const marker = { accountId: caller.accountId, today: today() };
+	const marked = await markDeadlineDone(caller.supabase, organisation, marker, input);
+	if (typeof marked === 'string') return marked;
+	return `${markedDone} ${marked.title}, due ${marked.dueOn}, for ${organisation.name}.`;
 };
