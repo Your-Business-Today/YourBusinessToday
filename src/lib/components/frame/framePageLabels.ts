@@ -1,0 +1,17 @@
+/** What the side bar calls the pages that take the same words as their own heading. */
+export const framePageLabels = {
+	reports: 'Reports',
+	invoices: 'Invoices',
+	costs: 'Costs',
+	bank: 'Bank',
+	loans: 'Loans',
+	cashflow: 'Cashflow',
+	approvals: 'Approvals',
+	suppliers: 'Suppliers',
+	payables: 'Payables',
+	payRuns: 'Pay runs',
+	agedDebts: 'Aged debts',
+	chases: 'Chases',
+	domain: 'Domain',
+	workflowMap: 'Workflow map'
+} as const;
