@@ -18,6 +18,7 @@ export const framePageLabels = {
 	suppliers: 'Suppliers',
 	payables: 'Payables',
 	payRuns: 'Pay runs',
+	agedDebts: 'Aged debts',
 	domain: 'Domain',
 	workflowMap: 'Workflow map'
 } as const;
@@ -39,6 +40,7 @@ type ModuleSubpage = { segment: string; label: string; icon: LineIconKind };
 const moduleSubpages: Partial<Record<OrganisationModule, ModuleSubpage[]>> = {
 	books: [
 		{ segment: 'invoices', label: framePageLabels.invoices, icon: 'fileText' },
+		{ segment: 'aged-debts', label: framePageLabels.agedDebts, icon: 'handshake' },
 		{ segment: 'costs', label: framePageLabels.costs, icon: 'receipt' },
 		{ segment: 'suppliers', label: framePageLabels.suppliers, icon: 'users' },
 		{ segment: 'payables', label: framePageLabels.payables, icon: 'creditCard' },
