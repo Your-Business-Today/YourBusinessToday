@@ -7,6 +7,7 @@ import { objectSchema } from '../actionTypes';
 import { answerOrRefusal, booksRefusalOpenings } from './booksAnswer';
 import { booksOrganisationField } from './booksFields';
 import { costPaymentFields, expenseFields, expenseIdField } from './booksExpenseFields';
+import { billFields } from '$lib/server/books/suppliers/supplierActionFields';
 import { describeExpense } from './describeExpenses';
 import { keptRecordOf } from './describeBooksDeletions';
 import { recordCostInWords } from './recordCostInWords';
@@ -20,7 +21,8 @@ const recordOnlyWhatThePersonSaid =
 	'create_prepayment_release then spreads it over those months. Say isPaid only when they said it has been paid already: it then ' +
 	'posts against the bank; otherwise it is owed to the supplier on trade creditors until pay_expense settles it. When ' +
 	'they say a partner paid it from their own pocket, give isPaid with paidByLoanAccountId, that person\'s loan account from ' +
-	'list_loan_accounts: it is kept as a cost and credits their loan account, not the bank.';
+	'list_loan_accounts: it is kept as a cost and credits their loan account, not the bank. The bill\'s reference, due day and ' +
+	'a link to it go with the cost when the person gives them; the supplier goes on the register by its name.';
 
 const payOnlyWhenThePersonSaysSo =
 	'Mark a cost paid only when the person says it has been paid, with the day they gave. The payment posts off trade ' +
@@ -40,7 +42,7 @@ export const booksExpenseActions: McpAction[] = [
 		isWrite: true,
 		summary: "record a cost from a supplier in an organisation's books, posting it to the ledger, paid or still owed",
 		guidance: recordOnlyWhatThePersonSaid,
-		inputSchema: objectSchema({ organisationId: booksOrganisationField, ...expenseFields }, [
+		inputSchema: objectSchema({ organisationId: booksOrganisationField, ...expenseFields, ...billFields }, [
 			'organisationId',
 			'expenseDate',
 			'supplier',

@@ -5,6 +5,12 @@ import { spanQueryOf, type EntriesSpan } from './booksPeriodQuery';
 const accountsSegment = 'accounts';
 const invoicesSegment = 'invoices';
 const invoicePdfSegment = 'pdf';
+const newRecordSegment = 'new';
+const newScheduleSegment = 'new-schedule';
+const costsSegment = 'costs';
+const suppliersSegment = 'suppliers';
+const payRunsSegment = 'pay-runs';
+const statementsSegment = 'statements';
 
 /** The books page of an organisation, as the side bar opens it. */
 export function booksPathOf(organisationId: string): string {
@@ -27,6 +33,26 @@ export function booksInvoicesPathOf(organisationId: string): string {
 	return `${booksPathOf(organisationId)}/${invoicesSegment}`;
 }
 
+/** The page where a person drafts an invoice to one of the organisation's customers. */
+export function booksNewInvoicePathOf(organisationId: string): string {
+	return `${booksInvoicesPathOf(organisationId)}/${newRecordSegment}`;
+}
+
+/** The page where a person sets up what one of the organisation's customers is billed again and again. */
+export function booksNewSchedulePathOf(organisationId: string): string {
+	return `${booksInvoicesPathOf(organisationId)}/${newScheduleSegment}`;
+}
+
+/** The page listing the organisation's costs, those owed first. */
+export function booksCostsPathOf(organisationId: string): string {
+	return `${booksPathOf(organisationId)}/${costsSegment}`;
+}
+
+/** The page where a person records a cost from a supplier. */
+export function booksNewCostPathOf(organisationId: string): string {
+	return `${booksCostsPathOf(organisationId)}/${newRecordSegment}`;
+}
+
 /** The page that shows one of the organisation's invoices as a document, to the people keeping its books. */
 export function booksInvoicePathOf(organisationId: string, invoiceId: string): string {
 	return `${booksInvoicesPathOf(organisationId)}/${invoiceId}`;
@@ -40,4 +66,27 @@ export function booksInvoicePdfPathOf(organisationId: string, invoiceId: string)
 /** The invoice document's full address, for a person's Claude to hand over as a link. */
 export function booksInvoiceAddressOf(organisationId: string, invoiceId: string): string {
 	return `${portalAddress.origin}${booksInvoicePathOf(organisationId, invoiceId)}`;
+}
+
+/** The organisation's register of suppliers, and one supplier with its bills. */
+export function booksSuppliersPathOf(organisationId: string): string {
+	return `${booksPathOf(organisationId)}/${suppliersSegment}`;
+}
+
+export function booksSupplierPathOf(organisationId: string, supplierId: string): string {
+	return `${booksSuppliersPathOf(organisationId)}/${supplierId}`;
+}
+
+/** One of a supplier's statements, set against the books. */
+export function booksStatementPathOf(organisationId: string, supplierId: string, statementId: string): string {
+	return `${booksSupplierPathOf(organisationId, supplierId)}/${statementsSegment}/${statementId}`;
+}
+
+/** The organisation's pay runs, and one run with each bill it pays. */
+export function booksPayRunsPathOf(organisationId: string): string {
+	return `${booksPathOf(organisationId)}/${payRunsSegment}`;
+}
+
+export function booksPayRunPathOf(organisationId: string, payRunId: string): string {
+	return `${booksPayRunsPathOf(organisationId)}/${payRunId}`;
 }

@@ -1,13 +1,22 @@
 import { firstMonthOverdrawn, type CashflowForecast } from '../cashflow/cashflowForecast';
-import { CashflowRepeats, cashflowDirectionLabels, cashflowRepeatLabels, type CashflowItem } from '../cashflow/cashflowItem';
+import { CashflowRepeats, cashflowDirectionLabels, cashflowRepeatLabels, type CashflowItem, type CashflowItemSettings } from '../cashflow/cashflowItem';
 import { formatPoundsAndPence } from '../money';
 import { describeMonth } from '../monthKey';
 
 /** A month as the Cashflow tab lists it. */
 export type ForecastMonthRow = { month: string; monthInWords: string; moneyIn: number; moneyOut: number; net: number; closingBalance: number };
 
-/** A forecast item as the Cashflow tab lists it, its months in words. */
-export type CashflowItemRow = { id: string; title: string; way: string; amount: number; repeats: string; months: string; notes: string };
+/** A forecast item as the Cashflow page lists it, with the settings it holds, which its Change form starts from. */
+export type CashflowItemRow = {
+	id: string;
+	title: string;
+	way: string;
+	amount: number;
+	repeats: string;
+	months: string;
+	notes: string;
+	settings: CashflowItemSettings;
+};
 
 const carriesOn = 'no end';
 
@@ -23,7 +32,8 @@ export function cashflowItemRowsOf(items: CashflowItem[]): CashflowItemRow[] {
 		amount: item.amount,
 		repeats: cashflowRepeatLabels[item.repeats],
 		months: monthsInWords(item),
-		notes: item.notes
+		notes: item.notes,
+		settings: settingsOf(item)
 	}));
 }
 
@@ -40,4 +50,8 @@ function monthsInWords(item: CashflowItem): string {
 	if (item.repeats === CashflowRepeats.once) return first;
 	const last = item.lastMonth === null ? carriesOn : describeMonth(item.lastMonth);
 	return `${first} to ${last}`;
+}
+
+function settingsOf({ title, direction, amount, repeats, firstMonth, lastMonth, notes }: CashflowItem): CashflowItemSettings {
+	return { title, direction, amount, repeats, firstMonth, lastMonth, notes };
 }

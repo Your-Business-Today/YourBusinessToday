@@ -5,10 +5,11 @@
 	import { formatBritishDate } from '$lib/data/britishDate';
 	import { formatPoundsAndPence } from '$lib/data/books/money';
 	import type { ScheduleRow } from '$lib/data/books/page/customerRows';
+	import BillingSchedulePresses from './BillingSchedulePresses.svelte';
 
 	let { schedules }: { schedules: ScheduleRow[] } = $props();
 
-	const emptyMessage = 'No customer is billed on a schedule yet. Your Claude sets one up through the Your Business Today connector.';
+	const emptyMessage = 'No customer is billed on a schedule yet. Set one up here, or your Claude sets one up through the Your Business Today connector.';
 	const yesOrNo = (isSo: boolean) => (isSo ? 'Yes' : 'No');
 
 	const columns: RecordsColumn<ScheduleRow>[] = [
@@ -18,7 +19,8 @@
 		{ key: 'howOften', label: 'How often', isWideOnly: true, sortValue: (schedule) => schedule.howOften },
 		{ key: 'nextInvoice', label: 'Next invoice', sortValue: (schedule) => schedule.nextInvoice },
 		{ key: 'sendsByItself', label: 'Sends by itself', isWideOnly: true },
-		{ key: 'paused', label: 'Paused', isWideOnly: true }
+		{ key: 'paused', label: 'Paused', isWideOnly: true },
+		{ key: 'presses', label: 'Pause or end' }
 	];
 </script>
 
@@ -31,5 +33,6 @@
 		<RecordsCell label="Next invoice">{formatBritishDate(schedule.nextInvoice)}</RecordsCell>
 		<RecordsCell label="Sends by itself" isWideOnly>{yesOrNo(schedule.isSentByItself)}</RecordsCell>
 		<RecordsCell label="Paused" isWideOnly>{yesOrNo(schedule.isPaused)}</RecordsCell>
+		<RecordsCell label="Pause or end"><BillingSchedulePresses {schedule} /></RecordsCell>
 	{/snippet}
 </RecordsTable>

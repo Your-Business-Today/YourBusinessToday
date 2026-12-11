@@ -14,16 +14,24 @@ describe('moduleFrameLink', () => {
 });
 
 describe('moduleFrameLinks', () => {
-	it('lists the books’ Invoices, Costs, Bank, Loans and Cashflow pages after Reports, in the Accounts folder', () => {
+	it('lists the books’ Every report, Invoices, Aged debts, Chases, Costs, Suppliers, Payables, Pay runs, Bank, Loans, Cashflow and Approvals pages after Reports, in the Accounts folder', () => {
 		const [accounts] = frameSectionsOf(moduleFrameLinks('books', '/organisations/harbour/books'));
 		expect(accounts.folder).toEqual({ label: 'Accounts', icon: 'poundSterling' });
 		expect(accounts.links).toEqual([
 			{ href: '/organisations/harbour/books', label: 'Reports', icon: 'chartColumn' },
+			{ href: '/organisations/harbour/books/reports', label: 'Every report', icon: 'fileText' },
 			{ href: '/organisations/harbour/books/invoices', label: 'Invoices', icon: 'fileText' },
+			{ href: '/organisations/harbour/books/aged-debts', label: 'Aged debts', icon: 'handshake' },
+			{ href: '/organisations/harbour/books/chases', label: 'Chases', icon: 'phone' },
 			{ href: '/organisations/harbour/books/costs', label: 'Costs', icon: 'receipt' },
+			{ href: '/organisations/harbour/books/margins', label: 'Margins', icon: 'chartColumn' },
+			{ href: '/organisations/harbour/books/suppliers', label: 'Suppliers', icon: 'users' },
+			{ href: '/organisations/harbour/books/payables', label: 'Payables', icon: 'creditCard' },
+			{ href: '/organisations/harbour/books/pay-runs', label: 'Pay runs', icon: 'listChecks' },
 			{ href: '/organisations/harbour/books/bank', label: 'Bank', icon: 'landmark' },
 			{ href: '/organisations/harbour/books/loans', label: 'Loans', icon: 'handCoins' },
-			{ href: '/organisations/harbour/books/cashflow', label: 'Cashflow', icon: 'trendingUp' }
+			{ href: '/organisations/harbour/books/cashflow', label: 'Cashflow', icon: 'trendingUp' },
+			{ href: '/organisations/harbour/books/approvals', label: 'Approvals', icon: 'shield' }
 		]);
 	});
 

@@ -7,7 +7,7 @@
 
 	let { customers }: { customers: CustomerRow[] } = $props();
 
-	const emptyMessage = 'The books hold no customers yet. Your Claude adds them through the Your Business Today connector.';
+	const emptyMessage = 'The books hold no customers yet. Add one here, or your Claude adds them through the Your Business Today connector.';
 
 	const columns: RecordsColumn<CustomerRow>[] = [
 		{ key: 'name', label: 'Name', sortValue: (customer) => customer.name },

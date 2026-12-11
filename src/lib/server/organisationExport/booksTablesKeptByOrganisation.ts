@@ -32,5 +32,22 @@ export const booksTablesKeptByOrganisation = [
 	'books_stripe_events',
 	'books_month_closes',
 	'books_cost_share_closed_parts',
-	'books_azure_cost_sources'
+	'books_azure_cost_sources',
+	'books_record_approvers',
+	'books_approval_decisions',
+	'books_suppliers',
+	'books_bills',
+	'books_bill_decisions',
+	'books_pay_runs',
+	'books_pay_run_bills',
+	'books_supplier_statements',
+	'books_supplier_statement_lines',
+	'books_invoice_chases',
+	'books_invoice_chase_invoices',
+	'books_invoice_chase_holds',
+	'books_chaser_drafts',
+	'books_chaser_draft_invoices',
+	'books_cashflow_snapshots',
+	'books_cost_allocations',
+	'books_finalised_periods'
 ];

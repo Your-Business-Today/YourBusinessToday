@@ -5,6 +5,7 @@
 	import { formatBritishDate } from '$lib/data/britishDate';
 	import { formatPoundsAndPence } from '$lib/data/books/money';
 	import type { CostRow } from '$lib/data/books/page/costRows';
+	import CostPaidForm from './CostPaidForm.svelte';
 
 	let { costs, emptyMessage }: { costs: CostRow[]; emptyMessage: string } = $props();
 
@@ -27,6 +28,12 @@
 		<RecordsCell label="What" isWideOnly>{cost.what}</RecordsCell>
 		<RecordsCell label="Account" isWideOnly>{cost.account}</RecordsCell>
 		<RecordsCell kind="figure" label="Amount">{formatPoundsAndPence(cost.amount)}</RecordsCell>
-		<RecordsCell label="Paid on">{cost.paidOn === null ? notPaid : formatBritishDate(cost.paidOn)}</RecordsCell>
+		<RecordsCell label="Paid on">
+			{#if cost.paidOn === null}
+				<CostPaidForm expenseId={cost.id} />
+			{:else}
+				{formatBritishDate(cost.paidOn)}
+			{/if}
+		</RecordsCell>
 	{/snippet}
 </RecordsTable>

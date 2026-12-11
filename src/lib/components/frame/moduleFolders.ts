@@ -2,21 +2,12 @@ import { organisationHref, organisationPages } from '$lib/components/organisatio
 import type { FrameGroupKey, FrameLink } from './frameGroups';
 import type { LineIconKind } from '$lib/components/site/lineIcons';
 import type { OrganisationModule } from '$lib/data/organisationModules';
+import { framePageLabels } from './framePageLabels';
 
 /** Where a module's page sits in the side bar, what it is called inside its folder, and the icon it is drawn with. */
 type ModuleFolder = { group: FrameGroupKey; label: string; icon: LineIconKind };
 
-/** What the side bar calls the pages that take the same words as their own heading. */
-export const framePageLabels = {
-	reports: 'Reports',
-	invoices: 'Invoices',
-	costs: 'Costs',
-	bank: 'Bank',
-	loans: 'Loans',
-	cashflow: 'Cashflow',
-	domain: 'Domain',
-	workflowMap: 'Workflow map'
-} as const;
+export { framePageLabels };
 
 const moduleFolders: Record<OrganisationModule, ModuleFolder> = {
 	books: { group: 'accounts', label: framePageLabels.reports, icon: 'chartColumn' },
@@ -25,7 +16,8 @@ const moduleFolders: Record<OrganisationModule, ModuleFolder> = {
 	brand: { group: 'more', label: 'Brand', icon: 'swatchBook' },
 	boardroom: { group: 'more', label: 'Boardroom', icon: 'presentation' },
 	news: { group: 'more', label: 'Business News', icon: 'newspaper' },
-	chat: { group: 'more', label: 'Chat', icon: 'messagesSquare' }
+	chat: { group: 'more', label: 'Chat', icon: 'messagesSquare' },
+	deadlines: { group: 'more', label: 'Deadlines', icon: 'calendar' }
 };
 
 /** A page a module keeps beneath its own, listed after it in the same folder. */
@@ -33,11 +25,19 @@ type ModuleSubpage = { segment: string; label: string; icon: LineIconKind };
 
 const moduleSubpages: Partial<Record<OrganisationModule, ModuleSubpage[]>> = {
 	books: [
+		{ segment: 'reports', label: framePageLabels.everyReport, icon: 'fileText' },
 		{ segment: 'invoices', label: framePageLabels.invoices, icon: 'fileText' },
+		{ segment: 'aged-debts', label: framePageLabels.agedDebts, icon: 'handshake' },
+		{ segment: 'chases', label: framePageLabels.chases, icon: 'phone' },
 		{ segment: 'costs', label: framePageLabels.costs, icon: 'receipt' },
+		{ segment: 'margins', label: framePageLabels.margins, icon: 'chartColumn' },
+		{ segment: 'suppliers', label: framePageLabels.suppliers, icon: 'users' },
+		{ segment: 'payables', label: framePageLabels.payables, icon: 'creditCard' },
+		{ segment: 'pay-runs', label: framePageLabels.payRuns, icon: 'listChecks' },
 		{ segment: 'bank', label: framePageLabels.bank, icon: 'landmark' },
 		{ segment: 'loans', label: framePageLabels.loans, icon: 'handCoins' },
-		{ segment: 'cashflow', label: framePageLabels.cashflow, icon: 'trendingUp' }
+		{ segment: 'cashflow', label: framePageLabels.cashflow, icon: 'trendingUp' },
+		{ segment: 'approvals', label: framePageLabels.approvals, icon: 'shield' }
 	]
 };
 

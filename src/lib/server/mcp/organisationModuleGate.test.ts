@@ -31,7 +31,8 @@ const moduleWords: Record<OrganisationModule, RegExp> = {
 	boardroom: /(^|_)boardroom(_|$)/,
 	sales: /(^|_)sales(_|$)/,
 	news: /(^|_)news(_|$)/,
-	chat: /(^|_)chat(_|$)/
+	chat: /(^|_)chat(_|$)/,
+	deadlines: /(^|_)deadlines(_|$)/
 };
 
 const readLedger = moduleAction('books', {

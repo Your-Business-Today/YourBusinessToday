@@ -10,6 +10,8 @@ import { costMoveWords } from './costSteps';
 import { findExpense, type Expense } from './expenses';
 import { isJournalPosted, journalArgument, prepareStepJournal, type StepJournal } from './journalStep';
 import { findOrOpenSystemAccount } from './systemAccounts';
+import { payRunRefusals } from '$lib/data/books/payRuns/payRunRules';
+import { isInRunAwaitingApproval } from './payRuns/payRunRecords';
 
 /** A cost marked paid, with the day it was paid and the journal that posted the payment. */
 export type PaidExpense = Expense & { paidOn: string; paymentJournalId: string };
@@ -20,13 +22,15 @@ const paymentStep = 'pay_books_expense';
  * Marks one of the organisation's unpaid costs paid from the bank on the day given: trade creditors fall by its amount
  * and it leaves the bank. The step locks the cost and goes ahead only while it is still unpaid, posting the payment's
  * journal and marking the cost paid together, so two payments at once pay it once. A cost paid already, or paid or
- * deleted meanwhile, is refused and nothing is posted.
+ * deleted meanwhile, is refused and nothing is posted, and so is one in a pay run still waiting for its director.
  */
 export async function payExpense(supabase: SupabaseClient, organisationId: string, fields: Record<string, unknown>): Promise<PaidExpense> {
 	refuseWhen(validateIsoDate('paidOn', fields.paidOn));
 	const paidOn = fields.paidOn as string;
 	const expense = await findExpense(supabase, organisationId, fields.expenseId);
 	refuseWhen(expensePaymentRefusal(expense));
+	const isAwaitingItsRun = await isInRunAwaitingApproval(supabase, organisationId, expense.id);
+	refuseWhen(isAwaitingItsRun ? payRunRefusals.inRunAwaitingApproval : null);
 	const journal = await preparePaymentJournal(supabase, organisationId, expense, paidOn);
 	const isPaid = await runBooksStep(supabase, {
 		name: paymentStep,
