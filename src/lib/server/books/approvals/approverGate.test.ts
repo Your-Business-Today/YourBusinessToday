@@ -16,21 +16,21 @@ const asked = { organisationId: 'harbour', recordId: 'invoice', decision: 'appro
 describe('the gate every approval passes, on the site and the connector alike', () => {
 	it('lets through the person who holds the approving role, under that role and their name', async () => {
 		world.role = 'director';
-		await expect(passApproverGate(supabase, asked)).resolves.toEqual({ role: 'director', name: 'Ann Lee' });
+		await expect(passApproverGate(supabase, asked, 'invoice')).resolves.toEqual({ role: 'director', name: 'Ann Lee' });
 	});
 
 	it('refuses anyone who does not hold the role', async () => {
 		world.role = 'director';
-		await expect(passApproverGate(supabase, { ...asked, accountId: 'bob' })).rejects.toThrow(notTheApproverRefusal('director'));
+		await expect(passApproverGate(supabase, { ...asked, accountId: 'bob' }, 'invoice')).rejects.toThrow(notTheApproverRefusal('director'));
 	});
 
 	it('refuses a decision where the organisation needs nobody to approve', async () => {
 		world.role = 'nobody';
-		await expect(passApproverGate(supabase, asked)).rejects.toThrow(approvalRefusals.needsNoApproval);
+		await expect(passApproverGate(supabase, asked, 'invoice')).rejects.toThrow(approvalRefusals.needsNoApproval);
 	});
 
 	it('refuses to send back without a reason', async () => {
 		world.role = 'director';
-		await expect(passApproverGate(supabase, { ...asked, decision: 'sent_back' })).rejects.toThrow(approvalRefusals.reasonMissing);
+		await expect(passApproverGate(supabase, { ...asked, decision: 'sent_back' }, 'invoice')).rejects.toThrow(approvalRefusals.reasonMissing);
 	});
 });

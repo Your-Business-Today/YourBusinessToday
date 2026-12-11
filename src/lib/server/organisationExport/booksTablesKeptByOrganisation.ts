@@ -36,5 +36,6 @@ export const booksTablesKeptByOrganisation = [
 	'books_record_approvers',
 	'books_approval_decisions',
 	'books_suppliers',
-	'books_bills'
+	'books_bills',
+	'books_bill_decisions'
 ];

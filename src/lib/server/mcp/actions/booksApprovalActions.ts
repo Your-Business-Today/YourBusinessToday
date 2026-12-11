@@ -5,6 +5,7 @@ import { moduleAction } from '../organisationModuleGate';
 import { objectSchema, type McpAction } from '../actionTypes';
 import { booksOrganisationField } from './booksFields';
 import { approvalDecisionAction, type DecisionTarget } from './booksApprovalDecisionAction';
+import { booksBillApprovalActions } from './booksBillApprovalActions';
 
 const decidingOnlyOnTheirWord =
 	'Decide only when the person, who holds the approving role, says to, after reading the record back to them. ' +
@@ -32,5 +33,6 @@ export const booksApprovalActions: McpAction[] = [
 	approvalDecisionAction('approve_invoice', decided(approvedDecision, targets.invoice)),
 	approvalDecisionAction('send_invoice_back', decided(sentBackDecision, targets.invoice)),
 	approvalDecisionAction('approve_billing_schedule', decided(approvedDecision, targets.schedule)),
-	approvalDecisionAction('send_billing_schedule_back', decided(sentBackDecision, targets.schedule))
+	approvalDecisionAction('send_billing_schedule_back', decided(sentBackDecision, targets.schedule)),
+	...booksBillApprovalActions
 ];
