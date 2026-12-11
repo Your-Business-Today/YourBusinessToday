@@ -10,7 +10,8 @@ export const projectSegments = {
 	documents: 'documents',
 	deleted: 'deleted',
 	goals: 'goals',
-	people: 'people'
+	people: 'people',
+	agentSkills: 'agent-skills'
 } as const;
 
 /** What the board's address can name: the department open on it. */
