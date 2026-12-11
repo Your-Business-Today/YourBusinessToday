@@ -10,7 +10,10 @@ import { pressing } from '$lib/server/books/presses/booksPress';
 import { moneyOutPresses } from '$lib/server/books/presses/moneyOutPresses';
 import { cashflowWeekPresses } from '$lib/server/books/presses/cashflowWeekPresses';
 import { readCashflowWeeksOnPage } from '$lib/server/books/cashflowWeeks/cashflowWeeksOnPage';
+import { forecastAgainstActualOnPage } from '$lib/server/books/cashflowSnapshots/snapshotsOnPage';
 import type { Actions, PageServerLoad } from './$types';
+
+const latestFinishedWeeksShown = 4;
 
 /** The layout has already let the person into the organisation's books, so the service client may read its forecast. */
 export const load: PageServerLoad = async ({ parent, url }) => {
@@ -18,13 +21,18 @@ export const load: PageServerLoad = async ({ parent, url }) => {
 	const today = ukClockAt(new Date()).date;
 	const supabase = supabaseServiceClient();
 	const endOfTheForecast = null;
-	const [{ forecast, items, loanBudgets }, { byMonth, projections }, weekly] = await Promise.all([
+	const [{ forecast, items, loanBudgets }, { byMonth, projections }, weekly, againstActual] = await Promise.all([
 		readCashflowForecast(supabase, booksOrganisation.id, today),
 		readCostProjections(supabase, booksOrganisation.id, today, endOfTheForecast),
-		readCashflowWeeksOnPage(supabase, booksOrganisation.id, today, url.searchParams)
+		readCashflowWeeksOnPage(supabase, booksOrganisation.id, today, url.searchParams),
+		forecastAgainstActualOnPage(supabase, booksOrganisation.id, today)
 	]);
+	const { finishedWeeks, forecastStanding, snapshotsHref } = againstActual;
 	return {
 		...weekly,
+		finishedWeeks: finishedWeeks.slice(0, latestFinishedWeeksShown),
+		forecastStanding,
+		snapshotsHref,
 		projections: costProjectionRowsOf(projections),
 		projectionMonthInWords: describeMonth(byMonth),
 		standing: describeCashflowStanding(forecast, today),

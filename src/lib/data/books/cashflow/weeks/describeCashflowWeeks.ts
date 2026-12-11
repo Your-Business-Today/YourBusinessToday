@@ -15,7 +15,8 @@ export function proposedWords(week: CashflowWeek, isCountingProposed: boolean): 
 	return `; proposed ${formatPoundsAndPence(week.proposed)} net, ${isCountingProposed ? 'counted' : 'left out'}`;
 }
 
-function weekWords(week: CashflowWeek, isCountingProposed: boolean): string {
+/** One week in one line, as the connector lists the weeks. */
+export function weekWords(week: CashflowWeek, isCountingProposed: boolean): string {
 	const groups = groupWords(week);
 	const balance = week.closingBalance === null ? '' : `, ${formatPoundsAndPence(week.closingBalance)} at bank after`;
 	const figures = `in ${formatPoundsAndPence(week.moneyIn)}, out ${formatPoundsAndPence(week.moneyOut)}, net ${formatPoundsAndPence(week.net)}${balance}`;

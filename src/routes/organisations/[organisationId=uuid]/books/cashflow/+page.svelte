@@ -6,6 +6,7 @@
 	import CashflowItemModal from '$lib/components/books/CashflowItemModal.svelte';
 	import CashflowForecastTable from '$lib/components/books/CashflowForecastTable.svelte';
 	import CashflowWeeksTable from '$lib/components/books/CashflowWeeksTable.svelte';
+	import ForecastAgainstActualTable from '$lib/components/books/ForecastAgainstActualTable.svelte';
 	import CostCentreFilter from '$lib/components/books/CostCentreFilter.svelte';
 	import CashflowItemsTable from '$lib/components/books/CashflowItemsTable.svelte';
 	import CostProjectionTable from '$lib/components/books/CostProjectionTable.svelte';
@@ -19,6 +20,7 @@
 	const pressMessage = $derived(form?.pressMessage);
 	let isAddingItem = $state(false);
 	const { standing, months, items, loanBudgets, projections, projectionMonthInWords, booksOrganisation } = $derived(data);
+	const { finishedWeeks, forecastStanding, snapshotsHref } = $derived(data);
 	const { weeks, weekPaths, weeksStanding, costCentres, chosenCostCentreId, isLeavingOutProposed, placings } = $derived(data);
 </script>
 
@@ -39,6 +41,10 @@
 		<CostCentreFilter {costCentres} chosen={chosenCostCentreId} {isLeavingOutProposed} />
 		<p class="mb-3 text-sm text-ink-subtle">{weeksStanding}</p>
 		<CashflowWeeksTable {weeks} {weekPaths} />
+	</DashboardPanel>
+	<DashboardPanel title="Forecast against actual" count={finishedWeeks.length}>
+		<p class="mb-3 text-sm text-ink-subtle">{forecastStanding} <a href={snapshotsHref} class="underline">Every snapshot</a></p>
+		<ForecastAgainstActualTable weeks={finishedWeeks} />
 	</DashboardPanel>
 	<DashboardPanel title="Twelve-month forecast" count={months.length}>
 		<CashflowForecastTable {months} />
