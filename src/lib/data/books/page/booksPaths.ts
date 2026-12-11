@@ -5,6 +5,8 @@ import { spanQueryOf, type EntriesSpan } from './booksPeriodQuery';
 const accountsSegment = 'accounts';
 const invoicesSegment = 'invoices';
 const invoicePdfSegment = 'pdf';
+const newInvoiceSegment = 'new';
+const newScheduleSegment = 'new-schedule';
 
 /** The books page of an organisation, as the side bar opens it. */
 export function booksPathOf(organisationId: string): string {
@@ -25,6 +27,16 @@ export function booksPathOver(organisationId: string, span: EntriesSpan): string
 /** The page listing every one of the organisation's invoices by status, with its customers and billing schedules. */
 export function booksInvoicesPathOf(organisationId: string): string {
 	return `${booksPathOf(organisationId)}/${invoicesSegment}`;
+}
+
+/** The page where a person drafts an invoice to one of the organisation's customers. */
+export function booksNewInvoicePathOf(organisationId: string): string {
+	return `${booksInvoicesPathOf(organisationId)}/${newInvoiceSegment}`;
+}
+
+/** The page where a person sets up what one of the organisation's customers is billed again and again. */
+export function booksNewSchedulePathOf(organisationId: string): string {
+	return `${booksInvoicesPathOf(organisationId)}/${newScheduleSegment}`;
 }
 
 /** The page that shows one of the organisation's invoices as a document, to the people keeping its books. */

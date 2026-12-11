@@ -3,7 +3,7 @@
 	import FormField from '$lib/components/site/FormField.svelte';
 	import { moneyColumnLimits } from '$lib/data/books/moneyColumn';
 	import { pennyStep } from './billingFormChoices';
-	import type { BillingLineDraft } from '$lib/data/books/billingScheduleDraft';
+	import type { BillingLineDraft } from '$lib/data/books/billingLineDraft';
 	import type { BillingChoice } from '$lib/data/books/organisationBilling';
 
 	let {

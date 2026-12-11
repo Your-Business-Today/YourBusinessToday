@@ -1,36 +1,36 @@
 <script lang="ts">
 	import BillingScheduleLineRow from './BillingScheduleLineRow.svelte';
 	import Button from '$lib/components/site/Button.svelte';
-	import { blankLineDraft, draftTotal, type BillingScheduleDraft } from '$lib/data/books/billingScheduleDraft';
+	import { blankLineDraft, linesTotal, type BillingLineDraft } from '$lib/data/books/billingLineDraft';
 	import { formatPoundsAndPence } from '$lib/data/books/money';
 	import type { BillingChoice } from '$lib/data/books/organisationBilling';
 
 	let {
-		draft = $bindable(),
+		lines = $bindable(),
 		incomeAccounts,
-		costCentres
-	}: { draft: BillingScheduleDraft; incomeAccounts: BillingChoice[]; costCentres: BillingChoice[] } = $props();
+		costCentres,
+		legend = 'Lines on each invoice'
+	}: { lines: BillingLineDraft[]; incomeAccounts: BillingChoice[]; costCentres: BillingChoice[]; legend?: string } = $props();
 
 	const fewestLines = 1;
-	const total = $derived(draftTotal(draft));
-	const lines = $derived(draft.lines);
+	const total = $derived(linesTotal(lines));
 	const canRemove = $derived(lines.length > fewestLines);
 	const firstIncomeAccountId = $derived(incomeAccounts[0]?.id ?? '');
 
 	function addLine() {
-		draft.lines = [...lines, blankLineDraft(firstIncomeAccountId)];
+		lines = [...lines, blankLineDraft(firstIncomeAccountId)];
 	}
 
 	function removeLine(position: number) {
-		draft.lines = lines.filter((_line, index) => index !== position);
+		lines = lines.filter((_line, index) => index !== position);
 	}
 </script>
 
 <fieldset class="flex flex-col gap-3">
-	<legend class="mb-2 font-display text-sm font-semibold text-ink">Lines on each invoice</legend>
-	{#each draft.lines as _line, position (position)}
+	<legend class="mb-2 font-display text-sm font-semibold text-ink">{legend}</legend>
+	{#each lines as _line, position (position)}
 		<BillingScheduleLineRow
-			bind:line={draft.lines[position]}
+			bind:line={lines[position]}
 			lineNumber={position + 1}
 			{canRemove}
 			{incomeAccounts}
