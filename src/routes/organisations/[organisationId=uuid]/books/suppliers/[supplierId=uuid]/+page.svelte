@@ -4,6 +4,9 @@
 	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
 	import SupplierBillsTable from '$lib/components/books/SupplierBillsTable.svelte';
 	import SupplierSettingsForm from '$lib/components/books/SupplierSettingsForm.svelte';
+	import StatementsTable from '$lib/components/books/StatementsTable.svelte';
+	import FileStatementForm from '$lib/components/books/FileStatementForm.svelte';
+	import { booksStatementPathOf } from '$lib/data/books/page/booksPaths';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import { formatPoundsAndPence } from '$lib/data/books/money';
@@ -11,7 +14,8 @@
 
 	let { data, form } = $props();
 
-	const { supplier, suppliersHref, booksOrganisation } = $derived(data);
+	const { supplier, statements, suppliersHref, booksOrganisation } = $derived(data);
+	const statementHrefOf = (statementId: string) => booksStatementPathOf(booksOrganisation.id, supplier.id, statementId);
 	const crumbs = $derived([{ label: framePageLabels.suppliers, href: suppliersHref }]);
 	const pressMessage = $derived(form?.pressMessage);
 </script>
@@ -28,6 +32,12 @@
 	<FlashMessage message={pressMessage} />
 	<DashboardPanel title="Bills">
 		<SupplierBillsTable bills={supplier.bills} />
+	</DashboardPanel>
+	<DashboardPanel title="Statements">
+		<StatementsTable {statements} hrefOf={statementHrefOf} />
+	</DashboardPanel>
+	<DashboardPanel title="File a statement">
+		<FileStatementForm />
 	</DashboardPanel>
 	<DashboardPanel title="Group and email">
 		<SupplierSettingsForm {supplier} />
