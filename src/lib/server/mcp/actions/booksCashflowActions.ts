@@ -8,6 +8,7 @@ import { booksOrganisationField } from './booksFields';
 import { cashflowItemChangeFields, newCashflowItemFields } from './booksCashflowFields';
 import { describeCashflowForecast, describeCashflowItemLine } from './describeCashflowForecast';
 import type { McpAction } from '../actionTypes';
+import { booksCashflowWeekActions } from './booksCashflowWeekActions';
 
 const onlyTheDirectorsFigures =
 	'Take every figure from the directors as they gave it; never estimate one. Running billing schedules are already counted ' +
@@ -64,5 +65,6 @@ export const booksCashflowActions: McpAction[] = [
 				const { before, after } = await changeCashflowItem(caller.supabase, organisation.id, input);
 				return `Changed in ${organisation.name}'s cashflow forecast. It read:\n${describeCashflowItemLine(before)}\nIt now reads:\n${describeCashflowItemLine(after)}`;
 			})
-	})
+	}),
+	...booksCashflowWeekActions
 ];

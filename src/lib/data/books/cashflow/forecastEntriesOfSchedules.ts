@@ -31,7 +31,8 @@ function entriesOfSchedule(schedule: ScheduleToForecast, lastMonth: MonthKey, bo
 		.map((month) => ({ month, source, direction: CashflowDirections.moneyIn, amount: total }));
 }
 
-function invoiceDatesOf(schedule: ScheduleToForecast, lastMonth: MonthKey): string[] {
+/** Every invoice date a schedule will raise from its next one to the last month given, stopping at its last date. */
+export function invoiceDatesOf(schedule: ScheduleToForecast, lastMonth: MonthKey): string[] {
 	const dates: string[] = [];
 	let invoiceDate = schedule.nextInvoiceDate;
 	while (monthOfDay(invoiceDate) <= lastMonth && (schedule.endsOn === null || invoiceDate <= schedule.endsOn)) {

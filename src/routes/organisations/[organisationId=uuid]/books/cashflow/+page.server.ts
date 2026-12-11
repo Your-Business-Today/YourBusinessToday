@@ -8,19 +8,23 @@ import { describeMonth } from '$lib/data/books/monthKey';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { pressing } from '$lib/server/books/presses/booksPress';
 import { moneyOutPresses } from '$lib/server/books/presses/moneyOutPresses';
+import { cashflowWeekPresses } from '$lib/server/books/presses/cashflowWeekPresses';
+import { readCashflowWeeksOnPage } from '$lib/server/books/cashflowWeeks/cashflowWeeksOnPage';
 import type { Actions, PageServerLoad } from './$types';
 
 /** The layout has already let the person into the organisation's books, so the service client may read its forecast. */
-export const load: PageServerLoad = async ({ parent }) => {
+export const load: PageServerLoad = async ({ parent, url }) => {
 	const { booksOrganisation } = await parent();
 	const today = ukClockAt(new Date()).date;
 	const supabase = supabaseServiceClient();
 	const endOfTheForecast = null;
-	const [{ forecast, items, loanBudgets }, { byMonth, projections }] = await Promise.all([
+	const [{ forecast, items, loanBudgets }, { byMonth, projections }, weekly] = await Promise.all([
 		readCashflowForecast(supabase, booksOrganisation.id, today),
-		readCostProjections(supabase, booksOrganisation.id, today, endOfTheForecast)
+		readCostProjections(supabase, booksOrganisation.id, today, endOfTheForecast),
+		readCashflowWeeksOnPage(supabase, booksOrganisation.id, today, url.searchParams)
 	]);
 	return {
+		...weekly,
 		projections: costProjectionRowsOf(projections),
 		projectionMonthInWords: describeMonth(byMonth),
 		standing: describeCashflowStanding(forecast, today),
@@ -32,5 +36,6 @@ export const load: PageServerLoad = async ({ parent }) => {
 
 export const actions = {
 	addCashflowItem: pressing(moneyOutPresses.addCashflowItem),
-	changeCashflowItem: pressing(moneyOutPresses.changeCashflowItem)
+	changeCashflowItem: pressing(moneyOutPresses.changeCashflowItem),
+	placeCashflowItem: pressing(cashflowWeekPresses.placeCashflowItem)
 } satisfies Actions;
