@@ -34,5 +34,7 @@ export const booksTablesKeptByOrganisation = [
 	'books_cost_share_closed_parts',
 	'books_azure_cost_sources',
 	'books_record_approvers',
-	'books_approval_decisions'
+	'books_approval_decisions',
+	'books_suppliers',
+	'books_bills'
 ];

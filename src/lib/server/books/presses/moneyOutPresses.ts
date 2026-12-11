@@ -1,10 +1,11 @@
 import { moneyOutFormFields } from '$lib/data/books/presses/moneyOutForms';
 import type { BooksPressDefinition } from './booksPress';
 import { emptiedAsNoneOf, tickedFieldsOf, typedFieldsOf } from './pressFields';
+import { billFieldNames } from './supplierPresses';
 
 const { bankLineId, cashflowItemId, expenseId } = moneyOutFormFields;
 
-const costNames = ['expenseDate', 'supplier', 'description', 'amount', 'expenseAccountId', 'costCentreId'];
+const costNames = ['expenseDate', 'supplier', 'description', 'amount', 'expenseAccountId', 'costCentreId', ...billFieldNames];
 const matchedCostNames = ['supplier', 'description', 'expenseAccountId', 'costCentreId'];
 const cashflowNames = ['title', 'direction', 'amount', 'repeats', 'firstMonth'];
 const upFront = ['isPaidUpFront'];
