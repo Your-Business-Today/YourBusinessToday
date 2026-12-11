@@ -43,8 +43,8 @@ export function invoiceDocumentOf(sources: InvoiceDocumentSources): InvoiceDocum
 		notes,
 		total,
 		amountPaid,
-		seller: sellerOf(sources.seller, sources.settings),
-		customer: customerOf(sources.customer),
+		seller: sellerPartyOf(sources.seller, sources.settings),
+		customer: customerPartyOf(sources.customer),
 		lines: invoice.lines.map(({ id: lineId, description, quantity, unitPrice, amount }) => ({ id: lineId, description, quantity, unitPrice, amount })),
 		amountOwed: differenceOf(total, amountPaid),
 		paidInFullOn: paidInFullOn(invoice),
@@ -52,20 +52,23 @@ export function invoiceDocumentOf(sources: InvoiceDocumentSources): InvoiceDocum
 	};
 }
 
-function sellerOf(seller: OrganisationDetails, settings: BooksSettings | null): DocumentParty {
+/** The seller as its documents name it: its trading name, address, email and the company facts it states. */
+export function sellerPartyOf(seller: OrganisationDetails, settings: BooksSettings | null): DocumentParty {
 	const tradingName = settings?.companyName ?? '';
 	const name = tradingName === '' ? seller.name : tradingName;
 	const facts = companyDetails.fields.map((field) => ({ label: field.label, value: seller[field.key] }));
 	return { name, address: settings?.companyAddress ?? '', email: settings?.companyEmail ?? '', facts: onlyTheGiven(facts) };
 }
 
-function customerOf(customer: CustomerDetails | null): DocumentParty {
+/** The customer as a document addresses it. */
+export function customerPartyOf(customer: CustomerDetails | null): DocumentParty {
 	if (customer === null) return { name: '', address: '', email: '', facts: [] };
 	const contact = { label: 'For the attention of', value: customer.contactName };
 	return { name: customer.name, address: customer.address, email: customer.email, facts: onlyTheGiven([contact]) };
 }
 
-function howToPayOf(settings: BooksSettings | null, printedNumber: string): HowToPay {
+/** How the customer pays the seller, quoting what is given. */
+export function howToPayOf(settings: BooksSettings | null, printedNumber: string): HowToPay {
 	const bankFacts = [
 		{ label: 'Account name', value: settings?.bankAccountName ?? '' },
 		{ label: 'Sort code', value: settings?.bankSortCode ?? '' },
