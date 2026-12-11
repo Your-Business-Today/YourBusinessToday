@@ -25,6 +25,7 @@ type ModuleSubpage = { segment: string; label: string; icon: LineIconKind };
 
 const moduleSubpages: Partial<Record<OrganisationModule, ModuleSubpage[]>> = {
 	books: [
+		{ segment: 'reports', label: framePageLabels.everyReport, icon: 'fileText' },
 		{ segment: 'invoices', label: framePageLabels.invoices, icon: 'fileText' },
 		{ segment: 'aged-debts', label: framePageLabels.agedDebts, icon: 'handshake' },
 		{ segment: 'chases', label: framePageLabels.chases, icon: 'phone' },
