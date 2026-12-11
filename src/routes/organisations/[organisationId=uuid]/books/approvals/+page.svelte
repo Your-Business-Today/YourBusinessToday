@@ -3,13 +3,14 @@
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
 	import RecordApproversTable from '$lib/components/books/RecordApproversTable.svelte';
+	import AwaitingApprovalPanel from '$lib/components/books/AwaitingApprovalPanel.svelte';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data, form } = $props();
 
 	const approvalsTitle = framePageLabels.approvals;
-	const { approvers, booksOrganisation, canManageBooks } = $derived(data);
+	const { approvers, booksOrganisation, canManageBooks, awaiting, canApprove } = $derived(data);
 	const pressMessage = $derived(form?.pressMessage);
 </script>
 
@@ -26,7 +27,8 @@
 
 <div class={workspaceBodyClasses}>
 	<FlashMessage message={pressMessage} />
-	<DashboardPanel>
+	<AwaitingApprovalPanel {awaiting} organisationId={booksOrganisation.id} {canApprove} />
+	<DashboardPanel title="Who approves">
 		<RecordApproversTable {approvers} canChoose={canManageBooks} />
 	</DashboardPanel>
 </div>
