@@ -3,18 +3,23 @@
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import ChasesDueTable from '$lib/components/books/ChasesDueTable.svelte';
 	import ChasesTable from '$lib/components/books/ChasesTable.svelte';
+	import ChaserList from '$lib/components/books/ChaserList.svelte';
+	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import type { Chase, RegisteredChase } from '$lib/data/books/chases/chase';
+	import type { ChaserDraft, ListedChaserDraft } from '$lib/data/books/chasers/chaserDraft';
 	import { booksCustomerDebtsPathOf } from '$lib/data/books/page/agedDebtPaths';
 
-	let { data } = $props();
+	let { data, form } = $props();
 
 	const chasesTitle = framePageLabels.chases;
-	const { booksOrganisation, register } = $derived(data);
+	const { booksOrganisation, register, chasers } = $derived(data);
+	const pressMessage = $derived(form?.pressMessage);
 	const { due, chases } = $derived(register);
 	const customerHrefOf = (customerId: string) => booksCustomerDebtsPathOf(booksOrganisation.id, customerId);
 	const customerNameOf = (chase: Chase) => (chase as RegisteredChase).customerName;
+	const chaserCustomerOf = (chaser: ChaserDraft) => (chaser as ListedChaserDraft).customerName;
 </script>
 
 <svelte:head>
@@ -29,8 +34,12 @@
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
+	<FlashMessage message={pressMessage} />
 	<DashboardPanel title="Due to chase today">
 		<ChasesDueTable {due} hrefOf={customerHrefOf} />
+	</DashboardPanel>
+	<DashboardPanel title="Chasers waiting to send">
+		<ChaserList {chasers} customerNameOf={chaserCustomerOf} />
 	</DashboardPanel>
 	<DashboardPanel title="The register">
 		<ChasesTable {chases} {customerNameOf} />

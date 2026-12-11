@@ -5,6 +5,8 @@
 	import ChaseStandingsTable from '$lib/components/books/ChaseStandingsTable.svelte';
 	import ChasesTable from '$lib/components/books/ChasesTable.svelte';
 	import RecordChaseForm from '$lib/components/books/RecordChaseForm.svelte';
+	import ChaserList from '$lib/components/books/ChaserList.svelte';
+	import WriteChaserForm from '$lib/components/books/WriteChaserForm.svelte';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import { formatPoundsAndPence } from '$lib/data/books/money';
@@ -12,7 +14,7 @@
 
 	let { data, form } = $props();
 
-	const { booksOrganisation, asAt, debts, standings, chases, agedDebtsHref } = $derived(data);
+	const { booksOrganisation, asAt, customer, debts, standings, chases, chasers, agedDebtsHref } = $derived(data);
 	const { customerName, customerId } = $derived(debts);
 	const crumbs = $derived([{ label: framePageLabels.agedDebts, href: agedDebtsHref }]);
 	const statementHref = $derived(customerStatementPdfPathOf(booksOrganisation.id, customerId));
@@ -36,7 +38,13 @@
 	<DashboardPanel title="Unpaid invoices">
 		<ChaseStandingsTable {standings} />
 	</DashboardPanel>
+	<DashboardPanel title="Chasers waiting to send">
+		<ChaserList {chasers} />
+	</DashboardPanel>
 	{#if hasDebts}
+		<DashboardPanel title="Write a chaser">
+			<WriteChaserForm {standings} customerEmail={customer.email} />
+		</DashboardPanel>
 		<DashboardPanel title="Record a chase">
 			<RecordChaseForm {standings} today={asAt} />
 		</DashboardPanel>

@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Chase } from '$lib/data/books/chases/chase';
 import type { ChaseMethod } from '$lib/data/books/chases/chaseRules';
 import { invoiceNumberAsPrinted } from '$lib/server/books/invoiceNamings';
+import { findInvoiceNumbers } from './invoiceNumbers';
 import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const chasesTable = 'books_invoice_chases';
@@ -20,7 +21,6 @@ type ChaseRow = {
 	recorded_at: string;
 };
 type CoveredRow = { chase_id: string; invoice_id: string };
-type NumberRow = { id: string; invoice_number: number };
 
 const chaseColumns = 'id, customer_id, chased_on, method, note, promised_amount, promised_on, next_chase_on, chased_by_name, recorded_at';
 
@@ -40,13 +40,6 @@ async function readCovered(supabase: SupabaseClient, chaseIds: string[]): Promis
 	return data as CoveredRow[];
 }
 
-async function numbersOfInvoices(supabase: SupabaseClient, invoiceIds: string[]): Promise<Map<string, number>> {
-	if (invoiceIds.length === 0) return new Map();
-	const { data, error } = await supabase.from('books_invoices').select('id, invoice_number').in('id', invoiceIds);
-	if (error) throw error;
-	return new Map((data as NumberRow[]).map((row) => [row.id, row.invoice_number]));
-}
-
 const amountOf = (amount: number | string | null) => (amount === null ? null : Number(amount));
 
 function chaseOf(row: ChaseRow, invoiceIds: string[], printedOf: (invoiceId: string) => string): Chase {
@@ -60,7 +53,7 @@ function chaseOf(row: ChaseRow, invoiceIds: string[], printedOf: (invoiceId: str
 export async function findChases(supabase: SupabaseClient, organisationId: string, asked: { customerId: string | null; invoicePrefix: string }): Promise<Chase[]> {
 	const rows = await selectChases(supabase, organisationId, asked.customerId);
 	const covered = await readCovered(supabase, rows.map((row) => row.id));
-	const numbers = await numbersOfInvoices(supabase, [...new Set(covered.map((row) => row.invoice_id))]);
+	const numbers = await findInvoiceNumbers(supabase, [...new Set(covered.map((row) => row.invoice_id))]);
 	const printedOf = (invoiceId: string) => invoiceNumberAsPrinted(asked, numbers.get(invoiceId) ?? 0);
 	const invoicesOf = (chaseId: string) => covered.filter((row) => row.chase_id === chaseId).map((row) => row.invoice_id);
 	return rows.map((row) => chaseOf(row, invoicesOf(row.id), printedOf));
