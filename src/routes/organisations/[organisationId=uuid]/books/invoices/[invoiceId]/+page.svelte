@@ -23,7 +23,7 @@
 			{#if hasPresses || pressMessage !== undefined}
 				<InvoicePressesPanel {document} {pressMessage} {approval} />
 			{/if}
-			<InvoiceCostsPanel {carried} {costHrefOf} />
+			<InvoiceCostsPanel {carried} revenue={document.total} {costHrefOf} />
 			<InvoiceDateHistoryPanel {redating} issueDate={document.issueDate} {redateMessage} />
 		</div>
 	{/snippet}
