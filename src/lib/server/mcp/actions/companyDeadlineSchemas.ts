@@ -1,9 +1,15 @@
 import { payePaymentChoices, vatPeriodChoices } from '$lib/data/companyDeadlines/taxRegistrations';
+import { deadlineMarkLimits } from '$lib/data/companyDeadlines/deadlineMarks';
 import { textField } from '../actionTypes';
 
 export const deadlinesOrganisationField = textField(
 	'The organisation whose deadlines these are, as list_organisations gives it; Deadlines must be switched on for it'
 );
+
+export const markedDeadlineFields = {
+	deadlineKey: textField(`The deadline's key as read_company_deadlines gives it, at most ${deadlineMarkLimits.longestKey} characters`),
+	dueOn: textField('The day the deadline falls due, as YYYY-MM-DD, as read_company_deadlines gives it')
+};
 
 export const taxRegistrationFields = {
 	vatPeriods: {

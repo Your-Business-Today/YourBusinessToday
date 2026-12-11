@@ -10,6 +10,7 @@ export type CompanyDeadline = {
 	dueOn: string;
 	detail: string;
 	isOverdue: boolean;
+	isDone: boolean;
 	origin: DeadlineOrigin;
 	sourceUrl: string;
 	ruleCheckedOn: string;

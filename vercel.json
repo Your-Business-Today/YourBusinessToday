@@ -20,6 +20,10 @@
 			"schedule": "15 5 * * *"
 		},
 		{
+			"path": "/api/watch/deadline_warnings",
+			"schedule": "25 6 * * *"
+		},
+		{
 			"path": "/api/watch/fill_territories",
 			"schedule": "20 2 * * *"
 		},

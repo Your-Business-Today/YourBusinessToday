@@ -16,5 +16,6 @@ export function describeCompanyDeadlines(organisationName: string, view: Company
 
 function deadlineLine(deadline: CompanyDeadline): string {
 	const source = `${deadline.sourceUrl}, checked ${dayInWords(deadline.ruleCheckedOn)}`;
-	return `- ${dayInWords(deadline.dueOn)}: ${deadline.title} (${standingOf(deadline)}). ${deadline.detail} Rule: ${source}.`;
+	const marking = `deadlineKey ${deadline.key}, dueOn ${deadline.dueOn}`;
+	return `- ${dayInWords(deadline.dueOn)}: ${deadline.title} (${standingOf(deadline)}). ${deadline.detail} Rule: ${source}. To mark it done: ${marking}.`;
 }

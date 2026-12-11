@@ -16,6 +16,7 @@ function accountsDeadline(dates: CompanyStatutoryDates): CompanyDeadline | null 
 		dueOn: dates.accountsNextDueOn,
 		detail: periodWords('The accounts made up to', dates.accountsNextMadeUpTo),
 		isOverdue: dates.isAccountsOverdue,
+		isDone: false,
 		origin: deadlineOrigins.companiesHouse,
 		...citing(statutoryDateSources.annualAccounts)
 	};
@@ -29,6 +30,7 @@ function confirmationDeadline(dates: CompanyStatutoryDates): CompanyDeadline | n
 		dueOn: dates.confirmationNextDueOn,
 		detail: periodWords('The statement made up to', dates.confirmationNextMadeUpTo),
 		isOverdue: dates.isConfirmationOverdue,
+		isDone: false,
 		origin: deadlineOrigins.companiesHouse,
 		...citing(statutoryDateSources.confirmationStatement)
 	};
