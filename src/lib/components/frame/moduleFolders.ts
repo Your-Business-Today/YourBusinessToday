@@ -14,6 +14,7 @@ export const framePageLabels = {
 	bank: 'Bank',
 	loans: 'Loans',
 	cashflow: 'Cashflow',
+	approvals: 'Approvals',
 	domain: 'Domain',
 	workflowMap: 'Workflow map'
 } as const;
@@ -38,7 +39,8 @@ const moduleSubpages: Partial<Record<OrganisationModule, ModuleSubpage[]>> = {
 		{ segment: 'costs', label: framePageLabels.costs, icon: 'receipt' },
 		{ segment: 'bank', label: framePageLabels.bank, icon: 'landmark' },
 		{ segment: 'loans', label: framePageLabels.loans, icon: 'handCoins' },
-		{ segment: 'cashflow', label: framePageLabels.cashflow, icon: 'trendingUp' }
+		{ segment: 'cashflow', label: framePageLabels.cashflow, icon: 'trendingUp' },
+		{ segment: 'approvals', label: framePageLabels.approvals, icon: 'shield' }
 	]
 };
 
