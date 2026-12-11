@@ -6,6 +6,7 @@
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import { formatBritishDate } from '$lib/data/britishDate';
+	import { finalisedPeriodsPathOf } from '$lib/data/books/page/finalisedPeriodPaths';
 
 	let { data } = $props();
 
@@ -27,6 +28,7 @@
 		{#if period}
 			Every report of {booksOrganisation.name}'s books for {formatBritishDate(period.start)} to {formatBritishDate(period.end)}, to open or download as a spreadsheet.
 		{/if}
+		The statements of a period a director has finalised are kept under <a href={finalisedPeriodsPathOf(booksOrganisation.id)} class="underline">Finalised periods</a>.
 	</p>
 </WorkspaceHeader>
 

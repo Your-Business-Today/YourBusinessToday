@@ -48,5 +48,6 @@ export const booksTablesKeptByOrganisation = [
 	'books_chaser_drafts',
 	'books_chaser_draft_invoices',
 	'books_cashflow_snapshots',
-	'books_cost_allocations'
+	'books_cost_allocations',
+	'books_finalised_periods'
 ];

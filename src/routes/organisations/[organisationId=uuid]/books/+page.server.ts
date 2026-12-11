@@ -7,6 +7,8 @@ import { requireOrganisationModule } from '$lib/server/auth/requireOrganisationM
 import { readBooksReports } from '$lib/server/books/booksPageReports';
 import { closeBooksFromForm, readBooksClosingStanding } from '$lib/server/books/booksClosingPage';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
+import { pressing } from '$lib/server/books/presses/booksPress';
+import { finalisingPresses } from '$lib/server/books/presses/finalisingPresses';
 import type { Actions, PageServerLoad } from './$types';
 
 /** The layout has already let the person into the organisation's books, so the service client may read its shared costs and closes. */
@@ -30,5 +32,6 @@ export const actions: Actions = {
 		const today = ukClockAt(new Date()).date;
 		const closer = { accountId: user.id };
 		return closeBooksFromForm(supabaseServiceClient(), organisation.id, await request.formData(), closer, today);
-	}
+	},
+	finalisePeriod: pressing(finalisingPresses.finalisePeriod)
 };
