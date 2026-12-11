@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { DocumentParty, InvoiceDocument } from '$lib/data/books/invoiceDocument';
+import type { InvoiceDocument } from '$lib/data/books/invoiceDocument';
 import { noRecipientRefusal, recipientOf, sendingStatusRefusal, sendToRefusal } from '$lib/data/books/invoiceSendingRules';
 import { validateRecordId } from '$lib/data/isUuid';
 import type { EmailDelivery } from '$lib/data/emailDelivery';
@@ -14,6 +14,7 @@ import { findInvoiceDocument } from './invoiceDocument';
 import { findInvoiceHeader } from './invoices';
 import { invoicePdfAttachmentOf } from './invoicePdf/invoicePdfAttachment';
 import { keepInvoiceSending } from './invoiceSendings';
+import { sellersCopyOf } from './sellersCopy';
 
 /** Which invoice to email, where to, and who asked: a person's account, or none for a run that sends by itself. */
 export type InvoiceSendingRequest = { organisationId: string; invoiceId: unknown; to: unknown; sentByAccountId: string | null };
@@ -46,12 +47,6 @@ async function invoiceEmailOf(supabase: SupabaseClient, organisationId: string, 
 	const attachments = [await invoicePdfAttachmentOf(document)];
 	const email = { from: accountsSenderFor(document.seller), to: sentTo, subject: invoiceEmailSubject(document), html: renderInvoiceEmail({ document, portalUrl }), attachments };
 	return { ...email, ...sellersCopyOf(document.seller) };
-}
-
-/** Replies and a copy go to the seller's company email in the books, when they keep one. */
-function sellersCopyOf(seller: DocumentParty): Pick<TransactionalEmail, 'replyTo' | 'bcc'> {
-	if (seller.email === '') return {};
-	return { replyTo: seller.email, bcc: seller.email };
 }
 
 /** The invoice in the portal's Billing, when its customer is a client on the register; only Your Business Today's own books link one. */

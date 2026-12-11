@@ -8,6 +8,7 @@ import { answerOrRefusal, booksRefusalOpenings } from './booksAnswer';
 import { booksOrganisationField } from './booksFields';
 import { customerIdField } from './booksCustomerFields';
 import { booksChaseActions } from './booksChaseActions';
+import { booksChaserActions } from './booksChaserActions';
 
 export const booksAgedDebtActions: McpAction[] = [
 	moduleAction('books', {
@@ -35,5 +36,6 @@ export const booksAgedDebtActions: McpAction[] = [
 				return describeCustomerDebts(debts, customerStatementAddressOf(organisation.id, debts.customerId));
 			})
 	}),
-	...booksChaseActions
+	...booksChaseActions,
+	...booksChaserActions
 ];

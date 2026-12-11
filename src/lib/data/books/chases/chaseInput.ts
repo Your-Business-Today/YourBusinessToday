@@ -2,6 +2,7 @@ import { validateIsoDate } from '$lib/data/books/isoDate';
 import { validateMoney } from '$lib/data/books/moneyColumn';
 import { validateRecordId } from '$lib/data/isUuid';
 import type { ChaseInput } from './chase';
+import { invoiceIdsGiven } from './chaseInvoiceIds';
 import { chaseLimits, chaseMethods, chaseRefusals, type ChaseMethod } from './chaseRules';
 
 const noAmount = 0;
@@ -23,14 +24,6 @@ function promisedAmountOf(candidate: unknown): number | null | { refusal: string
 	return amount;
 }
 
-function invoiceIdsOf(candidate: unknown): string[] | string {
-	if (!Array.isArray(candidate) || candidate.length === 0) return chaseRefusals.noInvoices;
-	if (candidate.length > chaseLimits.mostInvoices) return chaseRefusals.tooManyInvoices;
-	const ids = [...new Set(candidate.map((id) => String(id ?? '').trim()))];
-	const refusal = ids.map((id) => validateRecordId('invoiceIds', id)).find((found) => found !== null);
-	return refusal ?? ids;
-}
-
 const refusalIn = (values: unknown[]) => values.find((value): value is { refusal: string } => typeof value === 'object' && value !== null && 'refusal' in value);
 
 /** The chase as given, each value checked against its column, or the first refusal naming the field. */
@@ -44,7 +37,7 @@ export function readChaseInput(fields: Record<string, unknown>): ChaseInput | st
 	const [promisedAmount, promisedOn, nextChaseOn] = [promisedAmountOf(fields.promisedAmount), optionalDay('promisedOn', fields.promisedOn), optionalDay('nextChaseOn', fields.nextChaseOn)];
 	const refused = refusalIn([promisedAmount, promisedOn, nextChaseOn]);
 	if (refused !== undefined) return refused.refusal;
-	const invoiceIds = invoiceIdsOf(fields.invoiceIds);
+	const invoiceIds = invoiceIdsGiven(fields.invoiceIds);
 	if (typeof invoiceIds === 'string') return invoiceIds;
 	const given = { promisedAmount: promisedAmount as number | null, promisedOn: promisedOn as string | null, nextChaseOn: nextChaseOn as string | null };
 	return { customerId, chasedOn: fields.chasedOn as string, method: fields.method, note, ...given, invoiceIds };
