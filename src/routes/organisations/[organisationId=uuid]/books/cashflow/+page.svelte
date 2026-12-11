@@ -19,7 +19,7 @@
 	const pressMessage = $derived(form?.pressMessage);
 	let isAddingItem = $state(false);
 	const { standing, months, items, loanBudgets, projections, projectionMonthInWords, booksOrganisation } = $derived(data);
-	const { weeks, weeksStanding, costCentres, chosenCostCentreId, placings } = $derived(data);
+	const { weeks, weekPaths, weeksStanding, costCentres, chosenCostCentreId, isLeavingOutProposed, placings } = $derived(data);
 </script>
 
 <svelte:head>
@@ -36,9 +36,9 @@
 <div class={workspaceBodyClasses}>
 	<FlashMessage message={pressMessage} />
 	<DashboardPanel title="Thirteen weeks" count={weeks.length}>
-		<CostCentreFilter {costCentres} chosen={chosenCostCentreId} />
+		<CostCentreFilter {costCentres} chosen={chosenCostCentreId} {isLeavingOutProposed} />
 		<p class="mb-3 text-sm text-ink-subtle">{weeksStanding}</p>
-		<CashflowWeeksTable {weeks} />
+		<CashflowWeeksTable {weeks} {weekPaths} />
 	</DashboardPanel>
 	<DashboardPanel title="Twelve-month forecast" count={months.length}>
 		<CashflowForecastTable {months} />

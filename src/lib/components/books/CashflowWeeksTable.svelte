@@ -7,7 +7,7 @@
 	import { cashflowGroupLabels, cashflowGroups, type CashflowGroup } from '$lib/data/books/cashflow/weeks/cashflowGroups';
 	import type { CashflowWeek } from '$lib/data/books/cashflow/weeks/cashflowWeeks';
 
-	let { weeks }: { weeks: CashflowWeek[] } = $props();
+	let { weeks, weekPaths }: { weeks: CashflowWeek[]; weekPaths: Record<string, string> } = $props();
 
 	const emptyMessage = 'No week to show.';
 	const groupOf = (week: CashflowWeek, group: CashflowGroup) => week.groups[group];
@@ -17,17 +17,19 @@
 		{ key: 'weekOf', label: 'Week of' },
 		...groupColumns,
 		{ key: 'net', label: 'Net', isFigure: true },
+		{ key: 'proposed', label: 'Proposed', isFigure: true },
 		{ key: 'balance', label: 'At bank after', isFigure: true }
 	];
 </script>
 
 <RecordsTable label="Thirteen weeks" {columns} rows={weeks} keyOf={(week) => week.weekOf} {emptyMessage} isCardsOnPhone>
 	{#snippet cells(week)}
-		<RecordsCell label="Week of">{formatBritishDate(week.weekOf)}</RecordsCell>
+		<RecordsCell label="Week of"><a href={weekPaths[week.weekOf]} class="underline">{formatBritishDate(week.weekOf)}</a></RecordsCell>
 		{#each cashflowGroups as group (group)}
 			<RecordsCell kind="figure" label={cashflowGroupLabels[group]} isWideOnly>{formatPoundsAndPence(groupOf(week, group))}</RecordsCell>
 		{/each}
 		<RecordsCell kind="figure" label="Net">{formatPoundsAndPence(week.net)}</RecordsCell>
+		<RecordsCell kind="figure" label="Proposed">{formatPoundsAndPence(week.proposed)}</RecordsCell>
 		<RecordsCell kind="figure" label="At bank after">{balanceWords(week)}</RecordsCell>
 	{/snippet}
 </RecordsTable>
