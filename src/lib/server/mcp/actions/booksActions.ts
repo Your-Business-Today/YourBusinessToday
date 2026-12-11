@@ -44,6 +44,7 @@ import { booksApproverActions } from './booksApproverActions';
 import { booksApprovalActions } from './booksApprovalActions';
 import { booksSupplierActions } from './booksSupplierActions';
 import { booksAgedDebtActions } from './booksAgedDebtActions';
+import { booksCostMappingActions } from './booksCostMappingActions';
 import type { McpAction } from '../actionTypes';
 
 export const booksActions: McpAction[] = [
@@ -92,5 +93,6 @@ export const booksActions: McpAction[] = [
 	...booksApproverActions,
 	...booksApprovalActions,
 	...booksSupplierActions,
-	...booksAgedDebtActions
+	...booksAgedDebtActions,
+	...booksCostMappingActions
 ];

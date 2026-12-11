@@ -5,6 +5,7 @@
 	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
 	import Button from '$lib/components/site/Button.svelte';
 	import { booksNewCostPathOf } from '$lib/data/books/page/booksPaths';
+	import { costsToMapPathOf } from '$lib/data/books/page/costMappingPaths';
 	import CostsTable from '$lib/components/books/CostsTable.svelte';
 	import { costTabsOf } from '$lib/components/books/costTabs';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
@@ -32,6 +33,7 @@
 
 <WorkspaceHeader crumbs={[]} title={costsTitle}>
 	{#snippet actions()}
+		<Button href={costsToMapPathOf(booksOrganisation.id)}>Costs to map</Button>
 		<Button look="primary" href={booksNewCostPathOf(booksOrganisation.id)}>Record a cost</Button>
 	{/snippet}
 	<p class="text-sm text-ink-subtle">{describeOwedToSuppliers(costs)}</p>

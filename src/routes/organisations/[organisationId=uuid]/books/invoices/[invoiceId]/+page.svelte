@@ -2,12 +2,15 @@
 	import InvoiceDateHistoryPanel from '$lib/components/books/InvoiceDateHistoryPanel.svelte';
 	import InvoiceDocumentPage from '$lib/components/books/InvoiceDocumentPage.svelte';
 	import InvoicePressesPanel from '$lib/components/books/InvoicePressesPanel.svelte';
+	import InvoiceCostsPanel from '$lib/components/books/InvoiceCostsPanel.svelte';
+	import { costMappingPathOf } from '$lib/data/books/page/costMappingPaths';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { hasAnyPress, invoicePressesOf } from '$lib/data/books/presses/invoicePresses';
 
 	let { data, form } = $props();
 
-	const { document, booksOrganisation, invoicesHref, pdfHref, redating, approval } = $derived(data);
+	const { document, booksOrganisation, invoicesHref, pdfHref, redating, approval, carried } = $derived(data);
+	const costHrefOf = (expenseId: string) => costMappingPathOf(booksOrganisation.id, expenseId);
 	const crumbs = $derived([{ label: framePageLabels.invoices, href: invoicesHref }]);
 	const redateMessage = $derived(form?.redateMessage);
 	const pressMessage = $derived(form?.pressMessage);
@@ -20,6 +23,7 @@
 			{#if hasPresses || pressMessage !== undefined}
 				<InvoicePressesPanel {document} {pressMessage} {approval} />
 			{/if}
+			<InvoiceCostsPanel {carried} {costHrefOf} />
 			<InvoiceDateHistoryPanel {redating} issueDate={document.issueDate} {redateMessage} />
 		</div>
 	{/snippet}
