@@ -7,6 +7,7 @@
 	import StatementTable from '$lib/components/books/StatementTable.svelte';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
+	import { booksReportsPathOf } from '$lib/data/books/page/reportPaths';
 
 	let { data, form } = $props();
 
@@ -19,6 +20,7 @@
 	const shownStatement = $derived(statements.find((statement) => statement.key === selectedKey));
 	const formStart = $derived(asked.periodStart ?? period?.start ?? '');
 	const formEnd = $derived(asked.periodEnd ?? period?.end ?? '');
+	const everyReportHref = $derived(booksReportsPathOf(booksOrganisation.id, asked));
 </script>
 
 <svelte:head>
@@ -28,6 +30,7 @@
 <WorkspaceHeader crumbs={[]} title={reportsTitle}>
 	<p class="text-sm text-ink-subtle">
 		{booksOrganisation.name}'s accounts, to read. Your Claude posts the entries through the Your Business Today connector.
+		<a href={everyReportHref} class="underline">Every report, to download</a>, aged debts and bills among them.
 	</p>
 </WorkspaceHeader>
 

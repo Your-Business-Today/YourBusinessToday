@@ -1,6 +1,7 @@
 /** What the side bar calls the pages that take the same words as their own heading. */
 export const framePageLabels = {
 	reports: 'Reports',
+	everyReport: 'Every report',
 	invoices: 'Invoices',
 	costs: 'Costs',
 	bank: 'Bank',

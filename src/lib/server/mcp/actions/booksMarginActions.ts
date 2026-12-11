@@ -5,6 +5,7 @@ import { moduleAction } from '../organisationModuleGate';
 import { objectSchema, type McpAction } from '../actionTypes';
 import { answerOrRefusal, booksRefusalOpenings } from './booksAnswer';
 import { booksOrganisationField, periodEndField, periodStartField } from './booksFields';
+import { booksReportActions } from './booksReportActions';
 
 const askedDay = (candidate: unknown) => (candidate === undefined || candidate === null || candidate === '' ? null : String(candidate));
 
@@ -22,5 +23,6 @@ export const booksMarginActions: McpAction[] = [
 				const asked = { periodStart: askedDay(input.periodStart), periodEnd: askedDay(input.periodEnd) };
 				return describeMargins(organisation.name, await readMargins(caller.supabase, organisation.id, asked, ukClockAt(new Date()).date));
 			})
-	})
+	}),
+	...booksReportActions
 ];
