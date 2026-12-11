@@ -34,7 +34,7 @@ function fromDecisionRow(row: DecisionRow): ApprovalDecisionRecord {
 	};
 }
 
-/** The latest decision on each record asked about, by its id; none before 0339 has run. */
+/** The latest decision on each record asked about, by its id; none before 0340 has run. */
 export async function readLatestDecisions(supabase: SupabaseClient, wanted: DecisionsWanted): Promise<Map<string, ApprovalDecisionRecord>> {
 	const latest = new Map<string, ApprovalDecisionRecord>();
 	const { recordIds } = wanted;

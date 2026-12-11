@@ -1,4 +1,4 @@
--- 0339: each approval given, or sent back, on a record in an organisation's books.
+-- 0340: each approval given, or sent back, on a record in an organisation's books.
 --
 -- Story: "as a director, I want to name the role that must approve each kind of record, so that nothing is issued
 -- or paid on one person's say". 0338 keeps who approves each kind; this keeps each decision on one record:

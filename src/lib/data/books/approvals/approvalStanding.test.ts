@@ -50,8 +50,8 @@ describe('the reason a record is sent back with', () => {
 	});
 });
 
-describe('0339 holds the same lists and limits as the door', () => {
-	const migration = readFileSync('migrations/0339_books_approval_decisions.sql', 'utf8');
+describe('0340 holds the same lists and limits as the door', () => {
+	const migration = readFileSync('migrations/0340_books_approval_decisions.sql', 'utf8');
 	const quoted = (words: readonly string[]) => words.map((word) => `'${word}'`).join(', ');
 
 	it('allows the same kinds and decisions, and the same longest reason', () => {

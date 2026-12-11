@@ -1,6 +1,6 @@
 import type { ApproverRole } from '$lib/data/books/approvers/recordApprovers';
 
-/** The records an approver decides on (migration 0339 holds the same list). */
+/** The records an approver decides on (migration 0340 holds the same list). */
 export const approvableRecordKinds = ['invoice', 'billing_schedule'] as const;
 export type ApprovableRecordKind = (typeof approvableRecordKinds)[number];
 
@@ -11,7 +11,7 @@ export type ApprovalDecision = (typeof approvalDecisions)[number];
 export const approvedDecision: ApprovalDecision = 'approved';
 export const sentBackDecision: ApprovalDecision = 'sent_back';
 
-/** The longest reason a record is sent back with (migration 0339 holds the same limit). */
+/** The longest reason a record is sent back with (migration 0340 holds the same limit). */
 export const longestSendingBackReason = 1000;
 
 /** One decision on one record, as kept: who decided, in which role and when, and for which draft. */
