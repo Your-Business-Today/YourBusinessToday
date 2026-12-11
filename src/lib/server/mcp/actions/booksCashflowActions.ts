@@ -8,6 +8,7 @@ import { booksOrganisationField } from './booksFields';
 import { cashflowItemChangeFields, newCashflowItemFields } from './booksCashflowFields';
 import { describeCashflowForecast, describeCashflowItemLine } from './describeCashflowForecast';
 import type { McpAction } from '../actionTypes';
+import { booksCashflowSnapshotActions } from './booksCashflowSnapshotActions';
 import { booksCashflowWeekActions } from './booksCashflowWeekActions';
 
 const onlyTheDirectorsFigures =
@@ -66,5 +67,6 @@ export const booksCashflowActions: McpAction[] = [
 				return `Changed in ${organisation.name}'s cashflow forecast. It read:\n${describeCashflowItemLine(before)}\nIt now reads:\n${describeCashflowItemLine(after)}`;
 			})
 	}),
-	...booksCashflowWeekActions
+	...booksCashflowWeekActions,
+	...booksCashflowSnapshotActions
 ];

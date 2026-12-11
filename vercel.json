@@ -184,6 +184,10 @@
 			"schedule": "5 8 * * *"
 		},
 		{
+			"path": "/api/watch/cashflow_snapshots",
+			"schedule": "20 6 * * *"
+		},
+		{
 			"path": "/api/watch/deploy_windows",
 			"schedule": "1 0 * * *"
 		},
