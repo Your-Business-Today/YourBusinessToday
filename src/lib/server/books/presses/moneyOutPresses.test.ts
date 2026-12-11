@@ -3,7 +3,7 @@ import { pressParityOf } from './pressParity.fixture';
 import { moneyOutPresses } from './moneyOutPresses';
 
 const everyName = ['bankLineId', 'cashflowItemId', 'expenseId', 'expenseDate', 'supplier', 'description', 'amount', 'expenseAccountId',
-	'costCentreId', 'paidOn', 'invoiceId', 'title', 'direction', 'repeats', 'firstMonth', 'lastMonth', 'notes'];
+	'costCentreId', 'paidOn', 'invoiceId', 'title', 'direction', 'repeats', 'firstMonth', 'lastMonth', 'notes', 'reference', 'dueOn', 'fileUrl'];
 
 function formHoldingEverything(): FormData {
 	const form = new FormData();

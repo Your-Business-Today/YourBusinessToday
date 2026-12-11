@@ -8,6 +8,7 @@ const invoicePdfSegment = 'pdf';
 const newRecordSegment = 'new';
 const newScheduleSegment = 'new-schedule';
 const costsSegment = 'costs';
+const suppliersSegment = 'suppliers';
 
 /** The books page of an organisation, as the side bar opens it. */
 export function booksPathOf(organisationId: string): string {
@@ -63,4 +64,13 @@ export function booksInvoicePdfPathOf(organisationId: string, invoiceId: string)
 /** The invoice document's full address, for a person's Claude to hand over as a link. */
 export function booksInvoiceAddressOf(organisationId: string, invoiceId: string): string {
 	return `${portalAddress.origin}${booksInvoicePathOf(organisationId, invoiceId)}`;
+}
+
+/** The organisation's register of suppliers, and one supplier with its bills. */
+export function booksSuppliersPathOf(organisationId: string): string {
+	return `${booksPathOf(organisationId)}/${suppliersSegment}`;
+}
+
+export function booksSupplierPathOf(organisationId: string, supplierId: string): string {
+	return `${booksSuppliersPathOf(organisationId)}/${supplierId}`;
 }

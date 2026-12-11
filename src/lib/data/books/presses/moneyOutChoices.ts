@@ -5,3 +5,6 @@ export type MoneyOutChoices = { expenseAccounts: BillingChoice[]; costCentres: B
 
 /** The bank page's match forms offer, beside the cost's choices, the issued invoices a payment in may settle. */
 export type BankMatchChoices = MoneyOutChoices & { unpaidInvoices: BillingChoice[] };
+
+/** The form that records a cost also offers the names already on the supplier register. */
+export type CostFormChoices = MoneyOutChoices & { supplierNames: string[] };

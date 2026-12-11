@@ -42,6 +42,7 @@ import { booksDeletionActions } from './booksDeletionActions';
 import { stripePaymentActions } from './stripePaymentActions';
 import { booksApproverActions } from './booksApproverActions';
 import { booksApprovalActions } from './booksApprovalActions';
+import { booksSupplierActions } from './booksSupplierActions';
 import type { McpAction } from '../actionTypes';
 
 export const booksActions: McpAction[] = [
@@ -88,5 +89,6 @@ export const booksActions: McpAction[] = [
 	...booksDeletionActions,
 	...stripePaymentActions,
 	...booksApproverActions,
-	...booksApprovalActions
+	...booksApprovalActions,
+	...booksSupplierActions
 ];

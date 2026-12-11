@@ -5,18 +5,22 @@
 	import FormField from '$lib/components/site/FormField.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { pennyStep } from '$lib/components/organisations/billing/billingFormChoices';
-	import type { MoneyOutChoices } from '$lib/data/books/presses/moneyOutChoices';
+	import type { CostFormChoices } from '$lib/data/books/presses/moneyOutChoices';
 	import CostCodingFields from './CostCodingFields.svelte';
+	import BillFields from './BillFields.svelte';
 
-	let { choices }: { choices: MoneyOutChoices } = $props();
+	let { choices }: { choices: CostFormChoices } = $props();
 
 	const tracker = new FormTracker();
 </script>
 
 <form method="POST" action="?/recordCost" use:enhance={tracker.submit(undefined, { shouldKeepFields: true })} class="flex flex-col gap-6">
 	<div class="grid gap-4 md:grid-cols-2">
-		<FormField label="Supplier" hint="Who the cost is from.">
-			<input type="text" name="supplier" required />
+		<FormField label="Supplier" hint="Who the cost is from; a new name goes on the supplier register.">
+			<input type="text" name="supplier" required list="register-suppliers" />
+			<datalist id="register-suppliers">
+				{#each choices.supplierNames as supplierName (supplierName)}<option value={supplierName}></option>{/each}
+			</datalist>
 		</FormField>
 		<FormField label="Dated" hint="As the bill is dated.">
 			<input type="date" name="expenseDate" required value={choices.today} />
@@ -29,6 +33,7 @@
 			Paid already
 		</label>
 		<CostCodingFields {choices} />
+		<BillFields />
 	</div>
 	<FormErrorNote message={tracker.errorMessage} />
 	<div class="flex flex-wrap gap-2">

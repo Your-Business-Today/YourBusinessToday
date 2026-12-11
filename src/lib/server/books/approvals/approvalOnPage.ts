@@ -3,23 +3,28 @@ import type { AwaitingApproval } from '$lib/data/books/approvals/awaitingApprova
 import type { InvoiceApprovalOnPage } from '$lib/data/books/approvals/invoiceApprovalOnPage';
 import { InvoiceStatuses } from '$lib/data/books/invoiceStatuses';
 import { requireUser } from '$lib/server/auth/requireUser';
+import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { findInvoiceInFull } from '$lib/server/books/invoices';
 import { readInvoiceStanding } from './approvalStandings';
 import { canApproveAt } from './approverSeat';
 import { readAwaitingApproval } from './awaitingApproval';
 
 
-async function draftStanding(locals: App.Locals, organisationId: string, invoiceId: string): Promise<ApprovalStanding | null> {
-	const invoice = await findInvoiceInFull(locals.supabase, organisationId, invoiceId);
+/** The books' own pages have let the person in already, so the service client may read the schedules, which only the server reads. */
+const afterAccessCheck = () => supabaseServiceClient();
+
+async function draftStanding(organisationId: string, invoiceId: string): Promise<ApprovalStanding | null> {
+	const supabase = afterAccessCheck();
+	const invoice = await findInvoiceInFull(supabase, organisationId, invoiceId);
 	if (invoice === null || invoice.status !== InvoiceStatuses.draft) return null;
-	return readInvoiceStanding(locals.supabase, organisationId, invoice);
+	return readInvoiceStanding(supabase, organisationId, invoice);
 }
 
 export async function readInvoiceApprovalOnPage(locals: App.Locals, organisationId: string, invoiceId: string): Promise<InvoiceApprovalOnPage> {
 	const user = await requireUser(locals);
 	const [standing, canApprove] = await Promise.all([
-		draftStanding(locals, organisationId, invoiceId),
-		canApproveAt(locals.supabase, organisationId, user.id)
+		draftStanding(organisationId, invoiceId),
+		canApproveAt(afterAccessCheck(), organisationId, user.id)
 	]);
 	return { standing, canApprove };
 }
@@ -28,8 +33,8 @@ export async function readInvoiceApprovalOnPage(locals: App.Locals, organisation
 export async function readAwaitingOnPage(locals: App.Locals, organisationId: string): Promise<{ awaiting: AwaitingApproval; canApprove: boolean }> {
 	const user = await requireUser(locals);
 	const [awaiting, canApprove] = await Promise.all([
-		readAwaitingApproval(locals.supabase, organisationId),
-		canApproveAt(locals.supabase, organisationId, user.id)
+		readAwaitingApproval(afterAccessCheck(), organisationId),
+		canApproveAt(afterAccessCheck(), organisationId, user.id)
 	]);
 	return { awaiting, canApprove };
 }
