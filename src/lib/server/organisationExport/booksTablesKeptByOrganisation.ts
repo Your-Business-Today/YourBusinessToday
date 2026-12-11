@@ -32,5 +32,6 @@ export const booksTablesKeptByOrganisation = [
 	'books_stripe_events',
 	'books_month_closes',
 	'books_cost_share_closed_parts',
-	'books_azure_cost_sources'
+	'books_azure_cost_sources',
+	'books_record_approvers'
 ];
