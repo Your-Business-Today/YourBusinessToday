@@ -7,6 +7,7 @@ import { objectSchema, type McpAction } from '../actionTypes';
 import { answerOrRefusal, booksRefusalOpenings } from './booksAnswer';
 import { booksOrganisationField } from './booksFields';
 import { customerIdField } from './booksCustomerFields';
+import { booksChaseActions } from './booksChaseActions';
 
 export const booksAgedDebtActions: McpAction[] = [
 	moduleAction('books', {
@@ -33,5 +34,6 @@ export const booksAgedDebtActions: McpAction[] = [
 				const { debts } = statement;
 				return describeCustomerDebts(debts, customerStatementAddressOf(organisation.id, debts.customerId));
 			})
-	})
+	}),
+	...booksChaseActions
 ];

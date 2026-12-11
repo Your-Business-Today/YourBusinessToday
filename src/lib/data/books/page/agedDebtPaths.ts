@@ -10,9 +10,14 @@ export function booksAgedDebtsPathOf(organisationId: string): string {
 }
 
 export function customerStatementPdfPathOf(organisationId: string, customerId: string): string {
-	return `${booksAgedDebtsPathOf(organisationId)}/${customerId}/${statementPdfSegment}`;
+	return `${booksCustomerDebtsPathOf(organisationId, customerId)}/${statementPdfSegment}`;
 }
 
 export function customerStatementAddressOf(organisationId: string, customerId: string): string {
 	return `${portalAddress.origin}${customerStatementPdfPathOf(organisationId, customerId)}`;
+}
+
+/** One customer's unpaid invoices and the chases of them. */
+export function booksCustomerDebtsPathOf(organisationId: string, customerId: string): string {
+	return `${booksAgedDebtsPathOf(organisationId)}/${customerId}`;
 }

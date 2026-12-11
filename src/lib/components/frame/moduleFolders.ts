@@ -2,26 +2,12 @@ import { organisationHref, organisationPages } from '$lib/components/organisatio
 import type { FrameGroupKey, FrameLink } from './frameGroups';
 import type { LineIconKind } from '$lib/components/site/lineIcons';
 import type { OrganisationModule } from '$lib/data/organisationModules';
+import { framePageLabels } from './framePageLabels';
 
 /** Where a module's page sits in the side bar, what it is called inside its folder, and the icon it is drawn with. */
 type ModuleFolder = { group: FrameGroupKey; label: string; icon: LineIconKind };
 
-/** What the side bar calls the pages that take the same words as their own heading. */
-export const framePageLabels = {
-	reports: 'Reports',
-	invoices: 'Invoices',
-	costs: 'Costs',
-	bank: 'Bank',
-	loans: 'Loans',
-	cashflow: 'Cashflow',
-	approvals: 'Approvals',
-	suppliers: 'Suppliers',
-	payables: 'Payables',
-	payRuns: 'Pay runs',
-	agedDebts: 'Aged debts',
-	domain: 'Domain',
-	workflowMap: 'Workflow map'
-} as const;
+export { framePageLabels };
 
 const moduleFolders: Record<OrganisationModule, ModuleFolder> = {
 	books: { group: 'accounts', label: framePageLabels.reports, icon: 'chartColumn' },
@@ -41,6 +27,7 @@ const moduleSubpages: Partial<Record<OrganisationModule, ModuleSubpage[]>> = {
 	books: [
 		{ segment: 'invoices', label: framePageLabels.invoices, icon: 'fileText' },
 		{ segment: 'aged-debts', label: framePageLabels.agedDebts, icon: 'handshake' },
+		{ segment: 'chases', label: framePageLabels.chases, icon: 'phone' },
 		{ segment: 'costs', label: framePageLabels.costs, icon: 'receipt' },
 		{ segment: 'suppliers', label: framePageLabels.suppliers, icon: 'users' },
 		{ segment: 'payables', label: framePageLabels.payables, icon: 'creditCard' },

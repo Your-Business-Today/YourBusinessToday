@@ -5,7 +5,7 @@
 	import { ageBandLabels, ageBands, type AgeBand } from '$lib/data/books/agedDebts/ageBands';
 	import type { CustomerDebts } from '$lib/data/books/agedDebts/agedDebts';
 	import { formatPoundsAndPence } from '$lib/data/books/money';
-	import { customerStatementPdfPathOf } from '$lib/data/books/page/agedDebtPaths';
+	import { booksCustomerDebtsPathOf, customerStatementPdfPathOf } from '$lib/data/books/page/agedDebtPaths';
 
 	let { customers, organisationId }: { customers: CustomerDebts[]; organisationId: string } = $props();
 
@@ -22,7 +22,7 @@
 
 <RecordsTable label="Aged debts by customer" {columns} rows={customers} keyOf={(debts) => debts.customerId} {emptyMessage} isCardsOnPhone>
 	{#snippet cells(debts)}
-		<RecordsCell label="Customer">{debts.customerName}</RecordsCell>
+		<RecordsCell label="Customer"><a href={booksCustomerDebtsPathOf(organisationId, debts.customerId)} class="underline">{debts.customerName}</a></RecordsCell>
 		{#each ageBands as band (band)}
 			<RecordsCell kind="figure" label={ageBandLabels[band]} isWideOnly>{formatPoundsAndPence(bandOf(debts, band))}</RecordsCell>
 		{/each}
