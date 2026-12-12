@@ -17,7 +17,7 @@ export const booksInvoiceAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: booksInUse,
-			mustShow: ['Billed to', 'Elm Row Property Care', 'Money in'],
+			mustShow: ['Billed to', 'Elm Row Property Care', 'Money in', 'VAT', '£200.00', '£1,200.00'],
 			mustOffer: ['Email it with its PDF', 'Record the payment', 'Void it', 'Download PDF'],
 			rowsAreOnlyRead: linesAreRead
 		}
@@ -34,7 +34,7 @@ export const booksDraftChangeAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: booksInUse,
-			mustShow: ['Change the draft', 'Its lines are replaced by the lines below; nothing is posted until it is issued.'],
+			mustShow: ['Change the draft', 'Its lines are replaced by the lines below; nothing is posted until it is issued.', 'No VAT'],
 			mustOffer: ['Save the draft', 'Add a line']
 		}
 	]

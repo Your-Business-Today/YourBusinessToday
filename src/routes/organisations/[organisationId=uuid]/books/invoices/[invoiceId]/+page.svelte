@@ -6,6 +6,7 @@
 	import { costMappingPathOf } from '$lib/data/books/page/costMappingPaths';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { hasAnyPress, invoicePressesOf } from '$lib/data/books/presses/invoicePresses';
+	import { lineTotalsOf } from '$lib/data/billing/billedLineVat';
 
 	let { data, form } = $props();
 
@@ -14,6 +15,7 @@
 	const crumbs = $derived([{ label: framePageLabels.invoices, href: invoicesHref }]);
 	const redateMessage = $derived(form?.redateMessage);
 	const pressMessage = $derived(form?.pressMessage);
+	const { net: revenue } = $derived(lineTotalsOf(document.lines));
 	const hasPresses = $derived(hasAnyPress(invoicePressesOf(document.status, document.amountPaid)));
 </script>
 
@@ -23,7 +25,7 @@
 			{#if hasPresses || pressMessage !== undefined}
 				<InvoicePressesPanel {document} {pressMessage} {approval} {changeHref} />
 			{/if}
-			<InvoiceCostsPanel {carried} revenue={document.total} {costHrefOf} />
+			<InvoiceCostsPanel {carried} {revenue} {costHrefOf} />
 			<InvoiceDateHistoryPanel {redating} issueDate={document.issueDate} {redateMessage} />
 		</div>
 	{/snippet}

@@ -34,8 +34,8 @@ describe('the invoice actions', () => {
 		expect(writesTo('books_invoices')).toEqual([{ table: 'books_invoices', kind: 'insert', row: invoiceRow }]);
 		const [lineWrite] = writesTo('books_invoice_lines');
 		expect(lineWrite.row).toEqual([
-			{ organisation_id: organisationId, invoice_id: draftId, description: 'Website build', quantity: 2, unit_price: 500, income_account_id: salesId, cost_centre_id: null, position: 0 },
-			{ organisation_id: organisationId, invoice_id: draftId, description: 'Hosting', quantity: 1, unit_price: 20.5, income_account_id: salesId, cost_centre_id: projectsId, position: 1 }
+			{ organisation_id: organisationId, invoice_id: draftId, description: 'Website build', quantity: 2, unit_price: 500, vat_rate: 'none', vat_percent: 0, income_account_id: salesId, cost_centre_id: null, position: 0 },
+			{ organisation_id: organisationId, invoice_id: draftId, description: 'Hosting', quantity: 1, unit_price: 20.5, vat_rate: 'none', vat_percent: 0, income_account_id: salesId, cost_centre_id: projectsId, position: 1 }
 		]);
 		expect(writesTo('books_settings')).toEqual([expect.objectContaining({ kind: 'update', row: expect.objectContaining({ next_invoice_number: 8 }) })]);
 		expect(answer).toContain("Drafted in Jewel Enterprises's books; nothing is posted until it is issued.");
@@ -60,7 +60,7 @@ describe('the invoice actions', () => {
 		expect(writesTo('books_invoices')).toEqual([{ table: 'books_invoices', kind: 'update', row: { notes: 'Thank you' } }]);
 		expect(writesTo('books_invoice_lines')).toEqual([]);
 		const [replaced] = writesTo('replace_books_invoice_lines');
-		const newLine = { description: 'Website build', quantity: 2, unit_price: 500, income_account_id: salesId, cost_centre_id: null, position: 0 };
+		const newLine = { description: 'Website build', quantity: 2, unit_price: 500, vat_rate: 'none', vat_percent: 0, income_account_id: salesId, cost_centre_id: null, position: 0 };
 		expect(replaced.row).toEqual({ target_organisation_id: organisationId, target_invoice_id: draftId, new_lines: [expect.objectContaining(newLine)] });
 	});
 

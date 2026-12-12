@@ -42,7 +42,7 @@ export function holdOneDraftInvoice(): void {
 	];
 	heldTables.books_cost_centres = [{ id: projectsId, name: 'Projects', is_archived: false }];
 	heldTables.books_invoices = [sixthInvoice];
-	heldTables.books_invoice_lines = [{ id: oldLineId, invoice_id: draftId, description: 'Old line', quantity: 1, unit_price: 10, income_account_id: salesId, cost_centre_id: null }];
+	heldTables.books_invoice_lines = [{ id: oldLineId, invoice_id: draftId, description: 'Old line', quantity: 1, unit_price: 10, vat_rate: 'none', vat_percent: 0, income_account_id: salesId, cost_centre_id: null }];
 	heldTables.books_invoice_payments = [];
 }
 

@@ -3,14 +3,20 @@ import { LedgerAccountTypes, type LedgerAccountType } from '$lib/data/books/ledg
 import type { BillingChoice } from '$lib/data/books/organisationBilling';
 import { findChartOfAccounts, type ChartOfAccounts } from '../chartOfAccounts';
 import type { BillerBooks } from '../billerBooks';
+import { findVatSetup } from '$lib/server/organisations/findVatSetup';
+import { lineVatChoiceOf, type LineVatChoice } from '$lib/data/vat/lineVatChoice';
 
-/** What a schedule's line can post to and be kept within: the books' income accounts and cost centres still in use. */
-export type BillingChoices = { incomeAccounts: BillingChoice[]; costCentres: BillingChoice[] };
+/**
+ * What a schedule's line can post to and be kept within: the books' income accounts and cost centres still in use,
+ * and the VAT the books' organisation charges.
+ */
+export type BillingChoices = { incomeAccounts: BillingChoice[]; costCentres: BillingChoice[]; vat: LineVatChoice };
 
 /** The income accounts in code order and the cost centres by name, archived ones left out. */
 export async function findBillingChoices(service: SupabaseClient, books: BillerBooks): Promise<BillingChoices> {
-	const chart = await findChartOfAccounts(service, books.id);
-	return { incomeAccounts: accountChoicesOf(chart, LedgerAccountTypes.income), costCentres: costCentreChoicesOf(chart) };
+	const [chart, vatSetup] = await Promise.all([findChartOfAccounts(service, books.id), findVatSetup(service, books.id)]);
+	const vat = lineVatChoiceOf(vatSetup);
+	return { incomeAccounts: accountChoicesOf(chart, LedgerAccountTypes.income), costCentres: costCentreChoicesOf(chart), vat };
 }
 
 /** The chart's accounts of one type still in use, in code order, each by its code and name. */

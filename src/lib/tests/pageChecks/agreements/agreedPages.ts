@@ -4,6 +4,7 @@ import { booksCashflowSnapshotAgreement } from './booksCashflowSnapshot';
 import { booksChartAgreement } from './booksChart';
 import { booksCostAgreement } from './booksCost';
 import { booksDraftChangeAgreement, booksInvoiceAgreement } from './booksInvoice';
+import { portalBilledInvoiceAgreement, portalBillingAgreement } from './portalBilling';
 import { booksInvoicesAgreement } from './booksInvoices';
 import { booksLoansAgreement } from './booksLoans';
 import { booksNewInvoiceAgreement, booksNewScheduleAgreement } from './booksNewInvoices';
@@ -39,6 +40,8 @@ export const agreedPages: PageAgreement[] = [
 	booksChartAgreement,
 	booksInvoicesAgreement,
 	booksInvoiceAgreement,
+	portalBillingAgreement,
+	portalBilledInvoiceAgreement,
 	booksDraftChangeAgreement,
 	booksNewInvoiceAgreement,
 	booksNewScheduleAgreement,

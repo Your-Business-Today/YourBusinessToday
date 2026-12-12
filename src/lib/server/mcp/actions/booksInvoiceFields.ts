@@ -1,6 +1,7 @@
 import { invoiceStatusNames } from '$lib/data/books/invoiceStatuses';
 import { sentToLimits } from '$lib/data/books/invoiceSendingRules';
 import { textField } from '../actionTypes';
+import { everyLineVatRate } from '$lib/data/vat/lineVatRates';
 
 export const invoiceIdField = textField('The invoice, by its id as list_invoices gives it');
 
@@ -19,7 +20,14 @@ const invoiceLineField = {
 		quantity: { type: 'number', description: 'How many, above zero and to at most two places, such as 2 or 1.5' },
 		unitPrice: { type: 'number', description: 'The price of one in pounds, such as 120.50, or below zero, such as -2000, for a line that takes money off' },
 		incomeAccountId: textField('The income account the sale posts to, by its id as read_chart_of_accounts gives it'),
-		costCentreId: textField('Leave out, or keep the line within one cost centre by its id as list_cost_centres gives it')
+		costCentreId: textField('Leave out, or keep the line within one cost centre by its id as list_cost_centres gives it'),
+		vatRate: {
+			type: 'string',
+			enum: everyLineVatRate,
+			description:
+				"Leave out for the organisation's default rate from its VAT setup, or the rate the person named; none for no VAT. " +
+				'An organisation not VAT registered charges none on every line'
+		}
 	},
 	required: ['description', 'quantity', 'unitPrice', 'incomeAccountId'],
 	additionalProperties: false

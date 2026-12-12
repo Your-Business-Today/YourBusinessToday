@@ -1,7 +1,8 @@
 import type { BillingChoice } from '../organisationBilling';
+import type { LineVatChoice } from '$lib/data/vat/lineVatChoice';
 
-/** What the forms that bill a customer offer: who to bill, the income account each line posts to, its cost centre, and today. */
-export type MoneyInChoices = { customers: BillingChoice[]; incomeAccounts: BillingChoice[]; costCentres: BillingChoice[]; today: string };
+/** What the forms that bill a customer offer: who to bill, each line's income account, cost centre and VAT, and today. */
+export type MoneyInChoices = { customers: BillingChoice[]; incomeAccounts: BillingChoice[]; costCentres: BillingChoice[]; vat: LineVatChoice; today: string };
 
 const noAccount = '';
 

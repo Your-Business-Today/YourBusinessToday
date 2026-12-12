@@ -1,5 +1,6 @@
 import { validateRecordId } from '$lib/data/isUuid';
 import { validateInvoiceLines } from './invoiceLineRules';
+import type { VatSetup } from '$lib/data/vat/vatSetup';
 import { billingSettingNames, billingSettingRules } from './billingScheduleSettingRules';
 import type { BillingScheduleChange, BillingScheduleSettings, NewBillingSchedule } from './billingSchedule';
 
@@ -18,12 +19,12 @@ const neededToStart: Record<string, string> = {
 const leftOutOfANewSchedule = { paymentTermsDays: null, notes: '', isPaused: false, endsOn: null };
 
 /** The new schedule as given, or the first reason it cannot be kept, on the day given: never trimmed or filled in. */
-export function validateNewBillingSchedule(fields: Record<string, unknown>, today: string): NewBillingSchedule | string {
+export function validateNewBillingSchedule(fields: Record<string, unknown>, today: string, vatSetup: VatSetup): NewBillingSchedule | string {
 	const missing = Object.keys(neededToStart).find((name) => fields[name] === undefined);
 	if (missing !== undefined) return neededToStart[missing];
 	const refusal = validateRecordId('customer', String(fields.customerId)) ?? givenSettingRefusal(fields, today);
 	if (refusal !== null) return refusal;
-	const lines = validateInvoiceLines(fields.lines);
+	const lines = validateInvoiceLines(fields.lines, vatSetup);
 	if (typeof lines === 'string') return lines;
 	const settings = { ...leftOutOfANewSchedule, ...givenSettings(fields) } as BillingScheduleSettings;
 	const lastDateRefusal = endsBeforeItStartsRefusal(settings);
@@ -32,7 +33,7 @@ export function validateNewBillingSchedule(fields: Record<string, unknown>, toda
 }
 
 /** The change as given, or the first reason it cannot be made; everything left out keeps what the schedule holds. */
-export function validateBillingScheduleChange(fields: Record<string, unknown>, today: string): BillingScheduleChange | string {
+export function validateBillingScheduleChange(fields: Record<string, unknown>, today: string, vatSetup: VatSetup): BillingScheduleChange | string {
 	if (fields.customerId !== undefined) return 'A schedule keeps the customer it bills; end it and create one for the other customer.';
 	const settings = givenSettings(fields);
 	const isLinesGiven = fields.lines !== undefined;
@@ -41,7 +42,7 @@ export function validateBillingScheduleChange(fields: Record<string, unknown>, t
 	const refusal = givenSettingRefusal(fields, today);
 	if (refusal !== null) return refusal;
 	if (!isLinesGiven) return settings;
-	const lines = validateInvoiceLines(fields.lines);
+	const lines = validateInvoiceLines(fields.lines, vatSetup);
 	if (typeof lines === 'string') return lines;
 	return { ...settings, lines };
 }

@@ -1,5 +1,4 @@
-import { invoiceLineTotal } from './customerBalance';
-import { sumMoney } from './money';
+import { moneyOfLines } from './linesWithVat';
 import { describeBillingPeriod, periodOfInvoice } from './billingPeriods';
 import type { BillingScheduleSettings } from './billingSchedule';
 import type { InvoiceLineInput } from './invoiceLineRules';
@@ -26,7 +25,7 @@ export function standingOfSchedule(schedule: ScheduleToRead): BillingScheduleSta
 
 /** The next invoice as the schedule stands: dated its next invoice date, the sum of its lines, for its period. */
 export function nextScheduledInvoice(schedule: ScheduleToRead): NextScheduledInvoice {
-	const total = sumMoney(schedule.lines.map((line) => invoiceLineTotal(line.quantity, line.unitPrice)));
+	const { gross: total } = moneyOfLines(schedule.lines);
 	const period = periodOfInvoice(schedule.nextInvoiceDate, schedule);
 	return { date: schedule.nextInvoiceDate, total, periodInWords: describeBillingPeriod(period) };
 }

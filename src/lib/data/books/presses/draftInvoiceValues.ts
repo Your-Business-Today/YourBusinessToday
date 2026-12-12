@@ -9,8 +9,8 @@ const noCostCentre = '';
 
 /** The line as the form holds it, its figures written out and no cost centre as an empty choice. */
 function lineDraftOf(line: InvoiceLineInput): BillingLineDraft {
-	const { description, incomeAccountId } = line;
-	return { description, quantity: String(line.quantity), unitPrice: String(line.unitPrice), incomeAccountId, costCentreId: line.costCentreId ?? noCostCentre };
+	const { description, incomeAccountId, vatRate } = line;
+	return { description, quantity: String(line.quantity), unitPrice: String(line.unitPrice), incomeAccountId, costCentreId: line.costCentreId ?? noCostCentre, vatRate };
 }
 
 /** The draft's heading and lines as its change form starts with them. */

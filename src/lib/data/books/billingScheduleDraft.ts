@@ -2,6 +2,8 @@ import { blankLineDraft, fieldsOfLines, linesTotal, type BillingLineDraft } from
 import { monthOfDay, shiftMonth } from './monthKey';
 import { BillingCovers, BillingFrequencies, type BillingCover, type BillingFrequency } from './billingSchedule';
 import type { ScheduleToSummarise } from './billingScheduleSummary';
+import type { LineVatChoice } from '$lib/data/vat/lineVatChoice';
+import type { MoneyWithVat } from '$lib/data/vat/lineVat';
 
 /** A schedule as the form holds it: its settings and lines as typed, an empty box meaning none. */
 export type BillingScheduleDraft = {
@@ -23,7 +25,7 @@ const firstOfTheMonth = '01';
 const nextMonth = 1;
 
 /** A new schedule: monthly in advance from the first of next month, with one line, and sending left for the person to tick. */
-export function blankScheduleDraft(today: string, incomeAccountId: string): BillingScheduleDraft {
+export function blankScheduleDraft(today: string, incomeAccountId: string, vat: LineVatChoice): BillingScheduleDraft {
 	return {
 		title: 'Monthly fees',
 		frequency: BillingFrequencies.monthly,
@@ -33,7 +35,7 @@ export function blankScheduleDraft(today: string, incomeAccountId: string): Bill
 		sendsByItself: false,
 		notes: leftEmpty,
 		endsOn: leftEmpty,
-		lines: [blankLineDraft(incomeAccountId)]
+		lines: [blankLineDraft(incomeAccountId, vat)]
 	};
 }
 
@@ -54,13 +56,14 @@ export function draftOfSchedule(schedule: ScheduleToSummarise): BillingScheduleD
 			quantity: String(line.quantity),
 			unitPrice: String(line.unitPrice),
 			incomeAccountId: line.incomeAccountId,
-			costCentreId: line.costCentreId ?? leftEmpty
+			costCentreId: line.costCentreId ?? leftEmpty,
+			vatRate: line.vatRate
 		}))
 	};
 }
 
 /** What the lines come to as typed, or null while a figure is not yet a number. */
-export function draftTotal(draft: BillingScheduleDraft): number | null {
+export function draftTotal(draft: BillingScheduleDraft): MoneyWithVat | null {
 	return linesTotal(draft.lines);
 }
 

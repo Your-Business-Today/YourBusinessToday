@@ -15,7 +15,7 @@ const schedule = (fields: Partial<ScheduleToForecast>): ScheduleToForecast => ({
 	notes: '',
 	isPaused: false,
 	endsOn: null,
-	lines: [{ description: 'Portal', quantity: 1, unitPrice: 1500, incomeAccountId: 'sales', costCentreId: null }],
+	lines: [{ description: 'Portal', quantity: 1, unitPrice: 1500, incomeAccountId: 'sales', costCentreId: null, vatRate: 'none' as const, vatPercent: 0 }],
 	...fields
 });
 
