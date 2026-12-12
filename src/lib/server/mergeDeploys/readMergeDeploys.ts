@@ -6,6 +6,11 @@ import { parseCommitCheck, type CommitCheck } from './commitCheck';
 const lookbackDays = 30;
 const millisecondsPerDay = 86_400_000;
 
+/** The start of the month of merges looked at for whether they have gone live. */
+export function recentMergesSince(now: Date = new Date()): string {
+	return new Date(now.getTime() - lookbackDays * millisecondsPerDay).toISOString();
+}
+
 /** The task merges made as this commit on the project, one per task on its branch; none until the migration runs. */
 export async function findMergeDeploys(
 	supabase: SupabaseClient,
@@ -26,7 +31,7 @@ export async function readRecentMerges(
 	supabase: SupabaseClient,
 	projectId: string
 ): Promise<{ merges: MergeDeploy[]; checks: CommitCheck[] }> {
-	const since = new Date(Date.now() - lookbackDays * millisecondsPerDay).toISOString();
+	const since = recentMergesSince();
 	const { data, error } = await supabase
 		.from('task_merge_deploys')
 		.select(mergeDeployColumns)
