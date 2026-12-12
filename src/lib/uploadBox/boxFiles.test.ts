@@ -56,8 +56,8 @@ describe('what the box and Claude tell each other', () => {
 
 	it('tells Claude which files arrived, and how to see them', () => {
 		const attachedFiles = [
-			{ filename: 'grid.png', size: '412 KB' },
-			{ filename: 'brief.pdf', size: '1.2 MB' }
+			{ attachmentId: 'file-1', filename: 'grid.png', size: '412 KB' },
+			{ attachmentId: 'file-2', filename: 'brief.pdf', size: '1.2 MB' }
 		];
 		const summary = attachedSummary(openBox, attachedFiles);
 		expect(summary).toContain('grid.png (412 KB), brief.pdf (1.2 MB)');
@@ -67,12 +67,16 @@ describe('what the box and Claude tell each other', () => {
 
 	it('tells Claude, from the box for the whole chat, to look at each file and file it on its task', () => {
 		const chatBox = { ...openBox, place: { isChatBox: true as const }, isChatBox: true, uploadPage: '' };
-		const attachedFiles = [{ filename: 'grid.png', size: '412 KB' }];
+		const attachedFiles = [{ attachmentId: 'file-1', filename: 'grid.png', size: '412 KB' }];
 		const summary = attachedSummary(chatBox, attachedFiles);
 		expect(summary).toContain('grid.png (412 KB)');
 		for (const action of ['list_held_uploads', 'read_held_upload', 'file_held_upload']) {
 			expect(summary).toContain(action);
 		}
 		expect(filesAreInWords(chatBox, attachedFiles)).toContain('the whole chat');
+	});
+
+	it('tells Claude when every file the person added has been deleted again', () => {
+		expect(attachedSummary(openBox, [])).toContain('nothing from it is there now');
 	});
 });

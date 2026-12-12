@@ -5,6 +5,7 @@ import { ukClockAt } from '$lib/data/ukClock';
 import { validateRecordId } from '$lib/data/isUuid';
 import { BooksRefusal, refuseWhen } from './booksRefusal';
 import { invoiceTargetRefusal } from './invoiceTargets';
+import { findVatSetup } from '$lib/server/organisations/findVatSetup';
 import { titleTakenMeanwhileRefusal, titleTakenRefusal } from './billingScheduleTitles';
 import { noteServiceEnding } from '$lib/server/serviceEnding/noteServiceEnding';
 import { billingScheduleLinesTable, billingSchedulesTable, toScheduleLineRow, toSettingColumns } from './billingScheduleRecord';
@@ -16,7 +17,7 @@ import { billingScheduleLinesTable, billingSchedulesTable, toScheduleLineRow, to
  */
 export async function createBillingSchedule(supabase: SupabaseClient, organisationId: string, fields: Record<string, unknown>): Promise<string> {
 	refuseWhen(validateRecordId('organisation', organisationId));
-	const schedule = validateNewBillingSchedule(fields, ukClockAt(new Date()).date);
+	const schedule = validateNewBillingSchedule(fields, ukClockAt(new Date()).date, await findVatSetup(supabase, organisationId));
 	if (typeof schedule === 'string') throw new BooksRefusal(schedule);
 	refuseWhen(await invoiceTargetRefusal(supabase, organisationId, schedule));
 	refuseWhen(await titleTakenRefusal(supabase, organisationId, { ...schedule, scheduleId: null }));

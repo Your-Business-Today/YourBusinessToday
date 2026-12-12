@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { describeLatestQuote, describeLeadQuote } from './describeLeadQuote';
 import type { LeadQuote } from '$lib/data/leadQuoteRules';
+const unpriced = { price: null, vatRate: 'none' as const, vatPercent: 0 };
 
 const quote: LeadQuote = {
 	id: 'quote-2',
@@ -12,11 +13,11 @@ const quote: LeadQuote = {
 	terms: 'No VAT is charged.',
 	filedAt: '2026-11-17T10:00:00Z',
 	lines: [
-		{ name: 'Build stage 1: Calling list', delivers: 'The ranked list', timing: '2 to 4 weeks', feeBasis: 'fixed', feeAmount: 12000, feeNote: '' },
-		{ name: 'Managed Solution', delivers: '', timing: '', feeBasis: 'monthly', feeAmount: 2500, feeNote: '' },
-		{ name: 'Site Care', delivers: '', timing: '', feeBasis: 'monthly', feeAmount: 150, feeNote: 'per site' },
-		{ name: 'Build stage 2', delivers: '', timing: '', feeBasis: 'fixed', feeAmount: null, feeNote: 'Priced before it starts' },
-		{ name: 'Consultancy by the day', delivers: '', timing: '', feeBasis: 'daily', feeAmount: 1500, feeNote: '' }
+		{ name: 'Build stage 1: Calling list', delivers: 'The ranked list', timing: '2 to 4 weeks', feeBasis: 'fixed', feeAmount: 12000, feeNote: '', ...unpriced },
+		{ name: 'Managed Solution', delivers: '', timing: '', feeBasis: 'monthly', feeAmount: 2500, feeNote: '', ...unpriced },
+		{ name: 'Site Care', delivers: '', timing: '', feeBasis: 'monthly', feeAmount: 150, feeNote: 'per site', ...unpriced },
+		{ name: 'Build stage 2', delivers: '', timing: '', feeBasis: 'fixed', feeAmount: null, feeNote: 'Priced before it starts', ...unpriced },
+		{ name: 'Consultancy by the day', delivers: '', timing: '', feeBasis: 'daily', feeAmount: 1500, feeNote: '', ...unpriced }
 	]
 };
 const versions = [
@@ -33,7 +34,7 @@ describe('describeLeadQuote', () => {
 	it('gives every line in order with its fee, and the version among those filed', () => {
 		const answer = describeLeadQuote('Conservaqua', quote, versions);
 		expect(answer).toContain('Conservaqua: The plan going forwards, version 2 of 2, prepared 2026-11-17');
-		expect(answer).toContain('1. Build stage 1: Calling list — The ranked list — 2 to 4 weeks — £12,000.00 fixed');
+		expect(answer).toContain('1. Build stage 1: Calling list — The ranked list — 2 to 4 weeks — £12,000.00');
 		expect(answer).toContain('4. Build stage 2 — Priced before it starts');
 		expect(answer).toContain('3. Site Care — £150.00 a month (per site)');
 	});

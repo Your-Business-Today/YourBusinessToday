@@ -1,3 +1,4 @@
+import type { LineVatChoice } from '$lib/data/vat/lineVatChoice';
 import type { BilledAzureCost } from './azure/azureCostAgainstFee';
 import type { InvoiceStatus } from './invoiceStatuses';
 import type { BillingScheduleSettings } from './billingSchedule';
@@ -30,6 +31,7 @@ export type OrganisationBilling = {
 	invoices: BilledOrganisationInvoice[];
 	incomeAccounts: BillingChoice[];
 	costCentres: BillingChoice[];
+	vat: LineVatChoice;
 	today: string;
 	azureCost: BilledAzureCost | null;
 };

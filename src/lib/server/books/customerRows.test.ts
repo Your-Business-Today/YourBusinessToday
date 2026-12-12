@@ -24,8 +24,8 @@ const schedule: BillingSchedule = {
 	isPaused: false,
 	endsOn: null,
 	lines: [
-		{ id: 'line-1', description: 'Retainer', quantity: 1, unitPrice: 1500, amount: 1500, incomeAccountId: 'sales', costCentreId: null },
-		{ id: 'line-2', description: 'Discount', quantity: 1, unitPrice: -150, amount: -150, incomeAccountId: 'sales', costCentreId: null }
+		{ id: 'line-1', description: 'Retainer', quantity: 1, unitPrice: 1500, amount: 1500, vat: 0, gross: 1500, incomeAccountId: 'sales', costCentreId: null, vatRate: 'none' as const, vatPercent: 0 },
+		{ id: 'line-2', description: 'Discount', quantity: 1, unitPrice: -150, amount: -150, vat: 0, gross: -150, incomeAccountId: 'sales', costCentreId: null, vatRate: 'none' as const, vatPercent: 0 }
 	]
 };
 
@@ -33,7 +33,7 @@ describe('customerRowsOf', () => {
 	it('lists every customer in use, and an archived one only while it still owes', () => {
 		const rows = customerRowsOf([customerOf('in-use', false, 0), customerOf('archived-owing', true, 20), customerOf('archived-settled', true, 0)]);
 		expect(rows.map((row) => row.id)).toEqual(['in-use', 'archived-owing']);
-		expect(rows[1]).toEqual({ id: 'archived-owing', name: 'Customer archived-owing', contact: 'Jeremy', email: 'accounts@example.com', invoiceCount: 2, owed: 20 });
+		expect(rows[1]).toEqual({ id: 'archived-owing', name: 'Customer archived-owing', contact: 'Jeremy', email: 'accounts@example.com', address: '', isArchived: true, invoiceCount: 2, owed: 20 });
 	});
 });
 
@@ -41,6 +41,7 @@ describe('scheduleRowOf', () => {
 	it('names the customer and says what the next invoice comes to, how often and when', () => {
 		expect(scheduleRowOf(schedule, namings)).toEqual({
 			id: 'retainer',
+			customerId: schedule.customerId,
 			customer: 'Jewel Enterprises',
 			title: 'Monthly retainer',
 			amount: 1350,

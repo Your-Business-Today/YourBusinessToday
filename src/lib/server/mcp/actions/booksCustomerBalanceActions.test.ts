@@ -21,8 +21,8 @@ describe('the customer list and the link to the clients register', () => {
 			{ id: 'draft', customer_id: customerId, status: 'draft' }
 		];
 		heldTables.books_invoice_lines = [
-			{ invoice_id: issued, quantity: '3', unit_price: '100.00' },
-			{ invoice_id: issued, quantity: '1', unit_price: '20.50' }
+			{ invoice_id: issued, quantity: '3', unit_price: '100.00', vat_rate: 'none', vat_percent: 0 },
+			{ invoice_id: issued, quantity: '1', unit_price: '20.50', vat_rate: 'none', vat_percent: 0 }
 		];
 		heldTables.books_invoice_payments = [{ invoice_id: issued, amount: '120.00' }];
 		expect(await run('list_customer_balances', {})).toBe(

@@ -15,6 +15,18 @@ import { businessBrainDomainActions } from './businessBrainDomainActions';
 import { businessBrainChatbotActions } from './businessBrainChatbotActions';
 import { chatDecisionActions } from './chatDecisionActions';
 import { companyDeadlineActions } from './companyDeadlineActions';
+import { staffActions } from './staffActions';
+import { staffDocumentActions } from './staffDocumentActions';
+import { leaveActions } from './leaveActions';
+import { leaveRequestActions } from './leaveRequestActions';
+import { absenceActions } from './absenceActions';
+import { payActions } from './payActions';
+import { payslipActions } from './payslipActions';
+import { payslipTellingAction } from './payslipTellingAction';
+import { payBooksActions } from './payBooksActions';
+import { renewalRegisterActions } from './renewalRegisterActions';
+import { dataBreachActions } from './dataBreachActions';
+import { privacyNoticeActions } from './privacyNoticeActions';
 import { chatReadingActions } from './chatReadingActions';
 import { chatWritingActions } from './chatWritingActions';
 import { chatbotReadingActions } from './chatbotReadingActions';
@@ -51,5 +63,17 @@ export const moduleAreaActions: McpAction[] = [
 	...myBrainsActions,
 	...newsWatchListActions,
 	...companyDeadlineActions,
+	...staffActions,
+	...staffDocumentActions,
+	...leaveActions,
+	...leaveRequestActions,
+	...absenceActions,
+	...payActions,
+	...payslipActions,
+	payslipTellingAction,
+	...payBooksActions,
+	...renewalRegisterActions,
+	...dataBreachActions,
+	...privacyNoticeActions,
 	...newsStoryActions
 ];

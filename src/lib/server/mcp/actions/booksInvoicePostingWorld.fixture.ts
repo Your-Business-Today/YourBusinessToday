@@ -21,8 +21,8 @@ export function holdDraftInvoice(): void {
 		{ id: invoiceId, customer_id: customerId, invoice_number: 6, status: 'draft', issue_date: '2026-11-01', due_date: '2026-12-01', reference: '', notes: '', issued_journal_id: null }
 	];
 	ledgerTables.books_invoice_lines = [
-		{ id: 'line-1', invoice_id: invoiceId, description: 'Website build', quantity: 2, unit_price: 500, income_account_id: salesId, cost_centre_id: null, position: 0 },
-		{ id: 'line-2', invoice_id: invoiceId, description: 'Hosting', quantity: 1, unit_price: 20.5, income_account_id: salesId, cost_centre_id: projectsId, position: 1 }
+		{ id: 'line-1', invoice_id: invoiceId, description: 'Website build', quantity: 2, unit_price: 500, vat_rate: 'none', vat_percent: 0, income_account_id: salesId, cost_centre_id: null, position: 0 },
+		{ id: 'line-2', invoice_id: invoiceId, description: 'Hosting', quantity: 1, unit_price: 20.5, vat_rate: 'none', vat_percent: 0, income_account_id: salesId, cost_centre_id: projectsId, position: 1 }
 	];
 	ledgerTables.books_invoice_payments = [];
 	ledgerTables.books_journals = [];

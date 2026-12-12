@@ -6,6 +6,7 @@ import { ukClockAt } from '$lib/data/ukClock';
 import { validateRecordId } from '$lib/data/isUuid';
 import { BooksRefusal, refuseWhen } from './booksRefusal';
 import { invoiceTargetRefusal } from './invoiceTargets';
+import { findVatSetup } from '$lib/server/organisations/findVatSetup';
 import { findBillingSchedule } from './billingSchedules';
 import { titleTakenMeanwhileRefusal, titleTakenRefusal } from './billingScheduleTitles';
 import { billingSchedulesTable, toScheduleLineRow, toSettingColumns, type BillingSchedule } from './billingScheduleRecord';
@@ -19,7 +20,7 @@ const replaceLinesStep = 'replace_books_billing_schedule_lines';
  * from it is never touched. A last date set or cleared drafts or withdraws the client's end-of-service confirmation. Any value its columns cannot hold is refused before anything is written.
  */
 export async function changeBillingSchedule(supabase: SupabaseClient, organisationId: string, fields: Record<string, unknown>): Promise<void> {
-	const change = validateBillingScheduleChange(fields, ukClockAt(new Date()).date);
+	const change = validateBillingScheduleChange(fields, ukClockAt(new Date()).date, await findVatSetup(supabase, organisationId));
 	if (typeof change === 'string') throw new BooksRefusal(change);
 	const schedule = await findScheduleToChange(supabase, organisationId, fields.scheduleId);
 	refuseWhen(await invoiceTargetRefusal(supabase, organisationId, { lines: change.lines }));

@@ -1,6 +1,9 @@
 import { boardroomActions } from './boardroomActions';
 import { confirmedWorkflowMapActions } from './confirmedWorkflowMapActions';
 import { documentInputActions } from './documentInputActions';
+import { documentSigningActions } from './documentSigningActions';
+import { documentReviewActions } from './documentReviewActions';
+import { contractPositionActions } from './contractPositionActions';
 import { mapProductsAndPeopleActions } from './mapProductsAndPeopleActions';
 import { organisationDocumentActions } from './projectDocumentActions';
 import { organisationExportActions } from './organisationExportActions';
@@ -11,6 +14,7 @@ import { prospectApproverActions } from './prospectApproverActions';
 import { organisationProjectActions } from './organisationProjectActions';
 import { organisationReadActions } from './organisationReadActions';
 import { organisationWriteActions } from './organisationWriteActions';
+import { organisationVatActions } from './organisationVatActions';
 import { teamWorkActions } from './teamWorkActions';
 import { amendWorkflowMapAction } from './amendWorkflowMapAction';
 import { workflowMapActions } from './workflowMapActions';
@@ -20,10 +24,14 @@ import type { McpAction } from '../actionTypes';
 export const organisationActions: McpAction[] = [
 	...organisationReadActions,
 	...organisationWriteActions,
+	...organisationVatActions,
 	...organisationInviteActions,
 	...organisationExportActions,
 	...organisationDocumentActions,
 	...documentInputActions,
+	...documentSigningActions,
+	...documentReviewActions,
+	...contractPositionActions,
 	...organisationModuleActions,
 	...boardroomActions,
 	...organisationPeopleActions,

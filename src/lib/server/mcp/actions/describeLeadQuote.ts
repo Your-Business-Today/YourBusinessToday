@@ -1,6 +1,9 @@
-import { formatPoundsAndPence } from '$lib/data/books/money';
-import { feeBasisLabels, type LeadQuote, type LeadQuoteLine, type LeadQuoteVersion } from '$lib/data/leadQuoteRules';
+import type { LeadQuote, LeadQuoteLine, LeadQuoteVersion } from '$lib/data/leadQuoteRules';
+import type { RegisterQuote } from '$lib/data/quotes/registerQuote';
+import { quoteFeeWords } from '$lib/data/quotes/quoteFeeWords';
+import { quoteTotalFactsOf } from '$lib/data/quotes/quoteTotalFacts';
 import { totalsOfQuote } from '$lib/data/leadQuoteTotals';
+import { quoteStandingWords } from '$lib/data/quotes/quoteStanding';
 
 export const noQuoteFiled = 'No quote filed yet. File one with file_lead_quote on the person\'s yes.';
 
@@ -27,22 +30,25 @@ export function describeLatestQuote(quote: LeadQuote | null): string {
 	return `Quote: ${quote.title}, version ${quote.version}, prepared ${quote.preparedOn}. ${describeTotals(quote)} read_lead_quote gives it in full.`;
 }
 
-export function describeFee(line: LeadQuoteLine): string {
-	const note = line.feeNote === '' ? '' : ` (${line.feeNote})`;
-	if (line.feeAmount === null) return line.feeNote;
-	const basis = feeBasisLabels[line.feeBasis];
-	return `${formatPoundsAndPence(line.feeAmount)} ${basis}${note}`;
-}
-
 function describeLine(line: LeadQuoteLine, index: number): string {
 	const parts = [line.delivers, line.timing].filter((part) => part !== '');
 	const detail = parts.length === 0 ? '' : ` — ${parts.join(' — ')}`;
-	return `${index + 1}. ${line.name}${detail} — ${describeFee(line)}`;
+	return `${index + 1}. ${line.name}${detail} — ${quoteFeeWords(line)}`;
 }
 
 function describeTotals(quote: LeadQuote): string {
-	const totals = totalsOfQuote(quote.lines);
-	const dayRates = totals.dayRates.map((line) => `${line.name} ${describeFee(line)}`);
-	const listed = dayRates.length === 0 ? '' : ` Day rates: ${dayRates.join('; ')}.`;
-	return `To build: ${formatPoundsAndPence(totals.toBuild)}. Each month: ${formatPoundsAndPence(totals.eachMonth)}.${listed}`;
+	const { dayRates } = totalsOfQuote(quote.lines);
+	const added = quoteTotalFactsOf(quote.lines).map(({ label, value }) => `${label}: ${value}.`);
+	const listed = dayRates.length === 0 ? [] : [`Day rates: ${dayRates.map((line) => `${line.name} ${quoteFeeWords(line)}`).join('; ')}.`];
+	return [...added, ...listed].join(' ');
+}
+
+/** The register's companies for a Claude, each with its latest quote or that it has none, by the id read_lead_quote takes. */
+export function describeRegisterQuotes(organisationName: string, quotes: RegisterQuote[]): string {
+	if (quotes.length === 0) return `${organisationName}'s register holds no companies yet.`;
+	const lines = quotes.map(({ clientId, clientName, latest }) => {
+		const standing = latest === null ? 'no quote yet' : `version ${latest.version}, ${latest.title}, ${quoteStandingWords[latest.standing]}`;
+		return `- ${clientName} (clientId ${clientId}): ${standing}`;
+	});
+	return [`${organisationName}'s register, ${quotes.length} compan${quotes.length === 1 ? 'y' : 'ies'}:`, ...lines].join('\n');
 }

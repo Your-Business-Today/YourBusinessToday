@@ -4,6 +4,7 @@
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
 	import { formatPoundsAndPence } from '$lib/data/books/money';
 	import type { CustomerRow } from '$lib/data/books/page/customerRows';
+	import CustomerChangeCell from './CustomerChangeCell.svelte';
 
 	let { customers }: { customers: CustomerRow[] } = $props();
 
@@ -14,7 +15,8 @@
 		{ key: 'contact', label: 'Contact', isWideOnly: true, sortValue: (customer) => customer.contact },
 		{ key: 'email', label: 'Email', isWideOnly: true },
 		{ key: 'invoices', label: 'Invoices', isFigure: true, sortValue: (customer) => customer.invoiceCount },
-		{ key: 'owed', label: 'Owed', isFigure: true, sortValue: (customer) => customer.owed }
+		{ key: 'owed', label: 'Owed', isFigure: true, sortValue: (customer) => customer.owed },
+		{ key: 'change', label: 'Change' }
 	];
 </script>
 
@@ -25,5 +27,6 @@
 		<RecordsCell label="Email" isWideOnly>{customer.email}</RecordsCell>
 		<RecordsCell kind="figure" label="Invoices">{customer.invoiceCount}</RecordsCell>
 		<RecordsCell kind="figure" label="Owed">{formatPoundsAndPence(customer.owed)}</RecordsCell>
+		<RecordsCell kind="actions" label="Change"><CustomerChangeCell {customer} /></RecordsCell>
 	{/snippet}
 </RecordsTable>

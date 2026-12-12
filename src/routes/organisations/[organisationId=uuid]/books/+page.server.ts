@@ -9,6 +9,8 @@ import { closeBooksFromForm, readBooksClosingStanding } from '$lib/server/books/
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { pressing } from '$lib/server/books/presses/booksPress';
 import { finalisingPresses } from '$lib/server/books/presses/finalisingPresses';
+import { journalPresses } from '$lib/server/books/presses/journalPresses';
+import { readJournalChoices } from '$lib/server/books/presses/journalChoices';
 import type { Actions, PageServerLoad } from './$types';
 
 /** The layout has already let the person into the organisation's books, so the service client may read its shared costs and closes. */
@@ -17,13 +19,14 @@ export const load: PageServerLoad = async ({ parent, url }) => {
 	const asked = askedPeriodOf(url.searchParams);
 	const today = ukClockAt(new Date()).date;
 	const supabase = supabaseServiceClient();
-	const [reports, closing] = await Promise.all([
+	const [reports, closing, journalChoices] = await Promise.all([
 		readBooksReports(supabase, booksOrganisation.id, asked, today),
-		readBooksClosingStanding(supabase, booksOrganisation.id, today)
+		readBooksClosingStanding(supabase, booksOrganisation.id, today),
+		readJournalChoices(supabase, booksOrganisation.id)
 	]);
-	if (typeof reports === 'string') return { asked, period: null, statements: [], refusal: reports, closing };
+	if (typeof reports === 'string') return { asked, period: null, statements: [], refusal: reports, closing, journalChoices };
 	const linkEntries: EntriesLinker = (accountCode, span) => accountEntriesPathOf(booksOrganisation.id, accountCode, span);
-	return { asked, period: reports.period, statements: booksStatementsOf(reports, linkEntries), refusal: null, closing };
+	return { asked, period: reports.period, statements: booksStatementsOf(reports, linkEntries), refusal: null, closing, journalChoices };
 };
 
 export const actions: Actions = {
@@ -33,5 +36,8 @@ export const actions: Actions = {
 		const closer = { accountId: user.id };
 		return closeBooksFromForm(supabaseServiceClient(), organisation.id, await request.formData(), closer, today);
 	},
-	finalisePeriod: pressing(finalisingPresses.finalisePeriod)
+	finalisePeriod: pressing(finalisingPresses.finalisePeriod),
+	postJournal: pressing(journalPresses.postJournal),
+	accrueCost: pressing(journalPresses.accrueCost),
+	releasePrepayment: pressing(journalPresses.releasePrepayment)
 };

@@ -58,7 +58,7 @@ describe("the Billing tab's reading", () => {
 		ledgerTables.books_invoices = [
 			{ id: invoiceId, customer_id: customerId, invoice_number: 7, status: 'issued', issue_date: '2026-11-01', due_date: '2026-11-15', reference: 'Monthly fees: November 2026', notes: '' }
 		];
-		ledgerTables.books_invoice_lines = [{ id: 'l1', invoice_id: invoiceId, quantity: 1, unit_price: 5100 }];
+		ledgerTables.books_invoice_lines = [{ id: 'l1', invoice_id: invoiceId, quantity: 1, unit_price: 5100, vat_rate: 'none', vat_percent: 0 }];
 		ledgerTables.books_invoice_sendings = [{ id: 's1', invoice_id: invoiceId, sent_to: 'accounts@prentice.example', delivery: 'sent', sent_by: null, sent_at: '2026-11-01T07:00:00Z' }];
 		const [invoice] = (await read()).invoices;
 		expect(invoice).toMatchObject({ printedNumber: 'INV-7', reference: 'Monthly fees: November 2026', total: 5100, status: 'issued', isSent: true });

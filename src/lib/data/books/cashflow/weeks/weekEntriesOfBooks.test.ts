@@ -15,7 +15,7 @@ const bill = { expenseId: 'bill-1', supplier: 'Timber Co', description: 'Joists'
 const schedule: ScheduleToForecast & { id: string } = {
 	id: 'schedule-1', title: 'Portal fees', customerName: 'Acme', frequency: 'monthly', nextInvoiceDate: '2027-01-01', covers: 'in_advance',
 	paymentTermsDays: 0, sendsByItself: true, notes: '', isPaused: false, endsOn: null,
-	lines: [{ description: 'Portal', quantity: 1, unitPrice: 1500, incomeAccountId: 'sales', costCentreId: null }]
+	lines: [{ description: 'Portal', quantity: 1, unitPrice: 1500, incomeAccountId: 'sales', costCentreId: null, vatRate: 'none' as const, vatPercent: 0 }]
 };
 
 describe('the weekly grid fed from the books', () => {

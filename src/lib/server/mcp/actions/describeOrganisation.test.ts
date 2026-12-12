@@ -13,6 +13,8 @@ const harbourDental = {
 	signatoryName: 'Sam Okafor',
 	dataContactName: 'Priya Shah',
 	billedByOrganisationId: null,
+	isVatRegistered: false,
+	defaultVatRate: 'standard' as const,
 	createdAt: '2026-11-12T09:00:00Z'
 };
 

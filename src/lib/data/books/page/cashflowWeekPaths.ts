@@ -36,7 +36,8 @@ const recordPaths: Record<EntryRecordKind, (organisationId: string, recordId: st
 	bill: (organisationId) => `${booksPathOf(organisationId)}/${payablesSegment}`,
 	item: booksCashflowPathOf,
 	schedule: booksInvoicesPathOf,
-	loan: (organisationId) => `${booksPathOf(organisationId)}/${loansSegment}`
+	loan: (organisationId) => `${booksPathOf(organisationId)}/${loansSegment}`,
+	pay_period: (organisationId, payPeriodId) => `/organisations/${organisationId}/staff/pay/${payPeriodId}`
 };
 
 /** The page that holds the record behind a figure. */

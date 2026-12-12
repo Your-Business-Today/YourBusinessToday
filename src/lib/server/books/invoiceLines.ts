@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { InvoiceLineInput } from '$lib/data/books/invoiceLineRules';
-import { fromInvoiceLineRow, invoiceLineColumns, invoiceLinesTable, toInvoiceLineRow, type InvoiceLine, type InvoiceLineRow } from './invoiceRecord';
+import { invoiceLinesTable, type InvoiceLine } from './invoiceRecord';
+import { fromInvoiceLineRow, invoiceLineColumns, toInvoiceLineRow, type InvoiceLineRow } from './invoiceLineRecord';
 
 /** The invoice's lines in the order they print. */
 export async function findInvoiceLines(supabase: SupabaseClient, organisationId: string, invoiceId: string): Promise<InvoiceLine[]> {

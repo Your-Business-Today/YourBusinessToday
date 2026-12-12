@@ -68,7 +68,7 @@ export function samePageInProject(projectId: string, address: URL, switchedToId:
 	return projectHref(switchedToId, segment);
 }
 
-/** The organisation's projects to switch between, with the open one among them even when it sits elsewhere. */
+/** The organisation's projects to switch between, with the open one among them even when it sits elsewhere or is on hold. */
 export function projectSwitchOptions(projects: FramePickOption[], openProject: FramePickOption): FramePickOption[] {
 	if (projects.some(({ id }) => id === openProject.id)) return projects;
 	return [{ id: openProject.id, name: openProject.name }, ...projects];

@@ -110,75 +110,86 @@ All code follows the conventions in [CLAUDE.md](./CLAUDE.md).
 ## Code quality
 
 <table><tr><td align="center">
-<strong>Code quality score</strong><h2>99.9%</h2>
-<sub>measured 2026-12-07 · project-process kit 1.61.0</sub>
+<strong>Code quality score</strong><h2>98.5%</h2>
+<sub>measured 2026-12-12 · project-process kit 1.62.0</sub>
 </td></tr></table>
 
-7,907 files · backend 2,146 · frontend 1,473 · shared 1,366 · tests 1,347 · api 950 · database 340 · tooling 170 · docs 96 · infrastructure 19
+8,531 files · backend 2,349 · frontend 1,603 · shared 1,512 · tests 1,425 · api 991 · database 362 · tooling 174 · docs 96 · infrastructure 19
 
-The site by route: 106 routes, 945 components, 0 pieces of markup written by hand where a widget should be — [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md), refreshed alone by *"Run the widget identification"*.
+The site by route: 135 routes, 1040 components, 0 pieces of markup written by hand where a widget should be — [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md), refreshed alone by *"Run the widget identification"*.
 
 Brand and widget designs: brand checked never, 9 widget sheets checked 2026-12-06 — say *"Check the site against the brand"* or *"Check the widgets against their designs"* (the `widget-design` skill; every widget's standing is in [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md)).
 
 <details>
-<summary><strong>How the 99.9% is made up</strong></summary>
+<summary><strong>How the 98.5% is made up</strong></summary>
 
 | Element | Reading | Score | Weight | 0% at |
 | --- | --- | --- | --- | --- |
 | **Standard baseline checks** | | **99.9%** | **60** | |
-| Files over the line limit | 0 in 7115 files | 100.0% | 10 | 50% of files |
+| Files over the line limit | 0 in 7712 files | 100.0% | 10 | 50% of files |
 | Worst file, in limits over | 0 | 100.0% | 5 | 9 |
-| Functions over the line limit | 0 in 11113 functions | 100.0% | 8 | 25% of functions |
-| Else blocks | 0 in 10420 branches | 100.0% | 5 | 50% of branches |
-| Duplication % | 0.03 | 99.9% | 8 | 20 |
-| Explanatory comment lines | 0 in 269.15 thousand lines | 100.0% | 4 | 50 per thousand lines |
-| Inline magic values | 0 in 269.15 thousand lines | 100.0% | 4 | 20 per thousand lines |
-| Orphan components and functions | 0 in 12070 components and functions | 100.0% | 4 | 10% of components and functions |
-| Long member chain lines | 0 in 269.15 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Deeply indented lines | 0 in 269.15 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Overlong function names | 0 in 11113 functions | 100.0% | 4 | 10% of functions |
+| Functions over the line limit | 0 in 11882 functions | 100.0% | 8 | 25% of functions |
+| Else blocks | 0 in 10998 branches | 100.0% | 5 | 50% of branches |
+| Duplication % | 0.02 | 99.9% | 8 | 20 |
+| Explanatory comment lines | 0 in 288.2 thousand lines | 100.0% | 4 | 50 per thousand lines |
+| Inline magic values | 0 in 288.2 thousand lines | 100.0% | 4 | 20 per thousand lines |
+| Orphan components and functions | 0 in 12934 components and functions | 100.0% | 4 | 10% of components and functions |
+| Long member chain lines | 0 in 288.2 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Deeply indented lines | 0 in 288.2 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Overlong function names | 0 in 11882 functions | 100.0% | 4 | 10% of functions |
 | **Design pattern file count** | | **100.0%** | **10** | |
-| Files the patterns predict but are missing | 0 in 341 predicted files | 100.0% | 10 | 50% of predicted files |
+| Files the patterns predict but are missing | 0 in 409 predicted files | 100.0% | 10 | 50% of predicted files |
 | Entities outside their expected file count | not measured | not measured | — | 50% of entities |
 | **Prose** | | **100.0%** | **20** | |
-| Conditions with calls tangled inside calls | 0 in 10420 branches | 100.0% | 8 | 25% of branches |
-| Conditions compared to a raw literal | 0 in 10420 branches | 100.0% | 6 | 25% of branches |
-| Accessor names that want to be a property | 0 in 11113 functions | 100.0% | 6 | 10% of functions |
+| Conditions with calls tangled inside calls | 0 in 10998 branches | 100.0% | 8 | 25% of branches |
+| Conditions compared to a raw literal | 0 in 10998 branches | 100.0% | 6 | 25% of branches |
+| Accessor names that want to be a property | 0 in 11882 functions | 100.0% | 6 | 10% of functions |
 | **Widget adoption** | | **100.0%** | **8** | |
-| Markup written by hand where a widget should be | 0 in 722 widget slots | 100.0% | 8 | 50% of widget slots |
+| Markup written by hand where a widget should be | 0 in 923 widget slots | 100.0% | 8 | 50% of widget slots |
 | **Input validation** | | **100.0%** | **8** | |
-| Doors that write without checking their input against the columns | 0 in 565 write doors | 100.0% | 8 | 50% of write doors |
+| Doors that write without checking their input against the columns | 0 in 604 write doors | 100.0% | 8 | 50% of write doors |
+| **Connector coverage** | | **78.3%** | **8** | |
+| Commands the site offers that the connector does not | 38 in 350 site commands | 78.3% | 8 | 50% of site commands |
 
 Each element scores 100% with no offenders and falls in a straight line to 0% when its offenders, measured against the size of the codebase, reach the figure in the last column. The score is the weighted average of the elements that could be measured; an element that could not be measured lends its weight to the rest. Weights and zero points are set in `tools/refactor/rules.json` under `score.elements`. The offenders behind every reading are in `tools/refactor/audit-output/audit.json` once the audit has run there; git ignores it.
 
 </details>
 
 <details>
-<summary><strong>The repository by area: 7,907 files</strong></summary>
+<summary><strong>The repository by area: 8,531 files</strong></summary>
 
 | Area | Files | Of which audited source | Source lines |
 | --- | --- | --- | --- |
-| backend | 2,146 | 2,133 | 72,556 |
-| frontend | 1,473 | 1,343 | 44,568 |
-| shared | 1,366 | 1,347 | 47,790 |
-| tests | 1,347 | 1,326 | 61,583 |
-| api | 950 | 949 | 42,025 |
-| database | 340 | 8 | 254 |
-| tooling | 170 | 9 | 370 |
+| backend | 2,349 | 2,336 | 78,181 |
+| frontend | 1,603 | 1,473 | 48,548 |
+| shared | 1,512 | 1,493 | 52,356 |
+| tests | 1,425 | 1,403 | 64,494 |
+| api | 991 | 990 | 43,993 |
+| database | 362 | 8 | 254 |
+| tooling | 174 | 9 | 370 |
 | docs | 96 | 0 | 0 |
 | infrastructure | 19 | 0 | 0 |
-| **whole repository** | **7,907** | **7,115** | **269,146** |
+| **whole repository** | **8,531** | **7,712** | **288,196** |
 
 </details>
 
 <details>
-<summary><strong>The refactoring plan: 1 steps, in order</strong></summary>
+<summary><strong>The refactoring plan: 39 steps, in order</strong></summary>
 
 **Pass 5 — The sweep to zero**
 
-1. Duplication %: 0.03 to zero. Scores 99.9% at weight 8; the offenders are in audit.json under details.duplication, fifty at a time.
+1. Give the connector `deleteUserAccount` in `src/lib/server/admin/deleteUserAccount.ts`. The site runs it from `src/routes/admin/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
+2. Give the connector `getAdminUserList` in `src/lib/server/admin/getAdminUserList.ts`. The site runs it from `src/routes/admin/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
+3. Give the connector `setAccountRestriction` in `src/lib/server/admin/setAccountRestriction.ts`. The site runs it from `src/routes/admin/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
+4. Give the connector `setStaffAccess` in `src/lib/server/admin/setStaffAccess.ts`. The site runs it from `src/routes/admin/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
+5. Give the connector `writeLinedUp` in `src/lib/server/approachLineUp/lineUpWriter.ts`. The site runs it from `src/routes/clients/picked/[companyNumber]/+page.server.ts`, `src/routes/clients/pipeline/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
+6. Give the connector `clearLinedUp` in `src/lib/server/approachLineUp/lineUpWriter.ts`. The site runs it from `src/routes/clients/picked/[companyNumber]/+page.server.ts`, `src/routes/clients/pipeline/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
+7. Give the connector `writeApproachSending` in `src/lib/server/approaches/approachSending.ts`. The site runs it from `src/routes/clients/picked/[companyNumber]/+page.server.ts`, `src/routes/clients/pipeline/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
+8. Give the connector `optOutOfApproaches` in `src/lib/server/approaches/optOutOfApproaches.ts`. The site runs it from `src/routes/approach/stop/[token]/+page.server.ts`, `src/routes/approach/stop/[token]/one-click/+server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
+9. Give the connector `saveDisplayName` in `src/lib/server/auth/saveDisplayName.ts`. The site runs it from `src/routes/account/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
+10. Give the connector `keepBankFeedToken` in `src/lib/server/books/bankFeeds/bankFeeds.ts`. The site runs it from `src/routes/organisations/[organisationId=uuid]/books/bank/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
 
-The whole plan, with the measured detail, is in [`tools/refactor/refactor-plan.md`](tools/refactor/refactor-plan.md).
+… and 29 more steps. The whole plan, with the measured detail, is in [`tools/refactor/refactor-plan.md`](tools/refactor/refactor-plan.md).
 
 </details>
 

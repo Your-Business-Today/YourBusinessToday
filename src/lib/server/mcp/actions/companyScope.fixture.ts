@@ -1,5 +1,4 @@
-import { parseTaskRecord } from '$lib/server/projects/taskRecord';
-import type { GlobalTask } from '$lib/server/projects/getGlobalTaskPage';
+import { taskOn } from '$lib/server/projects/globalTask.fixture';
 import type { McpCaller } from '../resolveMcpCaller';
 import type { Todo } from '$lib/server/todos/todoRecord';
 import type { WaitingQuestion } from '$lib/server/conversations/waitingQuestion';
@@ -28,11 +27,6 @@ function askOn(project: typeof workshop, id: string, title: string, waitingOn: s
 	const subject = { subjectKind: 'task', subjectId: id, subjectTitle: title, taskStatus: 'in_progress' };
 	const ask = { id: `ask-${id}`, goalId: null, taskId: id, authorAccountId: mira.id, body: `About ${title}?`, askKind: 'information' };
 	return { ...ask, ...subject, awaiting, isInternal: false, postedVia: 'claude', pickedUpAt: null, createdAt: '2026-12-01T09:00:00Z', projectId: project.id, projectName: project.name } as WaitingQuestion;
-}
-
-function taskOn(project: typeof workshop, id: string, title: string): GlobalTask {
-	const row = { id, title, status: 'backlog', kind: 'work', department: 'administration', project_id: project.id };
-	return { ...parseTaskRecord(row), projectName: project.name, projectOwnerId: null, requesterName: null, waitsFor: null };
 }
 
 function todo(id: string, title: string, project: typeof workshop | null, company: typeof ledgerline | null = null): Todo {

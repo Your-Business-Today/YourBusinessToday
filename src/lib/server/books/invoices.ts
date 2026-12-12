@@ -1,31 +1,35 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { invoiceLineTotal, sumByInvoice, type InvoiceAmount } from '$lib/data/books/customerBalance';
+import { sumByInvoice, type InvoiceAmount } from '$lib/data/books/customerBalance';
 import { sumMoney } from '$lib/data/books/money';
+import { totalsWithVat } from '$lib/data/vat/lineVat';
 import type { InvoiceStatus } from '$lib/data/books/invoiceStatuses';
 import { readEveryPage } from './everyPage';
 import { findInvoiceLines } from './invoiceLines';
+import { grossOfLineRow, type LineAmountRow } from './invoiceLineRecord';
 import { findInvoicePayments, type InvoicePayment } from './invoicePayments';
 import { fromInvoiceHeaderRow, invoiceHeaderColumns, invoicesTable, type InvoiceHeader, type InvoiceHeaderRow, type InvoiceLine } from './invoiceRecord';
 
-/** An invoice with what its lines come to and what has been paid on it. */
+/** An invoice with what its lines come to, VAT and all, and what has been paid on it. */
 export type InvoiceSummary = InvoiceHeader & { total: number; amountPaid: number };
 
-/** An invoice in full: its summary, every line in the order they print, and the payments recorded against it. */
-export type InvoiceInFull = InvoiceSummary & { lines: InvoiceLine[]; payments: InvoicePayment[]; paymentCount: number };
+/**
+ * An invoice in full: its summary, every line in the order they print, the payments recorded against it, and its
+ * total split into what comes before VAT and the VAT.
+ */
+export type InvoiceInFull = InvoiceSummary & { lines: InvoiceLine[]; payments: InvoicePayment[]; paymentCount: number; net: number; vat: number };
 
 /** Which invoices a list holds: one customer's, or those in one status, or all of them when both are null. */
 export type InvoiceFilter = { customerId: string | null; status: InvoiceStatus | null };
 
-type LineRow = { invoice_id: string; quantity: number | string; unit_price: number | string };
 type PaymentRow = { invoice_id: string; amount: number | string };
 
 /** Where the amounts held against invoices are read from, and what each row comes to. */
 type AmountSource<Row> = { table: string; columns: string; toAmount: (row: Row) => InvoiceAmount };
 
-const lineTotals: AmountSource<LineRow> = {
+const lineTotals: AmountSource<LineAmountRow> = {
 	table: 'books_invoice_lines',
-	columns: 'id, invoice_id, quantity, unit_price',
-	toAmount: (row) => ({ invoiceId: row.invoice_id, amount: invoiceLineTotal(Number(row.quantity), Number(row.unit_price)) })
+	columns: 'id, invoice_id, quantity, unit_price, vat_percent',
+	toAmount: (row) => ({ invoiceId: row.invoice_id, amount: grossOfLineRow(row) })
 };
 
 const payments: AmountSource<PaymentRow> = {
@@ -50,8 +54,9 @@ export async function findInvoiceInFull(supabase: SupabaseClient, organisationId
 		findInvoiceLines(supabase, organisationId, invoiceId),
 		findInvoicePayments(supabase, organisationId, invoiceId)
 	]);
-	const total = sumMoney(lines.map((line) => line.amount));
-	return { ...header, lines, total, payments: paid, paymentCount: paid.length, amountPaid: sumMoney(paid.map((payment) => payment.amount)) };
+	const { net, vat, gross: total } = totalsWithVat(lines.map(({ amount, vat: lineVat, gross }) => ({ net: amount, vat: lineVat, gross })));
+	const amountPaid = sumMoney(paid.map((payment) => payment.amount));
+	return { ...header, lines, net, vat, total, payments: paid, paymentCount: paid.length, amountPaid };
 }
 
 /** The organisation's invoices the filter lets through, newest number first, each with its total and what has been paid. */

@@ -10,7 +10,8 @@ import { findCostCentres } from '$lib/server/books/costCentres';
 import { findAllocations } from '$lib/server/books/costMapping/allocationRecords';
 import { findInvoicesToMap } from '$lib/server/books/costMapping/invoicesToMap';
 import { findFinancialYear } from '$lib/server/books/financialYear';
-import { fromInvoiceLineRow, invoiceLineColumns, invoiceLinesTable, type InvoiceLineRow } from '$lib/server/books/invoiceRecord';
+import { invoiceLinesTable } from '$lib/server/books/invoiceRecord';
+import { fromInvoiceLineRow, invoiceLineColumns, type InvoiceLineRow } from '$lib/server/books/invoiceLineRecord';
 import { findInvoiceSummaries } from '$lib/server/books/invoices';
 
 const earningStatuses: string[] = [InvoiceStatuses.issued, InvoiceStatuses.paid];

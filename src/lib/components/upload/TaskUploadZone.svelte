@@ -90,6 +90,6 @@
 		<p class="text-sm text-caution">{pasteNote}</p>
 	{/if}
 	<p class="text-xs text-ink-subtle">
-		{attachmentLimitDescription()} Each one goes straight onto the task, at full quality.
+		{attachmentLimitDescription()} Each one goes straight onto the task, at full quality. You can cancel one while it sends, or delete it once it is on the task.
 	</p>
 </div>

@@ -32,7 +32,9 @@ const moduleWords: Record<OrganisationModule, RegExp> = {
 	sales: /(^|_)sales(_|$)/,
 	news: /(^|_)news(_|$)/,
 	chat: /(^|_)chat(_|$)/,
-	deadlines: /(^|_)deadlines(_|$)/
+	deadlines: /(^|_)deadlines(_|$)/,
+	staff:
+		/(^|_)staff(_(member|record|document|leave)|$)|(^|_)(leave|absence)(_|$)|(^|_)pay_(periods?|figures|report|accounts|journal)(_|$)|(^|_)payslips?(_|$)/
 };
 
 const readLedger = moduleAction('books', {

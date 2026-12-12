@@ -31,7 +31,7 @@ const customer = { name: 'Harbour Dental Care', contactName: 'Sam Reed', email: 
 
 function invoiceIn(status: InvoiceStatus, payments: { paidOn: string; amount: number }[] = []): DocumentInvoiceSource {
 	const amountPaid = payments.reduce((paid, payment) => paid + payment.amount, 0);
-	const lines = [{ id: 'line-1', description: 'Monthly subscription', quantity: 1, unitPrice: 350, amount: 350 }];
+	const lines = [{ id: 'line-1', description: 'Monthly subscription', quantity: 1, unitPrice: 350, amount: 350, vatRate: 'none' as const, vat: 0 }];
 	const heading = { id: 'invoice-3', printedNumber: 'INV-3', issueDate: '2026-11-01', dueDate: '2026-12-01', reference: 'Nov', notes: '' };
 	return { ...heading, status, lines, total: 350, amountPaid, payments };
 }

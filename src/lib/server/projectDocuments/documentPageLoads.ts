@@ -4,6 +4,9 @@ import { findDocumentVersion, readDocumentVersions, readVersionMarkdown } from '
 import { findKeptDocument, readDocumentMarkdown, readDocumentsKeptFor } from './findProjectDocuments';
 import { projectDocumentBucket } from './projectDocumentFiles';
 import { readDocumentInput } from './readDocumentInput';
+import { readSigningRequestsOn } from '$lib/server/documentSigning/readDocumentSigning';
+import { ukToday } from '$lib/server/documentSigning/signingCommands';
+import { readReviewsOn } from '$lib/server/documentReviews/documentReviewStore';
 import { renderDocumentHtml } from './renderDocumentHtml';
 import { signDocumentViewLink } from './signDocumentViewLink';
 import { signFetchLink } from '$lib/server/storage/signFetchLink';
@@ -29,12 +32,17 @@ async function requireDocument(reachOwner: ReachPageOwner, { locals, params }: P
 	return { pageOwner, document };
 }
 
-/** One document as its page reads it: written ones as HTML, files in a viewer, with every version and the input asked on it. */
+/** One document as its page reads it: written ones as HTML, files in a viewer, with every version, the input asked on it and every time it was sent to be signed. */
 export async function loadDocumentReading(reachOwner: ReachPageOwner, event: PageEvent) {
 	const { pageOwner, document } = await requireDocument(reachOwner, event);
 	const { supabase } = event.locals;
-	const [versions, inputRequests] = await Promise.all([readDocumentVersions(supabase, document.id), readDocumentInput(supabase, document.id)]);
-	const reading = { pageOwner, document, versions, inputRequests };
+	const [versions, inputRequests, reviews, signingRequests] = await Promise.all([
+		readDocumentVersions(supabase, document.id),
+		readDocumentInput(supabase, document.id),
+		readReviewsOn(supabase, document.id),
+		readSigningRequestsOn(supabase, document.id)
+	]);
+	const reading = { pageOwner, document, versions, inputRequests, reviews, signingRequests, ukToday: ukToday() };
 	if (document.storagePath === null) {
 		const markdown = await readDocumentMarkdown(supabase, document);
 		return { ...reading, documentHtml: renderDocumentHtml(markdown), viewUrl: null };

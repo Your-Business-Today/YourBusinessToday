@@ -2,7 +2,7 @@ import type { CashflowDirection } from '../cashflowItem';
 import type { CashflowGroup } from './cashflowGroups';
 
 /** The kinds of record a figure in the grid comes from. */
-export const entryRecordKinds = ['invoice', 'bill', 'item', 'schedule', 'loan'] as const;
+export const entryRecordKinds = ['invoice', 'bill', 'item', 'schedule', 'loan', 'pay_period'] as const;
 export type EntryRecordKind = (typeof entryRecordKinds)[number];
 
 /** The record behind a figure, so the figure opens it. */
