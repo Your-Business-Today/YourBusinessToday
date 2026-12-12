@@ -23,7 +23,7 @@ export const taskWriteActions: McpAction[] = [
 			'A build never ends by raising a task, a subtask or a follow-on: when a session stops short, the rest stays on the same ' +
 			'open task with one message saying what is left, and anything noticed outside the task is told to the person in words. Put it under the goal it serves (goalId, from find_goals); rename a goal that has outgrown its title with update_goal. Give its department, which puts it on one of the project’s two sides: Development (development, ' +
 			'infrastructure) or Internal work (administration, sales, marketing). A development task is built by ' +
-			'Claude and ends in a pull request; a job a person does for the project — a cloud setting or secret, ' +
+			'Claude and ends in a pull request; a job a person does to set the project up — a cloud setting or secret, ' +
 			'insurance, an account, a listing — is an infrastructure, administration, sales or marketing task, ' +
 			'needs no story, and is assigned to them (add_task_assignees), every one of them when several must act. ' +
 			'Anything the task needs someone to answer or confirm is posted, once it is raised, as a message waiting on ' +

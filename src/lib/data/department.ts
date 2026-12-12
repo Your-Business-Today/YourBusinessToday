@@ -29,7 +29,7 @@ export const departmentLabels: Record<Department, string> = {
 export const departmentMeanings: Record<Department, string> = {
 	development: 'built by Claude, each task ending in a pull request',
 	infrastructure: 'the systems the project runs on, set by hand: cloud settings, secrets, servers, hosting accounts',
-	administration: 'the running of the business: insurance, accounts, registrations, contracts',
+	administration: 'setting the project up beyond its code: accounts, registrations, insurance, contracts; never the running of a product, which goes on the product’s own to-do list',
 	sales: 'winning the work: leads, calls, quotes, follow-ups',
 	marketing: 'being found: the website copy, posts, listings, campaigns'
 };

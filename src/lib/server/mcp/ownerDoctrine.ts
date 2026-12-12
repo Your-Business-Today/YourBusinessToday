@@ -6,7 +6,13 @@ export const dayToDayDataRule =
 	'to-do on the own list of whoever does it (add_todo, with owner when that is someone else; an ' +
 	'office job is usually the office manager’s), never a task, a thread or an ask. A department ' +
 	'task is kept for a job the project itself depends on: one a development task waits on, or one ' +
-	'the project cannot go live without.';
+	'the project cannot first go live without. Running a product we built is the same: a job its ' +
+	'users do in it — issue a document, load a schedule onto a quote, renew an accreditation, sign ' +
+	'someone in, write to an auditor — goes on that product’s own to-do list or task system, through ' +
+	'its connector (a portal’s add_todo, with its role), never on a YBT project board. A YBT board ' +
+	'holds the product’s development and the administration that sets the project up, and nothing of ' +
+	'its running: such a job found on a board is copied into the product in full first, then taken ' +
+	'off the board.';
 
 /** Rule 11 of the working doctrine: the owner's standing rules, kept here so every Claude licence reads them. */
 export const ownerDoctrine = [
