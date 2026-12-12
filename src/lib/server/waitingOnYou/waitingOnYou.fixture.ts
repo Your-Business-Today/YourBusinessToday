@@ -26,7 +26,7 @@ function askOn(project: Project, id: string, title: string, waitingOn: string, a
 	return { ...ask, ...subject, awaiting: { accountId: waitingOn, kind: 'person' }, createdAt: '2026-12-01T09:00:00Z' } as WaitingQuestion;
 }
 
-function taskOn(project: Project, id: string, title: string): GlobalTask {
+export function taskOn(project: { id: string; name: string }, id: string, title: string): GlobalTask {
 	const row = { id, title, status: 'backlog', kind: 'work', department: 'administration', project_id: project.id };
 	return { ...parseTaskRecord(row), projectName: project.name, projectOwnerId: null, requesterName: null, waitsFor: null };
 }
