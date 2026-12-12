@@ -7,6 +7,7 @@ import { addStaffMember } from '$lib/server/staff/addStaffMember';
 import { staffKeeperFor } from '$lib/server/staff/staffKeeperFor';
 import { readLeaveSettings } from '$lib/server/staff/leave/readLeave';
 import { readLeaveWaiting } from '$lib/server/staff/leave/readLeaveWaiting';
+import { readAbsenceSummaries } from '$lib/server/staff/absence/readAbsenceSummaries';
 import { saveLeaveSettings } from '$lib/server/staff/leave/saveLeaveSettings';
 import { leaveFormAnswer, leaveRequestFormActions } from '$lib/server/staff/leave/leaveFormActions';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
@@ -21,8 +22,13 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	const view = await openStaffRegister(supabase, keeper);
 	const isDirector = view.isDirector;
 	const logins = isDirector ? await unlinkedLogins(supabase, keeper.organisationId, view.register) : [];
-	const [waiting, settings] = await Promise.all([readLeaveWaiting(supabase, keeper), readLeaveSettings(supabase, keeper.organisationId)]);
-	return { people: view.readable, isDirector, logins, waiting, settings, today: ukToday() };
+	const today = ukToday();
+	const [waiting, settings, absence] = await Promise.all([
+		readLeaveWaiting(supabase, keeper),
+		readLeaveSettings(supabase, keeper.organisationId),
+		readAbsenceSummaries(supabase, keeper, today)
+	]);
+	return { people: view.readable, isDirector, logins, waiting, settings, absence, today };
 };
 
 export const actions = {

@@ -4,6 +4,7 @@ import { organisationAgreement } from './organisation';
 import { privacyNoticeAgreement } from './privacyNotice';
 import { projectDeploysAgreement } from './projectDeploys';
 import { staffRecordAgreement } from './staffRecord';
+import { teamCalendarAgreement } from './teamCalendar';
 import { staffRegisterAgreement } from './staffRegister';
 import type { PageAgreement } from './pageAgreement';
 
@@ -15,5 +16,6 @@ export const agreedPages: PageAgreement[] = [
 	organisationAgreement,
 	privacyNoticeAgreement,
 	staffRegisterAgreement,
-	staffRecordAgreement
+	staffRecordAgreement,
+	teamCalendarAgreement
 ];

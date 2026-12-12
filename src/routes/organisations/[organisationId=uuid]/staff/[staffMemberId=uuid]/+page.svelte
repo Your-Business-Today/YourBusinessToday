@@ -1,4 +1,5 @@
 <script lang="ts">
+	import AbsencePanel from '$lib/components/staff/AbsencePanel.svelte';
 	import AllowancePanel from '$lib/components/staff/AllowancePanel.svelte';
 	import HolidayPanel from '$lib/components/staff/HolidayPanel.svelte';
 	import EditStaffPanel from '$lib/components/staff/EditStaffPanel.svelte';
@@ -15,7 +16,7 @@
 
 	let { data, form } = $props();
 
-	const { staffOrganisation: organisation, member, documents, history, isDirector, logins, managers, everyone, leave, today } = $derived(data);
+	const { staffOrganisation: organisation, member, documents, history, isDirector, logins, managers, everyone, leave, absence, today } = $derived(data);
 	const refusal = $derived(form?.refusal ?? '');
 	const leaveRefusal = $derived(form?.leaveRefusal ?? '');
 	const registerHref = $derived(`/organisations/${organisation.id}/staff`);
@@ -34,6 +35,7 @@
 <div class={workspaceBodyClasses}>
 	<FlashMessage message={form?.message} />
 	<HolidayPanel {leave} {today} refusal={leaveRefusal} />
+	<AbsencePanel {absence} refusal={leaveRefusal} />
 	<StaffDocumentsPanel {documents} {documentHref} canAdd={isDirector} />
 	{#if isDirector}
 		<AllowancePanel balance={leave.balance} />
