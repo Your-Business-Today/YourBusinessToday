@@ -26,3 +26,14 @@ describe('every money-in press on the site', () => {
 		expect(parity.namesNotTaken).toEqual([]);
 	});
 });
+
+describe('changing a draft invoice on the site', () => {
+	it('sends an emptied reference and notes so the change clears them, and keeps the dates left empty', () => {
+		const form = new FormData();
+		form.append('customerId', anyId);
+		form.append('issueDate', '');
+		form.append('reference', '');
+		form.append('lines', '[]');
+		expect(moneyInPresses.changeDraftInvoice.fieldsOf(form, { invoiceId: anyId })).toEqual({ invoiceId: anyId, customerId: anyId, reference: '', notes: '', lines: [] });
+	});
+});

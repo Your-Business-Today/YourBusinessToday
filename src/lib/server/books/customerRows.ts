@@ -16,6 +16,8 @@ function customerRowOf({ customer, balance }: CustomerWithBalance): CustomerRow 
 		name: customer.name,
 		contact: customer.contactName,
 		email: customer.email,
+		address: customer.address,
+		isArchived: customer.isArchived,
 		invoiceCount: balance.invoiceCount,
 		owed: balance.owed
 	};
@@ -25,6 +27,7 @@ function customerRowOf({ customer, balance }: CustomerWithBalance): CustomerRow 
 export function scheduleRowOf(schedule: BillingSchedule, namings: InvoiceNamings): ScheduleRow {
 	return {
 		id: schedule.id,
+		customerId: schedule.customerId,
 		customer: customerNameOf(namings, schedule.customerId),
 		title: schedule.title,
 		amount: nextScheduledInvoice(schedule).total,

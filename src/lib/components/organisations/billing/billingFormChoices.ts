@@ -9,8 +9,8 @@ export const billingFrequencyChoices: { value: BillingFrequency; label: string }
 
 /** Which period each invoice covers, as the form offers it. */
 export const billingCoverChoices: { value: BillingCover; label: string }[] = [
-	{ value: BillingCovers.inAdvance, label: 'In advance: the period starting on its date' },
-	{ value: BillingCovers.inArrears, label: 'In arrears: the period that ended the day before' }
+	{ value: BillingCovers.inAdvance, label: 'In advance, from its date' },
+	{ value: BillingCovers.inArrears, label: 'In arrears, to the day before' }
 ];
 
 /** The smallest step a quantity or a price is typed in, a penny, as the money columns hold them. */

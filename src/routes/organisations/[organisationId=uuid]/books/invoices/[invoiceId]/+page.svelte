@@ -9,7 +9,7 @@
 
 	let { data, form } = $props();
 
-	const { document, booksOrganisation, invoicesHref, pdfHref, redating, approval, carried } = $derived(data);
+	const { document, booksOrganisation, invoicesHref, pdfHref, changeHref, redating, approval, carried } = $derived(data);
 	const costHrefOf = (expenseId: string) => costMappingPathOf(booksOrganisation.id, expenseId);
 	const crumbs = $derived([{ label: framePageLabels.invoices, href: invoicesHref }]);
 	const redateMessage = $derived(form?.redateMessage);
@@ -21,7 +21,7 @@
 	{#snippet besideTheDocument()}
 		<div class="flex flex-col gap-6">
 			{#if hasPresses || pressMessage !== undefined}
-				<InvoicePressesPanel {document} {pressMessage} {approval} />
+				<InvoicePressesPanel {document} {pressMessage} {approval} {changeHref} />
 			{/if}
 			<InvoiceCostsPanel {carried} revenue={document.total} {costHrefOf} />
 			<InvoiceDateHistoryPanel {redating} issueDate={document.issueDate} {redateMessage} />
