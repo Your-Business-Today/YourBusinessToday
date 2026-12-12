@@ -25,7 +25,8 @@ const clientContact = {
 /** The books in use, with Elm Row Property Care a client whose contact signs in to the portal to read what it is billed. */
 export function portalBillingHolding(): MadeUpData {
 	const books = booksInUse();
-	const customers = (books.tables.books_customers ?? []).map((customer) =>
+	const { tables } = books;
+	const customers = (tables.books_customers ?? []).map((customer) =>
 		customer.id === madeUpCustomerIds.elmRow ? { ...customer, client_id: madeUpClientId } : customer
 	);
 	return madeUpTogether(books, {
