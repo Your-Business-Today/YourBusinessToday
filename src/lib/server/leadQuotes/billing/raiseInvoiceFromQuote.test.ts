@@ -18,7 +18,7 @@ const setUp = { name: 'Set-up', delivers: '', timing: '', feeBasis: 'fixed', fee
 vi.mock('../readLeadQuote', () => ({ readLeadQuote: async () => ({ id: 'quote-2', version: 2, title: 'Portal', lines: world.raising === null ? [] : [setUp] }) }));
 vi.mock('../sending/quoteSendingRecords', () => ({ findQuoteSending: async () => (world.request === null ? null : { request: world.request }) }));
 vi.mock('$lib/server/documentSigning/signingCommands', () => ({ ukToday: () => '2026-12-12' }));
-vi.mock('./quoteInvoicingRecords', () => ({ findQuoteInvoicing: async () => world.invoicing }));
+vi.mock('./quoteInvoicingRecords', () => ({ findQuoteInvoicing: async () => world.invoicing, isNothingRaised: (invoicing: unknown) => invoicing === null }));
 vi.mock('./quoteInvoicingClaims', () => ({
 	claimQuoteInvoicing: async (_: unknown, claim: unknown) => (world.claimed.push(claim), 'claim'),
 	releaseQuoteInvoicing: async (_: unknown, id: string) => world.released.push(id)
