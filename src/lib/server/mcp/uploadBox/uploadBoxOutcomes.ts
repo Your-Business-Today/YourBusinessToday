@@ -1,16 +1,19 @@
 import { describeByteCount } from '$lib/data/taskAttachmentRules';
 import type { McpDataAnswer } from '../mcpContent';
 
-export type UploadBoxOutcome = 'opened' | 'granted' | 'attached' | 'refused';
+export type UploadBoxOutcome = 'opened' | 'granted' | 'attached' | 'removed' | 'refused';
 
 export const uploadBoxOutcomes = {
 	opened: 'opened',
 	granted: 'granted',
 	attached: 'attached',
+	removed: 'removed',
 	refused: 'refused'
 } as const;
 
 export type AttachedFile = { attachmentId: string; filename: string; byteCount: number };
+
+export const removedAnswer: McpDataAnswer = { data: { outcome: uploadBoxOutcomes.removed } };
 
 export function refusedBecause(reason: string): McpDataAnswer {
 	return { data: { outcome: uploadBoxOutcomes.refused, reason } };

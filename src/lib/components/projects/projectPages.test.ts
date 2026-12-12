@@ -75,7 +75,7 @@ describe('projectSwitchOptions', () => {
 		expect(projectSwitchOptions([{ id: harbour, name: 'Harbour' }, ...projects], { id: harbour, name: 'Harbour' })).toHaveLength(2);
 	});
 
-	it('adds the open project when it sits under another organisation', () => {
+	it('adds the open project when it sits under another organisation or is on hold', () => {
 		expect(projectSwitchOptions(projects, { id: harbour, name: 'Harbour' })[0]).toEqual({ id: harbour, name: 'Harbour' });
 	});
 });
