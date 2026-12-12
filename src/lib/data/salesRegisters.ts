@@ -3,27 +3,34 @@ import type { ClientStage } from './clientLifecycle';
 
 /**
  * One of the two registers a company sits on: Leads until it signs, Clients once it has. The stage alone decides
- * which, so a record moves between them by moving its stage and nothing is copied.
+ * which, so a record moves between them by moving its stage and nothing is copied. With nobody at a stage, the
+ * register says what to do next, and links to where that is done when it is on another page.
  */
 export type SalesRegister = {
 	path: string;
 	title: string;
 	description: string;
 	stages: ClientStage[];
+	whenEmpty: string;
+	nextStepWhenEmpty: { href: string; label: string } | null;
 };
 
 export const leadsRegister: SalesRegister = {
 	path: leadsLink.href,
 	title: leadsLink.label,
 	description: 'Everyone we hope to work for, until they sign.',
-	stages: ['lead', 'prospect', 'lost']
+	stages: ['lead', 'prospect', 'lost'],
+	whenEmpty: 'Nobody at this stage yet. Add a lead above, or find one with your Claude or on Companies House.',
+	nextStepWhenEmpty: null
 };
 
 export const clientsRegister: SalesRegister = {
 	path: clientsLink.href,
 	title: clientsLink.label,
 	description: 'Everyone who has signed, and works with us now or has before.',
-	stages: ['client', 'dormant']
+	stages: ['client', 'dormant'],
+	whenEmpty: 'Nobody at this stage yet. A company moves here from Leads when its stage becomes Client.',
+	nextStepWhenEmpty: { href: leadsLink.href, label: 'Open Leads' }
 };
 
 /** The register a record at this stage shows on. */
