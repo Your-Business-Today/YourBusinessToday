@@ -76,7 +76,9 @@ jobs:
         run: scripts/checks/pages.sh
       - name: Open every agreed page as a person sees it, and refuse a changed page nothing was agreed about
         if: github.event_name == 'pull_request' && github.head_ref != 'staging' && github.head_ref != github.event.repository.default_branch
-        run: scripts/checks/pages.sh "${{ github.event.pull_request.base.sha }}"
+        # GitHub checks out the pull request merged into its base, whose first parent is the base as it stands now.
+        # The base commit the event names is the base as the pull request left it, so work that has since taken the base in would be read as changing every page the base changed.
+        run: scripts/checks/pages.sh "$(git rev-parse HEAD^1)"
       - name: Put the screenshots on the pull request
         if: always() && github.event_name == 'pull_request'
         env:
