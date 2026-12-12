@@ -18,6 +18,7 @@ export type ActionArea =
 	| 'support'
 	| 'conversations'
 	| 'deadlines'
+	| 'staff'
 	| 'tasks';
 
 export type ActionAudience = 'everyone' | 'staff' | 'admin';

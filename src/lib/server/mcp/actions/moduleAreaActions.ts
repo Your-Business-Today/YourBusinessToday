@@ -15,6 +15,8 @@ import { businessBrainDomainActions } from './businessBrainDomainActions';
 import { businessBrainChatbotActions } from './businessBrainChatbotActions';
 import { chatDecisionActions } from './chatDecisionActions';
 import { companyDeadlineActions } from './companyDeadlineActions';
+import { staffActions } from './staffActions';
+import { staffDocumentActions } from './staffDocumentActions';
 import { renewalRegisterActions } from './renewalRegisterActions';
 import { chatReadingActions } from './chatReadingActions';
 import { chatWritingActions } from './chatWritingActions';
@@ -52,6 +54,8 @@ export const moduleAreaActions: McpAction[] = [
 	...myBrainsActions,
 	...newsWatchListActions,
 	...companyDeadlineActions,
+	...staffActions,
+	...staffDocumentActions,
 	...renewalRegisterActions,
 	...newsStoryActions
 ];

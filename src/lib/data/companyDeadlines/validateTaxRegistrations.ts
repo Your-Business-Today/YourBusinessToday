@@ -1,11 +1,8 @@
+import { isChoiceOf } from '$lib/data/choiceOf';
 import { payePaymentChoices, vatPeriodChoices, type PayePayments, type TaxRegistrations, type VatPeriods } from './taxRegistrations';
 
 const ticked = ['true', 'on'];
 const unticked = ['false', 'off', ''];
-
-function isChoiceOf<Choice extends string>(choices: readonly Choice[], value: string): value is Choice {
-	return (choices as readonly string[]).includes(value);
-}
 
 /** The registrations as given, or a refusal naming the field and what it accepts: nothing is guessed or coerced. */
 export function validateTaxRegistrations(input: Record<string, unknown>): TaxRegistrations | string {

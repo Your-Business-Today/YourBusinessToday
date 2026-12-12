@@ -6,7 +6,7 @@ export const boardroomDirectorRefusals = {
 	nameTooLong: `A director's name is at most ${directorNameMaximumLength} characters; give the person a shorter name first.`,
 	notOnTheOrganisation:
 		'Nobody of that name is on the organisation itself. A director is named from its own people: call read_organisation for them.',
-	boardroomIsOff: 'Boardroom is not switched on for this organisation. Switch it on with set_organisation_module first.',
+	boardroomIsOff: 'Neither Boardroom nor Staff is switched on for this organisation. Switch one on with set_organisation_module first.',
 	isDirectorNotBoolean: 'isDirector must be true or false.'
 } as const;
 
