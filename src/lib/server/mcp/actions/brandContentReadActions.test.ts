@@ -14,13 +14,7 @@ vi.mock('$lib/server/brandContent/findContentPieces', async () => {
 	};
 	return { findContentPieces };
 });
-vi.mock('$lib/server/brandContent/findContentPiece', async () => {
-	const { contentPiece } = await import('./brandContentFixtures');
-	const found = { piece: contentPiece, reviews: [] };
-	return {
-		findContentPiece: async (_supabase: unknown, _organisationId: string, id: string) => (id === contentPiece.id ? found : null)
-	};
-});
+vi.mock('$lib/server/brandContent/findContentPiece', async () => (await import('./brandContentFixtures')).findContentPieceModule);
 
 vi.mock('$lib/server/brandFilm/findFilmMakings', () => ({ findLatestFilmMaking: async () => null }));
 vi.mock('$lib/server/brandContent/findPostPictures', () => ({ findPostPictures: async () => new Map() }));
