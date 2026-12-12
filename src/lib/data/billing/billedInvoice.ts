@@ -1,8 +1,9 @@
 import { differenceOf, toPence } from '$lib/data/books/money';
 import { InvoiceStatuses, type InvoiceStatus } from '$lib/data/books/invoiceStatuses';
+import type { LineVatRate } from '$lib/data/vat/lineVatRates';
 
-/** One line of an invoice as the client reads it. */
-export type BilledLine = { id: string; description: string; quantity: number; unitPrice: number; amount: number };
+/** One line of an invoice as the client reads it: what it comes to before VAT, and its VAT. */
+export type BilledLine = { id: string; description: string; quantity: number; unitPrice: number; amount: number; vatRate: LineVatRate; vat: number };
 
 /** An invoice Your Business Today has raised to a client, as their Billing section shows it. */
 export type BilledInvoice = {

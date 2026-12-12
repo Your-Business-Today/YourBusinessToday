@@ -50,7 +50,7 @@ async function withLines(service: SupabaseClient, organisationId: string, summar
 	const lines = await findInvoiceLines(service, organisationId, summary.id);
 	const { id, status, issueDate, dueDate, reference, total, amountPaid } = summary;
 	const printedNumber = invoiceNumberAsPrinted({ invoicePrefix }, summary.invoiceNumber);
-	const billedLines = lines.map(({ id: lineId, description, quantity, unitPrice, amount }) => ({ id: lineId, description, quantity, unitPrice, amount }));
+	const billedLines = lines.map(({ id: lineId, description, quantity, unitPrice, amount, vatRate, vat }) => ({ id: lineId, description, quantity, unitPrice, amount, vatRate, vat }));
 	return { id, organisationId, printedNumber, status, issueDate, dueDate, reference, lines: billedLines, total, amountPaid };
 }
 

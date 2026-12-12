@@ -24,8 +24,8 @@ const schedule: BillingSchedule = {
 	isPaused: false,
 	endsOn: null,
 	lines: [
-		{ id: 'line-1', description: 'Retainer', quantity: 1, unitPrice: 1500, amount: 1500, incomeAccountId: 'sales', costCentreId: null },
-		{ id: 'line-2', description: 'Discount', quantity: 1, unitPrice: -150, amount: -150, incomeAccountId: 'sales', costCentreId: null }
+		{ id: 'line-1', description: 'Retainer', quantity: 1, unitPrice: 1500, amount: 1500, vat: 0, gross: 1500, incomeAccountId: 'sales', costCentreId: null, vatRate: 'none' as const, vatPercent: 0 },
+		{ id: 'line-2', description: 'Discount', quantity: 1, unitPrice: -150, amount: -150, vat: 0, gross: -150, incomeAccountId: 'sales', costCentreId: null, vatRate: 'none' as const, vatPercent: 0 }
 	]
 };
 

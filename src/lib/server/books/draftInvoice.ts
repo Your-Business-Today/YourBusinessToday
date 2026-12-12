@@ -11,6 +11,7 @@ import { advanceInvoiceNumbering, findNextInvoiceNumber } from './invoiceNumberi
 import { insertInvoiceLines } from './invoiceLines';
 import { invoicesTable, toInvoiceHeadingColumns } from './invoiceRecord';
 import { invoiceTargetRefusal } from './invoiceTargets';
+import { findVatSetup } from '$lib/server/organisations/findVatSetup';
 
 type Numbering = { next: number; paymentTermsDays: number };
 
@@ -25,7 +26,7 @@ const numberingAttempts = 3;
  */
 export async function draftInvoice(supabase: SupabaseClient, organisationId: string, fields: Record<string, unknown>): Promise<string> {
 	refuseWhen(validateRecordId('organisation', organisationId));
-	const draft = validateNewInvoiceDraft(fields);
+	const draft = validateNewInvoiceDraft(fields, await findVatSetup(supabase, organisationId));
 	if (typeof draft === 'string') throw new BooksRefusal(draft);
 	const numbering = await findNumbering(supabase, organisationId);
 	const heading = datedHeading(draft, numbering.paymentTermsDays);

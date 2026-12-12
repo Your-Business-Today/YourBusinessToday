@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { validateBillingScheduleChange, validateNewBillingSchedule } from './billingScheduleRules';
+import { notVatRegistered } from '$lib/data/vat/vatSetup';
 
 const today = '2026-11-13';
 const accountId = '00000000-0000-4000-8000-000000004000';
@@ -16,9 +17,9 @@ const schedule = {
 
 describe('the rules a billing schedule is kept to', () => {
 	it('keeps a new schedule as given, filling in only what the table defaults', () => {
-		expect(validateNewBillingSchedule(schedule, today)).toEqual({
+		expect(validateNewBillingSchedule(schedule, today, notVatRegistered)).toEqual({
 			...schedule,
-			lines: [{ ...line, costCentreId: null }],
+			lines: [{ ...line, costCentreId: null, vatRate: 'none', vatPercent: 0 }],
 			paymentTermsDays: null,
 			notes: '',
 			isPaused: false,
@@ -36,16 +37,16 @@ describe('the rules a billing schedule is kept to', () => {
 		['endsOn', '2026-11-30', 'endsOn 2026-11-30 is before nextInvoiceDate 2026-12-01'],
 		['nextInvoiceDate', '2026-02-30', 'nextInvoiceDate is not a day on the calendar']
 	])('refuses %s of %j by name', (field, value, refusal) => {
-		expect(validateNewBillingSchedule({ ...schedule, [field]: value }, today)).toContain(refusal);
+		expect(validateNewBillingSchedule({ ...schedule, [field]: value }, today, notVatRegistered)).toContain(refusal);
 	});
 
 	it('lets a change end a schedule, and keeps everything left out', () => {
-		expect(validateBillingScheduleChange({ endsOn: '2026-11-30' }, today)).toEqual({ endsOn: '2026-11-30' });
-		expect(validateBillingScheduleChange({ endsOn: null, isPaused: true }, today)).toEqual({ endsOn: null, isPaused: true });
+		expect(validateBillingScheduleChange({ endsOn: '2026-11-30' }, today, notVatRegistered)).toEqual({ endsOn: '2026-11-30' });
+		expect(validateBillingScheduleChange({ endsOn: null, isPaused: true }, today, notVatRegistered)).toEqual({ endsOn: null, isPaused: true });
 	});
 
 	it('refuses a change that gives nothing, or a date before today', () => {
-		expect(validateBillingScheduleChange({}, today)).toContain('No change was given');
-		expect(validateBillingScheduleChange({ nextInvoiceDate: '2026-11-12' }, today)).toContain('is before today, 2026-11-13');
+		expect(validateBillingScheduleChange({}, today, notVatRegistered)).toContain('No change was given');
+		expect(validateBillingScheduleChange({ nextInvoiceDate: '2026-11-12' }, today, notVatRegistered)).toContain('is before today, 2026-11-13');
 	});
 });

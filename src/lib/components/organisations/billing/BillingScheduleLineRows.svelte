@@ -4,13 +4,15 @@
 	import { blankLineDraft, linesTotal, type BillingLineDraft } from '$lib/data/books/billingLineDraft';
 	import { formatPoundsAndPence } from '$lib/data/books/money';
 	import type { BillingChoice } from '$lib/data/books/organisationBilling';
+	import type { LineVatChoice } from '$lib/data/vat/lineVatChoice';
 
 	let {
 		lines = $bindable(),
 		incomeAccounts,
 		costCentres,
+		vat,
 		legend = 'Lines on each invoice'
-	}: { lines: BillingLineDraft[]; incomeAccounts: BillingChoice[]; costCentres: BillingChoice[]; legend?: string } = $props();
+	}: { lines: BillingLineDraft[]; incomeAccounts: BillingChoice[]; costCentres: BillingChoice[]; vat: LineVatChoice; legend?: string } = $props();
 
 	const fewestLines = 1;
 	const total = $derived(linesTotal(lines));
@@ -18,7 +20,7 @@
 	const firstIncomeAccountId = $derived(incomeAccounts[0]?.id ?? '');
 
 	function addLine() {
-		lines = [...lines, blankLineDraft(firstIncomeAccountId)];
+		lines = [...lines, blankLineDraft(firstIncomeAccountId, vat)];
 	}
 
 	function removeLine(position: number) {
@@ -35,11 +37,20 @@
 			{canRemove}
 			{incomeAccounts}
 			{costCentres}
+			isVatRegistered={vat.isVatRegistered}
 			onRemove={() => removeLine(position)}
 		/>
 	{/each}
 	<div class="flex items-center justify-between gap-3">
 		<Button onclick={addLine}>Add a line</Button>
-		<p class="font-display text-sm text-ink">Total {total === null ? 'not yet worked out' : formatPoundsAndPence(total)}</p>
+		{#if total === null}
+			<p class="font-display text-sm text-ink">Total not yet worked out</p>
+		{:else if vat.isVatRegistered}
+			<p class="font-display text-sm text-ink">
+				Before VAT {formatPoundsAndPence(total.net)}, VAT {formatPoundsAndPence(total.vat)}, total {formatPoundsAndPence(total.gross)}
+			</p>
+		{:else}
+			<p class="font-display text-sm text-ink">Total {formatPoundsAndPence(total.gross)}</p>
+		{/if}
 	</div>
 </fieldset>

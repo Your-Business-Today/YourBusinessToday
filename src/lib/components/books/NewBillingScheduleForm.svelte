@@ -13,7 +13,7 @@
 
 	let { choices }: { choices: MoneyInChoices } = $props();
 
-	let draft = $state(untrack(() => blankScheduleDraft(choices.today, firstIncomeAccountOf(choices))));
+	let draft = $state(untrack(() => blankScheduleDraft(choices.today, firstIncomeAccountOf(choices), choices.vat)));
 	const postedSchedule = $derived(JSON.stringify(fieldsOfDraft(draft)));
 	const tracker = new FormTracker();
 </script>
@@ -22,7 +22,7 @@
 	<input type="hidden" name={billingFormFields.schedule} value={postedSchedule} />
 	<BillingCustomerField customers={choices.customers} />
 	<BillingScheduleSettingsFields bind:draft today={choices.today} />
-	<BillingScheduleLineRows bind:lines={draft.lines} incomeAccounts={choices.incomeAccounts} costCentres={choices.costCentres} />
+	<BillingScheduleLineRows bind:lines={draft.lines} incomeAccounts={choices.incomeAccounts} costCentres={choices.costCentres} vat={choices.vat} />
 	<FormErrorNote message={tracker.errorMessage} />
 	<div class="flex flex-wrap gap-2">
 		<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Setting it up…">Set up the schedule</Button>

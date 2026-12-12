@@ -27,14 +27,15 @@ const invoice = (id: string, customer_id: string, invoice_number: number, status
 	notes: ''
 });
 
-const line = (number: number, invoice_id: string, quantity: number, unit_price: number, status: string): MadeUpRow => ({
+const line = (number: number, invoice_id: string, quantity: number, unit_price: number, status: string, vat_percent = 0): MadeUpRow => ({
 	id: `48484848-4848-4848-8848-${String(number).padStart(12, '0')}`,
 	organisation_id,
 	invoice_id,
 	description: 'Portal support, one month',
 	quantity,
 	unit_price,
-	vat_rate: 0,
+	vat_rate: vat_percent === 0 ? 'none' : 'standard',
+	vat_percent,
 	account_id: null,
 	cost_centre_id: null,
 	position: number,
@@ -74,7 +75,7 @@ export const madeUpMoneyIn: MadeUpData['tables'] = {
 	],
 	books_invoice_lines: [
 		line(1, madeUpInvoiceIds.paid, 1, 1200, 'issued'),
-		line(2, madeUpInvoiceIds.owed, 1, 1200, 'issued'),
+		line(2, madeUpInvoiceIds.owed, 1, 1000, 'issued', 20),
 		line(3, madeUpInvoiceIds.draft, 2, 450, 'draft')
 	],
 	books_invoice_payments: [

@@ -13,7 +13,7 @@ const monthlyFees: ScheduleToSummarise = {
 	notes: '',
 	isPaused: false,
 	endsOn: null,
-	lines: [{ description: 'Fees', quantity: 1, unitPrice: 5100, incomeAccountId: feesId, costCentreId: null }]
+	lines: [{ description: 'Fees', quantity: 1, unitPrice: 5100, incomeAccountId: feesId, costCentreId: null, vatRate: 'none' as const, vatPercent: 0 }]
 };
 
 const booksOwnDays = 30;

@@ -3,7 +3,8 @@ import type { InvoiceLineInput } from '$lib/data/books/invoiceLineRules';
 import { BooksRefusal } from './booksRefusal';
 import { runBooksStep } from './booksStep';
 import { isInvoiceLineKept } from './invoiceLines';
-import { toInvoiceLineRow, type InvoiceHeader } from './invoiceRecord';
+import type { InvoiceHeader } from './invoiceRecord';
+import { toInvoiceLineRow } from './invoiceLineRecord';
 import { invoiceMoveWords, invoiceTarget } from './invoiceSteps';
 
 const replaceLinesStep = 'replace_books_invoice_lines';

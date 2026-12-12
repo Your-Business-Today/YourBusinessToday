@@ -8,6 +8,7 @@ import type { InvoicePayment } from '$lib/server/books/invoicePayments';
 import { invoiceNumberAsPrinted, type InvoiceNamings } from '$lib/server/books/invoiceNamings';
 import { nameOf, type ChartNamings } from '$lib/server/books/chartNamings';
 import { neverSentMarkOf } from './describeInvoiceSendings';
+import { describeLineVat, describeVatTotals } from './describeInvoiceVat';
 
 /** One invoice in full: who it is to, its dates, every line with its account and cost centre, and its totals. */
 export function describeInvoiceInFull(invoice: InvoiceInFull, namings: InvoiceNamings): string {
@@ -19,6 +20,7 @@ export function describeInvoiceInFull(invoice: InvoiceInFull, namings: InvoiceNa
 		'Lines:',
 		...invoice.lines.map((line) => describeInvoiceLine(line, namings)),
 		...describePayments(invoice.payments),
+		...describeVatTotals(invoice),
 		describeAmounts(invoice),
 		...printedOnlyWhenGiven('Notes', invoice.notes)
 	].join('\n');
@@ -60,7 +62,7 @@ export function describeInvoiceSummary(invoice: InvoiceSummary, namings: Invoice
 
 /** One line as the books show it: its description, workings, income account and any cost centre. */
 export function describeInvoiceLine(line: InvoiceLine, namings: ChartNamings): string {
-	const workings = `${line.quantity} × ${formatPoundsAndPence(line.unitPrice)} = ${formatPoundsAndPence(line.amount)}`;
+	const workings = `${line.quantity} × ${formatPoundsAndPence(line.unitPrice)} = ${formatPoundsAndPence(line.amount)}${describeLineVat(line)}`;
 	const account = `income account ${nameOf(namings.accountNames, line.incomeAccountId)}`;
 	const costCentre = line.costCentreId === null ? '' : `, cost centre ${nameOf(namings.costCentreNames, line.costCentreId)}`;
 	return `- ${line.description}: ${workings}; ${account}${costCentre}`;

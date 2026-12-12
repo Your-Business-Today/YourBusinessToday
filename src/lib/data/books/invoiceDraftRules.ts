@@ -1,6 +1,7 @@
 import { validateRecordId } from '$lib/data/isUuid';
 import { validateIsoDate } from './isoDate';
 import { validateInvoiceLines, type InvoiceLineInput } from './invoiceLineRules';
+import type { VatSetup } from '$lib/data/vat/vatSetup';
 
 /** Who an invoice is to, when it is issued and due, and the reference and notes it prints, as books_invoices holds them. */
 export type InvoiceHeading = { customerId: string; issueDate: string; dueDate: string; reference: string; notes: string };
@@ -20,11 +21,11 @@ const headingNames = ['customerId', 'issueDate', 'dueDate', 'reference', 'notes'
 const leftOut = '';
 
 /** The draft as given, or the first reason it cannot be kept: never trimmed, rounded or filled in beyond the column defaults. */
-export function validateNewInvoiceDraft(fields: Record<string, unknown>): NewInvoiceDraft | string {
+export function validateNewInvoiceDraft(fields: Record<string, unknown>, vatSetup: VatSetup): NewInvoiceDraft | string {
 	if (fields.customerId === undefined) return 'customerId is needed: it is who the invoice is made out to.';
 	const refusal = givenHeadingRefusal(fields);
 	if (refusal !== null) return refusal;
-	const lines = validateInvoiceLines(fields.lines);
+	const lines = validateInvoiceLines(fields.lines, vatSetup);
 	if (typeof lines === 'string') return lines;
 	return {
 		customerId: fields.customerId as string,
@@ -37,7 +38,7 @@ export function validateNewInvoiceDraft(fields: Record<string, unknown>): NewInv
 }
 
 /** The change as given, or the first reason it cannot be made; everything left out keeps what the draft holds. */
-export function validateInvoiceDraftChange(fields: Record<string, unknown>): InvoiceDraftChange | string {
+export function validateInvoiceDraftChange(fields: Record<string, unknown>, vatSetup: VatSetup): InvoiceDraftChange | string {
 	const givenHeadings = headingNames.filter((name) => fields[name] !== undefined);
 	const isLinesGiven = fields.lines !== undefined;
 	if (givenHeadings.length === 0 && !isLinesGiven) return 'No change was given. Give at least one detail or the lines, and leave out the rest to keep them.';
@@ -45,7 +46,7 @@ export function validateInvoiceDraftChange(fields: Record<string, unknown>): Inv
 	if (refusal !== null) return refusal;
 	const change: InvoiceDraftChange = Object.fromEntries(givenHeadings.map((name) => [name, fields[name]]));
 	if (!isLinesGiven) return change;
-	const lines = validateInvoiceLines(fields.lines);
+	const lines = validateInvoiceLines(fields.lines, vatSetup);
 	if (typeof lines === 'string') return lines;
 	return { ...change, lines };
 }
