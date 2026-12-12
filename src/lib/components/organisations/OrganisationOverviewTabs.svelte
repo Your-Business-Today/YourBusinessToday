@@ -15,6 +15,7 @@
 	import { billingScheduleCountOf, type OrganisationBilling } from '$lib/data/books/organisationBilling';
 	import type { OrganisationServiceEnding } from '$lib/data/serviceEnding/organisationServiceEnding';
 	import type { AccountClosureConfirmation } from '$lib/data/accountClosure/accountClosureConfirmation';
+	import type { BackgroundRun } from '$lib/data/backgroundRuns/backgroundRun';
 
 	let {
 		organisation,
@@ -26,6 +27,7 @@
 		billing,
 		serviceEnding = null,
 		exports,
+		exportRun = null,
 		exportLinks,
 		canManage,
 		isStaff
@@ -39,6 +41,7 @@
 		billing: OrganisationBilling | null;
 		serviceEnding?: OrganisationServiceEnding | null;
 		exports: OrganisationExportRecord[] | null;
+		exportRun?: BackgroundRun | null;
 		exportLinks: string[];
 		canManage: boolean;
 		isStaff: boolean;
@@ -75,5 +78,5 @@
 {:else if shownTab === organisationOverviewTabs.billing && billing !== null}
 	<OrganisationBillingPanel {billing} {serviceEnding} />
 {:else if shownTab === organisationOverviewTabs.data && exports !== null}
-	<OrganisationDataPanel organisationName={organisation.name} {exports} {members} {exportLinks} />
+	<OrganisationDataPanel organisationId={organisation.id} organisationName={organisation.name} {exports} {exportRun} {members} {exportLinks} />
 {/if}

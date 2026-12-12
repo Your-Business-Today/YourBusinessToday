@@ -5,7 +5,7 @@ const fake = vi.hoisted(() => ({
 	pickedCounts: [] as number[],
 	isConfigured: true,
 	screen: null as { id: string; patchId: string } | null,
-	listedMost: [] as number[],
+	stagesPassed: [] as number[],
 	pickerRuns: 0,
 	screenTurns: 0
 }));
@@ -21,41 +21,33 @@ vi.mock('$lib/server/cashScreens/carryOnCashScreen', () => ({
 	}
 }));
 vi.mock('$lib/server/watch/runWatchSource', () => ({ runWatchSource: async () => (fake.pickerRuns += 1) }));
-vi.mock('./readPickedProspects', () => ({
-	mostPickedListed: 200,
-	readPickedProspects: async (_supabase: unknown, _listing: unknown, most: number) => {
-		fake.listedMost.push(most);
-		return [];
-	}
-}));
-
 const { pickMoreProspects } = await import('./pickMoreProspects');
 
 const supabase = {} as SupabaseClient;
 
 describe('pickMoreProspects', () => {
 	beforeEach(() => {
-		Object.assign(fake, { pickedCounts: [], isConfigured: true, screen: null, listedMost: [], pickerRuns: 0, screenTurns: 0 });
+		Object.assign(fake, { pickedCounts: [], isConfigured: true, screen: null, stagesPassed: [], pickerRuns: 0, screenTurns: 0 });
 	});
 
-	it('reads more of the waiting screen, runs the picker and lists only the firms it newly picked', async () => {
+	it('reads more of the waiting screen, says so as picking starts, and counts only the firms it newly picked', async () => {
 		fake.screen = { id: 'screen', patchId: 'territory' };
 		fake.pickedCounts = [18, 21];
-		const report = await pickMoreProspects(supabase, Date.now());
+		const stages = { picking: async (companiesRead: number) => void fake.stagesPassed.push(companiesRead) };
+		const report = await pickMoreProspects(supabase, Date.now(), stages);
 		expect(fake.screenTurns).toBe(1);
 		expect(fake.pickerRuns).toBe(1);
 		expect(report.newlyPickedCount).toBe(3);
-		expect(fake.listedMost).toEqual([3]);
+		expect(fake.stagesPassed).toEqual([44]);
 		expect(report.screenRead).toMatchObject({ territoryName: 'Surbiton' });
 	});
 
-	it('still picks from readings already kept when no screen waits, and lists nothing when nothing is new', async () => {
+	it('still picks from readings already kept when no screen waits', async () => {
 		fake.pickedCounts = [18, 18];
 		const report = await pickMoreProspects(supabase, Date.now());
 		expect(fake.pickerRuns).toBe(1);
 		expect(report.screenRead).toBeNull();
 		expect(report.newlyPickedCount).toBe(0);
-		expect(fake.listedMost).toEqual([]);
 	});
 
 	it('reads no screen when Companies House is not configured', async () => {

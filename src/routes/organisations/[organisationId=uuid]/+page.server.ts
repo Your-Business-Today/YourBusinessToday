@@ -8,6 +8,7 @@ import { organisationMemberActions } from './organisationMemberActions';
 import { organisationModuleActions } from './organisationModuleActions';
 import { organisationExportActions } from './organisationExportActions';
 import { findOrganisationExports } from '$lib/server/organisationExport/organisationExportRecord';
+import { readExportRun } from '$lib/server/organisationExport/readExportRun';
 import { organisationBillingActions } from '$lib/server/books/organisationBilling/organisationBillingFormActions';
 import { readOrganisationBilling } from '$lib/server/books/organisationBilling/readOrganisationBilling';
 import { serviceEndFormActions } from '$lib/server/serviceEnding/serviceEndFormActions';
@@ -19,18 +20,15 @@ import { usableModules } from '$lib/data/organisationModuleAccess';
 import { companyConnectorAddressFor } from '$lib/server/oauth/connectorAddress';
 import type { Actions, PageServerLoad } from './$types';
 
-const longestExportSeconds = 300;
-
-export const config = { maxDuration: longestExportSeconds };
-
 export const load: PageServerLoad = async ({ locals, params, url }) => {
-	const { organisation, canManage, isStaff, visitor } = await requireOrganisationAccess(locals, params.organisationId);
-	const [members, switchedOn, directors, billing, exports, serviceEnding, accountClosures] = await Promise.all([
+	const { organisation, canManage, isStaff, visitor, user } = await requireOrganisationAccess(locals, params.organisationId);
+	const [members, switchedOn, directors, billing, exports, exportRun, serviceEnding, accountClosures] = await Promise.all([
 		getMembersOfOrganisation(locals.supabase, organisation.id),
 		getSwitchedOnModules(locals.supabase, organisation.id),
 		getDirectorsOfOrganisation(locals.supabase, organisation.id),
 		isStaff ? readOrganisationBilling(supabaseServiceClient(), organisation) : null,
 		canManage ? findOrganisationExports(locals.supabase, organisation.id) : null,
+		canManage ? readExportRun(organisation.id, user.id) : null,
 		isStaff ? readServiceEndingOf(supabaseServiceClient(), organisation.id) : null,
 		canManage ? readAccountClosuresOf(supabaseServiceClient(), organisation.id) : null
 	]);
@@ -43,6 +41,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 		directors: modules.includes('boardroom') ? sittingDirectors(directors) : [],
 		billing,
 		exports,
+		exportRun,
 		serviceEnding,
 		accountClosures,
 		canManage,

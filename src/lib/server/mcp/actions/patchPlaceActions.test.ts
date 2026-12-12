@@ -7,7 +7,7 @@ const { found, loaded } = vi.hoisted(() => ({ found: { territory: null as unknow
 
 vi.mock('$lib/server/patches/getPatch', () => ({ getPatch: async () => found.territory }));
 vi.mock('$lib/server/places/loadOverturePlaces', () => ({ loadOverturePlacesForPatch: vi.fn() }));
-vi.mock('$lib/server/watch/runWatchSource', () => ({ runWatchSource: loaded }));
+vi.mock('$lib/server/backgroundRuns/startBackgroundRun', () => ({ startBackgroundRun: loaded }));
 
 const { patchPlaceActions } = await import('./patchPlaceActions');
 const caller = { accountId: 'staff-1', supabase: {} } as unknown as McpCaller;
@@ -23,15 +23,20 @@ describe("loading a territory's trading places through the connector", () => {
 		found.territory = surbiton;
 	});
 
-	it("runs that territory's own load, so the call carries on where the last one stopped", async () => {
-		loaded.mockResolvedValue({ source: 'patch_places', rowsWritten: 4_500, resumeMarker: '>2026-10-21.0:4500', note: 'Release 2026-10-21.0: 4500 of 9961 trading places written so far.', isFinished: false });
-		expect(await loadPlaces()).toBe('Surbiton: Release 2026-10-21.0: 4500 of 9961 trading places written so far. Call again to carry on.');
-		expect(loaded).toHaveBeenCalledWith(caller.supabase, expect.objectContaining({ name: 'patch_places:02d731bf-8d5e-40c9-82ac-3d84d387e945' }));
+	it("starts that territory's own load in the background, so it carries on where the last one stopped, and says how the last one went", async () => {
+		const before = { startedAt: '2026-12-12T09:00:00Z', isRunning: false, hasStopped: false, rowsWritten: 4_500, stage: '', note: 'Release 2026-10-21.0: 4500 of 9961 trading places written so far.', secondsRunning: 600 };
+		loaded.mockResolvedValue({ kind: 'started', run: before, reason: '' });
+		const answer = await loadPlaces();
+		expect(answer).toContain('Loading the trading places of Surbiton started in the background');
+		expect(answer).toContain('The run before it finished: Release 2026-10-21.0: 4500 of 9961 trading places written so far.');
+		expect(answer).toContain('list_patch_premises with source places_dataset');
+		expect(loaded).toHaveBeenCalledWith(caller.supabase, 'https://yourbusiness.today', 'patch_places:02d731bf-8d5e-40c9-82ac-3d84d387e945');
 	});
 
-	it('says how to list the places once the territory holds the release', async () => {
-		loaded.mockResolvedValue({ source: 'patch_places', rowsWritten: 0, resumeMarker: '2026-10-21.0', note: 'Already holds release 2026-10-21.0.', isFinished: true });
-		expect(await loadPlaces()).toBe('Surbiton: Already holds release 2026-10-21.0. Next: list_patch_premises with source places_dataset lists them.');
+	it('starts nothing while a load of the territory is running', async () => {
+		const running = { startedAt: '2026-12-12T09:00:00Z', isRunning: true, hasStopped: false, rowsWritten: 1_200, stage: '', note: '', secondsRunning: 40 };
+		loaded.mockResolvedValue({ kind: 'alreadyRunning', run: running, reason: '' });
+		expect(await loadPlaces()).toContain('is already running in the background, started 40 seconds ago with 1200 written so far, so nothing new was started.');
 	});
 
 	it('loads nothing for a territory that is not there', async () => {

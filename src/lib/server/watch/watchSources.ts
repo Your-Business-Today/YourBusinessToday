@@ -27,12 +27,20 @@ import { tradingPlacesSource } from './tradingPlacesSource';
 import { trustFactsSource } from './trustFactsSource';
 import { watchedCompanyFilingsSource } from './watchedCompanyFilingsSource';
 import { websiteChecksSource } from './websiteChecksSource';
+import { pickMoreNowSource } from '$lib/server/pickedProspects/pickMoreNowSource';
+import { resolveRecordWatchSource } from './recordWatchSources';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import type { WatchSource } from './watchSource';
 
 /** Every watcher the cron door knows by name; a name not here is refused. */
-export const watchSources: WatchSource[] = [heartbeatSource, geocodeRegisterSource, foodHygieneSource, accountsFiledSource, gazetteNoticesSource, registerWatchSource, filingsSource, deployWindowsSource, connectorSelfCheckSource, billingSchedulesSource, bankFeedsSource, azureClientCostsSource, cashScreensSource, fillTerritoriesSource, tradingPlacesSource, chatbotRecordKeepingSource, websiteChecksSource, prospectPickingSource, approachSendingSource, serviceEndConfirmationsSource, preOnboardingSource, salesScoreboardSource, govUkNewsSource, publicTendersSource, watchedCompanyFilingsSource, trustFactsSource, companyDatesSource, deadlineWarningsSource, cashflowSnapshotsSource];
+export const watchSources: WatchSource[] = [heartbeatSource, geocodeRegisterSource, foodHygieneSource, accountsFiledSource, gazetteNoticesSource, registerWatchSource, filingsSource, deployWindowsSource, connectorSelfCheckSource, billingSchedulesSource, bankFeedsSource, azureClientCostsSource, cashScreensSource, fillTerritoriesSource, tradingPlacesSource, chatbotRecordKeepingSource, websiteChecksSource, prospectPickingSource, approachSendingSource, serviceEndConfirmationsSource, preOnboardingSource, salesScoreboardSource, govUkNewsSource, publicTendersSource, watchedCompanyFilingsSource, trustFactsSource, companyDatesSource, deadlineWarningsSource, cashflowSnapshotsSource, pickMoreNowSource];
 
 /** The watcher a request names, or null: the one value the door accepts from outside is checked against this list. */
 export function validateWatchSourceName(name: string): WatchSource | null {
 	return watchSources.find((source) => source.name === name) ?? null;
+}
+
+/** The watcher a knock names: one of the named watchers, or one started for a single record, such as a territory's pull. */
+export async function resolveWatchSource(supabase: SupabaseClient, name: string): Promise<WatchSource | null> {
+	return validateWatchSourceName(name) ?? resolveRecordWatchSource(supabase, name);
 }
