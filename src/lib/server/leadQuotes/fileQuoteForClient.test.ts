@@ -11,6 +11,7 @@ vi.mock('$lib/server/books/chartOfAccounts', () => ({
 	findChartOfAccounts: async () => ({ accounts: [{ id: incomeAccountId, code: '4000', name: 'Sales', accountType: 'income', isSystem: false, isArchived: false }], costCentres: [] })
 }));
 vi.mock('./fileLeadQuote', () => ({ fileLeadQuote: async (_: unknown, quote: unknown) => (world.filed.push(quote), 3) }));
+vi.mock('./sending/withdrawEarlierQuoteLinks', () => ({ withdrawEarlierQuoteLinks: async () => 1 }));
 
 const { fileQuoteForClient, noSuchQuotedCompany } = await import('./fileQuoteForClient');
 
@@ -25,7 +26,7 @@ describe('filing a quote for a company on the register', () => {
 	});
 
 	it("files the next version with the organisation's default VAT on each line", async () => {
-		expect(await fileQuoteForClient(service, 'harbour', quote, 'sam')).toEqual({ clientName: 'Elm Row', version: 3, title: 'Portal', lineCount: 1 });
+		expect(await fileQuoteForClient(service, 'harbour', quote, 'sam')).toEqual({ clientName: 'Elm Row', version: 3, title: 'Portal', lineCount: 1, withdrawnCount: 1 });
 		expect(world.filed).toEqual([expect.objectContaining({ lines: [expect.objectContaining({ feeAmount: 2500, vatRate: 'standard', vatPercent: 20 })] })]);
 	});
 

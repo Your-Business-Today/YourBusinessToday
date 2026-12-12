@@ -60,6 +60,7 @@ const tablesKeptUnderAParent: ExportedTable[] = [
 	underAParent('document_signers', 'request_id', signingRequests, documents),
 	underAParent('document_reviews', 'document_id', documents),
 	underAParent('document_review_clauses', 'review_id', documentReviews, documents),
+	underAParent('lead_quote_sendings', 'document_id', documents),
 	underAParent('contract_pack_documents', 'pack_id', contractPacks),
 	underAParent('contract_pack_comments', 'pack_id', contractPacks),
 	underAParent('contract_pack_signatures', 'pack_id', contractPacks),
