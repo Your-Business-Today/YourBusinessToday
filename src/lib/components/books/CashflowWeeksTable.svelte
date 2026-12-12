@@ -22,6 +22,7 @@
 	];
 </script>
 
+<div class="relative overflow-x-auto">
 <RecordsTable label="Thirteen weeks" {columns} rows={weeks} keyOf={(week) => week.weekOf} {emptyMessage} isCardsOnPhone>
 	{#snippet cells(week)}
 		<RecordsCell label="Week of">
@@ -35,3 +36,4 @@
 		<RecordsCell kind="figure" label="At bank after">{balanceWords(week)}</RecordsCell>
 	{/snippet}
 </RecordsTable>
+</div>

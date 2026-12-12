@@ -34,6 +34,7 @@
 	];
 </script>
 
+<div class="relative overflow-x-auto">
 <RecordsTable label="Forecast items" {columns} rows={items} keyOf={(item) => item.id} {emptyMessage} isCardsOnPhone>
 	{#snippet cells(item)}
 		<RecordsCell label="Item">{item.title}</RecordsCell>
@@ -47,3 +48,4 @@
 		<RecordsCell label="Change"><CashflowItemChangeCell {item} /></RecordsCell>
 	{/snippet}
 </RecordsTable>
+</div>

@@ -16,7 +16,7 @@
 	const close = () => (isRenaming = false);
 </script>
 
-<div class="flex justify-end gap-2">
+<div class="flex flex-wrap justify-end gap-2">
 	<Button look="ghost" onclick={() => (isRenaming = true)}>Rename</Button>
 	{#if account.isArchived}
 		<BooksPressButton action="?/restoreLedgerAccount" fields={accountFields} look="ghost" savingLabel="Bringing back…">Bring back</BooksPressButton>

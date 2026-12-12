@@ -12,7 +12,7 @@
 <fieldset class="flex flex-col gap-3">
 	<legend class="text-sm font-semibold text-ink">Lines, each a debit or a credit; the debits equal the credits</legend>
 	{#each lines as line, index (index)}
-		<div class="grid gap-2 md:grid-cols-[2fr_1fr_1fr_1fr_2fr_auto]">
+		<div class="grid gap-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)_auto]">
 			<select bind:value={line.accountId} required aria-label={`Line ${index + 1} account`}>
 				<option value="" disabled>Pick the account</option>
 				{#each choices.accounts as account (account.id)}

@@ -15,7 +15,7 @@
 {#if line.isMatched}
 	<BooksPressButton action="?/unmatchBankLine" fields={{ bankLineId: line.id }} look="ghost" savingLabel="Unmatching…">Unmatch</BooksPressButton>
 {:else}
-	<div class="flex gap-2">
+	<div class="flex flex-wrap gap-2">
 		<Button onclick={() => (isMatching = true)}>Match</Button>
 		<Button look="ghost" onclick={() => (isTakingOut = true)}>Take out</Button>
 	</div>

@@ -14,7 +14,7 @@
 	const columns: RecordsColumn<LedgerAccountRow>[] = [
 		{ key: 'code', label: 'Code', sortValue: (account) => account.code },
 		{ key: 'name', label: 'Name', sortValue: (account) => account.name },
-		{ key: 'kind', label: 'Kind', sortValue: (account) => account.accountType },
+		{ key: 'kind', label: 'Kind', sortValue: (account) => account.accountType, isWideOnly: true },
 		{ key: 'standing', label: 'Standing', isWideOnly: true },
 		{ key: 'change', label: 'Change' }
 	];
@@ -28,7 +28,7 @@
 		{#snippet cells(account)}
 			<RecordsCell label="Code">{account.code}</RecordsCell>
 			<RecordsCell label="Name">{account.name}</RecordsCell>
-			<RecordsCell label="Kind">{account.accountType}</RecordsCell>
+			<RecordsCell label="Kind" isWideOnly>{account.accountType}</RecordsCell>
 			<RecordsCell label="Standing" isWideOnly>{account.isArchived ? 'Archived' : 'In use'}</RecordsCell>
 			<RecordsCell kind="actions" label="Change"><LedgerAccountCell {account} /></RecordsCell>
 		{/snippet}

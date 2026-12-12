@@ -22,7 +22,7 @@
 	];
 </script>
 
-<RecordsTable label="Bank statement lines" {columns} rows={lines} keyOf={(line) => line.id} {emptyMessage} isDense>
+<RecordsTable label="Bank statement lines" {columns} rows={lines} keyOf={(line) => line.id} {emptyMessage} isDense isCardsOnPhone>
 	{#snippet cells(line)}
 		<RecordsCell label="Date"><span class="whitespace-nowrap">{formatBritishDate(line.date)}</span></RecordsCell>
 		<RecordsCell label="Counterparty">{line.counterparty}</RecordsCell>

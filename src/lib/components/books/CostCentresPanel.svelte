@@ -23,7 +23,7 @@
 
 <DashboardPanel title="Cost centres" count={costCentres.length}>
 	<form method="POST" action="?/addCostCentre" use:enhance={tracker.submit()} class="flex flex-wrap items-center gap-2 p-4">
-		<input type="text" name="name" required placeholder="A new cost centre's name" aria-label="A new cost centre's name" />
+		<input type="text" name="name" required placeholder="Its name" aria-label="A new cost centre's name" class="min-w-0 flex-1 sm:max-w-sm" />
 		<Button type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Adding…">Add a cost centre</Button>
 		<FormErrorNote message={tracker.errorMessage} />
 	</form>
