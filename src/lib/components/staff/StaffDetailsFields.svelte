@@ -1,5 +1,6 @@
 <script lang="ts">
 	import FormField from '$lib/components/site/FormField.svelte';
+	import WorkingWeekdaysField from './WorkingWeekdaysField.svelte';
 	import { engagementChoices, engagementLabels, staffLimits as limits } from '$lib/data/staff/staffRules';
 	import { noLineManager } from './staffWords';
 	import type { StaffDetails, StaffMember } from '$lib/data/staff/staffDetails';
@@ -49,4 +50,5 @@
 	<FormField label="Hours a week">
 		<input type="number" name="hoursPerWeek" value={details?.hoursPerWeek ?? ''} min="0" max={limits.mostHoursPerWeek} step={limits.hoursStep} required />
 	</FormField>
+	<WorkingWeekdaysField chosen={details?.workingWeekdays} />
 </div>

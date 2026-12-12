@@ -9,6 +9,7 @@ export type StaffDetails = {
 	leavingDate: string | null;
 	lineManagerId: string | null;
 	workingDaysPerWeek: number;
+	workingWeekdays: number[];
 	hoursPerWeek: number;
 	emergencyContactName: string;
 	emergencyContactRelationship: string;
@@ -40,6 +41,7 @@ export const staffDetailFields = [
 	'leavingDate',
 	'lineManagerId',
 	'workingDaysPerWeek',
+	'workingWeekdays',
 	'hoursPerWeek',
 	'emergencyContactName',
 	'emergencyContactRelationship',

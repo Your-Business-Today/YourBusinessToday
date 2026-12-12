@@ -1,5 +1,8 @@
 <script lang="ts">
 	import AddStaffPanel from '$lib/components/staff/AddStaffPanel.svelte';
+	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
+	import LeaveSettingsPanel from '$lib/components/staff/LeaveSettingsPanel.svelte';
+	import LeaveWaitingPanel from '$lib/components/staff/LeaveWaitingPanel.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import StaffRegisterTable from '$lib/components/staff/StaffRegisterTable.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
@@ -10,8 +13,9 @@
 
 	let { data, form } = $props();
 
-	const { staffOrganisation: organisation, people, isDirector, logins } = $derived(data);
+	const { staffOrganisation: organisation, people, isDirector, logins, waiting, settings, today } = $derived(data);
 	const refusal = $derived(form?.refusal ?? '');
+	const leaveRefusal = $derived(form?.leaveRefusal ?? '');
 	const recordHref = (person: StaffMember) => `/organisations/${organisation.id}/staff/${person.id}`;
 </script>
 
@@ -24,11 +28,16 @@
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
+	<FlashMessage message={form?.message} />
+	{#if waiting.length > 0 || isDirector}
+		<LeaveWaitingPanel {waiting} {today} {recordHref} refusal={leaveRefusal} />
+	{/if}
 	<DashboardPanel title={registerPanelTitle} count={people.length}>
 		<StaffRegisterTable {people} {recordHref} />
 	</DashboardPanel>
 	{#if isDirector}
 		<AddStaffPanel managers={people} {logins} {refusal} />
+		<LeaveSettingsPanel {settings} refusal={leaveRefusal} />
 	{:else}
 		<p class="text-sm text-ink-subtle">{notADirectorNote}</p>
 	{/if}

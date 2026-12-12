@@ -378,6 +378,7 @@
       "src/lib/server/mcp/actions/businessBrainSchemas.ts",
       "src/lib/server/mcp/actions/companyDeadlineSchemas.ts",
       "src/lib/server/mcp/actions/staffSchemas.ts",
+      "src/lib/server/mcp/actions/leaveSchemas.ts",
       "src/lib/server/mcp/actions/renewalRegisterSchemas.ts",
       "src/lib/server/mcp/actions/projectVideoSchemas.ts",
       "src/lib/server/mcp/actions/legacyArchiveSchemas.ts",

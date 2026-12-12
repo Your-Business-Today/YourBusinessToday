@@ -18,7 +18,8 @@ export function readableStaff(reader: StaffReader, register: StaffMember[]): Sta
 	return register.filter((member) => canReadStaffMember(reader, member, register));
 }
 
-function isLineManagerOf(reader: StaffReader, member: StaffMember, register: StaffMember[]): boolean {
+/** Whether the reader is the line manager of the person. */
+export function isLineManagerOf(reader: StaffReader, member: StaffMember, register: StaffMember[]): boolean {
 	if (member.lineManagerId === null) return false;
 	const manager = register.find((candidate) => candidate.id === member.lineManagerId);
 	return manager !== undefined && manager.accountId === reader.accountId;

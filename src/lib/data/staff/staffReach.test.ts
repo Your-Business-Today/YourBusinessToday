@@ -16,6 +16,7 @@ function member(id: string, accountId: string | null, lineManagerId: string | nu
 		leavingDate: null,
 		lineManagerId,
 		workingDaysPerWeek: 5,
+		workingWeekdays: [1, 2, 3, 4, 5],
 		hoursPerWeek: 37.5,
 		emergencyContactName: '',
 		emergencyContactRelationship: '',
