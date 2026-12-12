@@ -1,6 +1,8 @@
 import { fail } from '@sveltejs/kit';
 import { ukClockAt } from '$lib/data/ukClock';
 import { isDueSoon } from '$lib/data/companyDeadlines/deadlineMarks';
+import { entriesDueSoon } from '$lib/data/renewalsRegister/renewalStanding';
+import { readRenewalsRegister } from '$lib/server/renewalsRegister/readRenewalsRegister';
 import { markedDone, readAgainDone, registrationsSaved } from '$lib/components/deadlines/companyDeadlinesWords';
 import { requireOrganisationModule } from '$lib/server/auth/requireOrganisationModule';
 import { readDeadlinesOfOrganisation } from '$lib/server/companyDeadlines/readDeadlinesOfOrganisation';
@@ -15,9 +17,10 @@ const deadlinesModule = 'deadlines';
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const { organisation } = await requireOrganisationModule(locals, params.organisationId, deadlinesModule);
 	const today = ukClockAt(new Date()).date;
-	const view = await readDeadlinesOfOrganisation(supabaseServiceClient(), organisation, today);
+	const supabase = supabaseServiceClient();
+	const [view, register] = await Promise.all([readDeadlinesOfOrganisation(supabase, organisation, today), readRenewalsRegister(supabase, organisation.id, today)]);
 	const { deadlines } = view;
-	return { view, dueSoon: deadlines.filter((deadline) => isDueSoon(deadline, today)) };
+	return { view, dueSoon: deadlines.filter((deadline) => isDueSoon(deadline, today)), expiringSoon: entriesDueSoon(register.rows, today) };
 };
 
 export const actions = {
