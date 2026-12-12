@@ -25,7 +25,8 @@ export function validateBankLine(fields: Record<string, unknown>): BankLineInput
 	const amount = validateSignedMoney('amount', fields.amount);
 	if (typeof amount === 'string') return amount;
 	if (amount === nothing) return `amount is money in above zero or money out below zero; ${fields.amount} was given.`;
-	const balanceAfter = fields.balanceAfter === undefined ? null : validateSignedMoney('balanceAfter', fields.balanceAfter);
+	const isBalanceLeftOut = fields.balanceAfter === undefined || fields.balanceAfter === null;
+	const balanceAfter = isBalanceLeftOut ? null : validateSignedMoney('balanceAfter', fields.balanceAfter);
 	if (typeof balanceAfter === 'string') return balanceAfter;
 	return {
 		date: fields.date as string,
