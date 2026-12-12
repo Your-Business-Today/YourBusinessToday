@@ -4,11 +4,12 @@ import { expectDeadlinesModuleReadOnly, expectMigrationOnlyAdds } from './deadli
 import { organisationModules } from '$lib/data/organisationModules';
 
 const migration = readFileSync('migrations/0337_company_deadlines.sql', 'utf8');
+const modulesUpToDeadlines = organisationModules.slice(0, organisationModules.indexOf('deadlines') + 1);
 const quotedList = (values: readonly string[]) => values.map((value) => `'${value}'`).join(', ');
 
 describe('migration 0337, Deadlines and the dates Companies House holds for each organisation', () => {
-	it('lets every module be switched on, deadlines among them', () => {
-		expect(migration).toContain(`check (module in (${quotedList(organisationModules)}))`);
+	it('lets every module up to deadlines be switched on, deadlines among them', () => {
+		expect(migration).toContain(`check (module in (${quotedList(modulesUpToDeadlines)}))`);
 	});
 
 	it("lets the organisation's people read the dates by the module rule, and the app write nothing", () => expectDeadlinesModuleReadOnly(migration));

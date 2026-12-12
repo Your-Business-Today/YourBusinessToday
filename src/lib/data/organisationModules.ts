@@ -1,8 +1,8 @@
 /**
  * The modules an administrator switches on for an organisation. The values are the ones the
- * organisation_modules.module column accepts (migrations 0145, 0202, 0264, 0271 and 0337): a new module is added to both.
+ * organisation_modules.module column accepts (migrations 0145, 0202, 0264, 0271, 0337 and 0353): a new module is added to both.
  */
-export const organisationModules = ['books', 'brand', 'business_brain', 'boardroom', 'sales', 'news', 'chat', 'deadlines'] as const;
+export const organisationModules = ['books', 'brand', 'business_brain', 'boardroom', 'sales', 'news', 'chat', 'deadlines', 'staff'] as const;
 
 export type OrganisationModule = (typeof organisationModules)[number];
 
@@ -14,7 +14,8 @@ export const organisationModuleLabels: Record<OrganisationModule, string> = {
 	sales: 'Sales',
 	news: 'Business News',
 	chat: 'Chat',
-	deadlines: 'Deadlines'
+	deadlines: 'Deadlines',
+	staff: 'Staff'
 };
 
 /** The route segment each module's pages live under, beneath /organisations/<id>/. */
@@ -26,7 +27,8 @@ export const organisationModuleRouteSegments: Record<OrganisationModule, string>
 	sales: 'sales',
 	news: 'news',
 	chat: 'chat',
-	deadlines: 'deadlines'
+	deadlines: 'deadlines',
+	staff: 'staff'
 };
 
 export function isOrganisationModule(value: string): value is OrganisationModule {
