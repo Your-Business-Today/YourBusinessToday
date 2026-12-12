@@ -15,7 +15,7 @@ from pathlib import Path
 from . import carried_duplication, report
 from .check_names import CheckName
 from .checks import (
-    accessor_names, comments, conditions, design_patterns, file_length,
+    accessor_names, comments, conditions, connector_coverage, design_patterns, file_length,
     function_names, function_shape, input_validation, magic_values, naming, orphans, prose,
 )
 from .inventory import file_areas, pages_and_widgets
@@ -25,7 +25,7 @@ from .source_files import loadRules, resolveSourceFiles
 
 FILE_CHECKS = [
     file_length, function_shape, function_names, accessor_names, naming, comments, magic_values,
-    prose, conditions, orphans, design_patterns, pages_and_widgets, site_definition,
+    prose, conditions, orphans, design_patterns, pages_and_widgets, site_definition, connector_coverage,
 ]
 BASELINE_FILE = "baseline.json"
 RUN_AS_SCRIPT = "__main__"

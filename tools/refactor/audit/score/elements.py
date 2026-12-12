@@ -9,7 +9,7 @@ from .. import figures
 from .element_keys import ElementKey
 
 BASELINE, PATTERNS, PROSE, WIDGETS = "Standard baseline checks", "Design pattern file count", "Prose", "Widget adoption"
-INPUTS = "Input validation"
+INPUTS, CONNECTOR = "Input validation", "Connector coverage"
 FILES_UNIT, FUNCTIONS_UNIT, BRANCHES_UNIT, THOUSAND_LINES_UNIT = "files", "functions", "branches", "thousand lines"
 ONE = [figures.ONE]
 FILES = [figures.TOTAL_FILES]
@@ -49,6 +49,8 @@ ELEMENTS = [
             [figures.HAND_ROLLED_ELEMENTS], [figures.WIDGET_SLOTS], "widget slots", 0.5, 8),
     element(ElementKey.unvalidatedWrites, "Doors that write without checking their input against the columns", INPUTS,
             [figures.UNVALIDATED_DOORS, figures.LOOSER_LIMITS], [figures.WRITE_DOORS], "write doors", 0.5, 8),
+    element(ElementKey.commandsWithoutConnector, "Commands the site offers that the connector does not", CONNECTOR,
+            [figures.COMMANDS_WITHOUT_CONNECTOR], [figures.SITE_COMMANDS], "site commands", 0.5, 8),
 ]
 
 

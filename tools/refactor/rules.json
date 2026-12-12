@@ -401,5 +401,18 @@
       "src/lib/server/mcp/actions/kitVersionActions.ts",
       "src/routes/projects/kit-versions/+page.server.ts"
     ]
+  },
+  "connectorCoverage": {
+    "connectorGlobs": [
+      "src/lib/server/mcp/**/*.ts",
+      "src/routes/mcp/**/*.ts"
+    ],
+    "commandPatterns": [
+      "\\.from\\([^)]*\\)\\s*\\.(?:insert|update|upsert|delete)\\(",
+      "\\.rpc\\(",
+      "\\binsert\\s+into\\b",
+      "\\bdelete\\s+from\\b"
+    ],
+    "exemptGlobs": []
   }
 }
