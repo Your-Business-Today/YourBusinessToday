@@ -41,6 +41,7 @@ describe('scheduleRowOf', () => {
 	it('names the customer and says what the next invoice comes to, how often and when', () => {
 		expect(scheduleRowOf(schedule, namings)).toEqual({
 			id: 'retainer',
+			customerId: schedule.customerId,
 			customer: 'Jewel Enterprises',
 			title: 'Monthly retainer',
 			amount: 1350,

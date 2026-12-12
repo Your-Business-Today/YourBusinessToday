@@ -30,6 +30,7 @@ export const moneyInPresses = {
 		fieldsOf: (form, params) => ({ ...invoiceOf(params), ...typedFieldsOf(form, ['paidOn', 'amount']) })
 	},
 	setSchedule: { actionName: 'create_billing_schedule', fieldsOf: scheduleFieldsOf },
+	runBillingSchedules: { actionName: 'run_billing_schedules', fieldsOf: () => ({}) },
 	pauseSchedule: { actionName: 'update_billing_schedule', fieldsOf: (form) => ({ ...scheduleOf(form), isPaused: true }) },
 	resumeSchedule: { actionName: 'update_billing_schedule', fieldsOf: (form) => ({ ...scheduleOf(form), isPaused: false }) },
 	endSchedule: { actionName: 'update_billing_schedule', fieldsOf: (form) => ({ ...scheduleOf(form), ...typedFieldsOf(form, ['endsOn']) }) }
