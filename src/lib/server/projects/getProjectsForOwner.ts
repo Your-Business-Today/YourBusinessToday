@@ -3,6 +3,7 @@ import { parseProjectRecord, type Project } from '$lib/server/projects/projectRe
 import type { AssignedTaskCounts } from '$lib/server/projects/getAssignedTaskCounts';
 import { getTalliesOfOwnedProjects, type ProjectTally, type TaskTally } from './ownedProjectTallies';
 import { findInternalProjectIds } from './findInternalProjectIds';
+import { withoutProjectsHeldAsIdeas } from '$lib/server/ideas/projectsHeldAsIdeas';
 
 export type ProjectProgress = TaskTally & { assignedTaskCount: number; longTermGoalCount: number };
 
@@ -10,6 +11,7 @@ export type ProjectSummary = Project & ProjectProgress & { organisationName: str
 
 const emptyTally: ProjectTally = { openTaskCount: 0, taskCount: 0, completionPercent: 0, longTermGoalCount: 0 };
 
+/** The projects a person owns, in their own order; one moved to Ideas is left off until its idea is promoted. */
 export async function getProjectsForOwner(
 	supabase: SupabaseClient,
 	ownerId: string,
@@ -26,7 +28,8 @@ export async function getProjectsForOwner(
 		assignedTaskCounts
 	]);
 	if (error) throw error;
-	const projects = data.map((row: Record<string, unknown>) => ({ project: parseProjectRecord(row), row }));
+	const rows = await withoutProjectsHeldAsIdeas(supabase, data as (Record<string, unknown> & { id: string })[]);
+	const projects = rows.map((row) => ({ project: parseProjectRecord(row), row }));
 	const internalIds = await findInternalProjectIds(supabase, projects.map(({ project }) => project));
 	return projects.map(({ project, row }) => ({
 		...project,

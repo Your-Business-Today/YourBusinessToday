@@ -32,8 +32,8 @@ const trailAt = (access: FrameAccess, path: string) => viewAt(access, path).trai
 
 describe('frameViewFor', () => {
 	it('gives a member of staff the sales registers only where the picked organisation has Sales switched on', () => {
-		expect(salesViewAt(staff, '/').links.map(({ label }) => label)).toEqual(['Projects', 'Waiting on you', ...salesJourneyLabels]);
-		expect(labelsFor(staff)).toEqual(['Projects', 'Waiting on you']);
+		expect(salesViewAt(staff, '/').links.map(({ label }) => label)).toEqual(['Projects', 'Ideas', 'Waiting on you', ...salesJourneyLabels]);
+		expect(labelsFor(staff)).toEqual(['Projects', 'Ideas', 'Waiting on you']);
 	});
 
 	it('puts what sits above an organisation in the top-right menu, with Admin for an administrator only', () => {
@@ -86,7 +86,7 @@ describe('frameViewFor', () => {
 		const picks = { ...noPicks, organisationLinks, moduleLinks, homePath: '/projects' };
 		const view = frameViewFor(staff, siteUrl('/projects/harbour-site/tasks/one'), picks);
 		const labels = view.links.map(({ label }) => label);
-		expect(labels).toEqual(['Overview', 'Projects', 'Accounts', 'Waiting on you', ...salesJourneyLabels]);
+		expect(labels).toEqual(['Overview', 'Projects', 'Accounts', 'Ideas', 'Waiting on you', ...salesJourneyLabels]);
 		expect(labels.filter((label) => label === 'Projects')).toHaveLength(1);
 		expect(view.currentHref).toBe('/projects');
 		expect(view.homePath).toBe('/projects');

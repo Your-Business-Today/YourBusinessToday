@@ -11,10 +11,12 @@ import { booksNewInvoiceAgreement, booksNewScheduleAgreement } from './booksNewI
 import { booksReportsAgreement } from './booksReports';
 import { clientsAgreement } from './clients';
 import { organisationDocumentAgreement, projectDocumentAgreement } from './documentSigning';
+import { ideasAgreement } from './ideas';
 import { leadsAgreement } from './leads';
 import { organisationAgreement } from './organisation';
 import { privacyNoticeAgreement } from './privacyNotice';
 import { projectDeploysAgreement } from './projectDeploys';
+import { projectsAgreement } from './projects';
 import { signerPageAgreement } from './signerPage';
 import { staffRecordAgreement } from './staffRecord';
 import { teamCalendarAgreement } from './teamCalendar';
@@ -62,5 +64,7 @@ export const agreedPages: PageAgreement[] = [
 	staffPayslipsAgreement,
 	staffPayslipAgreement,
 	booksCashflowWeekAgreement,
-	booksCashflowSnapshotsAgreement
+	booksCashflowSnapshotsAgreement,
+	ideasAgreement,
+	projectsAgreement
 ];

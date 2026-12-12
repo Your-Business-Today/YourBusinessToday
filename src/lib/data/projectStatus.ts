@@ -39,7 +39,7 @@ export function isProjectClosed(project: { status: ProjectStatus }): boolean {
 	return project.status === closedProjectStatus;
 }
 
-const statusForNewProject: ProjectStatus = 'scoping';
+export const statusForNewProject: ProjectStatus = 'scoping';
 
 export function parseProjectStatus(value: unknown): ProjectStatus {
 	const knownStatus = projectStatusOrder.find((status) => status === value);

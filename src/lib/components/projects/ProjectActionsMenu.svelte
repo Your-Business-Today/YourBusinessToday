@@ -3,9 +3,10 @@
 
 	let {
 		projectName,
+		moveToIdeasHref = null,
 		onEdit,
 		onDelete
-	}: { projectName: string; onEdit: () => void; onDelete: () => void } = $props();
+	}: { projectName: string; moveToIdeasHref?: string | null; onEdit: () => void; onDelete: () => void } = $props();
 
 	let isOpen = $state(false);
 
@@ -19,6 +20,9 @@
 	<button type="button" role="menuitem" onclick={() => choose(onEdit)} class={menuItemClasses}>
 		Edit…
 	</button>
+	{#if moveToIdeasHref !== null}
+		<a href={moveToIdeasHref} role="menuitem" class={menuItemClasses}>Move to Ideas…</a>
+	{/if}
 	<button
 		type="button"
 		role="menuitem"
