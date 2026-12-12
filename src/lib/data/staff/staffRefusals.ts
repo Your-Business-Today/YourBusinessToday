@@ -11,7 +11,8 @@ export const staffDetailRefusals = {
 	emergencyContactName: `emergencyContactName is at most ${limits.emergencyContactName} characters.`,
 	emergencyContactRelationship: `emergencyContactRelationship is at most ${limits.emergencyContactRelationship} characters.`,
 	emergencyContactPhone: `emergencyContactPhone is at most ${limits.emergencyContactPhone} characters.`,
-	leavingBeforeStart: 'leavingDate cannot be before startDate.'
+	leavingBeforeStart: 'leavingDate cannot be before startDate.',
+	tooFewWeekdays: 'workingWeekdays must name at least as many days as workingDaysPerWeek.'
 } as const;
 
 /** Why a person's record cannot be kept as asked, once its fields fit. */
