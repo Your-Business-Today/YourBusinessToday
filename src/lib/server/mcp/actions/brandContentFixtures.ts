@@ -15,3 +15,10 @@ const shot = { description: 'A door closes', seconds: 3, onScreenText: '' };
 export const contentSummary = { ...summary, updatedAt: '' };
 
 export const contentPiece = { ...contentSummary, ...words, storyboard: [shot], brandSnapshot: { brief: 'Brand brief: Jewel' }, plannedFor: null, kind: 'tip' };
+
+const foundPiece = { piece: contentPiece, reviews: [] };
+
+/** Stands in for findContentPiece: the one piece by its id, and nothing for any other id. */
+export const findContentPieceModule = {
+	findContentPiece: async (_supabase: unknown, _organisationId: string, id: string) => (id === contentPiece.id ? foundPiece : null)
+};

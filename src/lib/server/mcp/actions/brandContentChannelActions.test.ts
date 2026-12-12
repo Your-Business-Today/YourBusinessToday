@@ -15,11 +15,7 @@ const world = vi.hoisted(() => ({
 }));
 vi.mock('$lib/server/organisations/getSwitchedOnModules', () => ({ getSwitchedOnModules: async () => world.switchedOn }));
 vi.mock('$lib/server/brandKits/loadBrandKit', () => ({ loadBrandKit: async () => ({ catalogue: builtInTraits, decisions: world.decisions }) }));
-vi.mock('$lib/server/brandContent/findContentPiece', async () => {
-	const { contentPiece } = await import('./brandContentFixtures');
-	const found = { piece: contentPiece, reviews: [] };
-	return { findContentPiece: async (_supabase: unknown, _organisationId: string, id: string) => (id === contentPiece.id ? found : null) };
-});
+vi.mock('$lib/server/brandContent/findContentPiece', async () => (await import('./brandContentFixtures')).findContentPieceModule);
 vi.mock('$lib/server/brandContent/findContentPost', () => ({
 	findContentPost: async (_supabase: unknown, _organisationId: string, piece: { id: string }) => ({
 		id: piece.id,

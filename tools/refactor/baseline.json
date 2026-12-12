@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-12T02:08:20+00:00",
+  "generatedAt": "2026-12-12T03:46:15+00:00",
   "kitVersion": "1.62.0",
   "score": {
-    "overall": 97.5,
+    "overall": 98.5,
     "groups": [
       {
         "group": "Standard baseline checks",
@@ -31,7 +31,7 @@
       },
       {
         "group": "Connector coverage",
-        "score": 64.2,
+        "score": 78.3,
         "weight": 8
       }
     ],
@@ -45,7 +45,7 @@
         "unit": "files",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 7709,
+        "measuredAgainst": 7712,
         "score": 100.0
       },
       {
@@ -69,7 +69,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 11881,
+        "measuredAgainst": 11882,
         "score": 100.0
       },
       {
@@ -92,9 +92,9 @@
         "zeroAt": 20,
         "unit": "",
         "isMeasured": true,
-        "offenders": 0.04,
+        "offenders": 0.02,
         "measuredAgainst": 1,
-        "score": 99.8
+        "score": 99.9
       },
       {
         "key": "comments",
@@ -129,7 +129,7 @@
         "unit": "components and functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 12933,
+        "measuredAgainst": 12934,
         "score": 100.0
       },
       {
@@ -165,7 +165,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 11881,
+        "measuredAgainst": 11882,
         "score": 100.0
       },
       {
@@ -224,7 +224,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 11881,
+        "measuredAgainst": 11882,
         "score": 100.0
       },
       {
@@ -248,7 +248,7 @@
         "unit": "write doors",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 615,
+        "measuredAgainst": 604,
         "score": 100.0
       },
       {
@@ -259,9 +259,9 @@
         "zeroAt": 0.5,
         "unit": "site commands",
         "isMeasured": true,
-        "offenders": 69,
-        "measuredAgainst": 386,
-        "score": 64.2
+        "offenders": 38,
+        "measuredAgainst": 350,
+        "score": 78.3
       }
     ]
   },
@@ -269,15 +269,15 @@
     "fileLength": {
       "limit": 100,
       "filesOverLimit": 0,
-      "totalFiles": 7709,
-      "totalLines": 288200,
+      "totalFiles": 7712,
+      "totalLines": 288196,
       "worstFileLines": 0,
       "worstFileTimesOverLimit": 0.0
     },
     "functionShape": {
       "limit": 30,
       "functionsOverLimit": 0,
-      "totalFunctions": 11881,
+      "totalFunctions": 11882,
       "elseBlocks": 0,
       "ifBlocks": 10998,
       "measurementIsHeuristic": true
@@ -292,10 +292,10 @@
       "measurementIsHeuristic": true
     },
     "duplication": {
-      "clones": 14,
-      "duplicatedLines": 114,
-      "totalLines": 292133,
-      "duplicatedPercentage": 0.04
+      "clones": 8,
+      "duplicatedLines": 55,
+      "totalLines": 292115,
+      "duplicatedPercentage": 0.02
     },
     "naming": {
       "bannedAbbreviationHits": 208,
@@ -314,7 +314,7 @@
     "prose": {
       "longMemberChainLines": 0,
       "deeplyIndentedLines": 0,
-      "overlongLines": 1616,
+      "overlongLines": 1617,
       "measurementIsHeuristic": true
     },
     "conditions": {
@@ -324,7 +324,7 @@
     },
     "orphans": {
       "orphanFunctions": 0,
-      "functionsExamined": 11881
+      "functionsExamined": 11882
     },
     "designPatterns": {
       "roleFamilies": 353,
@@ -358,24 +358,24 @@
     "inputValidation": {
       "schemaTables": 332,
       "limitedColumns": 0,
-      "writeDoors": 615,
+      "writeDoors": 604,
       "unvalidatedDoors": 0,
       "looserLimits": 0
     },
     "connectorCoverage": {
-      "connectorFiles": 1232,
-      "siteCommands": 386,
-      "commandsWithoutConnector": 69
+      "connectorFiles": 1237,
+      "siteCommands": 350,
+      "commandsWithoutConnector": 38
     },
     "fileAreas": {
-      "totalFiles": 8523,
-      "backend": 2346,
+      "totalFiles": 8531,
+      "backend": 2349,
       "frontend": 1603,
       "shared": 1512,
-      "tests": 1424,
+      "tests": 1425,
       "api": 991,
       "database": 362,
-      "tooling": 170,
+      "tooling": 174,
       "docs": 96,
       "infrastructure": 19
     }
@@ -386,8 +386,8 @@
       "summary": {
         "limit": 100,
         "filesOverLimit": 0,
-        "totalFiles": 7709,
-        "totalLines": 288200,
+        "totalFiles": 7712,
+        "totalLines": 288196,
         "worstFileLines": 0,
         "worstFileTimesOverLimit": 0.0
       },
@@ -398,7 +398,7 @@
       "summary": {
         "limit": 30,
         "functionsOverLimit": 0,
-        "totalFunctions": 11881,
+        "totalFunctions": 11882,
         "elseBlocks": 0,
         "ifBlocks": 10998,
         "measurementIsHeuristic": true
@@ -787,7 +787,7 @@
       "summary": {
         "longMemberChainLines": 0,
         "deeplyIndentedLines": 0,
-        "overlongLines": 1616,
+        "overlongLines": 1617,
         "measurementIsHeuristic": true
       },
       "offenders": {
@@ -1013,7 +1013,7 @@
       "name": "orphans",
       "summary": {
         "orphanFunctions": 0,
-        "functionsExamined": 11881
+        "functionsExamined": 11882
       },
       "offenders": []
     },
@@ -1143,10 +1143,10 @@
           "finding": 5,
           "findings": 6,
           "firm": 5,
-          "fixture": 74,
+          "fixture": 76,
           "fixtures": 29,
           "for": 13,
-          "form": 130,
+          "form": 131,
           "frame": 5,
           "gaps": 17,
           "gate": 6,
@@ -13699,9 +13699,9 @@
     "connectorCoverage": {
       "name": "connectorCoverage",
       "summary": {
-        "connectorFiles": 1232,
-        "siteCommands": 386,
-        "commandsWithoutConnector": 69
+        "connectorFiles": 1237,
+        "siteCommands": 350,
+        "commandsWithoutConnector": 38
       },
       "offenders": {
         "withoutConnector": [
@@ -13742,7 +13742,6 @@
             "name": "writeLinedUp",
             "line": 18,
             "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
               "src/routes/clients/picked/[companyNumber]/+page.server.ts",
               "src/routes/clients/pipeline/+page.server.ts"
             ]
@@ -13752,7 +13751,6 @@
             "name": "clearLinedUp",
             "line": 28,
             "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
               "src/routes/clients/picked/[companyNumber]/+page.server.ts",
               "src/routes/clients/pipeline/+page.server.ts"
             ]
@@ -13762,7 +13760,6 @@
             "name": "writeApproachSending",
             "line": 13,
             "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
               "src/routes/clients/picked/[companyNumber]/+page.server.ts",
               "src/routes/clients/pipeline/+page.server.ts"
             ]
@@ -13785,36 +13782,10 @@
             ]
           },
           {
-            "file": "src/lib/server/billing/booksStripeEvents.ts",
-            "name": "booksStripeEvents",
-            "line": 13,
-            "reachedFrom": [
-              "src/routes/api/stripe-webhook/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/billing/claimStripeEvent.ts",
-            "name": "claimStripeEvent",
-            "line": 13,
-            "reachedFrom": [
-              "src/routes/api/stripe-webhook/+server.ts"
-            ]
-          },
-          {
             "file": "src/lib/server/books/bankFeeds/bankFeeds.ts",
             "name": "keepBankFeedToken",
             "line": 55,
             "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
-              "src/routes/organisations/[organisationId=uuid]/books/bank/+page.server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/books/bankFeeds/bankFeeds.ts",
-            "name": "readFeedTokenFor",
-            "line": 67,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
               "src/routes/organisations/[organisationId=uuid]/books/bank/+page.server.ts"
             ]
           },
@@ -13823,27 +13794,7 @@
             "name": "forgetBankFeed",
             "line": 74,
             "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
               "src/routes/organisations/[organisationId=uuid]/books/bank/+page.server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/books/bankFeeds/bankFeeds.ts",
-            "name": "recordFeedRun",
-            "line": 80,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
-              "src/routes/organisations/[organisationId=uuid]/books/bank/+page.server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/books/cashflowSnapshots/snapshotRecords.ts",
-            "name": "keepCashflowSnapshot",
-            "line": 42,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
-              "src/routes/organisations/[organisationId=uuid]/books/cashflow/+page.server.ts",
-              "src/routes/organisations/[organisationId=uuid]/books/cashflow/snapshots/+page.server.ts"
             ]
           },
           {
@@ -13915,15 +13866,6 @@
             ]
           },
           {
-            "file": "src/lib/server/companyDeadlines/keptDeadlineMarks.ts",
-            "name": "keepDeadlineWarned",
-            "line": 20,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
-              "src/routes/organisations/[organisationId=uuid]/deadlines/+page.server.ts"
-            ]
-          },
-          {
             "file": "src/lib/server/contractPacks/clientPackSteps.ts",
             "name": "keepPackComment",
             "line": 17,
@@ -13946,7 +13888,6 @@
             "name": "askForCover",
             "line": 48,
             "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
               "src/routes/clients/patches/+page.server.ts",
               "src/routes/clients/pipeline/+page.server.ts"
             ]
@@ -13956,7 +13897,6 @@
             "name": "saveReadingOrder",
             "line": 56,
             "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
               "src/routes/clients/patches/+page.server.ts",
               "src/routes/clients/pipeline/+page.server.ts"
             ]
@@ -13974,37 +13914,8 @@
             "name": "createDemoBusiness",
             "line": 9,
             "reachedFrom": [
-              "src/routes/api/demo/[token]/mcp/+server.ts",
               "src/routes/demo/+page.server.ts",
               "src/routes/demo/[token]/+page.server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/demo/demoStore.ts",
-            "name": "saveDemoBusiness",
-            "line": 30,
-            "reachedFrom": [
-              "src/routes/api/demo/[token]/mcp/+server.ts",
-              "src/routes/demo/+page.server.ts",
-              "src/routes/demo/[token]/+page.server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/deployWindows/recordDeployWindow.ts",
-            "name": "recordTimedWindow",
-            "line": 8,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
-              "src/routes/projects/[projectId]/+page.server.ts",
-              "src/routes/projects/[projectId]/staged/+page.server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/deploys/recordDeploy.ts",
-            "name": "recordDeploy",
-            "line": 7,
-            "reachedFrom": [
-              "src/routes/api/github-webhook/+server.ts"
             ]
           },
           {
@@ -14021,46 +13932,6 @@
             "line": 9,
             "reachedFrom": [
               "src/routes/first-terms/[token]/+page.server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/mainRuns/recordMainRun.ts",
-            "name": "recordMainRun",
-            "line": 11,
-            "reachedFrom": [
-              "src/routes/api/github-webhook/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/mergeDeploys/recordCommitCheck.ts",
-            "name": "recordCommitCheck",
-            "line": 10,
-            "reachedFrom": [
-              "src/routes/api/github-webhook/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/mergeDeploys/recordCommitCheck.ts",
-            "name": "startCommitCheck",
-            "line": 27,
-            "reachedFrom": [
-              "src/routes/api/github-webhook/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/mergeDeploys/reopenFailedMerge.ts",
-            "name": "reopenFailedMerge",
-            "line": 13,
-            "reachedFrom": [
-              "src/routes/api/github-webhook/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/news/gathering/fileGatheredStories.ts",
-            "name": "fileGatheredStories",
-            "line": 15,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts"
             ]
           },
           {
@@ -14089,50 +13960,6 @@
             ]
           },
           {
-            "file": "src/lib/server/oauth/exchangeAuthorizationCode.ts",
-            "name": "exchangeAuthorizationCode",
-            "line": 8,
-            "reachedFrom": [
-              "src/routes/oauth/token/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/oauth/issueAuthorizationCode.ts",
-            "name": "issueAuthorizationCode",
-            "line": 6,
-            "reachedFrom": [
-              "src/routes/oauth/authorize/+page.server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/oauth/oauthTokens.ts",
-            "name": "issueTokensFor",
-            "line": 28,
-            "reachedFrom": [
-              "src/routes/.well-known/oauth-protected-resource/api/mcp/organisations/[organisationId=uuid]/+server.ts",
-              "src/routes/[register=salesRegister]/[clientId]/+page.server.ts",
-              "src/routes/api/mcp/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/oauth/oauthTokens.ts",
-            "name": "revokeToken",
-            "line": 43,
-            "reachedFrom": [
-              "src/routes/.well-known/oauth-protected-resource/api/mcp/organisations/[organisationId=uuid]/+server.ts",
-              "src/routes/[register=salesRegister]/[clientId]/+page.server.ts",
-              "src/routes/api/mcp/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/oauth/registerOauthClient.ts",
-            "name": "registerOauthClient",
-            "line": 24,
-            "reachedFrom": [
-              "src/routes/oauth/register/+server.ts"
-            ]
-          },
-          {
             "file": "src/lib/server/people/addAnythingToPerson.ts",
             "name": "recordPersonFile",
             "line": 61,
@@ -14149,44 +13976,11 @@
             ]
           },
           {
-            "file": "src/lib/server/preOnboarding/invitationWriter.ts",
-            "name": "stampSending",
-            "line": 31,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts"
-            ]
-          },
-          {
             "file": "src/lib/server/preOnboarding/sendMeetingInvites.ts",
             "name": "sendMeetingInvites",
             "line": 14,
             "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
               "src/routes/approach/meet/[token]/+page.server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/premises/premisesWriter.ts",
-            "name": "upsertPremises",
-            "line": 9,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/premises/premisesWriter.ts",
-            "name": "markPremisesGone",
-            "line": 21,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/premises/premisesWriter.ts",
-            "name": "recordAuthoritySweep",
-            "line": 31,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts"
             ]
           },
           {
@@ -14198,37 +13992,10 @@
             ]
           },
           {
-            "file": "src/lib/server/projects/setTaskStoryPoints.ts",
-            "name": "setTaskStoryPoints",
-            "line": 3,
-            "reachedFrom": [
-              "src/routes/api/github-webhook/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/refactor/markRefactorRoundRaised.ts",
-            "name": "markRefactorRoundRaised",
-            "line": 3,
-            "reachedFrom": [
-              "src/routes/api/github-webhook/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/register/filingsWriter.ts",
-            "name": "readCompaniesToCheck",
-            "line": 7,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
-              "src/routes/clients/picked/[companyNumber]/+page.server.ts",
-              "src/routes/clients/pipeline/+page.server.ts"
-            ]
-          },
-          {
             "file": "src/lib/server/register/filingsWriter.ts",
             "name": "storeFilings",
             "line": 24,
             "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
               "src/routes/clients/picked/[companyNumber]/+page.server.ts",
               "src/routes/clients/pipeline/+page.server.ts"
             ]
@@ -14238,41 +14005,8 @@
             "name": "recordCompanyChecked",
             "line": 43,
             "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts",
               "src/routes/clients/picked/[companyNumber]/+page.server.ts",
               "src/routes/clients/pipeline/+page.server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/register/matchRegisterCompanies.ts",
-            "name": "matchRegisterCompanies",
-            "line": 7,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/register/recordFiledFigures.ts",
-            "name": "recordFiledFigures",
-            "line": 5,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/register/recordStatusNote.ts",
-            "name": "recordStatusNote",
-            "line": 11,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/salesScoreboard/scoreboardSendingRecord.ts",
-            "name": "recordScoreboardSent",
-            "line": 13,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts"
             ]
           },
           {
@@ -14288,17 +14022,7 @@
             "name": "recordTermsAcceptance",
             "line": 31,
             "reachedFrom": [
-              "src/routes/.well-known/oauth-protected-resource/api/mcp/organisations/[organisationId=uuid]/+server.ts",
-              "src/routes/api/mcp/+server.ts",
-              "src/routes/api/mcp/organisations/[organisationId=uuid]/+server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/trustFacts/flagLapsedTrustFacts.ts",
-            "name": "flagLapsedTrustFacts",
-            "line": 7,
-            "reachedFrom": [
-              "src/routes/api/watch/[source]/+server.ts"
+              "src/routes/terms/accept/+page.server.ts"
             ]
           }
         ]
@@ -14307,23 +14031,23 @@
     "fileAreas": {
       "name": "fileAreas",
       "summary": {
-        "totalFiles": 8523,
-        "backend": 2346,
+        "totalFiles": 8531,
+        "backend": 2349,
         "frontend": 1603,
         "shared": 1512,
-        "tests": 1424,
+        "tests": 1425,
         "api": 991,
         "database": 362,
-        "tooling": 170,
+        "tooling": 174,
         "docs": 96,
         "infrastructure": 19
       },
       "offenders": [
         {
           "area": "backend",
-          "files": 2346,
-          "sourceFiles": 2333,
-          "sourceLines": 78162
+          "files": 2349,
+          "sourceFiles": 2336,
+          "sourceLines": 78181
         },
         {
           "area": "frontend",
@@ -14335,19 +14059,19 @@
           "area": "shared",
           "files": 1512,
           "sourceFiles": 1493,
-          "sourceLines": 52349
+          "sourceLines": 52356
         },
         {
           "area": "tests",
-          "files": 1424,
+          "files": 1425,
           "sourceFiles": 1403,
-          "sourceLines": 64525
+          "sourceLines": 64494
         },
         {
           "area": "api",
           "files": 991,
           "sourceFiles": 990,
-          "sourceLines": 43992
+          "sourceLines": 43993
         },
         {
           "area": "database",
@@ -14357,7 +14081,7 @@
         },
         {
           "area": "tooling",
-          "files": 170,
+          "files": 174,
           "sourceFiles": 9,
           "sourceLines": 370
         },
@@ -14380,7 +14104,7 @@
       "summary": {
         "schemaTables": 332,
         "limitedColumns": 0,
-        "writeDoors": 615,
+        "writeDoors": 604,
         "unvalidatedDoors": 0,
         "looserLimits": 0
       },
@@ -14392,44 +14116,12 @@
     "duplication": {
       "name": "duplication",
       "summary": {
-        "clones": 14,
-        "duplicatedLines": 114,
-        "totalLines": 292133,
-        "duplicatedPercentage": 0.04
+        "clones": 8,
+        "duplicatedLines": 55,
+        "totalLines": 292115,
+        "duplicatedPercentage": 0.02
       },
       "offenders": [
-        {
-          "file": "src/lib/server/companyDeadlines/deadlineMarksMigration.test.ts",
-          "duplicatedLineInstances": 25
-        },
-        {
-          "file": "src/lib/server/companyDeadlines/taxRegistrationsMigration.test.ts",
-          "duplicatedLineInstances": 14
-        },
-        {
-          "file": "src/lib/server/mcp/actions/brandContentReadActions.test.ts",
-          "duplicatedLineInstances": 13
-        },
-        {
-          "file": "src/routes/organisations/[organisationId=uuid]/books/invoices/new-schedule/+page.server.ts",
-          "duplicatedLineInstances": 13
-        },
-        {
-          "file": "src/routes/organisations/[organisationId=uuid]/books/invoices/new/+page.server.ts",
-          "duplicatedLineInstances": 13
-        },
-        {
-          "file": "src/lib/server/companyDeadlines/companyDatesMigration.test.ts",
-          "duplicatedLineInstances": 11
-        },
-        {
-          "file": "src/lib/server/boardroom/addBoardroomRecordPaper.test.ts",
-          "duplicatedLineInstances": 8
-        },
-        {
-          "file": "src/lib/server/boardroom/briefBoardroomItem.test.ts",
-          "duplicatedLineInstances": 8
-        },
         {
           "file": "src/lib/server/brandFilm/filmMakingDoors.test.ts",
           "duplicatedLineInstances": 8
@@ -14455,8 +14147,40 @@
           "duplicatedLineInstances": 7
         },
         {
-          "file": "src/lib/server/mcp/actions/brandContentChannelActions.test.ts",
+          "file": "src/lib/server/mcp/actions/businessBrainActions.test.ts",
           "duplicatedLineInstances": 7
+        },
+        {
+          "file": "src/lib/server/mcp/actions/businessBrainPageFiles.test.ts",
+          "duplicatedLineInstances": 7
+        },
+        {
+          "file": "src/lib/server/mcp/actions/companyAddressSummary.test.ts",
+          "duplicatedLineInstances": 7
+        },
+        {
+          "file": "src/lib/server/mcp/actions/companyScopedSummary.test.ts",
+          "duplicatedLineInstances": 7
+        },
+        {
+          "file": "src/lib/server/projects/projectsPageCompanyFilter.test.ts",
+          "duplicatedLineInstances": 7
+        },
+        {
+          "file": "src/lib/server/waitingOnYou/waitingOnYouParity.test.ts",
+          "duplicatedLineInstances": 7
+        },
+        {
+          "file": "src/lib/server/boardroom/openBoardroomRoom.test.ts",
+          "duplicatedLineInstances": 6
+        },
+        {
+          "file": "src/lib/server/boardroom/speakOnBoardroomItem.test.ts",
+          "duplicatedLineInstances": 6
+        },
+        {
+          "file": "src/lib/server/mcp/actions/brandContentReadActions.test.ts",
+          "duplicatedLineInstances": 6
         }
       ]
     }
