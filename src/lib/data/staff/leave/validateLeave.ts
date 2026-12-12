@@ -1,27 +1,18 @@
 import { isChoiceOf } from '$lib/data/choiceOf';
 import { isUuid } from '$lib/data/isUuid';
 import { checkNamedFields, checkOptionalWords, checkRequiredWords, isWholeNumberWithin, type FieldCheck } from '$lib/data/fieldChecks';
-import { checkNumberOnSteps, checkRequiredDate } from '$lib/data/dateAndNumberChecks';
+import { checkNumberOnSteps, checkRequiredDate, checkYesOrNo } from '$lib/data/dateAndNumberChecks';
 import { dayParts, leaveLimits as limits, wholeDays } from './leaveRules';
 import { leaveFieldRefusals as refusals } from './leaveRefusals';
 import { leaveSettingFields, type LeaveSettings } from './leaveSettings';
 import { isWholeDays, type LeaveDays } from './leaveRequest';
 
 const dayCount = (highest: number) => ({ lowest: 0, highest, step: limits.halfDay });
-const truthWords = ['true', 'on'];
-const falseWords = ['false', 'off', ''];
 
 function checkWholeNumber(value: unknown, highest: number, refusal: string): FieldCheck<number> {
 	const number = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
 	if (!isWholeNumberWithin(number, 1, highest)) return { refusal };
 	return { value: number };
-}
-
-function checkYesOrNo(value: unknown, refusal: string): FieldCheck<boolean> {
-	if (typeof value === 'boolean') return { value };
-	if (typeof value === 'string' && truthWords.includes(value)) return { value: true };
-	if (typeof value === 'string' && falseWords.includes(value)) return { value: false };
-	return { refusal };
 }
 
 const settingChecks: Record<keyof LeaveSettings, (value: unknown) => FieldCheck<unknown>> = {

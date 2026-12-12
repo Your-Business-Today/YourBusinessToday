@@ -30,3 +30,13 @@ export function checkNumberOnSteps(value: unknown, range: NumberRange, refusal: 
 export type NumberRange = { lowest: number; highest: number; step: number };
 
 const stepTolerance = 1e-9;
+const truthWords = ['true', 'on'];
+const falseWords = ['false', 'off', ''];
+
+/** A yes or no, given as true or false, or as a form's ticked box or chosen option. */
+export function checkYesOrNo(value: unknown, refusal: string): FieldCheck<boolean> {
+	if (typeof value === 'boolean') return { value };
+	if (typeof value === 'string' && truthWords.includes(value)) return { value: true };
+	if (typeof value === 'string' && falseWords.includes(value)) return { value: false };
+	return { refusal };
+}

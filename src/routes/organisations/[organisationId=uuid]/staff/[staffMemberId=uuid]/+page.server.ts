@@ -9,6 +9,8 @@ import { staffFormInput } from '$lib/server/staff/staffFormInput';
 import { staffKeeperFor } from '$lib/server/staff/staffKeeperFor';
 import { readPersonLeave } from '$lib/server/staff/leave/readPersonLeave';
 import { personLeaveFormActions } from '$lib/server/staff/leave/personLeaveFormActions';
+import { readPersonAbsence } from '$lib/server/staff/absence/readPersonAbsence';
+import { absenceFormActions } from '$lib/server/staff/absence/absenceFormActions';
 import { staffRecordRefusals } from '$lib/data/staff/staffRefusals';
 import { documentAdded, recordSaved } from '$lib/components/staff/staffWords';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
@@ -21,16 +23,17 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	const supabase = supabaseServiceClient();
 	const keeper = await staffKeeperFor(locals, params.organisationId);
 	const today = ukToday();
-	const [record, leave] = await Promise.all([
+	const [record, leave, absence] = await Promise.all([
 		readStaffRecord(supabase, keeper, params.staffMemberId),
-		readPersonLeave(supabase, keeper, params.staffMemberId, today)
+		readPersonLeave(supabase, keeper, params.staffMemberId, today),
+		readPersonAbsence(supabase, keeper, params.staffMemberId, today)
 	]);
-	if (record === null || leave === null) error(notFound, staffRecordRefusals.noSuchPerson);
+	if (record === null || leave === null || absence === null) error(notFound, staffRecordRefusals.noSuchPerson);
 	const { member, documents, history, register } = record;
 	const isDirector = register.isDirector;
 	const logins = isDirector ? await unlinkedLogins(supabase, keeper.organisationId, register.register) : [];
 	const managers = register.register.filter((candidate) => candidate.id !== member.id);
-	return { member, documents, history, isDirector, logins, managers, everyone: register.register, leave, today };
+	return { member, documents, history, isDirector, logins, managers, everyone: register.register, leave, absence, today };
 };
 
 export const actions = {
@@ -55,5 +58,6 @@ export const actions = {
 		if (refusal !== null) return fail(badRequest, { message: refusal });
 		return { message: documentAdded };
 	},
-	...personLeaveFormActions
+	...personLeaveFormActions,
+	...absenceFormActions
 } satisfies Actions;

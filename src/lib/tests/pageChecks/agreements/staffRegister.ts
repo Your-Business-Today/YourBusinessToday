@@ -7,7 +7,7 @@ const address = `/organisations/${madeUpOrganisationId}/staff`;
 export const staffRegisterAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/staff',
 	agreed:
-		'The staff register as the viewer may read it, the holiday waiting for them to decide with a way to approve or refuse it, and for a director a way to add someone and to set how holiday is counted.',
+		'The staff register as the viewer may read it, the holiday waiting for them to decide with a way to approve or refuse it, and for a director a way to add someone, to set how holiday is counted and everyone’s absence this leave year with its Bradford factor.',
 	visits: [
 		{
 			name: 'with holiday waiting for a director',
@@ -15,8 +15,16 @@ export const staffRegisterAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => staffRegisterHolding(true),
-			mustShow: ['Staff', 'Holiday waiting for you to decide', 'Priya Nair', 'Account manager', 'Family wedding', 'How holiday is counted'],
-			mustOffer: ['Approve', 'Refuse', 'Priya Nair', 'Add to the register', 'Save the settings']
+			mustShow: [
+				'Staff',
+				'Holiday waiting for you to decide',
+				'Priya Nair',
+				'Account manager',
+				'Family wedding',
+				'How holiday is counted',
+				'Absence this leave year'
+			],
+			mustOffer: ['Approve', 'Refuse', 'Priya Nair', 'Add to the register', 'Save the settings', 'Who is off']
 		},
 		{
 			name: 'with nobody on the register yet',

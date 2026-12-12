@@ -1,6 +1,7 @@
 import { madeUpColleagueId, madeUpOrganisationId, madeUpStaffMember } from './madeUpStaffMember';
 import { dateDaysAgo } from './madeUpFollowUps';
 import { madeUpViewer } from '../standIn/madeUpViewer';
+import { madeUpSicknessOf } from './madeUpStaffAbsence';
 import { madeUpTogether, type MadeUpData, type MadeUpRow } from '../standIn/madeUpData';
 
 export const madeUpStaffRecordId = '44444444-4444-4444-8444-444444444444';
@@ -80,7 +81,9 @@ export function staffRegisterHolding(isAnyoneOnIt: boolean): MadeUpData {
 		staff_leave_settings: [],
 		staff_leave_allowances: [],
 		staff_leave_requests: isAnyoneOnIt ? [waitingRequest] : [],
-		staff_leave_decisions: []
+		staff_leave_decisions: [],
+		staff_absences: isAnyoneOnIt ? [madeUpSicknessOf(madeUpStaffRecordId)] : [],
+		staff_absence_removals: []
 	};
 	return madeUpTogether(madeUpStaffMember, { tables, functions: { ...madeUpStaffMember.functions, organisation_people: peopleOnTheOrganisation } });
 }

@@ -1,5 +1,6 @@
 import { balanceLines, leaveRequestInWords, statutoryWarning } from '$lib/components/staff/leaveWords';
 import { formatBritishDate } from '$lib/data/britishDate';
+import { takenLines } from '$lib/components/staff/leaveFigureWords';
 import type { LeaveSettings } from '$lib/data/staff/leave/leaveSettings';
 import type { PersonLeave, WaitingLeave } from '$lib/data/staff/leave/personLeave';
 
@@ -23,6 +24,7 @@ export function describePersonLeave(leave: PersonLeave): string {
 	return [
 		`${member.fullName}'s holiday (leaveYearStart: ${balance.yearStart}).`,
 		...balanceLines(balance),
+		...takenLines(leave),
 		...(warning === '' ? [] : [warning]),
 		'Requests, earliest first:',
 		...(requests.length === 0 ? ['- none'] : requests)
