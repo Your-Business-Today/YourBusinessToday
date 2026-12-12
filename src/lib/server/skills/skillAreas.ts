@@ -10,6 +10,7 @@ export const skillAreaLabels: Record<ActionArea, string> = {
 	news: 'Business News',
 	chat: 'Chat',
 	deadlines: 'Deadlines',
+	staff: 'Staff',
 	clients: 'Clients',
 	patches: 'Territories',
 	projects: 'Projects',

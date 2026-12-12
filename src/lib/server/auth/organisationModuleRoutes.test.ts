@@ -36,7 +36,8 @@ const gateOf: Record<OrganisationModule, (source: string) => boolean> = {
 	sales: asksTheModuleRule('sales'),
 	news: (source) => asksTheModuleRule('news')(source) || source.includes(portalNewsGateCall),
 	chat: asksTheModuleRule('chat'),
-	deadlines: asksTheModuleRule('deadlines')
+	deadlines: asksTheModuleRule('deadlines'),
+	staff: asksTheModuleRule('staff')
 };
 
 function gatesItsModule(module: OrganisationModule, directory: string): boolean {
