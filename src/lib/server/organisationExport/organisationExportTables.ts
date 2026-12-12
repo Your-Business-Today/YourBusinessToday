@@ -21,6 +21,7 @@ const projects: ParentLink = { tableName: 'projects', keyColumn: organisationCol
 const documents: ParentLink = { tableName: 'project_documents', keyColumn: organisationColumn };
 const documentReviews: ParentLink = { tableName: 'document_reviews', keyColumn: 'document_id' };
 const contractPacks: ParentLink = { tableName: 'contract_packs', keyColumn: organisationColumn };
+const staffMembers: ParentLink = { tableName: 'staff_members', keyColumn: organisationColumn };
 
 const underAParent = (tableName: string, keyColumn: string, ...parents: ParentLink[]): ExportedTable => ({
 	tableName,
@@ -53,7 +54,9 @@ const tablesKeptUnderAParent: ExportedTable[] = [
 	underAParent('document_review_clauses', 'review_id', documentReviews, documents),
 	underAParent('contract_pack_documents', 'pack_id', contractPacks),
 	underAParent('contract_pack_comments', 'pack_id', contractPacks),
-	underAParent('contract_pack_signatures', 'pack_id', contractPacks)
+	underAParent('contract_pack_signatures', 'pack_id', contractPacks),
+	underAParent('staff_member_versions', 'staff_member_id', staffMembers),
+	underAParent('staff_documents', 'staff_member_id', staffMembers)
 ];
 
 /** Every table that holds an organisation's rows, the organisation's own row first. */
