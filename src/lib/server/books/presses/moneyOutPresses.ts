@@ -24,6 +24,7 @@ export const moneyOutPresses = {
 		actionName: 'record_expense',
 		fieldsOf: (form) => ({ ...typedFieldsOf(form, costNames), ...tickedFieldsOf(form, [...upFront, 'isPaid']) })
 	},
+	deleteCost: { actionName: 'delete_expense', fieldsOf: (_, params) => ({ expenseId: params.expenseId ?? '' }) },
 	payCost: { actionName: 'pay_expense', fieldsOf: (form) => ({ ...idOf(form, expenseId), ...typedFieldsOf(form, ['paidOn']) }) },
 	matchToInvoice: {
 		actionName: 'match_bank_line',

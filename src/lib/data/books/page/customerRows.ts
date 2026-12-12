@@ -1,9 +1,11 @@
-/** A customer as the Invoices page's Customers tab lists it: who, who to send to, how many invoices, and what it owes. */
+/** A customer as the Invoices page's Customers tab lists it: who, who to send to, how many invoices, what it owes, and whether it is archived. */
 export type CustomerRow = {
 	id: string;
 	name: string;
 	contact: string;
 	email: string;
+	address: string;
+	isArchived: boolean;
 	invoiceCount: number;
 	owed: number;
 };

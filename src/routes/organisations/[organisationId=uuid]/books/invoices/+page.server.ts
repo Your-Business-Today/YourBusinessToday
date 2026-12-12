@@ -17,6 +17,9 @@ export const load: PageServerLoad = async ({ locals, parent, cookies }) => {
 
 export const actions = {
 	addCustomer: pressing(moneyInPresses.addCustomer),
+	changeCustomer: pressing(moneyInPresses.changeCustomer),
+	archiveCustomer: pressing(moneyInPresses.archiveCustomer),
+	restoreCustomer: pressing(moneyInPresses.restoreCustomer),
 	pauseSchedule: pressing(moneyInPresses.pauseSchedule),
 	resumeSchedule: pressing(moneyInPresses.resumeSchedule),
 	endSchedule: pressing(moneyInPresses.endSchedule)

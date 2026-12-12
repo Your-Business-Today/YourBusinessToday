@@ -9,6 +9,11 @@ export function typedFieldsOf(form: FormData, names: readonly string[]): Record<
 	return Object.fromEntries(typed.filter(([, value]) => value !== leftOut));
 }
 
+/** The named fields exactly as the form holds them, an emptied box sent empty, so a change clears what the person cleared. */
+export function writtenFieldsOf(form: FormData, names: readonly string[]): Record<string, string> {
+	return Object.fromEntries(names.map((name) => [name, String(form.get(name) ?? leftOut)] as const));
+}
+
 const tickedValue = 'on';
 
 /** The boxes the person ticked, each as true, and those left unticked left out, as the actions take a yes they were not given. */

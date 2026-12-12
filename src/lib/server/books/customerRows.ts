@@ -16,6 +16,8 @@ function customerRowOf({ customer, balance }: CustomerWithBalance): CustomerRow 
 		name: customer.name,
 		contact: customer.contactName,
 		email: customer.email,
+		address: customer.address,
+		isArchived: customer.isArchived,
 		invoiceCount: balance.invoiceCount,
 		owed: balance.owed
 	};
