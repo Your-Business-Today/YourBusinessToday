@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-07T05:07:43+00:00",
-  "kitVersion": "1.61.0",
+  "generatedAt": "2026-12-12T02:08:20+00:00",
+  "kitVersion": "1.62.0",
   "score": {
-    "overall": 99.9,
+    "overall": 97.5,
     "groups": [
       {
         "group": "Standard baseline checks",
@@ -28,6 +28,11 @@
         "group": "Input validation",
         "score": 100.0,
         "weight": 8
+      },
+      {
+        "group": "Connector coverage",
+        "score": 64.2,
+        "weight": 8
       }
     ],
     "elements": [
@@ -40,7 +45,7 @@
         "unit": "files",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 7115,
+        "measuredAgainst": 7709,
         "score": 100.0
       },
       {
@@ -64,7 +69,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 11113,
+        "measuredAgainst": 11881,
         "score": 100.0
       },
       {
@@ -76,7 +81,7 @@
         "unit": "branches",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 10420,
+        "measuredAgainst": 10998,
         "score": 100.0
       },
       {
@@ -87,9 +92,9 @@
         "zeroAt": 20,
         "unit": "",
         "isMeasured": true,
-        "offenders": 0.03,
+        "offenders": 0.04,
         "measuredAgainst": 1,
-        "score": 99.9
+        "score": 99.8
       },
       {
         "key": "comments",
@@ -100,7 +105,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 269.15,
+        "measuredAgainst": 288.2,
         "score": 100.0
       },
       {
@@ -112,7 +117,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 269.15,
+        "measuredAgainst": 288.2,
         "score": 100.0
       },
       {
@@ -124,7 +129,7 @@
         "unit": "components and functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 12070,
+        "measuredAgainst": 12933,
         "score": 100.0
       },
       {
@@ -136,7 +141,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 269.15,
+        "measuredAgainst": 288.2,
         "score": 100.0
       },
       {
@@ -148,7 +153,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 269.15,
+        "measuredAgainst": 288.2,
         "score": 100.0
       },
       {
@@ -160,7 +165,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 11113,
+        "measuredAgainst": 11881,
         "score": 100.0
       },
       {
@@ -172,7 +177,7 @@
         "unit": "predicted files",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 341,
+        "measuredAgainst": 409,
         "score": 100.0
       },
       {
@@ -195,7 +200,7 @@
         "unit": "branches",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 10420,
+        "measuredAgainst": 10998,
         "score": 100.0
       },
       {
@@ -207,7 +212,7 @@
         "unit": "branches",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 10420,
+        "measuredAgainst": 10998,
         "score": 100.0
       },
       {
@@ -219,7 +224,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 11113,
+        "measuredAgainst": 11881,
         "score": 100.0
       },
       {
@@ -231,7 +236,7 @@
         "unit": "widget slots",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 722,
+        "measuredAgainst": 923,
         "score": 100.0
       },
       {
@@ -243,8 +248,20 @@
         "unit": "write doors",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 565,
+        "measuredAgainst": 615,
         "score": 100.0
+      },
+      {
+        "key": "commandsWithoutConnector",
+        "label": "Commands the site offers that the connector does not",
+        "group": "Connector coverage",
+        "weight": 8,
+        "zeroAt": 0.5,
+        "unit": "site commands",
+        "isMeasured": true,
+        "offenders": 69,
+        "measuredAgainst": 386,
+        "score": 64.2
       }
     ]
   },
@@ -252,17 +269,17 @@
     "fileLength": {
       "limit": 100,
       "filesOverLimit": 0,
-      "totalFiles": 7115,
-      "totalLines": 269146,
+      "totalFiles": 7709,
+      "totalLines": 288200,
       "worstFileLines": 0,
       "worstFileTimesOverLimit": 0.0
     },
     "functionShape": {
       "limit": 30,
       "functionsOverLimit": 0,
-      "totalFunctions": 11113,
+      "totalFunctions": 11881,
       "elseBlocks": 0,
-      "ifBlocks": 10420,
+      "ifBlocks": 10998,
       "measurementIsHeuristic": true
     },
     "functionNames": {
@@ -275,14 +292,14 @@
       "measurementIsHeuristic": true
     },
     "duplication": {
-      "clones": 11,
-      "duplicatedLines": 76,
-      "totalLines": 272451,
-      "duplicatedPercentage": 0.03
+      "clones": 14,
+      "duplicatedLines": 114,
+      "totalLines": 292133,
+      "duplicatedPercentage": 0.04
     },
     "naming": {
       "bannedAbbreviationHits": 208,
-      "unprefixedBooleans": 15
+      "unprefixedBooleans": 25
     },
     "comments": {
       "explanatoryCommentLines": 0,
@@ -297,7 +314,7 @@
     "prose": {
       "longMemberChainLines": 0,
       "deeplyIndentedLines": 0,
-      "overlongLines": 1349,
+      "overlongLines": 1616,
       "measurementIsHeuristic": true
     },
     "conditions": {
@@ -307,11 +324,11 @@
     },
     "orphans": {
       "orphanFunctions": 0,
-      "functionsExamined": 11113
+      "functionsExamined": 11881
     },
     "designPatterns": {
-      "roleFamilies": 332,
-      "predictedFiles": 341,
+      "roleFamilies": 353,
+      "predictedFiles": 409,
       "predictedFilesMissing": 0,
       "entities": 0,
       "entitiesOutOfRange": 0,
@@ -319,19 +336,19 @@
       "measurementIsHeuristic": true
     },
     "inventory": {
-      "pages": 107,
-      "components": 957,
+      "pages": 136,
+      "components": 1052,
       "orphanComponents": 0,
-      "averagePageLines": 41
+      "averagePageLines": 40
     },
     "siteDefinition": {
-      "routes": 106,
-      "views": 1067,
-      "siteComponents": 945,
+      "routes": 135,
+      "views": 1191,
+      "siteComponents": 1040,
       "catalogue": 14,
-      "widgetUsages": 722,
+      "widgetUsages": 923,
       "handRolledElements": 0,
-      "widgetSlots": 722,
+      "widgetSlots": 923,
       "viewsWithHandRolled": 0,
       "boxedContentWidgets": 0,
       "designSheets": 9,
@@ -339,20 +356,25 @@
       "brandCheckedAt": "never"
     },
     "inputValidation": {
-      "schemaTables": 308,
+      "schemaTables": 332,
       "limitedColumns": 0,
-      "writeDoors": 565,
+      "writeDoors": 615,
       "unvalidatedDoors": 0,
       "looserLimits": 0
     },
+    "connectorCoverage": {
+      "connectorFiles": 1232,
+      "siteCommands": 386,
+      "commandsWithoutConnector": 69
+    },
     "fileAreas": {
-      "totalFiles": 7907,
-      "backend": 2146,
-      "frontend": 1473,
-      "shared": 1366,
-      "tests": 1347,
-      "api": 950,
-      "database": 340,
+      "totalFiles": 8523,
+      "backend": 2346,
+      "frontend": 1603,
+      "shared": 1512,
+      "tests": 1424,
+      "api": 991,
+      "database": 362,
       "tooling": 170,
       "docs": 96,
       "infrastructure": 19
@@ -364,8 +386,8 @@
       "summary": {
         "limit": 100,
         "filesOverLimit": 0,
-        "totalFiles": 7115,
-        "totalLines": 269146,
+        "totalFiles": 7709,
+        "totalLines": 288200,
         "worstFileLines": 0,
         "worstFileTimesOverLimit": 0.0
       },
@@ -376,9 +398,9 @@
       "summary": {
         "limit": 30,
         "functionsOverLimit": 0,
-        "totalFunctions": 11113,
+        "totalFunctions": 11881,
         "elseBlocks": 0,
-        "ifBlocks": 10420,
+        "ifBlocks": 10998,
         "measurementIsHeuristic": true
       },
       "offenders": []
@@ -404,7 +426,7 @@
       "name": "naming",
       "summary": {
         "bannedAbbreviationHits": 208,
-        "unprefixedBooleans": 15
+        "unprefixedBooleans": 25
       },
       "offenders": {
         "abbreviations": [
@@ -626,13 +648,28 @@
             "name": "needsDetail"
           },
           {
+            "file": "src/lib/data/agentSkills/agentSkillOnProject.ts",
+            "line": 11,
+            "name": "needsAttention"
+          },
+          {
+            "file": "src/lib/data/agentSkills/agentSkillRules.ts",
+            "line": 25,
+            "name": "needsAttention"
+          },
+          {
+            "file": "src/lib/data/agentSkills/agentSkillRules.ts",
+            "line": 26,
+            "name": "needsAttention"
+          },
+          {
             "file": "src/lib/data/books/billingSchedule.ts",
             "line": 38,
             "name": "sendsByItself"
           },
           {
             "file": "src/lib/data/books/billingScheduleDraft.ts",
-            "line": 17,
+            "line": 13,
             "name": "sendsByItself"
           },
           {
@@ -651,9 +688,44 @@
             "name": "usesTradingAllowance"
           },
           {
+            "file": "src/lib/server/agentSkills/agentSkill.ts",
+            "line": 16,
+            "name": "needsReportLink"
+          },
+          {
             "file": "src/lib/server/books/billingScheduleRecord.ts",
             "line": 16,
             "name": "sends_by_itself"
+          },
+          {
+            "file": "src/lib/server/books/cashflowWeeks/booksToWeek.ts",
+            "line": 11,
+            "name": "unpaidOnly"
+          },
+          {
+            "file": "src/lib/server/books/costMapping/readCostMappings.ts",
+            "line": 7,
+            "name": "everyCost"
+          },
+          {
+            "file": "src/lib/server/books/costMapping/readInvoiceCosts.ts",
+            "line": 6,
+            "name": "everyCost"
+          },
+          {
+            "file": "src/lib/server/books/payables/payables.ts",
+            "line": 13,
+            "name": "unpaidOnly"
+          },
+          {
+            "file": "src/lib/server/books/suppliers/supplierBills.ts",
+            "line": 8,
+            "name": "everyCost"
+          },
+          {
+            "file": "src/lib/server/companyDeadlines/keptCompanyDates.ts",
+            "line": 28,
+            "name": "keepsEarlierDates"
           },
           {
             "file": "src/lib/server/organisations/setProspectApprover.ts",
@@ -715,13 +787,41 @@
       "summary": {
         "longMemberChainLines": 0,
         "deeplyIndentedLines": 0,
-        "overlongLines": 1349,
+        "overlongLines": 1616,
         "measurementIsHeuristic": true
       },
       "offenders": {
         "memberChains": [],
         "deepIndentation": [],
         "overlongLines": [
+          {
+            "file": "src/lib/brand/files/brandFileSlots.ts",
+            "line": 33
+          },
+          {
+            "file": "src/lib/brand/files/brandFileSlots.ts",
+            "line": 57
+          },
+          {
+            "file": "src/lib/brand/files/brandFileSlots.ts",
+            "line": 67
+          },
+          {
+            "file": "src/lib/brand/files/brandPlacement.test.ts",
+            "line": 14
+          },
+          {
+            "file": "src/lib/brand/files/brandPlacement.test.ts",
+            "line": 15
+          },
+          {
+            "file": "src/lib/brand/files/brandPlacement.test.ts",
+            "line": 37
+          },
+          {
+            "file": "src/lib/brand/files/brandPlacement.ts",
+            "line": 42
+          },
           {
             "file": "src/lib/brand/film/filmMaking.test.ts",
             "line": 10
@@ -779,8 +879,16 @@
             "line": 14
           },
           {
+            "file": "src/lib/components/deadlines/companyDeadlinesWords.ts",
+            "line": 19
+          },
+          {
             "file": "src/lib/components/frame/frameView.test.ts",
             "line": 19
+          },
+          {
+            "file": "src/lib/components/frame/moduleFolders.test.ts",
+            "line": 17
           },
           {
             "file": "src/lib/components/lineMap/tests/ybtStaffJourneys.ts",
@@ -807,6 +915,10 @@
             "line": 42
           },
           {
+            "file": "src/lib/components/projects/projectPages.ts",
+            "line": 53
+          },
+          {
             "file": "src/lib/components/projects/projectTableStyles.ts",
             "line": 9
           },
@@ -831,6 +943,10 @@
             "line": 15
           },
           {
+            "file": "src/lib/data/agentSkills/agentSkillRules.test.ts",
+            "line": 18
+          },
+          {
             "file": "src/lib/data/approachRanking/readyOrder.test.ts",
             "line": 6
           },
@@ -848,79 +964,35 @@
           },
           {
             "file": "src/lib/data/approaches/approachStyle.ts",
-            "line": 47
+            "line": 26
           },
           {
             "file": "src/lib/data/approaches/approachStyle.ts",
-            "line": 49
+            "line": 51
           },
           {
             "file": "src/lib/data/approaches/approachStyle.ts",
-            "line": 53
+            "line": 59
           },
           {
             "file": "src/lib/data/approaches/approachStyle.ts",
-            "line": 55
+            "line": 61
+          },
+          {
+            "file": "src/lib/data/approaches/approachStyle.ts",
+            "line": 63
           },
           {
             "file": "src/lib/data/boardroomMinutesRules.ts",
             "line": 13
           },
           {
-            "file": "src/lib/data/books/invoiceDraftRules.test.ts",
-            "line": 46
-          },
-          {
-            "file": "src/lib/data/books/page/accountEntryRows.test.ts",
+            "file": "src/lib/data/books/agedDebts/agedDebts.test.ts",
             "line": 8
           },
           {
-            "file": "src/lib/data/books/sharing/closedMonths.ts",
-            "line": 69
-          },
-          {
-            "file": "src/lib/data/books/sharing/costShareUsage.test.ts",
-            "line": 22
-          },
-          {
-            "file": "src/lib/data/books/sharing/costShareUsageRules.ts",
-            "line": 22
-          },
-          {
-            "file": "src/lib/data/books/sharing/costShareWeights.ts",
-            "line": 14
-          },
-          {
-            "file": "src/lib/data/businessBrainFileRules.test.ts",
-            "line": 17
-          },
-          {
-            "file": "src/lib/data/businessTypes.ts",
+            "file": "src/lib/data/books/agedDebts/describeAgedDebts.ts",
             "line": 8
-          },
-          {
-            "file": "src/lib/data/businessTypes.ts",
-            "line": 23
-          },
-          {
-            "file": "src/lib/data/caseStudies.ts",
-            "line": 16
-          },
-          {
-            "file": "src/lib/data/caseStudies.ts",
-            "line": 22
-          },
-          {
-            "file": "src/lib/data/caseStudies.ts",
-            "line": 24
-          },
-          {
-            "file": "src/lib/data/caseStudies.ts",
-            "line": 48
-          },
-          {
-            "file": "src/lib/data/caseStudies.ts",
-            "line": 50
           }
         ]
       }
@@ -941,15 +1013,15 @@
       "name": "orphans",
       "summary": {
         "orphanFunctions": 0,
-        "functionsExamined": 11113
+        "functionsExamined": 11881
       },
       "offenders": []
     },
     "designPatterns": {
       "name": "designPatterns",
       "summary": {
-        "roleFamilies": 332,
-        "predictedFiles": 341,
+        "roleFamilies": 353,
+        "predictedFiles": 409,
         "predictedFilesMissing": 0,
         "entities": 0,
         "entitiesOutOfRange": 0,
@@ -958,57 +1030,63 @@
       },
       "offenders": {
         "roleFamilies": {
-          "+layout.server.ts": 9,
-          "+page.server.ts": 100,
-          "+page.svelte": 107,
-          "+server.ts": 40,
+          "+layout.server.ts": 11,
+          "+page.server.ts": 129,
+          "+page.svelte": 136,
+          "+server.ts": 42,
           "access": 15,
           "account": 10,
           "accounts": 8,
-          "action": 38,
-          "actions": 339,
-          "address": 14,
+          "action": 40,
+          "actions": 369,
+          "address": 16,
           "adverts": 4,
-          "answer": 19,
+          "answer": 20,
           "answers": 17,
           "approach": 8,
           "approaches": 5,
-          "approval": 9,
+          "approval": 12,
+          "approvers": 5,
           "archive": 4,
           "arrivals": 4,
           "asked": 6,
-          "attachment": 7,
+          "attachment": 8,
           "badge": 10,
           "badges": 7,
           "balance": 4,
-          "bar": 10,
+          "bands": 5,
+          "bar": 11,
           "blueprint": 5,
           "board": 11,
           "body": 8,
+          "books": 4,
           "bounds": 4,
           "box": 5,
           "branch": 5,
-          "brief": 9,
+          "brief": 11,
           "business": 5,
-          "button": 16,
+          "button": 17,
           "by": 4,
           "campaign": 4,
-          "card": 29,
+          "card": 30,
           "catalogue": 5,
-          "cell": 8,
+          "cell": 11,
           "cells": 11,
           "centres": 4,
           "change": 7,
           "changes": 9,
+          "chase": 4,
+          "chaser": 4,
           "chatbot": 5,
           "check": 13,
           "checks": 7,
           "chip": 5,
           "chips": 5,
           "choice": 11,
-          "choices": 9,
+          "choices": 14,
           "classes": 6,
           "client": 22,
+          "close": 4,
           "column": 4,
           "columns": 8,
           "command": 4,
@@ -1021,17 +1099,21 @@
           "contribution": 4,
           "control": 5,
           "controls": 9,
-          "copy": 9,
-          "costs": 4,
+          "copy": 10,
+          "cost": 4,
+          "costs": 6,
           "count": 8,
           "counts": 16,
           "coverage": 4,
           "crumbs": 4,
-          "csv": 4,
+          "csv": 5,
           "date": 7,
-          "days": 6,
+          "dates": 8,
+          "days": 7,
+          "deadlines": 12,
+          "debts": 4,
           "decision": 10,
-          "decisions": 9,
+          "decisions": 11,
           "deletion": 8,
           "deletions": 4,
           "deploy": 4,
@@ -1042,76 +1124,80 @@
           "documents": 7,
           "domain": 8,
           "door": 7,
-          "draft": 6,
+          "draft": 10,
+          "due": 4,
           "email": 38,
           "entries": 13,
-          "entry": 15,
+          "entry": 16,
           "event": 12,
-          "facts": 35,
-          "field": 31,
-          "fields": 77,
+          "fact": 6,
+          "facts": 38,
+          "field": 34,
+          "fields": 93,
           "figures": 5,
-          "file": 15,
-          "files": 16,
+          "file": 17,
+          "files": 18,
           "filings": 4,
-          "filter": 10,
-          "filters": 4,
+          "filter": 12,
+          "filters": 5,
           "finding": 5,
           "findings": 6,
-          "firm": 4,
-          "fixture": 73,
-          "fixtures": 28,
-          "for": 12,
-          "form": 107,
+          "firm": 5,
+          "fixture": 74,
+          "fixtures": 29,
+          "for": 13,
+          "form": 130,
           "frame": 5,
           "gaps": 17,
-          "gate": 5,
+          "gate": 6,
           "geometry": 5,
-          "given": 4,
+          "given": 5,
           "goal": 9,
           "goals": 5,
           "grant": 5,
           "group": 4,
-          "groups": 9,
-          "guidance": 27,
+          "groups": 10,
+          "guidance": 29,
           "header": 20,
-          "history": 8,
+          "history": 9,
           "holder": 4,
           "icon": 7,
           "icons": 6,
-          "id": 5,
-          "ids": 13,
+          "id": 6,
+          "ids": 14,
           "in": 5,
-          "input": 10,
-          "invoice": 13,
+          "input": 14,
+          "invoice": 14,
           "invoices": 7,
           "issue": 4,
           "item": 24,
           "items": 9,
           "journal": 4,
           "key": 7,
+          "keys": 5,
           "kind": 9,
           "kinds": 9,
           "kit": 5,
           "label": 6,
-          "labels": 8,
+          "labels": 9,
           "layout": 9,
           "lead": 9,
           "legend": 4,
           "limit": 4,
           "limits": 16,
-          "line": 27,
-          "lines": 20,
+          "line": 30,
+          "lines": 22,
           "link": 30,
           "links": 26,
-          "list": 61,
+          "list": 65,
           "loop": 4,
           "making": 7,
           "manifest": 5,
-          "map": 43,
+          "map": 44,
           "maps": 4,
           "mark": 6,
-          "match": 6,
+          "marks": 5,
+          "match": 7,
           "meeting": 10,
           "member": 6,
           "members": 4,
@@ -1121,9 +1207,9 @@
           "minutes": 7,
           "mocks": 27,
           "mockup": 4,
-          "modal": 17,
+          "modal": 23,
           "model": 8,
-          "months": 4,
+          "months": 5,
           "moves": 5,
           "name": 19,
           "names": 16,
@@ -1134,29 +1220,30 @@
           "notes": 5,
           "notice": 8,
           "notices": 4,
-          "of": 20,
+          "of": 22,
           "on": 6,
           "open": 4,
           "options": 5,
-          "order": 16,
-          "organisation": 26,
-          "organisations": 8,
+          "order": 17,
+          "organisation": 27,
+          "organisations": 9,
           "origin": 4,
           "outcome": 7,
           "owner": 10,
           "pack": 9,
-          "page": 41,
+          "page": 54,
           "pages": 11,
-          "panel": 65,
+          "panel": 76,
+          "panels": 4,
           "paper": 12,
           "parts": 10,
           "password": 5,
           "patch": 9,
           "path": 8,
-          "paths": 9,
+          "paths": 15,
           "payment": 4,
-          "people": 15,
-          "period": 4,
+          "people": 16,
+          "period": 7,
           "person": 17,
           "picker": 5,
           "pictures": 5,
@@ -1165,16 +1252,17 @@
           "pill": 4,
           "pipeline": 4,
           "place": 5,
-          "placement": 7,
+          "placement": 8,
           "places": 4,
           "plan": 9,
           "points": 4,
           "premises": 4,
+          "presses": 15,
           "priority": 4,
           "profile": 8,
-          "project": 23,
-          "projects": 18,
-          "prompt": 7,
+          "project": 25,
+          "projects": 20,
+          "prompt": 9,
           "prose": 4,
           "prospects": 4,
           "question": 6,
@@ -1184,12 +1272,13 @@
           "reader": 4,
           "reading": 30,
           "readings": 7,
-          "record": 101,
-          "records": 6,
+          "record": 105,
+          "records": 16,
           "refusal": 18,
-          "refusals": 10,
-          "register": 14,
-          "report": 5,
+          "refusals": 13,
+          "register": 15,
+          "registrations": 4,
+          "report": 6,
           "request": 29,
           "requests": 8,
           "research": 4,
@@ -1199,21 +1288,21 @@
           "room": 11,
           "rooms": 5,
           "route": 4,
-          "row": 54,
-          "rows": 47,
+          "row": 60,
+          "rows": 49,
           "rule": 10,
-          "rules": 133,
-          "run": 13,
-          "runs": 34,
+          "rules": 143,
+          "run": 19,
+          "runs": 37,
           "schedule": 4,
           "schedules": 4,
           "schema": 4,
-          "schemas": 19,
+          "schemas": 20,
           "scope": 8,
           "screen": 5,
           "search": 7,
-          "section": 55,
-          "sections": 27,
+          "section": 56,
+          "sections": 33,
           "sector": 4,
           "select": 6,
           "sender": 4,
@@ -1221,17 +1310,19 @@
           "sentence": 10,
           "sentences": 5,
           "settings": 4,
-          "shape": 5,
+          "shape": 6,
           "shapes": 4,
           "sheet": 5,
-          "source": 36,
-          "sources": 11,
+          "skill": 5,
+          "skills": 4,
+          "source": 40,
+          "sources": 13,
           "stage": 5,
-          "standing": 30,
-          "standings": 5,
+          "standing": 37,
+          "standings": 8,
           "state": 7,
-          "statement": 6,
-          "statements": 4,
+          "statement": 12,
+          "statements": 6,
           "station": 6,
           "stations": 9,
           "status": 11,
@@ -1245,23 +1336,24 @@
           "styles": 12,
           "subject": 5,
           "summary": 22,
-          "svelte": 29,
+          "svelte": 30,
           "tab": 5,
-          "table": 73,
+          "table": 96,
           "tables": 4,
           "tabs": 19,
           "targets": 5,
           "task": 30,
           "tasks": 17,
           "terms": 6,
-          "test": 1303,
+          "test": 1380,
           "text": 16,
           "tiles": 5,
           "time": 7,
           "title": 9,
+          "todo": 4,
           "todos": 4,
           "token": 4,
-          "tones": 4,
+          "tones": 5,
           "tool": 4,
           "tools": 9,
           "track": 5,
@@ -1270,21 +1362,22 @@
           "turn": 4,
           "turns": 4,
           "types": 12,
-          "up": 12,
+          "up": 13,
           "upload": 23,
           "uploads": 4,
-          "version": 9,
+          "version": 10,
           "versions": 8,
           "video": 4,
-          "view": 11,
+          "view": 12,
           "views": 10,
           "visitor": 4,
           "website": 5,
+          "weeks": 5,
           "whiteboard": 4,
-          "window": 5,
+          "window": 6,
           "within": 4,
-          "wording": 5,
-          "words": 48,
+          "wording": 6,
+          "words": 50,
           "work": 11,
           "world": 6,
           "writer": 24,
@@ -1319,42 +1412,42 @@
           },
           {
             "pattern": "every guidance has a actions",
-            "predicted": 27,
+            "predicted": 29,
             "missing": []
           },
           {
             "pattern": "every guidance has a rules",
-            "predicted": 27,
+            "predicted": 29,
             "missing": []
           },
           {
             "pattern": "every schemas has a actions",
-            "predicted": 19,
+            "predicted": 20,
             "missing": []
           },
           {
             "pattern": "every schemas has a runs",
-            "predicted": 19,
+            "predicted": 20,
             "missing": []
           },
           {
             "pattern": "every +layout.server.ts has a +page.server.ts",
-            "predicted": 9,
+            "predicted": 11,
             "missing": []
           },
           {
             "pattern": "every +layout.server.ts has a +page.svelte",
-            "predicted": 9,
+            "predicted": 11,
             "missing": []
           },
           {
             "pattern": "every +page.server.ts has a +page.svelte",
-            "predicted": 100,
+            "predicted": 129,
             "missing": []
           },
           {
             "pattern": "every +page.svelte has a +page.server.ts",
-            "predicted": 107,
+            "predicted": 136,
             "missing": []
           }
         ],
@@ -1365,13 +1458,18 @@
     "inventory": {
       "name": "inventory",
       "summary": {
-        "pages": 107,
-        "components": 957,
+        "pages": 136,
+        "components": 1052,
         "orphanComponents": 0,
-        "averagePageLines": 41
+        "averagePageLines": 40
       },
       "offenders": {
         "pages": [
+          {
+            "page": "src/routes/clients/pipeline/+page.svelte",
+            "lines": 100,
+            "widgets": []
+          },
           {
             "page": "src/routes/people/[personId]/+page.svelte",
             "lines": 100,
@@ -1392,11 +1490,6 @@
             "widgets": []
           },
           {
-            "page": "src/routes/clients/pipeline/+page.svelte",
-            "lines": 88,
-            "widgets": []
-          },
-          {
             "page": "src/routes/projects/+page.svelte",
             "lines": 87,
             "widgets": [
@@ -1413,7 +1506,7 @@
           },
           {
             "page": "src/routes/projects/[projectId]/+page.svelte",
-            "lines": 85,
+            "lines": 86,
             "widgets": [
               "modal"
             ]
@@ -1440,6 +1533,21 @@
             ]
           },
           {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/invoices/+page.svelte",
+            "lines": 71,
+            "widgets": [
+              "modal"
+            ]
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/cashflow/+page.svelte",
+            "lines": 66,
+            "widgets": [
+              "modal",
+              "list"
+            ]
+          },
+          {
             "page": "src/routes/organisations/[organisationId=uuid]/business-brain/chatbots/[chatbotId=uuid]/questions/+page.svelte",
             "lines": 66,
             "widgets": [
@@ -1461,6 +1569,11 @@
             ]
           },
           {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/+page.svelte",
+            "lines": 60,
+            "widgets": []
+          },
+          {
             "page": "src/routes/account/+page.svelte",
             "lines": 59,
             "widgets": [
@@ -1468,11 +1581,6 @@
               "form",
               "submit"
             ]
-          },
-          {
-            "page": "src/routes/organisations/[organisationId=uuid]/books/invoices/+page.svelte",
-            "lines": 58,
-            "widgets": []
           },
           {
             "page": "src/routes/clients/picked/[companyNumber]/+page.svelte",
@@ -1485,6 +1593,11 @@
             "widgets": [
               "modal"
             ]
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/aged-debts/[customerId=uuid]/+page.svelte",
+            "lines": 55,
+            "widgets": []
           },
           {
             "page": "src/routes/admin/documents/+page.svelte",
@@ -1521,7 +1634,7 @@
             "widgets": []
           },
           {
-            "page": "src/routes/organisations/[organisationId=uuid]/books/+page.svelte",
+            "page": "src/routes/organisations/[organisationId=uuid]/brand/+page.svelte",
             "lines": 52,
             "widgets": []
           },
@@ -1534,6 +1647,13 @@
             "page": "src/routes/account/sign-in/+page.svelte",
             "lines": 51,
             "widgets": []
+          },
+          {
+            "page": "src/routes/admin/+page.svelte",
+            "lines": 51,
+            "widgets": [
+              "list"
+            ]
           },
           {
             "page": "src/routes/projects/[projectId]/deploys/+page.svelte",
@@ -1555,12 +1675,22 @@
             "widgets": []
           },
           {
-            "page": "src/routes/organisations/[organisationId=uuid]/brand/+page.svelte",
+            "page": "src/routes/organisations/[organisationId=uuid]/books/bank/+page.svelte",
             "lines": 50,
             "widgets": []
           },
           {
-            "page": "src/routes/organisations/[organisationId=uuid]/books/bank/+page.svelte",
+            "page": "src/routes/organisations/[organisationId=uuid]/books/costs/+page.svelte",
+            "lines": 50,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]/statements/[statementId=uuid]/+page.svelte",
+            "lines": 48,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/chases/+page.svelte",
             "lines": 47,
             "widgets": []
           },
@@ -1591,14 +1721,12 @@
             ]
           },
           {
-            "page": "src/routes/admin/+page.svelte",
+            "page": "src/routes/first-terms/[token]/+page.svelte",
             "lines": 45,
-            "widgets": [
-              "list"
-            ]
+            "widgets": []
           },
           {
-            "page": "src/routes/first-terms/[token]/+page.svelte",
+            "page": "src/routes/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]/+page.svelte",
             "lines": 45,
             "widgets": []
           },
@@ -1657,11 +1785,14 @@
             ]
           },
           {
-            "page": "src/routes/organisations/[organisationId=uuid]/books/cashflow/+page.svelte",
+            "page": "src/routes/organisations/[organisationId=uuid]/books/costs/[expenseId=uuid]/+page.svelte",
             "lines": 41,
-            "widgets": [
-              "list"
-            ]
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/margins/+page.svelte",
+            "lines": 41,
+            "widgets": []
           },
           {
             "page": "src/routes/admin/documents/[slug]/+page.svelte",
@@ -1676,7 +1807,12 @@
             ]
           },
           {
-            "page": "src/routes/organisations/[organisationId=uuid]/books/costs/+page.svelte",
+            "page": "src/routes/organisations/[organisationId=uuid]/books/pay-runs/+page.svelte",
+            "lines": 40,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/reports/[report]/+page.svelte",
             "lines": 40,
             "widgets": []
           },
@@ -1695,7 +1831,17 @@
             ]
           },
           {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/reports/+page.svelte",
+            "lines": 39,
+            "widgets": []
+          },
+          {
             "page": "src/routes/[register=salesRegister]/[clientId]/workflow-map/+page.svelte",
+            "lines": 38,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/finalised/+page.svelte",
             "lines": 38,
             "widgets": []
           },
@@ -1717,6 +1863,13 @@
             ]
           },
           {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/suppliers/+page.svelte",
+            "lines": 37,
+            "widgets": [
+              "modal"
+            ]
+          },
+          {
             "page": "src/routes/projects/[projectId]/site-map/+page.svelte",
             "lines": 37,
             "widgets": []
@@ -1729,6 +1882,31 @@
           {
             "page": "src/routes/upload/[token]/+page.svelte",
             "lines": 35,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/admin/trust-facts/+page.svelte",
+            "lines": 34,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/aged-debts/+page.svelte",
+            "lines": 34,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/approvals/+page.svelte",
+            "lines": 34,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/pay-runs/[payRunId=uuid]/+page.svelte",
+            "lines": 34,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/payables/+page.svelte",
+            "lines": 34,
             "widgets": []
           },
           {
@@ -1755,6 +1933,11 @@
           },
           {
             "page": "src/routes/organisations/[organisationId=uuid]/boardroom/+page.svelte",
+            "lines": 33,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/cashflow/snapshots/+page.svelte",
             "lines": 33,
             "widgets": []
           },
@@ -1786,6 +1969,21 @@
             "widgets": []
           },
           {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/cashflow/snapshots/[snapshotId=uuid]/+page.svelte",
+            "lines": 31,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/cashflow/weeks/[weekOf]/+page.svelte",
+            "lines": 31,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/deadlines/+page.svelte",
+            "lines": 31,
+            "widgets": []
+          },
+          {
             "page": "src/routes/projects/[projectId]/deleted/+page.svelte",
             "lines": 31,
             "widgets": [
@@ -1804,6 +2002,18 @@
           },
           {
             "page": "src/routes/demo/[token]/+page.svelte",
+            "lines": 30,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/finalised/[periodId=uuid]/+page.svelte",
+            "lines": 30,
+            "widgets": [
+              "list"
+            ]
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/invoices/[invoiceId]/+page.svelte",
             "lines": 30,
             "widgets": []
           },
@@ -1842,6 +2052,11 @@
             ]
           },
           {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/costs/mapping/+page.svelte",
+            "lines": 29,
+            "widgets": []
+          },
+          {
             "page": "src/routes/portal/connect/+page.svelte",
             "lines": 29,
             "widgets": []
@@ -1859,6 +2074,11 @@
             ]
           },
           {
+            "page": "src/routes/projects/[projectId]/brand/+page.svelte",
+            "lines": 28,
+            "widgets": []
+          },
+          {
             "page": "src/routes/waiting-on-you/+page.svelte",
             "lines": 28,
             "widgets": [
@@ -1872,6 +2092,28 @@
           },
           {
             "page": "src/routes/[register=salesRegister]/[clientId]/brand-kit/+page.svelte",
+            "lines": 27,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/clients/skills/+page.svelte",
+            "lines": 27,
+            "widgets": [
+              "list"
+            ]
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/costs/new/+page.svelte",
+            "lines": 27,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/invoices/new/+page.svelte",
+            "lines": 27,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/books/invoices/new-schedule/+page.svelte",
             "lines": 27,
             "widgets": []
           },
@@ -1915,6 +2157,11 @@
             "widgets": []
           },
           {
+            "page": "src/routes/projects/[projectId]/agent-skills/+page.svelte",
+            "lines": 23,
+            "widgets": []
+          },
+          {
             "page": "src/routes/organisations/[organisationId=uuid]/business-brain/+page.svelte",
             "lines": 22,
             "widgets": []
@@ -1945,8 +2192,8 @@
             "widgets": []
           },
           {
-            "page": "src/routes/organisations/[organisationId=uuid]/books/invoices/[invoiceId]/+page.svelte",
-            "lines": 17,
+            "page": "src/routes/security/+page.svelte",
+            "lines": 18,
             "widgets": []
           },
           {
@@ -1998,31 +2245,35 @@
         "componentReuse": [
           {
             "component": "src/lib/components/workspace/DashboardPanel.svelte",
-            "reusedBy": 123
+            "reusedBy": 161
           },
           {
             "component": "src/lib/components/site/Button.svelte",
-            "reusedBy": 112
+            "reusedBy": 154
           },
           {
             "component": "src/lib/components/site/FormErrorNote.svelte",
-            "reusedBy": 95
+            "reusedBy": 122
           },
           {
             "component": "src/lib/components/site/FormField.svelte",
-            "reusedBy": 83
-          },
-          {
-            "component": "src/lib/components/site/SubmitButton.svelte",
-            "reusedBy": 77
+            "reusedBy": 110
           },
           {
             "component": "src/lib/components/workspace/RecordsCell.svelte",
-            "reusedBy": 77
+            "reusedBy": 101
           },
           {
             "component": "src/lib/components/workspace/RecordsTable.svelte",
-            "reusedBy": 75
+            "reusedBy": 99
+          },
+          {
+            "component": "src/lib/components/site/SubmitButton.svelte",
+            "reusedBy": 81
+          },
+          {
+            "component": "src/lib/components/workspace/WorkspaceHeader.svelte",
+            "reusedBy": 72
           },
           {
             "component": "src/lib/components/site/LineIcon.svelte",
@@ -2030,31 +2281,27 @@
           },
           {
             "component": "src/lib/components/site/Badge.svelte",
-            "reusedBy": 51
-          },
-          {
-            "component": "src/lib/components/workspace/WorkspaceHeader.svelte",
-            "reusedBy": 48
+            "reusedBy": 56
           },
           {
             "component": "src/lib/components/site/Modal.svelte",
-            "reusedBy": 46
+            "reusedBy": 52
           },
           {
             "component": "src/lib/components/site/EmptyState.svelte",
-            "reusedBy": 36
+            "reusedBy": 37
+          },
+          {
+            "component": "src/lib/components/site/PageTitle.svelte",
+            "reusedBy": 33
           },
           {
             "component": "src/lib/components/site/SmallCapsField.svelte",
             "reusedBy": 33
           },
           {
-            "component": "src/lib/components/site/PageTitle.svelte",
-            "reusedBy": 31
-          },
-          {
             "component": "src/lib/components/site/FormOutcomeNote.svelte",
-            "reusedBy": 26
+            "reusedBy": 29
           },
           {
             "component": "src/lib/components/workspace/TabStrip.svelte",
@@ -2062,15 +2309,19 @@
           },
           {
             "component": "src/lib/components/site/DangerConfirmModal.svelte",
-            "reusedBy": 19
+            "reusedBy": 20
+          },
+          {
+            "component": "src/lib/components/workspace/FlashMessage.svelte",
+            "reusedBy": 20
           },
           {
             "component": "src/lib/components/site/CopyTextButton.svelte",
-            "reusedBy": 15
+            "reusedBy": 16
           },
           {
             "component": "src/lib/components/projects/ProjectPageHeader.svelte",
-            "reusedBy": 12
+            "reusedBy": 14
           },
           {
             "component": "src/lib/components/site/ProseText.svelte",
@@ -2137,6 +2388,10 @@
             "reusedBy": 6
           },
           {
+            "component": "src/lib/components/books/BooksPressButton.svelte",
+            "reusedBy": 5
+          },
+          {
             "component": "src/lib/components/clients/leadTabs/LeadWorkspaceHeader.svelte",
             "reusedBy": 5
           },
@@ -2165,7 +2420,15 @@
             "reusedBy": 4
           },
           {
+            "component": "src/lib/components/books/BooksPeriodForm.svelte",
+            "reusedBy": 4
+          },
+          {
             "component": "src/lib/components/books/StatementFigureCell.svelte",
+            "reusedBy": 4
+          },
+          {
+            "component": "src/lib/components/brand/BrandKitPanels.svelte",
             "reusedBy": 4
           },
           {
@@ -2185,7 +2448,15 @@
             "reusedBy": 4
           },
           {
+            "component": "src/lib/components/organisations/billing/BillingScheduleLineRow.svelte",
+            "reusedBy": 4
+          },
+          {
             "component": "src/lib/components/people/profile/CaptureSourceLink.svelte",
+            "reusedBy": 4
+          },
+          {
+            "component": "src/lib/components/projects/CountedFilterChip.svelte",
             "reusedBy": 4
           },
           {
@@ -2201,6 +2472,10 @@
             "reusedBy": 4
           },
           {
+            "component": "src/lib/components/site/LegalArticle.svelte",
+            "reusedBy": 4
+          },
+          {
             "component": "src/lib/components/site/Notice.svelte",
             "reusedBy": 4
           },
@@ -2210,10 +2485,6 @@
           },
           {
             "component": "src/lib/components/taxCalculator/BreakdownTable.svelte",
-            "reusedBy": 4
-          },
-          {
-            "component": "src/lib/components/workspace/FlashMessage.svelte",
             "reusedBy": 4
           },
           {
@@ -2229,11 +2500,15 @@
             "reusedBy": 3
           },
           {
+            "component": "src/lib/components/books/ApprovalDecisionForms.svelte",
+            "reusedBy": 3
+          },
+          {
             "component": "src/lib/components/books/InvoiceDocumentFacts.svelte",
             "reusedBy": 3
           },
           {
-            "component": "src/lib/components/brand/BrandKitPanels.svelte",
+            "component": "src/lib/components/books/StatementTable.svelte",
             "reusedBy": 3
           },
           {
@@ -2253,15 +2528,15 @@
             "reusedBy": 3
           },
           {
+            "component": "src/lib/components/organisations/billing/BillingScheduleLineRows.svelte",
+            "reusedBy": 3
+          },
+          {
             "component": "src/lib/components/organisations/workflowMap/WorkflowMapView.svelte",
             "reusedBy": 3
           },
           {
             "component": "src/lib/components/pipeline/SendingOptionRow.svelte",
-            "reusedBy": 3
-          },
-          {
-            "component": "src/lib/components/projects/CountedFilterChip.svelte",
             "reusedBy": 3
           },
           {
@@ -2306,10 +2581,6 @@
           },
           {
             "component": "src/lib/components/site/InlineField.svelte",
-            "reusedBy": 3
-          },
-          {
-            "component": "src/lib/components/site/LegalArticle.svelte",
             "reusedBy": 3
           },
           {
@@ -2373,11 +2644,55 @@
             "reusedBy": 2
           },
           {
+            "component": "src/lib/components/books/BillFields.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/books/BillingCustomerField.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/books/CashflowItemModal.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/books/CashflowWeeksTable.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/books/ChaseInvoiceTicks.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/books/ChaserList.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/books/ChasesTable.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/books/CostCodingFields.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/books/ForecastAgainstActualTable.svelte",
+            "reusedBy": 2
+          },
+          {
             "component": "src/lib/components/books/InvoiceDocumentPage.svelte",
             "reusedBy": 2
           },
           {
+            "component": "src/lib/components/books/SupplierGroupField.svelte",
+            "reusedBy": 2
+          },
+          {
             "component": "src/lib/components/brand/BrandDecisionNote.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/brand/files/BrandFilesPanels.svelte",
             "reusedBy": 2
           },
           {
@@ -2426,6 +2741,10 @@
           },
           {
             "component": "src/lib/components/conversations/ConversationThread.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/deadlines/CompanyDeadlinesTable.svelte",
             "reusedBy": 2
           },
           {
@@ -2481,7 +2800,7 @@
             "reusedBy": 2
           },
           {
-            "component": "src/lib/components/organisations/billing/BillingScheduleLineRow.svelte",
+            "component": "src/lib/components/organisations/billing/BillingScheduleSettingsFields.svelte",
             "reusedBy": 2
           },
           {
@@ -2617,11 +2936,19 @@
             "reusedBy": 2
           },
           {
+            "component": "src/lib/components/projects/documents/DocumentRow.svelte",
+            "reusedBy": 2
+          },
+          {
             "component": "src/lib/components/projects/documents/DocumentShelf.svelte",
             "reusedBy": 2
           },
           {
             "component": "src/lib/components/projects/documents/DocumentStandingFields.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/projects/documents/ReachableDocumentRow.svelte",
             "reusedBy": 2
           },
           {
@@ -2777,6 +3104,14 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/admin/TrustFactForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/admin/TrustFactList.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/admin/contractPacks/ContractPackForm.svelte",
             "reusedBy": 1
           },
@@ -2814,6 +3149,26 @@
           },
           {
             "component": "src/lib/components/admin/documents/OptionalClauseList.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/agentSkills/AgentSkillCadenceForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/agentSkills/AgentSkillRow.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/agentSkills/AgentSkillRunRow.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/agentSkills/AgentSkillRunsPanel.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/agentSkills/AgentSkillsPanel.svelte",
             "reusedBy": 1
           },
           {
@@ -3061,7 +3416,47 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/books/AddCustomerModal.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/AddSupplierModal.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/AgeBandTotals.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/AgedDebtsTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/AwaitingApprovalList.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/AwaitingApprovalPanel.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/books/BankFeedPanel.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/BankLineCostFields.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/BankLineInvoiceField.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/BankLineMatchCell.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/BankLineMatchModal.svelte",
             "reusedBy": 1
           },
           {
@@ -3069,7 +3464,27 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/books/BillDetailsCell.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/BillDetailsModal.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/BillingSchedulePresses.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/books/BillingSchedulesTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/BillsAwaitingApprovalPanel.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/BillsMissingFromStatementTable.svelte",
             "reusedBy": 1
           },
           {
@@ -3081,15 +3496,55 @@
             "reusedBy": 1
           },
           {
-            "component": "src/lib/components/books/BooksPeriodForm.svelte",
-            "reusedBy": 1
-          },
-          {
             "component": "src/lib/components/books/CashflowForecastTable.svelte",
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/books/CashflowItemChangeCell.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/CashflowItemFields.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/CashflowItemPlacingForm.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/books/CashflowItemsTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/CashflowSnapshotsTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/ChaseHoldForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/ChaseStandingsTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/ChaserCard.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/ChasesDueTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/CostAllocationsTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/CostCentreFilter.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/CostPaidForm.svelte",
             "reusedBy": 1
           },
           {
@@ -3098,6 +3553,30 @@
           },
           {
             "component": "src/lib/components/books/CostsTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/CostsToMapTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/DraftInvoiceForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/FileStatementForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/FinalisePeriodForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/InvoiceApprovalSection.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/InvoiceCostsPanel.svelte",
             "reusedBy": 1
           },
           {
@@ -3117,7 +3596,19 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/books/InvoicePaymentForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/InvoicePressesPanel.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/books/InvoiceRedateForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/InvoiceSendForm.svelte",
             "reusedBy": 1
           },
           {
@@ -3141,11 +3632,111 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/books/MapCostForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/MapCostRow.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/MarginTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/NewBillingScheduleForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/PayRunApprovalPanel.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/PayRunDayForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/PayRunDraftForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/PayRunLinesTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/PayRunsTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/PayablesTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/PayeeTickRow.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/RecordApproverForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/RecordApproversTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/RecordChaseForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/RecordCostForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/ReportListTable.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/books/StarlingTokenForm.svelte",
             "reusedBy": 1
           },
           {
-            "component": "src/lib/components/books/StatementTable.svelte",
+            "component": "src/lib/components/books/StatementBalancesPanel.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/StatementLineFields.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/StatementLineMatchForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/StatementLinesTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/StatementsTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/SupplierBillsTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/SupplierSettingsForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/SuppliersTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/WeekEntriesTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/books/WriteChaserForm.svelte",
             "reusedBy": 1
           },
           {
@@ -3306,6 +3897,18 @@
           },
           {
             "component": "src/lib/components/brand/ProductBrandTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/brand/files/BrandFileAddForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/brand/files/BrandFileTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/brand/files/BrandSlotChoices.svelte",
             "reusedBy": 1
           },
           {
@@ -3853,6 +4456,22 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/deadlines/CompanyDeadlinesPanel.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/deadlines/DueSoonPanel.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/deadlines/MarkDeadlineDoneForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/deadlines/TaxRegistrationsForm.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/demo/DemoActivityRow.svelte",
             "reusedBy": 1
           },
@@ -4249,10 +4868,6 @@
             "reusedBy": 1
           },
           {
-            "component": "src/lib/components/organisations/billing/BillingScheduleLineRows.svelte",
-            "reusedBy": 1
-          },
-          {
             "component": "src/lib/components/organisations/billing/BillingScheduleLinesTable.svelte",
             "reusedBy": 1
           },
@@ -4262,10 +4877,6 @@
           },
           {
             "component": "src/lib/components/organisations/billing/BillingScheduleSection.svelte",
-            "reusedBy": 1
-          },
-          {
-            "component": "src/lib/components/organisations/billing/BillingScheduleSettingsFields.svelte",
             "reusedBy": 1
           },
           {
@@ -4565,6 +5176,10 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/pipeline/ChangeAddressModal.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/pipeline/DiscussionEntry.svelte",
             "reusedBy": 1
           },
@@ -4586,6 +5201,10 @@
           },
           {
             "component": "src/lib/components/pipeline/PickedFromNote.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/pipeline/PipelineFilters.svelte",
             "reusedBy": 1
           },
           {
@@ -4642,6 +5261,10 @@
           },
           {
             "component": "src/lib/components/pipeline/SummariseReadyPrompt.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/pipeline/TickedLineUpBar.svelte",
             "reusedBy": 1
           },
           {
@@ -5249,10 +5872,6 @@
             "reusedBy": 1
           },
           {
-            "component": "src/lib/components/projects/documents/DocumentRow.svelte",
-            "reusedBy": 1
-          },
-          {
             "component": "src/lib/components/projects/documents/DocumentSectionList.svelte",
             "reusedBy": 1
           },
@@ -5262,10 +5881,6 @@
           },
           {
             "component": "src/lib/components/projects/documents/DocumentVersionList.svelte",
-            "reusedBy": 1
-          },
-          {
-            "component": "src/lib/components/projects/documents/ReachableDocumentRow.svelte",
             "reusedBy": 1
           },
           {
@@ -5450,6 +6065,18 @@
           },
           {
             "component": "src/lib/components/salesSearch/FoundRecordsTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/salesSkills/SalesSkillHistory.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/salesSkills/SalesSkillPanel.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/salesSkills/SalesSkillVersionRow.svelte",
             "reusedBy": 1
           },
           {
@@ -5831,13 +6458,13 @@
     "siteDefinition": {
       "name": "siteDefinition",
       "summary": {
-        "routes": 106,
-        "views": 1067,
-        "siteComponents": 945,
+        "routes": 135,
+        "views": 1191,
+        "siteComponents": 1040,
         "catalogue": 14,
-        "widgetUsages": 722,
+        "widgetUsages": 923,
         "handRolledElements": 0,
-        "widgetSlots": 722,
+        "widgetSlots": 923,
         "viewsWithHandRolled": 0,
         "boxedContentWidgets": 0,
         "designSheets": 9,
@@ -6106,6 +6733,12 @@
           "expanded": "PageTitle, DashboardPanel{ StripeEventsToCheckTable=( RecordsTable{ (3) RecordsCell, RecordsCell{ Badge }, RecordsCell, RecordsCell{ Button } } ) }"
         },
         {
+          "route": "/admin/trust-facts",
+          "file": "src/routes/admin/trust-facts/+page.svelte",
+          "definition": "PageTitle, FormOutcomeNote, DashboardPanel{ TrustFactList }, DashboardPanel{ TrustFactForm }",
+          "expanded": "PageTitle, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), DashboardPanel{ TrustFactList=( ( ?facts.length === 0: EmptyState | ?fact.hasLapsed: Badge ) ) }, DashboardPanel{ TrustFactForm=( (5) FormField, SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) }"
+        },
+        {
           "route": "/approach/meet/[token]",
           "file": "src/routes/approach/meet/[token]/+page.svelte",
           "definition": "PageTitle, ( FormOutcomeNote, (n) PreOnboardingQuestionFields, MeetingTimeChoice, Button )",
@@ -6151,13 +6784,13 @@
           "route": "/clients/picked/[companyNumber]",
           "file": "src/routes/clients/picked/[companyNumber]/+page.svelte",
           "definition": "LineIcon, PageTitle, FormOutcomeNote, ?card !== null: DashboardPanel{ FirmCardView }, FirmActions, DashboardPanel{ PickedFirmDirectorsTable }",
-          "expanded": "LineIcon, PageTitle, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), ?card !== null: DashboardPanel{ FirmCardView=( ResearchTools=( [ GoogleSearchMenu ?isResearching: CopyTextButton CopyTextButton ] ), TabStrip, ( ?selectedKey === cardTabKeys.ema\u2026: CardEmail=( ?approach === null: AddAnythingBox=( (2) FormField, Button, FormErrorNote ) ) | ?selectedKey === cardTabKeys.dis\u2026: CardDiscussion=( (n) DiscussionEntry, ?canPost: ( FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) ) | ?selectedKey === cardTabKeys.fin\u2026: CardFinancials=( SummaryPoints ) | ?selectedKey === cardTabKeys.sum\u2026: CardSummary=( ( ?hasSummary: SummaryPoints | ?isResearched: CopyTextButton ) ) | ?selectedKey === cardTabKeys.ref\u2026: CardFindings=( CardFinding=( Button, FindingModal ), EmptyState, WarmestRouteSection=( ( (n) LineIcon, LineIcon ) ) ) | ?selectedKey === cardTabKeys.cha\u2026: ChangesTable=( RecordsTable{ (3) RecordsCell } ) | CardPeopleAndNotes=( [ ( CardPeople, CardLinks=( Button, [ FormField Button ] ) ) CardContext=( ?hasBox: AddAnythingBox ) ], ?hasHistory: [ CardHistory ?awaitingReply !== null: ReplyForm=( (3) FormField, Button ) ] ) ) ) }, FirmActions=( [ ?isReady: Button ?canSkip: SkipFirmButton=( Button, Modal{ FormField, FormErrorNote=( ?message !== null: StatusIcon ), [ (2) Button ] } ) ] ), DashboardPanel{ PickedFirmDirectorsTable=( RecordsTable{ (2) RecordsCell, RecordsCell{ ?held === null: Button } } ) }"
+          "expanded": "LineIcon, PageTitle, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), ?card !== null: DashboardPanel{ FirmCardView=( ResearchTools=( [ GoogleSearchMenu ?isResearching: CopyTextButton CopyTextButton ] ), TabStrip, ( ?selectedKey === cardTabKeys.ema\u2026: CardEmail=( ?approach === null: AddAnythingBox=( (2) FormField, Button, FormErrorNote ), ChangeAddressModal=( Button, Modal{ FormField, FormErrorNote, [ Button SubmitButton ] } ) ) | ?selectedKey === cardTabKeys.dis\u2026: CardDiscussion=( (n) DiscussionEntry, ?canPost: ( FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) ) | ?selectedKey === cardTabKeys.fin\u2026: CardFinancials=( SummaryPoints ) | ?selectedKey === cardTabKeys.sum\u2026: CardSummary=( ( ?hasSummary: SummaryPoints | ?isResearched: CopyTextButton ) ) | ?selectedKey === cardTabKeys.ref\u2026: CardFindings=( CardFinding=( Button, FindingModal ), EmptyState, WarmestRouteSection=( ( (n) LineIcon, LineIcon ) ) ) | ?selectedKey === cardTabKeys.cha\u2026: ChangesTable=( RecordsTable{ (3) RecordsCell } ) | CardPeopleAndNotes=( [ ( CardPeople, CardLinks=( Button, [ FormField Button ] ) ) CardContext=( ?hasBox: AddAnythingBox ) ], ?hasHistory: [ CardHistory ?awaitingReply !== null: ReplyForm=( (3) FormField, Button ) ] ) ) ) }, FirmActions=( [ ?isReady: Button ?canSkip: SkipFirmButton=( Button, Modal{ FormField, FormErrorNote=( ?message !== null: StatusIcon ), [ (2) Button ] } ) ] ), DashboardPanel{ PickedFirmDirectorsTable=( RecordsTable{ (2) RecordsCell, RecordsCell{ ?held === null: Button } } ) }"
         },
         {
           "route": "/clients/pipeline",
           "file": "src/routes/clients/pipeline/+page.svelte",
-          "definition": "[ PageTitle SalesSearchBox PickMoreProspectsForm ], FormOutcomeNote, DashboardPanel{ ?narrowing !== null: PickedFromNote, StageChips, ?isReadyStage: SendingStrip, SummariseReadyPrompt, ?isResearchingStage: BatchResearchPrompt, ( ?rows.length === 0: EmptyState | ( ( ?isRankedList: ReadyRankingList | PipelineFirmList ), PipelineReadingPanel ) ) }",
-          "expanded": "[ PageTitle SalesSearchBox=( SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) PickMoreProspectsForm=( Button ) ], FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), DashboardPanel{ ?narrowing !== null: PickedFromNote, StageChips, ?isReadyStage: SendingStrip=( [ [ SendingFigure SendingFigure{ SendingFigure } ] ?roomToLineUp > 0: Button Button ], ?isShowingOptions: MoreSendingOptions=( ?goingToday > 0: SendTopNow=( SendingOptionRow{ Button }, DangerConfirmModal ), ?readyCount > roomToday: SendOverLimit=( SendingOptionRow{ Button }, DangerConfirmModal ), AutomaticSendingSwitch=( SendingOptionRow{ ?isAdmin && isAutomatic: Button, ?isAdmin && !isAutomatic: Button }, DangerConfirmModal ) ) ), SummariseReadyPrompt=( ?batch.length > 0: CopyTextButton ), ?isResearchingStage: BatchResearchPrompt=( ?batchCount > 0: CopyTextButton ), ( ?rows.length === 0: EmptyState | ( ( ?isRankedList: ReadyRankingList=( ReadyRankingRow{ TabStrip } ) | PipelineFirmList ), PipelineReadingPanel=( ( ?card === null: EmptyState | ( [ CardTitle=( ?status !== null: Badge ) ?stepping !== null: FirmStepper=( [ ?previousHref === null: LineIcon LineIcon ?nextHref === null: LineIcon LineIcon ] ) ], ?ranking !== null: RankControls=( [ Button (2) Button{ ArrowIcon=( LineIcon ) } Button ] ), ?card.summary !== null: CardFit=( Badge ), FirmCardView=( ResearchTools=( [ GoogleSearchMenu ?isResearching: CopyTextButton CopyTextButton ] ), TabStrip, ( ?selectedKey === cardTabKeys.ema\u2026: CardEmail=( ?approach === null: AddAnythingBox ) | ?selectedKey === cardTabKeys.dis\u2026: CardDiscussion=( (n) DiscussionEntry, ?canPost: ( FormField, Button, FormErrorNote ) ) | ?selectedKey === cardTabKeys.fin\u2026: CardFinancials=( SummaryPoints ) | ?selectedKey === cardTabKeys.sum\u2026: CardSummary=( ( ?hasSummary: SummaryPoints | ?isResearched: CopyTextButton ) ) | ?selectedKey === cardTabKeys.ref\u2026: CardFindings=( CardFinding, EmptyState, WarmestRouteSection ) | ?selectedKey === cardTabKeys.cha\u2026: ChangesTable=( RecordsTable{ (3) RecordsCell } ) | CardPeopleAndNotes=( [ ( CardPeople, CardLinks ) CardContext ], ?hasHistory: [ CardHistory ?awaitingReply !== null: ReplyForm ] ) ) ) ) ), ?ranking !== null: LineUpControls=( [ ?isLinedUp: Button Button ] ), FirmActions=( [ ?isReady: Button ?canSkip: SkipFirmButton=( Button, Modal{ FormField, FormErrorNote, [ (2) Button ] } ) ] ) ) ) ) }"
+          "definition": "[ PageTitle SalesSearchBox PickMoreProspectsForm ], FormOutcomeNote, DashboardPanel{ ?narrowing !== null: PickedFromNote, StageChips, ?isReadyStage: SendingStrip, SummariseReadyPrompt, ?isResearchingStage: BatchResearchPrompt, ?isReadyStage || isResearchingSt\u2026: PipelineFilters, ( ?stageRows.length === 0: EmptyState | ?rows.length === 0: EmptyState | ( ( ?isRankedList: ReadyRankingList | PipelineFirmList ), PipelineReadingPanel ) ) }",
+          "expanded": "[ PageTitle SalesSearchBox=( SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) PickMoreProspectsForm=( Button ) ], FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), DashboardPanel{ ?narrowing !== null: PickedFromNote, StageChips, ?isReadyStage: SendingStrip=( [ [ SendingFigure SendingFigure{ SendingFigure } ] ?roomToLineUp > 0: Button Button ], ?isShowingOptions: MoreSendingOptions=( ?goingToday > 0: SendTopNow=( SendingOptionRow{ Button }, DangerConfirmModal ), ?readyCount > roomToday: SendOverLimit=( SendingOptionRow{ Button }, DangerConfirmModal ), AutomaticSendingSwitch=( SendingOptionRow{ ?isAdmin && isAutomatic: Button, ?isAdmin && !isAutomatic: Button }, DangerConfirmModal ) ) ), SummariseReadyPrompt=( ?batch.length > 0: CopyTextButton ), ?isResearchingStage: BatchResearchPrompt=( ?batchCount > 0: CopyTextButton ), ?isReadyStage || isResearchingSt\u2026: PipelineFilters=( ?isFitShown || isCashShown: ?isFitShown: (n) CountedFilterChip, ?isCashShown: (n) CountedFilterChip ), ( ?stageRows.length === 0: EmptyState | ?rows.length === 0: EmptyState | ( ( ?isRankedList: ReadyRankingList=( ReadyRankingRow{ TabStrip, ?isTicking: TickedLineUpBar=( ?hasTicked: Button, Button, ?!isAllTicked: Button ) } ) | PipelineFirmList ), PipelineReadingPanel=( ( ?card === null: EmptyState | ( [ CardTitle=( ?status !== null: Badge ) ?stepping !== null: FirmStepper=( [ ?previousHref === null: LineIcon LineIcon ?nextHref === null: LineIcon LineIcon ] ) ], ?ranking !== null: RankControls=( [ Button (2) Button{ ArrowIcon=( LineIcon ) } Button ] ), ?card.summary !== null: CardFit=( Badge ), FirmCardView=( ResearchTools=( [ GoogleSearchMenu ?isResearching: CopyTextButton CopyTextButton ] ), TabStrip, ( ?selectedKey === cardTabKeys.ema\u2026: CardEmail=( ?approach === null: AddAnythingBox, ChangeAddressModal ) | ?selectedKey === cardTabKeys.dis\u2026: CardDiscussion=( (n) DiscussionEntry, ?canPost: ( FormField, Button, FormErrorNote ) ) | ?selectedKey === cardTabKeys.fin\u2026: CardFinancials=( SummaryPoints ) | ?selectedKey === cardTabKeys.sum\u2026: CardSummary=( ( ?hasSummary: SummaryPoints | ?isResearched: CopyTextButton ) ) | ?selectedKey === cardTabKeys.ref\u2026: CardFindings=( CardFinding, EmptyState, WarmestRouteSection ) | ?selectedKey === cardTabKeys.cha\u2026: ChangesTable=( RecordsTable{ (3) RecordsCell } ) | CardPeopleAndNotes=( [ ( CardPeople, CardLinks ) CardContext ], ?hasHistory: [ CardHistory ?awaitingReply !== null: ReplyForm ] ) ) ) ) ), ?ranking !== null: LineUpControls=( [ ?isLinedUp: Button Button ] ), FirmActions=( [ ?isReady: Button ?canSkip: SkipFirmButton=( Button, Modal{ FormField, FormErrorNote, [ (2) Button ] } ) ] ) ) ) ) }"
         },
         {
           "route": "/clients/prospect",
@@ -6182,6 +6815,12 @@
           "file": "src/routes/clients/search/+page.svelte",
           "definition": "PageTitle, SalesSearchBox, FormOutcomeNote, FormErrorNote, ?hasSearched: DashboardPanel{ FoundRecordsTable }, ?look !== null: CompaniesHouseLookResults",
           "expanded": "PageTitle, SalesSearchBox=( SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), FormErrorNote=( ?message !== null: StatusIcon ), ?hasSearched: DashboardPanel{ FoundRecordsTable=( RecordsTable{ (3) RecordsCell } ) }, ?look !== null: CompaniesHouseLookResults=( ( ?companies.length === 0: EmptyState | ProspectResultTable=( [ (2) ( ProspectSeedFields, SubmitButton=( ButtonState ) ) ] ) ), ( ?officers.length === 0: EmptyState | OfficerResultList=( SubmitButton=( ButtonState ) ) ) )"
+        },
+        {
+          "route": "/clients/skills",
+          "file": "src/routes/clients/skills/+page.svelte",
+          "definition": "PageTitle, FormOutcomeNote, (n) SalesSkillPanel",
+          "expanded": "PageTitle, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), (n) SalesSkillPanel=( DashboardPanel{ FormField, SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ), SalesSkillHistory=( (n) SalesSkillVersionRow=( SubmitButton ) ) } )"
         },
         {
           "route": "/company",
@@ -6276,8 +6915,8 @@
         {
           "route": "/organisations/[organisationId=uuid]/books",
           "file": "src/routes/organisations/[organisationId=uuid]/books/+page.svelte",
-          "definition": "WorkspaceHeader, ?tabs.length > 0: TabStrip, BooksPeriodForm, BooksClosingForm, DashboardPanel{ ?shownStatement !== undefined: StatementTable }",
-          "expanded": "WorkspaceHeader, ?tabs.length > 0: TabStrip, BooksPeriodForm=( Button ), BooksClosingForm=( Button ), DashboardPanel{ ?shownStatement !== undefined: StatementTable=( RecordsTable{ RecordsCell, StatementFigureCell=( RecordsCell ) } ) }"
+          "definition": "WorkspaceHeader, ?tabs.length > 0: TabStrip, BooksPeriodForm, BooksClosingForm, FinalisePeriodForm, DashboardPanel{ ?shownStatement !== undefined: StatementTable }",
+          "expanded": "WorkspaceHeader, ?tabs.length > 0: TabStrip, BooksPeriodForm=( Button ), BooksClosingForm=( Button ), FinalisePeriodForm=( [ (2) FormField Button ] ), DashboardPanel{ ?shownStatement !== undefined: StatementTable=( RecordsTable{ RecordsCell, StatementFigureCell=( RecordsCell ) } ) }"
         },
         {
           "route": "/organisations/[organisationId=uuid]/books/accounts/[accountCode]",
@@ -6286,34 +6925,118 @@
           "expanded": "WorkspaceHeader, DashboardPanel{ AccountEntriesTable=( RecordsTable{ (3) RecordsCell, (3) StatementFigureCell=( RecordsCell ), (5) RecordsCell, StatementFigureCell=( RecordsCell ) } ) }"
         },
         {
+          "route": "/organisations/[organisationId=uuid]/books/aged-debts",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/aged-debts/+page.svelte",
+          "definition": "WorkspaceHeader, DashboardPanel{ AgeBandTotals }, DashboardPanel{ AgedDebtsTable }",
+          "expanded": "WorkspaceHeader, DashboardPanel{ AgeBandTotals }, DashboardPanel{ AgedDebtsTable=( RecordsTable{ RecordsCell, (n) RecordsCell, (2) RecordsCell } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/aged-debts/[customerId=uuid]",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/aged-debts/[customerId=uuid]/+page.svelte",
+          "definition": "WorkspaceHeader, FlashMessage, DashboardPanel{ ChaseStandingsTable }, DashboardPanel{ ChaserList }, ?hasDebts: ( DashboardPanel{ WriteChaserForm }, DashboardPanel{ RecordChaseForm } ), DashboardPanel{ ChasesTable }",
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DashboardPanel{ ChaseStandingsTable=( RecordsTable{ (5) RecordsCell, RecordsCell{ ChaseHoldForm=( ?hold === null: [ Button FormErrorNote=( ?message !== null: StatusIcon ) ], Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } } ) }, DashboardPanel{ ChaserList=( ?hasChasers: (n) ChaserCard=( [ (2) Button ], FormErrorNote=( ?message !== null: StatusIcon ) ) ) }, ?hasDebts: ( DashboardPanel{ WriteChaserForm=( ChaseInvoiceTicks, (4) FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) }, DashboardPanel{ RecordChaseForm=( ChaseInvoiceTicks, [ (2) FormField ], FormField, [ (3) FormField ], Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } ), DashboardPanel{ ChasesTable=( RecordsTable{ RecordsCell, ?customerNameOf !== null: RecordsCell, (7) RecordsCell } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/approvals",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/approvals/+page.svelte",
+          "definition": "WorkspaceHeader, FlashMessage, AwaitingApprovalPanel, DashboardPanel{ RecordApproversTable }",
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), AwaitingApprovalPanel=( DashboardPanel{ (2) AwaitingApprovalList=( ?canApprove: ApprovalDecisionForms=( BooksPressButton, FormField, FormErrorNote, Button ) ) } ), DashboardPanel{ RecordApproversTable=( RecordsTable{ RecordsCell, RecordsCell{ ?canChoose && !approver.isFixed: RecordApproverForm=( [ Button FormErrorNote=( ?message !== null: StatusIcon ) ] ) }, RecordsCell } ) }"
+        },
+        {
           "route": "/organisations/[organisationId=uuid]/books/bank",
           "file": "src/routes/organisations/[organisationId=uuid]/books/bank/+page.svelte",
-          "definition": "WorkspaceHeader, DashboardPanel{ BankFeedPanel }, TabStrip, DashboardPanel{ BankLinesTable }",
-          "expanded": "WorkspaceHeader, DashboardPanel{ BankFeedPanel=( Badge, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), ?canManage: ( StarlingTokenForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button ), ?standing.isConnected: Button ) ) }, TabStrip, DashboardPanel{ BankLinesTable=( RecordsTable{ (3) RecordsCell, (3) StatementFigureCell=( RecordsCell ), RecordsCell } ) }"
+          "definition": "WorkspaceHeader, FlashMessage, DashboardPanel{ BankFeedPanel }, TabStrip, DashboardPanel{ BankLinesTable }",
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DashboardPanel{ BankFeedPanel=( Badge, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), ?canManage: ( StarlingTokenForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button ), ?standing.isConnected: Button ) ) }, TabStrip, DashboardPanel{ BankLinesTable=( RecordsTable{ (3) RecordsCell, (3) StatementFigureCell=( RecordsCell ), RecordsCell, RecordsCell{ ?!line.isMatched: BankLineMatchCell=( Button, BankLineMatchModal=( Modal{ ( ?isMoneyIn: BankLineInvoiceField | BankLineCostFields ), FormErrorNote, Button } ) ) } } ) }"
         },
         {
           "route": "/organisations/[organisationId=uuid]/books/cashflow",
           "file": "src/routes/organisations/[organisationId=uuid]/books/cashflow/+page.svelte",
-          "definition": "WorkspaceHeader, DashboardPanel{ CashflowForecastTable }, DashboardPanel{ CostProjectionTable }, DashboardPanel{ CashflowItemsTable }, (n) DashboardPanel, LoanBudgetLinesTable",
-          "expanded": "WorkspaceHeader, DashboardPanel{ CashflowForecastTable=( RecordsTable{ (5) RecordsCell } ) }, DashboardPanel{ CostProjectionTable=( RecordsTable{ (6) RecordsCell } ) }, DashboardPanel{ CashflowItemsTable=( RecordsTable{ (6) RecordsCell } ) }, (n) DashboardPanel, LoanBudgetLinesTable=( RecordsTable{ (6) RecordsCell } )"
+          "definition": "WorkspaceHeader{ Button }, FlashMessage, DashboardPanel{ CostCentreFilter, CashflowWeeksTable }, DashboardPanel{ ForecastAgainstActualTable }, DashboardPanel{ CashflowForecastTable }, DashboardPanel{ CostProjectionTable }, DashboardPanel{ CashflowItemsTable }, (n) DashboardPanel, LoanBudgetLinesTable, CashflowItemModal",
+          "expanded": "WorkspaceHeader{ Button }, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DashboardPanel{ CostCentreFilter=( [ FormField Button ] ), CashflowWeeksTable=( RecordsTable{ RecordsCell, (n) RecordsCell, (3) RecordsCell } ) }, DashboardPanel{ ForecastAgainstActualTable=( RecordsTable{ (6) RecordsCell } ) }, DashboardPanel{ CashflowForecastTable=( RecordsTable{ (5) RecordsCell } ) }, DashboardPanel{ CostProjectionTable=( RecordsTable{ (6) RecordsCell } ) }, DashboardPanel{ CashflowItemsTable=( RecordsTable{ (6) RecordsCell, RecordsCell{ CashflowItemPlacingForm=( [ Button FormErrorNote=( ?message !== null: StatusIcon ) ] ) }, RecordsCell{ CashflowItemChangeCell=( Button, CashflowItemModal=( Modal{ CashflowItemFields, FormErrorNote, Button } ) ) } } ) }, (n) DashboardPanel, LoanBudgetLinesTable=( RecordsTable{ (6) RecordsCell } ), CashflowItemModal=( Modal{ CashflowItemFields=( [ (7) FormField ] ), FormErrorNote=( ?message !== null: StatusIcon ), Button } )"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/cashflow/snapshots",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/cashflow/snapshots/+page.svelte",
+          "definition": "WorkspaceHeader, DashboardPanel{ ForecastAgainstActualTable }, DashboardPanel{ CashflowSnapshotsTable }",
+          "expanded": "WorkspaceHeader, DashboardPanel{ ForecastAgainstActualTable=( RecordsTable{ (6) RecordsCell } ) }, DashboardPanel{ CashflowSnapshotsTable=( RecordsTable{ (3) RecordsCell } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/cashflow/snapshots/[snapshotId=uuid]",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/cashflow/snapshots/[snapshotId=uuid]/+page.svelte",
+          "definition": "WorkspaceHeader, DashboardPanel{ CashflowWeeksTable }",
+          "expanded": "WorkspaceHeader, DashboardPanel{ CashflowWeeksTable=( RecordsTable{ RecordsCell, (n) RecordsCell, (3) RecordsCell } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/cashflow/weeks/[weekOf]",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/cashflow/weeks/[weekOf]/+page.svelte",
+          "definition": "WorkspaceHeader, DashboardPanel{ WeekEntriesTable }",
+          "expanded": "WorkspaceHeader, DashboardPanel{ WeekEntriesTable=( RecordsTable{ (6) RecordsCell } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/chases",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/chases/+page.svelte",
+          "definition": "WorkspaceHeader, FlashMessage, DashboardPanel{ ChasesDueTable }, DashboardPanel{ ChaserList }, DashboardPanel{ ChasesTable }",
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DashboardPanel{ ChasesDueTable=( RecordsTable{ (4) RecordsCell } ) }, DashboardPanel{ ChaserList=( ?hasChasers: (n) ChaserCard=( [ (2) Button ], FormErrorNote=( ?message !== null: StatusIcon ) ) ) }, DashboardPanel{ ChasesTable=( RecordsTable{ RecordsCell, ?customerNameOf !== null: RecordsCell, (7) RecordsCell } ) }"
         },
         {
           "route": "/organisations/[organisationId=uuid]/books/costs",
           "file": "src/routes/organisations/[organisationId=uuid]/books/costs/+page.svelte",
-          "definition": "WorkspaceHeader, TabStrip, DashboardPanel{ CostsTable }",
-          "expanded": "WorkspaceHeader, TabStrip, DashboardPanel{ CostsTable=( RecordsTable{ (6) RecordsCell } ) }"
+          "definition": "WorkspaceHeader{ (2) Button }, FlashMessage, TabStrip, DashboardPanel{ CostsTable }",
+          "expanded": "WorkspaceHeader{ (2) Button }, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), TabStrip, DashboardPanel{ CostsTable=( RecordsTable{ (5) RecordsCell, RecordsCell{ ?cost.paidOn === null: CostPaidForm=( [ Button FormErrorNote=( ?message !== null: StatusIcon ) ] ) } } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/costs/[expenseId=uuid]",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/costs/[expenseId=uuid]/+page.svelte",
+          "definition": "WorkspaceHeader, FlashMessage, DashboardPanel{ CostAllocationsTable }, DashboardPanel{ MapCostForm }",
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DashboardPanel{ CostAllocationsTable=( RecordsTable{ (3) RecordsCell } ) }, DashboardPanel{ MapCostForm=( (n) MapCostRow=( (2) FormField ), Button, FormErrorNote=( ?message !== null: StatusIcon ) ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/costs/mapping",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/costs/mapping/+page.svelte",
+          "definition": "WorkspaceHeader, DashboardPanel{ CostsToMapTable }",
+          "expanded": "WorkspaceHeader, DashboardPanel{ CostsToMapTable=( RecordsTable{ (6) RecordsCell } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/costs/new",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/costs/new/+page.svelte",
+          "definition": "WorkspaceHeader, DashboardPanel{ RecordCostForm }",
+          "expanded": "WorkspaceHeader, DashboardPanel{ RecordCostForm=( [ (3) FormField CostCodingFields=( (3) FormField ) BillFields=( (3) FormField ) ], FormErrorNote=( ?message !== null: StatusIcon ), Button ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/finalised",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/finalised/+page.svelte",
+          "definition": "WorkspaceHeader, DashboardPanel{ RecordsTable{ (2) RecordsCell } }",
+          "expanded": "WorkspaceHeader, DashboardPanel{ RecordsTable{ (2) RecordsCell } }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/finalised/[periodId=uuid]",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/finalised/[periodId=uuid]/+page.svelte",
+          "definition": "WorkspaceHeader, (n) DashboardPanel, StatementTable",
+          "expanded": "WorkspaceHeader, (n) DashboardPanel, StatementTable=( RecordsTable{ RecordsCell, StatementFigureCell=( RecordsCell ) } )"
         },
         {
           "route": "/organisations/[organisationId=uuid]/books/invoices",
           "file": "src/routes/organisations/[organisationId=uuid]/books/invoices/+page.svelte",
-          "definition": "WorkspaceHeader, TabStrip, DashboardPanel{ ( ?isInvoiceTab(selectedTab): InvoicesTable | ?selectedTab === SetApartTabs.cu\u2026: BooksCustomersTable | BillingSchedulesTable ) }",
-          "expanded": "WorkspaceHeader, TabStrip, DashboardPanel{ ( ?isInvoiceTab(selectedTab): InvoicesTable=( RecordsTable{ (6) RecordsCell, RecordsCell{ Badge }, RecordsCell } ) | ?selectedTab === SetApartTabs.cu\u2026: BooksCustomersTable=( RecordsTable{ (5) RecordsCell } ) | BillingSchedulesTable=( RecordsTable{ (7) RecordsCell } ) ) }"
+          "definition": "WorkspaceHeader{ (3) Button }, FlashMessage, TabStrip, DashboardPanel{ ( ?isInvoiceTab(selectedTab): InvoicesTable | ?selectedTab === SetApartTabs.cu\u2026: BooksCustomersTable | BillingSchedulesTable ) }, AddCustomerModal",
+          "expanded": "WorkspaceHeader{ (3) Button }, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), TabStrip, DashboardPanel{ ( ?isInvoiceTab(selectedTab): InvoicesTable=( RecordsTable{ (6) RecordsCell, RecordsCell{ Badge }, RecordsCell } ) | ?selectedTab === SetApartTabs.cu\u2026: BooksCustomersTable=( RecordsTable{ (5) RecordsCell } ) | BillingSchedulesTable=( RecordsTable{ (7) RecordsCell, RecordsCell{ BillingSchedulePresses=( ( ?schedule.isPaused: BooksPressButton=( Button, FormErrorNote ) | BooksPressButton=( Button, FormErrorNote ) ), [ Button FormErrorNote=( ?message !== null: StatusIcon ) ] ) } } ) ) }, AddCustomerModal=( Modal{ (4) FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button } )"
         },
         {
           "route": "/organisations/[organisationId=uuid]/books/invoices/[invoiceId]",
           "file": "src/routes/organisations/[organisationId=uuid]/books/invoices/[invoiceId]/+page.svelte",
-          "definition": "InvoiceDocumentPage{ InvoiceDateHistoryPanel }",
-          "expanded": "InvoiceDocumentPage=( PrintOnPaper{ WorkspaceHeader{ Badge, (2) Button }, DashboardPanel{ InvoiceDocument=( [ InvoiceDocumentParty=( InvoiceDocumentFacts ) InvoiceDocumentFacts ], InvoiceDocumentParty=( InvoiceDocumentFacts ), BilledLinesTable=( RecordsTable{ (8) RecordsCell } ), InvoiceDocumentFacts, ?isSayingHowToPay(document): InvoiceDocumentPayment=( InvoiceDocumentFacts ) ) } } ){ InvoiceDateHistoryPanel=( DashboardPanel{ ?canChangeDate || redateMessage \u2026: ( FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), ?canChangeDate: InvoiceRedateForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button ) ), InvoiceDateChangesTable=( RecordsTable{ (4) RecordsCell } ) } ) }"
+          "definition": "InvoiceDocumentPage{ ?hasPresses || pressMessage !== \u2026: InvoicePressesPanel, InvoiceCostsPanel, InvoiceDateHistoryPanel }",
+          "expanded": "InvoiceDocumentPage=( PrintOnPaper{ WorkspaceHeader{ Badge, (2) Button }, DashboardPanel{ InvoiceDocument=( [ InvoiceDocumentParty=( InvoiceDocumentFacts ) InvoiceDocumentFacts ], InvoiceDocumentParty=( InvoiceDocumentFacts ), BilledLinesTable=( RecordsTable{ (8) RecordsCell } ), InvoiceDocumentFacts, ?isSayingHowToPay(document): InvoiceDocumentPayment=( InvoiceDocumentFacts ) ) } } ){ ?hasPresses || pressMessage !== \u2026: InvoicePressesPanel=( DashboardPanel{ FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), ?standing !== null: InvoiceApprovalSection=( ?isAwaiting && canApprove: ApprovalDecisionForms=( BooksPressButton, FormField, FormErrorNote, Button ) ), ?presses.canIssue && isCleared: BooksPressButton=( Button, FormErrorNote=( ?message !== null: StatusIcon ) ), ?presses.canSend: InvoiceSendForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button ), ?presses.canRecordPayment: InvoicePaymentForm=( [ (2) FormField ], FormErrorNote=( ?message !== null: StatusIcon ), Button ), ?presses.canVoid: Button }, DangerConfirmModal=( DangerConfirmForm=( FormErrorNote, SubmitButton ) ) ), InvoiceCostsPanel=( DashboardPanel ), InvoiceDateHistoryPanel=( DashboardPanel{ ?canChangeDate || redateMessage \u2026: ( FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), ?canChangeDate: InvoiceRedateForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button ) ), InvoiceDateChangesTable=( RecordsTable{ (4) RecordsCell } ) } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/invoices/new",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/invoices/new/+page.svelte",
+          "definition": "WorkspaceHeader, DashboardPanel{ DraftInvoiceForm }",
+          "expanded": "WorkspaceHeader, DashboardPanel{ DraftInvoiceForm=( [ BillingCustomerField=( FormField ) (4) FormField ], BillingScheduleLineRows=( (n) BillingScheduleLineRow=( [ (5) FormField Button ] ), Button ), FormErrorNote=( ?message !== null: StatusIcon ), Button ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/invoices/new-schedule",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/invoices/new-schedule/+page.svelte",
+          "definition": "WorkspaceHeader, DashboardPanel{ NewBillingScheduleForm }",
+          "expanded": "WorkspaceHeader, DashboardPanel{ NewBillingScheduleForm=( BillingCustomerField=( FormField ), BillingScheduleSettingsFields=( [ (7) FormField ] ), BillingScheduleLineRows=( (n) BillingScheduleLineRow=( [ (5) FormField Button ] ), Button ), FormErrorNote=( ?message !== null: StatusIcon ), Button ) }"
         },
         {
           "route": "/organisations/[organisationId=uuid]/books/loans",
@@ -6322,10 +7045,64 @@
           "expanded": "WorkspaceHeader, DashboardPanel{ LoansTable=( RecordsTable{ (4) RecordsCell } ) }, ?openedLoan !== null: LoanStatementModal=( Modal{ LoanStatementTable=( RecordsTable{ RecordsCell, RecordsCell{ ?row.isOverdrawn: Badge }, (3) StatementFigureCell=( RecordsCell ) } ) } )"
         },
         {
+          "route": "/organisations/[organisationId=uuid]/books/margins",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/margins/+page.svelte",
+          "definition": "WorkspaceHeader{ BooksPeriodForm }, (3) DashboardPanel{ MarginTable }",
+          "expanded": "WorkspaceHeader{ BooksPeriodForm=( Button ) }, (3) DashboardPanel{ MarginTable=( RecordsTable{ (6) RecordsCell } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/pay-runs",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/pay-runs/+page.svelte",
+          "definition": "WorkspaceHeader, FlashMessage, DashboardPanel{ PayRunDayForm, PayRunDraftForm }, DashboardPanel{ PayRunsTable }",
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DashboardPanel{ PayRunDayForm=( [ FormField Button ] ), PayRunDraftForm=( (n) PayeeTickRow, FormErrorNote=( ?message !== null: StatusIcon ), Button ) }, DashboardPanel{ PayRunsTable=( RecordsTable{ (3) RecordsCell, RecordsCell{ Badge }, RecordsCell, RecordsCell{ ?run.status === drawnUpRun: BooksPressButton=( Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/pay-runs/[payRunId=uuid]",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/pay-runs/[payRunId=uuid]/+page.svelte",
+          "definition": "WorkspaceHeader, FlashMessage, PayRunApprovalPanel, DashboardPanel{ PayRunLinesTable }",
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), PayRunApprovalPanel=( DashboardPanel{ ?canPress: BooksPressButton=( Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } ), DashboardPanel{ PayRunLinesTable=( RecordsTable{ (4) RecordsCell } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/payables",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/payables/+page.svelte",
+          "definition": "WorkspaceHeader, FlashMessage, BillsAwaitingApprovalPanel, DashboardPanel{ PayablesTable }",
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), BillsAwaitingApprovalPanel=( DashboardPanel{ ?canApprove: ApprovalDecisionForms=( BooksPressButton=( Button, FormErrorNote ), FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button ) } ), DashboardPanel{ PayablesTable=( RecordsTable{ RecordsCell{ ?payable.isOverdue: Badge }, (4) RecordsCell, RecordsCell{ Badge } } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/reports",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/reports/+page.svelte",
+          "definition": "WorkspaceHeader{ BooksPeriodForm }, DashboardPanel{ ReportListTable }",
+          "expanded": "WorkspaceHeader{ BooksPeriodForm=( Button ) }, DashboardPanel{ ReportListTable=( RecordsTable{ (3) RecordsCell } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/reports/[report]",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/reports/[report]/+page.svelte",
+          "definition": "WorkspaceHeader{ BooksPeriodForm }, DashboardPanel{ ?statement: StatementTable }",
+          "expanded": "WorkspaceHeader{ BooksPeriodForm=( Button ) }, DashboardPanel{ ?statement: StatementTable=( RecordsTable{ RecordsCell, StatementFigureCell=( RecordsCell ) } ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/suppliers",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/suppliers/+page.svelte",
+          "definition": "WorkspaceHeader{ Button }, FlashMessage, DashboardPanel{ SuppliersTable }, AddSupplierModal",
+          "expanded": "WorkspaceHeader{ Button }, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DashboardPanel{ SuppliersTable=( RecordsTable{ (5) RecordsCell } ) }, AddSupplierModal=( Modal{ FormField, SupplierGroupField=( FormField ), FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button } )"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]/+page.svelte",
+          "definition": "WorkspaceHeader, FlashMessage, DashboardPanel{ SupplierBillsTable }, DashboardPanel{ StatementsTable }, DashboardPanel{ FileStatementForm }, DashboardPanel{ SupplierSettingsForm }",
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DashboardPanel{ SupplierBillsTable=( RecordsTable{ (7) RecordsCell, RecordsCell{ BillDetailsCell=( Button, BillDetailsModal=( Modal{ BillFields, FormErrorNote, Button } ) ) } } ) }, DashboardPanel{ StatementsTable=( RecordsTable{ (3) RecordsCell } ) }, DashboardPanel{ FileStatementForm=( FormField, (n) StatementLineFields, [ ?canAddRow: Button Button ], FormErrorNote=( ?message !== null: StatusIcon ) ) }, DashboardPanel{ SupplierSettingsForm=( [ SupplierGroupField=( FormField ) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]/statements/[statementId=uuid]",
+          "file": "src/routes/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]/statements/[statementId=uuid]/+page.svelte",
+          "definition": "WorkspaceHeader, FlashMessage, StatementBalancesPanel, DashboardPanel{ StatementLinesTable }, DashboardPanel{ BillsMissingFromStatementTable }, (2) DashboardPanel{ StatementLinesTable }",
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), StatementBalancesPanel=( DashboardPanel ), DashboardPanel{ StatementLinesTable=( RecordsTable{ (4) RecordsCell, RecordsCell{ StatementLineMatchForm=( [ Button FormErrorNote=( ?message !== null: StatusIcon ) ] ) } } ) }, DashboardPanel{ BillsMissingFromStatementTable=( RecordsTable{ (4) RecordsCell } ) }, (2) DashboardPanel{ StatementLinesTable=( RecordsTable{ (4) RecordsCell, RecordsCell{ StatementLineMatchForm=( [ Button FormErrorNote=( ?message !== null: StatusIcon ) ] ) } } ) }"
+        },
+        {
           "route": "/organisations/[organisationId=uuid]/brand",
           "file": "src/routes/organisations/[organisationId=uuid]/brand/+page.svelte",
-          "definition": "WorkspaceHeader{ (2) Button }, BrandKitPanels{ DashboardPanel{ BrandAwaitingTable }, DashboardPanel{ ProductBrandTable }, DashboardPanel{ BrandCampaignTable } }",
-          "expanded": "WorkspaceHeader{ (2) Button }, BrandKitPanels=( DashboardPanel{ BrandSwatches=( BrandDecisionNote ) }, (2) DashboardPanel{ BrandKitList=( BrandDecisionNote ) }, DashboardPanel{ BrandChannelTable=( RecordsTable{ (5) RecordsCell } ) }, (4) DashboardPanel{ BrandKitList=( BrandDecisionNote ) } ){ DashboardPanel{ BrandAwaitingTable=( RecordsTable{ (3) RecordsCell } ) }, DashboardPanel{ ProductBrandTable=( RecordsTable{ (2) RecordsCell } ) }, DashboardPanel{ BrandCampaignTable=( RecordsTable{ (4) RecordsCell } ) } }"
+          "definition": "WorkspaceHeader{ (2) Button }, BrandKitPanels{ DashboardPanel{ BrandAwaitingTable }, DashboardPanel{ ProductBrandTable }, DashboardPanel{ BrandCampaignTable } }, BrandFilesPanels",
+          "expanded": "WorkspaceHeader{ (2) Button }, BrandKitPanels=( DashboardPanel{ BrandSwatches=( BrandDecisionNote ) }, (2) DashboardPanel{ BrandKitList=( BrandDecisionNote ) }, DashboardPanel{ BrandChannelTable=( RecordsTable{ (5) RecordsCell } ) }, (4) DashboardPanel{ BrandKitList=( BrandDecisionNote ) } ){ DashboardPanel{ BrandAwaitingTable=( RecordsTable{ (3) RecordsCell } ) }, DashboardPanel{ ProductBrandTable=( RecordsTable{ (2) RecordsCell } ) }, DashboardPanel{ BrandCampaignTable=( RecordsTable{ (4) RecordsCell } ) } }, BrandFilesPanels=( DashboardPanel{ BrandFileTable=( RecordsTable{ (5) RecordsCell, ( ?own !== null: RecordsCell | ?fallback !== null && fallbackNa\u2026: RecordsCell | RecordsCell ) } ) }, DashboardPanel{ (n) DocumentRow=( [ DocumentNewVersion=( Modal{ FormField, FormErrorNote, Button } ) DocumentDetailsChange=( Modal{ (2) FormField, DocumentStandingFields, FormErrorNote, SubmitButton } ) DocumentRemoval=( DangerConfirmModal ) ] ) }, ?fallbackName !== null && fallba\u2026: DashboardPanel{ (n) ReachableDocumentRow }, BrandFileAddForm=( DashboardPanel{ FormField{ (n) BrandSlotChoices }, (3) FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button } ) )"
         },
         {
           "route": "/organisations/[organisationId=uuid]/brand/campaigns/[campaignId]",
@@ -6392,6 +7169,12 @@
           "file": "src/routes/organisations/[organisationId=uuid]/chat/[roomId=uuid]/whiteboards/[whiteboardId=uuid]/+page.svelte",
           "definition": "WorkspaceHeader{ ?room.isArchived: Badge, Button{ LineIcon } }, ChatWhiteboardEditor",
           "expanded": "WorkspaceHeader{ ?room.isArchived: Badge, Button{ LineIcon } }, ChatWhiteboardEditor=( DashboardPanel{ FormField, ?!isArchived: ChatWhiteboardToolbar=( [ (n) Button Button ], ChatWhiteboardPalette=( [ (n) Button ?isWriting: (n) Button ], (n) Button ) ), ChatWhiteboardCanvas, ?board.textAt !== null: ChatWhiteboardTextField=( [ FormField (2) Button ] ), FormErrorNote=( ?message !== null: StatusIcon ), ?!isArchived: [ (2) Button ] } )"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/deadlines",
+          "file": "src/routes/organisations/[organisationId=uuid]/deadlines/+page.svelte",
+          "definition": "WorkspaceHeader, FlashMessage, DueSoonPanel, CompanyDeadlinesPanel, TaxRegistrationsForm",
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DueSoonPanel=( ?deadlines.length > 0: DashboardPanel{ CompanyDeadlinesTable=( RecordsTable{ (4) RecordsCell, RecordsCell{ ?!deadline.isDone: MarkDeadlineDoneForm=( Button ) } } ) } ), CompanyDeadlinesPanel=( DashboardPanel{ Button, CompanyDeadlinesTable=( RecordsTable{ (4) RecordsCell, RecordsCell{ ?!deadline.isDone: MarkDeadlineDoneForm=( Button ) } } ) } ), TaxRegistrationsForm=( DashboardPanel{ (2) FormField, Button } )"
         },
         {
           "route": "/organisations/[organisationId=uuid]/documents",
@@ -6514,6 +7297,18 @@
           "expanded": "ProjectDetailHeader=( ProjectPageHeader=( TabStrip, WorkspaceHeader{ ProjectStatusBadge=( Badge ) } ){ ( ?isInternalProject: InternalProjectBadge=( Badge ) | KitVersionBadge=( ?standing !== kitStandings.noRep\u2026: Badge ) ), ProjectHeaderMenu=( ActionsMenu ){ HeaderFacts=( ?facts.length > 0: (n) HeaderFact=( LineIcon ) ) } }, Modal{ EditProjectForm=( (2) SmallCapsField=( FormField ), [ SmallCapsField=( FormField ) ProjectPositionField=( PriorityField ) ], OrganisationSelect=( ?organisations.length > 0: SmallCapsField ), (2) SmallCapsField=( FormField ), [ (3) SmallCapsField=( FormField ) ], ProjectDatabaseFields=( [ SmallCapsField ?hasDatabase: SmallCapsField ], ?isAzureSql: [ (3) SmallCapsField ] ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) } ), ?isDevelopmentSide: DevelopmentTabs=( TabStrip ), AssignedElsewhereNote, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), ?data.bugCauses !== null: BugCausesPanel=( DashboardPanel{ TabStrip, (n) StatTile } ), ( ?isDevelopmentSide: TaskTreePanel=( DashboardPanel{ BacklogFilterBar=( CountedFilterChip{ AssigneeFilterChips=( (n) CountedFilterChip ){ ?isDoneFilterShown: DoneTaskFilter } } ), TaskGroupSections=( (n) TaskGroupSection=( TaskGroupHeader{ ?isOpen: TaskGroupList } ) ) }, ?longTermGroups.length > 0: DashboardPanel{ TaskGroupSections=( (n) TaskGroupSection=( TaskGroupHeader{ ?isOpen: TaskGroupList } ) ) } ) | ProjectDashboard=( ProjectPulseStrip=( [ (4) StatTile ] ), PanelTabs=( TabStrip ), InternalWorkBoard=( TabStrip, DashboardPanel{ BacklogFilterBar=( CountedFilterChip{ AssigneeFilterChips{ ?isDoneFilterShown: DoneTaskFilter } } ), ( ?isTableShown: InternalWorkTable=( (n) InternalWorkGroupTable ) | ?chosenView.key === internalWork\u2026: InternalStatusBoard=( [ (n) Badge ?column.items as item (item.id): StatusBoardCard ] ) | InternalWorkCalendar=( CalendarNavigation{ CalendarGrid }, UndatedEntries ) ) } ), [ (2) GoalListPanel=( DashboardPanel{ GoalStatusFilter, GoalList=( ( ?goalSummaries as goalSummary, g\u2026: GoalRow | EmptyState ) ) }, Modal{ AddGoalForm=( (2) SmallCapsField, GoalHorizonField, FormErrorNote, SubmitButton ) }, ?priorityGoal !== null: PriorityModal=( Modal{ PriorityField, FormErrorNote, SubmitButton } ) ) ProjectPeoplePanel=( DashboardPanel{ (n) PersonRow=( [ PersonInitials ?canRemove: LineIcon ] ) }, Modal{ InvitePersonForm=( SmallCapsField, FormErrorNote, SubmitButton ) }, Modal{ TransferOwnershipForm=( SmallCapsField, FormErrorNote, SubmitButton ) }, ?personAwaitingRemoval !== null: DangerConfirmModal=( DangerConfirmForm ) ) ] ) ), ProjectNewTaskModal=( Modal{ ( ?isInternalSide: NewInternalTaskForm=( NewTaskFormShell=( NewTaskFormFooter ){ SmallCapsField=( FormField ), NewTaskDetailsField=( SmallCapsField ), TaskOwnerField=( SmallCapsField ), NewTaskDueDateField=( SmallCapsField ), TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), ?sequenceChoices.length > 0: TaskSequenceField=( SmallCapsField ) } ) | NewTaskForm=( NewTaskFormShell=( NewTaskFormFooter ){ SmallCapsField=( FormField ), NewTaskDetailsField=( SmallCapsField ), NewTaskDueDateField=( SmallCapsField ), ?!isSubtask: NewTaskStoryFields, TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), ?sequenceChoices.length > 0: TaskSequenceField=( SmallCapsField ) } ) ) } ), TaskRowModals=( ?statusTask !== null: TaskStatusModal=( Modal{ FormErrorNote=( ?message !== null: StatusIcon ), WorkingNote=( ?isWorking: WorkingSpinner ), (n) TaskStatusOption } ), ?goalTask !== null: TaskGoalModal=( Modal{ FormErrorNote=( ?message !== null: StatusIcon ), WorkingNote=( ?isWorking: WorkingSpinner ), (n) TaskGoalChoiceForm } ), ?priorityTask !== null: PriorityModal=( Modal{ PriorityField=( [ PriorityControls FieldSaveState ] ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) } ), ?storyPointsTask !== null: TaskStoryPointsModal=( Modal{ FormErrorNote=( ?message !== null: StatusIcon ), WorkingNote=( ?isWorking: WorkingSpinner ), (n) TaskStoryPointsOption } ), ?autocompleteTask !== null: TaskAutocompleteModal=( Modal{ FormErrorNote=( ?message !== null: StatusIcon ), WorkingNote=( ?isWorking: WorkingSpinner ), (n) TaskAutocompleteOption } ) ), TaskSheet=( ?target !== null && href !== null: Sheet, ( ?taskData === null: BrandSpinner | TaskPage ) )"
         },
         {
+          "route": "/projects/[projectId]/agent-skills",
+          "file": "src/routes/projects/[projectId]/agent-skills/+page.svelte",
+          "definition": "ProjectPageHeader, FormOutcomeNote, AgentSkillsPanel, AgentSkillRunsPanel",
+          "expanded": "ProjectPageHeader=( TabStrip, WorkspaceHeader{ ProjectStatusBadge=( Badge ) } ), FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), AgentSkillsPanel=( DashboardPanel{ (n) AgentSkillRow=( [ Badge CopyTextButton ], ?lastRun !== null: ?lastRun.needsAttention: Badge, AgentSkillCadenceForm ) } ), AgentSkillRunsPanel=( DashboardPanel{ (n) AgentSkillRunRow=( ?run.needsAttention: Badge ) } )"
+        },
+        {
+          "route": "/projects/[projectId]/brand",
+          "file": "src/routes/projects/[projectId]/brand/+page.svelte",
+          "definition": "ProjectPageHeader, BrandFilesPanels, BrandKitPanels",
+          "expanded": "ProjectPageHeader=( TabStrip, WorkspaceHeader{ ProjectStatusBadge=( Badge ) } ), BrandFilesPanels=( DashboardPanel{ BrandFileTable=( RecordsTable{ (5) RecordsCell, ( ?own !== null: RecordsCell | ?fallback !== null && fallbackNa\u2026: RecordsCell | RecordsCell ) } ) }, DashboardPanel{ (n) DocumentRow=( [ DocumentNewVersion=( Modal{ FormField, FormErrorNote, Button } ) DocumentDetailsChange=( Modal{ (2) FormField, DocumentStandingFields, FormErrorNote, SubmitButton } ) DocumentRemoval=( DangerConfirmModal ) ] ) }, ?fallbackName !== null && fallba\u2026: DashboardPanel{ (n) ReachableDocumentRow }, BrandFileAddForm=( DashboardPanel{ FormField{ (n) BrandSlotChoices }, (3) FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button } ) ), BrandKitPanels=( DashboardPanel{ BrandSwatches=( BrandDecisionNote ) }, (2) DashboardPanel{ BrandKitList=( BrandDecisionNote ) }, DashboardPanel{ BrandChannelTable=( RecordsTable{ (5) RecordsCell } ) }, (4) DashboardPanel{ BrandKitList=( BrandDecisionNote ) } )"
+        },
+        {
           "route": "/projects/[projectId]/deleted",
           "file": "src/routes/projects/[projectId]/deleted/+page.svelte",
           "definition": "ProjectPageHeader, DashboardPanel{ (n) DeletedTaskEntry }",
@@ -6610,6 +7405,12 @@
           "expanded": "PageMeta, PromoPlayer=( PromoOverlay=( PromoCaptions=( (n) PromoCaptionHeadline ), ?!isReady: BrandSpinner, ?isWatching: ?clock.hasEnded: PromoEndCard=( DiscoveryCallButton, LineIcon ), LineIcon, PromoControls=( LineIcon, PromoChapterBar{ LineIcon } ) ) ), PromoIntro=( DiscoveryCallButton=( ?hasCalendarIcon: LineIcon, LineIcon ) )"
         },
         {
+          "route": "/security",
+          "file": "src/routes/security/+page.svelte",
+          "definition": "LegalArticle",
+          "expanded": "LegalArticle=( LegalSections )"
+        },
+        {
           "route": "/tax-calculator",
           "file": "src/routes/tax-calculator/+page.svelte",
           "definition": "TakeHomePageHead, CalculatorSubNavigation, CalculatorHero, SectionHeading{ TaxYearSelect }, EarningsForm, TakeHomeEstimatePanel, ?estimate: ( BiggerPictureSection, EveryPoundSection, ?bill: SelfAssessmentSection, DeadlinesEmailCard ), ComparisonsSection{ HowItWorksSection, ClosingStrip }, ?estimate: MobileTakeHomeBar",
@@ -6657,19 +7458,19 @@
           "component": "FormErrorNote",
           "file": "src/lib/components/site/FormErrorNote.svelte",
           "definition": "?message !== null: StatusIcon",
-          "usedBy": 95
-        },
-        {
-          "component": "SubmitButton",
-          "file": "src/lib/components/site/SubmitButton.svelte",
-          "definition": "ButtonState",
-          "usedBy": 77
+          "usedBy": 122
         },
         {
           "component": "RecordsCell",
           "file": "src/lib/components/workspace/RecordsCell.svelte",
           "definition": "",
-          "usedBy": 76
+          "usedBy": 100
+        },
+        {
+          "component": "SubmitButton",
+          "file": "src/lib/components/site/SubmitButton.svelte",
+          "definition": "ButtonState",
+          "usedBy": 81
         },
         {
           "component": "LineIcon",
@@ -6687,25 +7488,31 @@
           "component": "FormOutcomeNote",
           "file": "src/lib/components/site/FormOutcomeNote.svelte",
           "definition": "( ?isRefused: FormErrorNote | FlashMessage )",
-          "usedBy": 26
+          "usedBy": 29
         },
         {
           "component": "DangerConfirmModal",
           "file": "src/lib/components/site/DangerConfirmModal.svelte",
           "definition": "DangerConfirmForm",
-          "usedBy": 19
+          "usedBy": 20
+        },
+        {
+          "component": "FlashMessage",
+          "file": "src/lib/components/workspace/FlashMessage.svelte",
+          "definition": "?message !== undefined && messag\u2026: StatusIcon",
+          "usedBy": 20
         },
         {
           "component": "CopyTextButton",
           "file": "src/lib/components/site/CopyTextButton.svelte",
           "definition": "",
-          "usedBy": 15
+          "usedBy": 16
         },
         {
           "component": "ProjectPageHeader",
           "file": "src/lib/components/projects/ProjectPageHeader.svelte",
           "definition": "TabStrip, WorkspaceHeader{ ProjectStatusBadge }",
-          "usedBy": 12
+          "usedBy": 14
         },
         {
           "component": "ProseText",
@@ -6792,6 +7599,12 @@
           "usedBy": 6
         },
         {
+          "component": "BooksPressButton",
+          "file": "src/lib/components/books/BooksPressButton.svelte",
+          "definition": "Button, FormErrorNote",
+          "usedBy": 5
+        },
+        {
           "component": "ButtonState",
           "file": "src/lib/components/site/ButtonState.svelte",
           "definition": "( ?isSaving: WorkingSpinner | ?isSaved: SavedTick )",
@@ -6816,8 +7629,26 @@
           "usedBy": 5
         },
         {
+          "component": "BooksPeriodForm",
+          "file": "src/lib/components/books/BooksPeriodForm.svelte",
+          "definition": "Button",
+          "usedBy": 4
+        },
+        {
+          "component": "BrandKitPanels",
+          "file": "src/lib/components/brand/BrandKitPanels.svelte",
+          "definition": "DashboardPanel{ BrandSwatches }, (2) DashboardPanel{ BrandKitList }, DashboardPanel{ BrandChannelTable }, (4) DashboardPanel{ BrandKitList }",
+          "usedBy": 4
+        },
+        {
           "component": "CaptureSourceLink",
           "file": "src/lib/components/people/profile/CaptureSourceLink.svelte",
+          "definition": "",
+          "usedBy": 4
+        },
+        {
+          "component": "CountedFilterChip",
+          "file": "src/lib/components/projects/CountedFilterChip.svelte",
           "definition": "",
           "usedBy": 4
         },
@@ -6834,9 +7665,9 @@
           "usedBy": 4
         },
         {
-          "component": "FlashMessage",
-          "file": "src/lib/components/workspace/FlashMessage.svelte",
-          "definition": "?message !== undefined && messag\u2026: StatusIcon",
+          "component": "LegalArticle",
+          "file": "src/lib/components/site/LegalArticle.svelte",
+          "definition": "LegalSections",
           "usedBy": 4
         },
         {
@@ -6888,27 +7719,27 @@
           "usedBy": 3
         },
         {
+          "component": "ApprovalDecisionForms",
+          "file": "src/lib/components/books/ApprovalDecisionForms.svelte",
+          "definition": "BooksPressButton, FormField, FormErrorNote, Button",
+          "usedBy": 3
+        },
+        {
           "component": "ArrowIcon",
           "file": "src/lib/components/site/ArrowIcon.svelte",
           "definition": "LineIcon",
           "usedBy": 3
         },
         {
-          "component": "BrandKitPanels",
-          "file": "src/lib/components/brand/BrandKitPanels.svelte",
-          "definition": "DashboardPanel{ BrandSwatches }, (2) DashboardPanel{ BrandKitList }, DashboardPanel{ BrandChannelTable }, (4) DashboardPanel{ BrandKitList }",
+          "component": "BillingScheduleLineRows",
+          "file": "src/lib/components/organisations/billing/BillingScheduleLineRows.svelte",
+          "definition": "(n) BillingScheduleLineRow, Button",
           "usedBy": 3
         },
         {
           "component": "ContentStageBadge",
           "file": "src/lib/components/brand/ContentStageBadge.svelte",
           "definition": "Badge",
-          "usedBy": 3
-        },
-        {
-          "component": "CountedFilterChip",
-          "file": "src/lib/components/projects/CountedFilterChip.svelte",
-          "definition": "",
           "usedBy": 3
         },
         {
@@ -6927,12 +7758,6 @@
           "component": "KitVersionBadge",
           "file": "src/lib/components/projects/KitVersionBadge.svelte",
           "definition": "?standing !== kitStandings.noRep\u2026: Badge",
-          "usedBy": 3
-        },
-        {
-          "component": "LegalArticle",
-          "file": "src/lib/components/site/LegalArticle.svelte",
-          "definition": "LegalSections",
           "usedBy": 3
         },
         {
@@ -7002,6 +7827,12 @@
           "usedBy": 3
         },
         {
+          "component": "StatementTable",
+          "file": "src/lib/components/books/StatementTable.svelte",
+          "definition": "RecordsTable{ RecordsCell, StatementFigureCell }",
+          "usedBy": 3
+        },
+        {
           "component": "StatusSelect",
           "file": "src/lib/components/projects/internalWork/StatusSelect.svelte",
           "definition": "FieldSaveState",
@@ -7068,15 +7899,39 @@
           "usedBy": 2
         },
         {
+          "component": "BillFields",
+          "file": "src/lib/components/books/BillFields.svelte",
+          "definition": "(3) FormField",
+          "usedBy": 2
+        },
+        {
           "component": "BilledLinesTable",
           "file": "src/lib/components/billing/BilledLinesTable.svelte",
           "definition": "RecordsTable{ (8) RecordsCell }",
           "usedBy": 2
         },
         {
+          "component": "BillingCustomerField",
+          "file": "src/lib/components/books/BillingCustomerField.svelte",
+          "definition": "FormField",
+          "usedBy": 2
+        },
+        {
+          "component": "BillingScheduleSettingsFields",
+          "file": "src/lib/components/organisations/billing/BillingScheduleSettingsFields.svelte",
+          "definition": "[ (7) FormField ]",
+          "usedBy": 2
+        },
+        {
           "component": "BrandDecisionNote",
           "file": "src/lib/components/brand/BrandDecisionNote.svelte",
           "definition": "",
+          "usedBy": 2
+        },
+        {
+          "component": "BrandFilesPanels",
+          "file": "src/lib/components/brand/files/BrandFilesPanels.svelte",
+          "definition": "DashboardPanel{ BrandFileTable }, DashboardPanel{ (n) DocumentRow }, ?fallbackName !== null && fallba\u2026: DashboardPanel{ (n) ReachableDocumentRow }, BrandFileAddForm",
           "usedBy": 2
         },
         {
@@ -7110,9 +7965,39 @@
           "usedBy": 2
         },
         {
+          "component": "CashflowItemModal",
+          "file": "src/lib/components/books/CashflowItemModal.svelte",
+          "definition": "Modal{ CashflowItemFields, FormErrorNote, Button }",
+          "usedBy": 2
+        },
+        {
+          "component": "CashflowWeeksTable",
+          "file": "src/lib/components/books/CashflowWeeksTable.svelte",
+          "definition": "RecordsTable{ RecordsCell, (n) RecordsCell, (3) RecordsCell }",
+          "usedBy": 2
+        },
+        {
           "component": "ChangesTable",
           "file": "src/lib/components/changes/ChangesTable.svelte",
           "definition": "RecordsTable{ (3) RecordsCell }",
+          "usedBy": 2
+        },
+        {
+          "component": "ChaseInvoiceTicks",
+          "file": "src/lib/components/books/ChaseInvoiceTicks.svelte",
+          "definition": "",
+          "usedBy": 2
+        },
+        {
+          "component": "ChaserList",
+          "file": "src/lib/components/books/ChaserList.svelte",
+          "definition": "?hasChasers: (n) ChaserCard",
+          "usedBy": 2
+        },
+        {
+          "component": "ChasesTable",
+          "file": "src/lib/components/books/ChasesTable.svelte",
+          "definition": "RecordsTable{ RecordsCell, ?customerNameOf !== null: RecordsCell, (7) RecordsCell }",
           "usedBy": 2
         },
         {
@@ -7125,6 +8010,12 @@
           "component": "ClientDocumentList",
           "file": "src/lib/components/admin/documents/ClientDocumentList.svelte",
           "definition": "( ?entries as entry (entry.slug): ClientDocumentRow | EmptyState )",
+          "usedBy": 2
+        },
+        {
+          "component": "CompanyDeadlinesTable",
+          "file": "src/lib/components/deadlines/CompanyDeadlinesTable.svelte",
+          "definition": "RecordsTable{ (4) RecordsCell, RecordsCell{ ?!deadline.isDone: MarkDeadlineDoneForm } }",
           "usedBy": 2
         },
         {
@@ -7146,6 +8037,12 @@
           "usedBy": 2
         },
         {
+          "component": "CostCodingFields",
+          "file": "src/lib/components/books/CostCodingFields.svelte",
+          "definition": "(3) FormField",
+          "usedBy": 2
+        },
+        {
           "component": "DirectorAnswerEntry",
           "file": "src/lib/components/boardroom/DirectorAnswerEntry.svelte",
           "definition": "Badge",
@@ -7161,6 +8058,12 @@
           "component": "DocumentReading",
           "file": "src/lib/components/projects/documents/DocumentReading.svelte",
           "definition": "DocumentReaderBar, ( ?documentHtml !== null: DocumentProse | ?viewUrl !== null: DocumentFileView ), [ DashboardPanel{ DocumentVersionList } DashboardPanel{ DocumentInputList } ]",
+          "usedBy": 2
+        },
+        {
+          "component": "DocumentRow",
+          "file": "src/lib/components/projects/documents/DocumentRow.svelte",
+          "definition": "[ DocumentNewVersion DocumentDetailsChange DocumentRemoval ]",
           "usedBy": 2
         },
         {
@@ -7203,6 +8106,12 @@
           "component": "FirmCardView",
           "file": "src/lib/components/pipeline/FirmCardView.svelte",
           "definition": "ResearchTools, TabStrip, ( ?selectedKey === cardTabKeys.ema\u2026: CardEmail | ?selectedKey === cardTabKeys.dis\u2026: CardDiscussion | ?selectedKey === cardTabKeys.fin\u2026: CardFinancials | ?selectedKey === cardTabKeys.sum\u2026: CardSummary | ?selectedKey === cardTabKeys.ref\u2026: CardFindings | ?selectedKey === cardTabKeys.cha\u2026: ChangesTable | CardPeopleAndNotes )",
+          "usedBy": 2
+        },
+        {
+          "component": "ForecastAgainstActualTable",
+          "file": "src/lib/components/books/ForecastAgainstActualTable.svelte",
+          "definition": "RecordsTable{ (6) RecordsCell }",
           "usedBy": 2
         },
         {
@@ -7464,6 +8373,12 @@
           "usedBy": 2
         },
         {
+          "component": "ReachableDocumentRow",
+          "file": "src/lib/components/projects/documents/ReachableDocumentRow.svelte",
+          "definition": "",
+          "usedBy": 2
+        },
+        {
           "component": "SalesRegisterPage",
           "file": "src/lib/components/salesRegisters/SalesRegisterPage.svelte",
           "definition": "WorkspaceHeader, SalesSearchBox, RegisterStageTabs, ?reading.isPitchOnly: PitchStepTabs, FormOutcomeNote, ( ?clients.length === 0: EmptyState | ClientTable )",
@@ -7497,6 +8412,12 @@
           "component": "SummaryPoints",
           "file": "src/lib/components/pipeline/SummaryPoints.svelte",
           "definition": "",
+          "usedBy": 2
+        },
+        {
+          "component": "SupplierGroupField",
+          "file": "src/lib/components/books/SupplierGroupField.svelte",
+          "definition": "FormField",
           "usedBy": 2
         },
         {
@@ -7608,6 +8529,12 @@
           "usedBy": 1
         },
         {
+          "component": "AddCustomerModal",
+          "file": "src/lib/components/books/AddCustomerModal.svelte",
+          "definition": "Modal{ (4) FormField, FormErrorNote, Button }",
+          "usedBy": 1
+        },
+        {
           "component": "AddGoalForm",
           "file": "src/lib/components/goals/AddGoalForm.svelte",
           "definition": "(2) SmallCapsField, GoalHorizonField, FormErrorNote, SubmitButton",
@@ -7629,6 +8556,12 @@
           "component": "AddPersonForm",
           "file": "src/lib/components/people/AddPersonForm.svelte",
           "definition": "SubmitButton",
+          "usedBy": 1
+        },
+        {
+          "component": "AddSupplierModal",
+          "file": "src/lib/components/books/AddSupplierModal.svelte",
+          "definition": "Modal{ FormField, SupplierGroupField, FormField, FormErrorNote, Button }",
           "usedBy": 1
         },
         {
@@ -7662,6 +8595,18 @@
           "usedBy": 1
         },
         {
+          "component": "AgeBandTotals",
+          "file": "src/lib/components/books/AgeBandTotals.svelte",
+          "definition": "",
+          "usedBy": 1
+        },
+        {
+          "component": "AgedDebtsTable",
+          "file": "src/lib/components/books/AgedDebtsTable.svelte",
+          "definition": "RecordsTable{ RecordsCell, (n) RecordsCell, (2) RecordsCell }",
+          "usedBy": 1
+        },
+        {
           "component": "AgendaItemBriefing",
           "file": "src/lib/components/boardroom/AgendaItemBriefing.svelte",
           "definition": "?ownBrief !== null: OwnBriefSummary, ?briefing.canBrief: BoardBriefForm",
@@ -7677,6 +8622,36 @@
           "component": "AgendaItemFields",
           "file": "src/lib/components/boardroom/AgendaItemFields.svelte",
           "definition": "FormField, [ FormField ?canRemove: Button ]",
+          "usedBy": 1
+        },
+        {
+          "component": "AgentSkillCadenceForm",
+          "file": "src/lib/components/agentSkills/AgentSkillCadenceForm.svelte",
+          "definition": "",
+          "usedBy": 1
+        },
+        {
+          "component": "AgentSkillRow",
+          "file": "src/lib/components/agentSkills/AgentSkillRow.svelte",
+          "definition": "[ Badge CopyTextButton ], ?lastRun !== null: ?lastRun.needsAttention: Badge, AgentSkillCadenceForm",
+          "usedBy": 1
+        },
+        {
+          "component": "AgentSkillRunRow",
+          "file": "src/lib/components/agentSkills/AgentSkillRunRow.svelte",
+          "definition": "?run.needsAttention: Badge",
+          "usedBy": 1
+        },
+        {
+          "component": "AgentSkillRunsPanel",
+          "file": "src/lib/components/agentSkills/AgentSkillRunsPanel.svelte",
+          "definition": "DashboardPanel{ (n) AgentSkillRunRow }",
+          "usedBy": 1
+        },
+        {
+          "component": "AgentSkillsPanel",
+          "file": "src/lib/components/agentSkills/AgentSkillsPanel.svelte",
+          "definition": "DashboardPanel{ (n) AgentSkillRow }",
           "usedBy": 1
         },
         {
@@ -7854,6 +8829,18 @@
           "usedBy": 1
         },
         {
+          "component": "AwaitingApprovalList",
+          "file": "src/lib/components/books/AwaitingApprovalList.svelte",
+          "definition": "?canApprove: ApprovalDecisionForms",
+          "usedBy": 1
+        },
+        {
+          "component": "AwaitingApprovalPanel",
+          "file": "src/lib/components/books/AwaitingApprovalPanel.svelte",
+          "definition": "DashboardPanel{ (2) AwaitingApprovalList }",
+          "usedBy": 1
+        },
+        {
           "component": "BandsDisclosure",
           "file": "src/lib/components/taxCalculator/BandsDisclosure.svelte",
           "definition": "DisclosureMarker, BreakdownTable, ?nationalInsurance.length > 0: BreakdownTable",
@@ -7866,9 +8853,33 @@
           "usedBy": 1
         },
         {
+          "component": "BankLineCostFields",
+          "file": "src/lib/components/books/BankLineCostFields.svelte",
+          "definition": "[ FormField CostCodingFields ]",
+          "usedBy": 1
+        },
+        {
+          "component": "BankLineInvoiceField",
+          "file": "src/lib/components/books/BankLineInvoiceField.svelte",
+          "definition": "FormField",
+          "usedBy": 1
+        },
+        {
+          "component": "BankLineMatchCell",
+          "file": "src/lib/components/books/BankLineMatchCell.svelte",
+          "definition": "Button, BankLineMatchModal",
+          "usedBy": 1
+        },
+        {
+          "component": "BankLineMatchModal",
+          "file": "src/lib/components/books/BankLineMatchModal.svelte",
+          "definition": "Modal{ ( ?isMoneyIn: BankLineInvoiceField | BankLineCostFields ), FormErrorNote, Button }",
+          "usedBy": 1
+        },
+        {
           "component": "BankLinesTable",
           "file": "src/lib/components/books/BankLinesTable.svelte",
-          "definition": "RecordsTable{ (3) RecordsCell, (3) StatementFigureCell, RecordsCell }",
+          "definition": "RecordsTable{ (3) RecordsCell, (3) StatementFigureCell, RecordsCell, RecordsCell{ ?!line.isMatched: BankLineMatchCell } }",
           "usedBy": 1
         },
         {
@@ -7902,6 +8913,18 @@
           "usedBy": 1
         },
         {
+          "component": "BillDetailsCell",
+          "file": "src/lib/components/books/BillDetailsCell.svelte",
+          "definition": "Button, BillDetailsModal",
+          "usedBy": 1
+        },
+        {
+          "component": "BillDetailsModal",
+          "file": "src/lib/components/books/BillDetailsModal.svelte",
+          "definition": "Modal{ BillFields, FormErrorNote, Button }",
+          "usedBy": 1
+        },
+        {
           "component": "BilledAzureCostSection",
           "file": "src/lib/components/organisations/billing/BilledAzureCostSection.svelte",
           "definition": "DashboardPanel{ [ ?hasReading && azureCost.isHalfO\u2026: Badge Badge ] }",
@@ -7932,12 +8955,6 @@
           "usedBy": 1
         },
         {
-          "component": "BillingScheduleLineRows",
-          "file": "src/lib/components/organisations/billing/BillingScheduleLineRows.svelte",
-          "definition": "(n) BillingScheduleLineRow, Button",
-          "usedBy": 1
-        },
-        {
           "component": "BillingScheduleLinesTable",
           "file": "src/lib/components/organisations/billing/BillingScheduleLinesTable.svelte",
           "definition": "RecordsTable{ (4) RecordsCell }",
@@ -7950,21 +8967,33 @@
           "usedBy": 1
         },
         {
+          "component": "BillingSchedulePresses",
+          "file": "src/lib/components/books/BillingSchedulePresses.svelte",
+          "definition": "( ?schedule.isPaused: BooksPressButton | BooksPressButton ), [ Button FormErrorNote ]",
+          "usedBy": 1
+        },
+        {
           "component": "BillingScheduleSection",
           "file": "src/lib/components/organisations/billing/BillingScheduleSection.svelte",
           "definition": "DashboardPanel{ BillingScheduleMenu, BillingScheduleLinesTable }",
           "usedBy": 1
         },
         {
-          "component": "BillingScheduleSettingsFields",
-          "file": "src/lib/components/organisations/billing/BillingScheduleSettingsFields.svelte",
-          "definition": "[ (7) FormField ]",
+          "component": "BillingSchedulesTable",
+          "file": "src/lib/components/books/BillingSchedulesTable.svelte",
+          "definition": "RecordsTable{ (7) RecordsCell, RecordsCell{ BillingSchedulePresses } }",
           "usedBy": 1
         },
         {
-          "component": "BillingSchedulesTable",
-          "file": "src/lib/components/books/BillingSchedulesTable.svelte",
-          "definition": "RecordsTable{ (7) RecordsCell }",
+          "component": "BillsAwaitingApprovalPanel",
+          "file": "src/lib/components/books/BillsAwaitingApprovalPanel.svelte",
+          "definition": "DashboardPanel{ ?canApprove: ApprovalDecisionForms }",
+          "usedBy": 1
+        },
+        {
+          "component": "BillsMissingFromStatementTable",
+          "file": "src/lib/components/books/BillsMissingFromStatementTable.svelte",
+          "definition": "RecordsTable{ (4) RecordsCell }",
           "usedBy": 1
         },
         {
@@ -8022,12 +9051,6 @@
           "usedBy": 1
         },
         {
-          "component": "BooksPeriodForm",
-          "file": "src/lib/components/books/BooksPeriodForm.svelte",
-          "definition": "Button",
-          "usedBy": 1
-        },
-        {
           "component": "BrainConstellation",
           "file": "src/lib/components/brain/BrainConstellation.svelte",
           "definition": "?hasNeurons: ConstellationOverlays",
@@ -8052,6 +9075,18 @@
           "usedBy": 1
         },
         {
+          "component": "BrandFileAddForm",
+          "file": "src/lib/components/brand/files/BrandFileAddForm.svelte",
+          "definition": "DashboardPanel{ FormField{ (n) BrandSlotChoices }, (3) FormField, FormErrorNote, Button }",
+          "usedBy": 1
+        },
+        {
+          "component": "BrandFileTable",
+          "file": "src/lib/components/brand/files/BrandFileTable.svelte",
+          "definition": "RecordsTable{ (5) RecordsCell, ( ?own !== null: RecordsCell | ?fallback !== null && fallbackNa\u2026: RecordsCell | RecordsCell ) }",
+          "usedBy": 1
+        },
+        {
           "component": "BrandKitList",
           "file": "src/lib/components/brand/BrandKitList.svelte",
           "definition": "BrandDecisionNote",
@@ -8067,6 +9102,12 @@
           "component": "BrandLibraryTable",
           "file": "src/lib/components/brand/BrandLibraryTable.svelte",
           "definition": "RecordsTable{ RecordsCell{ LibraryPreview }, (2) RecordsCell, RecordsCell{ Badge }, RecordsCell }",
+          "usedBy": 1
+        },
+        {
+          "component": "BrandSlotChoices",
+          "file": "src/lib/components/brand/files/BrandSlotChoices.svelte",
+          "definition": "",
           "usedBy": 1
         },
         {
@@ -8228,7 +9269,7 @@
         {
           "component": "CardEmail",
           "file": "src/lib/components/pipeline/CardEmail.svelte",
-          "definition": "?approach === null: AddAnythingBox",
+          "definition": "?approach === null: AddAnythingBox, ChangeAddressModal",
           "usedBy": 1
         },
         {
@@ -8322,9 +9363,63 @@
           "usedBy": 1
         },
         {
+          "component": "CashflowItemChangeCell",
+          "file": "src/lib/components/books/CashflowItemChangeCell.svelte",
+          "definition": "Button, CashflowItemModal",
+          "usedBy": 1
+        },
+        {
+          "component": "CashflowItemFields",
+          "file": "src/lib/components/books/CashflowItemFields.svelte",
+          "definition": "[ (7) FormField ]",
+          "usedBy": 1
+        },
+        {
+          "component": "CashflowItemPlacingForm",
+          "file": "src/lib/components/books/CashflowItemPlacingForm.svelte",
+          "definition": "[ Button FormErrorNote ]",
+          "usedBy": 1
+        },
+        {
           "component": "CashflowItemsTable",
           "file": "src/lib/components/books/CashflowItemsTable.svelte",
-          "definition": "RecordsTable{ (6) RecordsCell }",
+          "definition": "RecordsTable{ (6) RecordsCell, RecordsCell{ CashflowItemPlacingForm }, RecordsCell{ CashflowItemChangeCell } }",
+          "usedBy": 1
+        },
+        {
+          "component": "CashflowSnapshotsTable",
+          "file": "src/lib/components/books/CashflowSnapshotsTable.svelte",
+          "definition": "RecordsTable{ (3) RecordsCell }",
+          "usedBy": 1
+        },
+        {
+          "component": "ChangeAddressModal",
+          "file": "src/lib/components/pipeline/ChangeAddressModal.svelte",
+          "definition": "Button, Modal{ FormField, FormErrorNote, [ Button SubmitButton ] }",
+          "usedBy": 1
+        },
+        {
+          "component": "ChaseHoldForm",
+          "file": "src/lib/components/books/ChaseHoldForm.svelte",
+          "definition": "?hold === null: [ Button FormErrorNote ], Button, FormErrorNote",
+          "usedBy": 1
+        },
+        {
+          "component": "ChaseStandingsTable",
+          "file": "src/lib/components/books/ChaseStandingsTable.svelte",
+          "definition": "RecordsTable{ (5) RecordsCell, RecordsCell{ ChaseHoldForm } }",
+          "usedBy": 1
+        },
+        {
+          "component": "ChaserCard",
+          "file": "src/lib/components/books/ChaserCard.svelte",
+          "definition": "[ (2) Button ], FormErrorNote",
+          "usedBy": 1
+        },
+        {
+          "component": "ChasesDueTable",
+          "file": "src/lib/components/books/ChasesDueTable.svelte",
+          "definition": "RecordsTable{ (4) RecordsCell }",
           "usedBy": 1
         },
         {
@@ -8712,6 +9807,12 @@
           "usedBy": 1
         },
         {
+          "component": "CompanyDeadlinesPanel",
+          "file": "src/lib/components/deadlines/CompanyDeadlinesPanel.svelte",
+          "definition": "DashboardPanel{ Button, CompanyDeadlinesTable }",
+          "usedBy": 1
+        },
+        {
           "component": "CompanyJobAdverts",
           "file": "src/lib/components/clients/CompanyJobAdverts.svelte",
           "definition": "FindJobAdvertsButton, (n) JobAdvertRow",
@@ -8946,6 +10047,24 @@
           "usedBy": 1
         },
         {
+          "component": "CostAllocationsTable",
+          "file": "src/lib/components/books/CostAllocationsTable.svelte",
+          "definition": "RecordsTable{ (3) RecordsCell }",
+          "usedBy": 1
+        },
+        {
+          "component": "CostCentreFilter",
+          "file": "src/lib/components/books/CostCentreFilter.svelte",
+          "definition": "[ FormField Button ]",
+          "usedBy": 1
+        },
+        {
+          "component": "CostPaidForm",
+          "file": "src/lib/components/books/CostPaidForm.svelte",
+          "definition": "[ Button FormErrorNote ]",
+          "usedBy": 1
+        },
+        {
           "component": "CostProjectionTable",
           "file": "src/lib/components/books/CostProjectionTable.svelte",
           "definition": "RecordsTable{ (6) RecordsCell }",
@@ -8954,6 +10073,12 @@
         {
           "component": "CostsTable",
           "file": "src/lib/components/books/CostsTable.svelte",
+          "definition": "RecordsTable{ (5) RecordsCell, RecordsCell{ ?cost.paidOn === null: CostPaidForm } }",
+          "usedBy": 1
+        },
+        {
+          "component": "CostsToMapTable",
+          "file": "src/lib/components/books/CostsToMapTable.svelte",
           "definition": "RecordsTable{ (6) RecordsCell }",
           "usedBy": 1
         },
@@ -9204,12 +10329,6 @@
           "usedBy": 1
         },
         {
-          "component": "DocumentRow",
-          "file": "src/lib/components/projects/documents/DocumentRow.svelte",
-          "definition": "[ DocumentNewVersion DocumentDetailsChange DocumentRemoval ]",
-          "usedBy": 1
-        },
-        {
           "component": "DocumentSectionList",
           "file": "src/lib/components/projects/documents/DocumentSectionList.svelte",
           "definition": "(n) DocumentRow",
@@ -9384,6 +10503,18 @@
           "usedBy": 1
         },
         {
+          "component": "DraftInvoiceForm",
+          "file": "src/lib/components/books/DraftInvoiceForm.svelte",
+          "definition": "[ BillingCustomerField (4) FormField ], BillingScheduleLineRows, FormErrorNote, Button",
+          "usedBy": 1
+        },
+        {
+          "component": "DueSoonPanel",
+          "file": "src/lib/components/deadlines/DueSoonPanel.svelte",
+          "definition": "?deadlines.length > 0: DashboardPanel{ CompanyDeadlinesTable }",
+          "usedBy": 1
+        },
+        {
           "component": "EarningTypeIcon",
           "file": "src/lib/components/taxCalculator/EarningTypeIcon.svelte",
           "definition": "",
@@ -9486,6 +10617,12 @@
           "usedBy": 1
         },
         {
+          "component": "FileStatementForm",
+          "file": "src/lib/components/books/FileStatementForm.svelte",
+          "definition": "FormField, (n) StatementLineFields, [ ?canAddRow: Button Button ], FormErrorNote",
+          "usedBy": 1
+        },
+        {
           "component": "FiledEmailCells",
           "file": "src/lib/components/clients/emails/FiledEmailCells.svelte",
           "definition": "(4) RecordsCell, RecordsCell{ Button }",
@@ -9495,6 +10632,12 @@
           "component": "FiledEmailsSection",
           "file": "src/lib/components/clients/emails/FiledEmailsSection.svelte",
           "definition": "RecordsTable{ FiledEmailCells }",
+          "usedBy": 1
+        },
+        {
+          "component": "FinalisePeriodForm",
+          "file": "src/lib/components/books/FinalisePeriodForm.svelte",
+          "definition": "[ (2) FormField Button ]",
           "usedBy": 1
         },
         {
@@ -9828,6 +10971,18 @@
           "usedBy": 1
         },
         {
+          "component": "InvoiceApprovalSection",
+          "file": "src/lib/components/books/InvoiceApprovalSection.svelte",
+          "definition": "?isAwaiting && canApprove: ApprovalDecisionForms",
+          "usedBy": 1
+        },
+        {
+          "component": "InvoiceCostsPanel",
+          "file": "src/lib/components/books/InvoiceCostsPanel.svelte",
+          "definition": "DashboardPanel",
+          "usedBy": 1
+        },
+        {
           "component": "InvoiceDateChangesTable",
           "file": "src/lib/components/books/InvoiceDateChangesTable.svelte",
           "definition": "RecordsTable{ (4) RecordsCell }",
@@ -9858,8 +11013,26 @@
           "usedBy": 1
         },
         {
+          "component": "InvoicePaymentForm",
+          "file": "src/lib/components/books/InvoicePaymentForm.svelte",
+          "definition": "[ (2) FormField ], FormErrorNote, Button",
+          "usedBy": 1
+        },
+        {
+          "component": "InvoicePressesPanel",
+          "file": "src/lib/components/books/InvoicePressesPanel.svelte",
+          "definition": "DashboardPanel{ FlashMessage, ?standing !== null: InvoiceApprovalSection, ?presses.canIssue && isCleared: BooksPressButton, ?presses.canSend: InvoiceSendForm, ?presses.canRecordPayment: InvoicePaymentForm, ?presses.canVoid: Button }, DangerConfirmModal",
+          "usedBy": 1
+        },
+        {
           "component": "InvoiceRedateForm",
           "file": "src/lib/components/books/InvoiceRedateForm.svelte",
+          "definition": "FormField, FormErrorNote, Button",
+          "usedBy": 1
+        },
+        {
+          "component": "InvoiceSendForm",
+          "file": "src/lib/components/books/InvoiceSendForm.svelte",
           "definition": "FormField, FormErrorNote, Button",
           "usedBy": 1
         },
@@ -10110,6 +11283,18 @@
           "usedBy": 1
         },
         {
+          "component": "MapCostForm",
+          "file": "src/lib/components/books/MapCostForm.svelte",
+          "definition": "(n) MapCostRow, Button, FormErrorNote",
+          "usedBy": 1
+        },
+        {
+          "component": "MapCostRow",
+          "file": "src/lib/components/books/MapCostRow.svelte",
+          "definition": "(2) FormField",
+          "usedBy": 1
+        },
+        {
           "component": "MapProductsTable",
           "file": "src/lib/components/organisations/workflowMap/MapProductsTable.svelte",
           "definition": "RecordsTable{ (4) RecordsCell }",
@@ -10122,9 +11307,21 @@
           "usedBy": 1
         },
         {
+          "component": "MarginTable",
+          "file": "src/lib/components/books/MarginTable.svelte",
+          "definition": "RecordsTable{ (6) RecordsCell }",
+          "usedBy": 1
+        },
+        {
           "component": "MarkAllReadForm",
           "file": "src/lib/components/projects/MarkAllReadForm.svelte",
           "definition": "SubmitButton",
+          "usedBy": 1
+        },
+        {
+          "component": "MarkDeadlineDoneForm",
+          "file": "src/lib/components/deadlines/MarkDeadlineDoneForm.svelte",
+          "definition": "Button",
           "usedBy": 1
         },
         {
@@ -10269,6 +11466,12 @@
           "component": "NeuronTooltip",
           "file": "src/lib/components/brain/NeuronTooltip.svelte",
           "definition": "",
+          "usedBy": 1
+        },
+        {
+          "component": "NewBillingScheduleForm",
+          "file": "src/lib/components/books/NewBillingScheduleForm.svelte",
+          "definition": "BillingCustomerField, BillingScheduleSettingsFields, BillingScheduleLineRows, FormErrorNote, Button",
           "usedBy": 1
         },
         {
@@ -10602,6 +11805,48 @@
           "usedBy": 1
         },
         {
+          "component": "PayRunApprovalPanel",
+          "file": "src/lib/components/books/PayRunApprovalPanel.svelte",
+          "definition": "DashboardPanel{ ?canPress: BooksPressButton }",
+          "usedBy": 1
+        },
+        {
+          "component": "PayRunDayForm",
+          "file": "src/lib/components/books/PayRunDayForm.svelte",
+          "definition": "[ FormField Button ]",
+          "usedBy": 1
+        },
+        {
+          "component": "PayRunDraftForm",
+          "file": "src/lib/components/books/PayRunDraftForm.svelte",
+          "definition": "(n) PayeeTickRow, FormErrorNote, Button",
+          "usedBy": 1
+        },
+        {
+          "component": "PayRunLinesTable",
+          "file": "src/lib/components/books/PayRunLinesTable.svelte",
+          "definition": "RecordsTable{ (4) RecordsCell }",
+          "usedBy": 1
+        },
+        {
+          "component": "PayRunsTable",
+          "file": "src/lib/components/books/PayRunsTable.svelte",
+          "definition": "RecordsTable{ (3) RecordsCell, RecordsCell{ Badge }, RecordsCell, RecordsCell{ ?run.status === drawnUpRun: BooksPressButton } }",
+          "usedBy": 1
+        },
+        {
+          "component": "PayablesTable",
+          "file": "src/lib/components/books/PayablesTable.svelte",
+          "definition": "RecordsTable{ RecordsCell{ ?payable.isOverdue: Badge }, (4) RecordsCell, RecordsCell{ Badge } }",
+          "usedBy": 1
+        },
+        {
+          "component": "PayeeTickRow",
+          "file": "src/lib/components/books/PayeeTickRow.svelte",
+          "definition": "",
+          "usedBy": 1
+        },
+        {
           "component": "PaymentTimeline",
           "file": "src/lib/components/taxCalculator/PaymentTimeline.svelte",
           "definition": "",
@@ -10731,6 +11976,12 @@
           "component": "PickedFromNote",
           "file": "src/lib/components/pipeline/PickedFromNote.svelte",
           "definition": "",
+          "usedBy": 1
+        },
+        {
+          "component": "PipelineFilters",
+          "file": "src/lib/components/pipeline/PipelineFilters.svelte",
+          "definition": "?isFitShown || isCashShown: ?isFitShown: (n) CountedFilterChip, ?isCashShown: (n) CountedFilterChip",
           "usedBy": 1
         },
         {
@@ -11214,12 +12465,6 @@
           "usedBy": 1
         },
         {
-          "component": "ReachableDocumentRow",
-          "file": "src/lib/components/projects/documents/ReachableDocumentRow.svelte",
-          "definition": "",
-          "usedBy": 1
-        },
-        {
           "component": "ReachableDocuments",
           "file": "src/lib/components/projects/documents/ReachableDocuments.svelte",
           "definition": "?holdings.length > 0: (n) DocumentHoldingList",
@@ -11240,13 +12485,37 @@
         {
           "component": "ReadyRankingList",
           "file": "src/lib/components/pipeline/ReadyRankingList.svelte",
-          "definition": "ReadyRankingRow{ TabStrip }",
+          "definition": "ReadyRankingRow{ TabStrip, ?isTicking: TickedLineUpBar }",
           "usedBy": 1
         },
         {
           "component": "ReadyRankingRow",
           "file": "src/lib/components/pipeline/ReadyRankingRow.svelte",
           "definition": "",
+          "usedBy": 1
+        },
+        {
+          "component": "RecordApproverForm",
+          "file": "src/lib/components/books/RecordApproverForm.svelte",
+          "definition": "[ Button FormErrorNote ]",
+          "usedBy": 1
+        },
+        {
+          "component": "RecordApproversTable",
+          "file": "src/lib/components/books/RecordApproversTable.svelte",
+          "definition": "RecordsTable{ RecordsCell, RecordsCell{ ?canChoose && !approver.isFixed: RecordApproverForm }, RecordsCell }",
+          "usedBy": 1
+        },
+        {
+          "component": "RecordChaseForm",
+          "file": "src/lib/components/books/RecordChaseForm.svelte",
+          "definition": "ChaseInvoiceTicks, [ (2) FormField ], FormField, [ (3) FormField ], Button, FormErrorNote",
+          "usedBy": 1
+        },
+        {
+          "component": "RecordCostForm",
+          "file": "src/lib/components/books/RecordCostForm.svelte",
+          "definition": "[ (3) FormField CostCodingFields BillFields ], FormErrorNote, Button",
           "usedBy": 1
         },
         {
@@ -11277,6 +12546,12 @@
           "component": "ReplyForm",
           "file": "src/lib/components/pipeline/ReplyForm.svelte",
           "definition": "(3) FormField, Button",
+          "usedBy": 1
+        },
+        {
+          "component": "ReportListTable",
+          "file": "src/lib/components/books/ReportListTable.svelte",
+          "definition": "RecordsTable{ (3) RecordsCell }",
           "usedBy": 1
         },
         {
@@ -11319,6 +12594,24 @@
           "component": "SalesScoreboardTable",
           "file": "src/lib/components/sales/SalesScoreboardTable.svelte",
           "definition": "RecordsTable{ (5) RecordsCell }",
+          "usedBy": 1
+        },
+        {
+          "component": "SalesSkillHistory",
+          "file": "src/lib/components/salesSkills/SalesSkillHistory.svelte",
+          "definition": "(n) SalesSkillVersionRow",
+          "usedBy": 1
+        },
+        {
+          "component": "SalesSkillPanel",
+          "file": "src/lib/components/salesSkills/SalesSkillPanel.svelte",
+          "definition": "DashboardPanel{ FormField, SubmitButton, SalesSkillHistory }",
+          "usedBy": 1
+        },
+        {
+          "component": "SalesSkillVersionRow",
+          "file": "src/lib/components/salesSkills/SalesSkillVersionRow.svelte",
+          "definition": "SubmitButton",
           "usedBy": 1
         },
         {
@@ -11514,9 +12807,33 @@
           "usedBy": 1
         },
         {
-          "component": "StatementTable",
-          "file": "src/lib/components/books/StatementTable.svelte",
-          "definition": "RecordsTable{ RecordsCell, StatementFigureCell }",
+          "component": "StatementBalancesPanel",
+          "file": "src/lib/components/books/StatementBalancesPanel.svelte",
+          "definition": "DashboardPanel",
+          "usedBy": 1
+        },
+        {
+          "component": "StatementLineFields",
+          "file": "src/lib/components/books/StatementLineFields.svelte",
+          "definition": "",
+          "usedBy": 1
+        },
+        {
+          "component": "StatementLineMatchForm",
+          "file": "src/lib/components/books/StatementLineMatchForm.svelte",
+          "definition": "[ Button FormErrorNote ]",
+          "usedBy": 1
+        },
+        {
+          "component": "StatementLinesTable",
+          "file": "src/lib/components/books/StatementLinesTable.svelte",
+          "definition": "RecordsTable{ (4) RecordsCell, RecordsCell{ StatementLineMatchForm } }",
+          "usedBy": 1
+        },
+        {
+          "component": "StatementsTable",
+          "file": "src/lib/components/books/StatementsTable.svelte",
+          "definition": "RecordsTable{ (3) RecordsCell }",
           "usedBy": 1
         },
         {
@@ -11667,6 +12984,24 @@
           "component": "SummariseReadyPrompt",
           "file": "src/lib/components/pipeline/SummariseReadyPrompt.svelte",
           "definition": "?batch.length > 0: CopyTextButton",
+          "usedBy": 1
+        },
+        {
+          "component": "SupplierBillsTable",
+          "file": "src/lib/components/books/SupplierBillsTable.svelte",
+          "definition": "RecordsTable{ (7) RecordsCell, RecordsCell{ BillDetailsCell } }",
+          "usedBy": 1
+        },
+        {
+          "component": "SupplierSettingsForm",
+          "file": "src/lib/components/books/SupplierSettingsForm.svelte",
+          "definition": "[ SupplierGroupField FormField FormErrorNote Button ]",
+          "usedBy": 1
+        },
+        {
+          "component": "SuppliersTable",
+          "file": "src/lib/components/books/SuppliersTable.svelte",
+          "definition": "RecordsTable{ (5) RecordsCell }",
           "usedBy": 1
         },
         {
@@ -12030,6 +13365,12 @@
           "usedBy": 1
         },
         {
+          "component": "TaxRegistrationsForm",
+          "file": "src/lib/components/deadlines/TaxRegistrationsForm.svelte",
+          "definition": "DashboardPanel{ (2) FormField, Button }",
+          "usedBy": 1
+        },
+        {
           "component": "TaxYearSelect",
           "file": "src/lib/components/taxCalculator/TaxYearSelect.svelte",
           "definition": "InlineField",
@@ -12063,6 +13404,12 @@
           "component": "ThemeChoiceDot",
           "file": "src/lib/components/site/ThemeChoiceDot.svelte",
           "definition": "",
+          "usedBy": 1
+        },
+        {
+          "component": "TickedLineUpBar",
+          "file": "src/lib/components/pipeline/TickedLineUpBar.svelte",
+          "definition": "?hasTicked: Button, Button, ?!isAllTicked: Button",
           "usedBy": 1
         },
         {
@@ -12111,6 +13458,18 @@
           "component": "TransferOwnershipForm",
           "file": "src/lib/components/members/TransferOwnershipForm.svelte",
           "definition": "SmallCapsField, FormErrorNote, SubmitButton",
+          "usedBy": 1
+        },
+        {
+          "component": "TrustFactForm",
+          "file": "src/lib/components/admin/TrustFactForm.svelte",
+          "definition": "(5) FormField, SubmitButton",
+          "usedBy": 1
+        },
+        {
+          "component": "TrustFactList",
+          "file": "src/lib/components/admin/TrustFactList.svelte",
+          "definition": "( ?facts.length === 0: EmptyState | ?fact.hasLapsed: Badge )",
           "usedBy": 1
         },
         {
@@ -12252,6 +13611,12 @@
           "usedBy": 1
         },
         {
+          "component": "WeekEntriesTable",
+          "file": "src/lib/components/books/WeekEntriesTable.svelte",
+          "definition": "RecordsTable{ (6) RecordsCell }",
+          "usedBy": 1
+        },
+        {
           "component": "WhatIfCard",
           "file": "src/lib/components/taxCalculator/WhatIfCard.svelte",
           "definition": "WidgetIcon",
@@ -12300,6 +13665,12 @@
           "usedBy": 1
         },
         {
+          "component": "WriteChaserForm",
+          "file": "src/lib/components/books/WriteChaserForm.svelte",
+          "definition": "ChaseInvoiceTicks, (4) FormField, Button, FormErrorNote",
+          "usedBy": 1
+        },
+        {
           "component": "YearComparisonCard",
           "file": "src/lib/components/taxCalculator/YearComparisonCard.svelte",
           "definition": "",
@@ -12325,16 +13696,624 @@
         }
       ]
     },
+    "connectorCoverage": {
+      "name": "connectorCoverage",
+      "summary": {
+        "connectorFiles": 1232,
+        "siteCommands": 386,
+        "commandsWithoutConnector": 69
+      },
+      "offenders": {
+        "withoutConnector": [
+          {
+            "file": "src/lib/server/admin/deleteUserAccount.ts",
+            "name": "deleteUserAccount",
+            "line": 3,
+            "reachedFrom": [
+              "src/routes/admin/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/admin/getAdminUserList.ts",
+            "name": "getAdminUserList",
+            "line": 12,
+            "reachedFrom": [
+              "src/routes/admin/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/admin/setAccountRestriction.ts",
+            "name": "setAccountRestriction",
+            "line": 3,
+            "reachedFrom": [
+              "src/routes/admin/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/admin/setStaffAccess.ts",
+            "name": "setStaffAccess",
+            "line": 3,
+            "reachedFrom": [
+              "src/routes/admin/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/approachLineUp/lineUpWriter.ts",
+            "name": "writeLinedUp",
+            "line": 18,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/clients/picked/[companyNumber]/+page.server.ts",
+              "src/routes/clients/pipeline/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/approachLineUp/lineUpWriter.ts",
+            "name": "clearLinedUp",
+            "line": 28,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/clients/picked/[companyNumber]/+page.server.ts",
+              "src/routes/clients/pipeline/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/approaches/approachSending.ts",
+            "name": "writeApproachSending",
+            "line": 13,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/clients/picked/[companyNumber]/+page.server.ts",
+              "src/routes/clients/pipeline/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/approaches/optOutOfApproaches.ts",
+            "name": "optOutOfApproaches",
+            "line": 23,
+            "reachedFrom": [
+              "src/routes/approach/stop/[token]/+page.server.ts",
+              "src/routes/approach/stop/[token]/one-click/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/auth/saveDisplayName.ts",
+            "name": "saveDisplayName",
+            "line": 3,
+            "reachedFrom": [
+              "src/routes/account/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/billing/booksStripeEvents.ts",
+            "name": "booksStripeEvents",
+            "line": 13,
+            "reachedFrom": [
+              "src/routes/api/stripe-webhook/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/billing/claimStripeEvent.ts",
+            "name": "claimStripeEvent",
+            "line": 13,
+            "reachedFrom": [
+              "src/routes/api/stripe-webhook/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/bankFeeds/bankFeeds.ts",
+            "name": "keepBankFeedToken",
+            "line": 55,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/organisations/[organisationId=uuid]/books/bank/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/bankFeeds/bankFeeds.ts",
+            "name": "readFeedTokenFor",
+            "line": 67,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/organisations/[organisationId=uuid]/books/bank/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/bankFeeds/bankFeeds.ts",
+            "name": "forgetBankFeed",
+            "line": 74,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/organisations/[organisationId=uuid]/books/bank/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/bankFeeds/bankFeeds.ts",
+            "name": "recordFeedRun",
+            "line": 80,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/organisations/[organisationId=uuid]/books/bank/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/cashflowSnapshots/snapshotRecords.ts",
+            "name": "keepCashflowSnapshot",
+            "line": 42,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/organisations/[organisationId=uuid]/books/cashflow/+page.server.ts",
+              "src/routes/organisations/[organisationId=uuid]/books/cashflow/snapshots/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/buildModels/saveBuildModels.ts",
+            "name": "saveBuildModel",
+            "line": 4,
+            "reachedFrom": [
+              "src/routes/admin/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/buildModels/saveBuildModels.ts",
+            "name": "removeBuildModel",
+            "line": 15,
+            "reachedFrom": [
+              "src/routes/admin/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/buildModels/saveBuildModels.ts",
+            "name": "setReviewModel",
+            "line": 20,
+            "reachedFrom": [
+              "src/routes/admin/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/chat/createChatWhiteboard.ts",
+            "name": "createChatWhiteboard",
+            "line": 27,
+            "reachedFrom": [
+              "src/routes/organisations/[organisationId=uuid]/chat/[roomId=uuid]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/chat/readChatUnreadCounts.ts",
+            "name": "listChatRoomsWithUnread",
+            "line": 30,
+            "reachedFrom": [
+              "src/routes/organisations/[organisationId=uuid]/chat/+page.server.ts",
+              "src/routes/organisations/[organisationId=uuid]/chat/[roomId=uuid]/+page.server.ts",
+              "src/routes/terms/skills/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/chat/saveChatWhiteboard.ts",
+            "name": "saveChatWhiteboard",
+            "line": 52,
+            "reachedFrom": [
+              "src/routes/organisations/[organisationId=uuid]/chat/[roomId=uuid]/whiteboards/[whiteboardId=uuid]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/chat/seedTemplateRooms.ts",
+            "name": "seedTemplateRooms",
+            "line": 12,
+            "reachedFrom": [
+              "src/routes/organisations/[organisationId=uuid]/chat/+page.server.ts",
+              "src/routes/organisations/[organisationId=uuid]/chat/[roomId=uuid]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/chat/seedTemplateRooms.ts",
+            "name": "readRoomsOpeningTheTemplates",
+            "line": 26,
+            "reachedFrom": [
+              "src/routes/organisations/[organisationId=uuid]/chat/+page.server.ts",
+              "src/routes/organisations/[organisationId=uuid]/chat/[roomId=uuid]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/companyDeadlines/keptDeadlineMarks.ts",
+            "name": "keepDeadlineWarned",
+            "line": 20,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/organisations/[organisationId=uuid]/deadlines/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/contractPacks/clientPackSteps.ts",
+            "name": "keepPackComment",
+            "line": 17,
+            "reachedFrom": [
+              "src/routes/portal/contract/+page.server.ts",
+              "src/routes/portal/contract/[documentId=uuid]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/contractPacks/clientPackSteps.ts",
+            "name": "keepPackSignature",
+            "line": 26,
+            "reachedFrom": [
+              "src/routes/portal/contract/+page.server.ts",
+              "src/routes/portal/contract/[documentId=uuid]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/coverage/districtCoverWriter.ts",
+            "name": "askForCover",
+            "line": 48,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/clients/patches/+page.server.ts",
+              "src/routes/clients/pipeline/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/coverage/districtCoverWriter.ts",
+            "name": "saveReadingOrder",
+            "line": 56,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/clients/patches/+page.server.ts",
+              "src/routes/clients/pipeline/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/coverage/readTerritoryCoverage.ts",
+            "name": "readTerritoryCoverage",
+            "line": 16,
+            "reachedFrom": [
+              "src/routes/clients/patches/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/demo/demoStore.ts",
+            "name": "createDemoBusiness",
+            "line": 9,
+            "reachedFrom": [
+              "src/routes/api/demo/[token]/mcp/+server.ts",
+              "src/routes/demo/+page.server.ts",
+              "src/routes/demo/[token]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/demo/demoStore.ts",
+            "name": "saveDemoBusiness",
+            "line": 30,
+            "reachedFrom": [
+              "src/routes/api/demo/[token]/mcp/+server.ts",
+              "src/routes/demo/+page.server.ts",
+              "src/routes/demo/[token]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/deployWindows/recordDeployWindow.ts",
+            "name": "recordTimedWindow",
+            "line": 8,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/projects/[projectId]/+page.server.ts",
+              "src/routes/projects/[projectId]/staged/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/deploys/recordDeploy.ts",
+            "name": "recordDeploy",
+            "line": 7,
+            "reachedFrom": [
+              "src/routes/api/github-webhook/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/enquiries/recordWebsiteEnquiry.ts",
+            "name": "recordWebsiteEnquiry",
+            "line": 13,
+            "reachedFrom": [
+              "src/routes/contact/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/leadFirstTerms/acceptFirstTerms.ts",
+            "name": "acceptFirstTerms",
+            "line": 9,
+            "reachedFrom": [
+              "src/routes/first-terms/[token]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/mainRuns/recordMainRun.ts",
+            "name": "recordMainRun",
+            "line": 11,
+            "reachedFrom": [
+              "src/routes/api/github-webhook/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/mergeDeploys/recordCommitCheck.ts",
+            "name": "recordCommitCheck",
+            "line": 10,
+            "reachedFrom": [
+              "src/routes/api/github-webhook/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/mergeDeploys/recordCommitCheck.ts",
+            "name": "startCommitCheck",
+            "line": 27,
+            "reachedFrom": [
+              "src/routes/api/github-webhook/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/mergeDeploys/reopenFailedMerge.ts",
+            "name": "reopenFailedMerge",
+            "line": 13,
+            "reachedFrom": [
+              "src/routes/api/github-webhook/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/news/gathering/fileGatheredStories.ts",
+            "name": "fileGatheredStories",
+            "line": 15,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/newsletter/newsletterSignUps.ts",
+            "name": "recordNewsletterSignUp",
+            "line": 8,
+            "reachedFrom": [
+              "src/routes/newsletter/+page.server.ts",
+              "src/routes/newsletter/unsubscribe/[token]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/newsletter/unsubscribeFromNewsletter.ts",
+            "name": "unsubscribeFromNewsletter",
+            "line": 21,
+            "reachedFrom": [
+              "src/routes/newsletter/unsubscribe/[token]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/notifications/markSubjectNotificationsRead.ts",
+            "name": "markSubjectNotificationsRead",
+            "line": 11,
+            "reachedFrom": [
+              "src/routes/notifications/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/oauth/exchangeAuthorizationCode.ts",
+            "name": "exchangeAuthorizationCode",
+            "line": 8,
+            "reachedFrom": [
+              "src/routes/oauth/token/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/oauth/issueAuthorizationCode.ts",
+            "name": "issueAuthorizationCode",
+            "line": 6,
+            "reachedFrom": [
+              "src/routes/oauth/authorize/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/oauth/oauthTokens.ts",
+            "name": "issueTokensFor",
+            "line": 28,
+            "reachedFrom": [
+              "src/routes/.well-known/oauth-protected-resource/api/mcp/organisations/[organisationId=uuid]/+server.ts",
+              "src/routes/[register=salesRegister]/[clientId]/+page.server.ts",
+              "src/routes/api/mcp/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/oauth/oauthTokens.ts",
+            "name": "revokeToken",
+            "line": 43,
+            "reachedFrom": [
+              "src/routes/.well-known/oauth-protected-resource/api/mcp/organisations/[organisationId=uuid]/+server.ts",
+              "src/routes/[register=salesRegister]/[clientId]/+page.server.ts",
+              "src/routes/api/mcp/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/oauth/registerOauthClient.ts",
+            "name": "registerOauthClient",
+            "line": 24,
+            "reachedFrom": [
+              "src/routes/oauth/register/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/people/addAnythingToPerson.ts",
+            "name": "recordPersonFile",
+            "line": 61,
+            "reachedFrom": [
+              "src/routes/people/[personId]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/preOnboarding/answersPage.ts",
+            "name": "saveBooking",
+            "line": 34,
+            "reachedFrom": [
+              "src/routes/approach/meet/[token]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/preOnboarding/invitationWriter.ts",
+            "name": "stampSending",
+            "line": 31,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/preOnboarding/sendMeetingInvites.ts",
+            "name": "sendMeetingInvites",
+            "line": 14,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/approach/meet/[token]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/premises/premisesWriter.ts",
+            "name": "upsertPremises",
+            "line": 9,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/premises/premisesWriter.ts",
+            "name": "markPremisesGone",
+            "line": 21,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/premises/premisesWriter.ts",
+            "name": "recordAuthoritySweep",
+            "line": 31,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/projects/setTaskDueDate.ts",
+            "name": "setTaskDueDate",
+            "line": 4,
+            "reachedFrom": [
+              "src/routes/projects/[projectId]/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/projects/setTaskStoryPoints.ts",
+            "name": "setTaskStoryPoints",
+            "line": 3,
+            "reachedFrom": [
+              "src/routes/api/github-webhook/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/refactor/markRefactorRoundRaised.ts",
+            "name": "markRefactorRoundRaised",
+            "line": 3,
+            "reachedFrom": [
+              "src/routes/api/github-webhook/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/register/filingsWriter.ts",
+            "name": "readCompaniesToCheck",
+            "line": 7,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/clients/picked/[companyNumber]/+page.server.ts",
+              "src/routes/clients/pipeline/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/register/filingsWriter.ts",
+            "name": "storeFilings",
+            "line": 24,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/clients/picked/[companyNumber]/+page.server.ts",
+              "src/routes/clients/pipeline/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/register/filingsWriter.ts",
+            "name": "recordCompanyChecked",
+            "line": 43,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts",
+              "src/routes/clients/picked/[companyNumber]/+page.server.ts",
+              "src/routes/clients/pipeline/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/register/matchRegisterCompanies.ts",
+            "name": "matchRegisterCompanies",
+            "line": 7,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/register/recordFiledFigures.ts",
+            "name": "recordFiledFigures",
+            "line": 5,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/register/recordStatusNote.ts",
+            "name": "recordStatusNote",
+            "line": 11,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/salesScoreboard/scoreboardSendingRecord.ts",
+            "name": "recordScoreboardSent",
+            "line": 13,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/salesSearch/findSalesRecords.ts",
+            "name": "findSalesRecords",
+            "line": 6,
+            "reachedFrom": [
+              "src/routes/clients/search/+page.server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/termsAcceptance/termsAcceptances.ts",
+            "name": "recordTermsAcceptance",
+            "line": 31,
+            "reachedFrom": [
+              "src/routes/.well-known/oauth-protected-resource/api/mcp/organisations/[organisationId=uuid]/+server.ts",
+              "src/routes/api/mcp/+server.ts",
+              "src/routes/api/mcp/organisations/[organisationId=uuid]/+server.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/trustFacts/flagLapsedTrustFacts.ts",
+            "name": "flagLapsedTrustFacts",
+            "line": 7,
+            "reachedFrom": [
+              "src/routes/api/watch/[source]/+server.ts"
+            ]
+          }
+        ]
+      }
+    },
     "fileAreas": {
       "name": "fileAreas",
       "summary": {
-        "totalFiles": 7907,
-        "backend": 2146,
-        "frontend": 1473,
-        "shared": 1366,
-        "tests": 1347,
-        "api": 950,
-        "database": 340,
+        "totalFiles": 8523,
+        "backend": 2346,
+        "frontend": 1603,
+        "shared": 1512,
+        "tests": 1424,
+        "api": 991,
+        "database": 362,
         "tooling": 170,
         "docs": 96,
         "infrastructure": 19
@@ -12342,37 +14321,37 @@
       "offenders": [
         {
           "area": "backend",
-          "files": 2146,
-          "sourceFiles": 2133,
-          "sourceLines": 72556
+          "files": 2346,
+          "sourceFiles": 2333,
+          "sourceLines": 78162
         },
         {
           "area": "frontend",
-          "files": 1473,
-          "sourceFiles": 1343,
-          "sourceLines": 44568
+          "files": 1603,
+          "sourceFiles": 1473,
+          "sourceLines": 48548
         },
         {
           "area": "shared",
-          "files": 1366,
-          "sourceFiles": 1347,
-          "sourceLines": 47790
+          "files": 1512,
+          "sourceFiles": 1493,
+          "sourceLines": 52349
         },
         {
           "area": "tests",
-          "files": 1347,
-          "sourceFiles": 1326,
-          "sourceLines": 61583
+          "files": 1424,
+          "sourceFiles": 1403,
+          "sourceLines": 64525
         },
         {
           "area": "api",
-          "files": 950,
-          "sourceFiles": 949,
-          "sourceLines": 42025
+          "files": 991,
+          "sourceFiles": 990,
+          "sourceLines": 43992
         },
         {
           "area": "database",
-          "files": 340,
+          "files": 362,
           "sourceFiles": 8,
           "sourceLines": 254
         },
@@ -12399,9 +14378,9 @@
     "inputValidation": {
       "name": "inputValidation",
       "summary": {
-        "schemaTables": 308,
+        "schemaTables": 332,
         "limitedColumns": 0,
-        "writeDoors": 565,
+        "writeDoors": 615,
         "unvalidatedDoors": 0,
         "looserLimits": 0
       },
@@ -12413,15 +14392,35 @@
     "duplication": {
       "name": "duplication",
       "summary": {
-        "clones": 11,
-        "duplicatedLines": 76,
-        "totalLines": 272451,
-        "duplicatedPercentage": 0.03
+        "clones": 14,
+        "duplicatedLines": 114,
+        "totalLines": 292133,
+        "duplicatedPercentage": 0.04
       },
       "offenders": [
         {
+          "file": "src/lib/server/companyDeadlines/deadlineMarksMigration.test.ts",
+          "duplicatedLineInstances": 25
+        },
+        {
+          "file": "src/lib/server/companyDeadlines/taxRegistrationsMigration.test.ts",
+          "duplicatedLineInstances": 14
+        },
+        {
           "file": "src/lib/server/mcp/actions/brandContentReadActions.test.ts",
           "duplicatedLineInstances": 13
+        },
+        {
+          "file": "src/routes/organisations/[organisationId=uuid]/books/invoices/new-schedule/+page.server.ts",
+          "duplicatedLineInstances": 13
+        },
+        {
+          "file": "src/routes/organisations/[organisationId=uuid]/books/invoices/new/+page.server.ts",
+          "duplicatedLineInstances": 13
+        },
+        {
+          "file": "src/lib/server/companyDeadlines/companyDatesMigration.test.ts",
+          "duplicatedLineInstances": 11
         },
         {
           "file": "src/lib/server/boardroom/addBoardroomRecordPaper.test.ts",
@@ -12457,26 +14456,6 @@
         },
         {
           "file": "src/lib/server/mcp/actions/brandContentChannelActions.test.ts",
-          "duplicatedLineInstances": 7
-        },
-        {
-          "file": "src/lib/server/mcp/actions/businessBrainActions.test.ts",
-          "duplicatedLineInstances": 7
-        },
-        {
-          "file": "src/lib/server/mcp/actions/businessBrainPageFiles.test.ts",
-          "duplicatedLineInstances": 7
-        },
-        {
-          "file": "src/lib/server/mcp/actions/companyAddressSummary.test.ts",
-          "duplicatedLineInstances": 7
-        },
-        {
-          "file": "src/lib/server/mcp/actions/companyScopedSummary.test.ts",
-          "duplicatedLineInstances": 7
-        },
-        {
-          "file": "src/lib/server/projects/projectsPageCompanyFilter.test.ts",
           "duplicatedLineInstances": 7
         }
       ]

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from ..score.element_keys import ElementKey
 from ..score.elements import ELEMENTS
+from .connector_steps import connectorSteps
 from .door_steps import doorSteps
 
 SWEEP = "Pass 5 — The sweep to zero"
@@ -10,7 +11,7 @@ HANDLED_BY_EARLIER_PASSES = {
     ElementKey.filesOverLimit, ElementKey.worstFile, ElementKey.orphans,
     ElementKey.predictedFiles, ElementKey.entityFileCounts, ElementKey.handRolledWidgets,
 }
-DOORS_INTO_THE_DATA = ElementKey.unvalidatedWrites
+STEPS_OF_THEIR_OWN = {ElementKey.unvalidatedWrites: doorSteps, ElementKey.commandsWithoutConnector: connectorSteps}
 
 
 def checkNameFor(elementKey: str) -> str:
@@ -29,8 +30,9 @@ def elementStep(row: dict) -> dict:
 
 
 def stepsForElement(row: dict, audit: dict) -> list[dict]:
-    if row["key"] == DOORS_INTO_THE_DATA:
-        return doorSteps(SWEEP, audit["details"].get(checkNameFor(row["key"]), {}))
+    stepsOfItsOwn = STEPS_OF_THEIR_OWN.get(row["key"])
+    if stepsOfItsOwn:
+        return stepsOfItsOwn(SWEEP, audit["details"].get(checkNameFor(row["key"]), {}))
     return [elementStep(row)]
 
 

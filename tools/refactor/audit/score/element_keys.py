@@ -21,3 +21,4 @@ class ElementKey:
     gluedAccessors = "gluedAccessors"
     handRolledWidgets = "handRolledWidgets"
     unvalidatedWrites = "unvalidatedWrites"
+    commandsWithoutConnector = "commandsWithoutConnector"

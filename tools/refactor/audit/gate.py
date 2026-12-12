@@ -35,6 +35,7 @@ RATCHETED_FIGURES = [
     figures.BOXED_CONTENT_WIDGETS,
     figures.UNVALIDATED_DOORS,
     figures.LOOSER_LIMITS,
+    figures.COMMANDS_WITHOUT_CONNECTOR,
 ]
 PASSED = "Gate passed: no figure regressed against the baseline."
 FAILED = "Gate FAILED:"
