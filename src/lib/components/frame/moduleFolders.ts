@@ -17,7 +17,8 @@ const moduleFolders: Record<OrganisationModule, ModuleFolder> = {
 	boardroom: { group: 'more', label: 'Boardroom', icon: 'presentation' },
 	news: { group: 'more', label: 'Business News', icon: 'newspaper' },
 	chat: { group: 'more', label: 'Chat', icon: 'messagesSquare' },
-	deadlines: { group: 'more', label: 'Deadlines', icon: 'calendar' }
+	deadlines: { group: 'more', label: 'Deadlines', icon: 'calendar' },
+	staff: { group: 'more', label: 'Staff', icon: 'users' }
 };
 
 /** A page a module keeps beneath its own, listed after it in the same folder. */

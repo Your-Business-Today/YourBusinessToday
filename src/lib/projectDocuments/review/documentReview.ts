@@ -18,8 +18,16 @@ export type DocumentReview = {
 	summary: string;
 	reviewedBy: string | null;
 	reviewedAt: string;
+	positionsUsed: PositionUsed[] | null;
+	reviewedWith: string | null;
 	clauses: ReviewedClause[];
 };
 
+/** A position as it stood when a review was written against it. */
+export type PositionUsed = { topic: string; stance: string; fallback: string | null };
+
 /** A review as a Claude files it, before it is kept. */
 export type ReviewFiled = { documentId: string; versionNumber: number; summary: string; clauses: ReviewedClause[] };
+
+/** What a filed review was read against: the company's positions as they stood, and the steps followed. */
+export type ReviewBasis = { positionsUsed: PositionUsed[]; reviewedWith: string };
