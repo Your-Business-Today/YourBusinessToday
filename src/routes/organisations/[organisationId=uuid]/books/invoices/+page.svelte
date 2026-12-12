@@ -7,6 +7,9 @@
 	import Button from '$lib/components/site/Button.svelte';
 	import AddCustomerModal from '$lib/components/books/AddCustomerModal.svelte';
 	import BillingSchedulesTable from '$lib/components/books/BillingSchedulesTable.svelte';
+	import BillingRunModal from '$lib/components/books/BillingRunModal.svelte';
+	import { dueSchedulesOf } from '$lib/data/books/page/billingRunPreview';
+	import { ukClockAt } from '$lib/data/ukClock';
 	import BooksCustomersTable from '$lib/components/books/BooksCustomersTable.svelte';
 	import InvoicesTable from '$lib/components/books/InvoicesTable.svelte';
 	import { invoicesPageTabsOf, isInvoiceTab } from '$lib/components/books/invoicesPageTabs';
@@ -32,6 +35,8 @@
 	const invoiceHrefOf = (invoice: InvoiceRow) => booksInvoicePathOf(booksOrganisation.id, invoice.id);
 	const pressMessage = $derived(form?.pressMessage);
 	let isAddingCustomer = $state(false);
+	let isRunningSchedules = $state(false);
+	const dueSchedules = $derived(dueSchedulesOf(page.schedules, page.customers, ukClockAt(new Date()).date));
 
 	function pickTab(key: string) {
 		selectedTab = key as InvoicesPageTabKey;
@@ -47,6 +52,7 @@
 	{#snippet actions()}
 		<Button onclick={() => (isAddingCustomer = true)}>Add a customer</Button>
 		<Button href={booksNewSchedulePathOf(booksOrganisation.id)}>Set up a schedule</Button>
+		<Button onclick={() => (isRunningSchedules = true)}>Raise today's schedules</Button>
 		<Button look="primary" href={booksNewInvoicePathOf(booksOrganisation.id)}>Draft an invoice</Button>
 	{/snippet}
 	<p class="text-sm text-ink-subtle">{describeOwedByCustomers(page.invoices)}</p>
@@ -69,3 +75,4 @@
 </div>
 
 <AddCustomerModal bind:isOpen={isAddingCustomer} />
+<BillingRunModal {dueSchedules} sellerName={booksOrganisation.name} bind:isOpen={isRunningSchedules} />

@@ -9,6 +9,8 @@ import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClien
 import { pressing } from '$lib/server/books/presses/booksPress';
 import { moneyOutPresses } from '$lib/server/books/presses/moneyOutPresses';
 import { cashflowWeekPresses } from '$lib/server/books/presses/cashflowWeekPresses';
+import { loanBudgetPresses } from '$lib/server/books/presses/loanPresses';
+import { readItemCostCentreChoices } from '$lib/server/books/presses/itemCostCentreChoices';
 import { readCashflowWeeksOnPage } from '$lib/server/books/cashflowWeeks/cashflowWeeksOnPage';
 import { forecastAgainstActualOnPage } from '$lib/server/books/cashflowSnapshots/snapshotsOnPage';
 import type { Actions, PageServerLoad } from './$types';
@@ -21,11 +23,12 @@ export const load: PageServerLoad = async ({ parent, url }) => {
 	const today = ukClockAt(new Date()).date;
 	const supabase = supabaseServiceClient();
 	const endOfTheForecast = null;
-	const [{ forecast, items, loanBudgets }, { byMonth, projections }, weekly, againstActual] = await Promise.all([
+	const [{ forecast, items, loanBudgets }, { byMonth, projections }, weekly, againstActual, itemCostCentres] = await Promise.all([
 		readCashflowForecast(supabase, booksOrganisation.id, today),
 		readCostProjections(supabase, booksOrganisation.id, today, endOfTheForecast),
 		readCashflowWeeksOnPage(supabase, booksOrganisation.id, today, url.searchParams),
-		forecastAgainstActualOnPage(supabase, booksOrganisation.id, today)
+		forecastAgainstActualOnPage(supabase, booksOrganisation.id, today),
+		readItemCostCentreChoices(supabase, booksOrganisation.id)
 	]);
 	const { finishedWeeks, forecastStanding, snapshotsHref } = againstActual;
 	return {
@@ -38,12 +41,21 @@ export const load: PageServerLoad = async ({ parent, url }) => {
 		standing: describeCashflowStanding(forecast, today),
 		months: forecastMonthRowsOf(forecast),
 		items: cashflowItemRowsOf(items),
-		loanBudgets: loanBudgetPanelsOf(loanBudgets)
+		loanBudgets: loanBudgetPanelsOf(loanBudgets),
+		itemCostCentres
 	};
 };
 
 export const actions = {
 	addCashflowItem: pressing(moneyOutPresses.addCashflowItem),
 	changeCashflowItem: pressing(moneyOutPresses.changeCashflowItem),
-	placeCashflowItem: pressing(cashflowWeekPresses.placeCashflowItem)
+	keepItemInCostCentre: pressing(moneyOutPresses.keepItemInCostCentre),
+	placeCashflowItem: pressing(cashflowWeekPresses.placeCashflowItem),
+	openLoanBudget: pressing(loanBudgetPresses.openLoanBudget),
+	changeLoanBudget: pressing(loanBudgetPresses.changeLoanBudget),
+	addLoanDraw: pressing(loanBudgetPresses.addLoanDraw),
+	addBudgetLine: pressing(loanBudgetPresses.addBudgetLine),
+	changeBudgetLine: pressing(loanBudgetPresses.changeBudgetLine),
+	approveBudgetLine: pressing(loanBudgetPresses.approveBudgetLine),
+	recordLoanSpend: pressing(loanBudgetPresses.recordLoanSpend)
 } satisfies Actions;

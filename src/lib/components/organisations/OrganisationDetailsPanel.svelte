@@ -5,6 +5,7 @@
 	import OrganisationConnectorPanel from './OrganisationConnectorPanel.svelte';
 	import OrganisationDetailList from './OrganisationDetailList.svelte';
 	import OrganisationDetailsForm from './OrganisationDetailsForm.svelte';
+	import OrganisationVatPanel from './vat/OrganisationVatPanel.svelte';
 	import { organisationDetailGroups } from '$lib/data/organisationDetailGroups';
 	import { paneToolbarClasses } from '$lib/components/workspace/workspaceStyles';
 	import type { Organisation } from '$lib/server/organisations/organisationRecord';
@@ -30,6 +31,7 @@
 			<OrganisationDetailList fields={group.fields} details={organisation} />
 		</DashboardPanel>
 	{/each}
+	<OrganisationVatPanel setup={organisation} organisationName={organisation.name} {canManage} />
 	<OrganisationConnectorPanel organisationName={organisation.name} address={connectorAddress} />
 </div>
 

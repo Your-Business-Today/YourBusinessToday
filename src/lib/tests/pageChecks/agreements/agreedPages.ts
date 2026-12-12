@@ -1,19 +1,46 @@
+import { booksBankAgreement } from './booksBank';
+import { booksCashflowAgreement } from './booksCashflow';
+import { booksCashflowSnapshotAgreement } from './booksCashflowSnapshot';
+import { booksChartAgreement } from './booksChart';
+import { booksCostAgreement } from './booksCost';
+import { booksDraftChangeAgreement, booksInvoiceAgreement } from './booksInvoice';
+import { booksInvoicesAgreement } from './booksInvoices';
+import { booksLoansAgreement } from './booksLoans';
+import { booksNewInvoiceAgreement, booksNewScheduleAgreement } from './booksNewInvoices';
+import { booksReportsAgreement } from './booksReports';
 import { clientsAgreement } from './clients';
+import { organisationDocumentAgreement, projectDocumentAgreement } from './documentSigning';
 import { leadsAgreement } from './leads';
 import { organisationAgreement } from './organisation';
 import { privacyNoticeAgreement } from './privacyNotice';
 import { projectDeploysAgreement } from './projectDeploys';
+import { signerPageAgreement } from './signerPage';
 import { staffRecordAgreement } from './staffRecord';
 import { staffRegisterAgreement } from './staffRegister';
 import type { PageAgreement } from './pageAgreement';
 
-/** Every page with an agreement. A page joins by adding its agreement here; the Sales pages came first. */
+/** Every page with an agreement. A page joins by adding its agreement here; the Sales pages came first, then the books. */
 export const agreedPages: PageAgreement[] = [
 	leadsAgreement,
 	clientsAgreement,
 	projectDeploysAgreement,
 	organisationAgreement,
 	privacyNoticeAgreement,
+	organisationDocumentAgreement,
+	projectDocumentAgreement,
+	signerPageAgreement,
+	booksReportsAgreement,
+	booksBankAgreement,
+	booksCashflowAgreement,
+	booksCashflowSnapshotAgreement,
+	booksChartAgreement,
+	booksInvoicesAgreement,
+	booksInvoiceAgreement,
+	booksDraftChangeAgreement,
+	booksNewInvoiceAgreement,
+	booksNewScheduleAgreement,
+	booksCostAgreement,
+	booksLoansAgreement,
 	staffRegisterAgreement,
 	staffRecordAgreement
 ];

@@ -9,11 +9,16 @@
 	import InvoicePaymentForm from './InvoicePaymentForm.svelte';
 	import InvoiceSendForm from './InvoiceSendForm.svelte';
 	import InvoiceApprovalSection from './InvoiceApprovalSection.svelte';
+	import InvoiceRecordPresses from './InvoiceRecordPresses.svelte';
 	import { isClearedToIssue } from '$lib/data/books/approvals/approvalStanding';
 	import type { InvoiceApprovalOnPage } from '$lib/data/books/approvals/invoiceApprovalOnPage';
 
-	let { document, pressMessage, approval }: { document: InvoiceDocument; pressMessage: string | undefined; approval: InvoiceApprovalOnPage } =
-		$props();
+	let {
+		document,
+		pressMessage,
+		approval,
+		changeHref
+	}: { document: InvoiceDocument; pressMessage: string | undefined; approval: InvoiceApprovalOnPage; changeHref: string } = $props();
 
 	let isVoiding = $state(false);
 	const customer = $derived(document.customer);
@@ -52,6 +57,11 @@
 	{#if presses.canVoid}
 		<section class={sectionClasses}>
 			<div><Button isDestructive onclick={() => (isVoiding = true)}>Void it</Button></div>
+		</section>
+	{/if}
+	{#if presses.canChange || presses.canDelete}
+		<section class={sectionClasses}>
+			<InvoiceRecordPresses {presses} printedNumber={document.printedNumber} {changeHref} />
 		</section>
 	{/if}
 </DashboardPanel>
