@@ -18,7 +18,7 @@ const invoiceOf = (id: string, status: InvoiceRow['status'], daysOverdue: number
 	sentAt: null
 });
 
-const customer = { id: 'jewel', name: 'Jewel Enterprises', contact: 'Jeremy', email: 'accounts@example.com', invoiceCount: 3, owed: 100 };
+const customer = { id: 'jewel', name: 'Jewel Enterprises', contact: 'Jeremy', email: 'accounts@example.com', address: '', isArchived: false, invoiceCount: 3, owed: 100 };
 
 const page: InvoicesPage = {
 	invoices: [invoiceOf('a', 'issued'), invoiceOf('b', 'issued'), invoiceOf('c', 'paid'), invoiceOf('d', 'draft')],

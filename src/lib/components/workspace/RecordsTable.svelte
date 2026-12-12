@@ -75,8 +75,6 @@
 	<tbody class={bodySectionClasses}>
 		{#if isLoading}
 			<RecordsTableSkeleton {columnCount} />
-		{:else if shownRows.length === 0}
-			<tr><td colspan={columnCount}><EmptyState message={emptyMessage} /></td></tr>
 		{/if}
 		{#each isLoading ? [] : shownRows as row (keyOf(row))}
 			{@const key = keyOf(row)}
@@ -97,3 +95,6 @@
 		</tfoot>
 	{/if}
 </table>
+{#if !isLoading && shownRows.length === 0}
+	<EmptyState message={emptyMessage} />
+{/if}

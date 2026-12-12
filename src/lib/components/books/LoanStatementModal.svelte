@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Modal from '$lib/components/site/Modal.svelte';
 	import LoanStatementTable from './LoanStatementTable.svelte';
+	import LoanAccountChangeForm from './LoanAccountChangeForm.svelte';
 	import { describeOverdrawnStretch, loanStatementRowsOf } from '$lib/data/books/page/loanStatementRows';
 	import type { LoanRow } from '$lib/data/books/page/loanRows';
 
@@ -22,5 +23,7 @@
 		<div class="overflow-x-auto">
 			<LoanStatementTable {rows} />
 		</div>
+		<h3 class="text-sm font-semibold text-ink">Correct the account</h3>
+		<LoanAccountChangeForm {loan} />
 	</div>
 </Modal>

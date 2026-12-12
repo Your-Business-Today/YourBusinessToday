@@ -4,10 +4,10 @@ import { dayParts, leaveDecisions, leaveLimits } from '$lib/data/staff/leave/lea
 import { leaveTables } from './leaveStorage';
 import { organisationExportTables } from '$lib/server/organisationExport/organisationExportTables';
 
-const migration = readFileSync('migrations/0358_staff_leave.sql', 'utf8');
+const migration = readFileSync('migrations/0360_staff_leave.sql', 'utf8');
 const quotedList = (values: readonly string[]) => values.map((value) => `'${value}'`).join(', ');
 
-describe('migration 0358, holiday on the staff register', () => {
+describe('migration 0360, holiday on the staff register', () => {
 	it('holds the limits the service and the form check', () => {
 		expect(migration).toContain(`day_part in (${quotedList(dayParts)})`);
 		expect(migration).toContain(`decision in (${quotedList(leaveDecisions)})`);

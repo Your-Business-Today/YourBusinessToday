@@ -1,4 +1,4 @@
-/** The limits a request to sign a document keeps, stated once: the migration (0354), the doors and the form read them here. */
+/** The limits a request to sign a document keeps, stated once: the migrations (0354, 0358), the doors and the form read them here. */
 export const documentSigningLimits = {
 	mostSigners: 20,
 	longestSignerName: 200,
@@ -6,7 +6,13 @@ export const documentSigningLimits = {
 	longestMessage: 2000,
 	longestDeclineReason: 2000,
 	mostReminders: 50,
-	longestDaysOpen: 365
+	longestDaysOpen: 365,
+	longestSignedName: 200,
+	longestSignedPosition: 200,
+	longestSigningFor: 200,
+	longestAddress: 64,
+	longestBrowser: 500,
+	fingerprintLength: 64
 } as const;
 
 /** Whether the signers sign one after another, each sent their link when the one before has signed, or all at once. */

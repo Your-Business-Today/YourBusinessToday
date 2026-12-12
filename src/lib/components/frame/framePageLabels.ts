@@ -8,6 +8,7 @@ export const framePageLabels = {
 	loans: 'Loans',
 	cashflow: 'Cashflow',
 	approvals: 'Approvals',
+	chart: 'Chart and settings',
 	suppliers: 'Suppliers',
 	payables: 'Payables',
 	payRuns: 'Pay runs',

@@ -7,12 +7,12 @@ const today = '2026-12-12';
 const moment = '2026-12-12T10:00:00Z';
 
 function signer(position: number, changes: Partial<DocumentSigner> = {}): DocumentSigner {
-	const blank = { invitedAt: null, lastRemindedAt: null, reminderCount: 0, openedAt: null, signedAt: null, declinedAt: null, declineReason: null };
+	const blank = { invitedAt: null, lastRemindedAt: null, reminderCount: 0, openedAt: null, signedAt: null, declinedAt: null, declineReason: null, evidence: null };
 	return { id: `signer-${position}`, requestId: 'request', position, name: `Signer ${position}`, email: `s${position}@example.com`, ...blank, ...changes };
 }
 
 function request(signingOrder: SigningOrder, signers: DocumentSigner[], changes: Partial<DocumentSigningRequest> = {}): DocumentSigningRequest {
-	const sent = { versionNumber: 1, message: null, expiresOn: '2026-12-31', sentBy: null, sentAt: moment, withdrawnAt: null };
+	const sent = { versionNumber: 1, message: null, expiresOn: '2026-12-31', sentBy: null, sentAt: moment, withdrawnAt: null, completedAt: null, signedVersionNumber: null };
 	return { id: 'request', documentId: 'document', signingOrder, signers, ...sent, ...changes };
 }
 

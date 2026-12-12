@@ -1,9 +1,10 @@
 import { error } from '@sveltejs/kit';
 import { isSignersTurn, requestStandingOf, signerStandingOf } from '$lib/projectDocuments/signing/signingStanding';
 import { readSigningLink, recordSignerOpened } from '$lib/server/documentSigning/signingLinkReading';
+import { signerPageDoors } from '$lib/server/documentSigning/signerPageDoors';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { ukToday } from '$lib/server/documentSigning/signingCommands';
-import type { PageServerLoad } from './$types';
+import type { Actions, PageServerLoad } from './$types';
 
 const notFound = 404;
 const noSuchLink = 'This link does not work: a newer link may have been sent to you since, or it was copied only in part.';
@@ -31,3 +32,5 @@ export const load: PageServerLoad = async ({ params }) => {
 		isTheirTurn
 	};
 };
+
+export const actions = signerPageDoors satisfies Actions;

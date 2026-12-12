@@ -5,6 +5,7 @@
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { formatUkDateTime } from '$lib/data/britishDate';
 	import { quietButtonClasses } from '$lib/components/site/formStyles';
+	import { signatureEvidenceWords } from '$lib/projectDocuments/signing/signatureEvidenceWords';
 	import { signerStandingWords } from '$lib/projectDocuments/signing/signingStandingWords';
 	import { signerStandings, type SignerStanding } from '$lib/projectDocuments/signing/signingStanding';
 	import type { DocumentSigner } from '$lib/projectDocuments/signing/documentSigning';
@@ -13,6 +14,7 @@
 
 	const tracker = new FormTracker({ doneNotice: 'Link sent' });
 	const moment = $derived(signer.signedAt ?? signer.declinedAt ?? signer.openedAt ?? signer.invitedAt);
+	const evidenceWords = $derived(signatureEvidenceWords(signer));
 	const linkWord = $derived(standing === signerStandings.notSent ? 'Send link' : 'Remind');
 </script>
 
@@ -28,6 +30,9 @@
 		{/if}
 	</div>
 	<span class="text-xs text-ink-muted">{signerStandingWords[standing]}{moment === null ? '' : ` · ${formatUkDateTime(moment)}`}</span>
+	{#if evidenceWords !== null}
+		<span class="text-xs text-ink-subtle">{evidenceWords}</span>
+	{/if}
 	{#if signer.declineReason !== null}
 		<p class="border-l-4 border-negative pl-3 text-sm text-ink">{signer.declineReason}</p>
 	{/if}

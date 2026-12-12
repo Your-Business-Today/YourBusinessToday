@@ -1,4 +1,4 @@
--- 0358: each person on the Staff register has a holiday allowance for the leave year, asks for days
+-- 0360: each person on the Staff register has a holiday allowance for the leave year, asks for days
 -- off, and their approver approves or refuses.
 --
 -- Story: "as a director, I want everyone who works for the company on one register with their

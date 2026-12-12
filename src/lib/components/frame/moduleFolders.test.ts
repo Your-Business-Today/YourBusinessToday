@@ -31,7 +31,8 @@ describe('moduleFrameLinks', () => {
 			{ href: '/organisations/harbour/books/bank', label: 'Bank', icon: 'landmark' },
 			{ href: '/organisations/harbour/books/loans', label: 'Loans', icon: 'handCoins' },
 			{ href: '/organisations/harbour/books/cashflow', label: 'Cashflow', icon: 'trendingUp' },
-			{ href: '/organisations/harbour/books/approvals', label: 'Approvals', icon: 'shield' }
+			{ href: '/organisations/harbour/books/approvals', label: 'Approvals', icon: 'shield' },
+			{ href: '/organisations/harbour/books/chart', label: 'Chart and settings', icon: 'bookOpen' }
 		]);
 	});
 

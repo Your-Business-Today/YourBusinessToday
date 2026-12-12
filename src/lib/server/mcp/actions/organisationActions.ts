@@ -14,6 +14,7 @@ import { prospectApproverActions } from './prospectApproverActions';
 import { organisationProjectActions } from './organisationProjectActions';
 import { organisationReadActions } from './organisationReadActions';
 import { organisationWriteActions } from './organisationWriteActions';
+import { organisationVatActions } from './organisationVatActions';
 import { teamWorkActions } from './teamWorkActions';
 import { amendWorkflowMapAction } from './amendWorkflowMapAction';
 import { workflowMapActions } from './workflowMapActions';
@@ -23,6 +24,7 @@ import type { McpAction } from '../actionTypes';
 export const organisationActions: McpAction[] = [
 	...organisationReadActions,
 	...organisationWriteActions,
+	...organisationVatActions,
 	...organisationInviteActions,
 	...organisationExportActions,
 	...organisationDocumentActions,
