@@ -32,3 +32,8 @@ export function deadlinesToWarnOf(deadlines: CompanyDeadline[], marks: DeadlineM
 	const isWarned = (deadline: CompanyDeadline) => marks.some((mark) => mark.warnedOn !== null && isMarkOf(mark, deadline));
 	return deadlines.filter((deadline) => isDueSoon(deadline, today) && !isWarned(deadline));
 }
+
+/** Whether a warning of the deadline a mark names has gone already. */
+export function isWarnedOf(marks: DeadlineMark[], marked: MarkedDeadline): boolean {
+	return marks.some((mark) => mark.warnedOn !== null && mark.deadlineKey === marked.deadlineKey && mark.dueOn === marked.dueOn);
+}
