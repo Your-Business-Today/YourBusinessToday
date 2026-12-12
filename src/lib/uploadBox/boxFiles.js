@@ -1,6 +1,6 @@
 /**
  * @typedef {{ outcome: string, reason?: string, [detail: string]: any }} StepOutcome
- * @typedef {{ filename: string, size: string }} AttachedFile
+ * @typedef {{ attachmentId: string, filename: string, size: string }} AttachedFile
  * @typedef {{ taskId: string } | { isChatBox: true }} BoxPlace
  * @typedef {{ place: BoxPlace, isChatBox: boolean, placeName: string, uploadPage: string,
  *   largestFile: string, largestFileBytes: number, largestRelayedFileBytes: number }} OpenBox
@@ -10,6 +10,8 @@ export const outcomes = {
 	opened: 'opened',
 	granted: 'granted',
 	attached: 'attached',
+	removed: 'removed',
+	stopped: 'stopped',
 	refused: 'refused',
 	unreachable: 'unreachable',
 	needsUploadPage: 'needsUploadPage'

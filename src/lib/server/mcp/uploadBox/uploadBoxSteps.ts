@@ -1,4 +1,5 @@
 import { attachBoxFile, grantBoxUpload, recordBoxUpload, type UploadBoxStep } from './uploadBoxFileSteps';
+import { removeBoxFile } from './removeBoxFile';
 import {
 	describeByteCount,
 	maxAttachmentByteCount,
@@ -33,7 +34,8 @@ const stepsByName: Record<UploadBoxStepName, UploadBoxStep> = {
 	open: openBox,
 	grant: grantBoxUpload,
 	record: recordBoxUpload,
-	attach: attachBoxFile
+	attach: attachBoxFile,
+	remove: removeBoxFile
 };
 
 export async function performUploadBoxStep(
