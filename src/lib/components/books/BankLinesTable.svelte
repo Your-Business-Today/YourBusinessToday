@@ -32,9 +32,7 @@
 		<StatementFigureCell amount={line.balance} />
 		<RecordsCell label="Matched to" isWideOnly>{line.matchedTo}</RecordsCell>
 		<RecordsCell label="Match">
-			{#if !line.isMatched}
-				<BankLineMatchCell {line} {choices} />
-			{/if}
+			<BankLineMatchCell {line} {choices} />
 		</RecordsCell>
 	{/snippet}
 </RecordsTable>
