@@ -8,6 +8,7 @@ import { grantPayReport } from './grantPayReport';
 import { recordPayReport } from './recordPayReport';
 import { payFilingFormInput } from './payFormInput';
 import { tellPayslipsReady } from '../payslips/tellPayslipsReady';
+import { postPayJournal } from '../payBooks/postPayJournal';
 
 type PeriodEvent = RequestEvent<{ organisationId: string; payPeriodId: string }>;
 
@@ -22,7 +23,7 @@ function keeperOf({ locals, params }: PeriodEvent) {
 	return staffKeeperFor(locals, params.organisationId);
 }
 
-/** The presses on a pay period's page: file its figures, approve them, keep its payroll report and tell people their payslips are ready. */
+/** The presses on a pay period's page: file its figures, approve them, keep its payroll report, tell people their payslips are ready and post it to the books. */
 export const payPeriodFormActions = {
 	fileFigures: async (event: PeriodEvent) => {
 		const keeper = await keeperOf(event);
@@ -49,5 +50,11 @@ export const payPeriodFormActions = {
 	tellPayslips: async (event: PeriodEvent) => {
 		const keeper = await keeperOf(event);
 		return leaveFormAnswer(await tellPayslipsReady(supabaseServiceClient(), keeper, await periodInput(event)));
+	},
+	postToBooks: async (event: PeriodEvent) => {
+		const keeper = await keeperOf(event);
+		const posting = await postPayJournal(supabaseServiceClient(), keeper, await periodInput(event));
+		if (!posting.isKept) return fail(badRequest, { booksRefusal: posting.refusal });
+		return { message: posting.message };
 	}
 };

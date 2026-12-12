@@ -15,6 +15,7 @@ import { findCashflowItems } from '$lib/server/books/cashflowItems';
 import { findLoanBudgets } from '$lib/server/books/loanBudgets';
 import { findBillsToWeek, findInvoicesToWeek } from './booksToWeek';
 import { findItemPlacings } from './itemPlacings';
+import { readStaffPayWeekEntries } from '$lib/server/staff/payBooks/approvedPayReadings';
 
 /** The cost centre the grid is filtered to, by id, or none for the whole company; a refusal when it is not an id. */
 export function costCentreAsked(candidate: unknown): string | null {
@@ -43,7 +44,8 @@ async function entriesOf(supabase: SupabaseClient, organisationId: string, weeks
 	const fromItems = weekEntriesOfItems({ items, placings, costCentres }, span);
 	const fromSchedules = weekEntriesOfSchedules(schedules, span, paymentTermsDays);
 	const fromBooks = [...weekEntriesOfInvoices(invoices, span), ...weekEntriesOfBills(bills, span)];
-	return [...fromBooks, ...fromItems, ...fromSchedules, ...weekEntriesOfLoans(loanBudgets, span)];
+	const fromStaffPay = await readStaffPayWeekEntries(supabase, organisationId, span);
+	return [...fromBooks, ...fromItems, ...fromSchedules, ...weekEntriesOfLoans(loanBudgets, span), ...fromStaffPay];
 }
 
 /** Every sum the thirteen weeks from the day given expect, the whole company's or one cost centre's alone. */
@@ -57,7 +59,11 @@ export async function readWeekEntries(supabase: SupabaseClient, organisationId: 
 export type CashflowWeeksReading = { grid: CashflowWeeks; entries: WeekEntry[] };
 
 /** Thirteen weeks from the week of the day given, for the whole company from the cash at bank, or for one cost centre's money alone. */
-export async function readCashflowWeeks(supabase: SupabaseClient, organisationId: string, asked: WeeksAsked & { isCountingProposed: boolean }): Promise<CashflowWeeksReading> {
+export async function readCashflowWeeks(
+	supabase: SupabaseClient,
+	organisationId: string,
+	asked: WeeksAsked & { isCountingProposed: boolean }
+): Promise<CashflowWeeksReading> {
 	const weeks = forecastWeeksFrom(asked.asAt);
 	const { isCountingProposed } = asked;
 	const entries = await readWeekEntries(supabase, organisationId, asked);

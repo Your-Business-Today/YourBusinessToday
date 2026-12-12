@@ -9,6 +9,7 @@ import { grantPayReport } from '$lib/server/staff/pay/grantPayReport';
 import { recordPayReport } from '$lib/server/staff/pay/recordPayReport';
 import { payReportLink } from '$lib/server/staff/pay/payReportLink';
 import { describePayPeriod, describePayPeriods } from './describePayPeriods';
+import { readPayPostings } from '$lib/server/staff/payBooks/postedPay';
 import { keeperOf } from './staffRuns';
 import type { McpCaller } from '../resolveMcpCaller';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
@@ -29,7 +30,8 @@ export async function showPayPeriod(caller: McpCaller, input: Input, organisatio
 	if (view === null) return payRefusals.notADirector;
 	const period = await payPeriodGiven(caller.supabase, organisation.id, input);
 	if (typeof period === 'string') return period;
-	return describePayPeriod(period, view.register);
+	const postings = await readPayPostings(caller.supabase, period.id);
+	return describePayPeriod(period, view.register, postings);
 }
 
 export async function startPayPeriod(caller: McpCaller, input: Input, organisation: Organisation) {

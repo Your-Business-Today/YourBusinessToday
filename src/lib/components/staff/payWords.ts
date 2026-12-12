@@ -1,4 +1,5 @@
 import { formatBritishDate } from '$lib/data/britishDate';
+import { inPounds } from '$lib/data/staff/pay/inPounds';
 import { payFigureLabels, payFigureNames } from '$lib/data/staff/pay/payRules';
 import { payStandingLabels, type PayPeriod, type PayStanding, type PayVersion } from '$lib/data/staff/pay/payPeriod';
 import type { PayLine } from '$lib/data/staff/pay/payFigures';
@@ -12,9 +13,7 @@ export const noPayPeriods = 'No pay period is open yet.';
 export const noFigures = 'No figures are filed for this period yet.';
 export const payIntroduction = 'Each pay period’s figures, filed from the payroll report and approved by a director. YBT files nothing with HMRC.';
 
-const pounds = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
-
-export const inPounds = (amount: number) => pounds.format(amount);
+export { inPounds } from '$lib/data/staff/pay/inPounds';
 
 /** A period's days and pay day, written out. */
 export function payPeriodInWords(period: PayPeriod): string {

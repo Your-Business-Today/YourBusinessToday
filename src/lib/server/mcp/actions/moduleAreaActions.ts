@@ -23,6 +23,7 @@ import { absenceActions } from './absenceActions';
 import { payActions } from './payActions';
 import { payslipActions } from './payslipActions';
 import { payslipTellingAction } from './payslipTellingAction';
+import { payBooksActions } from './payBooksActions';
 import { renewalRegisterActions } from './renewalRegisterActions';
 import { dataBreachActions } from './dataBreachActions';
 import { privacyNoticeActions } from './privacyNoticeActions';
@@ -70,6 +71,7 @@ export const moduleAreaActions: McpAction[] = [
 	...payActions,
 	...payslipActions,
 	payslipTellingAction,
+	...payBooksActions,
 	...renewalRegisterActions,
 	...dataBreachActions,
 	...privacyNoticeActions,

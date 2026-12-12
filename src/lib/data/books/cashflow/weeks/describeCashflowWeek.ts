@@ -12,7 +12,8 @@ const recordOpeners: Record<EntryRecordKind, string> = {
 	bill: 'list_payables',
 	item: 'read_cashflow_forecast',
 	schedule: 'list_billing_schedules',
-	loan: 'read_loan_budgets'
+	loan: 'read_loan_budgets',
+	pay_period: 'read_pay_period'
 };
 
 function entryWords(entry: WeekEntry): string {

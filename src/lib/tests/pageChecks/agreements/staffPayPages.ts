@@ -6,7 +6,8 @@ const payAddress = `/organisations/${madeUpOrganisationId}/staff/pay`;
 
 export const staffPayAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/staff/pay',
-	agreed: "A director's list of pay periods, latest first, with where each stands, and a way to open the next one.",
+	agreed:
+		"A director's list of pay periods, latest first, with where each stands, a way to open the next one, and the ledger accounts approved pay posts to.",
 	visits: [
 		{
 			name: 'with a period waiting for approval',
@@ -14,8 +15,8 @@ export const staffPayAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => staffPayHolding(true),
-			mustShow: ['Pay', 'Pay periods', '1 Nov 2026 to 30 Nov 2026', 'Waiting for approval'],
-			mustOffer: ['1 Nov 2026 to 30 Nov 2026, paid 27 Nov 2026', 'Open the period']
+			mustShow: ['Pay', 'Pay periods', '1 Nov 2026 to 30 Nov 2026', 'Waiting for approval', 'Accounts staff pay posts to'],
+			mustOffer: ['1 Nov 2026 to 30 Nov 2026, paid 27 Nov 2026', 'Open the period', 'Save the accounts']
 		},
 		{
 			name: 'with no period yet',
@@ -49,7 +50,9 @@ export const staffPayPeriodAgreement: PageAgreement = {
 				'Payroll report',
 				'File the figures',
 				'Employer NI',
-				'Tell people their payslips are ready'
+				'Tell people their payslips are ready',
+				'In the books',
+				'Nothing from this period is posted to the books yet.'
 			],
 			mustOffer: ['Approve these figures', 'Keep the report', 'File the figures'],
 			rowsAreOnlyRead: 'Each filing is a record to be read; what can be done with it is the approval beneath it and the form to file again.'

@@ -20,6 +20,7 @@ import { staffRecordAgreement } from './staffRecord';
 import { teamCalendarAgreement } from './teamCalendar';
 import { staffPayAgreement, staffPayPeriodAgreement } from './staffPayPages';
 import { staffPayslipAgreement, staffPayslipsAgreement } from './staffPayslipPages';
+import { booksCashflowSnapshotsAgreement, booksCashflowWeekAgreement } from './booksCashflowWeeks';
 import { staffRegisterAgreement } from './staffRegister';
 import type { PageAgreement } from './pageAgreement';
 
@@ -53,5 +54,7 @@ export const agreedPages: PageAgreement[] = [
 	staffPayAgreement,
 	staffPayPeriodAgreement,
 	staffPayslipsAgreement,
-	staffPayslipAgreement
+	staffPayslipAgreement,
+	booksCashflowWeekAgreement,
+	booksCashflowSnapshotsAgreement
 ];
