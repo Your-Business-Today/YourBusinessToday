@@ -355,6 +355,7 @@
     ],
     "exemptGlobs": [
       "src/**/*.test.ts",
+      "src/**/*.fixture.ts",
       "src/lib/server/mcp/resolveMcpCaller.ts",
       "src/lib/server/mcp/actionTypes.ts",
       "src/lib/server/mcp/actions/accountActions.ts",

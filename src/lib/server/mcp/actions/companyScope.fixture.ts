@@ -1,4 +1,4 @@
-import { taskOn } from '$lib/server/waitingOnYou/waitingOnYou.fixture';
+import { taskOn } from '$lib/server/projects/globalTask.fixture';
 import type { McpCaller } from '../resolveMcpCaller';
 import type { Todo } from '$lib/server/todos/todoRecord';
 import type { WaitingQuestion } from '$lib/server/conversations/waitingQuestion';
