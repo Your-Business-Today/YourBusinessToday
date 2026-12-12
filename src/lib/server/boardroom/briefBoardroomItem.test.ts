@@ -3,12 +3,11 @@ import { briefBoardroomItem } from './briefBoardroomItem';
 import { boardBriefRefusals } from '$lib/data/boardroomBriefRules';
 import { boardroomMeetingRefusals } from '$lib/data/boardroomMeetingRules';
 import {
-	agendaItem,
 	calledMeeting,
+	calledMeetingRecord,
 	dayBeforeTheMeeting,
 	duringTheMeeting,
 	meetingId,
-	nigelsSeat,
 	yourBusinessToday
 } from '$lib/data/boardroomMeeting.fixtures';
 import type { BoardBriefDraft } from '$lib/data/boardroomBrief';
@@ -29,8 +28,7 @@ function brief(caller = nigel, given = draft) {
 
 describe('a director briefs their own Claude on an agenda item', () => {
 	beforeEach(() => {
-		const items = [agendaItem(1, '2026-11-10T19:00:00Z'), agendaItem(2), agendaItem(3)];
-		board.record = { meeting: calledMeeting, directors: [nigelsSeat], items, papers: [], recordPapers: [] };
+		board.record = calledMeetingRecord();
 		board.kept = [];
 	});
 

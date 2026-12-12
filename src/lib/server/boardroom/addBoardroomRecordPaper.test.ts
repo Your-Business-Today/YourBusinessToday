@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { addBoardroomRecordPaper } from './addBoardroomRecordPaper';
 import { boardPaperRefusals } from '$lib/data/boardroomPaperRules';
 import { boardRecordPaperLimits, boardRecordPaperRefusals } from '$lib/data/boardroomRecordPaperRules';
-import { agendaItem, calledMeeting, dayBeforeTheMeeting, meetingId, nigelsSeat, yourBusinessToday } from '$lib/data/boardroomMeeting.fixtures';
+import { calledMeeting, calledMeetingRecord, dayBeforeTheMeeting, meetingId, yourBusinessToday } from '$lib/data/boardroomMeeting.fixtures';
 import type { BoardRecordPaperDraft, TakenReading } from '$lib/data/boardroomRecordPaper';
 import type { MeetingRecord } from '$lib/data/describeBoardroomMeeting';
 
@@ -30,8 +30,7 @@ function addPaper(taken: TakenReading, caller = nigel) {
 
 describe('putting a paper from the records on an agenda item', () => {
 	beforeEach(() => {
-		const items = [agendaItem(1, '2026-11-10T19:00:00Z'), agendaItem(2), agendaItem(3)];
-		board.record = { meeting: calledMeeting, directors: [nigelsSeat], items, papers: [], recordPapers: [] };
+		board.record = calledMeetingRecord();
 		board.kept = [];
 	});
 
