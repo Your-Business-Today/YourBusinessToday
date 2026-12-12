@@ -4,6 +4,7 @@ import { signedInCookieFor } from '$lib/tests/pageChecks/standIn/madeUpViewer';
 import type { AgreedVisit } from '$lib/tests/pageChecks/agreements/pageAgreement';
 import type { PageAsSeen } from '$lib/tests/pageChecks/seen/pageAsSeen';
 import type { Screen } from './screens';
+import { drawInTheSitesTypefaces } from './siteTypefaces';
 import type { SiteUnderCheck } from './siteUnderCheck';
 
 /** One look at a page: on which screen, what is wrong with it, where its screenshot is, and what it asked for that nobody made up. */
@@ -31,6 +32,7 @@ async function contextFor({ site, visit, screen }: LookSettings): Promise<Browse
 	const { browser, address, standIn } = site;
 	const context = await browser.newContext({ viewport: screen, reducedMotion: 'reduce', locale: 'en-GB', timezoneId: 'Europe/London' });
 	await context.route((requested) => !isOnThisMachine(requested, [address, standIn.address]), answerNothing);
+	await drawInTheSitesTypefaces(context);
 	if (!visit.isSignedIn) return context;
 	const { hostname } = new URL(address);
 	await context.addCookies([{ ...signedInCookieFor(standIn.address), domain: hostname, path: '/' }]);
