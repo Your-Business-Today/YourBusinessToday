@@ -1,21 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import { leadQuoteLimits } from '$lib/data/leadQuoteRules';
 import { leadQuoteLineRefusals, validateLeadQuoteLine } from './validateLeadQuoteLine';
+import { notVatRegistered } from '$lib/data/vat/vatSetup';
+
+const validated = (given: unknown, position: number) => validateLeadQuoteLine(given, position, notVatRegistered);
 
 const callingList = { name: 'Build stage 1: Calling list', delivers: 'The ranked list', timing: '2 to 4 weeks', feeBasis: 'fixed', feeAmount: 12000.5, feeNote: '' };
 const position = 3;
 
 function refusalOf(change: Record<string, unknown>): string {
-	return validateLeadQuoteLine({ ...callingList, ...change }, position) as string;
+	return validated({ ...callingList, ...change }, position) as string;
 }
 
 describe('validateLeadQuoteLine', () => {
 	it('takes a line that fits every column', () => {
-		expect(validateLeadQuoteLine(callingList, position)).toEqual(callingList);
+		expect(validated(callingList, position)).toEqual({ ...callingList, price: null, vatRate: 'none', vatPercent: 0 });
 	});
 
 	it('takes a line with no amount when it has a note', () => {
-		const line = validateLeadQuoteLine({ ...callingList, feeAmount: null, feeNote: 'Priced before it starts' }, position);
+		const line = validated({ ...callingList, feeAmount: null, feeNote: 'Priced before it starts' }, position);
 		expect(line).toMatchObject({ feeAmount: null, feeNote: 'Priced before it starts' });
 	});
 
@@ -23,8 +26,8 @@ describe('validateLeadQuoteLine', () => {
 		expect(refusalOf({ feeAmount: undefined, feeNote: '' })).toBe(`Line ${position}: ${leadQuoteLineRefusals.unpriced}`);
 	});
 
-	it('refuses a basis that is not fixed, monthly or daily', () => {
-		expect(refusalOf({ feeBasis: 'yearly' })).toContain(leadQuoteLineRefusals.feeBasis);
+	it('refuses a basis that is not one-off, monthly, quarterly, yearly or daily', () => {
+		expect(refusalOf({ feeBasis: 'weekly' })).toContain(leadQuoteLineRefusals.feeBasis);
 	});
 
 	it('refuses an amount below zero, past the column, in fractions of a penny or written as words', () => {
@@ -43,6 +46,6 @@ describe('validateLeadQuoteLine', () => {
 	});
 
 	it('refuses a line that is not an object', () => {
-		expect(validateLeadQuoteLine('Stage 1', position)).toContain(leadQuoteLineRefusals.notALine);
+		expect(validated('Stage 1', position)).toContain(leadQuoteLineRefusals.notALine);
 	});
 });
