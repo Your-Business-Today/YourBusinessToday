@@ -14,7 +14,7 @@ export class BackgroundRunWatch {
 	constructor(address: () => string, loaded: () => BackgroundRun | null) {
 		this.loaded = loaded;
 		$effect(() => {
-			if (!this.run?.isRunning) return;
+			if (!this.isRunning) return;
 			const runAddress = address();
 			const timer = setInterval(() => this.readAgain(runAddress), pollMilliseconds);
 			return () => clearInterval(timer);
@@ -27,6 +27,12 @@ export class BackgroundRunWatch {
 		const polled = this.polled;
 		if (polled === null || polled.loaded !== loadedNow) return loadedNow;
 		return polled.run;
+	}
+
+	/** Whether the run is still going, as last read. */
+	get isRunning(): boolean {
+		const run = this.run;
+		return run !== null && run.isRunning;
 	}
 
 	private async readAgain(address: string): Promise<void> {

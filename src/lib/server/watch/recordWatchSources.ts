@@ -4,7 +4,7 @@ import { getCashScreen } from '$lib/server/cashScreens/cashScreenWriter';
 import { getOrganisation } from '$lib/server/organisations/getOrganisation';
 import { getPatch } from '$lib/server/patches/getPatch';
 import { isUuid } from '$lib/data/isUuid';
-import { organisationExportSource, organisationExportSourcePrefix, readOrganisationExportKey } from '$lib/server/organisationExport/organisationExportSource';
+import { organisationExportSource, organisationExportSourcePrefix, splitOrganisationExportKey } from '$lib/server/organisationExport/organisationExportSource';
 import { patchCompaniesSource, patchCompaniesSourcePrefix } from './patchCompaniesSource';
 import { patchPlacesSource, patchPlacesSourcePrefix } from './patchPlacesSource';
 import type { WatchSource } from './watchSource';
@@ -20,7 +20,7 @@ const recordSourceMakers: RecordSourceMaker[] = [
 ];
 
 async function organisationExportFor(supabase: SupabaseClient, key: string): Promise<WatchSource | null> {
-	const { organisationId, exportedBy } = readOrganisationExportKey(key);
+	const { organisationId, exportedBy } = splitOrganisationExportKey(key);
 	if (!isUuid(organisationId) || !isUuid(exportedBy)) return null;
 	const organisation = await getOrganisation(supabase, organisationId);
 	return withFound(organisation, (found) => organisationExportSource(found, exportedBy));
@@ -34,5 +34,6 @@ function withFound<Found>(found: Found | null, sourceFor: (found: Found) => Watc
 export async function resolveRecordWatchSource(supabase: SupabaseClient, name: string): Promise<WatchSource | null> {
 	const maker = recordSourceMakers.find(({ prefix }) => name.startsWith(prefix));
 	if (maker === undefined) return null;
-	return maker.sourceFor(supabase, name.slice(maker.prefix.length));
+	const { prefix, sourceFor } = maker;
+	return sourceFor(supabase, name.slice(prefix.length));
 }

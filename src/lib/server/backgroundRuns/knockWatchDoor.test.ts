@@ -25,10 +25,9 @@ describe('knockWatchDoor', () => {
 		vi.stubGlobal('fetch', knock);
 		runs.push({ startedAt: before }, { startedAt: '2026-12-12T09:10:00Z' });
 		expect(await knockWatchDoor(supabase, 'https://yourbusiness.today', 'cash_screen:1', before)).toBeNull();
-		const [door, options] = knock.mock.calls[0] as unknown as [URL, RequestInit];
-		expect(String(door)).toBe('https://yourbusiness.today/api/watch/cash_screen%3A1');
-		expect(options.headers).toEqual({ authorization: 'Bearer secret' });
-		expect(options.signal?.aborted).toBe(true);
+		const door = new URL('https://yourbusiness.today/api/watch/cash_screen%3A1');
+		const letGo = expect.objectContaining({ aborted: true });
+		expect(knock).toHaveBeenCalledWith(door, { headers: { authorization: 'Bearer secret' }, signal: letGo });
 	});
 
 	it('says why when the door refuses the knock', async () => {

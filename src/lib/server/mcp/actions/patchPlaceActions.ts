@@ -4,7 +4,7 @@ import { listPlaceCategories } from '$lib/server/premises/listPlaceCategories';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { patchPlacesSource } from '$lib/server/watch/patchPlacesSource';
 import { premisesSources } from '$lib/data/foodHygieneRules';
-import { startFromConnector } from './startFromConnector';
+import { startFromConnector } from '$lib/server/backgroundRuns/startFromConnector';
 import { withPatch } from '$lib/server/patches/withPatch';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';

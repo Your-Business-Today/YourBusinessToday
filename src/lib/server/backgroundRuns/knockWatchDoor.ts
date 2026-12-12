@@ -19,10 +19,11 @@ export async function knockWatchDoor(supabase: SupabaseClient, siteOrigin: strin
 	if (!env.CRON_SECRET) return 'background runs are not configured here: the site has no CRON_SECRET';
 	const door = new URL(`${doorPath}${encodeURIComponent(sourceName)}`, siteOrigin);
 	const knock = new AbortController();
+	const { signal } = knock;
 	let refusal: KnockRefusal | undefined = answeredByNobody;
-	fetch(door, { headers: { authorization: `Bearer ${env.CRON_SECRET}` }, signal: knock.signal }).then(
+	fetch(door, { headers: { authorization: `Bearer ${env.CRON_SECRET}` }, signal }).then(
 		(answer) => (refusal = answer.ok ? null : `the watch door answered ${answer.status}`),
-		(failure) => (refusal = knock.signal.aborted ? null : String(failure))
+		(failure) => (refusal = signal.aborted ? null : String(failure))
 	);
 	await waitForTheRun(supabase, sourceName, startedBefore, () => refusal !== answeredByNobody);
 	knock.abort();

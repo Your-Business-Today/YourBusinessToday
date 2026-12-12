@@ -33,7 +33,7 @@
 	const downloadTracker = new FormTracker();
 	const watch = new BackgroundRunWatch(() => `/organisations/${organisationId}/export-run`, () => exportRun);
 	const runLine = $derived(describeExportRun(watch.run));
-	const isExporting = $derived(watch.run?.isRunning ?? false);
+	const isExporting = $derived(watch.isRunning);
 	const canDownload = $derived(exports.length > 0 && !isExporting);
 	const columns: RecordsColumn<OrganisationExportRecord>[] = [
 		{ key: 'when', label: 'Exported', sortValue: (record) => record.exportedAt },

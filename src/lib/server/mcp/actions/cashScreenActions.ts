@@ -7,7 +7,7 @@ import { getPatch } from '$lib/server/patches/getPatch';
 import { isCompaniesHouseConfigured } from '$lib/server/companiesHouse/companiesHouseRequest';
 import { noSuchPatch } from './describePatch';
 import { objectSchema, readText, textField } from '../actionTypes';
-import { startFromConnector } from './startFromConnector';
+import { startFromConnector } from '$lib/server/backgroundRuns/startFromConnector';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 

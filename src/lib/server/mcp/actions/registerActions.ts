@@ -4,7 +4,7 @@ import { geocodeRegisterSourceName } from '$lib/server/watch/geocodeRegisterSour
 import { isCompaniesHouseConfigured } from '$lib/server/companiesHouse/companiesHouseRequest';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { patchCompaniesSource } from '$lib/server/watch/patchCompaniesSource';
-import { startFromConnector } from './startFromConnector';
+import { startFromConnector } from '$lib/server/backgroundRuns/startFromConnector';
 import { validateFeedSince } from '$lib/data/areaFeedChoices';
 import { watchOutcode } from '$lib/server/register/watchOutcode';
 import { withPatch } from '$lib/server/patches/withPatch';

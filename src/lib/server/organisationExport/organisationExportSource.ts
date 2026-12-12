@@ -12,7 +12,7 @@ export function organisationExportSourceName(organisationId: string, exportedBy:
 }
 
 /** The organisation and the person a run's key names, in that order. */
-export function readOrganisationExportKey(key: string): { organisationId: string; exportedBy: string } {
+export function splitOrganisationExportKey(key: string): { organisationId: string; exportedBy: string } {
 	const [organisationId = '', exportedBy = ''] = key.split(keySeparator);
 	return { organisationId, exportedBy };
 }

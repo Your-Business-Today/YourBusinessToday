@@ -1,6 +1,6 @@
 import { objectSchema } from '../actionTypes';
 import { pickMoreNowSourceName } from '$lib/server/pickedProspects/pickMoreNowSource';
-import { startFromConnector } from './startFromConnector';
+import { startFromConnector } from '$lib/server/backgroundRuns/startFromConnector';
 import type { McpAction } from '../actionTypes';
 
 const pickingMore = { what: 'Picking more firms', readItWith: 'list_picked_prospects with needingEmail true' };
