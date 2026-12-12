@@ -5,6 +5,7 @@ import { spanQueryOf, type EntriesSpan } from './booksPeriodQuery';
 const accountsSegment = 'accounts';
 const invoicesSegment = 'invoices';
 const invoicePdfSegment = 'pdf';
+const changeSegment = 'change';
 const newRecordSegment = 'new';
 const newScheduleSegment = 'new-schedule';
 const costsSegment = 'costs';
@@ -56,6 +57,11 @@ export function booksNewCostPathOf(organisationId: string): string {
 /** The page that shows one of the organisation's invoices as a document, to the people keeping its books. */
 export function booksInvoicePathOf(organisationId: string, invoiceId: string): string {
 	return `${booksInvoicesPathOf(organisationId)}/${invoiceId}`;
+}
+
+/** The page where a draft invoice is changed before it is issued. */
+export function booksInvoiceChangePathOf(organisationId: string, invoiceId: string): string {
+	return `${booksInvoicePathOf(organisationId, invoiceId)}/${changeSegment}`;
 }
 
 /** The same invoice as a PDF to download. */

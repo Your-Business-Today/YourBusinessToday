@@ -25,7 +25,7 @@ const one = 1;
 /** What the loan accounts come to, in the Loans page's one line: how many, what the company owes on them and what it is owed. */
 export function describeLoansStanding(rows: LoanRow[]): string {
 	if (rows.length === nothing) {
-		return 'No loan accounts are kept yet. Your Claude opens one for a director or shareholder through the Your Business Today connector.';
+		return 'No loan accounts are kept yet. Open one for a director or shareholder here, or ask your Claude to through the Your Business Today connector.';
 	}
 	const accounts = rows.length === one ? 'One loan account' : `${rows.length} loan accounts`;
 	const owedByTheCompany = sumMoney(rows.filter((row) => row.balance > nothing).map((row) => row.balance));

@@ -31,8 +31,8 @@
 	{/each}
 {/snippet}
 
-<div class="grid grid-cols-2 items-end gap-3 border-b border-line pb-3 md:grid-cols-[2fr_1fr_1fr_1.5fr_1.5fr_auto]">
-	<FormField label="What" class="col-span-2 md:col-span-1">
+<div class="grid grid-cols-2 items-end gap-3 border-b border-line pb-3 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1.5fr)_auto]">
+	<FormField label="What" class="col-span-2 lg:col-span-1">
 		<input type="text" bind:value={line.description} required />
 	</FormField>
 	<FormField label="Quantity">

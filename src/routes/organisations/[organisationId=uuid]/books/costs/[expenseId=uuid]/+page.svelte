@@ -4,6 +4,7 @@
 	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
 	import CostAllocationsTable from '$lib/components/books/CostAllocationsTable.svelte';
 	import MapCostForm from '$lib/components/books/MapCostForm.svelte';
+	import DeleteCostPanel from '$lib/components/books/DeleteCostPanel.svelte';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import { formatBritishDate } from '$lib/data/britishDate';
@@ -38,4 +39,5 @@
 	<DashboardPanel title="Map it">
 		<MapCostForm {allocations} {invoices} />
 	</DashboardPanel>
+	<DeleteCostPanel {supplier} {expenseDate} />
 </div>
