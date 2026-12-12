@@ -21,6 +21,7 @@ import { leaveActions } from './leaveActions';
 import { leaveRequestActions } from './leaveRequestActions';
 import { renewalRegisterActions } from './renewalRegisterActions';
 import { dataBreachActions } from './dataBreachActions';
+import { privacyNoticeActions } from './privacyNoticeActions';
 import { chatReadingActions } from './chatReadingActions';
 import { chatWritingActions } from './chatWritingActions';
 import { chatbotReadingActions } from './chatbotReadingActions';
@@ -63,5 +64,6 @@ export const moduleAreaActions: McpAction[] = [
 	...leaveRequestActions,
 	...renewalRegisterActions,
 	...dataBreachActions,
+	...privacyNoticeActions,
 	...newsStoryActions
 ];
