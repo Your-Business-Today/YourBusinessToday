@@ -36,7 +36,8 @@ export const staffRecordAgreement: PageAgreement = {
 				'Record the absence',
 				'Take off the record',
 				'Set the allowance',
-				'Save the record'
+				'Save the record',
+				'Payslips'
 			],
 			rowsAreOnlyRead:
 				'The balance lines, the facts about the person and the history of the record are there to be read; what can be done is on each request and in the forms beneath them.'

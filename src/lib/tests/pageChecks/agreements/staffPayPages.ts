@@ -41,7 +41,16 @@ export const staffPayPeriodAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => staffPayHolding(true),
-			mustShow: ['Version 1', 'waiting for approval', 'Priya Nair', '£2,329.06', 'Payroll report', 'File the figures', 'Employer NI'],
+			mustShow: [
+				'Version 1',
+				'waiting for approval',
+				'Priya Nair',
+				'£2,329.06',
+				'Payroll report',
+				'File the figures',
+				'Employer NI',
+				'Tell people their payslips are ready'
+			],
 			mustOffer: ['Approve these figures', 'Keep the report', 'File the figures'],
 			rowsAreOnlyRead: 'Each filing is a record to be read; what can be done with it is the approval beneath it and the form to file again.'
 		}
