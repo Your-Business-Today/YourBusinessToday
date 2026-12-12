@@ -1,4 +1,4 @@
--- 0355: the breach log. A personal data breach is recorded with when it was
+-- 0356: the breach log. A personal data breach is recorded with when it was
 -- found, what happened and who is affected; the 72 hours for telling the ICO
 -- run from when it was found (UK GDPR, Article 33(1)).
 --

@@ -5,10 +5,10 @@ import { breachDecisions, dataBreachLimits } from '$lib/data/dataBreaches/dataBr
 import { tablesKeptByOrganisation } from '$lib/server/organisationExport/tablesKeptByOrganisation';
 import { breachTables } from './keptDataBreaches';
 
-const migration = readFileSync('migrations/0355_data_breaches.sql', 'utf8');
+const migration = readFileSync('migrations/0356_data_breaches.sql', 'utf8');
 const everyTable = Object.values(breachTables);
 
-describe('migration 0355, the breach log', () => {
+describe('migration 0356, the breach log', () => {
 	it('holds each written field as long as the rules allow', () => {
 		expect(migration).toContain(`check (char_length(what_happened) between 1 and ${dataBreachLimits.longestWhatHappened})`);
 		expect(migration).toContain(`check (char_length(who_is_affected) between 1 and ${dataBreachLimits.longestWhoIsAffected})`);
