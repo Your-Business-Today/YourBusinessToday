@@ -77,6 +77,7 @@ export const tablesKeptByOrganisation = [
 	'company_deadline_marks',
 	'renewal_register_entries',
 	'project_documents',
+	'contract_positions',
 	'contract_packs',
 	'service_end_confirmations',
 	'account_closure_confirmations',

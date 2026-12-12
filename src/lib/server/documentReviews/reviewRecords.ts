@@ -1,12 +1,12 @@
 import type { ClauseRating } from '$lib/data/documentReviewRules';
-import type { DocumentReview, ReviewedClause } from '$lib/projectDocuments/review/documentReview';
+import type { DocumentReview, PositionUsed, ReviewedClause } from '$lib/projectDocuments/review/documentReview';
 
 export const reviewTable = 'document_reviews';
 export const reviewClauseTable = 'document_review_clauses';
 
 const clauseColumns = 'position, clause_reference, clause_text, rating, finding, ask_for';
 
-export const reviewColumns = `id, document_id, version_number, summary, reviewed_by, reviewed_at, document_review_clauses (${clauseColumns})`;
+export const reviewColumns = `id, document_id, version_number, summary, reviewed_by, reviewed_at, positions_used, reviewed_with, document_review_clauses (${clauseColumns})`;
 
 const textOrNull = (value: unknown) => (value as string | null) ?? null;
 
@@ -34,6 +34,8 @@ export function parseReview(row: Record<string, unknown>): DocumentReview {
 		summary: row.summary as string,
 		reviewedBy: textOrNull(row.reviewed_by),
 		reviewedAt: row.reviewed_at as string,
+		positionsUsed: (row.positions_used as PositionUsed[] | null) ?? null,
+		reviewedWith: textOrNull(row.reviewed_with),
 		clauses: clausesInOrder(row.document_review_clauses)
 	};
 }
