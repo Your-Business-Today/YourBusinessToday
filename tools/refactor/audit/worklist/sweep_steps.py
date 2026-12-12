@@ -5,13 +5,18 @@ from ..score.element_keys import ElementKey
 from ..score.elements import ELEMENTS
 from .connector_steps import connectorSteps
 from .door_steps import doorSteps
+from .site_steps import siteSteps
 
 SWEEP = "Pass 5 — The sweep to zero"
 HANDLED_BY_EARLIER_PASSES = {
     ElementKey.filesOverLimit, ElementKey.worstFile, ElementKey.orphans,
     ElementKey.predictedFiles, ElementKey.entityFileCounts, ElementKey.handRolledWidgets,
 }
-STEPS_OF_THEIR_OWN = {ElementKey.unvalidatedWrites: doorSteps, ElementKey.commandsWithoutConnector: connectorSteps}
+STEPS_OF_THEIR_OWN = {
+    ElementKey.unvalidatedWrites: doorSteps,
+    ElementKey.commandsWithoutConnector: connectorSteps,
+    ElementKey.commandsWithoutSite: siteSteps,
+}
 
 
 def checkNameFor(elementKey: str) -> str:
