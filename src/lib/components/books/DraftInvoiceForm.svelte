@@ -13,7 +13,7 @@
 
 	let { choices }: { choices: MoneyInChoices } = $props();
 
-	let lines = $state([blankLineDraft(untrack(() => firstIncomeAccountOf(choices)))]);
+	let lines = $state([untrack(() => blankLineDraft(firstIncomeAccountOf(choices), choices.vat))]);
 	const postedLines = $derived(JSON.stringify(fieldsOfLines(lines)));
 	const tracker = new FormTracker();
 	const dueHint = "Leave empty for the books' payment terms after the issue date.";
@@ -36,7 +36,7 @@
 			<textarea name="notes" rows="3"></textarea>
 		</FormField>
 	</div>
-	<BillingScheduleLineRows bind:lines incomeAccounts={choices.incomeAccounts} costCentres={choices.costCentres} legend="Lines, in the order they print" />
+	<BillingScheduleLineRows bind:lines incomeAccounts={choices.incomeAccounts} costCentres={choices.costCentres} vat={choices.vat} legend="Lines, in the order they print" />
 	<FormErrorNote message={tracker.errorMessage} />
 	<div class="flex flex-wrap gap-2">
 		<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Drafting…">Draft the invoice</Button>

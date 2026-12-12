@@ -15,8 +15,8 @@ const invoice: InvoiceDocument = {
 	seller: { ...party, name: 'Your Business Today Ltd', address: '1 High Street\nLeeds', facts: [{ label: 'Company number', value: '16012345' }] },
 	customer: { ...party, name: 'Acme <Builders> Ltd', email: 'ap@acme.example' },
 	lines: [
-		{ id: 'one', description: 'Monthly fees', quantity: 1, unitPrice: 5000, amount: 5000 },
-		{ id: 'two', description: 'Hosting', quantity: 2, unitPrice: 50, amount: 100 }
+		{ id: 'one', description: 'Monthly fees', quantity: 1, unitPrice: 5000, amount: 5000, vatRate: 'none' as const, vat: 0 },
+		{ id: 'two', description: 'Hosting', quantity: 2, unitPrice: 50, amount: 100, vatRate: 'none' as const, vat: 0 }
 	],
 	total: 5100,
 	amountPaid: 0,

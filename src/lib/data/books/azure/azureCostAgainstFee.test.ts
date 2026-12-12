@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { azureAgainstFee, monthlyFeeOf } from './azureCostAgainstFee';
 import type { BillingScheduleSettings } from '../billingSchedule';
 
-const line = (unitPrice: number) => ({ description: 'Run it', quantity: 1, unitPrice, incomeAccountId: 'income', costCentreId: 'centre' });
+const line = (unitPrice: number) => ({ description: 'Run it', quantity: 1, unitPrice, incomeAccountId: 'income', costCentreId: 'centre', vatRate: 'none' as const, vatPercent: 0 });
 
 const schedule = (settings: Partial<BillingScheduleSettings>, unitPrice: number) => ({
 	title: 'Managed Solution',

@@ -7,6 +7,7 @@ import { findInvoiceHeader } from './invoices';
 import { replaceDraftLines } from './draftLines';
 import { invoicesTable, toInvoiceHeadingColumns, type InvoiceHeader } from './invoiceRecord';
 import { invoiceTargetRefusal } from './invoiceTargets';
+import { findVatSetup } from '$lib/server/organisations/findVatSetup';
 
 /**
  * Changes only what was given of one of the organisation's draft invoices; everything left out keeps what the draft
@@ -14,7 +15,7 @@ import { invoiceTargetRefusal } from './invoiceTargets';
  * no longer a draft is refused, as is any value its columns cannot hold, before anything is written.
  */
 export async function changeDraftInvoice(supabase: SupabaseClient, organisationId: string, fields: Record<string, unknown>): Promise<void> {
-	const change = validateInvoiceDraftChange(fields);
+	const change = validateInvoiceDraftChange(fields, await findVatSetup(supabase, organisationId));
 	if (typeof change === 'string') throw new BooksRefusal(change);
 	const invoice = await findDraft(supabase, organisationId, fields.invoiceId);
 	refuseWhen(dueDateRefusal(change.issueDate ?? invoice.issueDate, change.dueDate ?? invoice.dueDate));

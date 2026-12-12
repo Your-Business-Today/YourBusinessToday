@@ -19,7 +19,7 @@ const bankFacts = [
 ];
 
 function lineNumbered(number: number): DocumentLine {
-	return { id: `line-${number}`, description: `Consultancy day ${number}`, quantity: 1, unitPrice: 1000, amount: 1000 };
+	return { id: `line-${number}`, description: `Consultancy day ${number}`, quantity: 1, unitPrice: 1000, amount: 1000, vatRate: 'none' as const, vat: 0 };
 }
 
 function invoiceOf(lineCount: number, customerName = customer.name): InvoiceDocument {

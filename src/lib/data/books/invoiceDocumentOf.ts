@@ -45,11 +45,15 @@ export function invoiceDocumentOf(sources: InvoiceDocumentSources): InvoiceDocum
 		amountPaid,
 		seller: sellerPartyOf(sources.seller, sources.settings),
 		customer: customerPartyOf(sources.customer),
-		lines: invoice.lines.map(({ id: lineId, description, quantity, unitPrice, amount }) => ({ id: lineId, description, quantity, unitPrice, amount })),
+		lines: invoice.lines.map(documentLineOf),
 		amountOwed: differenceOf(total, amountPaid),
 		paidInFullOn: paidInFullOn(invoice),
 		howToPay: howToPayOf(sources.settings, printedNumber)
 	};
+}
+
+function documentLineOf({ id, description, quantity, unitPrice, amount, vatRate, vat }: DocumentLine): DocumentLine {
+	return { id, description, quantity, unitPrice, amount, vatRate, vat };
 }
 
 /** The seller as its documents name it: its trading name, address, email and the company facts it states. */

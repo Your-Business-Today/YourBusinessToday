@@ -21,7 +21,7 @@
 
 	function openSetUp() {
 		const firstIncomeAccountId = billing.incomeAccounts[0]?.id ?? '';
-		openForm = { title: 'Set up billing', draft: blankScheduleDraft(billing.today, firstIncomeAccountId), scheduleId: null };
+		openForm = { title: 'Set up billing', draft: blankScheduleDraft(billing.today, firstIncomeAccountId, billing.vat), scheduleId: null };
 		isFormOpen = true;
 	}
 

@@ -1,3 +1,4 @@
+import { noVatCharged } from '$lib/data/vat/lineVatChoice';
 import { describe, expect, it } from 'vitest';
 import { blankScheduleDraft, fieldsOfDraft } from '$lib/data/books/billingScheduleDraft';
 import { billingFormFields } from '$lib/data/books/billingScheduleFormField';
@@ -12,7 +13,7 @@ function formHoldingEverything(): FormData {
 	everyTypedName.forEach((name) => form.append(name, 'typed'));
 	form.append('lines', '[]');
 	form.append(billingFormFields.scheduleId, anyId);
-	form.append(billingFormFields.schedule, JSON.stringify(fieldsOfDraft(blankScheduleDraft('2026-12-11', anyId))));
+	form.append(billingFormFields.schedule, JSON.stringify(fieldsOfDraft(blankScheduleDraft('2026-12-11', anyId, noVatCharged))));
 	return form;
 }
 

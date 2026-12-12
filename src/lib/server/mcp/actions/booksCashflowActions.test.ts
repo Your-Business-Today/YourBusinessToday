@@ -29,7 +29,7 @@ function holdCashAndASchedule(): void {
 		{ id: 'paused', customer_id: 'pfp', title: 'Website', frequency: 'monthly', next_invoice_date: '2026-12-01', covers: 'in_advance', is_paused: true }
 	].map((schedule) => ({ payment_terms_days: 0, sends_by_itself: true, notes: '', is_paused: false, ends_on: null, ...schedule }));
 	ledgerTables.books_billing_schedule_lines = [
-		{ id: 'line', schedule_id: 'fees', description: 'Portal', quantity: 1, unit_price: 1500, income_account_id: 'sales', cost_centre_id: null }
+		{ id: 'line', schedule_id: 'fees', description: 'Portal', quantity: 1, unit_price: 1500, vat_rate: 'none', vat_percent: 0, income_account_id: 'sales', cost_centre_id: null }
 	];
 }
 

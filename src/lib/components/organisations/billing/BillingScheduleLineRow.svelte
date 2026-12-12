@@ -5,6 +5,7 @@
 	import { pennyStep } from './billingFormChoices';
 	import type { BillingLineDraft } from '$lib/data/books/billingLineDraft';
 	import type { BillingChoice } from '$lib/data/books/organisationBilling';
+	import { everyLineVatRate, lineVatRateWords } from '$lib/data/vat/lineVatRates';
 
 	let {
 		line = $bindable(),
@@ -12,6 +13,7 @@
 		canRemove,
 		incomeAccounts,
 		costCentres,
+		isVatRegistered,
 		onRemove
 	}: {
 		line: BillingLineDraft;
@@ -19,10 +21,14 @@
 		canRemove: boolean;
 		incomeAccounts: BillingChoice[];
 		costCentres: BillingChoice[];
+		isVatRegistered: boolean;
 		onRemove: () => void;
 	} = $props();
 
 	const { largest } = moneyColumnLimits;
+	const rowClasses = 'grid grid-cols-2 items-end gap-3 border-b border-line pb-3';
+	const columnsWithVat = 'md:grid-cols-[2fr_1fr_1fr_1.5fr_1.5fr_1.5fr_auto]';
+	const columnsWithoutVat = 'md:grid-cols-[2fr_1fr_1fr_1.5fr_1.5fr_auto]';
 </script>
 
 {#snippet choices(options: BillingChoice[])}
@@ -31,7 +37,7 @@
 	{/each}
 {/snippet}
 
-<div class="grid grid-cols-2 items-end gap-3 border-b border-line pb-3 md:grid-cols-[2fr_1fr_1fr_1.5fr_1.5fr_auto]">
+<div class={[rowClasses, isVatRegistered ? columnsWithVat : columnsWithoutVat]}>
 	<FormField label="What" class="col-span-2 md:col-span-1">
 		<input type="text" bind:value={line.description} required />
 	</FormField>
@@ -50,5 +56,14 @@
 			{@render choices(costCentres)}
 		</select>
 	</FormField>
+	{#if isVatRegistered}
+		<FormField label="VAT">
+			<select bind:value={line.vatRate}>
+				{#each everyLineVatRate as rate (rate)}
+					<option value={rate}>{lineVatRateWords[rate]}</option>
+				{/each}
+			</select>
+		</FormField>
+	{/if}
 	<Button onclick={onRemove} disabled={!canRemove} label={`Remove line ${lineNumber}`}>Remove</Button>
 </div>

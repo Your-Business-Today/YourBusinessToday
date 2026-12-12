@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { InvoiceLine } from './invoiceRecord';
-import { fromInvoiceLineRow } from './invoiceRecord';
+import { fromInvoiceLineRow } from './invoiceLineRecord';
 import {
 	billingScheduleColumns,
 	billingScheduleLineColumns,

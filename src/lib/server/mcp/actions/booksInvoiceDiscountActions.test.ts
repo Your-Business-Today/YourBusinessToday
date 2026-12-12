@@ -15,8 +15,8 @@ const discount = { description: 'Discount NIGEL', quantity: 1, unitPrice: -2000,
 function holdDiscountedDraft(): void {
 	holdDraftInvoice();
 	ledgerTables.books_invoice_lines = [
-		{ id: 'line-1', invoice_id: invoiceId, description: subscription.description, quantity: 1, unit_price: 2350, income_account_id: salesId, cost_centre_id: null, position: 0 },
-		{ id: 'line-2', invoice_id: invoiceId, description: discount.description, quantity: 1, unit_price: -2000, income_account_id: salesId, cost_centre_id: projectsId, position: 1 }
+		{ id: 'line-1', invoice_id: invoiceId, description: subscription.description, quantity: 1, unit_price: 2350, vat_rate: 'none', vat_percent: 0, income_account_id: salesId, cost_centre_id: null, position: 0 },
+		{ id: 'line-2', invoice_id: invoiceId, description: discount.description, quantity: 1, unit_price: -2000, vat_rate: 'none', vat_percent: 0, income_account_id: salesId, cost_centre_id: projectsId, position: 1 }
 	];
 }
 

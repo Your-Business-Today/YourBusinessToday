@@ -11,7 +11,7 @@ const statusOf = (id: string) => ledgerTables.books_invoices.find((invoice) => i
 async function holdASecondIssuedInvoice(): Promise<void> {
 	const dates = { issue_date: '2026-11-02', due_date: '2026-12-02', reference: '', notes: '', issued_journal_id: null };
 	ledgerTables.books_invoices.push({ id: hostingInvoiceId, customer_id: customerId, invoice_number: 7, status: 'draft', ...dates });
-	const line = { invoice_id: hostingInvoiceId, description: 'Hosting', quantity: 1, unit_price: 179.5, income_account_id: salesId, cost_centre_id: null, position: 0 };
+	const line = { invoice_id: hostingInvoiceId, description: 'Hosting', quantity: 1, unit_price: 179.5, vat_rate: 'none', vat_percent: 0, income_account_id: salesId, cost_centre_id: null, position: 0 };
 	ledgerTables.books_invoice_lines.push({ id: 'hosting-line', ...line });
 	await runOnTheLedger('issue_invoice', { invoiceId: hostingInvoiceId });
 }
