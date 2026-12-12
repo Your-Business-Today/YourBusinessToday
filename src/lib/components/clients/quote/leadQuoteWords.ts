@@ -1,19 +1,7 @@
 import { formatBritishDate } from '$lib/data/britishDate';
-import { formatPoundsAndPence } from '$lib/data/books/money';
-import { feeBasisLabels, type LeadQuote, type LeadQuoteLine } from '$lib/data/leadQuoteRules';
+import type { LeadQuote } from '$lib/data/leadQuoteRules';
 
 export const leadQuoteColumns = { stage: 'Stage', delivers: 'What you get', timing: 'When', fee: 'Fee' } as const;
-
-export const leadQuoteTotalLabels = { toBuild: 'To build', eachMonth: 'Each month', dayRates: 'Day rates' } as const;
-
-/** The fee as the lead reads it: £2,500.00 a month, with its note; or the note alone when it is not priced yet. */
-export function feeWords(line: LeadQuoteLine): string {
-	if (line.feeAmount === null) return line.feeNote;
-	const amount = formatPoundsAndPence(line.feeAmount);
-	const basis = line.feeBasis === 'fixed' ? '' : ` ${feeBasisLabels[line.feeBasis]}`;
-	const note = line.feeNote === '' ? '' : ` (${line.feeNote})`;
-	return `${amount}${basis}${note}`;
-}
 
 /** The line under the quote's title: its version and its dates. */
 export function quoteDatesWords(quote: LeadQuote): string {

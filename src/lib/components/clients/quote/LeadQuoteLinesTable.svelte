@@ -1,7 +1,8 @@
 <script lang="ts">
 	import RecordsCell from '$lib/components/workspace/RecordsCell.svelte';
 	import RecordsTable from '$lib/components/workspace/RecordsTable.svelte';
-	import { feeWords, leadQuoteColumns } from './leadQuoteWords';
+	import { leadQuoteColumns } from './leadQuoteWords';
+	import { quoteFeeWords } from '$lib/data/quotes/quoteFeeWords';
 	import type { LeadQuoteLine } from '$lib/data/leadQuoteRules';
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
 
@@ -15,7 +16,7 @@
 		{ key: 'stage', label: leadQuoteColumns.stage },
 		{ key: 'delivers', label: leadQuoteColumns.delivers },
 		{ key: 'timing', label: leadQuoteColumns.timing },
-		{ key: 'fee', label: leadQuoteColumns.fee, isFigure: true }
+		{ key: 'fee', label: leadQuoteColumns.fee }
 	];
 </script>
 
@@ -24,6 +25,6 @@
 		<RecordsCell><span class="font-medium">{line.position}. {line.name}</span></RecordsCell>
 		<RecordsCell label={leadQuoteColumns.delivers}>{line.delivers}</RecordsCell>
 		<RecordsCell label={leadQuoteColumns.timing}>{line.timing}</RecordsCell>
-		<RecordsCell label={leadQuoteColumns.fee} kind="figure">{feeWords(line)}</RecordsCell>
+		<RecordsCell label={leadQuoteColumns.fee}>{quoteFeeWords(line)}</RecordsCell>
 	{/snippet}
 </RecordsTable>

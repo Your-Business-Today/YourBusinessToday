@@ -3,6 +3,7 @@ export const framePageLabels = {
 	reports: 'Reports',
 	everyReport: 'Every report',
 	invoices: 'Invoices',
+	quotes: 'Quotes',
 	costs: 'Costs',
 	bank: 'Bank',
 	loans: 'Loans',

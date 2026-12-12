@@ -22,6 +22,7 @@ import { staffPayAgreement, staffPayPeriodAgreement } from './staffPayPages';
 import { staffPayslipAgreement, staffPayslipsAgreement } from './staffPayslipPages';
 import { booksCashflowSnapshotsAgreement, booksCashflowWeekAgreement } from './booksCashflowWeeks';
 import { staffRegisterAgreement } from './staffRegister';
+import { leadQuoteTabAgreement, salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } from './salesQuotes';
 import type { PageAgreement } from './pageAgreement';
 
 /** Every page with an agreement. A page joins by adding its agreement here; the Sales pages came first, then the books. */
@@ -45,6 +46,10 @@ export const agreedPages: PageAgreement[] = [
 	portalBilledInvoiceAgreement,
 	booksDraftChangeAgreement,
 	booksNewInvoiceAgreement,
+	salesQuotesAgreement,
+	salesQuoteAgreement,
+	salesNewQuoteAgreement,
+	leadQuoteTabAgreement,
 	booksNewScheduleAgreement,
 	booksCostAgreement,
 	booksLoansAgreement,
