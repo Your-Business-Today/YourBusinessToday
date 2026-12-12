@@ -5,16 +5,28 @@ import { creditOf, debitOf } from './postingSides';
 /** A line of an invoice as it posts: the sale it makes to one income account, perhaps within a cost centre, below zero when it takes money off. */
 export type InvoiceSale = { incomeAccountId: string; costCentreId: string | null; amount: number };
 
+/** The VAT an invoice charged, and the account it is owed to HMRC on. */
+export type VatOwed = { accountId: string; amount: number };
+
 const nothing = 0;
 
 /**
- * Issuing: the customer owes the total, on trade debtors, and each line's sale is credited to its income account; a
- * line that takes money off is debited to its account instead, so the books show the discount as it was agreed.
+ * Issuing: the customer owes the total with its VAT, on trade debtors, each line's sale is credited to its income
+ * account, before VAT, and the VAT charged is credited to what is owed to HMRC; a line that takes money off is debited
+ * to its account instead, so the books show the discount as it was agreed.
  */
-export function issueLines(debtorsAccountId: string, total: number, sales: InvoiceSale[]): JournalLineInput[] {
+export function issueLines(debtorsAccountId: string, total: number, sales: InvoiceSale[], vatOwed: VatOwed | null = null): JournalLineInput[] {
 	const owed = debitOf(debtorsAccountId, total);
 	const salesThatMoveMoney = sales.filter((sale) => sale.amount !== nothing);
-	return [owed, ...salesThatMoveMoney.map((sale) => signedLine(sale.incomeAccountId, toPence(sale.amount), sale.costCentreId))];
+	const saleLines = salesThatMoveMoney.map((sale) => signedLine(sale.incomeAccountId, toPence(sale.amount), sale.costCentreId));
+	return [owed, ...saleLines, ...vatOwedLines(vatOwed)];
+}
+
+function vatOwedLines(vatOwed: VatOwed | null): JournalLineInput[] {
+	if (vatOwed === null) return [];
+	const { accountId, amount } = vatOwed;
+	if (amount === nothing) return [];
+	return [signedLine(accountId, toPence(amount), null)];
 }
 
 /** Money received: it arrives in the bank, and trade debtors fall by the same amount. */
@@ -23,8 +35,8 @@ export function paymentLines(bankAccountId: string, debtorsAccountId: string, am
 }
 
 /**
- * Money handed back on a paid invoice: it leaves the bank, and the sale is taken back off the accounts the invoice
- * posted it to, every line of the sale in proportion to its share in whole pence, the last carrying the pence left over.
+ * Money handed back on a paid invoice: it leaves the bank, and the sale, with any VAT it charged, is taken back off the
+ * accounts the invoice posted it to, every line of the sale in proportion to its share in whole pence, the last carrying the pence left over.
  * A line that took money off takes back its share the other way, so each account ends where the net sale put it.
  */
 export function refundLines(bankAccountId: string, saleLines: JournalLineInput[], amount: number): JournalLineInput[] {

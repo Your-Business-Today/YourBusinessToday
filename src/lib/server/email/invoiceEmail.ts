@@ -1,5 +1,6 @@
 import { documentStampOf, headingFactsOf, isSayingHowToPay, owingFactsOf } from '$lib/components/books/invoiceDocumentView';
 import type { DocumentParty, InvoiceDocument } from '$lib/data/books/invoiceDocument';
+import { invoiceTotalFactsOf } from '$lib/data/books/invoiceVatTotals';
 import { invoicePdfFilenameOf } from '$lib/data/books/invoicePdfFilename';
 import { InvoiceStatuses } from '$lib/data/books/invoiceStatuses';
 import { formatPoundsAndPence } from '$lib/data/books/money';
@@ -30,7 +31,7 @@ export function renderInvoiceEmail(letter: InvoiceLetter): string {
 		${factsBlock(headingFactsOf(document))}
 		${partyBlock('From', document.seller)}
 		${partyBlock('Billed to', document.customer)}
-		${linesTable(document.lines, document.total, owingFactsOf(document))}
+		${linesTable(document.lines, invoiceTotalFactsOf(document.lines, document.total), owingFactsOf(document))}
 		${isSayingHowToPay(document) ? howToPayBlock(document.howToPay) : ''}
 		${notesBlock(document.notes)}
 		${attachedBlock(document)}
