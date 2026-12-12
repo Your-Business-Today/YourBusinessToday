@@ -6,7 +6,7 @@ import type { StaffMember } from '$lib/data/staff/staffDetails';
 
 type Row = Record<string, unknown>;
 
-/** Everyone on an organisation's register, each with their record as last saved, by name; none until 0353 has run. */
+/** Everyone on an organisation's register, each with their record as last saved, by name; none until 0354 has run. */
 export async function readStaffRegister(supabase: SupabaseClient, organisationId: string): Promise<StaffMember[]> {
 	const { data, error } = await supabase.from(staffTables.members).select(staffMemberColumns).eq('organisation_id', organisationId);
 	if (isSchemaNotYetMigrated(error)) return [];

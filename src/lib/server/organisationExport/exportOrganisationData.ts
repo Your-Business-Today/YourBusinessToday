@@ -3,6 +3,7 @@ import { ExportPartPacker, type ExportEntry } from './exportPartPacker';
 import { organisationExportEntries, type ExportTally } from './organisationExportEntries';
 import { exportPartPath, removeEarlierExportParts, signExportParts, storeExportPart } from './organisationExportStorage';
 import { recordOrganisationExport } from './organisationExportRecord';
+import { exportDownloadName } from './exportDownloadName';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
 
 /** A finished export: what it carried, and a download link for each of its parts. */
@@ -11,7 +12,6 @@ export type OrganisationExport = ExportTally & { partLinks: string[] };
 const bytesInAMegabyte = 1024 * 1024;
 const partMegabytes = 40;
 const partByteLimit = partMegabytes * bytesInAMegabyte;
-const exportedOnDateLength = 10;
 
 /**
  * Exports everything the organisation keeps in the Platform, stores the parts in place of the last export's, logs
@@ -32,8 +32,7 @@ export async function exportOrganisationData(
 	const partPaths = await storeEveryPart(serviceClient, folder, organisationExportEntries(subject, tally));
 	const logged = { id: exportId, organisationId: organisation.id, exportedBy, folder, partCount: partPaths.length };
 	await recordOrganisationExport(serviceClient, logged, tally);
-	const downloadName = `${organisation.name}-data-${exportedAt.slice(0, exportedOnDateLength)}`;
-	const partLinks = await signExportParts(serviceClient, partPaths, downloadName);
+	const partLinks = await signExportParts(serviceClient, partPaths, exportDownloadName(organisation.name, exportedAt));
 	return { ...tally, partLinks };
 }
 

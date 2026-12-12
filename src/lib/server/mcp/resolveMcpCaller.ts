@@ -8,7 +8,8 @@ import { oauthTokenKinds } from '$lib/server/oauth/oauthTokens';
 import type { NamedCompany } from '$lib/server/owed/companyScope';
 
 /** The account calling, and the company its connector address is fixed to when it came in by one. */
-export type McpCaller = AccountStanding & { supabase: SupabaseClient; fixedCompany?: NamedCompany };
+/** The signed-in caller; siteOrigin is the address their call reached, where a run they start in the background is knocked. */
+export type McpCaller = AccountStanding & { supabase: SupabaseClient; fixedCompany?: NamedCompany; siteOrigin?: string };
 
 const accessTokenPrefix = 'ybt_at_';
 
@@ -27,7 +28,7 @@ export async function resolveMcpCaller(request: Request): Promise<McpCaller | nu
 	await stampUse(supabase, data.id);
 	const standing = await resolveAccountStanding(supabase, data.account_id);
 	if (standing === null) return null;
-	return { ...standing, supabase };
+	return { ...standing, supabase, siteOrigin: new URL(request.url).origin };
 }
 
 async function stampUse(supabase: SupabaseClient, tokenId: string): Promise<void> {
