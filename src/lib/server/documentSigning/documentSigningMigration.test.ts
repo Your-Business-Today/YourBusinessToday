@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { documentSigningLimits as limits, everySigningOrder } from '$lib/data/documentSigningRules';
 
-const migration = readFileSync('migrations/0353_document_signing.sql', 'utf8');
+const migration = readFileSync('migrations/0354_document_signing.sql', 'utf8');
 
-describe('migration 0353, a document sent to be signed', () => {
+describe('migration 0354, a document sent to be signed', () => {
 	it('holds the same limits as the signing rules', () => {
 		expect(migration).toContain(`check (signing_order in (${everySigningOrder.map((order) => `'${order}'`).join(', ')}))`);
 		expect(migration).toContain(`char_length(message) between 1 and ${limits.longestMessage}`);

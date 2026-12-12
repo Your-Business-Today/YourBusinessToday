@@ -1,4 +1,4 @@
--- 0353: any document a product or an organisation keeps can be sent to named people
+-- 0354: any document a product or an organisation keeps can be sent to named people
 -- to sign, each by a one-time link that needs no login.
 --
 -- James, 8 Dec 2026: "secure document signing", so that a company needs no signing
