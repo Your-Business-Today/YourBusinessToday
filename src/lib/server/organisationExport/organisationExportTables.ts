@@ -72,7 +72,9 @@ const tablesKeptUnderAParent: ExportedTable[] = [
 	underAParent('staff_pay_figure_versions', 'pay_period_id', payPeriods),
 	underAParent('staff_pay_reports', 'pay_period_id', payPeriods),
 	underAParent('staff_pay_lines', 'version_id', payVersions, payPeriods),
-	underAParent('staff_pay_approvals', 'version_id', payVersions, payPeriods)
+	underAParent('staff_pay_approvals', 'version_id', payVersions, payPeriods),
+	underAParent('staff_payslip_files', 'pay_period_id', payPeriods),
+	underAParent('staff_payslip_notices', 'pay_period_id', payPeriods)
 ];
 
 /** Every table that holds an organisation's rows, the organisation's own row first. */

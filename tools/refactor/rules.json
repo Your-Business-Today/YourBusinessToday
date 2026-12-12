@@ -381,6 +381,7 @@
       "src/lib/server/mcp/actions/leaveSchemas.ts",
       "src/lib/server/mcp/actions/absenceSchemas.ts",
       "src/lib/server/mcp/actions/paySchemas.ts",
+      "src/lib/server/mcp/actions/payslipSchemas.ts",
       "src/lib/server/mcp/actions/renewalRegisterSchemas.ts",
       "src/lib/server/mcp/actions/dataBreachSchemas.ts",
       "src/lib/server/mcp/actions/privacyNoticeSchemas.ts",

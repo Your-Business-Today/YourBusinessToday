@@ -3,6 +3,7 @@
 	import FilePayFiguresForm from '$lib/components/staff/FilePayFiguresForm.svelte';
 	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
 	import PayVersionPanel from '$lib/components/staff/PayVersionPanel.svelte';
+	import TellPayslipsPanel from '$lib/components/staff/TellPayslipsPanel.svelte';
 	import PayReportPanel from '$lib/components/staff/PayReportPanel.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { fileFiguresPanelTitle, payPeriodInWords, payTitle } from '$lib/components/staff/payWords';
@@ -21,6 +22,7 @@
 	const latest = $derived(period.versions.at(0));
 	const latestId = $derived(latest?.id);
 	const refusal = $derived(form?.leaveRefusal ?? '');
+	const isApproved = $derived(period.versions.some((version) => version.approvedAt !== null));
 	const names = $derived(new Map(register.map((member) => [member.id, member.fullName])));
 	const nameOf = (line: PayLine) => names.get(line.staffMemberId) ?? line.staffMemberId;
 	const reportHref = (report: PayReport) => `${payHref}/${period.id}/reports/${report.id}`;
@@ -41,6 +43,7 @@
 		{@const isLatest = version.id === latestId}
 		<PayVersionPanel {version} {nameOf} canApprove={isLatest} refusal={isLatest ? refusal : ''} />
 	{/each}
+	<TellPayslipsPanel {isApproved} refusal={isApproved ? refusal : ''} />
 	<PayReportPanel reports={period.reports} {reportHref} />
 	<DashboardPanel title={fileFiguresPanelTitle} isPadded errorMessage={latest === undefined ? refusal : ''}>
 		<FilePayFiguresForm {people} lastFiled={latest?.lines ?? []} />
