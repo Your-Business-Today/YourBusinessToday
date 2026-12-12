@@ -17,7 +17,7 @@ export const booksInvoiceAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: booksInUse,
-			mustShow: ['Billed to', 'Elm Row Property Care', 'Money in', 'VAT', '£200.00', 'Total including VAT £1,200.00'],
+			mustShow: ['Billed to', 'Elm Row Property Care', 'Money in', 'VAT', '£200.00', '£1,200.00'],
 			mustOffer: ['Email it with its PDF', 'Record the payment', 'Void it', 'Download PDF'],
 			rowsAreOnlyRead: linesAreRead
 		}

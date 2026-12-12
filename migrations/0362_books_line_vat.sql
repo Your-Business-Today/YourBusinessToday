@@ -1,4 +1,4 @@
--- 0360: each invoice line and billing schedule line keeps the VAT it is charged.
+-- 0362: each invoice line and billing schedule line keeps the VAT it is charged.
 --
 -- James, 12 Dec 2026: "there should just be a vat section in the organisation setup so invoices can be properly".
 -- 0359 gave the organisation its VAT setup; this gives every line its rate (standard, reduced, zero, exempt, or none

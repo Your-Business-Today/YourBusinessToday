@@ -2,7 +2,7 @@
 	import RecordsTable from '$lib/components/workspace/RecordsTable.svelte';
 	import RecordsCell from '$lib/components/workspace/RecordsCell.svelte';
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
-	import { formatPoundsAndPence } from '$lib/data/books/money';
+	import { formatPoundsAndPence, sumMoney } from '$lib/data/books/money';
 	import { isAnyLineCharged, lineTotalsOf } from '$lib/data/billing/billedLineVat';
 	import type { BilledInvoice, BilledLine } from '$lib/data/billing/billedInvoice';
 
@@ -10,13 +10,16 @@
 
 	const isCharged = $derived(isAnyLineCharged(invoice.lines));
 	const lineTotals = $derived(lineTotalsOf(invoice.lines));
-	const vatColumn: RecordsColumn<BilledLine> = { key: 'vat', label: 'VAT', isFigure: true };
+	const vatColumns: RecordsColumn<BilledLine>[] = [
+		{ key: 'vat', label: 'VAT', isFigure: true },
+		{ key: 'withVat', label: 'With VAT', isFigure: true }
+	];
 	const columns: RecordsColumn<BilledLine>[] = $derived([
 		{ key: 'description', label: 'Description' },
 		{ key: 'quantity', label: 'Quantity', isFigure: true, isWideOnly: true },
 		{ key: 'unitPrice', label: 'Unit price', isFigure: true, isWideOnly: true },
-		{ key: 'amount', label: 'Amount', isFigure: true },
-		...(isCharged ? [vatColumn] : [])
+		{ key: 'amount', label: 'Amount', isFigure: true, isWideOnly: isCharged },
+		...(isCharged ? vatColumns : [])
 	]);
 </script>
 
@@ -26,22 +29,21 @@
 			<RecordsCell>{line.description}</RecordsCell>
 			<RecordsCell kind="figure" isWideOnly>{line.quantity}</RecordsCell>
 			<RecordsCell kind="figure" isWideOnly>{formatPoundsAndPence(line.unitPrice)}</RecordsCell>
-			<RecordsCell kind="figure">{formatPoundsAndPence(line.amount)}</RecordsCell>
+			<RecordsCell kind="figure" isWideOnly={isCharged}>{formatPoundsAndPence(line.amount)}</RecordsCell>
 			{#if isCharged}
 				<RecordsCell kind="figure">{formatPoundsAndPence(line.vat)}</RecordsCell>
+				<RecordsCell kind="figure">{formatPoundsAndPence(sumMoney([line.amount, line.vat]))}</RecordsCell>
 			{/if}
 		{/snippet}
 		{#snippet totals()}
 			<RecordsCell>{isCharged ? 'Totals' : 'Total'}</RecordsCell>
 			<RecordsCell kind="figure" isWideOnly>{''}</RecordsCell>
 			<RecordsCell kind="figure" isWideOnly>{''}</RecordsCell>
-			<RecordsCell kind="figure">{formatPoundsAndPence(isCharged ? lineTotals.net : invoice.total)}</RecordsCell>
+			<RecordsCell kind="figure" isWideOnly={isCharged}>{formatPoundsAndPence(isCharged ? lineTotals.net : invoice.total)}</RecordsCell>
 			{#if isCharged}
 				<RecordsCell kind="figure">{formatPoundsAndPence(lineTotals.vat)}</RecordsCell>
+				<RecordsCell kind="figure">{formatPoundsAndPence(invoice.total)}</RecordsCell>
 			{/if}
 		{/snippet}
 	</RecordsTable>
 </div>
-{#if isCharged}
-	<p class="text-right font-display text-sm font-semibold text-ink">Total including VAT {formatPoundsAndPence(invoice.total)}</p>
-{/if}

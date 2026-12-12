@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { everyLineVatRate } from './lineVatRates';
 
-const migration = readFileSync('migrations/0360_books_line_vat.sql', 'utf8');
+const migration = readFileSync('migrations/0362_books_line_vat.sql', 'utf8');
 
-describe('migration 0360, the VAT each line is charged', () => {
+describe('migration 0362, the VAT each line is charged', () => {
 	it('holds the same rates as the line rates, on both kinds of line', () => {
 		const ratesInSql = everyLineVatRate.map((rate) => `'${rate}'`).join(', ');
 		expect(migration.split(`check (vat_rate in (${ratesInSql}))`)).toHaveLength(3);
