@@ -1,17 +1,19 @@
-import { describePickMoreOnPage } from '$lib/data/pickedProspects/pickMoreAnswer';
-import { pickMoreProspects } from './pickMoreProspects';
-import { pickMoreReadingMilliseconds } from '$lib/data/pickedProspects/pickMoreTiming';
+import { fail, type RequestEvent } from '@sveltejs/kit';
+import { backgroundStartKinds } from '$lib/data/backgroundRuns/backgroundStartKind';
+import { describePickMoreStart } from '$lib/data/pickedProspects/pickMoreRunLine';
+import { pickMoreNowSourceName } from './pickMoreNowSource';
 import { requireStaff } from '$lib/server/auth/requireStaff';
-import type { RequestEvent } from '@sveltejs/kit';
+import { startBackgroundRun } from '$lib/server/backgroundRuns/startBackgroundRun';
+import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 
-/** The longest a page that picks more may take: well past a turn of reading and the pick after it, which stop by themselves. */
-export const longestPickSeconds = 120;
+const notStartedStatus = 503;
 
-/** The Pick more now button, on any page that lists the picked firms: what it picked and how far the screen got. */
+/** The Pick more now button, on any page that lists the picked firms: starts a background run and answers at once. */
 export const pickMoreFormActions = {
-	pickMore: async ({ locals }: Pick<RequestEvent, 'locals'>) => {
+	pickMore: async ({ locals, url }: Pick<RequestEvent, 'locals' | 'url'>) => {
 		await requireStaff(locals);
-		const report = await pickMoreProspects(locals.supabase, Date.now() + pickMoreReadingMilliseconds);
-		return { message: describePickMoreOnPage(report) };
+		const start = await startBackgroundRun(supabaseServiceClient(), url.origin, pickMoreNowSourceName);
+		if (start.kind === backgroundStartKinds.refused) return fail(notStartedStatus, { message: `Picking more could not start: ${start.reason}.` });
+		return { message: describePickMoreStart(start.kind) };
 	}
 };

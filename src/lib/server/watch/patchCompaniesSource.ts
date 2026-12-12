@@ -2,7 +2,7 @@ import { pullPatchCompanies } from '$lib/server/register/pullPatchCompanies';
 import type { Patch } from '$lib/server/patches/patchRecord';
 import type { WatchSource } from './watchSource';
 
-const patchCompaniesSourcePrefix = 'patch_companies:';
+export const patchCompaniesSourcePrefix = 'patch_companies:';
 
 /** One patch's pull of its companies from Companies House, logged under its own name so each patch resumes where it stopped. */
 export function patchCompaniesSource(patch: Patch): WatchSource {
