@@ -20,6 +20,7 @@ const couldNotBeSent: AttachmentUploadOutcome = {
  */
 export class UploadPageFiles {
 	sentFiles = $state<SentFile[]>([]);
+	hasFiles = $derived(this.sentFiles.length > 0);
 	private filesBeingSent: Promise<void> = Promise.resolve();
 	private nextKey = 0;
 
@@ -31,7 +32,7 @@ export class UploadPageFiles {
 	}
 
 	cancel(sentFile: SentFile): void {
-		sentFile.stopper.abort();
+		sentFile.stopSending();
 		this.takeOffTheList(sentFile);
 	}
 
@@ -51,8 +52,9 @@ export class UploadPageFiles {
 		const key = this.nextKey++;
 		const { name, size: byteCount } = file;
 		const stopper = new AbortController();
+		const stopping = { signal: stopper.signal, stopSending: () => stopper.abort() };
 		const waiting = { status: sentFileStatuses.waiting, sentFraction: 0, problem: null, uploadId: null };
-		this.sentFiles.push({ key, name, byteCount, stopper, ...waiting });
+		this.sentFiles.push({ key, name, byteCount, ...stopping, ...waiting });
 		return this.sentFiles[this.sentFiles.length - 1];
 	}
 
@@ -61,7 +63,7 @@ export class UploadPageFiles {
 	}
 
 	private async sendOne(file: File, sentFile: SentFile): Promise<void> {
-		const { signal } = sentFile.stopper;
+		const { signal } = sentFile;
 		if (signal.aborted) return;
 		sentFile.status = sentFileStatuses.sending;
 		const outcome = await this.outcomeOfSending(file, sentFile);
@@ -81,7 +83,7 @@ export class UploadPageFiles {
 		const problem = validateAttachmentUpload(describeUpload(file));
 		if (problem !== null) return { status: uploadOutcomeStatuses.failed, message: problem };
 		const watching = {
-			signal: sentFile.stopper.signal,
+			signal: sentFile.signal,
 			onProgress: (fraction: number) => (sentFile.sentFraction = fraction)
 		};
 		return uploadThroughSignedLink(file, uploadPageActions, {}, watching).catch(() => couldNotBeSent);

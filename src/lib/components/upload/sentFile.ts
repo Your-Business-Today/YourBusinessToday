@@ -17,5 +17,6 @@ export type SentFile = {
 	sentFraction: number;
 	problem: string | null;
 	uploadId: string | null;
-	stopper: AbortController;
+	signal: AbortSignal;
+	stopSending: () => void;
 };

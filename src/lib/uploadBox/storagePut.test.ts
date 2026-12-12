@@ -16,6 +16,9 @@ class StandInRequest {
 	setRequestHeader(name: string, value: string) {
 		this.sentHeaders[name] = value;
 	}
+	reportProgress(loaded: number, total: number) {
+		this.upload.onprogress?.({ lengthComputable: true, loaded, total } as ProgressEvent);
+	}
 	send() {
 		StandInRequest.settleWith(this);
 	}
@@ -39,7 +42,7 @@ describe('sending a file into storage', () => {
 	it('says how far it has got, and that it arrived', async () => {
 		const fractions: number[] = [];
 		const arriving = (request: StandInRequest) => {
-			request.upload.onprogress?.({ lengthComputable: true, loaded: 2, total: 4 } as ProgressEvent);
+			request.reportProgress(2, 4);
 			request.status = 200;
 			request.onload?.();
 		};

@@ -76,7 +76,8 @@ export const uploadActions: Actions = {
 		if (uploadId === null) return fail(badRequestStatus, { message: 'An upload is required.' });
 		const attachment = await findAttachmentSentThroughLink(holder, uploadId);
 		if (attachment === null) return fail(notFoundStatus, { message: notSentThroughThisLink });
-		await deleteTaskAttachment(holder.caller.supabase, attachment);
+		const { caller } = holder;
+		await deleteTaskAttachment(caller.supabase, attachment);
 		return {};
 	}
 };

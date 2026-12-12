@@ -2,32 +2,22 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fileOfBytes, fileOfSize, openBox } from './boxStandIns';
 import { outcomes } from './boxFiles.js';
 
-type StepCall = { step: string; fields: Record<string, string> };
-
 const granted = { outcome: outcomes.granted, uploadId: 'upload-1', uploadUrl: 'https://store.example/put' };
 const attached = { outcome: outcomes.attached, filename: 'grid.png', size: '4 B' };
 const storage = {
-	takesTheFile: () => 'arrived',
-	refusesTheFile: () => 'refused',
-	isForbiddenByTheHost: () => 'unreachable',
-	isStopped: () => 'stopped'
+	takesTheFile: () => 'arrived', refusesTheFile: () => 'refused', isForbiddenByTheHost: () => 'unreachable', isStopped: () => 'stopped'
 };
-
-type StorageRequest = [string, { mimeType: string; watching: unknown }];
-
-let stepCalls: StepCall[] = [];
+let stepCalls: { step: string; fields: Record<string, string> }[] = [];
 let stepAnswers: unknown[] = [];
-let storageRequests: StorageRequest[] = [];
+let storageRequests: [string, { mimeType: string }][] = [];
 let answerFromStorage = storage.takesTheFile;
-
-vi.mock('./storagePut.js', () => ({
-	putOutcomes: { arrived: 'arrived', refused: 'refused', stopped: 'stopped', unreachable: 'unreachable' },
-	putIntoStorage: async (address: string, _file: File, mimeType: string, watching: unknown) => {
-		storageRequests.push([address, { mimeType, watching }]);
+vi.mock('./storagePut.js', async (importOriginal) => ({
+	...(await importOriginal<typeof import('./storagePut.js')>()),
+	putIntoStorage: async (address: string, _file: File, mimeType: string) => {
+		storageRequests.push([address, { mimeType }]);
 		return answerFromStorage();
 	}
 }));
-
 vi.mock('./boxSteps.js', () => ({
 	steps: { open: 'open', grant: 'grant', record: 'record', attach: 'attach', remove: 'remove' },
 	performStep: async (_place: unknown, step: string, fields: Record<string, string> = {}) => {
@@ -36,9 +26,7 @@ vi.mock('./boxSteps.js', () => ({
 	}
 }));
 
-function stepsTaken(): string[] {
-	return stepCalls.map((call) => call.step);
-}
+const stepsTaken = () => stepCalls.map((call) => call.step);
 
 async function freshSendFile(storageAnswer: typeof answerFromStorage) {
 	answerFromStorage = storageAnswer;
@@ -96,9 +84,7 @@ describe('sending a file from the upload box', () => {
 
 	it('stops when the person cancels, and neither records nor relays the file', async () => {
 		const sendFile = await freshSendFile(storage.isStopped);
-		const stopper = new AbortController();
-		const stopped = await sendFile(openBox, fileOfBytes([1]), { signal: stopper.signal });
-		expect(stopped).toEqual({ outcome: outcomes.stopped });
+		expect(await sendFile(openBox, fileOfBytes([1]))).toEqual({ outcome: outcomes.stopped });
 		expect(stepsTaken()).toEqual(['grant']);
 	});
 

@@ -5,7 +5,7 @@
 	let { pageFiles }: { pageFiles: UploadPageFiles } = $props();
 </script>
 
-{#if pageFiles.sentFiles.length > 0}
+{#if pageFiles.hasFiles}
 	<ul class="flex flex-col gap-2" aria-live="polite">
 		{#each pageFiles.sentFiles as sentFile (sentFile.key)}
 			<SentFileRow
