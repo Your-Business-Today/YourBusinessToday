@@ -7,6 +7,7 @@ import { approvePayFigures } from './approvePayFigures';
 import { grantPayReport } from './grantPayReport';
 import { recordPayReport } from './recordPayReport';
 import { payFilingFormInput } from './payFormInput';
+import { tellPayslipsReady } from '../payslips/tellPayslipsReady';
 
 type PeriodEvent = RequestEvent<{ organisationId: string; payPeriodId: string }>;
 
@@ -21,7 +22,7 @@ function keeperOf({ locals, params }: PeriodEvent) {
 	return staffKeeperFor(locals, params.organisationId);
 }
 
-/** The presses on a pay period's page: file its figures, approve them, and keep its payroll report. */
+/** The presses on a pay period's page: file its figures, approve them, keep its payroll report and tell people their payslips are ready. */
 export const payPeriodFormActions = {
 	fileFigures: async (event: PeriodEvent) => {
 		const keeper = await keeperOf(event);
@@ -44,5 +45,9 @@ export const payPeriodFormActions = {
 		const refusal = await recordPayReport(supabaseServiceClient(), keeper, await periodInput(event));
 		if (refusal !== null) return fail(badRequest, { message: refusal });
 		return { message: 'The payroll report is kept on the period.' };
+	},
+	tellPayslips: async (event: PeriodEvent) => {
+		const keeper = await keeperOf(event);
+		return leaveFormAnswer(await tellPayslipsReady(supabaseServiceClient(), keeper, await periodInput(event)));
 	}
 };
