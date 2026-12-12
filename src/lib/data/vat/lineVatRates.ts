@@ -11,3 +11,6 @@ export const everyLineVatRate: LineVatRate[] = [...Object.values(vatRates), noVa
 export const lineVatRatePercents: Record<LineVatRate, number> = { ...vatRatePercents, [noVat]: 0 };
 
 export const lineVatRateWords: Record<LineVatRate, string> = { ...vatRateWords, [noVat]: 'No VAT' };
+
+/** Each rate as short as a line's choice of rate can show it. */
+export const lineVatRateShortWords: Record<LineVatRate, string> = { standard: '20%', reduced: '5%', zero: '0%', exempt: 'Exempt', [noVat]: 'No VAT' };

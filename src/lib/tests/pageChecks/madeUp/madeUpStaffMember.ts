@@ -19,7 +19,17 @@ export const madeUpStaffMember: MadeUpData = {
 	tables: {
 		terms_acceptances: [{ account_id: viewerId, terms_version: currentTermsVersion }],
 		profiles: [{ id: viewerId, is_admin: true, is_staff: true, is_restricted: false, display_name: 'Sam Carter' }],
-		organisations: [{ id: madeUpOrganisationId, name: 'Harbour Lane Consulting', client_id: null, created_at: '2026-01-05T09:00:00Z' }],
+		organisations: [
+			{
+				id: madeUpOrganisationId,
+				name: 'Harbour Lane Consulting',
+				client_id: null,
+				created_at: '2026-01-05T09:00:00Z',
+				is_vat_registered: true,
+				vat_number: 'GB123456789',
+				default_vat_rate: 'standard'
+			}
+		],
 		organisation_members: [{ organisation_id: madeUpOrganisationId, account_id: viewerId, is_manager: true, added_by: null }],
 		organisation_modules: [{ organisation_id: madeUpOrganisationId, module: 'sales', is_on: true }],
 		client_contacts: [],
