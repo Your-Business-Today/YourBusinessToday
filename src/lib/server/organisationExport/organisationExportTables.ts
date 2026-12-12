@@ -25,6 +25,8 @@ const contractPacks: ParentLink = { tableName: 'contract_packs', keyColumn: orga
 const staffMembers: ParentLink = { tableName: 'staff_members', keyColumn: organisationColumn };
 const leaveRequests: ParentLink = { tableName: 'staff_leave_requests', keyColumn: 'staff_member_id' };
 const absences: ParentLink = { tableName: 'staff_absences', keyColumn: 'staff_member_id' };
+const payPeriods: ParentLink = { tableName: 'staff_pay_periods', keyColumn: organisationColumn };
+const payVersions: ParentLink = { tableName: 'staff_pay_figure_versions', keyColumn: 'pay_period_id' };
 
 const underAParent = (tableName: string, keyColumn: string, ...parents: ParentLink[]): ExportedTable => ({
 	tableName,
@@ -66,7 +68,11 @@ const tablesKeptUnderAParent: ExportedTable[] = [
 	underAParent('staff_leave_requests', 'staff_member_id', staffMembers),
 	underAParent('staff_leave_decisions', 'leave_request_id', leaveRequests, staffMembers),
 	underAParent('staff_absences', 'staff_member_id', staffMembers),
-	underAParent('staff_absence_removals', 'absence_id', absences, staffMembers)
+	underAParent('staff_absence_removals', 'absence_id', absences, staffMembers),
+	underAParent('staff_pay_figure_versions', 'pay_period_id', payPeriods),
+	underAParent('staff_pay_reports', 'pay_period_id', payPeriods),
+	underAParent('staff_pay_lines', 'version_id', payVersions, payPeriods),
+	underAParent('staff_pay_approvals', 'version_id', payVersions, payPeriods)
 ];
 
 /** Every table that holds an organisation's rows, the organisation's own row first. */
