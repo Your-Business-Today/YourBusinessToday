@@ -23,7 +23,7 @@
 	let isAddingItem = $state(false);
 	let isOpeningBudget = $state(false);
 	const { standing, months, items, loanBudgets, projections, projectionMonthInWords, booksOrganisation } = $derived(data);
-	const { finishedWeeks, forecastStanding, snapshotsHref } = $derived(data);
+	const { finishedWeeks, forecastStanding, snapshotsHref, itemCostCentres } = $derived(data);
 	const { weeks, weekPaths, weeksStanding, costCentres, chosenCostCentreId, isLeavingOutProposed, placings } = $derived(data);
 </script>
 
@@ -57,7 +57,7 @@
 		<CostProjectionTable {projections} byMonthInWords={projectionMonthInWords} />
 	</DashboardPanel>
 	<DashboardPanel title="Forecast items" count={items.length}>
-		<CashflowItemsTable {items} {placings} />
+		<CashflowItemsTable {items} {placings} costCentreChoices={itemCostCentres} />
 	</DashboardPanel>
 	{#each loanBudgets as budget (budget.id)}
 		<DashboardPanel title="Loan budget: {budget.title}" count={budget.lineCount}>

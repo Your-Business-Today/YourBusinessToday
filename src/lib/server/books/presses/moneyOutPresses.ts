@@ -35,5 +35,9 @@ export const moneyOutPresses = {
 		fieldsOf: (form) => ({ ...idOf(form, bankLineId), cost: { ...typedFieldsOf(form, matchedCostNames), ...tickedFieldsOf(form, upFront) } })
 	},
 	addCashflowItem: { actionName: 'add_cashflow_item', fieldsOf: cashflowSettingsOf },
-	changeCashflowItem: { actionName: 'update_cashflow_item', fieldsOf: (form) => ({ ...idOf(form, cashflowItemId), ...cashflowSettingsOf(form) }) }
+	changeCashflowItem: { actionName: 'update_cashflow_item', fieldsOf: (form) => ({ ...idOf(form, cashflowItemId), ...cashflowSettingsOf(form) }) },
+	keepItemInCostCentre: {
+		actionName: 'set_cashflow_item_cost_centre',
+		fieldsOf: (form) => ({ ...idOf(form, cashflowItemId), ...typedFieldsOf(form, ['costCentreId']) })
+	}
 } satisfies Record<string, BooksPressDefinition>;

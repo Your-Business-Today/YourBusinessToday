@@ -7,8 +7,14 @@
 	import type { ItemPlacing } from '$lib/data/books/cashflow/weeks/cashflowGroups';
 	import CashflowItemChangeCell from './CashflowItemChangeCell.svelte';
 	import CashflowItemPlacingForm from './CashflowItemPlacingForm.svelte';
+	import CashflowItemCostCentreForm from './CashflowItemCostCentreForm.svelte';
+	import type { ItemCostCentreChoices } from '$lib/data/books/presses/itemCostCentreChoices';
 
-	let { items, placings }: { items: CashflowItemRow[]; placings: Record<string, ItemPlacing> } = $props();
+	let {
+		items,
+		placings,
+		costCentreChoices
+	}: { items: CashflowItemRow[]; placings: Record<string, ItemPlacing>; costCentreChoices: ItemCostCentreChoices } = $props();
 
 	const emptyMessage =
 		'No forecast items are kept yet. Add the money the directors expect in and out here, or your Claude adds it through the Your Business Today connector; running billing schedules count by themselves.';
@@ -23,6 +29,7 @@
 		{ key: 'months', label: 'Months', isWideOnly: true },
 		{ key: 'notes', label: 'Notes', isWideOnly: true },
 		{ key: 'week', label: 'Week grid' },
+		{ key: 'costCentre', label: 'Cost centre', isWideOnly: true },
 		{ key: 'change', label: 'Change' }
 	];
 </script>
@@ -36,6 +43,7 @@
 		<RecordsCell label="Months" isWideOnly>{item.months}</RecordsCell>
 		<RecordsCell label="Notes" isWideOnly>{item.notes}</RecordsCell>
 		<RecordsCell label="Week grid"><CashflowItemPlacingForm itemId={item.id} direction={directionOf(item)} placing={placings[item.id]} /></RecordsCell>
+		<RecordsCell label="Cost centre" isWideOnly><CashflowItemCostCentreForm itemId={item.id} choices={costCentreChoices} /></RecordsCell>
 		<RecordsCell label="Change"><CashflowItemChangeCell {item} /></RecordsCell>
 	{/snippet}
 </RecordsTable>
