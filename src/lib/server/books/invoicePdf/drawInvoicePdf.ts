@@ -1,5 +1,6 @@
 import { documentStampOf, headingFactsOf, isSayingHowToPay, owingFactsOf } from '$lib/components/books/invoiceDocumentView';
 import type { InvoiceDocument } from '$lib/data/books/invoiceDocument';
+import { invoiceTotalFactsOf } from '$lib/data/books/invoiceVatTotals';
 import { a4Page, writingWidth } from './invoicePdfLayout';
 import { writeLinesTable } from './invoicePdfLines';
 import { InvoicePdfSheet } from './invoicePdfSheet';
@@ -14,7 +15,7 @@ const wholeWidth = { x: a4Page.margin, width: writingWidth };
 
 /**
  * The invoice drawn as an A4 PDF from the same description as its page and its email, so the three never disagree:
- * both companies, the number and dates, the lines, the total, what is paid and owed, and how to pay.
+ * both companies, the number and dates, the lines, the total with the VAT at each rate, what is paid and owed, and how to pay.
  */
 export async function drawInvoicePdf(document: InvoiceDocument): Promise<Uint8Array> {
 	const { seller, customer } = document;
@@ -27,7 +28,8 @@ export async function drawInvoicePdf(document: InvoiceDocument): Promise<Uint8Ar
 	sheet.writeFlowing({ rows: partyRowsOf('Billed to', customer), ...wholeWidth });
 	sheet.space();
 	writeLinesTable(sheet, document);
-	sheet.writeColumns([{ rows: factRowsOf(owingFactsOf(document), penStyles.strong), ...rightHalf }]);
+	const totalFacts = [...invoiceTotalFactsOf(document.lines, document.total), ...owingFactsOf(document)];
+	sheet.writeColumns([{ rows: factRowsOf(totalFacts, penStyles.strong), ...rightHalf }]);
 	writeClosing(sheet, document);
 	return sheet.save();
 }

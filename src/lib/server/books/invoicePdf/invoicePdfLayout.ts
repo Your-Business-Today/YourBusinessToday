@@ -27,5 +27,8 @@ export const tableRowSpace = 9;
 /** The stamp across a draft, a paid or a void invoice: turned a little, and pale enough to read through. */
 export const stampMark = { turnedDegrees: 12, opacity: 0.12 };
 
-/** The lines table across the page: the description takes what the three figures leave. */
+/** The lines table across the page: the description takes what the figures leave. */
 export const lineColumnWidths = { quantity: 60, unitPrice: 90, amount: 90 };
+
+/** The lines table of an invoice that charges VAT, narrower figures making room for each line's rate and VAT. */
+export const chargedLineColumnWidths = { quantity: 50, unitPrice: 75, amount: 75, vatRate: 45, vat: 65 };

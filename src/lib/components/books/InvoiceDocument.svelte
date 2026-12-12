@@ -1,6 +1,7 @@
 <script lang="ts">
 	import BilledLinesTable from '$lib/components/billing/BilledLinesTable.svelte';
 	import type { InvoiceDocument } from '$lib/data/books/invoiceDocument';
+	import { vatByRateFactsOf } from '$lib/data/books/invoiceVatTotals';
 	import InvoiceDocumentFacts from './InvoiceDocumentFacts.svelte';
 	import InvoiceDocumentParty from './InvoiceDocumentParty.svelte';
 	import InvoiceDocumentPayment from './InvoiceDocumentPayment.svelte';
@@ -9,6 +10,7 @@
 	let { document }: { document: InvoiceDocument } = $props();
 
 	const stamp = $derived(documentStampOf(document));
+	const totalFacts = $derived([...vatByRateFactsOf(document.lines), ...owingFactsOf(document)]);
 </script>
 
 <article class="relative flex flex-col gap-8">
@@ -24,7 +26,7 @@
 	</div>
 	<InvoiceDocumentParty heading="Billed to" party={document.customer} />
 	<BilledLinesTable invoice={document} />
-	<div class="flex justify-end"><InvoiceDocumentFacts facts={owingFactsOf(document)} /></div>
+	<div class="flex justify-end"><InvoiceDocumentFacts facts={totalFacts} /></div>
 	{#if isSayingHowToPay(document)}
 		<InvoiceDocumentPayment howToPay={document.howToPay} />
 	{/if}

@@ -69,4 +69,15 @@ describe('an invoice drawn as a PDF', () => {
 	it('is named for the invoice as it prints', () => {
 		expect(invoicePdfFilenameOf(invoiceOf(1))).toBe('INV-3.pdf');
 	});
+
+	it("prints, on an invoice that charges VAT, the seller's VAT number, each line's rate and VAT, and the totals before and with VAT", async () => {
+		const charged = invoiceOf(2);
+		const lines = charged.lines.map((line) => ({ ...line, vatRate: 'standard' as const, vat: 200 }));
+		const vatSeller = { ...seller, facts: [{ label: 'VAT number', value: 'GB123456789' }] };
+		const pages = await pagesOf(await drawInvoicePdf({ ...charged, seller: vatSeller, lines, total: 2400, amountOwed: 2400 }));
+		const text = pages.join('\n');
+		for (const shown of ['GB123456789', 'VAT rate', '20%', '£200.00', 'Total before VAT: £2,000.00', 'VAT at 20% on £2,000.00: £400.00', 'Total with VAT: £2,400.00'])
+			expect(text).toContain(shown);
+	});
 });
+
