@@ -9,7 +9,7 @@ const tasks = [
 	{ id: 'rounding', title: 'FIX: invoice total is rounded up', stagedAt: null, liveAt: lastNight },
 	{ id: 'export', title: 'Export invoices to Xero', stagedAt: null, liveAt: weekAgo }
 ];
-const deploys = deployHistoryOf(tasks);
+const deploys = deployHistoryOf(tasks, []);
 
 describe('filterDeploys', () => {
 	it('keeps only the tasks whose titles hold the words, dropping deploys left empty', () => {
@@ -26,7 +26,7 @@ describe('filterDeploys', () => {
 
 describe('deploysOnPage', () => {
 	it('splits the history into pages of a fixed size, always at least one', () => {
-		const many = Array.from({ length: deploysPerPage + 1 }, (_, index) => ({ liveAt: `${index}`, tasks: [] }));
+		const many = Array.from({ length: deploysPerPage + 1 }, (_, index) => ({ liveAt: `${index}`, tasks: [], fixesRaisedAfterwards: 0 }));
 		expect(deployPageCount(many)).toBe(2);
 		expect(deploysOnPage(many, 2)).toHaveLength(1);
 		expect(deployPageCount([])).toBe(1);

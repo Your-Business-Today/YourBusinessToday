@@ -25,7 +25,7 @@ const comparisons: Record<string, Comparison> = {
 /** The filter a request's `column=operator.value` asks for, or null when the stand-in does not read that operator. */
 export function rowFilterFor(column: string, condition: string): RowFilter | null {
 	const isNegated = condition.startsWith(negation);
-	if (isNegated) return negated(column, condition.slice(negation.length));
+	if (isNegated) return negated(column, condition);
 	const separator = condition.indexOf('.');
 	const comparison = comparisons[condition.slice(0, separator)];
 	if (comparison === undefined) return null;
@@ -33,8 +33,8 @@ export function rowFilterFor(column: string, condition: string): RowFilter | nul
 	return (row) => comparison(row[column], asked);
 }
 
-function negated(column: string, condition: string): RowFilter | null {
-	const filter = rowFilterFor(column, condition);
+function negated(column: string, negatedCondition: string): RowFilter | null {
+	const filter = rowFilterFor(column, negatedCondition.slice(negation.length));
 	if (filter === null) return null;
 	return (row) => !filter(row);
 }
