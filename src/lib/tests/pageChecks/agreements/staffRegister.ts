@@ -24,7 +24,7 @@ export const staffRegisterAgreement: PageAgreement = {
 				'How holiday is counted',
 				'Absence this leave year'
 			],
-			mustOffer: ['Approve', 'Refuse', 'Priya Nair', 'Add to the register', 'Save the settings', 'Who is off']
+			mustOffer: ['Approve', 'Refuse', 'Priya Nair', 'Add to the register', 'Save the settings', 'Who is off', 'Pay']
 		},
 		{
 			name: 'with nobody on the register yet',

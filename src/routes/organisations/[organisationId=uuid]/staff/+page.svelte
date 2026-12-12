@@ -10,6 +10,7 @@
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { notADirectorNote, registerPanelTitle, staffIntroduction, staffTitle } from '$lib/components/staff/staffWords';
 	import { calendarTitle } from '$lib/components/staff/absenceWords';
+	import { payTitle } from '$lib/components/staff/payWords';
 	import { organisationCrumbsFor } from '$lib/components/organisations/organisationCrumbs';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import type { StaffMember } from '$lib/data/staff/staffDetails';
@@ -28,7 +29,12 @@
 
 <WorkspaceHeader crumbs={organisationCrumbsFor(organisation)} title={staffTitle}>
 	<p class="text-sm text-ink-subtle">{staffIntroduction(organisation.name)}</p>
-	<div><Button href={`/organisations/${organisation.id}/staff/calendar`}>{calendarTitle}</Button></div>
+	<div class="flex flex-wrap gap-2">
+		<Button href={`/organisations/${organisation.id}/staff/calendar`}>{calendarTitle}</Button>
+		{#if isDirector}
+			<Button href={`/organisations/${organisation.id}/staff/pay`}>{payTitle}</Button>
+		{/if}
+	</div>
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
