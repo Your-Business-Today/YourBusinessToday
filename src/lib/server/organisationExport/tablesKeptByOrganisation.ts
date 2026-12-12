@@ -83,6 +83,7 @@ export const tablesKeptByOrganisation = [
 	'data_breach_corrections',
 	'data_breach_decisions',
 	'project_documents',
+	'contract_positions',
 	'contract_packs',
 	'service_end_confirmations',
 	'account_closure_confirmations',

@@ -384,6 +384,7 @@
       "src/lib/server/mcp/actions/legacyArchiveSchemas.ts",
       "src/lib/server/mcp/actions/projectDocumentSchemas.ts",
       "src/lib/server/mcp/actions/documentReviewSchemas.ts",
+      "src/lib/server/mcp/actions/contractPositionSchemas.ts",
       "src/lib/server/mcp/actions/businessBrainChatbotSchemas.ts",
       "src/lib/server/mcp/actions/workflowMapFields.ts",
       "src/lib/server/mcp/actions/amendWorkflowMapFields.ts",
@@ -436,7 +437,8 @@
       "src/lib/server/heldUploads/**",
       "src/lib/server/conversations/**",
       "src/lib/server/agent/**",
-      "src/lib/server/mcp/**"
+      "src/lib/server/mcp/**",
+      "src/lib/server/documentReviews/documentReviewStore.ts"
     ]
   }
 }
