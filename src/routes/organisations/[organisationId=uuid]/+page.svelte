@@ -39,6 +39,7 @@
 		billing={data.billing}
 		serviceEnding={data.serviceEnding}
 		exports={data.exports}
+		exportRun={data.exportRun}
 		exportLinks={form?.exportLinks ?? []}
 		canManage={data.canManage}
 		isStaff={data.isStaff}

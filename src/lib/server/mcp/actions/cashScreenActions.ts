@@ -1,19 +1,19 @@
-import { carryOnCashScreen } from '$lib/server/cashScreens/carryOnCashScreen';
+import { cashScreenTurnSource } from '$lib/server/watch/cashScreenTurnSource';
 import { companiesHouseNotConfigured } from '$lib/server/register/watchRegister';
 import { defaultLeastCash, readCashScreenNarrowing } from '$lib/data/cashScreenRules';
-import { describeScreenTurn, howToCarryOn, noSuchScreen } from '$lib/data/cashScreenAnswer';
+import { howToCarryOn, noSuchScreen } from '$lib/data/cashScreenAnswer';
 import { getCashScreen, startCashScreen } from '$lib/server/cashScreens/cashScreenWriter';
 import { getPatch } from '$lib/server/patches/getPatch';
 import { isCompaniesHouseConfigured } from '$lib/server/companiesHouse/companiesHouseRequest';
 import { noSuchPatch } from './describePatch';
 import { objectSchema, readText, textField } from '../actionTypes';
+import { startFromConnector } from './startFromConnector';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
 const alreadyFinished = 'That screen is finished: read it with read_cash_screen.';
 export const screenIdField = textField('The screen id, as start_cash_screen or list_cash_screens gave it');
-/** One turn stays well inside the time a connector call may take, so the answer always comes back. */
-const turnMilliseconds = 100_000;
+const carryingOn = { what: 'The next turn of the screen', readItWith: 'read_cash_screen' };
 
 /** Screening a territory for cash: starting a screen and carrying it on; cashScreenReadingActions reads what screens there are and what one found. */
 export const cashScreenActions: McpAction[] = [
@@ -43,9 +43,10 @@ export const cashScreenActions: McpAction[] = [
 		area: 'patches',
 		audience: 'staff',
 		isWrite: true,
-		summary: 'screen the next companies of a cash screen now, for about a minute and a half, and say how far it has got',
+		summary: 'screen the next companies of a cash screen now, in the background for up to four minutes, and say how the turn before went',
 		guidance:
-			'Call it again until it answers that the screen is finished, then read_cash_screen. Companies House allows about fifty companies every five minutes, whoever asks, ' +
+			'It answers in seconds and the turn runs in the background; a call while a turn runs starts nothing. ' +
+			'Call it again every few minutes until it answers that the screen is finished, then read_cash_screen. Companies House allows about fifty companies every five minutes, whoever asks, ' +
 			'so a screen of hundreds takes the best part of an hour: narrow a screen by SIC code or sector to keep it short. When the answer says how long Companies House makes it wait, call again after that.',
 		inputSchema: objectSchema({ screenId: screenIdField }, ['screenId']),
 		run: async (caller, input) => carryOn(caller, readText(input, 'screenId'))
@@ -67,5 +68,5 @@ async function carryOn(caller: McpCaller, screenId: string): Promise<string> {
 	if (screen === null) return noSuchScreen;
 	if (screen.finishedAt !== null) return alreadyFinished;
 	if (!isCompaniesHouseConfigured()) return companiesHouseNotConfigured;
-	return describeScreenTurn(await carryOnCashScreen(caller.supabase, screen, Date.now() + turnMilliseconds));
+	return startFromConnector(caller, cashScreenTurnSource(screen).name, carryingOn);
 }

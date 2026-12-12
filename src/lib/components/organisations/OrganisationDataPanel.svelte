@@ -5,19 +5,36 @@
 	import OrganisationExportCells from './OrganisationExportCells.svelte';
 	import RecordsTable from '$lib/components/workspace/RecordsTable.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
+	import { BackgroundRunWatch } from '$lib/client/backgroundRunWatch.svelte';
+	import { describeExportRun } from '$lib/data/organisationExport/exportRunLine';
+	import type { BackgroundRun } from '$lib/data/backgroundRuns/backgroundRun';
 	import { paneToolbarClasses } from '$lib/components/workspace/workspaceStyles';
 	import type { OrganisationExportRecord } from '$lib/server/organisationExport/organisationExportRecord';
 	import type { OrganisationMember } from '$lib/server/organisations/organisationMemberRecord';
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
 
 	let {
+		organisationId,
 		organisationName,
 		exports,
+		exportRun,
 		members,
 		exportLinks
-	}: { organisationName: string; exports: OrganisationExportRecord[]; members: OrganisationMember[]; exportLinks: string[] } = $props();
+	}: {
+		organisationId: string;
+		organisationName: string;
+		exports: OrganisationExportRecord[];
+		exportRun: BackgroundRun | null;
+		members: OrganisationMember[];
+		exportLinks: string[];
+	} = $props();
 
 	const tracker = new FormTracker();
+	const downloadTracker = new FormTracker();
+	const watch = new BackgroundRunWatch(() => `/organisations/${organisationId}/export-run`, () => exportRun);
+	const runLine = $derived(describeExportRun(watch.run));
+	const isExporting = $derived(watch.run?.isRunning ?? false);
+	const canDownload = $derived(exports.length > 0 && !isExporting);
 	const columns: RecordsColumn<OrganisationExportRecord>[] = [
 		{ key: 'when', label: 'Exported', sortValue: (record) => record.exportedAt },
 		{ key: 'by', label: 'By' },
@@ -30,14 +47,23 @@
 	<form method="POST" action="?/exportData" use:enhance={tracker.submit()} class="inline-flex">
 		<Button type="submit" isSaving={tracker.isSaving} isSaved={tracker.isSaved}>Export everything</Button>
 	</form>
+	{#if canDownload}
+		<form method="POST" action="?/downloadExport" use:enhance={downloadTracker.submit()} class="inline-flex">
+			<Button type="submit" isSaving={downloadTracker.isSaving}>Download the latest export</Button>
+		</form>
+	{/if}
 </div>
 
 <DashboardPanel title="Take your data with you" isPadded>
 	<p class="text-sm text-ink-subtle">
 		Everything {organisationName} keeps here, whenever you like: a CSV for each table of your Books, Your Business Brain,
 		Boardroom, Brand and workflow map, and every file you stored, in its original format. Records your company portal keeps
-		are exported from the portal's own Data protection page. A large export comes as several zips. Every export is logged below.
+		are exported from the portal's own Data protection page. A large export comes as several zips, packed in the background while you
+		carry on. Every export is logged below.
 	</p>
+	{#if runLine !== null}
+		<p class="mt-3 text-sm text-ink-muted" aria-live="polite">{runLine}</p>
+	{/if}
 	{#if exportLinks.length > 0}
 		<ul class="mt-3 space-y-1 text-sm">
 			{#each exportLinks as link, index (link)}
