@@ -3,6 +3,7 @@ import { staffKeeperFor } from '$lib/server/staff/staffKeeperFor';
 import { openPayRegister } from '$lib/server/staff/pay/payReach';
 import { readPayPeriod } from '$lib/server/staff/pay/readPayPeriod';
 import { payPeriodFormActions } from '$lib/server/staff/pay/payPeriodFormActions';
+import { readPayPostings } from '$lib/server/staff/payBooks/postedPay';
 import { payRefusals } from '$lib/data/staff/pay/payRefusals';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import type { StaffMember } from '$lib/data/staff/staffDetails';
@@ -26,7 +27,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	const period = await readPayPeriod(supabase, keeper.organisationId, params.payPeriodId);
 	if (period === null) error(notFound, payRefusals.noSuchPeriod);
 	const people = view.register.filter((member) => isEmployedIn(member, period));
-	return { period, people, register: view.register };
+	const postings = await readPayPostings(supabase, period.id);
+	return { period, people, register: view.register, postings };
 };
 
 export const actions = payPeriodFormActions satisfies Actions;

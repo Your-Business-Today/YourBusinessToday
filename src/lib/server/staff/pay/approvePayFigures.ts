@@ -6,10 +6,11 @@ import { keptLeave, refusedLeave, type LeaveKeeping } from '../leave/leaveKeepin
 import { openPayRegister } from './payReach';
 import { payPeriodGiven } from './payPeriodGiven';
 import { payTables } from './payStorage';
+import { postPayJournal } from '../payBooks/postPayJournal';
 
 const uniqueViolation = '23505';
 
-/** A director approves the latest filing of a period; an approved filing stays as it is, and a correction is filed anew. */
+/** A director approves the latest filing of a period and it posts to the books; an approved filing stays as it is, and a correction is filed anew. */
 export async function approvePayFigures(supabase: SupabaseClient, keeper: StaffKeeper, input: Record<string, unknown>): Promise<LeaveKeeping> {
 	const view = await openPayRegister(supabase, keeper);
 	if (view === null) return refusedLeave(payRefusals.notADirector);
@@ -25,5 +26,7 @@ export async function approvePayFigures(supabase: SupabaseClient, keeper: StaffK
 	const { error } = await supabase.from(payTables.approvals).insert({ version_id: version.id, approved_by: keeper.accountId });
 	if (error?.code === uniqueViolation) return refusedLeave(payRefusals.alreadyApproved);
 	if (error) throw error;
-	return keptLeave(`Version ${version.versionNumber} of the pay figures is approved.`);
+	const posting = await postPayJournal(supabase, keeper, { payPeriodId: period.id });
+	const books = posting.isKept ? posting.message : `It is not in the books yet: ${posting.refusal}`;
+	return keptLeave(`Version ${version.versionNumber} of the pay figures is approved. ${books}`);
 }

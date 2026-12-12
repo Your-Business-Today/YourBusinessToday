@@ -76,6 +76,7 @@ export const tablesKeptByOrganisation = [
 	'staff_members',
 	'staff_leave_settings',
 	'staff_pay_periods',
+	'staff_pay_accounts',
 	'company_tax_registrations',
 	'company_deadline_marks',
 	'renewal_register_entries',
