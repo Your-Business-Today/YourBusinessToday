@@ -14,6 +14,18 @@ export type DocumentSigner = {
 	signedAt: string | null;
 	declinedAt: string | null;
 	declineReason: string | null;
+	evidence: SignatureEvidence | null;
+};
+
+/** What a signer gave as they signed, and the record of where from: what the closing page of the signed copy prints. */
+export type SignatureEvidence = {
+	signedName: string;
+	signedPosition: string;
+	signingFor: string;
+	agreedToSignElectronicallyAt: string;
+	answeredFromAddress: string;
+	answeredInBrowser: string;
+	signedFingerprint: string;
 };
 
 /** One sending of one version of a document to be signed, with everyone asked to sign it. */
@@ -27,6 +39,8 @@ export type DocumentSigningRequest = {
 	sentBy: string | null;
 	sentAt: string;
 	withdrawnAt: string | null;
+	completedAt: string | null;
+	signedVersionNumber: number | null;
 	signers: DocumentSigner[];
 };
 

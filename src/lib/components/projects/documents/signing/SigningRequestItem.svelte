@@ -7,6 +7,7 @@
 	import { dangerButtonClasses } from '$lib/components/site/formStyles';
 	import { formatBritishDate, formatUkDateTime } from '$lib/data/britishDate';
 	import { isSignersTurn, requestStandingOf, requestStandings, signerStandingOf } from '$lib/projectDocuments/signing/signingStanding';
+	import { signedCopyWords } from '$lib/projectDocuments/signing/signatureEvidenceWords';
 	import { requestStandingWords } from '$lib/projectDocuments/signing/signingStandingWords';
 	import type { DocumentSigningRequest } from '$lib/projectDocuments/signing/documentSigning';
 
@@ -14,6 +15,7 @@
 
 	const tracker = new FormTracker({ doneNotice: 'Withdrawn' });
 	const standing = $derived(requestStandingOf(request, ukToday));
+	const copyWords = $derived(signedCopyWords(request));
 	const isOpen = $derived(standing === requestStandings.open);
 </script>
 
@@ -28,6 +30,9 @@
 		{/if}
 	</div>
 	<span class="text-xs text-ink-subtle">Sent {formatUkDateTime(request.sentAt)} · open until {formatBritishDate(request.expiresOn)}</span>
+	{#if copyWords !== null}
+		<span class="text-sm text-ink">{copyWords}</span>
+	{/if}
 	<FormErrorNote message={tracker.errorMessage} />
 	<ul class="flex flex-col divide-y divide-line">
 		{#each request.signers as signer (signer.id)}

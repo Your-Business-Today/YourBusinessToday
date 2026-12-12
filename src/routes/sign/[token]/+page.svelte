@@ -1,6 +1,8 @@
 <script lang="ts">
+	import DeclineForm from '$lib/components/signing/DeclineForm.svelte';
 	import DocumentProse from '$lib/components/admin/documents/DocumentProse.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
+	import SignatureForm from '$lib/components/signing/SignatureForm.svelte';
 	import SignedFileView from '$lib/components/signing/SignedFileView.svelte';
 	import { formatBritishDate } from '$lib/data/britishDate';
 	import { signerPageNotice } from '$lib/projectDocuments/signing/signerPageWords';
@@ -28,12 +30,16 @@
 		<p class="rounded-md border border-line bg-surface p-4 text-ink">{notice}</p>
 	{:else}
 		<p class="rounded-md border border-line bg-surface p-4 text-ink">
-			Read the document below. Signing opens on this page, with this same link, until the end of {formatBritishDate(data.expiresOn)}.
+			Read the document below, then sign at the foot of this page. This link works until the end of {formatBritishDate(data.expiresOn)}.
 		</p>
 	{/if}
 	{#if data.documentHtml !== null}
 		<DocumentProse documentHtml={data.documentHtml} />
 	{:else if data.viewUrl !== null}
 		<SignedFileView title={data.documentTitle} viewUrl={data.viewUrl} mimeType={data.mimeType} />
+	{/if}
+	{#if data.isTheirTurn}
+		<SignatureForm signerName={data.signerName} ownerName={data.ownerName} />
+		<DeclineForm />
 	{/if}
 </div>

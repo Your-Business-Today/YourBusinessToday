@@ -12,7 +12,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 const ownerTables: Record<DocumentOwner['kind'], string> = { project: 'projects', organisation: 'organisations' };
 
-async function ownerNameOf(supabase: SupabaseClient, owner: DocumentOwner): Promise<string> {
+export async function ownerNameOf(supabase: SupabaseClient, owner: DocumentOwner): Promise<string> {
 	const { data, error } = await supabase.from(ownerTables[owner.kind]).select('name').eq('id', owner.id).single();
 	if (error !== null) throw error;
 	return data.name as string;
