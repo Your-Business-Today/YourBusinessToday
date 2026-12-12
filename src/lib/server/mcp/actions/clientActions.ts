@@ -37,6 +37,7 @@ import { leadOrganisationActions } from './leadOrganisationActions';
 import { leadFirstTermsActions } from './leadFirstTermsActions';
 import { leadQuoteActions } from './leadQuoteActions';
 import { quoteSendingActions } from './quoteSendingActions';
+import { quoteBillingActions } from './quoteBillingActions';
 import { filedEmailActions } from './filedEmailActions';
 import { gmailSendingActions } from './gmailSendingActions';
 import { leadFromEmailActions } from './leadFromEmailActions';
@@ -59,6 +60,7 @@ export const clientActions: McpAction[] = [
 	...leadConversationActions,
 	...leadQuoteActions,
 	...quoteSendingActions,
+	...quoteBillingActions,
 	...filedEmailActions,
 	...gmailSendingActions,
 	...leadFromEmailActions,

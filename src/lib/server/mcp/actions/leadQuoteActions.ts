@@ -3,6 +3,8 @@ import { listRegisterQuotes } from '$lib/server/leadQuotes/listRegisterQuotes';
 import { listLeadQuoteVersions, readLeadQuote } from '$lib/server/leadQuotes/readLeadQuote';
 import { readQuoteSendingShown } from '$lib/server/leadQuotes/sending/quoteSendingRecords';
 import { quoteSendingSentence } from '$lib/data/quotes/quoteSendingWords';
+import { findQuoteInvoicing } from '$lib/server/leadQuotes/billing/quoteInvoicingRecords';
+import { describeQuoteInvoicing } from './describeQuoteBilling';
 import { describeLeadQuote, describeRegisterQuotes, noQuoteFiled } from './describeLeadQuote';
 import { leadQuoteFields, leadQuoteVersionField, quoteOrganisationField } from './leadQuoteFields';
 import { objectSchema } from '../actionTypes';
@@ -73,8 +75,9 @@ async function readQuote(caller: McpCaller, input: Record<string, unknown>, orga
 		listLeadQuoteVersions(caller.supabase, client.id)
 	]);
 	if (quote === null) return version === null ? `${client.name}: ${noQuoteFiled}` : `${client.name} has no version ${version}.`;
-	const sending = await readQuoteSendingShown(caller.supabase, quote.id);
-	return `${describeLeadQuote(client.name, quote, versions)}\nWith the customer: ${quoteSendingSentence(sending)}`;
+	const [sending, invoicing] = await Promise.all([readQuoteSendingShown(caller.supabase, quote.id), findQuoteInvoicing(caller.supabase, quote.id)]);
+	const standing = `With the customer: ${quoteSendingSentence(sending)}`;
+	return [describeLeadQuote(client.name, quote, versions), standing, describeQuoteInvoicing(invoicing)].join('\n');
 }
 
 /** The version asked for, null for the latest, or undefined when what was given is not a version number. */

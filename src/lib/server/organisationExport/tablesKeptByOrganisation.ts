@@ -90,5 +90,6 @@ export const tablesKeptByOrganisation = [
 	'contract_packs',
 	'service_end_confirmations',
 	'account_closure_confirmations',
-	'service_end_steps'
+	'service_end_steps',
+	'lead_quote_invoicings'
 ];

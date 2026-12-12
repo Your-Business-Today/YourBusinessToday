@@ -1,4 +1,5 @@
 import { completeSigning } from './completeSigning';
+import { raiseQuoteOnAcceptance } from '$lib/server/leadQuotes/billing/raiseQuoteOnAcceptance';
 import { findDocumentVersion } from '$lib/server/projectDocuments/findDocumentVersions';
 import { findKeptDocumentById } from '$lib/server/projectDocuments/findProjectDocuments';
 import { findSigningRequest } from './readDocumentSigning';
@@ -31,4 +32,5 @@ export async function followUpAnswer(supabase: SupabaseClient, requestId: string
 	if (standing !== requestStandings.completed) return;
 	const version = await findDocumentVersion(supabase, request.documentId, request.versionNumber);
 	if (version !== null) await completeSigning({ ...answered, document, version, sender });
+	await raiseQuoteOnAcceptance(supabase, request);
 }
