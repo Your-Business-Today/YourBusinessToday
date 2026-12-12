@@ -78,3 +78,4 @@ rehearseWhenTheDeployChanges "$baseCommit"
 npm run check
 npm test
 npm run build
+scripts/checks/pages.sh "$baseCommit"

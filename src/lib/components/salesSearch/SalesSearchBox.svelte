@@ -14,9 +14,9 @@
 		required
 		minlength={searchWordLimits.fewest}
 		maxlength={searchWordLimits.most}
-		placeholder="Find a company by name or number, or a person by name"
+		placeholder="Find a company or a person"
 		aria-label="Search companies and people"
-		class={inputClasses}
+		class="min-w-0 flex-1 {inputClasses}"
 	/>
 	<SubmitButton>Search</SubmitButton>
 </form>

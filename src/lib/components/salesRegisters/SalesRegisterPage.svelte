@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ClientTable from '$lib/components/clients/ClientTable.svelte';
+	import Button from '$lib/components/site/Button.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import RegisterStageTabs from './RegisterStageTabs.svelte';
@@ -25,8 +26,8 @@
 		children?: Snippet;
 	} = $props();
 
-	const emptyMessage = 'Nobody at this stage yet.';
 	const { clients } = $derived(reading);
+	const { nextStepWhenEmpty } = $derived(register);
 </script>
 
 <svelte:head>
@@ -36,6 +37,10 @@
 <WorkspaceHeader crumbs={[]} title={register.title} {actions}>
 	<p class="text-sm text-ink-subtle">{register.description}</p>
 </WorkspaceHeader>
+
+{#snippet nextStep()}
+	<Button href={nextStepWhenEmpty?.href}>{nextStepWhenEmpty?.label}</Button>
+{/snippet}
 
 <div class={workspaceBodyClasses}>
 	<SalesSearchBox />
@@ -57,7 +62,7 @@
 	<FormOutcomeNote {message} />
 	{@render children?.()}
 	{#if clients.length === 0}
-		<EmptyState message={emptyMessage} />
+		<EmptyState message={register.whenEmpty} action={nextStepWhenEmpty === null ? undefined : nextStep} />
 	{:else}
 		<ClientTable {clients} staffMembers={reading.staffMembers} websiteChecks={reading.websiteChecks} pitchStandings={reading.pitchStandings} />
 	{/if}
