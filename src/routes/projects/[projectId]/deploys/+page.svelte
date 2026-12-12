@@ -20,6 +20,11 @@
 	const shownPage = $derived(Math.min(pageNumber, pageCount));
 	const shown = $derived(deploysOnPage(found, shownPage));
 
+	const nothingLiveYet = 'No deploy has carried a task live yet. Work merged into staging goes live at the next deploy: the Staged tab lists it.';
+	const nothingMatches = 'No deploy carried a task that matches.';
+	const everyDeployOfProject = $derived(data.deploys);
+	const nothingShown = $derived(everyDeployOfProject.length === 0 ? nothingLiveYet : nothingMatches);
+
 	function startFromFirstPage() {
 		pageNumber = 1;
 	}
@@ -38,7 +43,7 @@
 			<DeployHistoryFilterBar bind:filter onchange={startFromFirstPage} />
 		{/snippet}
 		{#if shown.length === 0}
-			<p class={panelEmptyClasses}>No deploy carried a task that matches.</p>
+			<p class={panelEmptyClasses}>{nothingShown}</p>
 		{:else}
 			<ul class={panelListClasses}>
 				{#each shown as deploy (deploy.liveAt)}

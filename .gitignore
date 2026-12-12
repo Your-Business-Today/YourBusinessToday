@@ -20,3 +20,6 @@ Claude outputs/
 
 __pycache__/
 .env*
+
+# What the page check wrote on its last run: its report and its screenshots.
+/page-checks

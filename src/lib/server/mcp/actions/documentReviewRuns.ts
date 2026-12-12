@@ -4,6 +4,7 @@ import { isWholeNumberWithin } from '$lib/data/fieldChecks';
 import { keepDocumentReview, readReviewsOn } from '$lib/server/documentReviews/documentReviewStore';
 import { noReachableDocument, reachableDocument } from './documentPeople';
 import { readText } from '../actionTypes';
+import { reviewBasisFor } from '$lib/server/documentReviews/reviewBasis';
 import { validateReviewFiled } from '$lib/projectDocuments/review/validateReviewFiled';
 import type { McpCaller } from '../resolveMcpCaller';
 
@@ -34,7 +35,8 @@ export async function fileReview(caller: McpCaller, input: Input): Promise<strin
 	if (versionNumber === null) return `Not kept: ${versionRefusal}.`;
 	const filed = validateReviewFiled(input, document.id, versionNumber);
 	if (typeof filed === 'string') return `Not kept: ${filed}.`;
-	const reviewId = await keepDocumentReview(caller.supabase, filed, caller.accountId);
+	const basis = await reviewBasisFor(caller.supabase, document);
+	const reviewId = await keepDocumentReview(caller.supabase, filed, basis, caller.accountId);
 	const reviews = await readReviewsOn(caller.supabase, document.id);
 	const kept = reviews.filter(({ id }) => id === reviewId).map((review) => describeReview(review, reviews));
 	return [`Kept on "${document.title}", where everyone who reaches it reads it.`, ...kept].join('\n');

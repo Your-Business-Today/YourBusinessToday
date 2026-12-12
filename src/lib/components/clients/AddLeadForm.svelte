@@ -42,7 +42,7 @@
 		<AddPersonForm action="/people?/addPerson" />
 	{:else}
 		<form method="POST" action="?/addLead" class="flex flex-col gap-4">
-			<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+			<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 				<input name="name" required placeholder="Company" aria-label="Company" class={inputClasses} />
 				<input name="website" placeholder="https://" aria-label="Website" class={inputClasses} />
 				<input name="contactName" placeholder="First contact" aria-label="First contact name" class={inputClasses} />

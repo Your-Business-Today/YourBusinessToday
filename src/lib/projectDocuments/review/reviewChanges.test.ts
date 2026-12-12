@@ -12,7 +12,7 @@ function review(versionNumber: number, ratings: Record<string, ClauseRating>): D
 		finding: 'Read.',
 		askFor: null
 	}));
-	return { id: `v${versionNumber}`, documentId: 'document', versionNumber, summary: 'Summary', reviewedBy: null, reviewedAt: '2026-12-12T10:00:00Z', clauses };
+	return { id: `v${versionNumber}`, documentId: 'document', versionNumber, summary: 'Summary', reviewedBy: null, reviewedAt: '2026-12-12T10:00:00Z', positionsUsed: null, reviewedWith: null, clauses };
 }
 
 describe('what changed since the review of an earlier version', () => {

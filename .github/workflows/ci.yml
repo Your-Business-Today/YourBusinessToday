@@ -23,6 +23,9 @@ jobs:
   test:
     name: Run test suite
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     env:
       PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
       PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
@@ -66,3 +69,19 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      - name: Fetch the browser the pages are opened in
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Open every agreed page as a person sees it
+        if: github.event_name != 'pull_request' || github.head_ref == 'staging' || github.head_ref == github.event.repository.default_branch
+        run: scripts/checks/pages.sh
+      - name: Open every agreed page as a person sees it, and refuse a changed page nothing was agreed about
+        if: github.event_name == 'pull_request' && github.head_ref != 'staging' && github.head_ref != github.event.repository.default_branch
+        # GitHub checks out the pull request merged into its base, whose first parent is the base as it stands now.
+        # The base commit the event names is the base as the pull request left it, so work that has since taken the base in would be read as changing every page the base changed.
+        run: scripts/checks/pages.sh "$(git rev-parse HEAD^1)"
+      - name: Put the screenshots on the pull request
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+        run: scripts/pages/publish-page-check.sh

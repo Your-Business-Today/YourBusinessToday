@@ -1,4 +1,4 @@
-/** The ranges and choices of holiday on the staff register (migration 0356), stated once for the service and the form. */
+/** The ranges and choices of holiday on the staff register (migration 0357), stated once for the service and the form. */
 export const leaveLimits = {
 	mostAllowanceDays: 100,
 	mostCarriedDays: 100,

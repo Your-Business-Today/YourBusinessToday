@@ -20,6 +20,7 @@ import { staffDocumentActions } from './staffDocumentActions';
 import { leaveActions } from './leaveActions';
 import { leaveRequestActions } from './leaveRequestActions';
 import { renewalRegisterActions } from './renewalRegisterActions';
+import { dataBreachActions } from './dataBreachActions';
 import { chatReadingActions } from './chatReadingActions';
 import { chatWritingActions } from './chatWritingActions';
 import { chatbotReadingActions } from './chatbotReadingActions';
@@ -61,5 +62,6 @@ export const moduleAreaActions: McpAction[] = [
 	...leaveActions,
 	...leaveRequestActions,
 	...renewalRegisterActions,
+	...dataBreachActions,
 	...newsStoryActions
 ];
