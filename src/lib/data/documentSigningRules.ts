@@ -1,4 +1,4 @@
-/** The limits a request to sign a document keeps, stated once: the migrations (0354, 0357), the doors and the form read them here. */
+/** The limits a request to sign a document keeps, stated once: the migrations (0354, 0358), the doors and the form read them here. */
 export const documentSigningLimits = {
 	mostSigners: 20,
 	longestSignerName: 200,

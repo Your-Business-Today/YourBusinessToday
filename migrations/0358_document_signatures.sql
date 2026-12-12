@@ -1,4 +1,4 @@
--- 0357: a signer signs or declines with no login, and the signed copy is kept with its evidence.
+-- 0358: a signer signs or declines with no login, and the signed copy is kept with its evidence.
 --
 -- James, 12 Dec 2026: a simple electronic signature is enough, with the email link as proof of
 -- who signed, their IP address, the time and a fingerprint of what they signed; the signer's own
