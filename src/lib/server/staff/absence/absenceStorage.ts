@@ -1,4 +1,4 @@
-/** Where absence on the staff register is kept (migration 0359). */
+/** Where absence on the staff register is kept (migration 0361). */
 export const absenceTables = {
 	absences: 'staff_absences',
 	removals: 'staff_absence_removals'

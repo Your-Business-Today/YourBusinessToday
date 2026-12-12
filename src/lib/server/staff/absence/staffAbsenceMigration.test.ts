@@ -4,10 +4,10 @@ import { absenceKinds, absenceLimits } from '$lib/data/staff/absence/absenceRule
 import { absenceTables } from './absenceStorage';
 import { organisationExportTables } from '$lib/server/organisationExport/organisationExportTables';
 
-const migration = readFileSync('migrations/0359_staff_absence.sql', 'utf8');
+const migration = readFileSync('migrations/0361_staff_absence.sql', 'utf8');
 const quotedList = (values: readonly string[]) => values.map((value) => `'${value}'`).join(', ');
 
-describe('migration 0359, absence on the staff register', () => {
+describe('migration 0361, absence on the staff register', () => {
 	it('holds the limits the service and the form check', () => {
 		expect(migration).toContain(`kind in (${quotedList(absenceKinds)})`);
 		expect(migration).toContain(`char_length(reason) between 1 and ${absenceLimits.reason}`);

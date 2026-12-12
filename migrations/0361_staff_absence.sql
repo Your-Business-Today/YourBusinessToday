@@ -1,4 +1,4 @@
--- 0359: absence on the staff register, kept beside holiday: sickness, compassionate, unpaid or other leave, with its
+-- 0361: absence on the staff register, kept beside holiday: sickness, compassionate, unpaid or other leave, with its
 -- days, whether sickness was self-certified and the fit note kept on the record where it runs past seven days.
 --
 -- Story: "as a director, I want everyone who works for the company on one register with their holiday, so that

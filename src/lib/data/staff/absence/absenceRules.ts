@@ -1,4 +1,4 @@
-/** The choices and limits of absence on the staff register (migration 0359), stated once for the service and the form. */
+/** The choices and limits of absence on the staff register (migration 0361), stated once for the service and the form. */
 export const absenceLimits = {
 	reason: 500,
 	longestSelfCertifiedDays: 7
