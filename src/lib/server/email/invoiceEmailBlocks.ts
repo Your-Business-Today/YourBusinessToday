@@ -1,5 +1,5 @@
 import type { DocumentFact, DocumentLine, DocumentParty, HowToPay } from '$lib/data/books/invoiceDocument';
-import { formatPoundsAndPence } from '$lib/data/books/money';
+import { lineFiguresOf, type LineFigure } from '$lib/data/books/invoiceLineFigures';
 import { escapeHtml } from '$lib/data/escapeHtml';
 import { invoiceEmailStyles as styles } from './invoiceEmailStyles';
 
@@ -40,15 +40,18 @@ export function factsBlock(facts: DocumentFact[]): string {
 	return facts.map((fact) => `<p style="${styles.detail}">${escapeHtml(fact.label)}: <strong>${escapeHtml(fact.value)}</strong></p>`).join('');
 }
 
-/** The lines as a plain table every mail program draws, with the total beneath and what is still to pay. */
-export function linesTable(lines: DocumentLine[], total: number, owingFacts: DocumentFact[]): string {
-	const head = ['Description', 'Quantity', 'Unit price', 'Amount'].map((label, column) => headCell(label, column > 0)).join('');
-	const owing = owingFacts.map((fact) => totalRow(fact.label, fact.value)).join('');
+/** The lines as a plain table every mail program draws, with the totals beneath and what is still to pay. */
+export function linesTable(lines: DocumentLine[], totalFacts: DocumentFact[], owingFacts: DocumentFact[]): string {
+	const columns = lineFiguresOf(lines);
+	const head = ['Description', ...columns.map((column) => column.heading)].map((label, column) => headCell(label, column > 0)).join('');
+	const labelSpan = columns.length;
+	const footRows = [...totalFacts, ...owingFacts].map((fact) => totalRow(labelSpan, fact)).join('');
+	const rows = lines.map((line) => lineRow(line, columns)).join('');
 	return `
 		<table role="presentation" style="${styles.table}">
 			<thead><tr>${head}</tr></thead>
-			<tbody>${lines.map(lineRow).join('')}</tbody>
-			<tfoot>${totalRow('Total', formatPoundsAndPence(total))}${owing}</tfoot>
+			<tbody>${rows}</tbody>
+			<tfoot>${footRows}</tfoot>
 		</table>`;
 }
 
@@ -65,15 +68,12 @@ function headCell(label: string, isFigure: boolean): string {
 	return `<th style="${isFigure ? styles.headFigure : styles.headCell}">${label}</th>`;
 }
 
-function lineRow(line: DocumentLine): string {
-	return `<tr>
-		<td style="${styles.cell}">${printedText(line.description)}</td>
-		<td style="${styles.figure}">${line.quantity}</td>
-		<td style="${styles.figure}">${formatPoundsAndPence(line.unitPrice)}</td>
-		<td style="${styles.figure}">${formatPoundsAndPence(line.amount)}</td>
-	</tr>`;
+function lineRow(line: DocumentLine, columns: LineFigure[]): string {
+	const figures = columns.map((column) => `<td style="${styles.figure}">${escapeHtml(column.figureOf(line))}</td>`).join('');
+	return `<tr><td style="${styles.cell}">${printedText(line.description)}</td>${figures}</tr>`;
 }
 
-function totalRow(label: string, value: string): string {
-	return `<tr><td colspan="3" style="${styles.totalCell}">${escapeHtml(label)}</td><td style="${styles.totalFigure}">${escapeHtml(value)}</td></tr>`;
+function totalRow(labelSpan: number, fact: DocumentFact): string {
+	const label = `<td colspan="${labelSpan}" style="${styles.totalCell}">${escapeHtml(fact.label)}</td>`;
+	return `<tr>${label}<td style="${styles.totalFigure}">${escapeHtml(fact.value)}</td></tr>`;
 }
