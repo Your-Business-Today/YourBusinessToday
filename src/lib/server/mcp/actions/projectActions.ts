@@ -3,6 +3,7 @@ import { blueprintRefreshActions } from './blueprintRefreshActions';
 import { deployActions } from './deployActions';
 import { deployHistoryActions } from './deployHistoryActions';
 import { feedActions } from './feedActions';
+import { ideaActions } from './ideaActions';
 import { kitVersionActions } from './kitVersionActions';
 import { projectBlueprintActions } from './projectBlueprintActions';
 import { projectCreateActions } from './projectCreateActions';
@@ -30,5 +31,6 @@ export const projectActions: McpAction[] = [
 	...projectRemovalActions,
 	...projectOrderActions,
 	...projectOwnershipActions,
-	...agentSkillActions
+	...agentSkillActions,
+	...ideaActions
 ];

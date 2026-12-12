@@ -152,6 +152,11 @@
 			0 0 0 2px var(--color-focus-gap),
 			0 0 0 5px var(--color-focus);
 	}
+
+	:is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset'], [type='image']), select, textarea):focus-visible {
+		border-color: var(--color-focus);
+		box-shadow: inset 0 0 0 2px var(--color-focus);
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

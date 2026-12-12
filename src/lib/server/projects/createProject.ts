@@ -16,9 +16,10 @@ export type NewProjectSeed = {
  * A project under an organisation is on its people's boards the moment it exists; one every staff member is on
  * (a client's onboarding project) is on theirs as well.
  * One made with no repository is an internal project until a repository or a development task is added.
+ * Gives the new project's id.
  */
-export async function createProject(supabase: SupabaseClient, seed: NewProjectSeed): Promise<void> {
-	const { error } = await supabase.from('projects').insert({
+export async function createProject(supabase: SupabaseClient, seed: NewProjectSeed): Promise<string> {
+	const newProject = {
 		name: seed.name,
 		description: seed.description,
 		organisation_id: seed.organisationId,
@@ -27,9 +28,11 @@ export async function createProject(supabase: SupabaseClient, seed: NewProjectSe
 		owner_id: seed.ownerId,
 		created_by: seed.createdBy,
 		...staffColumns(seed.isStaffOnIt === true)
-	});
+	};
+	const { data, error } = await supabase.from('projects').insert(newProject).select('id').single();
 	if (error) throw error;
 	if (seed.organisationId !== null) await syncOrganisationAccess(seed.organisationId);
+	return String(data.id);
 }
 
 /** Only a project every staff member is on names the column the database brings the staff on by. */

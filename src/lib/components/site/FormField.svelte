@@ -54,4 +54,8 @@
 	.has-error > :global(:is(input, select, textarea)) {
 		border-color: var(--color-negative);
 	}
+
+	.form-field > :global(:is(input, select, textarea):focus-visible) {
+		border-color: var(--color-focus);
+	}
 </style>

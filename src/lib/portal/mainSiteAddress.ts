@@ -10,6 +10,7 @@ export const sectionsServedOnlyAtThePortal = new Set([
 	'admin',
 	'captures',
 	'clients',
+	'ideas',
 	'leads',
 	'notifications',
 	'organisations',

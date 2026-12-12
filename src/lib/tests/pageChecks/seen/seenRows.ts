@@ -4,6 +4,8 @@ import type { SeenRow } from './pageAsSeen';
 const rowsOfTables = 'tbody tr, [role="row"]';
 const itemsOfLists = 'main ul > li, main ol > li';
 const noBullet = 'none';
+const hiddenFromReaders = 'aria-hidden';
+const yes = 'true';
 const pressable = 'pointer';
 const pressingTheRow = 'open the row';
 const longestWordsShown = 80;
@@ -15,8 +17,12 @@ export function rowsOnPage(): SeenRow[] {
 	return [...tableRows, ...listRows].filter(isDrawn).map((row) => ({ words: wordsOf(row), actions: actionsOf(row) }));
 }
 
-/** A list drawn with bullets or numbers is prose to read; one drawn without is the page's own rows. */
+/**
+ * A list drawn with bullets or numbers is prose to read; one drawn without is the page's own rows.
+ * An item hidden from a screen reader is the list's heading or its decoration, and holds no record.
+ */
 function isRowOfRecords(item: Element): boolean {
+	if (item.getAttribute(hiddenFromReaders) === yes) return false;
 	return getComputedStyle(item).listStyleType === noBullet;
 }
 

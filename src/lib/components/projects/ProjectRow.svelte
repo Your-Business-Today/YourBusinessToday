@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { page } from '$app/state';
+	import { moveToIdeasHrefFor } from '$lib/data/ideas/ideasPage';
 	import CompletionBar from './CompletionBar.svelte';
 	import KitVersionBadge from './KitVersionBadge.svelte';
 	import ProjectNameLink from './ProjectNameLink.svelte';
@@ -29,6 +31,8 @@
 	} = $props();
 
 	const project = $derived(row.project);
+	const viewer = $derived(page.data);
+	const moveToIdeasHref = $derived(moveToIdeasHrefFor(project, viewer.isStaff === true || viewer.isAdmin === true));
 </script>
 
 {#snippet tally()}
@@ -77,6 +81,7 @@
 	{#if project.isYours}
 		<ProjectActionsMenu
 			projectName={project.name}
+			{moveToIdeasHref}
 			onEdit={() => onEdit(project)}
 			onDelete={() => onDelete(project)}
 		/>
