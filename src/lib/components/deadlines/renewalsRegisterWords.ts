@@ -23,3 +23,18 @@ export function whoseWords(entry: Pick<RenewalEntry, 'holder' | 'supplierName'>)
 export function kindWords(entry: Pick<RenewalEntry, 'kind'>): string {
 	return renewalKindLabels[entry.kind];
 }
+
+export const renewEntryTitle = 'Renew';
+export const entryRenewed = 'Renewed: the new row replaces the old one, which waits to be cleared.';
+export const outOfDateTitle = 'Out of date';
+export const noOutOfDateMessage = 'Nothing out of date: every row is current or expiring, and none is renewed or expired.';
+export const clearLabel = 'Clear the ticked rows';
+export const expiringSoonTitle = 'Renewals expiring in the next 30 days';
+
+export function outOfDateIntroduction(count: number): string {
+	return `${count} rows renewed by a later row or expired with no renewal. Clearing takes them off the register; nothing is deleted, and they stay in the organisation's export.`;
+}
+
+export function entriesClearedWords(count: number): string {
+	return `Cleared ${count} rows from the register.`;
+}

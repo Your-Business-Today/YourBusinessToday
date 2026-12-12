@@ -4,10 +4,10 @@ import type { RenewalHolder, RenewalKind } from '$lib/data/renewalsRegister/rene
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 const entriesTable = 'renewal_register_entries';
-const entryColumns = 'id, kind, title, holder, supplier_name, expires_on, owner_account_id, document_id';
+const entryColumns = 'id, kind, title, holder, supplier_name, expires_on, owner_account_id, document_id, renews_id, cleared_at';
 
-/** A row's fields once its owner and document are settled: everything but its id. */
-export type RenewalEntryFields = Omit<RenewalEntry, 'id'>;
+/** A row's fields once its owner and document are settled: what is typed for it. */
+export type RenewalEntryFields = Omit<RenewalEntry, 'id' | 'renewsId' | 'isCleared'>;
 
 function entryOf(row: Record<string, unknown>): RenewalEntry {
 	return {
@@ -18,11 +18,13 @@ function entryOf(row: Record<string, unknown>): RenewalEntry {
 		supplierName: String(row.supplier_name),
 		expiresOn: String(row.expires_on),
 		ownerAccountId: row.owner_account_id === null ? null : String(row.owner_account_id),
-		documentId: row.document_id === null ? null : String(row.document_id)
+		documentId: row.document_id === null ? null : String(row.document_id),
+		renewsId: row.renews_id === null ? null : String(row.renews_id),
+		isCleared: row.cleared_at !== null
 	};
 }
 
-function columnsOf(fields: RenewalEntryFields): Record<string, unknown> {
+export function columnsOf(fields: RenewalEntryFields): Record<string, unknown> {
 	return {
 		kind: fields.kind,
 		title: fields.title,

@@ -1,4 +1,5 @@
 import type { RenewalHolder, RenewalKind } from './renewalEntryRules';
+import type { RenewalStanding } from './renewalStanding';
 
 /** What is typed for a row, checked against its columns; the owner is still the words given for them. */
 export type RenewalEntryDraft = {
@@ -21,10 +22,12 @@ export type RenewalEntry = {
 	expiresOn: string;
 	ownerAccountId: string | null;
 	documentId: string | null;
+	renewsId: string | null;
+	isCleared: boolean;
 };
 
-/** A row as the register shows it: with its owner's name and its document's title. */
-export type RegisterRow = RenewalEntry & { ownerName: string; documentTitle: string };
+/** A row as the register shows it: with its owner's name, its document's title and where it stands today. */
+export type RegisterRow = RenewalEntry & { ownerName: string; documentTitle: string; standing: RenewalStanding };
 
 /** Someone or something a row can name, as a choice on the form. */
 export type RegisterChoice = { id: string; label: string };

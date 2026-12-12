@@ -1,3 +1,4 @@
+import { ukClockAt } from '$lib/data/ukClock';
 import { readRenewalsRegister } from '$lib/server/renewalsRegister/readRenewalsRegister';
 import { addRenewalEntry } from '$lib/server/renewalsRegister/saveRenewalEntry';
 import { registerEntryPress } from '$lib/server/renewalsRegister/registerEntryPress';
@@ -6,7 +7,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ parent }) => {
 	const { deadlinesOrganisation } = await parent();
-	const { people, documents } = await readRenewalsRegister(supabaseServiceClient(), deadlinesOrganisation.id);
+	const { people, documents } = await readRenewalsRegister(supabaseServiceClient(), deadlinesOrganisation.id, ukClockAt(new Date()).date);
 	return { people, documents };
 };
 
