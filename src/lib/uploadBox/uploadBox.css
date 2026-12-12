@@ -60,19 +60,21 @@ body {
 .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .files { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .files:empty { display: none; }
-.file {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: 2px 12px;
-	padding: 8px 10px;
-	border: var(--hairline);
-	border-radius: var(--corner);
-}
-.file-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.file-status { color: var(--quiet-ink); }
+.file { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: var(--hairline); border-radius: var(--corner); }
+.file-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.file-name { min-width: 0; overflow-wrap: anywhere; }
+.file-status { margin: 0; color: var(--quiet-ink); font-size: var(--small-text); }
 .file[data-state='attached'] .file-status { color: var(--color-text-success, var(--ink)); }
-.file[data-state='failed'] .file-status { flex-basis: 100%; color: var(--color-text-danger, var(--ink)); }
+.file[data-state='failed'] .file-status { color: var(--color-text-danger, var(--ink)); }
+.file-button {
+	flex-shrink: 0; min-width: 32px; min-height: 32px; padding: 0 10px; border: var(--hairline);
+	border-radius: var(--corner); background: transparent; color: var(--quiet-ink); font: inherit; cursor: pointer;
+}
+.file-button:hover { color: var(--color-text-danger, var(--ink)); }
+.file-button:disabled { opacity: 0.6; cursor: default; }
+.file-bar { height: 4px; overflow: hidden; border-radius: 2px; background: var(--color-border-tertiary, var(--edge)); }
+.file-fill { width: 0; height: 100%; background: var(--ink); transition: width 0.2s; }
+.file:not([data-state='sending']) .file-bar { display: none; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
 .footnote { margin: 0; color: var(--quiet-ink); font-size: var(--small-text); }
 .page-link {
