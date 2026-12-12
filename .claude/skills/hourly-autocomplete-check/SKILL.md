@@ -23,7 +23,7 @@ Agent name for every claim: `Opus 5.5 xhigh autocomplete thread, run <yyyy-mm-dd
 - `latestStep` is not building, built, reviewing or pull request open.
 - No thread this check started for it is still open (in a Claude project, `list_threads`; the run log names each task's thread).
 
-Tasks sized for the local model or the advanced model, and autocomplete tasks not yet tagged buildable, are not this check's: their own tiers and the considering AIs take them. No eligible task means no change: end the run there.
+Tasks sized for the advanced model, and autocomplete tasks not yet tagged buildable, are not this check's: their own tiers and the considering AIs take them. No eligible task means no change: end the run there.
 
 ## 2. Claim the work through the queue
 
