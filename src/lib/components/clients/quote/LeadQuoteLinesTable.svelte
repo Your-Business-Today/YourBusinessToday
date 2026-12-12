@@ -16,7 +16,7 @@
 		{ key: 'stage', label: leadQuoteColumns.stage },
 		{ key: 'delivers', label: leadQuoteColumns.delivers },
 		{ key: 'timing', label: leadQuoteColumns.timing },
-		{ key: 'fee', label: leadQuoteColumns.fee, isFigure: true }
+		{ key: 'fee', label: leadQuoteColumns.fee }
 	];
 </script>
 
@@ -25,6 +25,6 @@
 		<RecordsCell><span class="font-medium">{line.position}. {line.name}</span></RecordsCell>
 		<RecordsCell label={leadQuoteColumns.delivers}>{line.delivers}</RecordsCell>
 		<RecordsCell label={leadQuoteColumns.timing}>{line.timing}</RecordsCell>
-		<RecordsCell label={leadQuoteColumns.fee} kind="figure">{quoteFeeWords(line)}</RecordsCell>
+		<RecordsCell label={leadQuoteColumns.fee}>{quoteFeeWords(line)}</RecordsCell>
 	{/snippet}
 </RecordsTable>

@@ -28,7 +28,8 @@ export async function fileQuoteForClient(service: SupabaseClient, organisationId
 	const chartRefusal = quoteChartRefusal(quote.lines, chart);
 	if (chartRefusal !== null) return chartRefusal;
 	const version = await fileLeadQuote(service, quote, filedBy);
-	return { clientName: client.name, version, title: quote.title, lineCount: quote.lines.length };
+	const { title, lines } = quote;
+	return { clientName: client.name, version, title, lineCount: lines.length };
 }
 
 /** The company with that id on the organisation's register, or why there is none. */

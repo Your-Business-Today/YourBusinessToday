@@ -40,7 +40,8 @@ const moduleSubpages: Partial<Record<OrganisationModule, ModuleSubpage[]>> = {
 		{ segment: 'cashflow', label: framePageLabels.cashflow, icon: 'trendingUp' },
 		{ segment: 'approvals', label: framePageLabels.approvals, icon: 'shield' },
 		{ segment: 'chart', label: framePageLabels.chart, icon: 'bookOpen' }
-	]
+	],
+	sales: [{ segment: 'quotes', label: framePageLabels.quotes, icon: 'fileText' }]
 };
 
 const domainFolder: ModuleFolder = { group: 'knowledge', label: framePageLabels.domain, icon: 'network' };
@@ -57,8 +58,8 @@ export function holdsSalesModule(moduleLinks: FrameLink[]): boolean {
 
 /** The module pages the side bar lists: all but Sales's own, since its folder opens straight onto the journey's steps. */
 export function listedModuleLinks(moduleLinks: FrameLink[]): FrameLink[] {
-	const { group } = moduleFolders[salesModule];
-	return moduleLinks.filter((link) => link.group !== group);
+	const { group, label } = moduleFolders[salesModule];
+	return moduleLinks.filter((link) => link.group !== group || link.label !== label);
 }
 
 /** A module's page as the side bar lists it, in its folder. */

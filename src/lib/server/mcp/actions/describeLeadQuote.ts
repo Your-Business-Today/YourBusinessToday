@@ -1,5 +1,5 @@
 import type { LeadQuote, LeadQuoteLine, LeadQuoteVersion } from '$lib/data/leadQuoteRules';
-import type { RegisterQuote } from '$lib/server/leadQuotes/listRegisterQuotes';
+import type { RegisterQuote } from '$lib/data/quotes/registerQuote';
 import { quoteFeeWords } from '$lib/data/quotes/quoteFeeWords';
 import { quoteTotalFactsOf } from '$lib/data/quotes/quoteTotalFacts';
 import { totalsOfQuote } from '$lib/data/leadQuoteTotals';
