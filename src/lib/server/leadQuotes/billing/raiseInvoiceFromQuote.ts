@@ -8,7 +8,7 @@ import { ukToday } from '$lib/server/documentSigning/signingCommands';
 import { readLeadQuote } from '../readLeadQuote';
 import { findQuoteSending } from '../sending/quoteSendingRecords';
 import { claimQuoteInvoicing, releaseQuoteInvoicing } from './quoteInvoicingClaims';
-import { findQuoteInvoicing } from './quoteInvoicingRecords';
+import { findQuoteInvoicing, isNothingRaised } from './quoteInvoicingRecords';
 import { incomeAccountRefusal, needingAccountRefusal, notAcceptedRefusal, nothingToRaise, raisedAlreadyRefusal } from './quoteBillingRefusals';
 import { raiseQuoteBilling, type QuoteBilling, type RaisedBilling } from './raiseQuoteBilling';
 
@@ -42,7 +42,8 @@ export async function raiseInvoiceFromQuote(asked: QuoteBillingAsked, input: Rec
 	const fallback = fallbackAccountOf(input.incomeAccountId);
 	if (fallback === undefined) return incomeAccountRefusal;
 	const plan = quoteBillingPlanOf(lines, fallback);
-	if (plan.needingAccount.length > 0) return needingAccountRefusal(plan.needingAccount);
+	const { needingAccount } = plan;
+	if (needingAccount.length > 0) return needingAccountRefusal(needingAccount);
 	if (!isAnythingRaised(plan)) return nothingToRaise;
 	const invoicingId = await claimQuoteInvoicing(supabase, { leadQuoteId, organisationId, raisedBy });
 	if (invoicingId === null) return raisedAlreadyRefusal(version, null);
@@ -59,8 +60,7 @@ async function raiseOrRelease(billing: QuoteBilling, plan: Parameters<typeof rai
 		return await raiseQuoteBilling(billing, plan);
 	} catch (failure) {
 		const { supabase, invoicingId, quote } = billing;
-		const made = await findQuoteInvoicing(supabase, quote.id);
-		const isNothingMade = made === null || (made.invoiceId === null && made.schedules.length === 0);
+		const isNothingMade = isNothingRaised(await findQuoteInvoicing(supabase, quote.id));
 		if (isNothingMade) await releaseQuoteInvoicing(supabase, invoicingId);
 		if (failure instanceof BooksRefusal) return isNothingMade ? failure.message : `Part was raised, then: ${failure.message}`;
 		throw failure;

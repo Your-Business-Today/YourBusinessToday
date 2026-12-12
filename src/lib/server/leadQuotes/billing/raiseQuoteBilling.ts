@@ -25,9 +25,10 @@ export type RaisedBilling = { invoiceId: string | null; scheduleIds: string[] };
 
 async function draftQuoteInvoice(billing: QuoteBilling, customerId: string, plan: QuoteBillingPlan): Promise<string | null> {
 	const { supabase, organisationId, quote } = billing;
-	if (plan.invoiceLines.length === 0) return null;
+	const { invoiceLines: lines } = plan;
+	if (lines.length === 0) return null;
 	const reference = `Quote v${quote.version}`;
-	return draftInvoice(supabase, organisationId, { customerId, reference, notes: quote.title, lines: plan.invoiceLines });
+	return draftInvoice(supabase, organisationId, { customerId, reference, notes: quote.title, lines });
 }
 
 async function setUpSchedules(billing: QuoteBilling, customerId: string, plan: QuoteBillingPlan): Promise<string[]> {

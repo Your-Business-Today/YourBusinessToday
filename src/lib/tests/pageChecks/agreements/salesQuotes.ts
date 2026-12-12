@@ -1,5 +1,5 @@
 import { madeUpQuotesAddress, quotedCompanyId, quotesKept, unquotedCompanyId } from '../madeUp/madeUpQuotes';
-import { quoteAccepted, quoteDeclined } from '../madeUp/madeUpQuoteSendings';
+import { quoteAccepted, quoteDeclined, quoteInvoiced } from '../madeUp/madeUpQuoteSendings';
 import type { PageAgreement } from './pageAgreement';
 
 export const salesQuotesAgreement: PageAgreement = {
@@ -29,7 +29,7 @@ export const salesQuotesAgreement: PageAgreement = {
 
 export const salesQuoteAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/sales/quotes/[clientId=uuid]',
-	agreed: "One company's quote in the seller's name: where it stands with the customer and the way to send it for acceptance, its lines and fees with their VAT, its totals before and with VAT, its terms, every version, and its PDF.",
+	agreed: "One company's quote in the seller's name: where it stands with the customer, the way to send it for acceptance and, once accepted, its invoice and schedules, its lines and fees with their VAT, its totals before and with VAT, its terms, every version, and its PDF.",
 	visits: [
 		{
 			name: 'quoted, in its second version',
@@ -48,7 +48,17 @@ export const salesQuoteAgreement: PageAgreement = {
 			isEmpty: false,
 			madeUp: quoteAccepted,
 			mustShow: ['Accepted', 'Accepted: signed by Jane Doe <jane@elmrow.example> on 4 Dec 2026.'],
-			mustOffer: ['Open the sent copy and its signing', 'Write a new version'],
+			mustOffer: ['Open the sent copy and its signing', 'Write a new version', 'Raise the invoice'],
+			rowsAreOnlyRead: 'A version the customer has signed is never changed: its lines are read.'
+		},
+		{
+			name: 'accepted and invoiced',
+			address: `${madeUpQuotesAddress}/${quotedCompanyId}`,
+			isSignedIn: true,
+			isEmpty: false,
+			madeUp: quoteInvoiced,
+			mustShow: ['Billing', 'raised from this version', 'Billed by hand as they come: Training day.'],
+			mustOffer: ['Invoice 1042', 'Portal set-up and support (v2, monthly)'],
 			rowsAreOnlyRead: 'A version the customer has signed is never changed: its lines are read.'
 		},
 		{

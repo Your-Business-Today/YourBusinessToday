@@ -14,8 +14,10 @@ export async function claimQuoteInvoicing(supabase: SupabaseClient, claim: Invoi
 	const { leadQuoteId, organisationId, raisedBy } = claim;
 	const row = { lead_quote_id: leadQuoteId, organisation_id: organisationId, raised_by: raisedBy };
 	const { data, error } = await supabase.from(quoteInvoicingTable).insert(row).select('id').single();
-	if (error === null) return (data as { id: string }).id;
-	if (error.code === uniqueViolation) return null;
+	const claimed = data as { id: string } | null;
+	if (error === null && claimed !== null) return claimed.id;
+	const isClaimedAlready = error !== null && error.code === uniqueViolation;
+	if (isClaimedAlready) return null;
 	throw error;
 }
 

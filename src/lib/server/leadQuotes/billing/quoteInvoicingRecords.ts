@@ -26,6 +26,13 @@ export async function findQuoteInvoicing(supabase: SupabaseClient, leadQuoteId: 
 	return data === null ? null : parseQuoteInvoicing(data as unknown as InvoicingRow);
 }
 
+/** Whether a claim holds nothing raised yet: no invoice and no schedule. */
+export function isNothingRaised(invoicing: QuoteInvoicing | null): boolean {
+	if (invoicing === null) return true;
+	const { invoiceId, schedules } = invoicing;
+	return invoiceId === null && schedules.length === 0;
+}
+
 type SourceRow = { lead_quotes: { version: number; clients: { id: string; name: string } | null } | null };
 
 /** The quote an invoice of the organisation's was raised from, or null when it was not raised from one. */
