@@ -15,8 +15,6 @@ export const lifecycleDoctrine = [
 	'    Size a coding task with record_complexity, as the kit’s task-sizing skill says; the model it',
 	'    needs follows from its points (read_model_settings). Running on a schedule, take work only',
 	'    through next_buildable_task for your model, which gives buildable, autocomplete work in',
-	'    queue order and claims it, never by picking from the queue yourself. The local model hands',
-	'    a pushed branch to review with submit_local_build and never opens a pull request; the',
-	'    review model reviews it as the kit’s review-local-build skill says. One task is still one',
+	'    queue order and claims it, never by picking from the queue yourself. One task is still one',
 	'    session’s work and one pull request.'
 ];
