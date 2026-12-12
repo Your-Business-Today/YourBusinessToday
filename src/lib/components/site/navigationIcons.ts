@@ -54,6 +54,7 @@ export const navigationIconPaths = {
 		'M15 12h5h1v1v7v1h-1h-5h-1v-1v-7v-1h1z',
 		'M4 16h5h1v1v3v1h-1h-5h-1v-1v-3v-1h1z'
 	],
+	lightbulb: ['M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5', 'M9 18h6', 'M10 22h4'],
 	listChecks: ['m3 17 2 2 4-4', 'm3 7 2 2 4-4', 'M13 6h8', 'M13 12h8', 'M13 18h8'],
 	messagesSquare: ['M14 9v2h-2H6l-4 4V4v-2h2h8h2v2z', 'M18 9h2h2v2v11l-4-4h-6h-2v-2v-1'],
 	network: [
