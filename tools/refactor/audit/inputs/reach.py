@@ -1,6 +1,7 @@
 """Which source files a file reaches: what it imports, and for C#, the types it names that another file declares."""
 from __future__ import annotations
 
+import posixpath
 import re
 from collections import defaultdict
 from pathlib import PurePosixPath
@@ -12,6 +13,7 @@ IMPORT = re.compile(r"(?:\bfrom\s+|\bimport\s*\(?\s*|\brequire\(\s*)['\"](?P<mod
 IDENTIFIER = re.compile(r"[A-Za-z_]\w*")
 COMMENT_LINE = re.compile(r"^\s*(?://|/\*|\*|@\*)")
 ALIAS_PREFIXES = ("$lib/", "@/", "~/", "./", "../")
+RELATIVE_PREFIXES = ("./", "../")
 TYPE_NAMED_FILES = (".cs", ".razor")
 DEPTH = 5
 INDEX_MODULE = "index"
@@ -48,7 +50,19 @@ class Reach:
             if declaration:
                 self.typeHomes.setdefault(declaration.group(1), sourceFile.relative)
 
-    def resolveImport(self, module: str) -> str | None:
+    def besideImporter(self, module: str, importer: str) -> str | None:
+        folder = PurePosixPath(importer).parent
+        wanted = posixpath.normpath(str(folder / module))
+        shapes = {wanted, pathWithoutExtension(wanted), f"{wanted}/{INDEX_MODULE}"}
+        candidates = self.byTail.get(PurePosixPath(pathWithoutExtension(wanted)).name, [])
+        homes = [path for path in candidates if pathWithoutExtension(path) in shapes]
+        return homes[0] if homes else None
+
+    def resolveImport(self, module: str, importer: str = "") -> str | None:
+        if module.startswith(RELATIVE_PREFIXES) and importer:
+            beside = self.besideImporter(module, importer)
+            if beside:
+                return beside
         tail = moduleTail(module)
         candidates = self.byTail.get(PurePosixPath(tail).name, [])
         closest = [path for path in candidates if pathWithoutExtension(path).endswith(tail) or path.endswith(f"{tail}/index.ts")]
@@ -67,16 +81,16 @@ class Reach:
         return self.reachedFrom[sourceFile.relative]
 
     def readReferences(self, sourceFile: SourceFile) -> set[str]:
-        imported = {self.resolveImport(found.group("module")) for line in sourceFile.lines for found in IMPORT.finditer(line)}
+        imported = {self.resolveImport(found.group("module"), sourceFile.relative) for line in sourceFile.lines for found in IMPORT.finditer(line)}
         reached = {path for path in imported if path}
         if sourceFile.relative.endswith(TYPE_NAMED_FILES):
             reached |= self.namedTypes(sourceFile)
         return reached - {sourceFile.relative}
 
-    def closure(self, sourceFile: SourceFile) -> list[SourceFile]:
+    def closure(self, sourceFile: SourceFile, boundary: frozenset[str] = frozenset()) -> list[SourceFile]:
         seen, frontier = {sourceFile.relative}, [sourceFile]
         for _ in range(DEPTH):
-            reached = {path for current in frontier for path in self.direct(current)} - seen
+            reached = {path for current in frontier for path in self.direct(current)} - seen - boundary
             seen |= reached
             frontier = [self.byPath[path] for path in reached]
         return [self.byPath[path] for path in seen]
