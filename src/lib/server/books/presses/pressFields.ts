@@ -23,3 +23,11 @@ export function emptiedAsNoneOf(form: FormData, name: string): string | null {
 	if (typed === leftOut) return null;
 	return typed;
 }
+
+const wholeNumber = /^\d+$/;
+
+/** The named fields as typed, a box holding only digits sent as the whole number it is, so an action that counts takes it. */
+export function countedFieldsOf(form: FormData, names: readonly string[]): Record<string, string | number> {
+	const typed = Object.entries(typedFieldsOf(form, names));
+	return Object.fromEntries(typed.map(([name, value]) => [name, wholeNumber.test(value) ? Number(value) : value] as const));
+}
