@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-12T03:46:15+00:00",
-  "kitVersion": "1.62.0",
+  "generatedAt": "2026-12-12T09:39:27+00:00",
+  "kitVersion": "1.63.0",
   "score": {
-    "overall": 98.5,
+    "overall": 93.2,
     "groups": [
       {
         "group": "Standard baseline checks",
@@ -31,8 +31,8 @@
       },
       {
         "group": "Connector coverage",
-        "score": 78.3,
-        "weight": 8
+        "score": 48.0,
+        "weight": 16
       }
     ],
     "elements": [
@@ -248,7 +248,7 @@
         "unit": "write doors",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 604,
+        "measuredAgainst": 613,
         "score": 100.0
       },
       {
@@ -259,9 +259,21 @@
         "zeroAt": 0.5,
         "unit": "site commands",
         "isMeasured": true,
-        "offenders": 38,
-        "measuredAgainst": 350,
-        "score": 78.3
+        "offenders": 39,
+        "measuredAgainst": 280,
+        "score": 72.1
+      },
+      {
+        "key": "commandsWithoutSite",
+        "label": "Commands the connector offers that the site does not",
+        "group": "Connector coverage",
+        "weight": 8,
+        "zeroAt": 0.5,
+        "unit": "connector commands",
+        "isMeasured": true,
+        "offenders": 158,
+        "measuredAgainst": 415,
+        "score": 23.9
       }
     ]
   },
@@ -270,7 +282,7 @@
       "limit": 100,
       "filesOverLimit": 0,
       "totalFiles": 7712,
-      "totalLines": 288196,
+      "totalLines": 288205,
       "worstFileLines": 0,
       "worstFileTimesOverLimit": 0.0
     },
@@ -294,7 +306,7 @@
     "duplication": {
       "clones": 8,
       "duplicatedLines": 55,
-      "totalLines": 292115,
+      "totalLines": 292124,
       "duplicatedPercentage": 0.02
     },
     "naming": {
@@ -358,14 +370,18 @@
     "inputValidation": {
       "schemaTables": 332,
       "limitedColumns": 0,
-      "writeDoors": 604,
+      "writeDoors": 613,
       "unvalidatedDoors": 0,
       "looserLimits": 0
     },
     "connectorCoverage": {
-      "connectorFiles": 1237,
-      "siteCommands": 350,
-      "commandsWithoutConnector": 38
+      "connectorFiles": 953,
+      "siteCommands": 280,
+      "commandsWithoutConnector": 39
+    },
+    "siteCoverage": {
+      "connectorCommands": 415,
+      "commandsWithoutSite": 158
     },
     "fileAreas": {
       "totalFiles": 8531,
@@ -387,7 +403,7 @@
         "limit": 100,
         "filesOverLimit": 0,
         "totalFiles": 7712,
-        "totalLines": 288196,
+        "totalLines": 288205,
         "worstFileLines": 0,
         "worstFileTimesOverLimit": 0.0
       },
@@ -13699,9 +13715,9 @@
     "connectorCoverage": {
       "name": "connectorCoverage",
       "summary": {
-        "connectorFiles": 1237,
-        "siteCommands": 350,
-        "commandsWithoutConnector": 38
+        "connectorFiles": 953,
+        "siteCommands": 280,
+        "commandsWithoutConnector": 39
       },
       "offenders": {
         "withoutConnector": [
@@ -13835,8 +13851,7 @@
             "line": 30,
             "reachedFrom": [
               "src/routes/organisations/[organisationId=uuid]/chat/+page.server.ts",
-              "src/routes/organisations/[organisationId=uuid]/chat/[roomId=uuid]/+page.server.ts",
-              "src/routes/terms/skills/+page.server.ts"
+              "src/routes/organisations/[organisationId=uuid]/chat/[roomId=uuid]/+page.server.ts"
             ]
           },
           {
@@ -13992,6 +14007,14 @@
             ]
           },
           {
+            "file": "src/lib/server/projects/setTaskStoryPoints.ts",
+            "name": "setTaskStoryPoints",
+            "line": 3,
+            "reachedFrom": [
+              "src/routes/projects/[projectId]/+page.server.ts"
+            ]
+          },
+          {
             "file": "src/lib/server/register/filingsWriter.ts",
             "name": "storeFilings",
             "line": 24,
@@ -14028,6 +14051,903 @@
         ]
       }
     },
+    "siteCoverage": {
+      "name": "siteCoverage",
+      "summary": {
+        "connectorCommands": 415,
+        "commandsWithoutSite": 158
+      },
+      "offenders": {
+        "withoutSite": [
+          {
+            "file": "src/lib/server/admin/setAccountStanding.ts",
+            "name": "setStaffAccessFor",
+            "line": 4,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/accountAdminActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/admin/setAccountStanding.ts",
+            "name": "setAccountRestrictionFor",
+            "line": 10,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/accountAdminActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/approaches/approachBatchWriter.ts",
+            "name": "openBatchId",
+            "line": 15,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/approachActions.ts",
+              "src/lib/server/mcp/actions/companyReadingActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/approaches/approachRedraftWriter.ts",
+            "name": "replaceDraftWording",
+            "line": 10,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/approachCloseActions.ts",
+              "src/lib/server/mcp/actions/approachRedraftActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/approaches/approachWriter.ts",
+            "name": "insertApproach",
+            "line": 9,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/approachActions.ts",
+              "src/lib/server/mcp/actions/approachCloseActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/approaches/approachWriter.ts",
+            "name": "takeOutDraftsTo",
+            "line": 39,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/approachActions.ts",
+              "src/lib/server/mcp/actions/approachCloseActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/approaches/rewriteApproachClose.ts",
+            "name": "rewriteApproachClose",
+            "line": 23,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/approachCloseActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/boardroom/reviseAgendaItem.ts",
+            "name": "rewordAgendaItem",
+            "line": 13,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/boardroomActions.ts",
+              "src/lib/server/mcp/actions/boardroomMeetingActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/boardroom/reviseAgendaItem.ts",
+            "name": "withdrawAgendaItem",
+            "line": 23,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/boardroomActions.ts",
+              "src/lib/server/mcp/actions/boardroomMeetingActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/boardroom/saveBoardroomDecisions.ts",
+            "name": "insertDecisionRule",
+            "line": 67,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/boardroomActions.ts",
+              "src/lib/server/mcp/actions/boardroomDecisionActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/boardroom/saveBoardroomMinutes.ts",
+            "name": "insertMinutesVersion",
+            "line": 25,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/boardroomActions.ts",
+              "src/lib/server/mcp/actions/boardroomMinutesActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/boardroom/saveBoardroomPaper.ts",
+            "name": "insertNotePaper",
+            "line": 39,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/boardroomActions.ts",
+              "src/lib/server/mcp/actions/boardroomPaperActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/boardroom/saveBoardroomPaper.ts",
+            "name": "grantPaperUpload",
+            "line": 47,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/boardroomActions.ts",
+              "src/lib/server/mcp/actions/boardroomPaperActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/boardroom/saveBoardroomRecordPaper.ts",
+            "name": "insertRecordPaper",
+            "line": 5,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/boardroomActions.ts",
+              "src/lib/server/mcp/actions/boardroomPaperActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/boardroom/saveBoardroomRoom.ts",
+            "name": "insertBoardroomRoom",
+            "line": 16,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/boardroomActionActions.ts",
+              "src/lib/server/mcp/actions/boardroomActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/boardroom/saveBoardroomSeatControls.ts",
+            "name": "insertHeldContribution",
+            "line": 31,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/boardroomActionActions.ts",
+              "src/lib/server/mcp/actions/boardroomActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/approveLoanBudgetLine.ts",
+            "name": "approveLoanBudgetLine",
+            "line": 17,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksLoanBudgetLineActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/bankRules.ts",
+            "name": "deleteBankRule",
+            "line": 32,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksBankRuleActions.ts",
+              "src/lib/server/mcp/actions/describeBankRules.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/booksDeletions.ts",
+            "name": "deleteKeepingRecord",
+            "line": 15,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/booksActions.ts",
+              "src/lib/server/mcp/actions/booksBankLineDatabase.fixture.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/booksSettings.ts",
+            "name": "saveBooksSettings",
+            "line": 37,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksSettingsActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/cashflowItemCostCentres.ts",
+            "name": "setCashflowItemCostCentre",
+            "line": 24,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksCostProjectionActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/changeDraftInvoice.ts",
+            "name": "changeDraftInvoice",
+            "line": 16,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksInvoiceActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/changeLoanAccount.ts",
+            "name": "changeLoanAccount",
+            "line": 17,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksLoanAccountChangeActions.ts",
+              "src/lib/server/mcp/actions/describeLoanAccountCorrection.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/costCentreProjects.ts",
+            "name": "setCostCentreProject",
+            "line": 35,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksCostCentreProjectActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/costCentres.ts",
+            "name": "addCostCentre",
+            "line": 17,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksCostCentreActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/costCentres.ts",
+            "name": "setCostCentreArchived",
+            "line": 29,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksCostCentreActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/costShareCostCentreMembers.ts",
+            "name": "addCostCentreMember",
+            "line": 29,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksCostShareCostCentreActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/costShareLoanMovedMonths.ts",
+            "name": "claimLoanPosting",
+            "line": 29,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/booksActions.ts",
+              "src/lib/server/mcp/actions/booksBankLineDatabase.fixture.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/costShareLoanMovedMonths.ts",
+            "name": "releaseLoanPosting",
+            "line": 45,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/booksActions.ts",
+              "src/lib/server/mcp/actions/booksBankLineDatabase.fixture.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/costShareMembers.ts",
+            "name": "addCostShareMember",
+            "line": 17,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksCostShareActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/costShareMembers.ts",
+            "name": "setCostShareMemberLeaving",
+            "line": 46,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksCostShareActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/costShareRule.ts",
+            "name": "setCostShareMembersBy",
+            "line": 9,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksCostShareRuleActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/customers.ts",
+            "name": "changeCustomer",
+            "line": 51,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksCustomerActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/deleteBankLines.ts",
+            "name": "deleteBankLines",
+            "line": 18,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksBankLineDeletionActions.ts",
+              "src/lib/server/mcp/actions/describeBankLineDeletion.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/importBankLines.ts",
+            "name": "keepNewLines",
+            "line": 49,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/describeBankLines.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/importBankLines.ts",
+            "name": "importBankLines",
+            "line": 28,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/describeBankLines.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/ledgerAccounts.ts",
+            "name": "addLedgerAccount",
+            "line": 14,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksLedgerAccountActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/ledgerAccounts.ts",
+            "name": "setLedgerAccountArchived",
+            "line": 25,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksLedgerAccountActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/ledgerAccounts.ts",
+            "name": "renameLedgerAccount",
+            "line": 45,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksLedgerAccountActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/openLoanAccount.ts",
+            "name": "openLoanAccount",
+            "line": 15,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksLoanAccountActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/saveLoanBudget.ts",
+            "name": "openLoanBudget",
+            "line": 14,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksLoanBudgetActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/saveLoanBudget.ts",
+            "name": "changeLoanBudget",
+            "line": 27,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksLoanBudgetActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/saveLoanBudgetLine.ts",
+            "name": "addLoanBudgetLine",
+            "line": 16,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksLoanBudgetLineActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/saveLoanBudgetLine.ts",
+            "name": "changeLoanBudgetLine",
+            "line": 28,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksLoanBudgetLineActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/saveLoanDraw.ts",
+            "name": "addLoanDraw",
+            "line": 11,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksLoanBudgetActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/books/saveLoanSpend.ts",
+            "name": "recordLoanSpend",
+            "line": 17,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/booksLoanSpendActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandCampaigns/keepCampaign.ts",
+            "name": "keepCampaign",
+            "line": 5,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandCampaignRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandCampaigns/keepCampaignAudience.ts",
+            "name": "keepCampaignAudience",
+            "line": 5,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandCampaignReportRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandCampaigns/putPieceInCampaign.ts",
+            "name": "putPieceInCampaign",
+            "line": 5,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandCampaignRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandCampaigns/setCampaignStatus.ts",
+            "name": "setCampaignStatus",
+            "line": 5,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandCampaignRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandContent/keepContentIdea.ts",
+            "name": "keepContentIdea",
+            "line": 9,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandContentPlanRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandContent/keepContentPiece.ts",
+            "name": "keepContentPiece",
+            "line": 15,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandContentDraftChecks.ts",
+              "src/lib/server/mcp/actions/brandContentRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandContent/keepDraftOnPiece.ts",
+            "name": "keepDraftOnPiece",
+            "line": 13,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandContentRedraft.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandContent/keepPictureNeed.ts",
+            "name": "keepPictureNeed",
+            "line": 10,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandContentPictureRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandContent/keepPostChannel.ts",
+            "name": "keepPostChannel",
+            "line": 23,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandContentChannelRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandContent/keepPostOfPiece.ts",
+            "name": "keepPostOfPiece",
+            "line": 12,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/brandContentActions.ts",
+              "src/lib/server/mcp/actions/brandContentChannelActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandContent/keepPostPicture.ts",
+            "name": "keepPostPicture",
+            "line": 12,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandContentPictureRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandFilm/keepFilmMaking.ts",
+            "name": "keepFilmMaking",
+            "line": 11,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/brandContentActions.ts",
+              "src/lib/server/mcp/actions/brandContentRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandFilm/keepPicturesMade.ts",
+            "name": "keepPicturesMade",
+            "line": 6,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandContentRuns.ts",
+              "src/lib/server/mcp/actions/brandContentVideoActions.ts",
+              "src/lib/server/mcp/actions/brandContentVideoRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandFilm/moveFilmMaking.ts",
+            "name": "moveFilmMaking",
+            "line": 11,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/brandContentActions.ts",
+              "src/lib/server/mcp/actions/brandContentRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandFilm/moveFilmMaking.ts",
+            "name": "startFilming",
+            "line": 20,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/brandContentActions.ts",
+              "src/lib/server/mcp/actions/brandContentRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandFilm/moveFilmMaking.ts",
+            "name": "finishFilming",
+            "line": 26,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/brandContentActions.ts",
+              "src/lib/server/mcp/actions/brandContentRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandFilm/moveFilmMaking.ts",
+            "name": "failFilmMaking",
+            "line": 32,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/brandContentActions.ts",
+              "src/lib/server/mcp/actions/brandContentRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandKits/brandDecisionStatus.ts",
+            "name": "retireAdoptedAt",
+            "line": 31,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandDecisionStatusRuns.ts",
+              "src/lib/server/mcp/actions/brandKitWriteAnswers.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandKits/brandDecisionStatus.ts",
+            "name": "changeDecisionStatus",
+            "line": 44,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandDecisionStatusRuns.ts",
+              "src/lib/server/mcp/actions/brandKitWriteAnswers.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandKits/keepBrandDecision.ts",
+            "name": "keepBrandDecision",
+            "line": 16,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandDecisionEntries.ts",
+              "src/lib/server/mcp/actions/recordBrandDecisionsRun.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandKits/keepBrandTrait.ts",
+            "name": "keepBrandTrait",
+            "line": 8,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandKitWriteRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/brandPerformance/keepPerformanceReadings.ts",
+            "name": "keepPerformanceReadings",
+            "line": 5,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/brandPerformanceRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/buildModels/writeBuildModels.ts",
+            "name": "writeBuildModel",
+            "line": 7,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/buildModelAdminActions.ts",
+              "src/lib/server/mcp/actions/saveBuildModelAction.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/buildModels/writeBuildModels.ts",
+            "name": "deleteBuildModel",
+            "line": 21,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/buildModelAdminActions.ts",
+              "src/lib/server/mcp/actions/saveBuildModelAction.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/buildModels/writeBuildModels.ts",
+            "name": "writeReviewModel",
+            "line": 27,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/buildModelAdminActions.ts",
+              "src/lib/server/mcp/actions/saveBuildModelAction.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/changeBusinessBrainChatbot.ts",
+            "name": "changeBusinessBrainChatbot",
+            "line": 10,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/businessBrainChatbotRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/ensureBusinessBrain.ts",
+            "name": "ensureBusinessBrain",
+            "line": 6,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/businessBrainActions.ts",
+              "src/lib/server/mcp/actions/businessBrainBatchAnswers.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/ensureBusinessBrainPart.ts",
+            "name": "ensureBusinessBrainPart",
+            "line": 11,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/businessBrainFilingRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/fileBusinessBrainSource.ts",
+            "name": "fileBusinessBrainSource",
+            "line": 9,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/businessBrainBatchRuns.ts",
+              "src/lib/server/mcp/actions/businessBrainFilingRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/grantBusinessBrainChatbot.ts",
+            "name": "insertChatbotParts",
+            "line": 21,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/businessBrainChatbotActions.ts",
+              "src/lib/server/mcp/actions/businessBrainChatbotRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/grantBusinessBrainChatbot.ts",
+            "name": "addChatbotMembers",
+            "line": 28,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/businessBrainChatbotActions.ts",
+              "src/lib/server/mcp/actions/businessBrainChatbotRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/grantBusinessBrainChatbot.ts",
+            "name": "addChatbotParts",
+            "line": 14,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/businessBrainChatbotActions.ts",
+              "src/lib/server/mcp/actions/businessBrainChatbotRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/keepDomainPage.ts",
+            "name": "keepDomainPage",
+            "line": 27,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/businessBrainDomainAnswers.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/makeBusinessBrainChatbot.ts",
+            "name": "makeBusinessBrainChatbot",
+            "line": 10,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/businessBrainChatbotRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/recordChatbotAnswer.ts",
+            "name": "recordChatbotAnswer",
+            "line": 15,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/businessBrainChatbotTrailRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/recordChatbotQuestion.ts",
+            "name": "openChatbotQuestion",
+            "line": 10,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/businessBrainChatbotTrailRuns.ts",
+              "src/lib/server/mcp/actions/myChatbotBrains.ts",
+              "src/lib/server/mcp/chatbotQuestionTrail.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/recordChatbotReading.ts",
+            "name": "recordChatbotReading",
+            "line": 9,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/myChatbotBrains.ts",
+              "src/lib/server/mcp/chatbotQuestionTrail.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/retireDomainPages.ts",
+            "name": "retireDomainPages",
+            "line": 11,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/businessBrainDomainActions.ts",
+              "src/lib/server/mcp/actions/businessBrainDomainAnswers.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/searchBusinessBrain.ts",
+            "name": "searchBusinessBrain",
+            "line": 25,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/businessBrainListings.ts",
+              "src/lib/server/mcp/actions/businessBrainReadingRuns.ts",
+              "src/lib/server/mcp/actions/chatbotReadingRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/searchBusinessBrain.ts",
+            "name": "searchBusinessBrainParts",
+            "line": 38,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/businessBrainListings.ts",
+              "src/lib/server/mcp/actions/businessBrainReadingRuns.ts",
+              "src/lib/server/mcp/actions/chatbotReadingRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/withdrawBusinessBrainChatbot.ts",
+            "name": "removeChatbotParts",
+            "line": 7,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/businessBrainChatbotActions.ts",
+              "src/lib/server/mcp/actions/businessBrainChatbotRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/businessBrain/withdrawBusinessBrainChatbot.ts",
+            "name": "removeChatbotMembers",
+            "line": 15,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/businessBrainChatbotActions.ts",
+              "src/lib/server/mcp/actions/businessBrainChatbotRuns.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/captures/fileHeldUploadAsCapture.ts",
+            "name": "fileHeldUploadAsCapture",
+            "line": 12,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/recordCapture.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/cashScreens/cashScreenWriter.ts",
+            "name": "startCashScreen",
+            "line": 11,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/cashScreenActions.ts",
+              "src/lib/server/mcp/actions/cashScreenReadingActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/causeClasses/causeClassStore.ts",
+            "name": "addCauseClass",
+            "line": 5,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/causeClassActions.ts",
+              "src/lib/server/mcp/actions/raisedFixCause.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/causeClasses/causeClassStore.ts",
+            "name": "setTaskCauseClass",
+            "line": 20,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/causeClassActions.ts",
+              "src/lib/server/mcp/actions/raisedFixCause.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/chat/readChatRoomAsAsked.ts",
+            "name": "readRoomForReader",
+            "line": 54,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/chatReadingActions.ts",
+              "src/lib/server/mcp/actions/describeChatRoom.ts",
+              "src/lib/server/mcp/actions/describeChatSummary.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/chat/readChatUnreadCounts.ts",
+            "name": "listChatRoomsForReader",
+            "line": 36,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/chatReadingActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/chat/recordChatSummary.ts",
+            "name": "recordChatSummary",
+            "line": 44,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/chatWritingActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/clients/prospectApprovers.ts",
+            "name": "findProspectApprovers",
+            "line": 9,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/clientRegisterActions.ts",
+              "src/lib/server/mcp/actions/prospectApproverActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/connections/connectionsWriter.ts",
+            "name": "saveConnectionsReading",
+            "line": 8,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/cashScreenActions.ts",
+              "src/lib/server/mcp/actions/cashScreenReadingActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/departments/setGoalDepartment.ts",
+            "name": "setGoalDepartment",
+            "line": 5,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/goalEditActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/designReviews/holdForDesignReview.ts",
+            "name": "holdForDesignReview",
+            "line": 5,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/designReviewActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/emailTriage/recordTriageDecisions.ts",
+            "name": "recordTriageDecisions",
+            "line": 8,
+            "reachedFrom": [
+              "src/lib/server/mcp/actions/inboxTriageActions.ts"
+            ]
+          }
+        ]
+      }
+    },
     "fileAreas": {
       "name": "fileAreas",
       "summary": {
@@ -14059,13 +14979,13 @@
           "area": "shared",
           "files": 1512,
           "sourceFiles": 1493,
-          "sourceLines": 52356
+          "sourceLines": 52357
         },
         {
           "area": "tests",
           "files": 1425,
           "sourceFiles": 1403,
-          "sourceLines": 64494
+          "sourceLines": 64502
         },
         {
           "area": "api",
@@ -14104,7 +15024,7 @@
       "summary": {
         "schemaTables": 332,
         "limitedColumns": 0,
-        "writeDoors": 604,
+        "writeDoors": 613,
         "unvalidatedDoors": 0,
         "looserLimits": 0
       },
@@ -14118,7 +15038,7 @@
       "summary": {
         "clones": 8,
         "duplicatedLines": 55,
-        "totalLines": 292115,
+        "totalLines": 292124,
         "duplicatedPercentage": 0.02
       },
       "offenders": [

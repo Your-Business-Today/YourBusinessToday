@@ -19,6 +19,7 @@ class CheckName:
     siteDefinition = "siteDefinition"
     inputValidation = "inputValidation"
     connectorCoverage = "connectorCoverage"
+    siteCoverage = "siteCoverage"
     fileAreas = "fileAreas"
 
 
@@ -26,5 +27,5 @@ CHECKS_IN_REPORT_ORDER = [
     CheckName.fileLength, CheckName.functionShape, CheckName.functionNames, CheckName.accessorNames, CheckName.duplication,
     CheckName.naming, CheckName.comments, CheckName.magicValues, CheckName.prose, CheckName.conditions, CheckName.orphans,
     CheckName.designPatterns, CheckName.inventory, CheckName.siteDefinition, CheckName.inputValidation,
-    CheckName.connectorCoverage, CheckName.fileAreas,
+    CheckName.connectorCoverage, CheckName.siteCoverage, CheckName.fileAreas,
 ]
