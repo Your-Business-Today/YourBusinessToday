@@ -15,6 +15,8 @@ import { organisationAgreement } from './organisation';
 import { privacyNoticeAgreement } from './privacyNotice';
 import { projectDeploysAgreement } from './projectDeploys';
 import { signerPageAgreement } from './signerPage';
+import { staffRecordAgreement } from './staffRecord';
+import { staffRegisterAgreement } from './staffRegister';
 import type { PageAgreement } from './pageAgreement';
 
 /** Every page with an agreement. A page joins by adding its agreement here; the Sales pages came first, then the books. */
@@ -38,5 +40,7 @@ export const agreedPages: PageAgreement[] = [
 	booksNewInvoiceAgreement,
 	booksNewScheduleAgreement,
 	booksCostAgreement,
-	booksLoansAgreement
+	booksLoansAgreement,
+	staffRegisterAgreement,
+	staffRecordAgreement
 ];

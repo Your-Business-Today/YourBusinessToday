@@ -18,6 +18,11 @@ export const staffDetailProperties = {
 	leavingDate: textField('The day they left or leave, as 2026-11-30; leave out while they still work here'),
 	lineManagerId: textField('Their line manager, as the id list_staff gives them; leave out for nobody'),
 	workingDaysPerWeek: numberField(`Days they work a week, from ${limits.fewestWorkingDays} to ${limits.mostWorkingDays} in half days`),
+	workingWeekdays: {
+		type: 'array',
+		items: { type: 'integer', minimum: 1, maximum: 7 },
+		description: 'The days of the week they work, Monday 1 to Sunday 7, such as [1, 2, 3, 4, 5]; leave out for Monday to Friday'
+	},
 	hoursPerWeek: numberField(`Hours they work a week, from 0 to ${limits.mostHoursPerWeek}, to one decimal place`),
 	emergencyContactName: textField(`Who to call in an emergency, at most ${limits.emergencyContactName} characters`),
 	emergencyContactRelationship: textField(`How that person is related to them, at most ${limits.emergencyContactRelationship} characters`),

@@ -13,6 +13,12 @@ const londonClock = new Intl.DateTimeFormat('en-GB', {
 /** A moment read on a UK clock: the calendar date as YYYY-MM-DD and the time of day as HH:MM. */
 export type UkClock = { date: string; time: string };
 
+/** Today's date as a UK clock shows it. */
+export function ukToday(): string {
+	const clock = ukClockAt(new Date());
+	return clock.date;
+}
+
 export function ukClockAt(moment: Date): UkClock {
 	const parts = new Map(londonClock.formatToParts(moment).map((part) => [part.type, part.value]));
 	const date = `${parts.get('year')}-${parts.get('month')}-${parts.get('day')}`;

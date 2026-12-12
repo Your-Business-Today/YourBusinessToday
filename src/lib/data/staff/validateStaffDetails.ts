@@ -4,6 +4,7 @@ import { checkNamedFields, checkOptionalWords, checkRequiredWords, type FieldChe
 import { checkNumberOnSteps, checkOptionalDate, checkRequiredDate } from '$lib/data/dateAndNumberChecks';
 import { engagementChoices, staffLimits as limits } from './staffRules';
 import { staffDetailRefusals as refusals } from './staffRefusals';
+import { checkWorkingWeekdays } from './leave/workingWeekdays';
 import { staffDetailFields, type StaffDetailField, type StaffDetails } from './staffDetails';
 
 const workingDays = {
@@ -38,6 +39,7 @@ const checks: Record<StaffDetailField, (value: unknown) => FieldCheck<unknown>> 
 	leavingDate: (value) => checkOptionalDate(value, 'leavingDate'),
 	lineManagerId: checkLineManager,
 	workingDaysPerWeek: (value) => checkNumberOnSteps(value, workingDays, refusals.workingDaysPerWeek),
+	workingWeekdays: checkWorkingWeekdays,
 	hoursPerWeek: (value) => checkNumberOnSteps(value, hours, refusals.hoursPerWeek),
 	emergencyContactName: (value) => checkOptionalWords(value, limits.emergencyContactName, refusals.emergencyContactName),
 	emergencyContactRelationship: (value) => checkOptionalWords(value, limits.emergencyContactRelationship, refusals.emergencyContactRelationship),
@@ -53,5 +55,8 @@ export function validateStaffDetails(input: Record<string, unknown>): StaffDetai
 	const details = checked as StaffDetails;
 	const isLeavingBeforeStart = details.leavingDate !== null && details.leavingDate < details.startDate;
 	if (isLeavingBeforeStart) return refusals.leavingBeforeStart;
+	const { workingWeekdays, workingDaysPerWeek } = details;
+	const hasTooFewWeekdays = workingWeekdays.length < Math.ceil(workingDaysPerWeek);
+	if (hasTooFewWeekdays) return refusals.tooFewWeekdays;
 	return details;
 }

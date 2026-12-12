@@ -1,3 +1,4 @@
+import { weekdayLabelOf } from '$lib/data/staff/leave/leaveRules';
 import { engagementLabels } from '$lib/data/staff/staffRules';
 import { dayInWords } from '$lib/data/serviceEnding/dayInWords';
 import type { StaffDetails } from '$lib/data/staff/staffDetails';
@@ -37,7 +38,8 @@ export function serviceInWords(details: StaffDetails): string {
 
 /** Their working pattern, as days and hours a week. */
 export function workingPatternInWords(details: StaffDetails): string {
-	return `${details.workingDaysPerWeek} days, ${details.hoursPerWeek} hours a week`;
+	const days = details.workingWeekdays.map(weekdayLabelOf).join(', ');
+	return `${details.workingDaysPerWeek} days, ${details.hoursPerWeek} hours a week (${days})`;
 }
 
 /** Their right-to-work check, and when it runs out where it does. */
