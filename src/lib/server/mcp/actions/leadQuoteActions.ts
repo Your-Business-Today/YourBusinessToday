@@ -1,6 +1,8 @@
 import { fileQuoteForClient, findRegisteredClient } from '$lib/server/leadQuotes/fileQuoteForClient';
 import { listRegisterQuotes } from '$lib/server/leadQuotes/listRegisterQuotes';
 import { listLeadQuoteVersions, readLeadQuote } from '$lib/server/leadQuotes/readLeadQuote';
+import { readQuoteSendingShown } from '$lib/server/leadQuotes/sending/quoteSendingRecords';
+import { quoteSendingSentence } from '$lib/data/quotes/quoteSendingWords';
 import { describeLeadQuote, describeRegisterQuotes, noQuoteFiled } from './describeLeadQuote';
 import { leadQuoteFields, leadQuoteVersionField, quoteOrganisationField } from './leadQuoteFields';
 import { objectSchema } from '../actionTypes';
@@ -57,7 +59,8 @@ export const leadQuoteActions: McpAction[] = [
 async function fileQuote(caller: McpCaller, input: Record<string, unknown>, organisation: Organisation): Promise<string> {
 	const filed = await fileQuoteForClient(caller.supabase, organisation.id, input, caller.accountId);
 	if (typeof filed === 'string') return filed;
-	return `Filed version ${filed.version} of the quote for ${filed.clientName}: ${filed.title}, ${filed.lineCount} line(s). read_lead_quote reads it back.`;
+	const withdrawn = filed.withdrawnCount === 0 ? '' : ' The link to the version before no longer opens: send this one with send_quote_for_acceptance.';
+	return `Filed version ${filed.version} of the quote for ${filed.clientName}: ${filed.title}, ${filed.lineCount} line(s). read_lead_quote reads it back.${withdrawn}`;
 }
 
 async function readQuote(caller: McpCaller, input: Record<string, unknown>, organisation: Organisation): Promise<string> {
@@ -70,7 +73,8 @@ async function readQuote(caller: McpCaller, input: Record<string, unknown>, orga
 		listLeadQuoteVersions(caller.supabase, client.id)
 	]);
 	if (quote === null) return version === null ? `${client.name}: ${noQuoteFiled}` : `${client.name} has no version ${version}.`;
-	return describeLeadQuote(client.name, quote, versions);
+	const sending = await readQuoteSendingShown(caller.supabase, quote.id);
+	return `${describeLeadQuote(client.name, quote, versions)}\nWith the customer: ${quoteSendingSentence(sending)}`;
 }
 
 /** The version asked for, null for the latest, or undefined when what was given is not a version number. */

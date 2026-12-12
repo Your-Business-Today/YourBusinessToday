@@ -3,6 +3,7 @@ import type { RegisterQuote } from '$lib/data/quotes/registerQuote';
 import { quoteFeeWords } from '$lib/data/quotes/quoteFeeWords';
 import { quoteTotalFactsOf } from '$lib/data/quotes/quoteTotalFacts';
 import { totalsOfQuote } from '$lib/data/leadQuoteTotals';
+import { quoteStandingWords } from '$lib/data/quotes/quoteStanding';
 
 export const noQuoteFiled = 'No quote filed yet. File one with file_lead_quote on the person\'s yes.';
 
@@ -46,7 +47,7 @@ function describeTotals(quote: LeadQuote): string {
 export function describeRegisterQuotes(organisationName: string, quotes: RegisterQuote[]): string {
 	if (quotes.length === 0) return `${organisationName}'s register holds no companies yet.`;
 	const lines = quotes.map(({ clientId, clientName, latest }) => {
-		const standing = latest === null ? 'no quote yet' : `version ${latest.version}, ${latest.title}`;
+		const standing = latest === null ? 'no quote yet' : `version ${latest.version}, ${latest.title}, ${quoteStandingWords[latest.standing]}`;
 		return `- ${clientName} (clientId ${clientId}): ${standing}`;
 	});
 	return [`${organisationName}'s register, ${quotes.length} compan${quotes.length === 1 ? 'y' : 'ies'}:`, ...lines].join('\n');
