@@ -8,6 +8,7 @@ import { moneyInPresses } from '$lib/server/books/presses/moneyInPresses';
 import { approvalPresses } from '$lib/server/books/presses/approvalPresses';
 import { readInvoiceApprovalOnPage } from '$lib/server/books/approvals/approvalOnPage';
 import { readInvoiceCosts } from '$lib/server/books/costMapping/readInvoiceCosts';
+import { findInvoiceQuoteSource } from '$lib/server/leadQuotes/billing/quoteInvoicingRecords';
 import type { Actions, PageServerLoad } from './$types';
 
 /**
@@ -22,7 +23,8 @@ export const load: PageServerLoad = async ({ locals, parent, params }) => {
 	const approval = await readInvoiceApprovalOnPage(locals, booksOrganisation.id, document.invoiceId);
 	const carried = await readInvoiceCosts(locals.supabase, booksOrganisation.id, document.invoiceId);
 	const changeHref = booksInvoiceChangePathOf(booksOrganisation.id, document.invoiceId);
-	return { document, invoicesHref: booksInvoicesPathOf(booksOrganisation.id), pdfHref, changeHref, redating, approval, carried };
+	const quoteSource = await findInvoiceQuoteSource(supabaseServiceClient(), booksOrganisation.id, document.invoiceId);
+	return { document, invoicesHref: booksInvoicesPathOf(booksOrganisation.id), pdfHref, changeHref, redating, approval, carried, quoteSource };
 };
 
 export const actions: Actions = {

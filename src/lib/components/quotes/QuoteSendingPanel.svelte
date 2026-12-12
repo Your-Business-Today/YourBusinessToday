@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import Badge from '$lib/components/site/Badge.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
@@ -8,9 +9,9 @@
 	import QuoteSendForm from './QuoteSendForm.svelte';
 	import { quoteStandingTones } from './quoteStandingTones';
 
-	type Props = { sending: QuoteSendingShown; isLatest: boolean; companyName: string; documentHref: string | null; sentWords: string | null };
+	type Props = { sending: QuoteSendingShown; isLatest: boolean; companyName: string; documentHref: string | null; doneWords: string | null; children?: Snippet };
 
-	let { sending, isLatest, companyName, documentHref, sentWords }: Props = $props();
+	let { sending, isLatest, companyName, documentHref, doneWords, children }: Props = $props();
 
 	const { standing } = $derived(sending);
 	const canSend = $derived(isLatest && isSendable(standing));
@@ -23,7 +24,7 @@
 			<h2 class="font-display text-base font-semibold text-ink">With the customer</h2>
 			<Badge label={quoteStandingWords[standing]} tone={quoteStandingTones[standing]} />
 		</div>
-		<FlashMessage message={sentWords ?? undefined} />
+		<FlashMessage message={doneWords ?? undefined} />
 		<p class="text-sm text-ink-muted">{quoteSendingSentence(sending)}</p>
 		{#if documentHref !== null}
 			<p class="text-sm"><a href={documentHref} class="text-information hover:underline">Open the sent copy and its signing</a></p>
@@ -33,5 +34,6 @@
 		{:else if isOlderDraft}
 			<p class="text-sm text-ink-subtle">Only the latest version is sent to the customer.</p>
 		{/if}
+		{@render children?.()}
 	</section>
 </DashboardPanel>

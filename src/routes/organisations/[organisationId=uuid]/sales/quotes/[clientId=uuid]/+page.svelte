@@ -5,18 +5,20 @@
 	import InvoiceDocumentParty from '$lib/components/books/InvoiceDocumentParty.svelte';
 	import LeadQuoteDocument from '$lib/components/clients/quote/LeadQuoteDocument.svelte';
 	import LeadQuoteVersions from '$lib/components/clients/quote/LeadQuoteVersions.svelte';
+	import QuoteBillingSection from '$lib/components/quotes/QuoteBillingSection.svelte';
 	import QuoteSendingPanel from '$lib/components/quotes/QuoteSendingPanel.svelte';
 	import { quoteCrumbsFor, quotePathOf } from '$lib/components/quotes/quotePaths';
+	import { quoteStandings } from '$lib/data/quotes/quoteStanding';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data, form } = $props();
 
-	const { document, clientId, sending, isLatest, salesOrganisation: organisation } = $derived(data);
+	const { document, clientId, sending, billing, isLatest, salesOrganisation: organisation } = $derived(data);
 	const { quote, versions, companyName, seller } = $derived(document);
 	const quotePath = $derived(quotePathOf(organisation.id, clientId));
 	const pdfHref = $derived(quote === null ? '' : `${quotePath}/pdf?version=${quote.version}`);
 	const documentHref = $derived(sending === null || sending.documentId === null ? null : `/organisations/${organisation.id}/documents/${sending.documentId}`);
-	const sentWords = $derived(form !== null && 'sentWords' in form ? (form.sentWords ?? null) : null);
+	const doneWords = $derived(form !== null && 'doneWords' in form ? (form.doneWords ?? null) : null);
 	const newVersionLabel = $derived(quote === null ? 'Write the quote' : 'Write a new version');
 </script>
 
@@ -41,7 +43,11 @@
 		</DashboardPanel>
 	{:else}
 		{#if sending !== null}
-			<QuoteSendingPanel {sending} {isLatest} {companyName} {documentHref} {sentWords} />
+			<QuoteSendingPanel {sending} {isLatest} {companyName} {documentHref} {doneWords}>
+				{#if sending.standing === quoteStandings.accepted && billing !== null}
+					<QuoteBillingSection {billing} organisationId={organisation.id} lines={quote.lines} />
+				{/if}
+			</QuoteSendingPanel>
 		{/if}
 		<LeadQuoteVersions {versions} shownVersion={quote.version} pathOf={(version) => `${quotePath}?version=${version}`} />
 		<DashboardPanel isPadded class="mx-auto w-full max-w-5xl">
