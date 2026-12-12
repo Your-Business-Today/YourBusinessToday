@@ -1,5 +1,6 @@
 import { formatBritishDate, formatUkDateTime } from '$lib/data/britishDate';
 import { requestStandingOf, signerStandingOf } from '$lib/projectDocuments/signing/signingStanding';
+import { signatureEvidenceWords, signedCopyWords } from '$lib/projectDocuments/signing/signatureEvidenceWords';
 import { requestStandingWords, signerStandingWords } from '$lib/projectDocuments/signing/signingStandingWords';
 import type { DocumentSigner, DocumentSigningRequest } from '$lib/projectDocuments/signing/documentSigning';
 import type { LinkSending } from '$lib/server/documentSigning/signingCommands';
@@ -13,7 +14,9 @@ function whenOf(signer: DocumentSigner): string {
 function describeSigner(request: DocumentSigningRequest, signer: DocumentSigner, ukToday: string): string {
 	const standing = signerStandingWords[signerStandingOf(request, signer, ukToday)];
 	const reason = signer.declineReason === null ? '' : ` — "${signer.declineReason}"`;
-	return `  ${signer.position}. ${signer.name} <${signer.email}>: ${standing}${whenOf(signer)}${reason} (signer id: ${signer.id})`;
+	const evidence = signatureEvidenceWords(signer);
+	const evidenceLine = evidence === null ? '' : ` — ${evidence}`;
+	return `  ${signer.position}. ${signer.name} <${signer.email}>: ${standing}${whenOf(signer)}${reason}${evidenceLine} (signer id: ${signer.id})`;
 }
 
 /** One request as the connector says it: where it stands, its version, order and last day, and every signer in turn. */
@@ -22,7 +25,9 @@ export function describeSigningRequest(request: DocumentSigningRequest, ukToday:
 	const order = request.signingOrder.replaceAll('_', ' ');
 	const heading = `- ${standing}: version ${request.versionNumber}, sent ${formatUkDateTime(request.sentAt)}, ${order}, links open until ${formatBritishDate(request.expiresOn)} (request id: ${request.id})`;
 	const signers = request.signers.map((signer) => describeSigner(request, signer, ukToday));
-	return [heading, ...signers].join('\n');
+	const copy = signedCopyWords(request);
+	const copyLines = copy === null ? [] : [`  ${copy}.`];
+	return [heading, ...signers, ...copyLines].join('\n');
 }
 
 /** What happened to each link a command tried to send. */
