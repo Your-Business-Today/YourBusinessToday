@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { statementLinesOf, statementsOf, type StarlingFeedItem } from './starlingFeedLines';
-import type { BankLineInput } from '../bankLineRules';
+import { validateBankLine, type BankLineInput } from '../bankLineRules';
 
 const settledPayment: StarlingFeedItem = {
 	amount: { minorUnits: 165000 },
@@ -31,6 +31,14 @@ describe('Starling transactions as statement lines', () => {
 	it('come oldest first whatever order Starling gives them in', () => {
 		const earlier = { ...settledPayment, transactionTime: '2026-11-28T09:00:00.000Z', reference: 'earlier' };
 		expect(statementLinesOf([settledPayment, earlier]).map((line) => line.reference)).toEqual(['earlier', 'INV-0042']);
+	});
+});
+
+describe('feed lines the books will take', () => {
+	it('pass the books\' own check as they are, with the balance left out', () => {
+		const out = { ...settledPayment, direction: 'OUT', counterPartyName: undefined, reference: undefined, source: undefined };
+		const lines = statementLinesOf([settledPayment, out]);
+		expect(lines.map((line) => validateBankLine(line))).toEqual(lines);
 	});
 });
 
