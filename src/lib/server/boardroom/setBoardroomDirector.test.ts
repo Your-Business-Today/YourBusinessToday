@@ -53,6 +53,12 @@ describe('naming a director', () => {
 		});
 	});
 
+	it('is allowed while Staff alone is on, so a company without the Boardroom has directors', async () => {
+		board.switchedOn = ['staff'];
+		const outcome = await setBoardroomDirector(supabase, ybt, change('jeremy', true));
+		expect(outcome.isRefusal).toBe(false);
+	});
+
 	it('is refused for someone not on the organisation itself', async () => {
 		const outcome = await setBoardroomDirector(supabase, ybt, change('nigel@example.com', true));
 		expect(outcome.message).toBe(boardroomDirectorRefusals.notOnTheOrganisation);
