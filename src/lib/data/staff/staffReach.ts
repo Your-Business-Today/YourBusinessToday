@@ -5,7 +5,7 @@ export type StaffReader = { accountId: string; isDirector: boolean };
 
 /**
  * The one read rule of a staff record: the person themselves, a sitting director, or their line manager.
- * Being YBT staff lets nobody in. The database asks the same through can_read_staff_member (0353).
+ * Being YBT staff lets nobody in. The database asks the same through can_read_staff_member (0354).
  */
 export function canReadStaffMember(reader: StaffReader, member: StaffMember, register: StaffMember[]): boolean {
 	if (reader.isDirector) return true;

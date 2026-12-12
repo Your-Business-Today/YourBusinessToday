@@ -1,4 +1,4 @@
-/** Where the staff register is kept (migration 0353). */
+/** Where the staff register is kept (migration 0354). */
 export const staffTables = {
 	members: 'staff_members',
 	versions: 'staff_member_versions',

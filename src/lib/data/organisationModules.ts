@@ -1,6 +1,6 @@
 /**
  * The modules an administrator switches on for an organisation. The values are the ones the
- * organisation_modules.module column accepts (migrations 0145, 0202, 0264, 0271, 0337 and 0353): a new module is added to both.
+ * organisation_modules.module column accepts (migrations 0145, 0202, 0264, 0271, 0337 and 0354): a new module is added to both.
  */
 export const organisationModules = ['books', 'brand', 'business_brain', 'boardroom', 'sales', 'news', 'chat', 'deadlines', 'staff'] as const;
 

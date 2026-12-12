@@ -1,4 +1,4 @@
-/** The lengths, ranges and choices of the staff register (migration 0353), stated once for the service and the form. */
+/** The lengths, ranges and choices of the staff register (migration 0354), stated once for the service and the form. */
 export const staffLimits = {
 	fullName: 200,
 	jobTitle: 120,

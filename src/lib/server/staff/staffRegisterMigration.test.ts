@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { organisationModules } from '$lib/data/organisationModules';
 import { engagementChoices, staffDocumentKinds, staffLimits } from '$lib/data/staff/staffRules';
 
-const migration = readFileSync('migrations/0353_staff_register.sql', 'utf8');
+const migration = readFileSync('migrations/0354_staff_register.sql', 'utf8');
 const quotedList = (values: readonly string[]) => values.map((value) => `'${value}'`).join(', ');
 
-describe('migration 0353, the staff register', () => {
+describe('migration 0354, the staff register', () => {
 	it('lets every module be switched on, staff among them', () => {
 		expect(migration).toContain(`check (module in (${quotedList(organisationModules)}))`);
 	});

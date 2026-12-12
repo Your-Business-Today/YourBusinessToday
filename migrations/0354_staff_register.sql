@@ -1,4 +1,4 @@
--- 0353: Staff joins the modules an administrator switches on for an organisation, and the
+-- 0354: Staff joins the modules an administrator switches on for an organisation, and the
 -- organisation keeps a register of everyone who works for it.
 --
 -- Story: "as a director, I want everyone who works for the company on one register with their
