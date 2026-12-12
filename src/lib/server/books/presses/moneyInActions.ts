@@ -22,11 +22,12 @@ export async function draftInvoiceAndOpenIt(event: PressEvent) {
 
 /** Changes the draft as the connector does, then opens it again, where it is read back as it now stands. */
 export async function changeDraftAndOpenIt(event: PressEvent) {
+	const { params } = event;
 	const press = await readBooksPress(event, moneyInPresses.changeDraftInvoice);
 	if (typeof press === 'string') return fail(httpBadRequest, { message: press });
 	const { isRefused, message } = pressAnswerOf(await runPress(press));
 	if (isRefused) return fail(httpBadRequest, { message });
-	redirect(httpSeeOther, booksInvoicePathOf(press.organisationId, String(press.fields.invoiceId)));
+	redirect(httpSeeOther, booksInvoicePathOf(press.organisationId, params.invoiceId ?? ''));
 }
 
 /** Sets the schedule up as the connector does, then lists it on the Invoices page's Schedules tab. */

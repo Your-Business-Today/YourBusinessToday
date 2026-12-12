@@ -54,6 +54,6 @@
 			<BankLinesTable lines={shownLines} emptyMessage={emptyMessages[selectedTab]} choices={matchChoices} />
 		</div>
 	</DashboardPanel>
-	<BankRulesPanel panel={bankRules} choices={matchChoices} />
+	<BankRulesPanel rules={bankRules.rules} otherAccounts={bankRules.otherAccounts} choices={matchChoices} />
 </div>
 <BankStatementModal bind:isOpen={isBringingIn} />
