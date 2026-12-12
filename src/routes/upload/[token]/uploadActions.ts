@@ -1,5 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import { countUploadGrantsSince } from '$lib/server/projects/countUploadGrantsSince';
+import { deleteTaskAttachment } from '$lib/server/projects/deleteTaskAttachment';
+import { findAttachmentSentThroughLink } from '$lib/server/projects/findAttachmentSentThroughLink';
 import { findTaskUploadGrant } from '$lib/server/projects/findTaskUploadGrant';
 import { openTaskUploadGrant } from '$lib/server/projects/openTaskUploadGrant';
 import {
@@ -27,6 +29,9 @@ const linkHasStopped = 'This link has stopped working — ask Claude for a fresh
 const linkIsFull =
 	`${mostFilesThroughOneLink} uploads have been started on this task since this link was made, ` +
 	'which is as many as one link allows — ask Claude for a fresh one.';
+const notSentThroughThisLink =
+	'That file was not added through this link, or it has already gone. Any file on the task can ' +
+	'still be removed on the task’s own page.';
 
 async function hasTakenItsFill({ caller, task, link }: UploadLinkHolder): Promise<boolean> {
 	const linkStart = taskUploadLinkStart(link);
@@ -62,6 +67,17 @@ export const uploadActions: Actions = {
 		}
 		const refusal = recordingRefusal(await recordGrantedUpload(caller.supabase, grant));
 		if (refusal !== null) return fail(badRequestStatus, { message: refusal });
+		return {};
+	},
+	removeUpload: async ({ params, request }) => {
+		const holder = await resolveUploadLinkHolder(params.token);
+		if (holder === null) return fail(goneStatus, { message: linkHasStopped });
+		const uploadId = parseUuidField(await request.formData(), 'uploadId');
+		if (uploadId === null) return fail(badRequestStatus, { message: 'An upload is required.' });
+		const attachment = await findAttachmentSentThroughLink(holder, uploadId);
+		if (attachment === null) return fail(notFoundStatus, { message: notSentThroughThisLink });
+		const { caller } = holder;
+		await deleteTaskAttachment(caller.supabase, attachment);
 		return {};
 	}
 };

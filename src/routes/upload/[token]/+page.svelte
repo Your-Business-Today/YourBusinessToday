@@ -30,6 +30,6 @@
 			<p class="text-ink-muted">{data.taskTitle}</p>
 		</div>
 		<TaskUploadZone onFilesGiven={(files) => pageFiles.send(files)} />
-		<SentFileList sentFiles={pageFiles.sentFiles} />
+		<SentFileList {pageFiles} />
 	{/if}
 </div>

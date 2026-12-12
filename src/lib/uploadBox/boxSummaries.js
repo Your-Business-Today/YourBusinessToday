@@ -3,6 +3,8 @@
  * @typedef {import('./boxFiles.js').OpenBox} OpenBox
  */
 
+const nothingLeftFromTheBox =
+	'The person deleted every file they had added through the upload box, so nothing from it is there now.';
 const chatBoxNextSteps =
 	'Call list_held_uploads to see them and read_held_upload to look at each, then ' +
 	'file_held_upload to put each on the task it belongs to, saying what it shows.';
@@ -18,6 +20,7 @@ export function namesOf(attachedFiles) {
  * @param {AttachedFile[]} attachedFiles
  */
 export function attachedSummary(box, attachedFiles) {
+	if (attachedFiles.length === 0) return nothingLeftFromTheBox;
 	const names = namesOf(attachedFiles);
 	if (box.isChatBox) {
 		return `Through the upload box for the whole chat the person has added ${names}. ${chatBoxNextSteps}`;
