@@ -6,6 +6,7 @@ import { projectDocumentBucket } from './projectDocumentFiles';
 import { readDocumentInput } from './readDocumentInput';
 import { readSigningRequestsOn } from '$lib/server/documentSigning/readDocumentSigning';
 import { ukToday } from '$lib/server/documentSigning/signingCommands';
+import { readReviewsOn } from '$lib/server/documentReviews/documentReviewStore';
 import { renderDocumentHtml } from './renderDocumentHtml';
 import { signDocumentViewLink } from './signDocumentViewLink';
 import { signFetchLink } from '$lib/server/storage/signFetchLink';
@@ -35,12 +36,13 @@ async function requireDocument(reachOwner: ReachPageOwner, { locals, params }: P
 export async function loadDocumentReading(reachOwner: ReachPageOwner, event: PageEvent) {
 	const { pageOwner, document } = await requireDocument(reachOwner, event);
 	const { supabase } = event.locals;
-	const [versions, inputRequests, signingRequests] = await Promise.all([
+	const [versions, inputRequests, reviews, signingRequests] = await Promise.all([
 		readDocumentVersions(supabase, document.id),
 		readDocumentInput(supabase, document.id),
+		readReviewsOn(supabase, document.id),
 		readSigningRequestsOn(supabase, document.id)
 	]);
-	const reading = { pageOwner, document, versions, inputRequests, signingRequests, ukToday: ukToday() };
+	const reading = { pageOwner, document, versions, inputRequests, reviews, signingRequests, ukToday: ukToday() };
 	if (document.storagePath === null) {
 		const markdown = await readDocumentMarkdown(supabase, document);
 		return { ...reading, documentHtml: renderDocumentHtml(markdown), viewUrl: null };

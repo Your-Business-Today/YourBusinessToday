@@ -14,12 +14,15 @@ import {
 	notSittingSentence,
 	stoodDownSentence
 } from '$lib/data/boardroomDirectorRules';
+import type { OrganisationModule } from '$lib/data/organisationModules';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
 
 /** Name someone a director of an organisation, or stand one down; member is their account id, email or name. */
 export type DirectorChange = { member: string; isDirector: boolean; changedBy: string };
 
 export type DirectorChangeOutcome = { isRefusal: boolean; message: string };
+
+const modulesThatSeatDirectors: OrganisationModule[] = ['boardroom', 'staff'];
 
 type Board = { organisation: Organisation; directors: BoardroomDirector[] };
 
@@ -32,7 +35,8 @@ export async function setBoardroomDirector(
 	change: DirectorChange
 ): Promise<DirectorChangeOutcome> {
 	const switchedOn = await getSwitchedOnModules(supabase, organisation.id);
-	if (!switchedOn.includes('boardroom')) return refusal(boardroomDirectorRefusals.boardroomIsOff);
+	const hasDirectors = modulesThatSeatDirectors.some((module) => switchedOn.includes(module));
+	if (!hasDirectors) return refusal(boardroomDirectorRefusals.boardroomIsOff);
 	const directors = await getDirectorsOfOrganisation(supabase, organisation.id);
 	const board = { organisation, directors };
 	if (change.isDirector) return seatDirector(supabase, board, change);

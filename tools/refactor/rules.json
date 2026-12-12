@@ -377,11 +377,14 @@
       "src/lib/server/mcp/actions/chatDecisionFields.ts",
       "src/lib/server/mcp/actions/businessBrainSchemas.ts",
       "src/lib/server/mcp/actions/companyDeadlineSchemas.ts",
+      "src/lib/server/mcp/actions/staffSchemas.ts",
       "src/lib/server/mcp/actions/renewalRegisterSchemas.ts",
+      "src/lib/server/mcp/actions/dataBreachSchemas.ts",
       "src/lib/server/mcp/actions/projectVideoSchemas.ts",
       "src/lib/server/mcp/actions/legacyArchiveSchemas.ts",
       "src/lib/server/mcp/actions/projectDocumentSchemas.ts",
       "src/lib/server/mcp/actions/documentSigningSchemas.ts",
+      "src/lib/server/mcp/actions/documentReviewSchemas.ts",
       "src/lib/server/mcp/actions/businessBrainChatbotSchemas.ts",
       "src/lib/server/mcp/actions/workflowMapFields.ts",
       "src/lib/server/mcp/actions/amendWorkflowMapFields.ts",
@@ -423,7 +426,19 @@
       "src/routes/api/github-webhook/+server.ts",
       "src/routes/oauth/**/*.ts",
       "src/routes/sign/**/*.ts",
-      "src/routes/api/watch/*/+server.ts"
+      "src/routes/api/watch/*/+server.ts",
+      "**/*.test.ts"
+    ],
+    "actionNamePatterns": [
+      "\\bname:\\s*['\"]([a-z][a-z0-9]*(?:_[a-z0-9]+)+)['\"]",
+      "\\b[a-z]\\w*Action\\(\\s*['\"]([a-z][a-z0-9]*(?:_[a-z0-9]+)+)['\"]"
+    ],
+    "connectorOnlyGlobs": [
+      "src/lib/server/lifecycle/**",
+      "src/lib/server/heldUploads/**",
+      "src/lib/server/conversations/**",
+      "src/lib/server/agent/**",
+      "src/lib/server/mcp/**"
     ]
   }
 }

@@ -20,6 +20,7 @@ const newsStories: ParentLink = { tableName: 'news_stories', keyColumn: organisa
 const projects: ParentLink = { tableName: 'projects', keyColumn: organisationColumn };
 const documents: ParentLink = { tableName: 'project_documents', keyColumn: organisationColumn };
 const signingRequests: ParentLink = { tableName: 'document_signing_requests', keyColumn: 'document_id' };
+const documentReviews: ParentLink = { tableName: 'document_reviews', keyColumn: 'document_id' };
 const contractPacks: ParentLink = { tableName: 'contract_packs', keyColumn: organisationColumn };
 
 const underAParent = (tableName: string, keyColumn: string, ...parents: ParentLink[]): ExportedTable => ({
@@ -51,6 +52,8 @@ const tablesKeptUnderAParent: ExportedTable[] = [
 	underAParent('project_document_input_requests', 'document_id', documents),
 	underAParent('document_signing_requests', 'document_id', documents),
 	underAParent('document_signers', 'request_id', signingRequests, documents),
+	underAParent('document_reviews', 'document_id', documents),
+	underAParent('document_review_clauses', 'review_id', documentReviews, documents),
 	underAParent('contract_pack_documents', 'pack_id', contractPacks),
 	underAParent('contract_pack_comments', 'pack_id', contractPacks),
 	underAParent('contract_pack_signatures', 'pack_id', contractPacks)

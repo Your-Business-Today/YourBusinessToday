@@ -2,6 +2,7 @@ import { boardroomActions } from './boardroomActions';
 import { confirmedWorkflowMapActions } from './confirmedWorkflowMapActions';
 import { documentInputActions } from './documentInputActions';
 import { documentSigningActions } from './documentSigningActions';
+import { documentReviewActions } from './documentReviewActions';
 import { mapProductsAndPeopleActions } from './mapProductsAndPeopleActions';
 import { organisationDocumentActions } from './projectDocumentActions';
 import { organisationExportActions } from './organisationExportActions';
@@ -26,6 +27,7 @@ export const organisationActions: McpAction[] = [
 	...organisationDocumentActions,
 	...documentInputActions,
 	...documentSigningActions,
+	...documentReviewActions,
 	...organisationModuleActions,
 	...boardroomActions,
 	...organisationPeopleActions,
