@@ -51,6 +51,8 @@ ELEMENTS = [
             [figures.UNVALIDATED_DOORS, figures.LOOSER_LIMITS], [figures.WRITE_DOORS], "write doors", 0.5, 8),
     element(ElementKey.commandsWithoutConnector, "Commands the site offers that the connector does not", CONNECTOR,
             [figures.COMMANDS_WITHOUT_CONNECTOR], [figures.SITE_COMMANDS], "site commands", 0.5, 8),
+    element(ElementKey.commandsWithoutSite, "Commands the connector offers that the site does not", CONNECTOR,
+            [figures.COMMANDS_WITHOUT_SITE], [figures.CONNECTOR_COMMANDS], "connector commands", 0.5, 8),
 ]
 
 
