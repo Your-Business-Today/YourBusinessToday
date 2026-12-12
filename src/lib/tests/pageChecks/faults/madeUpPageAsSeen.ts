@@ -16,14 +16,5 @@ export function pageSeen(changes: Partial<PageAsSeen>): PageAsSeen {
 
 /** A visit that agrees nothing in particular, changed by whatever the test agrees. */
 export function visitAgreeing(changes: Partial<AgreedVisit>): AgreedVisit {
-	return {
-		name: 'made up',
-		address: '/leads',
-		isSignedIn: true,
-		isEmpty: false,
-		madeUp: () => nothingMadeUp,
-		mustShow: [],
-		mustOffer: [],
-		...changes
-	};
+	return { name: 'made up', address: '/leads', isSignedIn: true, isEmpty: false, madeUp: () => nothingMadeUp, mustShow: [], mustOffer: [], ...changes };
 }

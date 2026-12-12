@@ -23,12 +23,7 @@ export const projectDeploysAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => projectHolding(liveTasks),
-			mustShow: [
-				'Deployments',
-				'2 tasks · no fixes raised afterwards',
-				'1 task · 1 fix raised afterwards',
-				'A surveyor sees the weekly cashflow grid'
-			],
+			mustShow: ['Deployments', '2 tasks · no fixes raised afterwards', '1 task · 1 fix raised afterwards', 'A surveyor sees the weekly cashflow grid'],
 			mustOffer: ['A surveyor sees the weekly cashflow grid', 'FIX: invoice total is rounded up']
 		},
 		{

@@ -4,15 +4,7 @@ import { agreedPages } from './agreedPages';
 import { faultsInAgreement, type PageAgreement } from './pageAgreement';
 import { nothingMadeUp } from '../standIn/madeUpData';
 
-const emptyVisit = {
-	name: 'with nothing yet',
-	address: '/made-up',
-	isSignedIn: true,
-	isEmpty: true,
-	madeUp: () => nothingMadeUp,
-	mustShow: [],
-	mustOffer: []
-};
+const emptyVisit = { name: 'with nothing yet', address: '/made-up', isSignedIn: true, isEmpty: true, madeUp: () => nothingMadeUp, mustShow: [], mustOffer: [] };
 
 describe('the agreed pages', () => {
 	it('can each be checked as written', () => {

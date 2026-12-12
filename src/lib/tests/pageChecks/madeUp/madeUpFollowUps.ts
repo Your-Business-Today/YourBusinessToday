@@ -23,8 +23,6 @@ export function followUpRow(company: MadeUpCompany, nextAction: string, daysOver
 		created_at: '2026-11-02T10:15:00Z',
 		next_action: nextAction,
 		next_action_due: dateDaysAgo(daysOverdue),
-		client_contacts: [
-			{ clients: { id: company.id, name: company.name, lifecycle_stage: company.stage, kept_by_organisation_id: madeUpOrganisationId } }
-		]
+		client_contacts: [{ clients: { id: company.id, name: company.name, lifecycle_stage: company.stage, kept_by_organisation_id: madeUpOrganisationId } }]
 	};
 }

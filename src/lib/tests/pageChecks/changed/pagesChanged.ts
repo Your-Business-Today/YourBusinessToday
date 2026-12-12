@@ -21,7 +21,6 @@ function routesOwning(file: string, pages: SitePage[]): string[] {
 export function changedWithNoAgreement(changedRoutes: string[], agreedRoutes: string[]): string[] {
 	const unagreed = changedRoutes.filter((route) => !agreedRoutes.includes(route));
 	return unagreed.map(
-		(route) =>
-			`This work changes the page ${route}, and nothing was agreed about it: add its agreement to src/lib/tests/pageChecks/agreements, with made-up data, so it is opened and looked at.`
+		(route) => `This work changes the page ${route}, and nothing was agreed about it: add its agreement to src/lib/tests/pageChecks/agreements, with made-up data, so it is opened and looked at.`
 	);
 }

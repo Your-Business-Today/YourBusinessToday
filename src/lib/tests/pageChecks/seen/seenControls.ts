@@ -34,9 +34,7 @@ function nameOf(control: Element): string {
 	const candidates = [
 		control.getAttribute('aria-label'),
 		wordsOfEvery(control.getAttribute('aria-labelledby')),
-		control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement
-			? labelWordsOf(control)
-			: control.textContent,
+		control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement ? labelWordsOf(control) : control.textContent,
 		control.querySelector('img[alt]')?.getAttribute('alt'),
 		control.querySelector('svg title')?.textContent,
 		control.getAttribute('title'),
@@ -48,10 +46,7 @@ function nameOf(control: Element): string {
 
 function wordsOfEvery(ids: string | null): string {
 	if (ids === null) return '';
-	return ids
-		.split(/\s+/)
-		.map((id) => document.getElementById(id)?.textContent ?? '')
-		.join(' ');
+	return ids.split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? '').join(' ');
 }
 
 function labelWordsOf(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): string {
