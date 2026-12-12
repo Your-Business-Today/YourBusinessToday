@@ -75,6 +75,11 @@ export function offerToTellClaude(tellClaude) {
 	};
 }
 
+/** Nothing the person added is still there, so there is nothing to tell Claude. */
+export function withdrawTellingClaude() {
+	/** @type {HTMLButtonElement} */ (document.getElementById('tell-claude')).hidden = true;
+}
+
 /**
  * Opens the upload page through the host, and spells the address out to be copied when the
  * host will not open it.

@@ -8,7 +8,7 @@ import { outcomes } from './boxFiles.js';
 
 const stepToolName = 'perform_upload_box_step';
 
-export const steps = { open: 'open', grant: 'grant', record: 'record', attach: 'attach' };
+export const steps = { open: 'open', grant: 'grant', record: 'record', attach: 'attach', remove: 'remove' };
 
 const unreachable = {
 	outcome: outcomes.unreachable,

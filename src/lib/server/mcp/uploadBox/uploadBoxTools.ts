@@ -68,6 +68,7 @@ export const uploadBoxTools: McpTool[] = [
 				mimeType: textField('The file type, such as image/png'),
 				byteCount: { type: 'integer', description: 'How big the file is, in bytes' },
 				uploadId: textField('The upload a grant step opened'),
+				attachmentId: textField('The file a remove step takes off again, as the box was told it arrived'),
 				contentBase64: textField('The file itself, base64 encoded, when it travels through the connector'),
 				isChatBox: { type: 'boolean', description: 'True when the box holds files for the whole chat, not one task' }
 			},

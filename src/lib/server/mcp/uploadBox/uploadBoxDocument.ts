@@ -1,5 +1,6 @@
 import boxClipboard from '$lib/uploadBox/boxClipboard.js?raw';
 import boxEvents from '$lib/uploadBox/boxEvents.js?raw';
+import boxFileSending from '$lib/uploadBox/boxFileSending.js?raw';
 import boxFiles from '$lib/uploadBox/boxFiles.js?raw';
 import boxLook from '$lib/uploadBox/boxLook.js?raw';
 import boxMain from '$lib/uploadBox/boxMain.js?raw';
@@ -13,6 +14,7 @@ import boxStyles from '$lib/uploadBox/uploadBox.css?raw';
 import boxUploads from '$lib/uploadBox/boxUploads.js?raw';
 import boxView from '$lib/uploadBox/boxView.js?raw';
 import hostChannel from '$lib/uploadBox/hostChannel.js?raw';
+import storagePut from '$lib/uploadBox/storagePut.js?raw';
 
 /** In the order they run: a module comes after every module whose values it reads as it loads. */
 export const uploadBoxModules = [
@@ -20,6 +22,7 @@ export const uploadBoxModules = [
 	boxFiles,
 	boxClipboard,
 	boxSteps,
+	storagePut,
 	boxUploads,
 	boxView,
 	boxRows,
@@ -27,6 +30,7 @@ export const uploadBoxModules = [
 	boxEvents,
 	boxSummaries,
 	boxRequests,
+	boxFileSending,
 	boxPasting,
 	boxMain
 ];

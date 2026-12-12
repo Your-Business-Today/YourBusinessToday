@@ -5,6 +5,7 @@ import { isUuid } from '$lib/data/isUuid';
 import { namedFile, notStartedHere, readInlineUpload } from './uploadBoxFileSteps';
 import { openHeldUploadGrant } from '$lib/server/heldUploads/openHeldUploadGrant';
 import { readText } from '../actionTypes';
+import { removeHeld } from './removeHeldBoxFile';
 import { recordHeldUpload } from '$lib/server/heldUploads/recordHeldUpload';
 import { recordingRefusal } from '$lib/server/projects/recordingRefusal';
 import { storeHeldUpload } from '$lib/server/heldUploads/storeHeldUpload';
@@ -14,7 +15,7 @@ import type { McpCaller } from '../resolveMcpCaller';
 import type { McpDataAnswer } from '../mcpContent';
 import type { UploadBoxStepName } from './uploadBoxNames';
 
-type HeldBoxStep = (caller: McpCaller, input: Record<string, unknown>) => Promise<McpDataAnswer>;
+export type HeldBoxStep = (caller: McpCaller, input: Record<string, unknown>) => Promise<McpDataAnswer>;
 
 /** What the box for the whole chat is called where a task's box shows the task's title. */
 export const chatBoxPlaceName = 'this chat';
@@ -64,5 +65,6 @@ export const heldStepsByName: Record<UploadBoxStepName, HeldBoxStep> = {
 	open: openChatBox,
 	grant: grantHeldUpload,
 	record: recordHeld,
-	attach: attachHeld
+	attach: attachHeld,
+	remove: removeHeld
 };
