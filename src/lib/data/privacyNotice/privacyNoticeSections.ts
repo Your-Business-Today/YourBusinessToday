@@ -5,6 +5,7 @@ import type { OrganisationDetails } from '$lib/data/organisationRules';
 
 const onDetails = (label: string): MissingDetail => ({ label, place: missingDetailPlaces.details });
 const onRecordKinds = (label: string): MissingDetail => ({ label, place: missingDetailPlaces.recordKinds });
+const noRecordKindsChosen = onRecordKinds('Which kinds of personal data record we keep');
 const officerLabel = dataProtectionDetails.fields.find((field) => field.key === 'dataProtectionOfficer')?.label;
 
 export function whoWeAre(details: OrganisationDetails, misses: MissingDetail[]): string[] {
@@ -32,7 +33,8 @@ export function contactAboutYourData(details: OrganisationDetails, misses: Missi
 
 export function whatWeHold(kept: PrivacyRecordKindEntry[], misses: MissingDetail[]): string[] {
 	const heading = '## What we hold, why, how long and who sees it';
-	if (kept.length === 0) return [heading, heldOrMissing('', onRecordKinds('Which kinds of personal data record we keep'), misses)];
+	const keepsNoRecords = kept.length === 0;
+	if (keepsNoRecords) return [heading, heldOrMissing('', noRecordKindsChosen, misses)];
 	return [heading, ...kept.flatMap((entry) => recordKindLines(entry, misses))];
 }
 
