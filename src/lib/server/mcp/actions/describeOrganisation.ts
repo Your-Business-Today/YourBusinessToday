@@ -1,6 +1,7 @@
 import { organisationDetailGroups, type DetailGroup } from '$lib/data/organisationDetailGroups';
 import { projectStatusLabels } from '$lib/data/projectStatus';
 import { standingLabelOf } from '$lib/data/organisationStanding';
+import { describeVatSetup } from '$lib/data/vat/vatSetup';
 import type { OrganisationMember } from '$lib/server/organisations/organisationMemberRecord';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
 import type { OrganisationProject } from '$lib/server/organisations/getProjectsForOrganisation';
@@ -24,6 +25,7 @@ export function describeOrganisationInFull(
 	return [
 		`${organisation.name} (id: ${organisation.id})`,
 		...organisationDetailGroups.flatMap((group) => describeDetailGroup(group, organisation)),
+		`VAT: ${describeVatSetup(organisation)}`,
 		'',
 		'People:',
 		members.length === 0 ? 'Nobody yet.' : members.map(describeMemberLine).join('\n'),
