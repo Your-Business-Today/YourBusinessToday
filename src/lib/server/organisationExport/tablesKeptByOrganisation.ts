@@ -79,6 +79,8 @@ export const tablesKeptByOrganisation = [
 	'data_breaches',
 	'data_breach_corrections',
 	'data_breach_decisions',
+	'privacy_record_kinds',
+	'organisation_privacy_notices',
 	'project_documents',
 	'contract_packs',
 	'service_end_confirmations',

@@ -17,6 +17,7 @@ import { chatDecisionActions } from './chatDecisionActions';
 import { companyDeadlineActions } from './companyDeadlineActions';
 import { renewalRegisterActions } from './renewalRegisterActions';
 import { dataBreachActions } from './dataBreachActions';
+import { privacyNoticeActions } from './privacyNoticeActions';
 import { chatReadingActions } from './chatReadingActions';
 import { chatWritingActions } from './chatWritingActions';
 import { chatbotReadingActions } from './chatbotReadingActions';
@@ -55,5 +56,6 @@ export const moduleAreaActions: McpAction[] = [
 	...companyDeadlineActions,
 	...renewalRegisterActions,
 	...dataBreachActions,
+	...privacyNoticeActions,
 	...newsStoryActions
 ];
