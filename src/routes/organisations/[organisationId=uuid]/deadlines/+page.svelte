@@ -1,6 +1,7 @@
 <script lang="ts">
 	import DeadlinesTabs from '$lib/components/deadlines/DeadlinesTabs.svelte';
 	import CompanyDeadlinesPanel from '$lib/components/deadlines/CompanyDeadlinesPanel.svelte';
+	import ExpiringSoonPanel from '$lib/components/deadlines/ExpiringSoonPanel.svelte';
 	import DueSoonPanel from '$lib/components/deadlines/DueSoonPanel.svelte';
 	import TaxRegistrationsForm from '$lib/components/deadlines/TaxRegistrationsForm.svelte';
 	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
@@ -12,7 +13,7 @@
 
 	let { data, form } = $props();
 
-	const { deadlinesOrganisation: organisation, view, dueSoon } = $derived(data);
+	const { deadlinesOrganisation: organisation, view, dueSoon, expiringSoon } = $derived(data);
 	const refusal = $derived(form?.refusal ?? '');
 	const registrationsRefusal = $derived(form?.registrationsRefusal ?? '');
 </script>
@@ -31,6 +32,7 @@
 <div class={workspaceBodyClasses}>
 	<FlashMessage message={form?.message} />
 	<DueSoonPanel deadlines={dueSoon} />
+	<ExpiringSoonPanel rows={expiringSoon} organisationId={organisation.id} />
 	<CompanyDeadlinesPanel {view} {refusal} />
 	<TaxRegistrationsForm registrations={view.registrations} refusal={registrationsRefusal} />
 </div>
