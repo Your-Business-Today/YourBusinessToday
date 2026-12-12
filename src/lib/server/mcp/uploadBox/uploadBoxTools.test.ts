@@ -40,6 +40,13 @@ describe('the upload box’s two tools, at the door', () => {
 		expect(recorded).toMatchObject(refused);
 	});
 
+	it('refuses to let go of a held file named by anything but an id, before anything is looked up', async () => {
+		for (const attachmentId of malformedTaskIds) {
+			const removal = await boxStep.run(caller, { isChatBox: true, step: 'remove', attachmentId });
+			expect(removal, attachmentId).toMatchObject(refused);
+		}
+	});
+
 	it('tells the model the step tool is the box’s own, and where to go instead', () => {
 		expect(boxStep.description).toContain('never by you');
 		expect(boxStep.description).toContain(showBox.name);

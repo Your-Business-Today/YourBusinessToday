@@ -2,7 +2,7 @@ import { loadOverturePlacesForPatch } from '$lib/server/places/loadOverturePlace
 import type { Patch } from '$lib/server/patches/patchRecord';
 import type { WatchSource } from './watchSource';
 
-const patchPlacesSourcePrefix = 'patch_places:';
+export const patchPlacesSourcePrefix = 'patch_places:';
 
 /** One territory's load of its trading places from Overture Maps, logged under its own name so each territory says which release it holds. */
 export function patchPlacesSource(patch: Patch): WatchSource {

@@ -24,7 +24,7 @@
 
 	let { data, form } = $props();
 
-	const { view, card, sending, nextSending, isAdmin } = $derived(data);
+	const { view, card, sending, nextSending, isAdmin, pickMoreRun } = $derived(data);
 	const { stage, counts, countAtStage, narrowing } = $derived(view);
 	const stageRows = $derived(stage === pipelineStages.readyToSend ? linedUpFirst(view.rows) : view.rows);
 	const filter = new PipelineFilter();
@@ -57,7 +57,7 @@
 		<PageTitle size="compact">Pipeline</PageTitle>
 		<p class="min-w-0 flex-1 text-sm text-ink-muted">{pipelineSummary(counts)}</p>
 		<div class="w-full sm:w-96"><SalesSearchBox /></div>
-		<PickMoreProspectsForm />
+		<PickMoreProspectsForm run={pickMoreRun} />
 	</div>
 	<FormOutcomeNote message={form?.message} />
 

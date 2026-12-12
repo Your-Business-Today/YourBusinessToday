@@ -1,31 +1,25 @@
 import { askHost, listenToHost, onHostNotification, tellHost } from './hostChannel.js';
-import { outcomes, refusedBecause, uploadPageIn } from './boxFiles.js';
+import { outcomes, uploadPageIn } from './boxFiles.js';
 import { performStep, steps } from './boxSteps.js';
-import { sendFile } from './boxUploads.js';
 import { showClosedBox, showOpenBox, showReadyForFiles, showUploadPage } from './boxView.js';
-import { addFileRow, showRowOutcome } from './boxRows.js';
+import { queueFile } from './boxFileSending.js';
 import { applyHostLook } from './boxLook.js';
 import { whenPasteIsPressed } from './boxPasting.js';
-import { offerToTellClaude, whenFilesArrive, whenSizeChanges, whenUploadPageIsAsked } from './boxEvents.js';
-import { noteFilesForClaude, openThroughHost, tellClaudeTheyAreIn } from './boxRequests.js';
+import { whenFilesArrive, whenSizeChanges, whenUploadPageIsAsked } from './boxEvents.js';
+import { openThroughHost } from './boxRequests.js';
 
 /**
  * @typedef {import('./boxFiles.js').OpenBox} OpenBox
- * @typedef {import('./boxFiles.js').AttachedFile} AttachedFile
  */
 
 const protocolVersion = '2026-01-26';
 const boxInformation = { name: 'Your Business Today upload box', version: '1.0.0' };
 const boxCapabilities = { availableDisplayModes: ['inline'] };
 const couldNotOpen = 'This box could not open the task.';
-const couldNotRead = refusedBecause('That file could not be read.');
 
 /** @type {OpenBox | null} */
 let openBox = null;
 let hasBeenAskedToOpen = false;
-let filesBeingSent = Promise.resolve();
-/** @type {AttachedFile[]} */
-const attachedFiles = [];
 
 /** @param {{ arguments?: { taskId?: string } }} toolInput the task to open on, or none for the whole chat */
 async function openOnTask({ arguments: toolArguments = {} }) {
@@ -60,24 +54,7 @@ function takeFiles(files) {
 	const box = openBox;
 	if (box === null) return;
 	showReadyForFiles();
-	for (const file of files) {
-		const row = addFileRow(file.name);
-		filesBeingSent = filesBeingSent.then(() => sendOne(box, file, row));
-	}
-}
-
-/**
- * @param {OpenBox} box
- * @param {File} file
- * @param {HTMLElement} row
- */
-async function sendOne(box, file, row) {
-	const outcome = await sendFile(box, file).catch(() => couldNotRead);
-	showRowOutcome(row, outcome);
-	if (outcome.outcome !== outcomes.attached) return;
-	attachedFiles.push({ filename: outcome.filename, size: outcome.size });
-	noteFilesForClaude(box, attachedFiles);
-	offerToTellClaude(() => tellClaudeTheyAreIn(box, attachedFiles));
+	for (const file of files) queueFile(box, file);
 }
 
 async function startUploadBox() {
