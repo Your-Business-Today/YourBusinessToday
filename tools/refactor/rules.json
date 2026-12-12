@@ -383,6 +383,7 @@
       "src/lib/server/mcp/actions/projectVideoSchemas.ts",
       "src/lib/server/mcp/actions/legacyArchiveSchemas.ts",
       "src/lib/server/mcp/actions/projectDocumentSchemas.ts",
+      "src/lib/server/mcp/actions/documentSigningSchemas.ts",
       "src/lib/server/mcp/actions/documentReviewSchemas.ts",
       "src/lib/server/mcp/actions/contractPositionSchemas.ts",
       "src/lib/server/mcp/actions/businessBrainChatbotSchemas.ts",
@@ -425,6 +426,7 @@
       "src/routes/api/stripe-webhook/+server.ts",
       "src/routes/api/github-webhook/+server.ts",
       "src/routes/oauth/**/*.ts",
+      "src/routes/sign/**/*.ts",
       "src/routes/api/watch/*/+server.ts",
       "**/*.test.ts"
     ],

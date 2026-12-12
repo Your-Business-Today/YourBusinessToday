@@ -1,6 +1,7 @@
-import { carriedTaskPhrase, deployHistoryOf, recentDeployCount, type Deploy } from '$lib/data/deployHistory';
+import { carriedTaskPhrase, deployHistoryOf, fixesAfterwardsPhrase, recentDeployCount, type Deploy } from '$lib/data/deployHistory';
 import { filterDeploys, type DeployFilter } from '$lib/data/deployHistoryFilter';
 import { formatUkDateTime } from '$lib/data/britishDate';
+import { findFixesRaisedAt } from '$lib/server/projects/findFixesRaisedAt';
 import { findLiveTasks } from '$lib/server/projects/findLiveTasks';
 import { noSuchProject } from './describeProject';
 import { objectSchema, readOptionalText, readText, textField } from '../actionTypes';
@@ -25,7 +26,8 @@ export const deployHistoryActions: McpAction[] = [
 		guidance:
 			'Read it to answer "what went live last night", "when did the invoice export go live" or to tell a co-owner ' +
 			'what has shipped. A deploy is the promotion of staging to the default branch, by its window or by Deploy now, ' +
-			'and every task it carried went live at the same moment. What is merged into staging and not live yet is not ' +
+			'and every task it carried went live at the same moment. Each deploy says how many fixes were raised on the ' +
+			'project after it and before the next: how much putting right it needed once people used it. What is merged into staging and not live yet is not ' +
 			'here: read_project names it.',
 		inputSchema: objectSchema(
 			{
@@ -41,7 +43,8 @@ export const deployHistoryActions: McpAction[] = [
 			if (typeof filter === 'string') return filter;
 			const project = await reachableProject(caller, readText(input, 'projectId'));
 			if (project === null) return noSuchProject;
-			const deploys = deployHistoryOf(await findLiveTasks(caller.supabase, project.id));
+			const fixesRaisedAt = await findFixesRaisedAt(caller.supabase, project.id);
+			const deploys = deployHistoryOf(await findLiveTasks(caller.supabase, project.id), fixesRaisedAt);
 			if (deploys.length === 0) return nothingLiveYet;
 			const found = filter === null ? deploys.slice(0, recentDeployCount) : filterDeploys(deploys, filter);
 			if (found.length === 0) return nothingMatches;
@@ -70,6 +73,7 @@ function misshapenDateRefusal(field: string): string {
 }
 
 function describeDeploy(deploy: Deploy<ProjectTask>): string {
-	const heading = `Went live ${formatUkDateTime(deploy.liveAt)} UK time, ${carriedTaskPhrase(deploy.tasks)}:`;
+	const needed = fixesAfterwardsPhrase(deploy.fixesRaisedAfterwards);
+	const heading = `Went live ${formatUkDateTime(deploy.liveAt)} UK time, ${carriedTaskPhrase(deploy.tasks)}, ${needed}:`;
 	return [heading, ...deploy.tasks.map((task) => `- ${task.title} (id: ${task.id})`)].join('\n');
 }

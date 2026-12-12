@@ -31,6 +31,7 @@ const sectionsKeptOnTheMainSite = new Set([
 	'offer',
 	'privacy',
 	'promo',
+	'sign',
 	'sitemap.xml',
 	'tax-calculator',
 	'terms',

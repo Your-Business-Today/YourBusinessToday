@@ -1,16 +1,17 @@
 <script lang="ts">
 	import { formatUkDateTime } from '$lib/data/britishDate';
-	import { carriedTaskPhrase, type Deploy } from '$lib/data/deployHistory';
+	import { carriedTaskPhrase, fixesAfterwardsPhrase, type Deploy } from '$lib/data/deployHistory';
 	import type { ProjectTask } from '$lib/server/projects/taskRecord';
 
 	let { deploy }: { deploy: Deploy<ProjectTask> } = $props();
 
 	const wentLive = $derived(formatUkDateTime(deploy.liveAt));
 	const carried = $derived(carriedTaskPhrase(deploy.tasks));
+	const needed = $derived(fixesAfterwardsPhrase(deploy.fixesRaisedAfterwards));
 </script>
 
 <li class="flex min-w-0 flex-col gap-2 px-4 py-3">
-	<p class="text-xs text-ink-subtle">Went live {wentLive} · {carried}</p>
+	<p class="text-xs text-ink-subtle">Went live {wentLive} · {carried} · {needed}</p>
 	<ul class="flex flex-col gap-1">
 		{#each deploy.tasks as task (task.id)}
 			<li>
