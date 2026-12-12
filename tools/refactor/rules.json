@@ -380,6 +380,7 @@
       "src/lib/server/mcp/actions/staffSchemas.ts",
       "src/lib/server/mcp/actions/renewalRegisterSchemas.ts",
       "src/lib/server/mcp/actions/dataBreachSchemas.ts",
+      "src/lib/server/mcp/actions/privacyNoticeSchemas.ts",
       "src/lib/server/mcp/actions/projectVideoSchemas.ts",
       "src/lib/server/mcp/actions/legacyArchiveSchemas.ts",
       "src/lib/server/mcp/actions/projectDocumentSchemas.ts",
