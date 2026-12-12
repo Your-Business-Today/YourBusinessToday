@@ -31,7 +31,10 @@ function isPlainColumn(column: string): boolean {
 
 function inOrder(rows: MadeUpRow[], order: string | null): MadeUpRow[] {
 	if (order === null) return rows;
-	const keys = order.split(',').map((key) => key.split('.')).filter(([column]) => isPlainColumn(column));
+	const keys = order
+		.split(',')
+		.map((key) => key.split('.'))
+		.filter(([column]) => isPlainColumn(column));
 	return [...rows].sort((first, second) => firstDifference(keys, first, second));
 }
 

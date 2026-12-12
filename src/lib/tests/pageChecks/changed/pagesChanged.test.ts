@@ -9,7 +9,12 @@ function page(route: string, ...files: string[]): SitePage {
 	return { route, files: new Set([`src/routes${route}/+page.svelte`, widget, ...files]) };
 }
 
-const pages = [page('/leads', registerPage, 'src/lib/components/clients/AddLeadForm.svelte'), page('/clients', registerPage), page('/about'), page('/contact')];
+const pages = [
+	page('/leads', registerPage, 'src/lib/components/clients/AddLeadForm.svelte'),
+	page('/clients', registerPage),
+	page('/about'),
+	page('/contact')
+];
 
 describe('the pages a piece of work changes', () => {
 	it('are the pages that draw a changed file, when few enough draw it for it to be theirs', () => {

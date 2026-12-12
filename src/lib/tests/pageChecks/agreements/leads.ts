@@ -18,7 +18,14 @@ export const leadsAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => salesRegisterHolding(madeUpLeads, [followUpRow(firstLead, 'Send the proposal', daysOverdue)]),
-			mustShow: ['Leads', 'Everyone we hope to work for, until they sign.', 'Alder & Finch Joinery', 'Morgan Alder', 'Brought in by Priya Nair', 'Send the proposal'],
+			mustShow: [
+				'Leads',
+				'Everyone we hope to work for, until they sign.',
+				'Alder & Finch Joinery',
+				'Morgan Alder',
+				'Brought in by Priya Nair',
+				'Send the proposal'
+			],
 			mustOffer: ['Add as a lead', 'Alder & Finch Joinery', 'Research with your Claude']
 		},
 		{

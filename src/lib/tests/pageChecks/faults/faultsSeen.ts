@@ -41,7 +41,9 @@ function rowsWithNothingToDo(seen: PageAsSeen, visit: AgreedVisit): string[] {
 }
 
 function controlsWithNoName(seen: PageAsSeen): string[] {
-	return seen.controls.filter(({ name }) => name === '').map(({ kind, markup }) => `${unnamedKinds[kind]} has no name to say what it does: ${markup}`);
+	return seen.controls
+		.filter(({ name }) => name === '')
+		.map(({ kind, markup }) => `${unnamedKinds[kind]} has no name to say what it does: ${markup}`);
 }
 
 function agreedAndNotShown(seen: PageAsSeen, visit: AgreedVisit): string[] {
@@ -51,5 +53,7 @@ function agreedAndNotShown(seen: PageAsSeen, visit: AgreedVisit): string[] {
 
 function agreedAndNotOffered(seen: PageAsSeen, visit: AgreedVisit): string[] {
 	const offered = new Set(seen.controls.map(({ name }) => name));
-	return visit.mustOffer.filter((agreed) => !offered.has(agreed)).map((agreed) => `It was agreed the page offers "${agreed}", and nothing a person can press goes by that name.`);
+	return visit.mustOffer
+		.filter((agreed) => !offered.has(agreed))
+		.map((agreed) => `It was agreed the page offers "${agreed}", and nothing a person can press goes by that name.`);
 }

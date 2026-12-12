@@ -26,9 +26,18 @@ describe('the faults a person would see at a glance', () => {
 
 	it('names a number with no label, a row with nothing to do and a control with no name', () => {
 		const seen = pageSeen({
-			figures: [{ figure: '12', label: 'Leads' }, { figure: '£400', label: '' }],
-			rows: [{ words: 'Alder & Finch', actions: ['Open'] }, { words: 'Castle Street', actions: [] }],
-			controls: [{ kind: 'button', name: '', markup: '<button>' }, { kind: 'link', name: 'Leads', markup: '<a>' }]
+			figures: [
+				{ figure: '12', label: 'Leads' },
+				{ figure: '£400', label: '' }
+			],
+			rows: [
+				{ words: 'Alder & Finch', actions: ['Open'] },
+				{ words: 'Castle Street', actions: [] }
+			],
+			controls: [
+				{ kind: 'button', name: '', markup: '<button>' },
+				{ kind: 'link', name: 'Leads', markup: '<a>' }
+			]
 		});
 		expect(faultsSeen(seen, nothingAgreed)).toEqual([
 			'The number £400 has no label to say what it counts.',

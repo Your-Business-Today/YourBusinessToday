@@ -6,7 +6,12 @@ const shareOfALineThatMustBeCovered = 0.35;
 /** Words drawn on top of other words. Words that stay put while the page scrolls are left out: the page passes beneath them. */
 export function overlappingTexts(seen: PageAsSeen): string[] {
 	const texts = seen.texts.filter(({ isPinned }) => !isPinned);
-	return texts.flatMap((text, index) => texts.slice(index + 1).filter((later) => overlap(text, later)).map((later) => sentenceFor(text, later)));
+	return texts.flatMap((text, index) =>
+		texts
+			.slice(index + 1)
+			.filter((later) => overlap(text, later))
+			.map((later) => sentenceFor(text, later))
+	);
 }
 
 function sentenceFor(first: SeenText, second: SeenText): string {
