@@ -1,7 +1,7 @@
 import { matchesProjectListFilters, type FilterableProject, type ProjectListFilters } from './projectListFilter';
 import { projectStatusFilterOrder, type ProjectStatusFilter } from './projectStatusFilter';
 
-/** How many projects each status tab would show, with the search and the finished choice as they stand. */
+/** How many projects each status tab would show, with the search as it stands. */
 export function countByStatusFilter(
 	projects: FilterableProject[],
 	filters: ProjectListFilters

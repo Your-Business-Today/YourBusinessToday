@@ -35,8 +35,6 @@
 {:else}
 	<ProjectFilterBar
 		bind:searchText={listView.searchText}
-		bind:isShowingFinished={listView.isShowingFinished}
-		finishedCount={listView.finishedCount}
 		countLabel={listView.countLabel}
 	/>
 	{#if listView.matchCount === 0}
