@@ -2,6 +2,7 @@ const keptDay = /^(\d{4})-(\d{2})-(\d{2})/;
 const dayInMilliseconds = 86_400_000;
 const daysInWeek = 7;
 const sundayIndex = 0;
+const workingDays = 5;
 
 /** The Monday of the week a kept day falls in, as "2026-11-16"; none when the text holds no day. */
 export function mondayOf(kept: string): string | null {
@@ -37,6 +38,12 @@ export function weekToOpen(asked: string | null, keptDays: string[]): string | n
 	const newest = [...keptDays].sort().at(-1);
 	if (newest === undefined) return null;
 	return mondayOf(newest);
+}
+
+/** The week's working days, Monday to Friday. */
+export function weekdaysOf(monday: string): string[] {
+	const start = Date.parse(`${monday}T00:00:00Z`);
+	return Array.from({ length: workingDays }, (_, index) => isoDayOf(start + index * dayInMilliseconds));
 }
 
 function isoDayOf(milliseconds: number): string {

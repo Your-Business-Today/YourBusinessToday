@@ -4,5 +4,9 @@ export const LabourTables = {
 	timesheets: 'Timesheets',
 	attendances: 'SiteAttendances',
 	exclusions: 'SiteWorkerExclusions',
-	subcontractors: 'Subcontractors'
+	subcontractors: 'Subcontractors',
+	absences: 'WorkerAbsences',
+	contracts: 'WorkerContracts',
+	signOffs: 'LabourWeekSignOffs',
+	costCentres: 'CostCenters'
 } as const;
