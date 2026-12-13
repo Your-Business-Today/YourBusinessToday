@@ -15,11 +15,15 @@ const board = vi.hoisted(() => ({
 	live: [] as { taskId: string; liveAt: string; sentence: string }[],
 	done: [] as string[],
 	workLeft: new Map<string, { note: string }>(),
-	keptOpen: [] as { taskId: string; sentence: string }[]
+	keptOpen: [] as { taskId: string; sentence: string }[],
+	recordedLive: [] as string[]
 }));
 
 vi.mock('./readMergeDeploys', () => ({ readRecentMerges: async () => ({ merges: board.merges, checks: board.checks }) }));
 vi.mock('./findPromotedTaskIds', () => ({ findPromotedTaskIds: async () => board.promotedTaskIds }));
+vi.mock('./recordTaskLive', () => ({
+	recordTaskLive: async (_supabase: unknown, taskId: string) => void board.recordedLive.push(taskId)
+}));
 vi.mock('./markTaskLive', () => ({
 	markTaskLive: async (_supabase: unknown, taskId: string, _project: unknown, liveAt: string, sentence: string) =>
 		void board.live.push({ taskId, liveAt, sentence })
@@ -45,19 +49,15 @@ function check(commitSha: string, checkName: string, state: CommitCheck['state']
 	return { commitSha, checkName, state, runUrl: '' };
 }
 
-describe('bringing a promotion live once its deploy has finished', () => {
-	beforeEach(() =>
-		Object.assign(board, {
-			merges: [merge('first', promotionCommit), merge('second', promotionCommit)],
-			checks: [],
-			promotedTaskIds: new Set(['first', 'second']),
-			live: [],
-			done: [],
-			workLeft: new Map(),
-			keptOpen: []
-		})
-	);
+beforeEach(() =>
+	Object.assign(board, {
+		merges: [merge('first', promotionCommit), merge('second', promotionCommit)],
+		promotedTaskIds: new Set(['first', 'second']),
+		...{ checks: [], live: [], done: [], workLeft: new Map(), keptOpen: [], recordedLive: [] }
+	})
+);
 
+describe('bringing a promotion live once its deploy has finished', () => {
 	it('keeps the promoted tasks off live while the site deploy still runs', async () => {
 		board.checks = [check(promotionCommit, 'Run test suite', 'passed'), check(promotionCommit, 'Deploy static site', 'running')];
 		expect(await bringMergesLive(supabase, portal)).toEqual([]);
@@ -72,13 +72,16 @@ describe('bringing a promotion live once its deploy has finished', () => {
 		expect(board.live[0].sentence).toContain('has finished and its checks passed');
 		expect(board.done).toEqual([]);
 	});
+});
 
-	it('still marks a task merged straight into the default branch done', async () => {
+describe('bringing a merge straight into the default branch live', () => {
+	it('marks a task merged straight into the default branch done, and records it live for the deploy history', async () => {
 		board.merges = [merge('urgent', fixCommit)];
 		board.promotedTaskIds = new Set();
 		board.checks = [check(fixCommit, 'Deploy static site', 'passed')];
 		await bringMergesLive(supabase, portal);
 		expect(board.done).toEqual(['urgent']);
+		expect(board.recordedLive).toEqual(['urgent']);
 		expect(board.live).toEqual([]);
 	});
 
@@ -89,6 +92,7 @@ describe('bringing a promotion live once its deploy has finished', () => {
 		board.workLeft.set('partial', { note: 'points 4 and 5' });
 		await bringMergesLive(supabase, portal);
 		expect(board.done).toEqual([]);
+		expect(board.recordedLive).toEqual([]);
 		expect(board.keptOpen.map((entry) => entry.taskId)).toEqual(['partial']);
 		expect(board.keptOpen[0].sentence).toContain('that part is live');
 		expect(board.keptOpen[0].sentence).toContain('Still left: points 4 and 5');
