@@ -49,20 +49,15 @@ function check(commitSha: string, checkName: string, state: CommitCheck['state']
 	return { commitSha, checkName, state, runUrl: '' };
 }
 
-describe('bringing a promotion live once its deploy has finished', () => {
-	beforeEach(() =>
-		Object.assign(board, {
-			merges: [merge('first', promotionCommit), merge('second', promotionCommit)],
-			checks: [],
-			promotedTaskIds: new Set(['first', 'second']),
-			live: [],
-			done: [],
-			workLeft: new Map(),
-			keptOpen: [],
-			recordedLive: []
-		})
-	);
+beforeEach(() =>
+	Object.assign(board, {
+		merges: [merge('first', promotionCommit), merge('second', promotionCommit)],
+		promotedTaskIds: new Set(['first', 'second']),
+		...{ checks: [], live: [], done: [], workLeft: new Map(), keptOpen: [], recordedLive: [] }
+	})
+);
 
+describe('bringing a promotion live once its deploy has finished', () => {
 	it('keeps the promoted tasks off live while the site deploy still runs', async () => {
 		board.checks = [check(promotionCommit, 'Run test suite', 'passed'), check(promotionCommit, 'Deploy static site', 'running')];
 		expect(await bringMergesLive(supabase, portal)).toEqual([]);
@@ -77,7 +72,9 @@ describe('bringing a promotion live once its deploy has finished', () => {
 		expect(board.live[0].sentence).toContain('has finished and its checks passed');
 		expect(board.done).toEqual([]);
 	});
+});
 
+describe('bringing a merge straight into the default branch live', () => {
 	it('marks a task merged straight into the default branch done, and records it live for the deploy history', async () => {
 		board.merges = [merge('urgent', fixCommit)];
 		board.promotedTaskIds = new Set();

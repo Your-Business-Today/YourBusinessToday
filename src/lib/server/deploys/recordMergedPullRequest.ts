@@ -50,6 +50,10 @@ export async function recordMergedPullRequest(
 		await bringMergesLive(supabase, project);
 		return;
 	}
+	await finishUnwatchedMerge(supabase, task, project, merged);
+}
+
+async function finishUnwatchedMerge(supabase: SupabaseClient, task: ProjectTask, project: Project, merged: string) {
 	const sentences = { finished: `${merged}, so this task is done.`, shipped: mergedPartMessage(merged) };
 	const isDone = await finishOnTask(supabase, task, project, sentences);
 	if (!isDone) return;
