@@ -11,6 +11,9 @@ const stagedTask = { ...taskRow({ title: 'A surveyor sees the weekly cashflow gr
 const onTheMidnightWindow = { repository_url: repositoryUrl, deploy_staging_at: '00:00:00', deploys_on_merge: false };
 const deployingOnMerge = { ...onTheMidnightWindow, deploys_on_merge: true };
 
+const factsAreOnlyRead =
+	'The delivery facts say how and when the project deploys; what a person does about them is Deploy now, beside them, or Edit for the deploy settings.';
+
 export const projectStagedAgreement: PageAgreement = {
 	route: '/projects/[projectId]/staged',
 	agreed:
@@ -23,7 +26,8 @@ export const projectStagedAgreement: PageAgreement = {
 			isEmpty: false,
 			madeUp: () => projectHoldingWith(deployingOnMerge, [stagedTask]),
 			mustShow: ['Staged, not live', 'staging deploys after each merge', 'A surveyor sees the weekly cashflow grid'],
-			mustOffer: ['Deploy now', 'A surveyor sees the weekly cashflow grid']
+			mustOffer: ['Deploy now', 'A surveyor sees the weekly cashflow grid'],
+			rowsAreOnlyRead: factsAreOnlyRead
 		},
 		{
 			name: 'a project on its midnight window, with nothing staged',
@@ -32,7 +36,8 @@ export const projectStagedAgreement: PageAgreement = {
 			isEmpty: true,
 			madeUp: () => projectHoldingWith(onTheMidnightWindow, []),
 			mustShow: ['Staged, not live', 'Nothing is waiting for a deploy', 'at 00:00'],
-			mustOffer: ['Deploy now']
+			mustOffer: ['Deploy now'],
+			rowsAreOnlyRead: factsAreOnlyRead
 		}
 	]
 };
