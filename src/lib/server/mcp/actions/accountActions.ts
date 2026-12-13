@@ -3,6 +3,7 @@ import { getDisplayNameOf } from '$lib/server/auth/getDisplayNameOf';
 import { displayNameMaxLength, validateDisplayName } from '$lib/data/displayNameRules';
 import { notificationActions } from './notificationActions';
 import { trustFactActions } from './trustFactActions';
+import { tradeReadyActions } from './tradeReadyActions';
 import { secondStepRecoveryActions } from './secondStepRecoveryActions';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { saveDisplayNameFor } from '$lib/server/auth/saveDisplayNameFor';
@@ -38,7 +39,8 @@ export const accountActions: McpAction[] = [
 	...notificationActions,
 	...accountAdminActions,
 	...secondStepRecoveryActions,
-	...trustFactActions
+	...trustFactActions,
+	...tradeReadyActions
 ];
 
 async function describeAccount(caller: McpCaller): Promise<string> {

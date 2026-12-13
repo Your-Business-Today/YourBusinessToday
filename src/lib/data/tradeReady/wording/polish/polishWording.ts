@@ -15,6 +15,7 @@ import { polishSetUpWording } from './polishSetUpWording';
 import { polishShellWording } from './polishShellWording';
 import { polishStatementsWording } from './polishStatementsWording';
 import { polishWhoToCallWording } from './polishWhoToCallWording';
+import { polishAccountWording } from './polishAccountWording';
 
 export const polishWording: TradeReadyWording = {
 	shell: polishShellWording,
@@ -29,5 +30,6 @@ export const polishWording: TradeReadyWording = {
 	statements: polishStatementsWording,
 	setUp: polishSetUpWording,
 	keyDates: polishKeyDatesWording,
-	whoToCall: polishWhoToCallWording
+	whoToCall: polishWhoToCallWording,
+	account: polishAccountWording
 };

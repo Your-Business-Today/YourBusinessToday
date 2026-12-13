@@ -10,6 +10,7 @@ import type { SetUpWording } from './setUpWordingType';
 import type { ShellWording } from './shellWordingType';
 import type { StatementsWording } from './statementsWordingType';
 import type { WhoToCallWording } from './whoToCallWordingType';
+import type { AccountWording } from './accountWordingType';
 
 export type TradeReadyWording = {
 	shell: ShellWording;
@@ -25,4 +26,5 @@ export type TradeReadyWording = {
 	setUp: SetUpWording;
 	keyDates: KeyDatesWording;
 	whoToCall: WhoToCallWording;
+	account: AccountWording;
 };

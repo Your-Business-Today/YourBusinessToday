@@ -24,6 +24,10 @@
 			"schedule": "25 6 * * *"
 		},
 		{
+			"path": "/api/watch/trade_ready_reminders",
+			"schedule": "30 8 * * *"
+		},
+		{
 			"path": "/api/watch/fill_territories",
 			"schedule": "20 2 * * *"
 		},

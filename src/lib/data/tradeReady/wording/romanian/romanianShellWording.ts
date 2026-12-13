@@ -12,7 +12,8 @@ export const romanianShellWording: ShellWording = {
 		statements: 'Extrase CIS',
 		setUp: 'Primii pași',
 		keyDates: 'Termene',
-		whoToCall: 'Pe cine suni'
+		whoToCall: 'Pe cine suni',
+		account: 'Contul meu'
 	},
 	pageTitle: 'Trade Ready: listă CIS și instrumente gratuite pentru subcontractori | Your Business Today',
 	pageDescription:
