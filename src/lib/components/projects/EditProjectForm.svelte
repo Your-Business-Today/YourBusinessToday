@@ -6,13 +6,12 @@
 	import SubmitButton from '$lib/components/site/SubmitButton.svelte';
 	import ProjectPositionField from './ProjectPositionField.svelte';
 	import ProjectDatabaseFields from './ProjectDatabaseFields.svelte';
+	import ProjectTypeField from './ProjectTypeField.svelte';
+	import ProjectDeployFields from './ProjectDeployFields.svelte';
+	import type { ProjectType } from '$lib/data/projectTypes/projectType';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import type { ShownPosition } from '$lib/data/shownIds';
 	import { projectStatusLabels, projectStatusOrder } from '$lib/data/projectStatus';
-	import {
-		fewestDeploysBetweenRefactors,
-		mostDeploysBetweenRefactors
-	} from '$lib/data/projectDetailsRules';
 	import type { Organisation } from '$lib/server/organisations/organisationRecord';
 	import type { Project } from '$lib/server/projects/projectRecord';
 	import SmallCapsField from '$lib/components/site/SmallCapsField.svelte';
@@ -21,11 +20,17 @@
 		project,
 		organisations,
 		boardPlace = { position: project.priority, shownIds: '' },
+		projectTypes = [],
 		onSaved
-	}: { project: Project; organisations: Organisation[]; boardPlace?: ShownPosition; onSaved: () => void } = $props();
+	}: {
+		project: Project;
+		organisations: Organisation[];
+		boardPlace?: ShownPosition;
+		projectTypes?: ProjectType[];
+		onSaved: () => void;
+	} = $props();
 
 	const tracker = new FormTracker({ doneNotice: 'Project saved' });
-	const minuteStep = 60;
 </script>
 
 <form
@@ -50,6 +55,9 @@
 			</select>
 		</SmallCapsField>
 		<ProjectPositionField {...boardPlace} />
+		{#if projectTypes.length > 0}
+			<ProjectTypeField {projectTypes} selectedKey={project.projectType} />
+		{/if}
 	</div>
 	<OrganisationSelect
 		{organisations}
@@ -61,29 +69,7 @@
 	<SmallCapsField label="Live site">
 		<input name="environmentUrl" value={project.environmentUrl} placeholder="https://..." class={fieldClasses} />
 	</SmallCapsField>
-	<div class="flex flex-wrap gap-4">
-		<SmallCapsField label="Default branch" class="max-w-48">
-			<input name="defaultBranch" value={project.defaultBranch} class={fieldClasses} />
-		</SmallCapsField>
-		<SmallCapsField label="Refactor every … deploys" class="max-w-48">
-			<input
-				name="refactorEveryDeploys"
-				type="number"
-				min={fewestDeploysBetweenRefactors}
-				max={mostDeploysBetweenRefactors}
-				step="1"
-				value={project.refactorEveryDeploys}
-				class={fieldClasses}
-			/>
-		</SmallCapsField>
-		<SmallCapsField label="Deploy staging to main at" class="max-w-48">
-			<input name="deployStagingAt" type="time" step={minuteStep} value={project.deployStagingAt ?? ''} class={fieldClasses} />
-		</SmallCapsField>
-	</div>
-	<p class="text-sm text-ink-subtle">
-		Every push to the default branch counts as a deploy. At the number above a refactor round is raised on this project as the reminder to run it; 0 turns that off.
-		Where the repository has a staging branch, work merges there and deploys nothing; at the time above, UK time, staging is promoted to the default branch as one pull request that merges itself at green. Blank means no window.
-	</p>
+	<ProjectDeployFields {project} />
 	<ProjectDatabaseFields database={project.database} />
 	<FormErrorNote message={tracker.errorMessage} />
 	<SubmitButton

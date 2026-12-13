@@ -5,7 +5,10 @@ import { reachableProject } from '../projectAccess';
 import { parseProjectDetailsEdit } from './projectDetailsEdit';
 import { databaseKindOrder } from '$lib/data/databaseKind';
 import { updateProjectDetails } from '$lib/server/projects/updateProjectDetails';
+import { setProjectType } from '$lib/server/projectTypes/projectTypeCommands';
 import type { McpAction } from '../actionTypes';
+import type { Project } from '$lib/server/projects/projectRecord';
+import type { SupabaseClient } from '@supabase/supabase-js';
 
 const statusField = textField(`One of ${projectStatusOrder.join(', ')}`);
 const databaseKindField = textField(`The database behind the site: one of ${databaseKindOrder.join(', ')} — leave out to keep what is there`);
@@ -52,7 +55,8 @@ export const projectWriteActions: McpAction[] = [
 				databaseUser: textField(
 					`The Azure SQL login sqlcmd signs in as; an empty string clears it for an Entra-only server, signed in as the az login user${keepText}`
 				),
-				migrationsPath: textField(`The folder the migration files live in, such as api/Data/Migrations${keepText}`)
+				migrationsPath: textField(`The folder the migration files live in, such as api/Data/Migrations${keepText}`),
+				projectType: textField(`The project's type, by its key from list_project_types; an empty string clears it${keepText}`)
 			},
 			['projectId']
 		),
@@ -62,8 +66,16 @@ export const projectWriteActions: McpAction[] = [
 			const edit = parseProjectDetailsEdit(input, project);
 			if ('refusal' in edit) return edit.refusal;
 			const { update } = edit;
+			const typeRefusal = await setTypeWhenGiven(caller.supabase, project, input);
+			if (typeRefusal !== null) return typeRefusal;
 			await updateProjectDetails(caller.supabase, project.id, update);
 			return `${update.name} saved — ${projectStatusLabels[update.status]}.`;
 		}
 	}
 ];
+
+async function setTypeWhenGiven(supabase: SupabaseClient, project: Project, input: Record<string, unknown>): Promise<string | null> {
+	const isTypeLeftOut = input.projectType === undefined || input.projectType === null;
+	if (isTypeLeftOut) return null;
+	return setProjectType(supabase, project, readText(input, 'projectType'));
+}
