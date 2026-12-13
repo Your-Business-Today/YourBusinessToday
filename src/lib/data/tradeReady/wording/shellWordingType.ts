@@ -10,4 +10,6 @@ export type ShellWording = {
 	stillToVerify: string;
 	guidanceOnly: (region: string, checkedOn: string) => string;
 	region: string;
+	languageLabel: string;
+	translationNote: string | null;
 };

@@ -13,10 +13,11 @@
 
 	const context = tradeReady();
 	const { invoice: wording } = $derived(context.wording);
-	const { paper, kinds } = $derived(wording);
+	const { paper } = $derived(wording);
+	const { kinds } = $derived(paper);
 </script>
 
-<article class="flex flex-col gap-5 rounded-md border border-line bg-surface p-5 print:border-0 print:p-0" aria-label={paper.invoice} id="invoice-paper">
+<article lang="en" class="flex flex-col gap-5 rounded-md border border-line bg-surface p-5 print:border-0 print:p-0" aria-label={paper.invoice} id="invoice-paper">
 	<InvoicePaperHeader {draft} />
 	<BreakdownTable rows={chargedRows(draft.lines, kinds)} label={paper.linesLabel} />
 	<BreakdownTable rows={totalRows(totals, paper)} label={paper.totalsLabel} />

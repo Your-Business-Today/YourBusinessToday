@@ -16,7 +16,7 @@ export const englishStatementsWording: StatementsWording = {
 	save: 'Save statement',
 	needed: 'Put in the contractor, gross amount and CIS taken off.',
 	monthTo: (endsOn) => `Month to 5 ${englishMonthAndYear(endsOn)}`,
-	dueBy: (dueOn) => `due by ${dueOn}`,
+	dueBy: (dueOn) => `It was due by ${dueOn}`,
 	checksOut: (rate) => `Deduction checks out at ${rate}`,
 	unregisteredRate: (rate) => `Taken at ${rate}: you may not be verified as registered. Ask the contractor to verify you again.`,
 	offTheRate: (expected, rate) => `Expected about ${expected} at ${rate}. Ask the contractor to check.`,

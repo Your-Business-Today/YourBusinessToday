@@ -32,6 +32,10 @@ export function isVatRegistered(answers: ChecklistAnswers): boolean {
 	return answers.vat === vatAnswers.yes;
 }
 
+export function isInMakingTaxDigital(answers: ChecklistAnswers): boolean {
+	return isSelfEmployed(answers) && !isPaidUnder20Thousand(answers);
+}
+
 export function owesTaxBeyondDeductions(answers: ChecklistAnswers): boolean {
 	return isSelfEmployed(answers) && (isPaidGross(answers) || isPaidOver30Thousand(answers));
 }
