@@ -1,4 +1,4 @@
-import { finishArchive, grantUploads, recordArrivals, startArchive } from './legacyArchiveRuns';
+import { finishArchive, grantUploads, loadRows, recordArrivals, startArchive } from './legacyArchiveRuns';
 import { legacyArchiveActionNames, scriptPlace } from './describeLegacyArchive';
 import { oneLegacyArchiveSchema, startLegacyArchiveSchema } from './legacyArchiveSchemas';
 import type { McpAction } from '../actionTypes';
@@ -52,5 +52,17 @@ export const legacyArchiveActions: McpAction[] = [
 		guidance: 'Refused while any table, file or SQL file has not arrived, naming them; once finished the archive reads complete.',
 		inputSchema: oneLegacyArchiveSchema,
 		run: finishArchive
+	},
+	{
+		name: legacyArchiveActionNames.load,
+		area: projectsArea,
+		audience: everyone,
+		isWrite: true,
+		summary: 'load the rows of a finished archive’s tables from their CSVs, so the project’s Legacy data tab can page, sort and search them',
+		guidance:
+			'Each call loads for about a minute, a table at a time, and carries on where the last stopped without loading a row twice: ' +
+			'call it again while it names tables still waiting. The rows are kept as the CSVs give them; nothing in them is converted.',
+		inputSchema: oneLegacyArchiveSchema,
+		run: loadRows
 	}
 ];
