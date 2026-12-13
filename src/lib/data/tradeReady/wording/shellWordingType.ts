@@ -1,4 +1,4 @@
-export type ToolKey = 'refundCheck' | 'checklist' | 'expenses' | 'grossStatus' | 'makingTaxDigital' | 'invoice' | 'statements';
+export type ToolKey = 'refundCheck' | 'checklist' | 'expenses' | 'grossStatus' | 'makingTaxDigital' | 'invoice' | 'statements' | 'setUp' | 'keyDates' | 'whoToCall';
 
 export type ShellWording = {
 	sectionsLabel: string;

@@ -3,6 +3,7 @@ import { englishChecklistWording } from './englishChecklistWording';
 import { englishDeadlineItems } from './englishDeadlineItems';
 import { englishExpensesWording } from './englishExpensesWording';
 import { englishGrossStatusWording } from './englishGrossStatusWording';
+import { englishKeyDatesWording } from './englishKeyDatesWording';
 import { englishInvoiceWording } from './englishInvoiceWording';
 import { englishMakingTaxDigitalWording } from './englishMakingTaxDigitalWording';
 import { englishOnSiteItems } from './englishOnSiteItems';
@@ -10,8 +11,10 @@ import { englishPaidRightItems } from './englishPaidRightItems';
 import { englishQuestionsWording } from './englishQuestionsWording';
 import { englishRefundWording } from './englishRefundWording';
 import { englishSavingItems } from './englishSavingItems';
+import { englishSetUpWording } from './englishSetUpWording';
 import { englishShellWording } from './englishShellWording';
 import { englishStatementsWording } from './englishStatementsWording';
+import { englishWhoToCallWording } from './englishWhoToCallWording';
 
 export const englishWording: TradeReadyWording = {
 	shell: englishShellWording,
@@ -23,5 +26,8 @@ export const englishWording: TradeReadyWording = {
 	grossStatus: englishGrossStatusWording,
 	makingTaxDigital: englishMakingTaxDigitalWording,
 	invoice: englishInvoiceWording,
-	statements: englishStatementsWording
+	statements: englishStatementsWording,
+	setUp: englishSetUpWording,
+	keyDates: englishKeyDatesWording,
+	whoToCall: englishWhoToCallWording
 };

@@ -4,10 +4,11 @@ export const selfAssessmentHelpline = { number: '0300 200 3310', sourceUrl: rule
 
 export const cisHelpline = { number: '0300 200 3210', sourceUrl: ruleSources.cisHelpline };
 
-export const helplineOpeningHours = 'Monday to Friday, 8am to 6pm';
+/** Both helplines open on weekdays only, between these hours of the 24-hour clock. */
+export const helplineOpeningHours = { opensAtHour: 8, closesAtHour: 18, sourceUrl: ruleSources.selfAssessmentHelpline };
 
 export const taxReferenceWait = {
-	description: 'usually within 15 working days, longer if you are abroad',
+	usualWorkingDays: 15,
 	isStillToVerify: true,
 	sourceUrl: ruleSources.hmrcReplyTimes
 };

@@ -6,7 +6,7 @@ export const englishPaidRightItems: Record<'taxReference' | 'cisRegistration' | 
 		title: () => 'You have a UTR from HMRC',
 		why: () => 'Your Unique Taxpayer Reference is a 10-digit number. You need it to register for CIS, send your tax return and claim refunds.',
 		how: ({ figures }) =>
-			`Register for Self Assessment as self-employed on GOV.UK. It takes about 15 minutes. The UTR arrives by post, ${figures.taxReferenceWait}. Stuck? Call the Self Assessment helpline on ${figures.selfAssessmentHelpline}.`
+			`Register for Self Assessment as self-employed on GOV.UK. It takes about 15 minutes. The UTR arrives by post, usually within ${figures.taxReferenceWaitDays} working days, longer if you are abroad. Stuck? Call the Self Assessment helpline on ${figures.selfAssessmentHelpline}.`
 	},
 	cisRegistration: {
 		title: () => 'You are registered for CIS as a subcontractor',
