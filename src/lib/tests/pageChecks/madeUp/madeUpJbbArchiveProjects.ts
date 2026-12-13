@@ -1,6 +1,5 @@
-import { jbbArchiveProject, madeUpJbbArchive, madeUpJbbArchiveId } from './madeUpJbbArchive';
-import { madeUpStaffMember } from './madeUpStaffMember';
-import { madeUpTogether, type MadeUpData } from '../standIn/madeUpData';
+import { jbbArchiveHoldingOf, type MadeUpExport } from './madeUpJbbArchiveExport';
+import type { MadeUpData } from '../standIn/madeUpData';
 
 export const alderRowId = 'mu-project-alder';
 
@@ -33,7 +32,8 @@ const projects = [
 	madeUpProject('mu-project-cedar', 'MUB-2025-009', 'Cedar Court', '7', {})
 ];
 
-const exportedTables: Record<string, Record<string, string>[]> = {
+/** The made-up export's project tables, for other made-up exports to build on. */
+export const projectTables: MadeUpExport = {
 	Projects: projects,
 	ValuationClaims: [{ ValuationClaimId: 'mu-claim-1', ProjectId: alderRowId, LockedAt: '2026-11-05T10:00:00.0000000+00:00' }],
 	ProjectRetentions: [{ ProjectRetentionId: 'mu-ret-1', ProjectId: alderRowId, RetentionPercent: '5', DefectsPeriodMonths: '12' }],
@@ -53,35 +53,7 @@ const exportedTables: Record<string, Record<string, string>[]> = {
 	]
 };
 
-const tableIdOf = (place: number) => `99999999-9999-4999-8999-0000000005${String(place).padStart(2, '0')}`;
-
-const tableRows = Object.entries(exportedTables).map(([tableName, rows], place) => ({
-	id: tableIdOf(place),
-	archive_id: madeUpJbbArchiveId,
-	table_name: tableName,
-	columns: Object.keys(rows[0]).map((name) => ({ name, type: 'nvarchar(400)' })),
-	declared_row_count: rows.length,
-	loaded_row_count: rows.length,
-	arrived_at: '2026-12-10T09:40:00Z',
-	rows_loaded_at: '2026-12-10T09:50:00Z'
-}));
-
-const rowRows = Object.values(exportedTables).flatMap((rows, place) =>
-	rows.map((fields, rowPlace) => ({
-		archive_table_id: tableIdOf(place),
-		row_number: rowPlace + 1,
-		fields,
-		row_words: Object.values(fields).join(' ').toLowerCase()
-	}))
-);
-
 /** The archive's project keeping a made-up export of three projects, the first with its settings kept in full. */
 export function jbbArchiveProjectsHolding(): MadeUpData {
-	const tables = {
-		projects: [jbbArchiveProject],
-		legacy_archives: [madeUpJbbArchive],
-		legacy_archive_tables: tableRows,
-		legacy_archive_rows: rowRows
-	};
-	return madeUpTogether(madeUpStaffMember, { tables });
+	return jbbArchiveHoldingOf(projectTables);
 }
