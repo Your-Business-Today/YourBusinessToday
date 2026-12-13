@@ -1,4 +1,5 @@
 import { designReviewStageName } from '$lib/data/designReview';
+import { sharedFaultDoctrine } from './sharedFaultDoctrine';
 
 export const raisingDoctrine = [
 	'Raising something — a goal, a piece of work or a question — read this before creating any of them:',
@@ -18,8 +19,8 @@ export const raisingDoctrine = [
 	'   - A bug: something already built that is not working. Ask what they expected and what',
 	'     happened instead, and raise one task titled "FIX: <what is wrong>": bugs are usually',
 	'     small, so one task is all a bug needs, and it comes before any feature. When fixing it',
-	'     turns up more pieces, each is fixed on that same FIX while it is being done,',
-	'     never raised as a subtask or a new task.',
+	'     turns up more pieces, each is fixed on that same FIX while it is being done, never raised as a subtask or a new task.',
+	...sharedFaultDoctrine,
 	'   - A feature: anything new. It is not raised until its user story is known — as a…, I',
 	'     want…, so that… — so ask until you can say who it is for, what they want and why. Raise',
 	'     it as one parent task carrying the story (create_task, saying which with developmentKind),',

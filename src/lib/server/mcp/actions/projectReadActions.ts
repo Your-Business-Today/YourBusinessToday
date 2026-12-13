@@ -9,7 +9,10 @@ import { projectStatusLabels } from '$lib/data/projectStatus';
 import { reachableProject } from '../projectAccess';
 import { topRank } from '$lib/data/topRank';
 import { whatReadProjectSays } from './whatReadProjectSays';
+import { projectTypesOrNoneYet } from '$lib/server/projectTypes/projectTypesOrNoneYet';
+import { projectTypePhrase } from '$lib/data/projectTypes/projectTypeWords';
 import type { McpAction } from '../actionTypes';
+import type { ProjectType } from '$lib/data/projectTypes/projectType';
 
 /** A project with its number in the caller's whole projects list, which is the number set_project_priority takes. */
 type PlacedProject = { project: ProjectSummary | TeamProject; place: number };
@@ -25,7 +28,8 @@ export const projectReadActions: McpAction[] = [
 		inputSchema: objectSchema({
 			organisationId: textField(
 				'Narrow to the projects under one organisation, as list_organisations gives it'
-			)
+			),
+			projectType: textField('Narrow to the projects of one type, by its key from list_project_types')
 		}),
 		run: async (caller, input) => {
 			const assignedTaskCounts = await getAssignedTaskCounts(caller.supabase, caller.accountId);
@@ -33,9 +37,13 @@ export const projectReadActions: McpAction[] = [
 			const ownProjects = await getProjectsForOwner(caller.supabase, caller.accountId, assignedTaskCounts);
 			const teamProjects = await getTeamProjects(caller.supabase, caller.accountId, assignedTaskCounts);
 			const placedProjects = asOneList(ownProjects, teamProjects).map((project, index) => ({ project, place: index + topRank }));
-			const shown = placedProjects.filter(({ project }) => matchesOrganisationFilter(project.organisationId, filter));
-			if (shown.length === 0) return 'You have no projects yet. Call create_project to start one.';
-			return ['Your projects, in your own priority order:', ...shown.map(placedProjectLine)].join('\n');
+			const typeKey = readOptionalText(input, 'projectType');
+			const shown = placedProjects
+				.filter(({ project }) => matchesOrganisationFilter(project.organisationId, filter))
+				.filter(({ project }) => typeKey === null || project.projectType === typeKey);
+			if (shown.length === 0) return noProjectsShown(typeKey);
+			const types = await projectTypesOrNoneYet(caller.supabase);
+			return ['Your projects, in your own priority order:', ...shown.map((placed) => placedProjectLine(placed, types))].join('\n');
 		}
 	},
 	{
@@ -54,9 +62,15 @@ export const projectReadActions: McpAction[] = [
 	}
 ];
 
-function placedProjectLine({ project, place }: PlacedProject): string {
+function noProjectsShown(typeKey: string | null): string {
+	if (typeKey !== null) return `None of your projects is of the type ${typeKey}. Call list_project_types for the types and their keys.`;
+	return 'You have no projects yet. Call create_project to start one.';
+}
+
+function placedProjectLine({ project, place }: PlacedProject, types: ProjectType[]): string {
 	const status = projectStatusLabels[project.status];
 	const owner = 'ownerName' in project ? `owned by ${project.ownerName}` : 'yours';
 	const openWork = openWorkPhrase(project);
-	return `${listedName(project)} — ${status}${forOrganisation(project)}, ${openWork}, ${owner} (priority ${place}, id: ${project.id})`;
+	const typePhrase = projectTypePhrase(project, types);
+	return `${listedName(project)} — ${status}${forOrganisation(project)}${typePhrase}, ${openWork}, ${owner} (priority ${place}, id: ${project.id})`;
 }
