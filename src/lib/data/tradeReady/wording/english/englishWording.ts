@@ -15,6 +15,7 @@ import { englishSetUpWording } from './englishSetUpWording';
 import { englishShellWording } from './englishShellWording';
 import { englishStatementsWording } from './englishStatementsWording';
 import { englishWhoToCallWording } from './englishWhoToCallWording';
+import { englishAccountWording } from './englishAccountWording';
 
 export const englishWording: TradeReadyWording = {
 	shell: englishShellWording,
@@ -29,5 +30,6 @@ export const englishWording: TradeReadyWording = {
 	statements: englishStatementsWording,
 	setUp: englishSetUpWording,
 	keyDates: englishKeyDatesWording,
-	whoToCall: englishWhoToCallWording
+	whoToCall: englishWhoToCallWording,
+	account: englishAccountWording
 };
