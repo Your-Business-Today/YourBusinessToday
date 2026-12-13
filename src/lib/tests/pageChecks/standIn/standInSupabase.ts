@@ -56,5 +56,7 @@ function requestOf(request: IncomingMessage): StandInRequest {
 
 function send(response: ServerResponse, answer: StandInAnswer, hasBody: boolean): void {
 	response.writeHead(answer.status, { 'content-type': 'application/json', ...anyOrigin, ...answer.headers });
-	response.end(hasBody ? JSON.stringify(answer.body) : undefined);
+	const isText = answer.headers['content-type']?.startsWith('text/') === true;
+	const body = isText ? String(answer.body) : JSON.stringify(answer.body);
+	response.end(hasBody ? body : undefined);
 }

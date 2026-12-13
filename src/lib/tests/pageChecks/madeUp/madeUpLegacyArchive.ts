@@ -1,9 +1,11 @@
+import { archiveFileTables, archiveStoredTexts } from './madeUpLegacyArchiveFiles';
 import { madeUpProjectId, projectHolding } from './madeUpProject';
 import { madeUpTogether, type MadeUpData, type MadeUpRow } from '../standIn/madeUpData';
 
 export const madeUpArchivedTableId = '99999999-9999-4999-8999-000000000371';
+export const madeUpArchiveId = '99999999-9999-4999-8999-000000000309';
 
-const archiveId = '99999999-9999-4999-8999-000000000309';
+const archiveId = madeUpArchiveId;
 const jobsCsvArrivedAt = '2026-12-03T15:20:00Z';
 
 const archive = {
@@ -26,7 +28,7 @@ function jobsTable(loadedRowCount: number): MadeUpRow {
 		id: madeUpArchivedTableId,
 		archive_id: archiveId,
 		table_name: 'Jobs',
-		columns: jobsColumns,
+		columns: jobsColumnsWithSurvey,
 		declared_row_count: 3,
 		loaded_row_count: loadedRowCount,
 		arrived_at: jobsCsvArrivedAt,
@@ -34,10 +36,12 @@ function jobsTable(loadedRowCount: number): MadeUpRow {
 	};
 }
 
+const jobsColumnsWithSurvey = [...jobsColumns, { name: 'Survey', type: 'nvarchar(400)' }];
+
 const jobs = [
-	{ Title: 'Kitchen refit', Client: 'Harbour Homes' },
-	{ Title: 'Loft, with dormer', Client: 'Meadow Builds' },
-	{ Title: 'Oak staircase', Client: 'Harbour Homes' }
+	{ Title: 'Kitchen refit', Client: 'Harbour Homes', Survey: '' },
+	{ Title: 'Loft, with dormer', Client: 'Meadow Builds', Survey: 'documents/jobs/1947/survey.pdf' },
+	{ Title: 'Oak staircase', Client: 'Harbour Homes', Survey: '' }
 ];
 
 const jobRows = jobs.map((fields, place) => ({
@@ -49,8 +53,14 @@ const jobRows = jobs.map((fields, place) => ({
 
 /** The made-up project keeping a finished archive whose Jobs table has its three rows loaded, or none loaded yet. */
 export function legacyArchiveHolding(isLoaded: boolean): MadeUpData {
-	const tables = { legacy_archives: [archive], legacy_archive_tables: [jobsTable(isLoaded ? 3 : 0)], legacy_archive_rows: isLoaded ? jobRows : [] };
-	return madeUpTogether(projectHolding([]), { tables });
+	const tables = {
+		legacy_archives: [archive],
+		legacy_archive_tables: [jobsTable(isLoaded ? 3 : 0)],
+		legacy_archive_rows: isLoaded ? jobRows : [],
+		...archiveFileTables(archiveId)
+	};
+	const storedTexts = archiveStoredTexts(madeUpProjectId, archiveId);
+	return madeUpTogether(projectHolding([]), { tables, storedTexts });
 }
 
 /** The made-up project keeping no archive. */

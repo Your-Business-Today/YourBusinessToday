@@ -14,6 +14,7 @@ import { organisationDocumentAgreement, projectDocumentAgreement } from './docum
 import { ideasAgreement } from './ideas';
 import { leadsAgreement } from './leads';
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
+import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
 import { organisationAgreement } from './organisation';
 import { privacyNoticeAgreement } from './privacyNotice';
 import { projectDeploysAgreement } from './projectDeploys';
@@ -70,5 +71,7 @@ export const agreedPages: PageAgreement[] = [
 	projectsAgreement,
 	legacyDataAgreement,
 	legacyDataTableAgreement,
-	legacyDataRowAgreement
+	legacyDataRowAgreement,
+	legacyDataFilesAgreement,
+	legacyDataSqlFileAgreement
 ];

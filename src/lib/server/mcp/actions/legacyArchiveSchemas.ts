@@ -1,4 +1,4 @@
-import { LegacyArchiveLimits, LegacyArchiveRowLimits } from '$lib/legacyArchives/legacyArchiveLimits';
+import { LegacyArchiveFileLimits, LegacyArchiveLimits, LegacyArchiveRowLimits } from '$lib/legacyArchives/legacyArchiveLimits';
 import { objectSchema, textField } from '../actionTypes';
 
 const { longestSourceSystem, longestExportReference } = LegacyArchiveLimits;
@@ -35,4 +35,22 @@ export const archivedRowsSchema = objectSchema(
 export const archivedRowSchema = objectSchema(
 	{ tableId: tableIdField, rowNumber: { type: 'number', description: 'The row’s place in the CSV, from 1, as read_legacy_archive_rows gives it' } },
 	['tableId', 'rowNumber']
+);
+
+export const archivedFilesSchema = objectSchema(
+	{
+		archiveId: archiveIdField,
+		container: textField('A container to open, as the containers list names it; left out, the archive’s containers are listed'),
+		folder: textField('A folder of that container, as the list names it; left out, the top of the container'),
+		pageNumber: { type: 'number', description: `The page of the folder’s files, from 1, ${LegacyArchiveFileLimits.filesPerPage} files a page` }
+	},
+	['archiveId']
+);
+
+export const archivedFileLinkSchema = objectSchema(
+	{
+		fileId: textField('The stored file id, as list_legacy_archive_files gives it'),
+		download: { type: 'boolean', description: 'true for a link that downloads the file under its own name; left out, a link that opens it' }
+	},
+	['fileId']
 );
