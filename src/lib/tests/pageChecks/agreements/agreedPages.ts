@@ -26,6 +26,7 @@ import { booksCashflowSnapshotsAgreement, booksCashflowWeekAgreement } from './b
 import { staffRegisterAgreement } from './staffRegister';
 import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } from './salesQuotes';
 import { leadQuoteTabAgreement } from './leadQuoteTab';
+import { taxCalculatorAgreement } from './taxCalculator';
 import { tradeReadyChecklistAgreement, tradeReadyRefundCheckAgreement } from './tradeReady';
 import type { PageAgreement } from './pageAgreement';
 
@@ -69,5 +70,6 @@ export const agreedPages: PageAgreement[] = [
 	ideasAgreement,
 	projectsAgreement,
 	tradeReadyRefundCheckAgreement,
-	tradeReadyChecklistAgreement
+	tradeReadyChecklistAgreement,
+	taxCalculatorAgreement
 ];

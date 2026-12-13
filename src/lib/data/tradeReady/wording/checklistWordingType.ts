@@ -30,8 +30,8 @@ export type ChecklistWording = {
 	startingOut: string;
 	notSureHowYouWork: string;
 	biggestItem: string;
-	inPlace: (sorted: number, shown: number) => string;
-	daysTo: (days: number, deadline: string) => string;
+	inPlace: string;
+	daysTo: (deadline: string) => string;
 	basis: (figures: BasisWording) => string;
 	fromRefundCheck: string;
 	fromYourAnswer: string;

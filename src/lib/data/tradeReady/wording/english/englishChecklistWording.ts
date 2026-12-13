@@ -7,8 +7,8 @@ export const englishChecklistWording: ChecklistWording = {
 	startingOut: 'You are just starting out, so begin with getting your tax reference and CIS registration, then work down the list.',
 	notSureHowYouWork: 'You were not sure how you work, so this shows the self-employed checklist. If you have your own company, change your answers.',
 	biggestItem: 'biggest item',
-	inPlace: (sorted, shown) => `${sorted} of ${shown} in place`,
-	daysTo: (days, deadline) => `${days} days to ${deadline.toLowerCase()}`,
+	inPlace: 'in place',
+	daysTo: (deadline) => `days to: ${deadline}`,
 	basis: ({ pay, payFrom, rate, workCosts, costsFrom }) =>
 		`Figures use about ${pay} a year paid to you (${payFrom}), ${rate} taken off, and work costs of about ${workCosts} (${costsFrom}). Rough estimates, not advice.`,
 	fromRefundCheck: 'from your refund check',

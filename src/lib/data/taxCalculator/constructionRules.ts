@@ -14,3 +14,5 @@ export const sharedGrossPaymentStatus: GrossPaymentStatusRules = {
 	turnoverForWholeBusiness: 100000,
 	sourceUrl: ruleSources.cisGrossPaymentStatus
 };
+
+export const constructionRulesCheckedOn = '2026-09-27';

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { constructionRulesCheckedOn } from '$lib/data/taxCalculator/constructionRules';
 	import { tradeReady } from '$lib/client/tradeReady/tradeReadyContext';
 	import { checklistFiguresFor } from '$lib/data/tradeReady/checklistFigures';
 	import type { RankedChecklist } from '$lib/data/tradeReady/checklistRanking';
@@ -15,7 +16,7 @@
 	const context = tradeReady();
 	const { checklist } = $derived(context.wording);
 	const { device, rules } = context;
-	const { constructionIndustryScheme, verifiedOn } = rules;
+	const { constructionIndustryScheme } = rules;
 	const figures = checklistFiguresFor(rules);
 	const wordingContext = $derived({ answers: device.answers, figures, tiedUp: formatPounds(tiedUpByUnregisteredRate(ranked.basis, rules)) });
 	const { open, onSite, sorted } = $derived(ranked);
@@ -44,5 +45,5 @@
 		{/each}
 	</details>
 {/if}
-<SourceLine sourceUrl={constructionIndustryScheme.sourceUrl} checkedOn={verifiedOn} />
+<SourceLine sourceUrl={constructionIndustryScheme.sourceUrl} checkedOn={constructionRulesCheckedOn} />
 <ActionPlan items={[...open, ...onSite]} {wordingContext} />

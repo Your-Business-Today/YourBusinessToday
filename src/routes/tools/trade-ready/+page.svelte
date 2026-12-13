@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { constructionRulesCheckedOn } from '$lib/data/taxCalculator/constructionRules';
 	import { tradeReady } from '$lib/client/tradeReady/tradeReadyContext';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import RefundCheckForm from '$lib/components/tradeReady/RefundCheckForm.svelte';
@@ -24,6 +25,6 @@
 	<RefundCheckForm />
 	<RefundResult {estimate} />
 	<p class={smallPrintClasses}>{refund.guidance}</p>
-	<SourceLine sourceUrl={constructionIndustryScheme.sourceUrl} checkedOn={rules.verifiedOn} />
+	<SourceLine sourceUrl={constructionIndustryScheme.sourceUrl} checkedOn={constructionRulesCheckedOn} />
 </section>
 <ChecklistCallToAction />

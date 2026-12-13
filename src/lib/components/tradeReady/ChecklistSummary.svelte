@@ -33,9 +33,9 @@
 	</div>
 	<div class="grid grid-cols-3 gap-2">
 		<SummaryStat figure={formatPounds(ranked.biggestOpenAmount)} label={checklist.biggestItem} />
-		<SummaryStat figure={`${sortedCount}/${shownCount}`} label={checklist.inPlace(sortedCount, shownCount)} />
+		<SummaryStat figure={`${sortedCount}/${shownCount}`} label={checklist.inPlace} />
 		{#if deadline !== null}
-			<SummaryStat figure={`${deadline.daysAway}`} label={checklist.daysTo(deadline.daysAway, deadline.title)} />
+			<SummaryStat figure={`${deadline.daysAway}`} label={checklist.daysTo(deadline.title)} />
 		{/if}
 	</div>
 	<ChecklistBasisLine basis={ranked.basis} />
