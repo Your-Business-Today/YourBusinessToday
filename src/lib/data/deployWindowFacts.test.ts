@@ -68,3 +68,25 @@ describe('describeDeployWindow', () => {
 		expect(describeDeployWindow({ ...project, deployStagingAt: null }, noDeployWindows, clock)).toBe('');
 	});
 });
+
+describe('deployWindowFacts on a project that deploys on merge', () => {
+	const onMerge = { ...opened, startedBy: deployWindowStarts.merge };
+
+	it('says staging deploys after each merge, ahead of the window it still keeps', () => {
+		const facts = deployWindowFacts({ ...project, deploysOnMerge: true }, noDeployWindows, clock);
+		expect(facts).toEqual([{ label: 'staging deploys after each merge' }, { label: 'staging deploys today at 18:00' }]);
+		expect(describeDeployWindow({ ...project, deployStagingAt: null, deploysOnMerge: true }, noDeployWindows, clock)).toBe(
+			'Deploy window: staging deploys after each merge.'
+		);
+	});
+
+	it('says nothing of merges on a project left unticked, as every project is until its owner ticks it', () => {
+		const unticked = deployWindowFacts({ ...project, deploysOnMerge: false }, noDeployWindows, clock);
+		expect(unticked).toEqual(deployWindowFacts(project, noDeployWindows, clock));
+	});
+
+	it('says when the last promotion was started by a merge', () => {
+		const facts = deployWindowFacts({ ...project, deploysOnMerge: true }, { latest: onMerge, lastTimed: null }, clock);
+		expect(facts[2]).toMatchObject({ label: expect.stringMatching(/^staging sent to main on merge /), href: onMerge.pullRequestUrl });
+	});
+});

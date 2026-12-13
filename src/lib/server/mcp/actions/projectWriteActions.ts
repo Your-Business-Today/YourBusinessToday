@@ -30,7 +30,9 @@ export const projectWriteActions: McpAction[] = [
 			'0 turns the cadence off. deployStagingAt is the project’s deploy window: where the repository has a ' +
 			'staging branch, every pull request merges into it and deploys nothing, and at that time each day, UK ' +
 			'time, YBT opens one pull request from staging into the default branch with auto-merge on, when staging ' +
-			'is ahead — that merge is the day’s deploy. The database kind and details record where the project’s data ' +
+			'is ahead — that merge is the day’s deploy. deploysOnMerge true has that same promotion started by itself ' +
+			'each time a pull request merges into staging, a merge landing while it is still open going out with it; ' +
+			'every project is false until its owner says otherwise, and false keeps the window and Deploy now as they are. The database kind and details record where the project’s data ' +
 			'lives and where its migrations are; the repository’s own GitHub workflow runs each ' +
 			'migration a merge adds (an Azure SQL project needs its server and name).',
 		inputSchema: objectSchema(
@@ -49,6 +51,10 @@ export const projectWriteActions: McpAction[] = [
 				deployStagingAt: textField(
 					`The time of day, as HH:MM UK time, staging is promoted to the default branch; an empty string clears it for no window${keepText}`
 				),
+				deploysOnMerge: {
+					type: 'boolean',
+					description: `true to promote staging to the default branch after each merge into it, false to wait for the window or Deploy now${keepText}`
+				},
 				databaseKind: databaseKindField,
 				databaseServer: textField(`The Azure SQL server’s full host name, as sqlcmd -S takes it${keepText}`),
 				databaseName: textField(`The Azure SQL database name${keepText}`),

@@ -26,6 +26,11 @@ describe('parseProjectDetailsForm', () => {
 		expect(parseProjectDetailsForm(formWith({ deployStagingAt: '18:30' }))).toMatchObject({ update: { deployStagingAt: '18:30' } });
 	});
 
+	it('reads deploy on merge as off unless its box was ticked', () => {
+		expect(parseProjectDetailsForm(formWith({}))).toMatchObject({ update: { deploysOnMerge: false } });
+		expect(parseProjectDetailsForm(formWith({ deploysOnMerge: 'on' }))).toMatchObject({ update: { deploysOnMerge: true } });
+	});
+
 	it('refuses a status it would once have replaced with scoping', () => {
 		expect(parseProjectDetailsForm(formWith({ status: 'active' }))).toEqual({ refusal: wrongStatus });
 	});

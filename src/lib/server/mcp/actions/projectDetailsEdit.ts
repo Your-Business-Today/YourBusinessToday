@@ -15,6 +15,7 @@ export function parseProjectDetailsEdit(input: Record<string, unknown>, project:
 		defaultBranch: readOptionalText(input, 'defaultBranch') ?? project.defaultBranch,
 		refactorEveryDeploys: readRefactorEveryDeploys(input, project),
 		deployStagingAt: readDeployStagingAt(input, project),
+		deploysOnMerge: readDeploysOnMerge(input, project),
 		database: readDatabase(input, project)
 	});
 }
@@ -40,6 +41,14 @@ function readUserOfDatabase(input: Record<string, unknown>, database: ProjectDat
 function readDeployStagingAt(input: Record<string, unknown>, project: Project): string {
 	if (input.deployStagingAt === undefined || input.deployStagingAt === null) return project.deployStagingAt ?? '';
 	return readText(input, 'deployStagingAt');
+}
+
+/** Left out keeps what the project has; anything given that is not true or false is null, so the check refuses it. */
+function readDeploysOnMerge(input: Record<string, unknown>, project: Project): boolean | null {
+	const answer = input.deploysOnMerge;
+	if (answer === undefined || answer === null) return project.deploysOnMerge;
+	if (typeof answer === 'boolean') return answer;
+	return null;
 }
 
 function readRefactorEveryDeploys(input: Record<string, unknown>, project: Project): number {

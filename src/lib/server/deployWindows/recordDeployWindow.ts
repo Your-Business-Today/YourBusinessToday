@@ -27,6 +27,17 @@ export async function recordManualDeploy(
 	await insertRun(supabase, row);
 }
 
+/** Keeps a promotion a merge into staging started as a row of its own, as a deploy by hand is kept, so it never stands in for the timed window. */
+export async function recordMergeDeploy(
+	supabase: SupabaseClient,
+	projectId: string,
+	windowDate: string,
+	promotion: Promotion
+): Promise<void> {
+	const row = { project_id: projectId, window_date: windowDate, started_by: deployWindowStarts.merge, ...columnsOf(promotion) };
+	await insertRun(supabase, row);
+}
+
 async function forgetTimedWindow(supabase: SupabaseClient, projectId: string, windowDate: string): Promise<void> {
 	const { error } = await supabase
 		.from(deployWindowsTable)
