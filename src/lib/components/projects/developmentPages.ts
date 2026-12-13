@@ -5,13 +5,14 @@ import { boardQueryKeys, projectHref, projectSegments } from './projectAddresses
 import type { BadgeTone } from '$lib/components/site/badgeTones';
 import type { DevelopmentTabCounts } from './developmentTabCounts';
 
-/** A page inside Development: one backlog per kind of work, the requests awaiting YBT, what is staged and deployed, the site map, the goals and the people. */
-export type DevelopmentPage = BoardTab | 'requested' | 'staged' | 'deploys' | 'site-map' | 'goals' | 'people';
+/** A page inside Development: a backlog per kind of work, the requests, the staged, the deploys, the errors, the site map, the goals and the people. */
+export type DevelopmentPage = BoardTab | 'requested' | 'staged' | 'deploys' | 'errors' | 'site-map' | 'goals' | 'people';
 
 export const developmentPages = {
 	requested: projectSegments.requested,
 	staged: projectSegments.staged,
 	deploys: projectSegments.deploys,
+	errors: projectSegments.errors,
 	siteMap: projectSegments.siteMap,
 	goals: projectSegments.goals,
 	people: projectSegments.people
@@ -32,6 +33,7 @@ const pagesBeneathBoard = [
 	{ key: developmentPages.requested, label: 'Requested' },
 	{ key: developmentPages.staged, label: 'Staged' },
 	{ key: developmentPages.deploys, label: 'Deployments' },
+	{ key: developmentPages.errors, label: 'Errors' },
 	{ key: developmentPages.siteMap, label: 'Site map' },
 	{ key: developmentPages.goals, label: 'Goals' },
 	{ key: developmentPages.people, label: 'People' }
@@ -39,7 +41,7 @@ const pagesBeneathBoard = [
 
 /**
  * Development's own tabs, one row beneath the product's: the Bugs, Features and Infrastructure backlogs, then the requests awaiting YBT, what is
- * staged, what deployed, the site map, the goals and the people. A tab holding items shows how many; an empty or uncounted tab shows none.
+ * staged, what deployed, the errors its system reported, the site map, the goals and the people. A tab holding items shows how many; an empty or uncounted tab shows none.
  */
 export function developmentPageLinks(projectId: string, counts: DevelopmentTabCounts = {}): DevelopmentPageLink[] {
 	const boardHref = projectHref(projectId);
