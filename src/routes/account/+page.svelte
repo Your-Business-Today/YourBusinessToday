@@ -6,6 +6,7 @@
 	import SubmitButton from '$lib/components/site/SubmitButton.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
+	import SecondStepPanel from '$lib/components/account/secondStep/SecondStepPanel.svelte';
 
 	let { data, form } = $props();
 
@@ -52,6 +53,7 @@
 			Edit profile
 		</button>
 	</div>
+	<SecondStepPanel method={data.secondStepMethod} emailAddress={data.userEmail ?? ''} />
 </div>
 
 <Modal title="Edit profile" bind:isOpen={isProfileModalOpen}>
