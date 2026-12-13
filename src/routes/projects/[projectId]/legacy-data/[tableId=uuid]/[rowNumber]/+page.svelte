@@ -22,6 +22,6 @@
 		<a href={archivedTableHref(project.id, table.id)} class={quietButtonClasses}>Back to {table.tableName}</a>
 	</div>
 	<DashboardPanel title={`${table.tableName}, row ${row.rowNumber}`}>
-		<ArchivedRowFields {table} {row} />
+		<ArchivedRowFields projectId={project.id} {table} {row} filesNamed={data.filesNamed} />
 	</DashboardPanel>
 </div>

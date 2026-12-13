@@ -2,12 +2,14 @@ import { legacyArchiveHolding, madeUpArchivedTableId, noLegacyArchiveHolding } f
 import { madeUpProjectId } from '../madeUp/madeUpProject';
 import type { PageAgreement } from './pageAgreement';
 
-const legacyDataAddress = `/projects/${madeUpProjectId}/legacy-data`;
+export const legacyDataAddress = `/projects/${madeUpProjectId}/legacy-data`;
 const tableAddress = `${legacyDataAddress}/${madeUpArchivedTableId}`;
 
 export const legacyDataAgreement: PageAgreement = {
 	route: '/projects/[projectId]/legacy-data',
-	agreed: 'The archives a project keeps of a shut-down system, each with its tables, their row counts and whether the rows loaded equal the export.',
+	agreed:
+		'The archives a project keeps of a shut-down system, each with its tables, their row counts and whether the rows loaded equal the export, ' +
+		'its stored files by container, and its SQL backup with its schema and README to read and the backup for an administrator alone.',
 	visits: [
 		{
 			name: 'keeping an archive with its rows loaded',
@@ -15,8 +17,8 @@ export const legacyDataAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => legacyArchiveHolding(true),
-			mustShow: ['Legacy data', 'Jewel Bespoke Build portal', 'Jobs', 'All 3 rows loaded, as the export declared'],
-			mustOffer: ['Jobs']
+			mustShow: ['Legacy data', 'Jewel Bespoke Build portal', 'Jobs', 'All 3 rows loaded, as the export declared', 'Stored files', 'SQL backup', 'database.bacpac'],
+			mustOffer: ['Jobs', 'documents', 'Read', 'Download']
 		},
 		{
 			name: 'keeping no archive',
@@ -66,7 +68,7 @@ export const legacyDataRowAgreement: PageAgreement = {
 			isEmpty: false,
 			madeUp: () => legacyArchiveHolding(true),
 			mustShow: ['Jobs, row 2', 'Loft, with dormer', 'Meadow Builds'],
-			mustOffer: ['Back to Jobs']
+			mustOffer: ['Back to Jobs', 'Open survey.pdf']
 		}
 	]
 };

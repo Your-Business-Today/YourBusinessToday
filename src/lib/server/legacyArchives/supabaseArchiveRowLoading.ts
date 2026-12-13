@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { archiveFolder, legacyArchiveBucket } from './legacyArchiveBucket';
+import { legacyArchiveBucket, piecePath } from './legacyArchiveBucket';
 import { archiveTableColumns, parseArchiveTable } from './archiveTableRecord';
 import type { ArchiveRowLoadingStore } from './loadLegacyArchiveRows';
 
@@ -18,7 +18,7 @@ export function archiveRowLoadingStoreFor(supabase: SupabaseClient): ArchiveRowL
 			return (data ?? []).map(parseArchiveTable);
 		},
 		readTableCsv: async (archive, table) => {
-			const { data, error } = await supabase.storage.from(legacyArchiveBucket).download(`${archiveFolder(archive)}/pieces/${table.id}`);
+			const { data, error } = await supabase.storage.from(legacyArchiveBucket).download(piecePath(archive, table.id));
 			if (error !== null) throw error;
 			return data.text();
 		},

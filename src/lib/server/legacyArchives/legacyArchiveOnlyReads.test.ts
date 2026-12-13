@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { legacyArchiveFileActions } from '$lib/server/mcp/actions/legacyArchiveFileActions';
 import { legacyArchiveReadActions } from '$lib/server/mcp/actions/legacyArchiveReadActions';
 
 const legacyDataRoutes = 'src/routes/projects/[projectId]/legacy-data';
@@ -8,7 +9,13 @@ const readingModules = [
 	'src/lib/server/legacyArchives/supabaseArchiveReading.ts',
 	'src/lib/server/legacyArchives/legacyDataPageLoads.ts',
 	'src/lib/server/legacyArchives/legacyDataTab.ts',
-	'src/lib/server/mcp/actions/legacyArchiveReadRuns.ts'
+	'src/lib/server/mcp/actions/legacyArchiveReadRuns.ts',
+	'src/lib/server/legacyArchives/supabaseArchiveFiles.ts',
+	'src/lib/server/legacyArchives/supabaseArchiveSqlFiles.ts',
+	'src/lib/server/legacyArchives/legacyArchivePieceLinks.ts',
+	'src/lib/server/legacyArchives/legacyArchiveFilePageLoads.ts',
+	'src/lib/server/legacyArchives/rowFileLinks.ts',
+	'src/lib/server/mcp/actions/legacyArchiveFileRuns.ts'
 ];
 const writingCalls = /\.(insert|update|upsert|delete|rpc|upload|remove|move|copy)\(/;
 const writingExports = /export const (actions|POST|PUT|PATCH|DELETE)\b/;
@@ -22,7 +29,8 @@ function filesUnder(folder: string): string[] {
 
 describe('nothing that reads a legacy archive can change it', () => {
 	it('offers no connector read that writes', () => {
-		expect(legacyArchiveReadActions.every((action) => !action.isWrite)).toBe(true);
+		const reads = [...legacyArchiveReadActions, ...legacyArchiveFileActions];
+		expect(reads.every((action) => !action.isWrite)).toBe(true);
 	});
 
 	it('gives the Legacy data pages no form action and no writing request', () => {
