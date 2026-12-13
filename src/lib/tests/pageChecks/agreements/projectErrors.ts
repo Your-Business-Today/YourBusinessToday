@@ -16,7 +16,8 @@ export const projectErrorsAgreement: PageAgreement = {
 			isEmpty: false,
 			madeUp: () => projectWithErrors(madeUpErrorRows, true),
 			mustShow: ['Errors', 'Timed out reading the valuation sheet', '/jobs/{id}/valuation', '14 times', 'Surveyor', 'Open', 'Resolved', 'Reporting key'],
-			mustOffer: ['Make a new key']
+			mustOffer: ['Make a new key'],
+			rowsAreOnlyRead: 'An error log is read: marking an error resolved is the next chunk of the story, Notices and resolving.'
 		},
 		{
 			name: 'with nothing reported yet',

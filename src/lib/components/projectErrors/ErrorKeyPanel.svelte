@@ -5,7 +5,7 @@
 	import FormErrorNote from '$lib/components/site/FormErrorNote.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { formatBritishDate } from '$lib/data/britishDate';
-	import { keyShownOnce, keyStanding, makeKeyLabel, onlyOwnerMakesKey, reportingKeyTitle } from './errorLogWords';
+	import { howReportsArrive, keyShownOnce, keyStanding, makeKeyLabel, onlyOwnerMakesKey, reportingKeyTitle, whereReportsGo } from './errorLogWords';
 
 	let { doorAddress, keyMadeAt, madeKey, isOwner }: { doorAddress: string; keyMadeAt: string | null; madeKey: string | null; isOwner: boolean } = $props();
 
@@ -15,11 +15,13 @@
 
 <DashboardPanel title={reportingKeyTitle} isPadded>
 	<div class="flex flex-col gap-3 text-sm text-ink-muted">
-		<p>The project’s system reports each error to <code class="break-all text-ink">POST {doorAddress}</code> with its key as a bearer token.</p>
+		<p>{howReportsArrive}</p>
 		<p>{keyStanding(keyMadeAt, madeOn)}</p>
 		{#if madeKey !== null}
 			<p class="font-medium text-ink">{keyShownOnce}</p>
 			<code class="rounded bg-raised px-3 py-2 break-all text-ink">{madeKey}</code>
+			<p>{whereReportsGo}</p>
+			<code class="rounded bg-raised px-3 py-2 break-all text-ink">POST {doorAddress}</code>
 		{/if}
 		{#if isOwner}
 			<form method="POST" action="?/makeErrorKey" use:enhance={tracker.submit()} class="flex flex-col gap-2">
