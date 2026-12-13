@@ -1,5 +1,6 @@
 import { stagingBranch } from '$lib/data/stagingBranch';
 import { isStartedByHand, type DeployStart } from '$lib/data/deployStart';
+import { deployWindowStarts } from '$lib/data/deployWindow';
 import type { PullRequestDraft } from '$lib/server/github/pullRequests';
 import type { Project } from '$lib/server/projects/projectRecord';
 import type { UkClock } from '$lib/data/ukClock';
@@ -33,6 +34,7 @@ export function promotionBody(project: Project, wording: PromotionWording): stri
 
 function startedByPhrase(project: Project, start: DeployStart): string {
 	if (isStartedByHand(start)) return 'when Deploy now was pressed';
+	if (start.startedBy === deployWindowStarts.merge) return `when a pull request merged into \`${stagingBranch}\`, as the project deploys on merge`;
 	return `at the project's deploy window (${project.deployStagingAt} UK time)`;
 }
 

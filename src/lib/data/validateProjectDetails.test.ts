@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	deploysBetweenRefactorsFrom,
 	deploysBetweenRefactorsRefusal,
+	deploysOnMergeRefusal,
 	mostDeploysBetweenRefactors,
 	projectNeedsName,
 	wrongDatabaseKind,
@@ -21,6 +22,7 @@ const claim: ProjectDetailsClaim = {
 	defaultBranch: 'main',
 	refactorEveryDeploys: 10,
 	deployStagingAt: '',
+	deploysOnMerge: false,
 	database: { kind: 'supabase', server: '', name: '', user: '', migrationsPath: 'migrations' }
 };
 
@@ -39,6 +41,11 @@ describe('validateProjectDetails', () => {
 		for (const deployStagingAt of ['6pm', '24:00', '18:00:00']) {
 			expect(validateProjectDetails({ ...claim, deployStagingAt })).toBe(deployTimeRefusal);
 		}
+	});
+
+	it('keeps deploy on merge as it was answered, and refuses an answer that is not yes or no', () => {
+		expect(validateProjectDetails({ ...claim, deploysOnMerge: true })).toEqual({ ...held, deploysOnMerge: true });
+		expect(validateProjectDetails({ ...claim, deploysOnMerge: null })).toBe(deploysOnMergeRefusal);
 	});
 
 	it('takes Closed as a status of its own, as the site picker and update_project_details both send it', () => {
