@@ -54,5 +54,6 @@ export const englishInvoiceWording: InvoiceWording = {
 		amount: 'an amount',
 		vatNumber: 'your VAT number'
 	},
-	paper: englishInvoicePaper
+	paper: englishInvoicePaper,
+	paperInEnglish: null
 };

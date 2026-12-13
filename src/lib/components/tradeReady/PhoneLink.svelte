@@ -5,4 +5,4 @@
 	const address = $derived(`tel:${number.replace(spaces, '')}`);
 </script>
 
-<a href={address} class={`inline-flex min-h-11 items-center font-medium text-action underline underline-offset-4 ${isLarge ? 'font-mono text-2xl' : ''}`}>{label}</a>
+<a href={address} class={`inline-flex min-h-11 items-center font-medium text-action underline underline-offset-4 ${isLarge ? 'font-mono text-xl' : ''}`}>{label}</a>
