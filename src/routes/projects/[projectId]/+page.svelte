@@ -57,6 +57,7 @@
 	latestKitVersion={data.latestKitVersion}
 	isInternalProject={data.isInternalProject}
 	agentSkillFacts={data.agentSkillFacts}
+	typeStanding={data}
 	onAddTask={openNewTaskModal}
 />
 

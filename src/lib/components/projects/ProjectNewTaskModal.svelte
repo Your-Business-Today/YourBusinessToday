@@ -9,6 +9,8 @@
 	import type { Goal } from '$lib/server/goals/goalRecord';
 	import type { ProjectPerson } from '$lib/server/members/projectPersonRecord';
 	import type { TaskTreeNode } from '$lib/server/projects/buildTaskTree';
+	import type { Project } from '$lib/server/projects/projectRecord';
+	import { projectTypeNameOf, type ProjectType } from '$lib/data/projectTypes/projectType';
 
 	type NewTaskSources = {
 		boardSide: BoardSide;
@@ -17,6 +19,8 @@
 		goals: Goal[];
 		people: ProjectPerson[];
 		taskTree: TaskTreeNode[];
+		project: Project;
+		projectTypes: ProjectType[];
 	};
 
 	let {
@@ -30,6 +34,7 @@
 	const sequenceChoices = $derived(openSiblingsOf(parentTask?.subtasks ?? sources.taskTree));
 	const parentTaskId = $derived(parentTask?.id ?? null);
 	const isInternalSide = $derived(sources.boardSide === boardSides.internal);
+	const sharedTypeName = $derived(projectTypeNameOf(sources.projectTypes, sources.project));
 	const close = () => (isOpen = false);
 </script>
 
@@ -50,6 +55,7 @@
 			{sequenceChoices}
 			{hiddenFields}
 			developmentKind={sources.developmentKind}
+			{sharedTypeName}
 			onCreated={close}
 		/>
 	{/if}

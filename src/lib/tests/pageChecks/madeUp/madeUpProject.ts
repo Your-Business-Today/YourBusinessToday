@@ -35,7 +35,22 @@ export function taskRow(task: MadeUpTask): MadeUpRow {
 	};
 }
 
+/** What the project's board asks of the database's functions: its people, none invited yet. */
+const boardFunctions = { project_people: [] };
+
 /** What a page of the made-up project reads: the staff member's frame, the project they own and its tasks. */
 export function projectHolding(tasks: MadeUpRow[]): MadeUpData {
-	return madeUpTogether(madeUpStaffMember, { tables: { projects: [madeUpProject], tasks } });
+	return madeUpTogether(madeUpStaffMember, { tables: { projects: [madeUpProject], tasks }, functions: boardFunctions });
+}
+
+const referencePortal = { id: '77777777-7777-4777-8777-000000000099', name: 'Quay Street Portal', owner_id: madeUpViewer.id, status: 'maintenance' };
+const customerPortalType = { key: 'customer_portal', name: 'Customer portal', reference_project_id: referencePortal.id };
+
+/** The made-up project as a customer portal, following another portal as the reference of its type. */
+export function customerPortalHolding(tasks: MadeUpRow[]): MadeUpData {
+	const typedProject = { ...madeUpProject, project_type: customerPortalType.key };
+	return madeUpTogether(madeUpStaffMember, {
+		tables: { projects: [typedProject, referencePortal], project_types: [customerPortalType], tasks },
+		functions: boardFunctions
+	});
 }
