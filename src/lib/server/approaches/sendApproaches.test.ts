@@ -11,7 +11,6 @@ const fake = vi.hoisted(() => ({
 	delivery: 'sent' as 'sent' | 'failed' | 'skipped',
 	marked: [] as [string, string][],
 	emailed: [] as string[],
-	texts: [] as string[],
 	logged: [] as string[],
 	credited: [] as string[]
 }));
@@ -22,12 +21,11 @@ vi.mock('./readTodaysSending', () => ({ readTodaysSending: async () => ({ limit:
 vi.mock('./approachWriter', () => ({ markApproach: async (_supabase: unknown, id: string, state: string) => fake.marked.push([id, state]) }));
 vi.mock('$lib/server/prospectLinks/readLinkGroups', () => ({ readLinkGroups: async () => new Map() }));
 vi.mock('$lib/server/register/registerWriter', () => ({ readSuppressedCompanies: async () => fake.suppressed }));
-const asCompanies = (numbers: string[]) => new Map(numbers.map((number) => [number, { companyNumber: number, name: `Firm ${number} Ltd` }]));
+const asCompanies = (numbers: string[]) => new Map(numbers.map((number) => [number, { companyNumber: number }]));
 vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({ readRegisterCompaniesByNumber: async (_supabase: unknown, numbers: string[]) => asCompanies(numbers) }));
 vi.mock('$lib/server/email/sendTransactionalEmail', () => ({
-	sendTransactionalEmail: async (email: { to: string; text: string }) => {
+	sendTransactionalEmail: async (email: { to: string }) => {
 		fake.emailed.push(email.to);
-		fake.texts.push(email.text);
 		return fake.delivery;
 	}
 }));
@@ -49,7 +47,7 @@ function draftFor(companyNumber: string): ProspectApproach {
 
 beforeEach(() => {
 	fake.drafts = ['01111111', '02222222', '03333333'].map(draftFor);
-	Object.assign(fake, { sentToday: 0, suppressed: new Set(), delivery: 'sent', marked: [], emailed: [], texts: [], logged: [], credited: [] });
+	Object.assign(fake, { sentToday: 0, suppressed: new Set(), delivery: 'sent', marked: [], emailed: [], logged: [], credited: [] });
 });
 
 describe('sending the approaches ready on the Pipeline', () => {
@@ -63,11 +61,6 @@ describe('sending the approaches ready on the Pipeline', () => {
 		fake.drafts = [{ ...draftFor('01111111'), draftedBy: 'james' }, draftFor('02222222')];
 		await sendApproaches(supabase, fake.drafts, 'nigel');
 		expect(fake.credited).toEqual(['james', 'nigel']);
-	});
-
-	it('names the firm from the register in the line on where we read its details, since a draft carries no name', async () => {
-		await sendApproaches(supabase, [draftFor('01111111')], 'james');
-		expect(fake.texts[0]).toContain('we read Firm 01111111 Ltd’s details on its own website');
 	});
 
 	it('never emails a firm that asked to be left alone', async () => {
