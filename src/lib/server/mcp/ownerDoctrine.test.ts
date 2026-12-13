@@ -18,6 +18,13 @@ describe('the owner’s standing rules in the working doctrine', () => {
 		expect(guidanceOf(taskWriteActions, 'create_task')).toContain(dayToDayDataRule);
 	});
 
+	it('sends a job that runs a product to the product’s own to-do list, never a YBT board', () => {
+		expect(dayToDayDataRule).toContain('goes on that product’s own to-do list or task system');
+		expect(dayToDayDataRule).toContain('never on a YBT project board');
+		expect(dayToDayDataRule).toContain('copied into the product in full first');
+		expect(guidanceOf(taskWriteActions, 'create_task')).toContain('a job a person does to set the project up');
+	});
+
 	it('starts what a Claude can do, generates in the asker’s Claude and keeps setup off one account', () => {
 		expect(workingDoctrine).toContain('Never ask whether what is done is enough');
 		expect(workingDoctrine).toContain('without asking, and say what went');
