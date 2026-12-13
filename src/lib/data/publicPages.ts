@@ -14,6 +14,7 @@ export const indexedPublicPagePaths = [
 	caseStudyPath,
 	taxCalculatorPath,
 	tradeReadyPaths.refundCheck,
+	tradeReadyPaths.expenses,
 	'/demo',
 	'/contact',
 	newsletterPath,

@@ -5,6 +5,7 @@ import type { ItemStatuses } from '$lib/data/tradeReady/checklistRanking';
 import type { ChecklistItemId, ItemStatus } from '$lib/data/tradeReady/checklistItemTypes';
 import type { DeductionChoice } from '$lib/data/tradeReady/deductionChoices';
 import { amountTypedIn } from '$lib/data/tradeReady/tradeReadyFormatting';
+import { ExpensesOnDevice } from './expensesOnDevice.svelte';
 import { nothingRemembered, tradeReadyStorageKey, type RememberedTradeReady } from './rememberedTradeReady';
 
 const nothingTyped = nothingRemembered.refundCheck;
@@ -18,6 +19,7 @@ export class TradeReadyDevice {
 	workCosts = $state(nothingTyped.workCosts);
 	answers = $state<ChecklistAnswers>({});
 	statuses = $state<ItemStatuses>({});
+	readonly expenses = new ExpensesOnDevice();
 	hasRecalled = $state(false);
 
 	recall(): void {
@@ -30,11 +32,13 @@ export class TradeReadyDevice {
 		this.workCosts = refundCheck.workCosts;
 		this.answers = { ...remembered.answers };
 		this.statuses = { ...remembered.statuses };
+		this.expenses.recall({ ...nothingRemembered.expenses, ...remembered.expenses });
 		this.hasRecalled = true;
 	}
 
 	remember(): void {
-		const remembered: RememberedTradeReady = { refundCheck: this.refundCheck, answers: this.answers, statuses: this.statuses };
+		const { refundCheck, answers, statuses, expenses } = this;
+		const remembered: RememberedTradeReady = { refundCheck, expenses: expenses.remembered, answers, statuses };
 		if (this.hasRecalled) writeStored('device', tradeReadyStorageKey, remembered);
 	}
 

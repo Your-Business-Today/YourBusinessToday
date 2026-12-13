@@ -1,4 +1,5 @@
 import type { ChecklistWording, QuestionsWording } from './checklistWordingType';
+import type { ExpensesWording } from './expensesWordingType';
 import type { ItemsWording } from './itemWordingType';
 import type { RefundWording } from './refundWordingType';
 import type { ShellWording } from './shellWordingType';
@@ -9,4 +10,5 @@ export type TradeReadyWording = {
 	questions: QuestionsWording;
 	checklist: ChecklistWording;
 	items: ItemsWording;
+	expenses: ExpensesWording;
 };

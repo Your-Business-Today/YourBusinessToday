@@ -17,7 +17,8 @@ export const taxYouCanSaveItems: ChecklistItem[] = [
 		id: 'workCosts',
 		group: 'taxYouCanSave',
 		isShownFor: () => true,
-		stakeFor: ({ basis, rules }) => stakeOf(savingFromWorkCosts(basis, rules), 'saving', 'savedByClaimingCosts')
+		stakeFor: ({ basis, rules }) => stakeOf(savingFromWorkCosts(basis, rules), 'saving', 'savedByClaimingCosts'),
+		toolPath: tradeReadyPaths.expenses
 	},
 	{
 		id: 'workAccount',

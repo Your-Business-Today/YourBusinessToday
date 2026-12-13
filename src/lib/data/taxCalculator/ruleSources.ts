@@ -26,6 +26,8 @@ export const ruleSources = {
 	vatRates: 'https://www.gov.uk/vat-rates',
 	vatReverseCharge: 'https://www.gov.uk/guidance/vat-reverse-charge-technical-guide',
 	selfAssessmentPenalties: 'https://www.gov.uk/self-assessment-tax-returns/penalties',
+	selfEmployedRecords: 'https://www.gov.uk/self-employed-records/how-long-to-keep-your-records',
+	selfEmployedExpenses: 'https://www.gov.uk/expenses-if-youre-self-employed',
 	selfAssessmentCorrections: 'https://www.gov.uk/self-assessment-tax-returns/corrections',
 	makingTaxDigitalPenalties: 'https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax',
 	selfAssessmentHelpline: 'https://www.gov.uk/government/organisations/hm-revenue-customs/contact/self-assessment',
