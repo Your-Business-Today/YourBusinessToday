@@ -12,6 +12,7 @@ export const taxCalculatorAgreement: PageAgreement = {
 			isSignedIn: false,
 			isEmpty: true,
 			madeUp: () => nothingMadeUp,
+			rowsAreOnlyRead: 'The breakdowns are the workings of the estimate, read and not acted on; what can be done is change the answers above them.',
 			mustShow: ['Your money.', 'How do you earn?'],
 			mustOffer: ['Tax calculator']
 		}
