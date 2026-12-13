@@ -1,3 +1,4 @@
+import { portalHosting, siteHosting } from '$lib/data/legal/hostingStatement';
 import type { LegalSection } from '$lib/data/legalDocument';
 import { openFact } from './openFact';
 import { trustFactKeys } from './trustFactKeys';
@@ -7,8 +8,8 @@ function whereDataLivesSection(facts: FactsInForce): LegalSection {
 	return {
 		heading: 'Where your data lives',
 		paragraphs: [
-			'Your portal runs in a Microsoft Azure subscription held by YBT for your business alone, with its own database, storage and credentials, in the UK or European regions your order form names. No sign-in spans two clients.',
-			'What you keep on yourbusiness.today itself, such as your Books, your Business Brain, your Boardroom and your workflow map, is held in London by Supabase and served by Vercel, kept apart from every other client by checks on every record.'
+			`${portalHosting} Each portal’s subscription is for that business alone, with its own database, storage and credentials. No sign-in spans two clients.`,
+			`${siteHosting} What you keep there, such as your Books, your Business Brain, your Boardroom and your workflow map, is kept apart from every other client by checks on every record.`
 		],
 		listItems: [
 			'Encryption: everything is encrypted on the way (TLS 1.2 or higher) and where it is kept, backups included.',
