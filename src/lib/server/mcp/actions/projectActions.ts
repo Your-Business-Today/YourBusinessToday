@@ -11,6 +11,7 @@ import { projectJourneyMapActions } from './projectJourneyMapActions';
 import { projectOrderActions } from './projectOrderActions';
 import { projectOwnershipActions } from './projectOwnershipActions';
 import { projectReadActions } from './projectReadActions';
+import { projectTypeActions } from './projectTypeActions';
 import { projectRemovalActions } from './projectRemovalActions';
 import { projectWriteActions } from './projectWriteActions';
 import { siteMapRunActions } from './siteMapRunActions';
@@ -26,6 +27,7 @@ export const projectActions: McpAction[] = [
 	...feedActions,
 	...projectCreateActions,
 	...projectWriteActions,
+	...projectTypeActions,
 	...deployActions,
 	...deployHistoryActions,
 	...projectRemovalActions,

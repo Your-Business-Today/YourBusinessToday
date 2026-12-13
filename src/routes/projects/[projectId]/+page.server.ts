@@ -19,6 +19,7 @@ import { assignedElsewhereLinks } from '$lib/components/projects/assignedElsewhe
 import { tabsShownWith } from '$lib/data/departmentBoard';
 import { nextActionIdsOf, taskIdsWithMoveOf } from '$lib/data/nextActionIds';
 import { agentSkillFactsFor } from '$lib/server/agentSkills/agentSkillHeaderFacts';
+import { readProjectTypeStanding } from '$lib/server/projectTypes/projectTypeStanding';
 import type { Actions, PageServerLoad } from './$types';
 
 const seeOther = 303;
@@ -49,6 +50,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 		...buildBoard,
 		viewerId: user.id,
 		agentSkillFacts: await agentSkillFactsFor(locals, project),
+		...(await readProjectTypeStanding(locals)),
 		assignedElsewhere: assignedElsewhereLinks(project, elsewhere, shownSides)
 	};
 };
