@@ -4,6 +4,7 @@ import { isForbiddenCrossSiteForm } from '$lib/server/http/crossSiteFormSubmissi
 import { PUBLIC_SUPABASE_PUBLISHABLE_KEY, PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { reportServerError } from '$lib/server/http/reportServerError';
 import { portalPageInsteadOf } from '$lib/portal/mainSiteAddress';
+import { archivePageInsteadOf } from '$lib/legacyArchives/jbb/jbbArchiveSite';
 import { portalOrganisationCookie } from '$lib/portal/portalVisitor';
 import { onceForThisRequest } from '$lib/server/http/onceForThisRequest';
 import { readRememberedPicks } from '$lib/server/frame/rememberedPicks';
@@ -27,6 +28,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 	}
 	const portalPage = portalPageInsteadOf(event.url);
 	if (portalPage !== null) return movedTo(portalPage);
+	const archivePage = archivePageInsteadOf(event.url);
+	if (archivePage !== null) return movedTo(archivePage);
 	const { locals } = event;
 	locals.supabase = supabaseClientFor(event.cookies);
 	locals.portalOrganisationId = event.cookies.get(portalOrganisationCookie) ?? null;
