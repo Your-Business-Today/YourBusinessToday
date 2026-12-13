@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { AccountSync } from '$lib/client/tradeReady/accountSync.svelte';
 	import { provideTradeReady } from '$lib/client/tradeReady/tradeReadyContext';
 	import { ChosenLanguage } from '$lib/client/tradeReady/chosenLanguage.svelte';
 	import { TradeReadyDevice } from '$lib/client/tradeReady/tradeReadyDevice.svelte';
@@ -10,10 +11,11 @@
 	import { tradeReadyPaths } from '$lib/data/tradeReady/tradeReadyPaths';
 	import { englishLanguage, wordingIn } from '$lib/data/tradeReady/wording/languages';
 
-	let { children } = $props();
+	let { data, children } = $props();
 
 	const device = new TradeReadyDevice();
 	const language = new ChosenLanguage();
+	const accountSync = new AccountSync(device, language);
 	const wording = $derived(wordingIn[language.code]);
 	const { shell } = $derived(wording);
 	provideTradeReady({
@@ -21,13 +23,18 @@
 		rules: rulesFor(currentTaxYear(new Date())),
 		get wording() {
 			return wordingIn[language.code];
+		},
+		get language() {
+			return language.code;
 		}
 	});
 
 	onMount(() => {
 		device.recall();
 		language.recall();
+		accountSync.recallFrom(data.tradeReadyAccount);
 	});
+	$effect(() => accountSync.keepSaved(data.tradeReadyAccount));
 	$effect(() => device.remember());
 	$effect(() => language.remember());
 	$effect(() => {

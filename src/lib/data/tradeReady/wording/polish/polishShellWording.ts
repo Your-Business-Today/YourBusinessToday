@@ -12,7 +12,8 @@ export const polishShellWording: ShellWording = {
 		statements: 'Zaświadczenia',
 		setUp: 'Pierwsze kroki',
 		keyDates: 'Ważne terminy',
-		whoToCall: 'Gdzie dzwonić'
+		whoToCall: 'Gdzie dzwonić',
+		account: 'Moje konto'
 	},
 	pageTitle: 'Trade Ready: darmowa lista CIS i narzędzia dla podwykonawców | Your Business Today',
 	pageDescription:
