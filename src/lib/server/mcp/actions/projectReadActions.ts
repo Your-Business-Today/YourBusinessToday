@@ -8,6 +8,7 @@ import { objectSchema, readOptionalText, readText, textField } from '../actionTy
 import { projectStatusLabels } from '$lib/data/projectStatus';
 import { reachableProject } from '../projectAccess';
 import { topRank } from '$lib/data/topRank';
+import { unjoinedProjectLines } from './describeUnjoinedProjects';
 import { whatReadProjectSays } from './whatReadProjectSays';
 import { projectTypesOrNoneYet } from '$lib/server/projectTypes/projectTypesOrNoneYet';
 import { projectTypePhrase } from '$lib/data/projectTypes/projectTypeWords';
@@ -41,9 +42,11 @@ export const projectReadActions: McpAction[] = [
 			const shown = placedProjects
 				.filter(({ project }) => matchesOrganisationFilter(project.organisationId, filter))
 				.filter(({ project }) => typeKey === null || project.projectType === typeKey);
-			if (shown.length === 0) return noProjectsShown(typeKey);
+			const notOnLines = typeKey === null ? await unjoinedProjectLines(caller, filter) : [];
+			if (shown.length === 0 && notOnLines.length === 0) return noProjectsShown(typeKey);
 			const types = await projectTypesOrNoneYet(caller.supabase);
-			return ['Your projects, in your own priority order:', ...shown.map((placed) => placedProjectLine(placed, types))].join('\n');
+			const yourLines = shown.map((placed) => placedProjectLine(placed, types));
+			return ['Your projects, in your own priority order:', ...yourLines, ...notOnLines].join('\n');
 		}
 	},
 	{
