@@ -13,7 +13,7 @@ import { projectsPageWithin, readProjectsPageScope } from '$lib/server/projects/
 import { projectsTabCookie, rememberedProjectsTab } from '$lib/data/projectsTab';
 import { projectOrderActions } from './projectOrderActions';
 import { addMeActions } from './addMeActions';
-import { projectsYouAreNotOnFor } from '$lib/server/projects/everyProject/administratorsView';
+import { unjoinedProjectsFor } from '$lib/server/projects/everyProject/administratorsView';
 import { readOrganisationChoice } from '$lib/server/organisations/organisationChoiceForm';
 import { setProjectPosition } from '$lib/server/projects/projectShownOrder';
 import { readShownIds, shownIdsField } from '$lib/data/shownIds';
@@ -31,18 +31,18 @@ export const load: PageServerLoad = async ({ locals, parent, cookies, url }) => 
 		const layout = await parent();
 		return readProjectsPageScope(supabase, user.id, url, layout.framePicks);
 	};
-	const [everyWaitingTask, everyProject, organisations, latestKitVersion, scope, projectsYouAreNotOn] = await Promise.all([
+	const [everyWaitingTask, everyProject, organisations, latestKitVersion, scope, unjoinedProjects] = await Promise.all([
 		getTasksWaitingOnYou(supabase, user.id),
 		getProjectsForUser(supabase, user.id, assignedTaskCounts),
 		getPickableOrganisations(supabase),
 		getLatestKitVersion(supabase),
 		readScope(),
-		projectsYouAreNotOnFor(locals, user.id)
+		unjoinedProjectsFor(locals, user.id)
 	]);
 	const { projects, waitingTasks } = projectsPageWithin(everyProject, everyWaitingTask, scope);
 	const companyFilter = companyFilterOf(organisations, scope.organisation);
 	const rememberedTab = rememberedProjectsTab(cookies.get(projectsTabCookie));
-	return { waitingTasks, projects, organisations, latestKitVersion, rememberedTab, companyFilter, projectsYouAreNotOn };
+	return { waitingTasks, projects, organisations, latestKitVersion, rememberedTab, companyFilter, unjoinedProjects };
 };
 
 export const actions: Actions = {

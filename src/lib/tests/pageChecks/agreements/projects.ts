@@ -1,4 +1,4 @@
-import { madeUpListedProjects, projectsListHolding, projectsListWithOneNotOn } from '../madeUp/madeUpProjectsList';
+import { madeUpListedProjects, projectsListHolding, projectsListWithOneUnjoined } from '../madeUp/madeUpProjectsList';
 import type { PageAgreement } from './pageAgreement';
 
 const address = '/projects';
@@ -22,7 +22,7 @@ export const projectsAgreement: PageAgreement = {
 			address,
 			isSignedIn: true,
 			isEmpty: false,
-			madeUp: projectsListWithOneNotOn,
+			madeUp: projectsListWithOneUnjoined,
 			mustShow: ['Projects you are not on', 'Quayside Ferry Bookings'],
 			mustOffer: ['Add me']
 		},

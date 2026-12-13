@@ -21,7 +21,7 @@ export function projectsListHolding(projects: MadeUpRow[]): MadeUpData {
 }
 
 /** A project a colleague owns that the viewer, an administrator, is not on. */
-export const madeUpProjectViewerIsNotOn: MadeUpRow = {
+export const madeUpUnjoinedProject: MadeUpRow = {
 	...project,
 	owner_id: madeUpColleagueId,
 	id: '77777777-7777-4777-8777-000000000021',
@@ -32,6 +32,6 @@ export const madeUpProjectViewerIsNotOn: MadeUpRow = {
 };
 
 /** The Projects page for an administrator, with their own projects and one a colleague owns that they are not on. */
-export function projectsListWithOneNotOn(): MadeUpData {
-	return projectsListHolding([...madeUpListedProjects, madeUpProjectViewerIsNotOn]);
+export function projectsListWithOneUnjoined(): MadeUpData {
+	return projectsListHolding([...madeUpListedProjects, madeUpUnjoinedProject]);
 }

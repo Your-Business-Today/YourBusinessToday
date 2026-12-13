@@ -1,5 +1,5 @@
 import { getProfileFlags } from '$lib/server/auth/getProfileFlags';
-import { getProjectsYouAreNotOn, type ProjectYouAreNotOn } from './getProjectsYouAreNotOn';
+import { getUnjoinedProjects, type UnjoinedProject } from './getUnjoinedProjects';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import type { AddMeAsker } from './addMeToProject';
 
@@ -10,8 +10,8 @@ export async function addMeAskerFor(locals: App.Locals, accountId: string): Prom
 }
 
 /** The projects page's list of projects the person is not on: every one for an administrator, none for anyone else. */
-export async function projectsYouAreNotOnFor(locals: App.Locals, accountId: string): Promise<ProjectYouAreNotOn[]> {
+export async function unjoinedProjectsFor(locals: App.Locals, accountId: string): Promise<UnjoinedProject[]> {
 	const asker = await addMeAskerFor(locals, accountId);
 	if (!asker.isAdmin) return [];
-	return getProjectsYouAreNotOn(supabaseServiceClient(), accountId);
+	return getUnjoinedProjects(supabaseServiceClient(), accountId);
 }

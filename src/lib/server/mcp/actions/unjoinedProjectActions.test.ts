@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { projectReadActions } from './projectReadActions';
-import { addMeToProjectActions } from './addMeToProjectActions';
+import { projectMembershipActions } from './projectMembershipActions';
 import type { McpCaller } from '../resolveMcpCaller';
 
 const { addedMembers, swopt } = vi.hoisted(() => ({
@@ -12,8 +12,8 @@ vi.mock('$lib/server/projects/getProjectsForOwner', () => ({ getProjectsForOwner
 vi.mock('$lib/server/members/getTeamProjects', () => ({ getTeamProjects: async () => [] }));
 vi.mock('$lib/server/projectTypes/projectTypesOrNoneYet', () => ({ projectTypesOrNoneYet: async () => [] }));
 vi.mock('$lib/server/projects/getAssignedTaskCounts', () => ({ getAssignedTaskCounts: async () => ({}) }));
-vi.mock('$lib/server/projects/everyProject/getProjectsYouAreNotOn', () => ({
-	getProjectsYouAreNotOn: async () => [
+vi.mock('$lib/server/projects/everyProject/getUnjoinedProjects', () => ({
+	getUnjoinedProjects: async () => [
 		{ id: swopt.id, name: 'Swopt', status: 'scoping', ownerName: 'Nigel Reilly', organisationId: null, organisationName: '' }
 	]
 }));
@@ -31,7 +31,7 @@ function callerWho(isAdmin: boolean): McpCaller {
 }
 
 function actionNamed(name: string) {
-	const found = [...projectReadActions, ...addMeToProjectActions].find((action) => action.name === name);
+	const found = [...projectReadActions, ...projectMembershipActions].find((action) => action.name === name);
 	if (found === undefined) throw new Error(`No action named ${name}`);
 	return found;
 }

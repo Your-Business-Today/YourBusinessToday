@@ -5,12 +5,12 @@
 	import RecordsCell from '$lib/components/workspace/RecordsCell.svelte';
 	import RecordsTable from '$lib/components/workspace/RecordsTable.svelte';
 	import { addMeAction, addMeFields } from '$lib/data/addMeToProject';
-	import type { ProjectYouAreNotOn } from '$lib/server/projects/everyProject/getProjectsYouAreNotOn';
+	import type { UnjoinedProject } from '$lib/server/projects/everyProject/getUnjoinedProjects';
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
 
-	let { projects }: { projects: ProjectYouAreNotOn[] } = $props();
+	let { projects }: { projects: UnjoinedProject[] } = $props();
 
-	const columns: RecordsColumn<ProjectYouAreNotOn>[] = [
+	const columns: RecordsColumn<UnjoinedProject>[] = [
 		{ key: 'name', label: 'Project', sortValue: (project) => project.name },
 		{ key: 'owner', label: 'Owner', sortValue: (project) => project.ownerName },
 		{ key: 'organisation', label: 'Organisation', isWideOnly: true },
@@ -19,6 +19,7 @@
 	];
 </script>
 
+{#if projects.length > 0}
 <DashboardPanel title="Projects you are not on" count={projects.length} class="mt-8">
 	<RecordsTable
 		label="Projects you are not on"
@@ -42,3 +43,4 @@
 		{/snippet}
 	</RecordsTable>
 </DashboardPanel>
+{/if}

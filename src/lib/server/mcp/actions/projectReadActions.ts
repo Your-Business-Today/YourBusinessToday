@@ -8,7 +8,7 @@ import { objectSchema, readOptionalText, readText, textField } from '../actionTy
 import { projectStatusLabels } from '$lib/data/projectStatus';
 import { reachableProject } from '../projectAccess';
 import { topRank } from '$lib/data/topRank';
-import { projectsYouAreNotOnLines } from './describeProjectsYouAreNotOn';
+import { unjoinedProjectLines } from './describeUnjoinedProjects';
 import { whatReadProjectSays } from './whatReadProjectSays';
 import { projectTypesOrNoneYet } from '$lib/server/projectTypes/projectTypesOrNoneYet';
 import { projectTypePhrase } from '$lib/data/projectTypes/projectTypeWords';
@@ -42,7 +42,7 @@ export const projectReadActions: McpAction[] = [
 			const shown = placedProjects
 				.filter(({ project }) => matchesOrganisationFilter(project.organisationId, filter))
 				.filter(({ project }) => typeKey === null || project.projectType === typeKey);
-			const notOnLines = typeKey === null ? await projectsYouAreNotOnLines(caller, filter) : [];
+			const notOnLines = typeKey === null ? await unjoinedProjectLines(caller, filter) : [];
 			if (shown.length === 0 && notOnLines.length === 0) return noProjectsShown(typeKey);
 			const types = await projectTypesOrNoneYet(caller.supabase);
 			const yourLines = shown.map((placed) => placedProjectLine(placed, types));
