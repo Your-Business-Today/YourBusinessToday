@@ -18,6 +18,7 @@ import { patchPlaceActions } from './actions/patchPlaceActions';
 import { portalActions } from './actions/portalActions';
 import { premisesActions } from './actions/premisesActions';
 import { projectActions } from './actions/projectActions';
+import { projectErrorActions } from './actions/projectErrorActions';
 import { projectLibraryActions } from './actions/projectLibraryActions';
 import { projectMembershipActions } from './actions/projectMembershipActions';
 import { projectPeopleActions } from './actions/projectPeopleActions';
@@ -59,6 +60,7 @@ const everyAction: McpAction[] = [
 	...areaFeedActions,
 	...observationActions,
 	...projectActions,
+	...projectErrorActions,
 	...projectLibraryActions,
 	...projectPeopleActions,
 	...projectMembershipActions,
