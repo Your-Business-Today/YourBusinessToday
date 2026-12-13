@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { tradeReady } from '$lib/client/tradeReady/tradeReadyContext';
 	import FormField from '$lib/components/site/FormField.svelte';
-	import { formatMiles, formatPencePerMile } from '$lib/data/taxCalculator/taxCalculatorFormatting';
+	import { formatPencePerMile } from '$lib/data/taxCalculator/taxCalculatorFormatting';
+	import { formatCount } from '$lib/data/tradeReady/tradeReadyFormatting';
 	import SourceLine from './SourceLine.svelte';
 
 	const context = tradeReady();
@@ -11,7 +12,7 @@
 	const hint = $derived(
 		wording.milesHint({
 			firstRate: formatPencePerMile(mileage.carOrVanFirstMilesRate),
-			firstMiles: formatMiles(mileage.carOrVanFirstMiles),
+			firstMiles: formatCount(mileage.carOrVanFirstMiles),
 			laterRate: formatPencePerMile(mileage.carOrVanLaterMilesRate)
 		})
 	);

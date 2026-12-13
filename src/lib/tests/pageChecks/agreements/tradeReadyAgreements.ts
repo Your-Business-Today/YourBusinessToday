@@ -1,6 +1,7 @@
 import type { PageAgreement } from './pageAgreement';
 import { tradeReadyChecklistAgreement, tradeReadyRefundCheckAgreement } from './tradeReady';
 import { tradeReadyGrossStatusAgreement, tradeReadyMakingTaxDigitalAgreement } from './tradeReadyChecks';
+import { tradeReadyAccountAgreement } from './tradeReadyAccount';
 import { tradeReadyExpensesAgreement } from './tradeReadyExpenses';
 import { tradeReadyKeyDatesAgreement, tradeReadySetUpAgreement, tradeReadyWhoToCallAgreement } from './tradeReadyGuides';
 import { tradeReadyInvoiceAgreement, tradeReadyStatementsAgreement } from './tradeReadyInvoice';
@@ -16,5 +17,6 @@ export const tradeReadyAgreements: PageAgreement[] = [
 	tradeReadyStatementsAgreement,
 	tradeReadySetUpAgreement,
 	tradeReadyKeyDatesAgreement,
-	tradeReadyWhoToCallAgreement
+	tradeReadyWhoToCallAgreement,
+	tradeReadyAccountAgreement
 ];

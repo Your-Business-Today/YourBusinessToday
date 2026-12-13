@@ -22,6 +22,7 @@ export const indexedPublicPagePaths = [
 	tradeReadyPaths.setUp,
 	tradeReadyPaths.keyDates,
 	tradeReadyPaths.whoToCall,
+	tradeReadyPaths.account,
 	'/demo',
 	'/contact',
 	newsletterPath,

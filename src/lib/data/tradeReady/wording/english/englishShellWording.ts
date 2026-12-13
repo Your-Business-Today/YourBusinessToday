@@ -12,7 +12,8 @@ export const englishShellWording: ShellWording = {
 		statements: 'Statements',
 		setUp: 'Get set up',
 		keyDates: 'Key dates',
-		whoToCall: 'Who to call'
+		whoToCall: 'Who to call',
+		account: 'My account'
 	},
 	pageTitle: 'Trade Ready: free CIS checklist and tools for subcontractors | Your Business Today',
 	pageDescription:
@@ -22,5 +23,7 @@ export const englishShellWording: ShellWording = {
 	stillToVerify: '(still to verify)',
 	guidanceOnly: (region, checkedOn) =>
 		`Trade Ready gives general guidance, not tax advice. It does not file anything with HMRC and is not HMRC software. Figures are for ${region}. Every figure is checked against GOV.UK; last checked ${checkedOn}.`,
-	region: 'England, Wales and Northern Ireland'
+	region: 'England, Wales and Northern Ireland',
+	languageLabel: 'Language',
+	translationNote: null
 };

@@ -4,7 +4,8 @@
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import { workingArrangements } from '$lib/data/tradeReady/checklistAnswers';
 	import type { RankedChecklist } from '$lib/data/tradeReady/checklistRanking';
-	import { nextDeadlineAfter } from '$lib/data/tradeReady/nextDeadline';
+	import { isInMakingTaxDigital } from '$lib/data/tradeReady/answerReadings';
+	import { keyDatesAfter } from '$lib/data/tradeReady/keyDates/keyDates';
 	import { asWidth, formatPounds } from '$lib/data/tradeReady/tradeReadyFormatting';
 	import ChecklistBasisLine from './ChecklistBasisLine.svelte';
 	import SummaryStat from './SummaryStat.svelte';
@@ -13,14 +14,15 @@
 	let { ranked, onChangeAnswers }: { ranked: RankedChecklist; onChangeAnswers: () => void } = $props();
 
 	const context = tradeReady();
-	const { checklist } = $derived(context.wording);
+	const { checklist, keyDates } = $derived(context.wording);
 	const { device } = context;
 	const { workingArrangement } = $derived(device.answers);
 	const { sorted, shown } = $derived(ranked);
 	const sortedCount = $derived(sorted.length);
 	const shownCount = $derived(shown.length);
 	const sortedShare = $derived(asWidth(sortedCount / Math.max(1, shownCount)));
-	const deadline = nextDeadlineAfter(new Date());
+	const { kinds } = $derived(keyDates);
+	const [deadline] = $derived(keyDatesAfter(new Date(), isInMakingTaxDigital(device.answers)));
 </script>
 
 <section class="flex flex-col gap-4">
@@ -34,8 +36,8 @@
 	<div class="grid grid-cols-3 gap-2">
 		<SummaryStat figure={formatPounds(ranked.biggestOpenAmount)} label={checklist.biggestItem} />
 		<SummaryStat figure={`${sortedCount}/${shownCount}`} label={checklist.inPlace} />
-		{#if deadline !== null}
-			<SummaryStat figure={`${deadline.daysAway}`} label={checklist.daysTo(deadline.title)} />
+		{#if deadline !== undefined}
+			<SummaryStat figure={`${deadline.daysAway}`} label={checklist.daysTo(kinds[deadline.kind].title)} />
 		{/if}
 	</div>
 	<ChecklistBasisLine basis={ranked.basis} />

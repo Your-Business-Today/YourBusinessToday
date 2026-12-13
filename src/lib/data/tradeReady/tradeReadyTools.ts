@@ -13,5 +13,6 @@ export const tradeReadyTools: TradeReadyTool[] = [
 	{ key: 'statements', path: tradeReadyPaths.statements },
 	{ key: 'setUp', path: tradeReadyPaths.setUp },
 	{ key: 'keyDates', path: tradeReadyPaths.keyDates },
-	{ key: 'whoToCall', path: tradeReadyPaths.whoToCall }
+	{ key: 'whoToCall', path: tradeReadyPaths.whoToCall },
+	{ key: 'account', path: tradeReadyPaths.account }
 ];

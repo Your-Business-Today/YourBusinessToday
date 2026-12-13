@@ -14,7 +14,7 @@ import { nothingRemembered, tradeReadyStorageKey, type RememberedTradeReady } fr
 
 const nothingTyped = nothingRemembered.refundCheck;
 
-/** What the person has typed and ticked, kept on their own device and never sent anywhere. */
+/** What the person has typed and ticked, kept on their own device, and on their account only once they choose to save it there. */
 export class TradeReadyDevice {
 	paid = $state(nothingTyped.paid);
 	deductionChoice = $state<DeductionChoice>(nothingTyped.deductionChoice);
@@ -30,14 +30,10 @@ export class TradeReadyDevice {
 	readonly statements = new StatementsOnDevice();
 	hasRecalled = $state(false);
 
-	recall(): void {
-		const remembered = readStored<RememberedTradeReady>('device', tradeReadyStorageKey, nothingRemembered);
+	recall(fromAccount: RememberedTradeReady | null = null): void {
+		const remembered = fromAccount ?? readStored<RememberedTradeReady>('device', tradeReadyStorageKey, nothingRemembered);
 		const refundCheck = { ...nothingTyped, ...remembered.refundCheck };
-		this.paid = refundCheck.paid;
-		this.deductionChoice = refundCheck.deductionChoice;
-		this.exactDeducted = refundCheck.exactDeducted;
-		this.isUsingExactDeducted = refundCheck.isUsingExactDeducted;
-		this.workCosts = refundCheck.workCosts;
+		Object.assign(this, refundCheck);
 		this.answers = { ...remembered.answers };
 		this.statuses = { ...remembered.statuses };
 		this.recallTools(remembered, refundCheck.paid);
@@ -45,8 +41,13 @@ export class TradeReadyDevice {
 	}
 
 	remember(): void {
+		const { remembered } = this;
+		if (this.hasRecalled) writeStored('device', tradeReadyStorageKey, remembered);
+	}
+
+	get remembered(): RememberedTradeReady {
 		const { refundCheck, answers, statuses, expenses, grossStatus, makingTaxDigital, invoice, statements } = this;
-		const remembered: RememberedTradeReady = {
+		return {
 			refundCheck,
 			expenses: expenses.remembered,
 			grossStatus: grossStatus.remembered,
@@ -56,7 +57,6 @@ export class TradeReadyDevice {
 			answers,
 			statuses
 		};
-		if (this.hasRecalled) writeStored('device', tradeReadyStorageKey, remembered);
 	}
 
 	private recallTools(remembered: RememberedTradeReady, paid: string): void {

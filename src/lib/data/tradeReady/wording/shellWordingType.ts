@@ -1,4 +1,4 @@
-export type ToolKey = 'refundCheck' | 'checklist' | 'expenses' | 'grossStatus' | 'makingTaxDigital' | 'invoice' | 'statements' | 'setUp' | 'keyDates' | 'whoToCall';
+export type ToolKey = 'refundCheck' | 'checklist' | 'expenses' | 'grossStatus' | 'makingTaxDigital' | 'invoice' | 'statements' | 'setUp' | 'keyDates' | 'whoToCall' | 'account';
 
 export type ShellWording = {
 	sectionsLabel: string;
@@ -10,4 +10,6 @@ export type ShellWording = {
 	stillToVerify: string;
 	guidanceOnly: (region: string, checkedOn: string) => string;
 	region: string;
+	languageLabel: string;
+	translationNote: string | null;
 };
