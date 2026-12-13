@@ -10,6 +10,7 @@ import { booksLoansAgreement } from './booksLoans';
 import { booksNewInvoiceAgreement, booksNewScheduleAgreement } from './booksNewInvoices';
 import { booksReportsAgreement } from './booksReports';
 import { clientsAgreement } from './clients';
+import { pickedFirmAgreement, pipelineAgreement } from './pipeline';
 import { organisationDocumentAgreement, projectDocumentAgreement } from './documentSigning';
 import { ideasAgreement } from './ideas';
 import { leadsAgreement } from './leads';
@@ -42,6 +43,8 @@ import { tradeReadyAgreements } from './tradeReadyAgreements';
 export const agreedPages: PageAgreement[] = [
 	leadsAgreement,
 	clientsAgreement,
+	pipelineAgreement,
+	pickedFirmAgreement,
 	projectDeploysAgreement,
 	projectBoardAgreement,
 	projectErrorsAgreement,
