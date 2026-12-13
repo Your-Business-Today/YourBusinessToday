@@ -5,11 +5,11 @@ import type { ProjectStatusFilter } from '$lib/data/projectStatusFilter';
 
 type ProjectNarrowing = Omit<ProjectListFilters, 'status'>;
 
-/** What one person has chosen on the projects page: its tab, the search words and whether finished projects show. */
+/** What one person has chosen on the projects page: its tab and the search words. */
 export abstract class ProjectFilterChoices {
 	#selectedTab = $state('');
 	#statusOnFirstVisit: ProjectStatus;
-	#narrowing = $state<ProjectNarrowing>({ searchText: '', isShowingFinished: false });
+	#narrowing = $state<ProjectNarrowing>({ searchText: '' });
 
 	/** The page opens on the tab the person last had it on, and the first time on the first visit's status. */
 	constructor(rememberedTab: string | null, statusOnFirstVisit: ProjectStatus) {
@@ -39,14 +39,6 @@ export abstract class ProjectFilterChoices {
 
 	set searchText(searchText: string) {
 		this.#narrow({ searchText });
-	}
-
-	get isShowingFinished(): boolean {
-		return this.#narrowing.isShowingFinished;
-	}
-
-	set isShowingFinished(isShowingFinished: boolean) {
-		this.#narrow({ isShowingFinished });
 	}
 
 	protected get filters(): ProjectListFilters {

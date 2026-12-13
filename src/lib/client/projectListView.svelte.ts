@@ -39,13 +39,6 @@ export class ProjectListView extends ProjectFilterChoices {
 		return this.filteredProjects.length;
 	}
 
-	/** Finished projects the other filters would show, whether or not they are hidden. */
-	get finishedCount(): number {
-		const withFinished = this.#projectsMatching({ ...this.filters, isShowingFinished: true });
-		const withoutFinished = this.#projectsMatching({ ...this.filters, isShowingFinished: false });
-		return withFinished.length - withoutFinished.length;
-	}
-
 	get statusCounts(): Map<ProjectStatusFilter, number> {
 		return countByStatusFilter(this.#allProjects(), this.filters);
 	}
