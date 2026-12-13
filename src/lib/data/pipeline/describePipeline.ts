@@ -9,6 +9,7 @@ import { describeSummary } from '../prospectSummary/prospectSummary';
 import { describeFindings } from '../prospectResearch/describeResearch';
 import { findingNumberOf } from './findingNumbers';
 import { paragraphsWithFindings } from '../approaches/paragraphFindings';
+import { approachFooterOf, stopLinkPlaceholder } from '../approaches/approachFooter';
 import type { FirmCard } from './firmCard';
 import { describeRanking } from '../approachRanking/readyRanking';
 import type { PipelineRow, PipelineView } from './pipelineView';
@@ -57,5 +58,6 @@ function describeEmail(card: Omit<FirmCard, 'route'>): string {
 	});
 	const regarding = describeRegarding(regardedNames(card, card.linked, approach));
 	const heading = `The email (${approach.state}, approach ${approach.id}), to ${approach.toEmail}${regarding}:`;
-	return [heading, `Subject: ${approach.subject}`, '', ...lines, '', describeDiscussion(card.discussion)].join('\n');
+	const footer = approachFooterOf(approach.firmName, stopLinkPlaceholder);
+	return [heading, `Subject: ${approach.subject}`, '', ...lines, '', '--', footer, '', describeDiscussion(card.discussion)].join('\n');
 }
