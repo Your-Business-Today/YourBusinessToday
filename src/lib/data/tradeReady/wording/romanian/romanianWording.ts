@@ -15,6 +15,7 @@ import { romanianSetUpWording } from './romanianSetUpWording';
 import { romanianShellWording } from './romanianShellWording';
 import { romanianStatementsWording } from './romanianStatementsWording';
 import { romanianWhoToCallWording } from './romanianWhoToCallWording';
+import { romanianAccountWording } from './romanianAccountWording';
 
 export const romanianWording: TradeReadyWording = {
 	shell: romanianShellWording,
@@ -29,5 +30,6 @@ export const romanianWording: TradeReadyWording = {
 	statements: romanianStatementsWording,
 	setUp: romanianSetUpWording,
 	keyDates: romanianKeyDatesWording,
-	whoToCall: romanianWhoToCallWording
+	whoToCall: romanianWhoToCallWording,
+	account: romanianAccountWording
 };

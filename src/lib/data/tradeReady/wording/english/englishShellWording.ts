@@ -12,7 +12,8 @@ export const englishShellWording: ShellWording = {
 		statements: 'Statements',
 		setUp: 'Get set up',
 		keyDates: 'Key dates',
-		whoToCall: 'Who to call'
+		whoToCall: 'Who to call',
+		account: 'My account'
 	},
 	pageTitle: 'Trade Ready: free CIS checklist and tools for subcontractors | Your Business Today',
 	pageDescription:

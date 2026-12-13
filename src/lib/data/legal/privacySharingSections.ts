@@ -8,6 +8,7 @@ export const privacySharingSections: LegalSection[] = [
 		listItems: [
 			'Supabase — the database, the sign-in, and the storage where attachments and documents live.',
 			'Vercel — hosting of the application.',
+			'Microsoft Azure — hosting, database, file storage and backups for the client portals we run, where the client’s order has us hold the subscription.',
 			'Anthropic — the Claude assistant our staff work with, as described above.',
 			'Stripe — taking card payments for our invoices. Stripe holds your card details itself, to the payment card industry’s security standard (PCI DSS), and shares with us only what a payment was for, its amount and its date.',
 			'beehiiv — which sent YBT Weekly until December 2026 and still holds the addresses of readers who signed up before then.',
