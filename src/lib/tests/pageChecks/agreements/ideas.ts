@@ -6,7 +6,7 @@ const address = '/ideas';
 export const ideasAgreement: PageAgreement = {
 	route: '/ideas',
 	agreed:
-		'The ideas waiting, the stage before a project: each with its summary, the opening of its detail, its category and who had it, a way to add one, to move a project on hold here, and to edit, promote or delete each.',
+		'The ideas waiting, the stage before a project, ranked by priority with the next best first: each with its rank and a way to move it up, down or to the top, its summary, the opening of its detail, its category and who had it, a way to add one, to move a project on hold here, and to edit, promote or delete each.',
 	visits: [
 		{
 			name: 'with ideas waiting',
@@ -15,7 +15,7 @@ export const ideasAgreement: PageAgreement = {
 			isEmpty: false,
 			madeUp: () => ideasHolding(madeUpIdeaRows),
 			mustShow: ['Ideas', 'A racing game for bait boats', 'Two players race bait boats round a lake', 'Game', 'Dog Walking Rota', 'Was a project', 'Service', 'Sam Carter', '10 Dec 2026'],
-			mustOffer: ['New idea', 'Move a project here', 'Edit', 'Promote', 'Delete']
+			mustOffer: ['New idea', 'Move a project here', 'Top', 'Up', 'Down', 'Edit', 'Promote', 'Delete']
 		},
 		{
 			name: 'with no ideas yet',

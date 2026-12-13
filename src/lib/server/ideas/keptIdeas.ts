@@ -20,12 +20,21 @@ function ideaOf(row: Record<string, unknown>): Idea {
 	};
 }
 
-/** Every idea still waiting, the newest first; none until migration 0368 has run. */
+/** Every idea still waiting, in priority order, the best first; none until migrations 0368 and 0370 have run. */
 export async function findIdeas(supabase: SupabaseClient): Promise<Idea[]> {
-	const { data, error } = await supabase.from(ideasTable).select(ideaColumns).is('promoted_at', null).order('created_at', { ascending: false });
+	const waiting = supabase.from(ideasTable).select(ideaColumns).is('promoted_at', null);
+	const { data, error } = await waiting.order('priority', { ascending: true, nullsFirst: false }).order('created_at', { ascending: false });
 	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map(ideaOf);
+}
+
+/** The priority a newly waiting idea takes: below every idea waiting now. */
+export async function bottomIdeaPriority(supabase: SupabaseClient): Promise<number> {
+	const { data, error } = await supabase.from(ideasTable).select('priority').is('promoted_at', null);
+	if (error) throw error;
+	const priorities = data.map((row) => Number(row.priority ?? 0));
+	return Math.max(0, ...priorities) + 1;
 }
 
 /** One waiting idea, or null when none has that id. */

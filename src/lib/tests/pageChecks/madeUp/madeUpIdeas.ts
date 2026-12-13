@@ -9,7 +9,7 @@ const projectOnHold = { id: projectOnHoldId, name: 'Allotment Swap Shop', descri
 
 const idea = { had_by: madeUpViewer.id, had_by_name: 'Sam Carter', promoted_at: null };
 
-/** Two ideas waiting: one had as an idea, and one that was a project and still holds it. */
+/** Two ideas waiting, ranked: one had as an idea, and one that was a project and still holds it. */
 export const madeUpIdeaRows: MadeUpRow[] = [
 	{
 		...idea,
@@ -18,6 +18,7 @@ export const madeUpIdeaRows: MadeUpRow[] = [
 		details: 'Two players race bait boats round a lake, dropping feed on the marks as they go.',
 		category: 'game',
 		project_id: null,
+		priority: 1,
 		created_at: '2026-12-10T09:00:00Z'
 	},
 	{
@@ -27,6 +28,7 @@ export const madeUpIdeaRows: MadeUpRow[] = [
 		details: 'Neighbours share the walks.',
 		category: 'service',
 		project_id: projectMovedId,
+		priority: 2,
 		created_at: '2026-12-08T09:00:00Z'
 	}
 ];

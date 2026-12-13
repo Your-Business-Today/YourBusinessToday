@@ -4,14 +4,14 @@ import type { Project } from '$lib/server/projects/projectRecord';
 import { findPromotedTaskIds } from './findPromotedTaskIds';
 import { liveMerges, type LiveMerge } from './liveMerges';
 import { markTaskLive } from './markTaskLive';
+import { recordTaskLive } from './recordTaskLive';
 import { liveMessage, livePartMessage, promotedLiveMessage, promotionPublishedMessage } from './mergeDeployMessages';
-import type { MergeDeploy } from './mergeDeploy';
 import { readRecentMerges } from './readMergeDeploys';
 
 /**
  * Brings live every merge on the project whose checks have now passed, or on which no check started: a promoted task
  * is marked live, all the tasks of one deploy at one moment and each at the first deploy that carried it, and a task
- * merged straight into the default branch is marked done, unless its lifecycle says parts are still left.
+ * merged straight into the default branch is marked done and live, unless its lifecycle says parts are still left.
  */
 export async function bringMergesLive(supabase: SupabaseClient, project: Project): Promise<string[]> {
 	const { merges, checks } = await readRecentMerges(supabase, project.id);
@@ -40,7 +40,9 @@ async function bringPromotedTaskLive(supabase: SupabaseClient, project: Project,
 	await markTaskLive(supabase, merge.taskId, project, merge.liveAt, tellPromotion(project, merge.pullRequestUrl));
 }
 
-async function finishMergedTask(supabase: SupabaseClient, project: Project, merge: MergeDeploy): Promise<void> {
+async function finishMergedTask(supabase: SupabaseClient, project: Project, merge: LiveMerge) {
 	const sentences = { finished: liveMessage(project), shipped: livePartMessage(project) };
-	await finishMergedWork(supabase, { taskId: merge.taskId, authorAccountId: project.ownerId, ...sentences });
+	const isDone = await finishMergedWork(supabase, { taskId: merge.taskId, authorAccountId: project.ownerId, ...sentences });
+	if (!isDone) return;
+	await recordTaskLive(supabase, merge.taskId, merge.liveAt);
 }

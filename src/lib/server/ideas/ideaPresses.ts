@@ -3,7 +3,8 @@ import { getProject } from '$lib/server/projects/getProject';
 import { addIdea, changeIdea, removeIdea } from './ideaCommands';
 import { moveProjectToIdeas, promoteIdea } from './ideaProjectCommands';
 import { ideaPress } from './ideaPress';
-import { ideaAdded, ideaDeleted, ideaSaved, movedToIdeas, noProjectToMove, promotedWords } from './ideaWords';
+import { moveIdeaInRanking } from './ideaRankCommands';
+import { ideaAdded, ideaDeleted, ideaMoved, ideaSaved, movedToIdeas, noProjectToMove, promotedWords } from './ideaWords';
 import type { MovedProject } from './ideaProjectCommands';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -28,5 +29,6 @@ export const ideaPresses = {
 	changeIdea: ideaPress((supabase, _accountId, input) => changeIdea(supabase, idOf(input, ideaFormFields.ideaId), input), () => ideaSaved),
 	deleteIdea: ideaPress((supabase, _accountId, input) => removeIdea(supabase, idOf(input, ideaFormFields.ideaId)), () => ideaDeleted),
 	promoteIdea: ideaPress((supabase, accountId, input) => promoteIdea(supabase, accountId, idOf(input, ideaFormFields.ideaId), new Date()), promotedWords),
-	moveProjectToIdeas: ideaPress(moveProjectTheyReach, (moved) => movedToIdeas(moved.projectName))
+	moveProjectToIdeas: ideaPress(moveProjectTheyReach, (moved) => movedToIdeas(moved.projectName)),
+	moveIdea: ideaPress((supabase, _accountId, input) => moveIdeaInRanking(supabase, input), () => ideaMoved)
 };
