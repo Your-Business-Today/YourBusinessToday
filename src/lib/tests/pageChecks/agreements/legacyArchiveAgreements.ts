@@ -1,5 +1,11 @@
 import { jbbArchiveHomeAgreement, jbbArchiveNotYetAgreement } from './jbbArchive';
 import { jbbArchiveProjectSettingsAgreement, jbbArchiveProjectsAgreement } from './jbbArchiveProjects';
+import {
+	jbbArchiveGeneralRegisterAgreement,
+	jbbArchiveRequestAgreement,
+	jbbArchiveRfiRegisterAgreement,
+	jbbArchiveRfisAgreement
+} from './jbbArchiveRequests';
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
 import type { PageAgreement } from './pageAgreement';
@@ -14,5 +20,9 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveHomeAgreement,
 	jbbArchiveNotYetAgreement,
 	jbbArchiveProjectsAgreement,
-	jbbArchiveProjectSettingsAgreement
+	jbbArchiveProjectSettingsAgreement,
+	jbbArchiveRfiRegisterAgreement,
+	jbbArchiveGeneralRegisterAgreement,
+	jbbArchiveRequestAgreement,
+	jbbArchiveRfisAgreement
 ];
