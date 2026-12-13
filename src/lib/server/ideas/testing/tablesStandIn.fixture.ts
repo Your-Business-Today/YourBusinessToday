@@ -7,16 +7,26 @@ type Answer = { data: unknown; error: null };
 
 let rowsKept = 0;
 
+const lastOfAll = Number.MAX_SAFE_INTEGER;
+
+/** A value as it sorts: a number by its size, a missing value after everything, and any other by its text. */
+function sortKeyOf(value: unknown): number | string {
+	if (value === null || value === undefined) return lastOfAll;
+	if (typeof value === 'number') return value;
+	return String(value);
+}
+
 /** One question put to a stand-in table: its filters gather as they are chained, and it answers when awaited. */
 class TableQuestion implements PromiseLike<Answer> {
 	private readonly tests: RowTest[] = [];
 	private change: ((rows: StandInRow[]) => StandInRow[]) | null = null;
+	private readonly orderings: { column: string; isAscending: boolean }[] = [];
 
 	constructor(private readonly rows: StandInRow[]) {}
 
 	private matching = (test: RowTest) => (this.tests.push(test), this);
 	select = () => this;
-	order = () => this;
+	order = (column: string, options: { ascending?: boolean } = {}) => (this.orderings.push({ column, isAscending: options.ascending !== false }), this);
 	eq = (column: string, value: unknown) => this.matching((row) => row[column] === value);
 	is = (column: string, value: unknown) => this.matching((row) => (row[column] ?? null) === value);
 	not = (column: string, _operator: string, value: unknown) => this.matching((row) => (row[column] ?? null) !== value);
@@ -38,8 +48,15 @@ class TableQuestion implements PromiseLike<Answer> {
 		return this;
 	}
 
+	private comparedBy = (first: StandInRow, second: StandInRow): number => {
+		const differing = this.orderings.find(({ column }) => first[column] !== second[column]);
+		if (differing === undefined) return 0;
+		const isFirstBefore = sortKeyOf(first[differing.column]) < sortKeyOf(second[differing.column]);
+		return isFirstBefore === differing.isAscending ? -1 : 1;
+	};
+
 	private answered(): StandInRow[] {
-		const matched = this.rows.filter((row) => this.tests.every((test) => test(row)));
+		const matched = this.rows.filter((row) => this.tests.every((test) => test(row))).sort(this.comparedBy);
 		return this.change === null ? matched : this.change(matched);
 	}
 

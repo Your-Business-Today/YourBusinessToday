@@ -4,6 +4,7 @@ export const controlIconPaths = {
 	arrowLeft: ['M19 12H5', 'm11 5-7 7 7 7'],
 	arrowUp: ['M12 20V4', 'm5 11 7-7 7 7'],
 	arrowDown: ['M12 4v16', 'm5 13 7 7 7-7'],
+	arrowToTop: ['M5 4h14', 'M12 20V9', 'm6 14 6-6 6 6'],
 	arrowUpRight: ['M7 17 17 7', 'M8 7h9v9'],
 	bell: ['M6 17V10a6 6 0 0 1 12 0v7', 'M3.5 17h17', 'M10 20.5h4'],
 	branch: ['M6 3v18', 'M18 9v3H6', 'M18 3a3 3 0 1 0 0 6a3 3 0 1 0 0-6z'],

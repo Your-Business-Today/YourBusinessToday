@@ -20,3 +20,5 @@ export function promotedWords(promoted: { projectName: string; wasProjectBefore:
 	if (promoted.wasProjectBefore) return `"${promoted.projectName}" is a project again, in Scoping, with everything it held.`;
 	return `"${promoted.projectName}" is now a project of yours, in Scoping.`;
 }
+export const ideaMoved = 'Idea moved.';
+export const ideaCannotMove = 'That idea is already as far as it goes in the list as shown.';
