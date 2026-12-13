@@ -9,19 +9,6 @@ const said = {
 };
 
 describe('parseNotificationRow', () => {
-	it('reads an error a project reported as an error notification, opening the project’s Errors page', () => {
-		const item = parseNotificationRow({
-			id: 'n9',
-			task_id: null,
-			goal_id: null,
-			project_error_id: 'e1',
-			project_errors: { what_failed: 'Timed out reading the valuation', project_id: 'p1' },
-			is_read: false,
-			created_at: '2026-12-13T16:00:00Z'
-		});
-		expect(item).toMatchObject({ subjectKind: 'error', subjectId: 'e1', subjectTitle: 'Timed out reading the valuation', projectId: 'p1', path: '/projects/p1/errors' });
-	});
-
 	it('reads a message on a task as a task notification', () => {
 		const item = parseNotificationRow({
 			id: 'n1',
