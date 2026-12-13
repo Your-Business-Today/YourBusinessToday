@@ -9,6 +9,11 @@ export async function readFilesNamedByRow(supabase: SupabaseClient, archiveId: s
 	const values = Object.entries(row.fields);
 	const paths = values.flatMap(([, value]) => fileReferencesIn(value).map(({ filePath }) => filePath));
 	const files = await readFilesAtPaths(supabase, archiveId, [...new Set(paths)]);
-	const named = values.map(([column, value]) => [column, fileNamedBy(value, files)] as const);
-	return Object.fromEntries(named.filter(([, file]) => file !== null));
+	const named = values.flatMap(([column, value]) => columnNamingFile(column, fileNamedBy(value, files)));
+	return Object.fromEntries(named);
+}
+
+function columnNamingFile(column: string, file: ArchivedFile | null): [string, ArchivedFile][] {
+	if (file === null) return [];
+	return [[column, file]];
 }
