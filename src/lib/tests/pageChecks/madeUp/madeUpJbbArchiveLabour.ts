@@ -32,7 +32,7 @@ const madeUpTimesheet = (timesheetId: string, workerId: string, day: string, sta
 	...more
 });
 
-const labourTables: MadeUpExport = {
+export const labourTables: MadeUpExport = {
 	Workers: [
 		madeUpWorker('mu-worker-morgan', 'Made-up Morgan Lee', { ContactEmail: 'morgan@made-up.example', SubcontractorId: 'mu-sub-1' }),
 		madeUpWorker('mu-worker-quinn', 'Made-up Quinn Ash', { IsSoleTrader: 'true', HourlyRate: '20' }),
