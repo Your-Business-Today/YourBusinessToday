@@ -4,6 +4,10 @@ export const nothingReported = "Nothing has been reported. Errors appear here on
 
 export const reportingKeyTitle = 'Reporting key';
 
+export const howReportsArrive = 'The project’s system reports each error to YBT with this project’s reporting key, and each one lands in the log above.';
+
+export const whereReportsGo = 'It sends each report here, with the key as a bearer token:';
+
 export const keyShownOnce = 'Copy this key into the system’s settings now: it is shown once, and only its fingerprint is kept.';
 
 export const onlyOwnerMakesKey = 'Only the owner of the project can make its reporting key.';
