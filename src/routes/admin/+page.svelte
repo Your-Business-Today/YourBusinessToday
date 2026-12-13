@@ -2,6 +2,7 @@
 	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import AdminUserRow from '$lib/components/admin/AdminUserRow.svelte';
 	import BuildModelsPanel from '$lib/components/admin/BuildModelsPanel.svelte';
+	import WaysBackInPanel from '$lib/components/admin/WaysBackInPanel.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 
 	let { data, form } = $props();
@@ -13,9 +14,9 @@
 
 <div class="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-16">
 	<div class="flex flex-col gap-2">
-		<div class="flex items-baseline justify-between gap-3">
+		<div class="flex flex-wrap items-baseline justify-between gap-3">
 			<PageTitle>Admin</PageTitle>
-			<div class="flex items-baseline gap-4">
+			<div class="flex flex-wrap items-baseline gap-4">
 				<a
 					href="/admin/stripe-payments"
 					class="font-display text-xs text-ink-subtle underline transition hover:text-ink"
@@ -42,6 +43,7 @@
 		</p>
 	</div>
 	<FormOutcomeNote message={form?.message} />
+	<WaysBackInPanel waysBackIn={data.waysBackIn} />
 	<BuildModelsPanel settings={data.buildModels} />
 	<ul class="flex flex-col divide-y divide-line rounded-md border border-line">
 		{#each data.users as user (user.email)}

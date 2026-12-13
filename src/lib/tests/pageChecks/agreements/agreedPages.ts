@@ -30,6 +30,7 @@ import { staffRegisterAgreement } from './staffRegister';
 import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } from './salesQuotes';
 import { leadQuoteTabAgreement } from './leadQuoteTab';
 import { accountAgreement, secondStepAgreement } from './secondStep';
+import { adminAgreement } from './admin';
 import { taxCalculatorAgreement } from './taxCalculator';
 import { tradeReadyChecklistAgreement, tradeReadyRefundCheckAgreement } from './tradeReady';
 import type { PageAgreement } from './pageAgreement';
@@ -80,6 +81,7 @@ export const agreedPages: PageAgreement[] = [
 	legacyDataRowAgreement,
 	accountAgreement,
 	secondStepAgreement,
+	adminAgreement,
 	tradeReadyRefundCheckAgreement,
 	tradeReadyChecklistAgreement,
 	taxCalculatorAgreement

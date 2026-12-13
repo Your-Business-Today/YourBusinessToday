@@ -8,7 +8,7 @@
 
 <li class="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
 	<div class="min-w-0">
-		<p class="truncate font-display">
+		<p class="font-display break-all">
 			{user.email}
 			{#if user.isAdmin}
 				<span class="ml-2 rounded bg-negative-ground px-2 py-0.5 text-xs text-negative">admin</span>
