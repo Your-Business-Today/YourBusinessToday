@@ -1,4 +1,5 @@
 import type { CorporationTaxRules, DividendRules, EmployerNationalInsuranceRules } from './companyRuleTypes';
+import type { ConstructionIndustrySchemeRules, GrossPaymentStatusRules } from './constructionRuleTypes';
 
 export type TaxYearName = '2025/26' | '2026/27';
 
@@ -92,4 +93,6 @@ export type TaxYearRules = {
 	corporationTax: CorporationTaxRules;
 	dividends: DividendRules;
 	employerNationalInsurance: EmployerNationalInsuranceRules;
+	constructionIndustryScheme: ConstructionIndustrySchemeRules;
+	grossPaymentStatus: GrossPaymentStatusRules;
 };
