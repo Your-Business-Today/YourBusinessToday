@@ -14,9 +14,12 @@ export class ErrorLogStandIn {
 
 	private question(rows: Row[]) {
 		const tests: ((row: Row) => boolean)[] = [];
-		const answer = (): Answer => ({ data: rows.filter((row) => tests.every((test) => test(row))), error: null });
+		const changes: Row[] = [];
+		const matched = () => rows.filter((row) => tests.every((test) => test(row)));
+		const answer = (): Answer => ({ data: matched().map((row) => Object.assign(row, ...changes)), error: null });
 		const question = {
 			select: () => question,
+			update: (values: Row) => (changes.push(values), question),
 			eq: (column: string, value: unknown) => (tests.push((row) => row[column] === value), question),
 			maybeSingle: async (): Promise<Answer> => ({ data: (answer().data as Row[])[0] ?? null, error: null }),
 			then: (onAnswered: (answered: Answer) => unknown) => Promise.resolve(answer()).then(onAnswered),

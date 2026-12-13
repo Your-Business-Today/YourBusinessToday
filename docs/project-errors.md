@@ -34,3 +34,9 @@ The same failure in the same place (`whatFailed` and `whereFailed`) is one line,
 - `src/lib/server/mcp/actions/projectErrorActions.ts`: the connector's actions.
 
 YBT's own server errors are kept apart, in `server_errors` (`src/lib/server/serverErrors/`): one row per failure a person saw, under the reference its error page showed them, read by administrators. The project error log answers a different question, which errors a client's system keeps throwing, so it is a log of its own beside that one rather than an extension of it.
+
+## Notices and resolving
+
+A new error, or a resolved one that happens again, rings the bell of the project's owner and every member, as a message on a task does (`migrations/0391_project_error_notices.sql`). One unread notice per person per error: an error reported a thousand times rings once until it is read. Opening the notice marks it read for that person and opens the Errors page.
+
+Anyone on the project marks an open error resolved, with *Mark resolved* on the page or `resolve_project_error` through the connector; both call `resolveProjectError`. Resolving deletes the error's notices for everyone, as a task marked done clears its own, and the line stays in the log as resolved. The connector self-check reads `list_project_errors` on every production deploy.

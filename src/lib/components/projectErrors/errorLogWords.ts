@@ -1,3 +1,5 @@
+import type { ProjectError } from '$lib/data/projectErrors/projectError';
+
 export const errorsTitle = 'Errors';
 
 export const nothingReported = "Nothing has been reported. Errors appear here once the project's system reports them with its key.";
@@ -19,4 +21,16 @@ export function keyStanding(keyMadeAt: string | null, madeOn: string): string {
 
 export function makeKeyLabel(keyMadeAt: string | null): string {
 	return keyMadeAt === null ? 'Make a key' : 'Make a new key';
+}
+
+export const resolveLabel = 'Mark resolved';
+
+const noRelease = 'no release given';
+const noRole = 'no role given';
+
+/** The release and signed-in role the latest report of an error gave, in a line. */
+export function latestReportWords(error: Pick<ProjectError, 'release' | 'signedInRole'>): string {
+	const release = error.release === '' ? noRelease : `Release ${error.release}`;
+	const role = error.signedInRole === '' ? noRole : `signed in as ${error.signedInRole}`;
+	return `${release} · ${role}`;
 }
