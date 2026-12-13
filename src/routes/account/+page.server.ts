@@ -7,8 +7,10 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	await requireUser(locals);
+	const secondStep = await locals.readSecondStep();
 	return {
-		displayName: await getDisplayName(locals.supabase)
+		displayName: await getDisplayName(locals.supabase),
+		secondStepMethod: secondStep.method
 	};
 };
 

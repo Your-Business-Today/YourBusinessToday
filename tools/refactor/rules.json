@@ -435,7 +435,7 @@
       "src/routes/api/stripe-webhook/+server.ts",
       "src/routes/api/github-webhook/+server.ts",
       "src/routes/oauth/**/*.ts",
-      "src/routes/sign/**/*.ts",
+      "src/routes/sign/**/*.ts", "src/routes/account/second-step/**/*.ts",
       "src/routes/api/watch/*/+server.ts",
       "**/*.test.ts"
     ],
