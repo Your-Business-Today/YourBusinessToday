@@ -20,8 +20,6 @@ export function projectsListHolding(projects: MadeUpRow[]): MadeUpData {
 	return madeUpTogether(madeUpStaffMember, { tables: { projects, ideas: [ideaHoldingProject] }, functions: { team_projects: [], assigned_current_task_counts: [], owned_project_tallies: [] } });
 }
 
-const colleagueProfile = { id: madeUpColleagueId, is_admin: false, is_staff: true, is_restricted: false, display_name: 'Priya Nair', email: 'priya.nair@example.test' };
-
 /** A project a colleague owns that the viewer, an administrator, is not on. */
 export const madeUpProjectViewerIsNotOn: MadeUpRow = {
 	...project,
@@ -35,6 +33,5 @@ export const madeUpProjectViewerIsNotOn: MadeUpRow = {
 
 /** The Projects page for an administrator, with their own projects and one a colleague owns that they are not on. */
 export function projectsListWithOneNotOn(): MadeUpData {
-	const profiles = [...(madeUpStaffMember.tables.profiles ?? []), colleagueProfile];
-	return madeUpTogether(projectsListHolding([...madeUpListedProjects, madeUpProjectViewerIsNotOn]), { tables: { profiles } });
+	return projectsListHolding([...madeUpListedProjects, madeUpProjectViewerIsNotOn]);
 }

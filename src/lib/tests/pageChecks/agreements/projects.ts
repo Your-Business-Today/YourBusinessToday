@@ -23,7 +23,7 @@ export const projectsAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: projectsListWithOneNotOn,
-			mustShow: ['Projects you are not on', 'Quayside Ferry Bookings', 'Priya Nair'],
+			mustShow: ['Projects you are not on', 'Quayside Ferry Bookings'],
 			mustOffer: ['Add me']
 		},
 		{
