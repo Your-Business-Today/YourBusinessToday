@@ -6,6 +6,8 @@ export type ArchiveTable = {
 	archiveId: string;
 	tableName: string;
 	columns: ManifestColumn[];
+	columnNames: string[];
+	columnCount: number;
 	declaredRowCount: number;
 	loadedRowCount: number;
 	hasArrived: boolean;
@@ -23,11 +25,14 @@ export const archiveRowColumns = 'row_number, fields';
 
 /** An archived table from its row. */
 export function parseArchiveTable(row: Record<string, unknown>): ArchiveTable {
+	const columns = (row.columns as ManifestColumn[]) ?? [];
 	return {
 		id: String(row.id),
 		archiveId: String(row.archive_id),
 		tableName: String(row.table_name),
-		columns: (row.columns as ManifestColumn[]) ?? [],
+		columns,
+		columnNames: columns.map(({ name }) => name),
+		columnCount: columns.length,
 		declaredRowCount: Number(row.declared_row_count),
 		loadedRowCount: Number(row.loaded_row_count ?? 0),
 		hasArrived: row.arrived_at !== null,

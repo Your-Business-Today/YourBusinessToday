@@ -1,6 +1,6 @@
 import { LegacyArchiveRowLimits } from '$lib/legacyArchives/legacyArchiveLimits';
 import type { ArchiveRow, ArchiveTable } from './archiveTableRecord';
-import type { ArchiveRowLoadingStore } from './archiveRowLoadingStore';
+import type { ArchiveRowLoadingStore } from './loadLegacyArchiveRows';
 import type { ArchiveRowsQuery } from '$lib/legacyArchives/archiveRowsQuery';
 import type { LegacyArchive } from './legacyArchiveRecord';
 
@@ -27,7 +27,8 @@ export const madeUpCsvs: Record<string, string> = {
 
 function arrivedTable(name: string, declaredRowCount: number): ArchiveTable {
 	const columns = [{ name: 'Id', type: 'int' }, { name: name === 'Jobs' ? 'Title' : 'Name', type: 'nvarchar(200)' }];
-	return { id: `table-${name}`, archiveId: finishedArchive.id, tableName: name, columns, declaredRowCount, loadedRowCount: 0, hasArrived: true, isLoaded: false };
+	const columnNames = columns.map((column) => column.name);
+	return { id: `table-${name}`, archiveId: finishedArchive.id, tableName: name, columns, columnNames, columnCount: columns.length, declaredRowCount, loadedRowCount: 0, hasArrived: true, isLoaded: false };
 }
 
 /** The rows of an archive's tables held in memory: loaded as the database's function loads them, and read as its queries read them. */

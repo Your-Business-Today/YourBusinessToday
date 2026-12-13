@@ -20,17 +20,18 @@ export function describeArchivedTables(archives: LegacyArchive[], tables: Archiv
 }
 
 function describeOneArchive(archive: LegacyArchive, tables: ArchiveTable[]): string {
-	const lines = tables.map((table) => `- ${table.tableName} (table id ${table.id}): ${table.columns.length} columns. ${describeRowsLoaded(table)}.`);
+	const lines = tables.map((table) => `- ${table.tableName} (table id ${table.id}): ${table.columnCount} columns. ${describeRowsLoaded(table)}.`);
 	return [`${capitalised(describeArchive(archive))}, ${tables.length} tables:`, ...lines].join('\n');
 }
 
 /** One page of a table's rows, each with its place in the CSV and its fields by name. */
 export function describeRowsPage(table: ArchiveTable, query: ArchiveRowsQuery, page: ArchiveRowsPage): string {
-	const pageCount = archiveRowsPageCount(page.matchingRowCount);
-	const matching = query.search === '' ? `${page.matchingRowCount} rows` : `${page.matchingRowCount} rows match "${query.search}"`;
+	const { rows, matchingRowCount } = page;
+	const pageCount = archiveRowsPageCount(matchingRowCount);
+	const matching = query.search === '' ? `${matchingRowCount} rows` : `${matchingRowCount} rows match "${query.search}"`;
 	const opening = `${table.tableName}: ${matching}. Page ${query.pageNumber} of ${pageCount}.`;
-	if (page.rows.length === 0) return `${opening} No rows on this page.`;
-	return [opening, ...page.rows.map(describeRowInLine)].join('\n');
+	if (rows.length === 0) return `${opening} No rows on this page.`;
+	return [opening, ...rows.map(describeRowInLine)].join('\n');
 }
 
 /** One row in full, every column in the table's order with the value the export gave it. */

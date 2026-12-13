@@ -41,8 +41,9 @@ export async function readArchivedTable(supabase: SupabaseClient, tableId: strin
 export async function readArchivedRowsPage(supabase: SupabaseClient, table: ArchiveTable, query: ArchiveRowsQuery): Promise<ArchiveRowsPage> {
 	const { rowsPerPage } = LegacyArchiveRowLimits;
 	const firstPlace = (query.pageNumber - 1) * rowsPerPage;
+	const searchPattern = `%${likePatternOf(query.search)}%`;
 	let request = supabase.from(tables.archivedRows).select(archiveRowColumns, { count: 'exact' }).eq('archive_table_id', table.id);
-	if (query.search !== '') request = request.ilike('row_words', `%${likePatternOf(query.search)}%`);
+	if (query.search !== '') request = request.ilike('row_words', searchPattern);
 	if (query.sortColumn !== null) request = request.order(`fields->>"${query.sortColumn}"`, { ascending: !query.isDescending });
 	const { data, error, count } = await request.order('row_number', { ascending: true }).range(firstPlace, firstPlace + rowsPerPage - 1);
 	if (error !== null) throw error;

@@ -11,15 +11,30 @@ const memory = vi.hoisted(() => ({ current: null as unknown as MemoryArchiveRows
 vi.mock('$lib/server/projects/getProject', () => ({ getProject: async (_supabase: unknown, id: string) => ({ id, name: 'Harbour' }) }));
 vi.mock('$lib/server/legacyArchives/supabaseArchiveRows', () => ({ readArchiveById: async (_supabase: unknown, id: string) => (id === finishedArchive.id ? finishedArchive : null) }));
 vi.mock('$lib/server/legacyArchives/legacyArchiveStoreFor', () => ({ legacyArchiveStoreFor: () => ({ readArchive: async () => finishedArchive }) }));
-vi.mock('$lib/server/legacyArchives/supabaseArchiveRowLoading', () => ({ archiveRowLoadingStoreFor: () => memory.current.loadingStore }));
+vi.mock('$lib/server/legacyArchives/supabaseArchiveRowLoading', () => ({ archiveRowLoadingStoreFor: () => currentRows().loadingStore }));
 vi.mock('$lib/server/legacyArchives/supabaseArchiveReading', () => ({
 	readArchivesOnProject: async (_supabase: unknown, projectId: string) => (projectId === finishedArchive.projectId ? [finishedArchive] : []),
-	readTablesOfArchives: async () => memory.current.tables,
-	readArchivedTable: async (_supabase: unknown, id: string) => memory.current.tables.find((table) => table.id === id) ?? null,
-	readArchivedRowsPage: async (_supabase: unknown, table: ArchiveTable, query: ArchiveRowsQuery) => memory.current.page(table, query),
-	readArchivedRow: async (_supabase: unknown, table: ArchiveTable, rowNumber: number) =>
-		memory.current.rows.get(table.id)?.find((row) => row.rowNumber === rowNumber) ?? null
+	readTablesOfArchives: async () => currentRows().tables,
+	readArchivedTable: async (_supabase: unknown, id: string) => tableWithId(id),
+	readArchivedRowsPage: async (_supabase: unknown, table: ArchiveTable, query: ArchiveRowsQuery) => currentRows().page(table, query),
+	readArchivedRow: async (_supabase: unknown, table: ArchiveTable, rowNumber: number) => rowAt(table, rowNumber)
 }));
+
+function currentRows(): MemoryArchiveRows {
+	const { current } = memory;
+	return current;
+}
+
+function tableWithId(id: string): ArchiveTable | null {
+	const { tables } = currentRows();
+	return tables.find((table) => table.id === id) ?? null;
+}
+
+function rowAt(table: ArchiveTable, rowNumber: number) {
+	const { rows } = currentRows();
+	const kept = rows.get(table.id) ?? [];
+	return kept.find((row) => row.rowNumber === rowNumber) ?? null;
+}
 
 const everyAction = [...legacyArchiveActions, ...legacyArchiveReadActions];
 

@@ -28,18 +28,20 @@ export async function loadLegacyDataShelf({ locals, params }: ProjectEvent): Pro
 
 /** One archived table as a page of its rows, sorted and searched as the address asks. */
 export async function loadArchivedTablePage(event: TableEvent & { url: URL }) {
+	const { locals, url } = event;
 	const { project, table, archive } = await reachArchivedTable(event);
-	const query = readArchiveRowsQuery(archiveRowsAskedIn(event.url), table.columns.map(({ name }) => name));
+	const query = readArchiveRowsQuery(archiveRowsAskedIn(url), table.columnNames);
 	if (typeof query === 'string') error(notReadable, query);
-	const page = await readArchivedRowsPage(event.locals.supabase, table, query);
+	const page = await readArchivedRowsPage(locals.supabase, table, query);
 	return { project, archive, table, query, rows: page.rows, matchingRowCount: page.matchingRowCount, pageCount: archiveRowsPageCount(page.matchingRowCount) };
 }
 
 /** One row of an archived table in full. */
 export async function loadArchivedRowPage(event: TableEvent & { params: { rowNumber: string } }) {
+	const { locals, params } = event;
 	const { project, table, archive } = await reachArchivedTable(event);
-	const rowNumber = Number(event.params.rowNumber);
-	const row = Number.isInteger(rowNumber) ? await readArchivedRow(event.locals.supabase, table, rowNumber) : null;
+	const rowNumber = Number(params.rowNumber);
+	const row = Number.isInteger(rowNumber) ? await readArchivedRow(locals.supabase, table, rowNumber) : null;
 	if (row === null) error(notFound, 'Row not found');
 	return { project, archive, table, row };
 }

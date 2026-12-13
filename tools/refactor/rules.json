@@ -447,7 +447,8 @@
       "src/lib/server/conversations/**",
       "src/lib/server/agent/**",
       "src/lib/server/mcp/**",
-      "src/lib/server/documentReviews/documentReviewStore.ts"
+      "src/lib/server/documentReviews/documentReviewStore.ts",
+      "src/lib/server/legacyArchives/supabaseArchiveRowLoading.ts"
     ]
   }
 }

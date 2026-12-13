@@ -11,7 +11,7 @@
 	const columns: RecordsColumn<ArchiveTable>[] = [
 		{ key: 'name', label: 'Table', sortValue: (table) => table.tableName },
 		{ key: 'rows', label: 'Rows', isFigure: true, sortValue: (table) => table.declaredRowCount },
-		{ key: 'columns', label: 'Columns', isFigure: true, isWideOnly: true, sortValue: (table) => table.columns.length },
+		{ key: 'columns', label: 'Columns', isFigure: true, isWideOnly: true, sortValue: (table) => table.columnCount },
 		{ key: 'loaded', label: 'Loaded' }
 	];
 </script>
@@ -28,7 +28,7 @@
 	{#snippet cells(table)}
 		<RecordsCell kind="link"><a href={archivedTableHref(projectId, table.id)}>{table.tableName}</a></RecordsCell>
 		<RecordsCell kind="figure" label="Rows">{table.declaredRowCount}</RecordsCell>
-		<RecordsCell kind="figure" label="Columns" isWideOnly>{table.columns.length}</RecordsCell>
+		<RecordsCell kind="figure" label="Columns" isWideOnly>{table.columnCount}</RecordsCell>
 		<RecordsCell label="Loaded">{describeRowsLoaded(table)}</RecordsCell>
 	{/snippet}
 </RecordsTable>

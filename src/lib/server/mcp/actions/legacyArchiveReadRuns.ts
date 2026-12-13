@@ -21,7 +21,7 @@ export async function listArchivedTables(caller: McpCaller, input: Input): Promi
 }
 
 export const readRowsPage = onReachableTable(async (caller, table, input) => {
-	const query = readArchiveRowsQuery(input, table.columns.map(({ name }) => name));
+	const query = readArchiveRowsQuery(input, table.columnNames);
 	if (typeof query === 'string') return `Not read: ${query}.`;
 	return describeRowsPage(table, query, await readArchivedRowsPage(caller.supabase, table, query));
 });

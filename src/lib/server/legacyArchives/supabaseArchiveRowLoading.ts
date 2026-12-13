@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { archiveFolder, legacyArchiveBucket } from './legacyArchiveBucket';
 import { archiveTableColumns, parseArchiveTable } from './archiveTableRecord';
-import type { ArchiveRowLoadingStore } from './archiveRowLoadingStore';
+import type { ArchiveRowLoadingStore } from './loadLegacyArchiveRows';
 
 /** The rows of an archive's tables loaded from their CSVs in the private bucket, through the function only the server may run. */
 export function archiveRowLoadingStoreFor(supabase: SupabaseClient): ArchiveRowLoadingStore {

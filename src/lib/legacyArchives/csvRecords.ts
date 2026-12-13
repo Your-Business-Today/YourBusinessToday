@@ -66,6 +66,7 @@ function endRecord(reading: Reading, place: number): number {
 }
 
 function endRecordIfBegun(reading: Reading): void {
-	if (!reading.hasField && reading.record.length === 0) return;
+	const { record, hasField } = reading;
+	if (!hasField && record.length === 0) return;
 	endRecord(reading, 0);
 }

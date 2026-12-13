@@ -40,7 +40,7 @@ export function archiveRowsAskedIn(address: URL): ArchiveRowsAsked {
 /** The address of another page of the same query. */
 export function archiveRowsHref(tableHref: string, query: ArchiveRowsQuery, pageNumber: number): string {
 	const searchParams = new URLSearchParams();
-	if (pageNumber !== firstPage) searchParams.set('page', String(pageNumber));
+	if (pageNumber !== firstPage) searchParams.set('page', `${pageNumber}`);
 	if (query.sortColumn !== null) searchParams.set('sort', query.sortColumn);
 	if (query.isDescending) searchParams.set('direction', sortDirections.descending);
 	if (query.search !== '') searchParams.set('search', query.search);
