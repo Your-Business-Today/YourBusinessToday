@@ -31,6 +31,7 @@ import { leadQuoteTabAgreement } from './leadQuoteTab';
 import { accountAgreement, secondStepAgreement } from './secondStep';
 import { taxCalculatorAgreement } from './taxCalculator';
 import { tradeReadyChecklistAgreement, tradeReadyRefundCheckAgreement } from './tradeReady';
+import { tradeReadyGrossStatusAgreement, tradeReadyMakingTaxDigitalAgreement } from './tradeReadyChecks';
 import { tradeReadyExpensesAgreement } from './tradeReadyExpenses';
 import type { PageAgreement } from './pageAgreement';
 
@@ -80,5 +81,7 @@ export const agreedPages: PageAgreement[] = [
 	tradeReadyRefundCheckAgreement,
 	tradeReadyChecklistAgreement,
 	tradeReadyExpensesAgreement,
+	tradeReadyGrossStatusAgreement,
+	tradeReadyMakingTaxDigitalAgreement,
 	taxCalculatorAgreement
 ];

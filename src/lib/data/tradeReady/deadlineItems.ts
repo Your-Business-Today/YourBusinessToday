@@ -1,5 +1,6 @@
 import { isPaidOver50Thousand, isPaidUnder20Thousand, isSelfEmployed, isVatRegistered, owesTaxBeyondDeductions } from './answerReadings';
 import type { ChecklistItem } from './checklistItemTypes';
+import { tradeReadyPaths } from './tradeReadyPaths';
 import { isWorthShowing, nothingAtStake, stakeOf } from './checklistStakes';
 import { makingTaxDigitalPenalty, penaltiesIfSixMonthsLate, shareOfShortfallDueInAdvance, vatOnPay } from './stakeFigures';
 
@@ -9,7 +10,8 @@ export const deadlineItems: ChecklistItem[] = [
 		group: 'deadlinesAndRules',
 		isShownFor: isSelfEmployed,
 		stakeFor: ({ answers }) =>
-			isPaidUnder20Thousand(answers) ? nothingAtStake('notInYet') : stakeOf(makingTaxDigitalPenalty(), 'penalty', 'penaltyAfterLateUpdates')
+			isPaidUnder20Thousand(answers) ? nothingAtStake('notInYet') : stakeOf(makingTaxDigitalPenalty(), 'penalty', 'penaltyAfterLateUpdates'),
+		toolPath: tradeReadyPaths.makingTaxDigital
 	},
 	{
 		id: 'taxReturn',
