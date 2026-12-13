@@ -7,6 +7,7 @@
 	import PriorityModal from '$lib/components/site/PriorityModal.svelte';
 	import ProjectBoard from '$lib/components/projects/ProjectBoard.svelte';
 	import ProjectEditModals from '$lib/components/projects/ProjectEditModals.svelte';
+	import ProjectsYouAreNotOnPanel from '$lib/components/projects/ProjectsYouAreNotOnPanel.svelte';
 	import ProjectsPageHeader from '$lib/components/projects/ProjectsPageHeader.svelte';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import { ProjectListView } from '$lib/client/projectListView.svelte';
@@ -58,6 +59,9 @@
 		onDelete={openDeleteModal}
 		onSetPriority={(project) => openPriorityModal(boardPriorityChoice(project, listView.placeOf(project.id)))}
 	/>
+	{#if data.projectsYouAreNotOn.length > 0}
+		<ProjectsYouAreNotOnPanel projects={data.projectsYouAreNotOn} />
+	{/if}
 </div>
 
 <Modal title="New project" bind:isOpen={isNewProjectModalOpen}>

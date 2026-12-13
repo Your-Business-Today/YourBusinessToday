@@ -20,6 +20,7 @@ import { premisesActions } from './actions/premisesActions';
 import { projectActions } from './actions/projectActions';
 import { projectLibraryActions } from './actions/projectLibraryActions';
 import { projectMembershipActions } from './actions/projectMembershipActions';
+import { addMeToProjectActions } from './actions/addMeToProjectActions';
 import { projectPeopleActions } from './actions/projectPeopleActions';
 import { registerActions } from './actions/registerActions';
 import { sectorActions } from './actions/sectorActions';
@@ -62,6 +63,7 @@ const everyAction: McpAction[] = [
 	...projectLibraryActions,
 	...projectPeopleActions,
 	...projectMembershipActions,
+	...addMeToProjectActions,
 	...goalActions,
 	...supportTaskActions,
 	...portalActions,
