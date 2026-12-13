@@ -1,6 +1,6 @@
 ---
 name: task-sizing
-description: Size a coding task in Your Business Today the same way on every repository — count the existing views it changes, the new views it creates, whether the data structure changes and the domain objects it involves, record them with record_complexity so they set its story points, and name the model it needs. Use when considering a task, when a task has no complexity yet, or when the person says "size this task", "how big is this", "which model should build this" or "point the backlog". Not for deciding autocomplete (autocomplete-decision) or reviewing a build (review-local-build).
+description: Size a coding task in Your Business Today the same way on every repository — count the existing views it changes, the new views it creates, whether the data structure changes and the domain objects it involves, record them with record_complexity so they set its story points, and name the model it needs. Use when considering a task, when a task has no complexity yet, or when the person says "size this task", "how big is this", "which model should build this" or "point the backlog". Not for deciding autocomplete (autocomplete-decision).
 ---
 
 # Sizing a task
@@ -26,15 +26,9 @@ Record them with `record_complexity`. YBT answers with the points the formula gi
 
 Anything that comes to more than 13 points is more than one session's work. A feature raised with its chunks as subtasks is sized chunk by chunk, each chunk on its own. Split anything else before sizing it again, and before any of it is built, never once its build has begun, always into subtasks, never new top-level tasks: one subtask per step a session can finish and tie off, each with `create_task` (`parentTaskId` the task, `waitsForTaskId` the step before it) and each sized in turn with this skill. Record the split on the parent with `record_lifecycle_step` (`considered`, outcome `needs_splitting`). A task of 13 points is sized as it is and goes to the model whose range holds 13.
 
-## Copying a pattern is the local model's work
-
-When the work copies a pattern the repository already shows — a sibling view, form, handler, connector action or migration to follow, named the way its siblings are — say so on the task with `post_message`, naming the sibling files, and say it in the considered step's note: "Copies <sibling>; suited to the local model." Simple, copyable work belongs to the local model even when its count lands in a higher range; name the local model on the task with `set_task_buildable` (`modelId` from `read_model_settings`). Hard work with no sibling to copy — a new kind of view, a new integration, a design that has to be found — goes to the model its points give, and to Fable when it is at the top of the scale.
-
 ## The model
 
-Leave `modelId` out of `set_task_buildable` to let the points choose; name a model only for the pattern case above or when a review sent the work back (below). `read_task` then says which model it is buildable by.
-
-The `review-local-build` skill sends a task back when the local model got it too far wrong to fix in review, and says so on the lifecycle. Before naming the local model for a task, read the lifecycle notes of the tasks it copies (`read_lifecycle`): a sibling that was sent back is a sign the local model cannot do this kind of work yet, and the points' model is the safer choice.
+The points choose the model: leave `modelId` out of `set_task_buildable`. `read_task` then says which model it is buildable by.
 
 ## What this skill never does
 
