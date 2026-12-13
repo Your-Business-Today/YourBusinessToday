@@ -17,6 +17,7 @@ export const indexedPublicPagePaths = [
 	tradeReadyPaths.expenses,
 	tradeReadyPaths.grossStatus,
 	tradeReadyPaths.makingTaxDigital,
+	tradeReadyPaths.invoice,
 	'/demo',
 	'/contact',
 	newsletterPath,
