@@ -21,7 +21,8 @@ export const englishPaidRightItems: Record<'taxReference' | 'cisRegistration' | 
 		title: () => 'You keep every monthly CIS statement',
 		why: () => 'Each statement is proof of the tax already paid for you. Without them it is harder to claim it back.',
 		how: ({ figures }) =>
-			`Contractors must give you one within ${figures.statementDueDays} days of the tax month ending on the 5th, so by the ${figures.statementDueDay}th. If one is missing, ask. Photograph each one and keep them in one folder per tax year.`
+			`Contractors must give you one within ${figures.statementDueDays} days of the tax month ending on the 5th, so by the ${figures.statementDueDay}th. If one is missing, ask. Photograph each one and keep them in one folder per tax year.`,
+		toolLink: 'Log your statements'
 	},
 	grossPayment: {
 		title: () => 'Check if you could be paid gross',

@@ -18,3 +18,20 @@ export const tradeReadyInvoiceAgreement: PageAgreement = {
 		}
 	]
 };
+
+export const tradeReadyStatementsAgreement: PageAgreement = {
+	route: '/tools/trade-ready/statements',
+	agreed:
+		'Trade Ready’s CIS statement tracker, public and with no sign-in: when the next statements are due, a form to log each monthly statement, each one checked against the CIS rate, the months missing between statements, the year’s totals, a way to carry them into the refund check and a CSV for an accountant.',
+	visits: [
+		{
+			name: 'with nothing logged yet',
+			address: '/tools/trade-ready/statements',
+			isSignedIn: false,
+			isEmpty: true,
+			madeUp: () => nothingMadeUp,
+			mustShow: ['Your CIS statements', 'Log a statement', 'No statements logged yet.'],
+			mustOffer: ['Statements', 'Save statement']
+		}
+	]
+};

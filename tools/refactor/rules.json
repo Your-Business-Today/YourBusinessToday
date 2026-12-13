@@ -236,6 +236,7 @@
       "src/routes/tools/trade-ready/gross-status/+page.server.ts",
       "src/routes/tools/trade-ready/making-tax-digital/+page.server.ts",
       "src/routes/tools/trade-ready/invoice/+page.server.ts",
+      "src/routes/tools/trade-ready/statements/+page.server.ts",
       "src/routes/organisations/[organisationId=uuid]/sales/+page.svelte",
       "src/lib/server/mcp/actions/businessBrainBatchActions.ts",
       "src/lib/server/mcp/actions/businessBrainBatchSchemas.ts",
