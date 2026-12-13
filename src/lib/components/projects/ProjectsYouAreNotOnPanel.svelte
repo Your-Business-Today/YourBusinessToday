@@ -25,6 +25,7 @@
 		{columns}
 		rows={projects}
 		keyOf={(project) => project.id}
+		isCardsOnPhone
 		emptyMessage="You are on every project."
 	>
 		{#snippet cells(project)}
