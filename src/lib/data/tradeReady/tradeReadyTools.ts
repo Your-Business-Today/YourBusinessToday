@@ -8,5 +8,6 @@ export const tradeReadyTools: TradeReadyTool[] = [
 	{ key: 'checklist', path: tradeReadyPaths.checklist },
 	{ key: 'expenses', path: tradeReadyPaths.expenses },
 	{ key: 'grossStatus', path: tradeReadyPaths.grossStatus },
-	{ key: 'makingTaxDigital', path: tradeReadyPaths.makingTaxDigital }
+	{ key: 'makingTaxDigital', path: tradeReadyPaths.makingTaxDigital },
+	{ key: 'invoice', path: tradeReadyPaths.invoice }
 ];

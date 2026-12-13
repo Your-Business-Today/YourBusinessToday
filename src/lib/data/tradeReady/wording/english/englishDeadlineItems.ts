@@ -53,6 +53,7 @@ export const englishDeadlineItems: Record<'makingTaxDigital' | 'taxReturn' | 'pa
 		why: () =>
 			'When you invoice a VAT-registered contractor for CIS work, you usually do not charge them VAT. They account for it instead. Get it wrong and HMRC can chase you for the VAT.',
 		how: ({ figures }) =>
-			`Your invoice should say: “${figures.reverseChargeWording}” and show the VAT the contractor must account for. It does not apply when you work directly for a homeowner.`
+			`Your invoice should say: “${figures.reverseChargeWording}” and show the VAT the contractor must account for. It does not apply when you work directly for a homeowner.`,
+		toolLink: 'Build an invoice'
 	}
 };

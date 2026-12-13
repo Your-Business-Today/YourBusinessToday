@@ -1,5 +1,6 @@
 import type { ChecklistAnswers, Trade } from '$lib/data/tradeReady/checklistAnswers';
 import type { ExpenseItemId } from '$lib/data/tradeReady/expenses/expenseItems';
+import type { InvoiceDraft } from '$lib/data/tradeReady/invoice/invoiceDraft';
 import type { BusinessForm, GrossReplies } from '$lib/data/tradeReady/grossStatus/grossStatusAnswers';
 import type { ReadinessTicks } from '$lib/data/tradeReady/makingTaxDigital/readinessSteps';
 import type { ItemStatuses } from '$lib/data/tradeReady/checklistRanking';
@@ -24,6 +25,7 @@ export type RememberedTradeReady = {
 	expenses: RememberedExpenses;
 	grossStatus: RememberedGrossStatus;
 	makingTaxDigital: RememberedMakingTaxDigital;
+	invoice: Partial<InvoiceDraft>;
 	answers: ChecklistAnswers;
 	statuses: ItemStatuses;
 };
@@ -35,6 +37,7 @@ export const nothingRemembered: RememberedTradeReady = {
 	expenses: { amounts: {}, miles: '' },
 	grossStatus: { people: '', turnover: '', replies: {} },
 	makingTaxDigital: { turnover: '', rent: '', ticks: {} },
+	invoice: {},
 	answers: {},
 	statuses: {}
 };

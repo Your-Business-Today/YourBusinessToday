@@ -38,6 +38,7 @@ export const deadlineItems: ChecklistItem[] = [
 		id: 'reverseCharge',
 		group: 'deadlinesAndRules',
 		isShownFor: isVatRegistered,
-		stakeFor: ({ basis }) => stakeOf(vatOnPay(basis), 'risk', 'vatHmrcCouldChase')
+		stakeFor: ({ basis }) => stakeOf(vatOnPay(basis), 'risk', 'vatHmrcCouldChase'),
+		toolPath: tradeReadyPaths.invoice
 	}
 ];

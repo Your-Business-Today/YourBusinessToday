@@ -7,6 +7,7 @@ import type { DeductionChoice } from '$lib/data/tradeReady/deductionChoices';
 import { amountTypedIn } from '$lib/data/tradeReady/tradeReadyFormatting';
 import { ExpensesOnDevice } from './expensesOnDevice.svelte';
 import { GrossStatusOnDevice } from './grossStatusOnDevice.svelte';
+import { InvoiceOnDevice } from './invoiceOnDevice.svelte';
 import { MakingTaxDigitalOnDevice } from './makingTaxDigitalOnDevice.svelte';
 import { nothingRemembered, tradeReadyStorageKey, type RememberedTradeReady } from './rememberedTradeReady';
 
@@ -24,6 +25,7 @@ export class TradeReadyDevice {
 	readonly expenses = new ExpensesOnDevice();
 	readonly grossStatus = new GrossStatusOnDevice();
 	readonly makingTaxDigital = new MakingTaxDigitalOnDevice();
+	readonly invoice = new InvoiceOnDevice();
 	hasRecalled = $state(false);
 
 	recall(): void {
@@ -41,12 +43,13 @@ export class TradeReadyDevice {
 	}
 
 	remember(): void {
-		const { refundCheck, answers, statuses, expenses, grossStatus, makingTaxDigital } = this;
+		const { refundCheck, answers, statuses, expenses, grossStatus, makingTaxDigital, invoice } = this;
 		const remembered: RememberedTradeReady = {
 			refundCheck,
 			expenses: expenses.remembered,
 			grossStatus: grossStatus.remembered,
 			makingTaxDigital: makingTaxDigital.remembered,
+			invoice: invoice.remembered,
 			answers,
 			statuses
 		};
@@ -54,10 +57,11 @@ export class TradeReadyDevice {
 	}
 
 	private recallTools(remembered: RememberedTradeReady, paid: string): void {
-		const { expenses, grossStatus, makingTaxDigital } = this;
+		const { expenses, grossStatus, makingTaxDigital, invoice } = this;
 		expenses.recall({ ...nothingRemembered.expenses, ...remembered.expenses });
 		grossStatus.recall({ ...nothingRemembered.grossStatus, ...remembered.grossStatus });
 		makingTaxDigital.recall({ ...nothingRemembered.makingTaxDigital, ...remembered.makingTaxDigital }, paid);
+		invoice.recall(remembered.invoice ?? {});
 	}
 
 	get refundCheck() {

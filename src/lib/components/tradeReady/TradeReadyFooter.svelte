@@ -7,6 +7,6 @@
 	const { shell } = $derived(context.wording);
 </script>
 
-<footer class="mx-auto w-full max-w-3xl px-4 pb-10 text-sm text-ink-subtle">
+<footer class="mx-auto w-full max-w-3xl px-4 pb-10 text-sm text-ink-subtle print:hidden">
 	<p>{shell.guidanceOnly(shell.region, formatShortDate(constructionRulesCheckedOn))}</p>
 </footer>

@@ -35,6 +35,7 @@ import { taxCalculatorAgreement } from './taxCalculator';
 import { tradeReadyChecklistAgreement, tradeReadyRefundCheckAgreement } from './tradeReady';
 import { tradeReadyGrossStatusAgreement, tradeReadyMakingTaxDigitalAgreement } from './tradeReadyChecks';
 import { tradeReadyExpensesAgreement } from './tradeReadyExpenses';
+import { tradeReadyInvoiceAgreement } from './tradeReadyInvoice';
 import type { PageAgreement } from './pageAgreement';
 
 /** Every page with an agreement. A page joins by adding its agreement here; the Sales pages came first, then the books. */
@@ -89,5 +90,6 @@ export const agreedPages: PageAgreement[] = [
 	tradeReadyExpensesAgreement,
 	tradeReadyGrossStatusAgreement,
 	tradeReadyMakingTaxDigitalAgreement,
+	tradeReadyInvoiceAgreement,
 	taxCalculatorAgreement
 ];
