@@ -7,6 +7,7 @@ import {
 	stagingMergeMessage
 } from '$lib/server/mergeDeploys/mergeDeployMessages';
 import { bringMergesLive } from '$lib/server/mergeDeploys/bringMergesLive';
+import { recordTaskLive } from '$lib/server/mergeDeploys/recordTaskLive';
 import { postMessage } from '$lib/server/conversations/postMessage';
 import { finishMergedWork, type MergeSentences } from '$lib/server/lifecycle/finishMergedWork';
 import { recordTaskStaged } from '$lib/server/projects/recordTaskStaged';
@@ -50,11 +51,13 @@ export async function recordMergedPullRequest(
 		return;
 	}
 	const sentences = { finished: `${merged}, so this task is done.`, shipped: mergedPartMessage(merged) };
-	await finishOnTask(supabase, task, project, sentences);
+	const isDone = await finishOnTask(supabase, task, project, sentences);
+	if (!isDone) return;
+	await recordTaskLive(supabase, task.id, new Date().toISOString());
 }
 
 async function finishOnTask(supabase: SupabaseClient, task: ProjectTask, project: Project, sentences: MergeSentences) {
-	await finishMergedWork(supabase, { taskId: task.id, authorAccountId: project.ownerId, ...sentences });
+	return finishMergedWork(supabase, { taskId: task.id, authorAccountId: project.ownerId, ...sentences });
 }
 
 /** The branch a merge landed on: the one GitHub named, or the default branch when it named none. */
