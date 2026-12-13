@@ -16,8 +16,7 @@ describe('Making Tax Digital start dates, the prototype’s six hand-worked case
 	it.each(prototypeStartDates)('$taxYear on £$turnover turnover and £$rent rent is $verdict from $appliesFrom', (example) => {
 		const income = qualifyingIncomeOf(example);
 		const check = makingTaxDigitalCheckFor(income, example.taxYear, thirteenthOfDecember2026);
-		expect(check?.verdict).toBe(example.verdict);
-		expect(check?.stage.appliesFrom).toBe(example.appliesFrom);
+		expect(check).toMatchObject({ verdict: example.verdict, stage: { appliesFrom: example.appliesFrom } });
 	});
 
 	it('shows nothing before any income is typed', () => {

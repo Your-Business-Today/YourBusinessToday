@@ -1,3 +1,4 @@
+import { businessForms } from '../../grossStatus/grossStatusAnswers';
 import type { GrossStatusWording } from '../grossStatusWordingType';
 
 export const englishGrossStatusWording: GrossStatusWording = {
@@ -36,8 +37,8 @@ export const englishGrossStatusWording: GrossStatusWording = {
 	typeToSee: 'Answer the questions to see if you qualify.',
 	turnoverNeeded: 'Turnover you need',
 	turnoverNeededDetail: ({ perPerson, people, form, wholeBusiness }) => {
-		if (form === 'soleTrader') return `${perPerson} a year.`;
-		const who = form === 'partnership' ? 'partners' : 'directors';
+		if (form === businessForms.soleTrader) return `${perPerson} a year.`;
+		const who = form === businessForms.partnership ? 'partners' : 'directors';
 		return `${perPerson} for each of your ${people} ${who}, or ${wholeBusiness} for the business, whichever is lower.`;
 	},
 	closeCompany: (controllers, perPerson) =>
