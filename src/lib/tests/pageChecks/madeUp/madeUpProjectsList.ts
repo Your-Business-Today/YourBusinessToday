@@ -1,4 +1,4 @@
-import { madeUpOrganisationId, madeUpStaffMember } from './madeUpStaffMember';
+import { madeUpColleagueId, madeUpOrganisationId, madeUpStaffMember } from './madeUpStaffMember';
 import { madeUpViewer } from '../standIn/madeUpViewer';
 import { madeUpTogether, type MadeUpData, type MadeUpRow } from '../standIn/madeUpData';
 
@@ -18,4 +18,23 @@ const ideaHoldingProject = { id: '99999999-9999-4999-8999-000000000011', project
 /** What the Projects page reads: the staff member's frame, the projects they own, and the idea one of them waits as. */
 export function projectsListHolding(projects: MadeUpRow[]): MadeUpData {
 	return madeUpTogether(madeUpStaffMember, { tables: { projects, ideas: [ideaHoldingProject] }, functions: { team_projects: [], assigned_current_task_counts: [], owned_project_tallies: [] } });
+}
+
+const colleagueProfile = { id: madeUpColleagueId, is_admin: false, is_staff: true, is_restricted: false, display_name: 'Priya Nair', email: 'priya.nair@example.test' };
+
+/** A project a colleague owns that the viewer, an administrator, is not on. */
+export const madeUpProjectViewerIsNotOn: MadeUpRow = {
+	...project,
+	owner_id: madeUpColleagueId,
+	id: '77777777-7777-4777-8777-000000000021',
+	name: 'Quayside Ferry Bookings',
+	description: 'Passengers book the crossing.',
+	status: 'scoping',
+	priority: 1
+};
+
+/** The Projects page for an administrator, with their own projects and one a colleague owns that they are not on. */
+export function projectsListWithOneNotOn(): MadeUpData {
+	const profiles = [...(madeUpStaffMember.tables.profiles ?? []), colleagueProfile];
+	return madeUpTogether(projectsListHolding([...madeUpListedProjects, madeUpProjectViewerIsNotOn]), { tables: { profiles } });
 }
