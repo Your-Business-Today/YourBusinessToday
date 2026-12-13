@@ -17,6 +17,7 @@ import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement }
 import { organisationAgreement } from './organisation';
 import { privacyNoticeAgreement } from './privacyNotice';
 import { projectDeploysAgreement } from './projectDeploys';
+import { projectErrorsAgreement } from './projectErrors';
 import { projectsAgreement } from './projects';
 import { signerPageAgreement } from './signerPage';
 import { staffRecordAgreement } from './staffRecord';
@@ -27,6 +28,7 @@ import { booksCashflowSnapshotsAgreement, booksCashflowWeekAgreement } from './b
 import { staffRegisterAgreement } from './staffRegister';
 import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } from './salesQuotes';
 import { leadQuoteTabAgreement } from './leadQuoteTab';
+import { accountAgreement, secondStepAgreement } from './secondStep';
 import type { PageAgreement } from './pageAgreement';
 
 /** Every page with an agreement. A page joins by adding its agreement here; the Sales pages came first, then the books. */
@@ -34,6 +36,7 @@ export const agreedPages: PageAgreement[] = [
 	leadsAgreement,
 	clientsAgreement,
 	projectDeploysAgreement,
+	projectErrorsAgreement,
 	organisationAgreement,
 	privacyNoticeAgreement,
 	organisationDocumentAgreement,
@@ -70,5 +73,7 @@ export const agreedPages: PageAgreement[] = [
 	projectsAgreement,
 	legacyDataAgreement,
 	legacyDataTableAgreement,
-	legacyDataRowAgreement
+	legacyDataRowAgreement,
+	accountAgreement,
+	secondStepAgreement
 ];
