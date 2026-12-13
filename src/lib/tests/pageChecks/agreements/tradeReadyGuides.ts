@@ -19,7 +19,8 @@ export const tradeReadySetUpAgreement: PageAgreement = {
 				'0300 200 3210',
 				'Working through your own limited company?'
 			],
-			mustOffer: ['Get set up', 'See the key dates']
+			mustOffer: ['Get set up', 'See the key dates'],
+			rowsAreOnlyRead: 'The steps are a guide to read in order; there is nothing to change in them.'
 		}
 	]
 };
@@ -36,7 +37,8 @@ export const tradeReadyKeyDatesAgreement: PageAgreement = {
 			isEmpty: true,
 			madeUp: () => nothingMadeUp,
 			mustShow: ['Key dates', 'Coming up next', 'Your CIS statement is due', 'If you miss a deadline', 'Tax return late'],
-			mustOffer: ['Key dates']
+			mustOffer: ['Key dates'],
+			rowsAreOnlyRead: 'Each date comes from the tax-year rule files and is there to read; nothing on the page changes it.'
 		}
 	]
 };
