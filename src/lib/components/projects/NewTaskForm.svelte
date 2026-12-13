@@ -12,7 +12,8 @@
 	import type { ProjectTask } from '$lib/server/projects/taskRecord';
 	import SmallCapsField from '$lib/components/site/SmallCapsField.svelte';
 	import { newTaskTitle } from './newTaskTitle';
-	import type { DevelopmentKind } from '$lib/data/developmentKind';
+	import { developmentKinds, type DevelopmentKind } from '$lib/data/developmentKind';
+	import SharedFaultField from './SharedFaultField.svelte';
 
 	let {
 		createAction = '?/createTask',
@@ -23,6 +24,7 @@
 		hiddenFields = {},
 		submitLabel = 'Add task',
 		developmentKind = null,
+		sharedTypeName = null,
 		onCreated
 	}: {
 		createAction?: string;
@@ -33,6 +35,7 @@
 		hiddenFields?: Record<string, string>;
 		submitLabel?: string;
 		developmentKind?: DevelopmentKind | null;
+		sharedTypeName?: string | null;
 		onCreated: () => void;
 	} = $props();
 
@@ -42,6 +45,7 @@
 	const titleHint = $derived(newTaskTitle(title, parentTaskId, developmentKind));
 	const isStoryRequired = $derived(needsUserStory({ kind, title: titleHint.raisedTitle, parentTaskId }));
 	const isSubtask = $derived(parentTaskId !== null);
+	const canShareAcrossType = $derived(!isSubtask && developmentKind === developmentKinds.bug && sharedTypeName !== null);
 	const laterNote = "Story points, assignees, and the rest are set on the task page after it's created.";
 </script>
 
@@ -61,6 +65,9 @@
 		<NewTaskStoryFields {isStoryRequired} />
 	{/if}
 	<TaskGoalAndKindFields {goals} {goalId} bind:kind />
+	{#if canShareAcrossType && sharedTypeName !== null}
+		<SharedFaultField typeName={sharedTypeName} />
+	{/if}
 	{#if sequenceChoices.length > 0}
 		<TaskSequenceField waitsForTaskId={null} {sequenceChoices} />
 	{/if}

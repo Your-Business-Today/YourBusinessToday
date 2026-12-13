@@ -1,5 +1,6 @@
 import { restOfUkBands, scottishBandsFor2025To2026 } from './incomeTaxBands';
 import { dividendRulesWith, employerNationalInsuranceCitedTo, sharedCorporationTax } from './companyRules';
+import { sharedConstructionIndustryScheme, sharedGrossPaymentStatus } from './constructionRules';
 import { ruleSources } from './ruleSources';
 import { incomeTaxRulesWith, sharedClass1, sharedClass4, sharedHomeWorkingRules } from './sharedRules';
 import type { TaxYearRules } from './taxRuleTypes';
@@ -52,5 +53,7 @@ export const rulesFor2025To2026: TaxYearRules = {
 	quarterlyUpdates: { updates: [], sourceUrl: ruleSources.quarterlyUpdates },
 	corporationTax: sharedCorporationTax,
 	dividends: dividendRulesWith(0.0875, 0.3375),
-	employerNationalInsurance: employerNationalInsuranceCitedTo(ruleSources.employerRates2025To2026)
+	employerNationalInsurance: employerNationalInsuranceCitedTo(ruleSources.employerRates2025To2026),
+	constructionIndustryScheme: sharedConstructionIndustryScheme,
+	grossPaymentStatus: sharedGrossPaymentStatus
 };

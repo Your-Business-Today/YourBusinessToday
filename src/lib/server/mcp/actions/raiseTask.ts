@@ -18,6 +18,7 @@ import { designRequestSentence, raiseDesignRequest } from './raiseDesignRequest'
 import { isSubtasksRefused, validateSubtasks } from './subtasksField';
 import { placementSentence } from './raisedTaskPlacement';
 import { chooseRaisedCauseClass, isCauseClassRefused, settleRaisedFix } from './raisedFixCause';
+import { readSharedByType, shareAcrossTypeWhenAsked } from './sharedByTypeField';
 import type { McpCaller } from '../resolveMcpCaller';
 import type { Project } from '$lib/server/projects/projectRecord';
 
@@ -35,6 +36,8 @@ export async function raiseTask(caller: McpCaller, input: Record<string, unknown
 	if (project === null) return noSuchProject;
 	const seed = await checkedSeed(caller, project, input);
 	if (typeof seed === 'string') return seed;
+	const sharing = readSharedByType(input, project, seed);
+	if ('refusal' in sharing) return sharing.refusal;
 	const refusal = await newTaskRefusal(caller.supabase, project.id, seed);
 	if (refusal !== null) return refusal;
 	const chosen = await chooseRaisedCauseClass(caller.supabase, project.id, input, seed.title);
@@ -46,9 +49,10 @@ export async function raiseTask(caller: McpCaller, input: Record<string, unknown
 	await raiseDesignRequest(caller, project, taskId, seed);
 	const raisedFix = { projectId: project.id, taskId, title: seed.title, causeClass: chosen.causeClass };
 	const repeatParagraph = await settleRaisedFix(caller.supabase, raisedFix);
+	const siblingsSentence = await shareAcrossTypeWhenAsked(caller, project, { taskId, seed }, sharing.isShared);
 	const autocomplete = autocompleteWord(isTaskAutocomplete(seed.autocomplete ?? null, null));
 	const raised = `"${seed.title}" added to ${project.name} with autocomplete ${autocomplete} (task id: ${taskId}).`;
-	return { taskId, sentence: `${raised}${placementSentence(seed, family)}${designRequestSentence(seed)}${repeatParagraph}` };
+	return { taskId, sentence: `${raised}${placementSentence(seed, family)}${designRequestSentence(seed)}${siblingsSentence}${repeatParagraph}` };
 }
 
 async function checkedSeed(

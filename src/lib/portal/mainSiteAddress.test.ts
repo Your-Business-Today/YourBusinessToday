@@ -34,6 +34,7 @@ const sectionsKeptOnTheMainSite = new Set([
 	'sign',
 	'sitemap.xml',
 	'tax-calculator',
+	'tools',
 	'terms',
 	'upload',
 	'vision',

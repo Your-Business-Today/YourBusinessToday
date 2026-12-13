@@ -16,6 +16,9 @@ import type { TaskTreeNode } from '$lib/server/projects/buildTaskTree';
 export const noSuchProject =
 	'No project you are on has that id. Call list_projects for the ones you own and the ones you are on.';
 
+/** The sentences read_project works out from other tables: the refactor, kit and deploy line, and the project's type. */
+export type ProjectReadingLines = { cadenceLine: string; typeLine: string };
+
 type OpenWork = { openTaskCount: number; assignedTaskCount: number };
 
 /** The project's name, marked "(internal)" when it is not software. */
@@ -41,13 +44,14 @@ export function describeProject(
 	project: Project,
 	goals: Goal[],
 	backlog: TaskTreeNode[],
-	cadenceLine: string,
+	lines: ProjectReadingLines,
 	facts: InternalItemFacts
 ): string {
 	return [
 		`${project.name} — ${projectStatusLabels[project.status]} (id: ${project.id})`,
 		descriptionLine(project),
-		codeLine(project, cadenceLine),
+		lines.typeLine,
+		codeLine(project, lines.cadenceLine),
 		databaseLine(project),
 		'',
 		...goalSectionLines(goals),

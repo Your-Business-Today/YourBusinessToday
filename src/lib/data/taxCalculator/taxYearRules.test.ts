@@ -23,7 +23,9 @@ describe('taxYearRules', () => {
 			rules.makingTaxDigital,
 			rules.corporationTax,
 			rules.dividends,
-			rules.employerNationalInsurance
+			rules.employerNationalInsurance,
+			rules.constructionIndustryScheme,
+			rules.grossPaymentStatus
 		];
 		ruleGroups.forEach((ruleGroup) => expect(ruleGroup.sourceUrl).toMatch(govUkPage));
 	});
