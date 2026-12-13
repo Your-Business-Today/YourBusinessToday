@@ -5,8 +5,9 @@ import { destinationAfterSignIn } from '$lib/server/auth/destinationAfterSignIn'
 import { emailSecondStepCode } from '$lib/server/auth/secondStep/emailSecondStepCode';
 import { problemWithSecondStepCode, secondStepMethods } from '$lib/data/secondStep/secondStepRules';
 import { proveEmailedCode } from '$lib/server/auth/secondStep/proveEmailedCode';
+import { askForWayBackIn } from '$lib/server/secondStepRecoveries/askForWayBackIn';
 import { requireUser } from '$lib/server/auth/requireUser';
-import { readFactorId } from './factorId';
+import { isUuid } from '$lib/data/isUuid';
 import type { Actions } from './$types';
 import type { SecondStepStanding } from '$lib/server/auth/secondStep/secondStepStanding';
 
@@ -14,6 +15,8 @@ const badRequest = 400;
 const seeOther = 303;
 const alreadySetUp = 'You already have a second step. Remove it from your account page first.';
 const startAgain = 'Start setting up the app again.';
+const wayBackInAsked =
+	'An administrator has been asked to confirm it is you. Once they have, sign in with your password and add a new second step.';
 
 function field(formData: FormData, name: string): string {
 	return String(formData.get(name) ?? '').trim();
@@ -40,8 +43,8 @@ export const secondStepActions: Actions = {
 	confirmAuthenticator: async ({ locals, request }) => {
 		await requireUser(locals);
 		const formData = await request.formData();
-		const factorId = readFactorId(field(formData, 'factorId'));
-		if (factorId === null) return fail(badRequest, { message: startAgain });
+		const factorId = field(formData, 'factorId');
+		if (!isUuid(factorId)) return fail(badRequest, { message: startAgain });
 		const setUp = { factorId, qrCode: field(formData, 'qrCode'), secret: field(formData, 'secret') };
 		const code = field(formData, 'code');
 		const refusal = problemWithSecondStepCode(code) ?? (await proveAuthenticatorCode(locals.supabase, factorId, code));
@@ -67,6 +70,11 @@ export const secondStepActions: Actions = {
 		if (refusal !== null) return fail(badRequest, { message: refusal, isEmailing });
 		if (standing.method === null) await addEmailedSecondStep(user.id);
 		return finish(locals, formData);
+	},
+	askForWayBackIn: async ({ locals }) => {
+		const user = await requireUser(locals);
+		await askForWayBackIn(user.id, user.email ?? '');
+		return { notice: wayBackInAsked };
 	},
 	removeSecondStep: async ({ locals }) => {
 		const user = await requireUser(locals);

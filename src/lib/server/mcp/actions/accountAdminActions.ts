@@ -3,6 +3,8 @@ import { describeAccountRegister, describeStanding, noSuchAccount } from './desc
 import type { EmailDelivery } from '$lib/data/emailDelivery';
 import { findAccountStanding } from '$lib/server/admin/findAccountStanding';
 import { listEveryAccount } from '$lib/server/admin/listEveryAccount';
+import { describeWaysBackIn } from './describeWaysBackIn';
+import { readWaysBackIn } from '$lib/server/secondStepRecoveries/readWaysBackIn';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { portalAddress } from '$lib/portal/portalAddress';
 import { sendUserPasswordReset } from '$lib/server/admin/sendUserPasswordReset';
@@ -31,9 +33,9 @@ export const accountAdminActions: McpAction[] = [
 		area: 'account',
 		audience: 'admin',
 		isWrite: false,
-		summary: 'every account here with its standing — admin, staff, restricted — newest first, as the admin page lists them',
+		summary: 'every account here with its standing — admin, staff, restricted — newest first, as the admin page lists them, then the ways back in asked for by people who lost their second step',
 		inputSchema: objectSchema({}),
-		run: async (caller) => describeAccountRegister(await listEveryAccount(caller.supabase))
+		run: async (caller) => listAccounts(caller)
 	},
 	adminAction('set_staff_access', 'make an account staff, or no longer staff', { isStaff: { type: 'boolean', description: 'True to make them staff' } }, setStaff),
 	adminAction('set_account_restriction', 'restrict an account so it can no longer sign in or connect, or lift the restriction', { isRestricted: { type: 'boolean', description: 'True to restrict them' } }, setRestriction),
@@ -52,6 +54,11 @@ function adminAction(name: string, summary: string, fields: Record<string, unkno
 		inputSchema: objectSchema({ email: emailField, ...fields }, required),
 		run: async (caller, input) => changeAccount(caller, input, change)
 	};
+}
+
+async function listAccounts(caller: McpCaller): Promise<string> {
+	const [accounts, waysBackIn] = await Promise.all([listEveryAccount(caller.supabase), readWaysBackIn(caller.supabase)]);
+	return `${describeAccountRegister(accounts)}\n\n${describeWaysBackIn(waysBackIn)}`;
 }
 
 async function changeAccount(caller: McpCaller, input: Record<string, unknown>, change: AccountChange): Promise<string> {

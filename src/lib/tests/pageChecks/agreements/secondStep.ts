@@ -1,4 +1,4 @@
-import { withSecondStepGiven, withSecondStepToGive, withNoSecondStep } from '../madeUp/madeUpSecondSteps';
+import { withNoSecondStep, withSecondStepGiven, withSecondStepToGive, withStaffToSetUp } from '../madeUp/madeUpSecondSteps';
 import type { PageAgreement } from './pageAgreement';
 
 const accountAddress = '/account';
@@ -33,7 +33,7 @@ export const accountAgreement: PageAgreement = {
 export const secondStepAgreement: PageAgreement = {
 	route: '/account/second-step',
 	agreed:
-		'Two-step sign-in: with no second step yet, the two to choose from, an authenticator app or a code by email, with a way to start each; once one is added and this sign-in has not given it, where to type the code, a way to have it emailed when it is emailed, and a way to sign out.',
+		'Two-step sign-in: with no second step yet, the two to choose from, an authenticator app or a code by email, with a way to start each, and a way to leave it for now unless the person is staff, who must add one first; once one is added and this sign-in has not given it, where to type the code, a way to have it emailed when it is emailed, a way to ask an administrator for a way back in, and a way to sign out.',
 	visits: [
 		{
 			name: 'choosing a second step',
@@ -45,13 +45,22 @@ export const secondStepAgreement: PageAgreement = {
 			mustOffer: ['Use an authenticator app', 'Email me codes', 'Sign out', 'Not now']
 		},
 		{
+			name: 'a member of staff who must add one',
+			address: secondStepAddress,
+			isSignedIn: true,
+			isEmpty: false,
+			madeUp: withStaffToSetUp,
+			mustShow: ['Two-step sign-in', 'Your Business Today staff add a second step before anything else', 'Authenticator app', 'Code by email'],
+			mustOffer: ['Use an authenticator app', 'Email me codes', 'Sign out']
+		},
+		{
 			name: 'giving an emailed code at sign-in',
 			address: secondStepAddress,
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: withSecondStepToGive,
 			mustShow: ['Two-step sign-in', 'Type the code we email to sam.carter@example.test.', 'Code'],
-			mustOffer: ['Continue', 'Email me a code', 'Sign out']
+			mustOffer: ['Continue', 'Email me a code', 'Ask an administrator for a way back in', 'Sign out']
 		}
 	]
 };

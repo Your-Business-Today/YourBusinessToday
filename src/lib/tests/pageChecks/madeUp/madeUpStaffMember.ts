@@ -1,5 +1,5 @@
 import { currentTermsVersion } from '$lib/data/termsVersion';
-import { madeUpViewer } from '../standIn/madeUpViewer';
+import { madeUpSessionId, madeUpViewer } from '../standIn/madeUpViewer';
 import type { MadeUpData } from '../standIn/madeUpData';
 
 export const madeUpOrganisationId = '22222222-2222-4222-8222-222222222222';
@@ -12,12 +12,14 @@ const people = [
 ];
 
 /**
- * A member of staff who has accepted the terms and works in one organisation with Sales switched on: what the site's
- * frame reads on every signed-in page, before any page reads its own.
+ * A member of staff who has accepted the terms, has given their emailed second step on this sign-in and works in one
+ * organisation with Sales switched on: what the site's frame reads on every signed-in page, before any page reads its own.
  */
 export const madeUpStaffMember: MadeUpData = {
 	tables: {
 		terms_acceptances: [{ account_id: viewerId, terms_version: currentTermsVersion }],
+		emailed_second_steps: [{ account_id: viewerId, added_at: '2026-12-13T09:00:00Z' }],
+		emailed_second_step_passes: [{ session_id: madeUpSessionId, account_id: viewerId, passed_at: '2026-12-13T09:05:00Z' }],
 		profiles: [{ id: viewerId, is_admin: true, is_staff: true, is_restricted: false, display_name: 'Sam Carter' }],
 		organisations: [
 			{

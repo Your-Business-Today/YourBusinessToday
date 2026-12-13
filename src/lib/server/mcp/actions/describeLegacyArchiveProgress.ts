@@ -5,7 +5,7 @@ import type { ArrivalsReport } from '$lib/server/legacyArchives/recordLegacyArch
 import type { LegacyArchive } from '$lib/server/legacyArchives/legacyArchiveRecord';
 import type { UploadsGranted } from '$lib/server/legacyArchives/grantLegacyArchiveUploads';
 
-const { grant, record, finish } = legacyArchiveActionNames;
+const { grant, record, finish, load } = legacyArchiveActionNames;
 
 /** The one link to the list of upload links, the command that sends to them, and what to call next. */
 export function describeGrant(archive: LegacyArchive, granted: UploadsGranted): string {
@@ -34,11 +34,15 @@ export function describeArrivals(archive: LegacyArchive, report: ArrivalsReport)
 export function describeFinishing(archive: LegacyArchive, finishing: ArchiveFinishing): string {
 	if (finishing.status === finishings.notLaidOut) return `Nothing is laid out yet: call ${grant} with archiveId ${archive.id} once the manifest is sent.`;
 	const counts = describeCounts(finishing.counts);
-	if (finishing.status === finishings.alreadyFinished) return `${describeArchive(archive)} was finished already and reads complete. ${counts}`;
-	if (finishing.status === finishings.finished) return `Finished ${describeArchive(archive)}: it reads complete, and nothing adds to it from now. ${counts}`;
+	if (finishing.status === finishings.alreadyFinished) return `${describeArchive(archive)} was finished already and reads complete. ${counts} ${loadNext(archive)}`;
+	if (finishing.status === finishings.finished) return `Finished ${describeArchive(archive)}: it reads complete, and nothing adds to it from now. ${counts} ${loadNext(archive)}`;
 	const { missing } = finishing;
 	const { waiting } = finishing.counts;
 	const more = waiting - missing.length;
 	const andMore = more > 0 ? ` and ${more} more` : '';
 	return `Not finished: still missing ${missing.join(', ')}${andMore}. ${counts} Send them with ${grant}, then ${record}.`;
+}
+
+function loadNext(archive: LegacyArchive): string {
+	return `Call ${load} with archiveId ${archive.id} to load its tables' rows for reading on the project.`;
 }

@@ -13,6 +13,7 @@ import { clientsAgreement } from './clients';
 import { organisationDocumentAgreement, projectDocumentAgreement } from './documentSigning';
 import { ideasAgreement } from './ideas';
 import { leadsAgreement } from './leads';
+import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { organisationAgreement } from './organisation';
 import { privacyNoticeAgreement } from './privacyNotice';
 import { projectDeploysAgreement } from './projectDeploys';
@@ -29,6 +30,7 @@ import { staffRegisterAgreement } from './staffRegister';
 import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } from './salesQuotes';
 import { leadQuoteTabAgreement } from './leadQuoteTab';
 import { accountAgreement, secondStepAgreement } from './secondStep';
+import { adminAgreement } from './admin';
 import { taxCalculatorAgreement } from './taxCalculator';
 import { tradeReadyChecklistAgreement, tradeReadyRefundCheckAgreement } from './tradeReady';
 import { tradeReadyGrossStatusAgreement, tradeReadyMakingTaxDigitalAgreement } from './tradeReadyChecks';
@@ -76,8 +78,12 @@ export const agreedPages: PageAgreement[] = [
 	booksCashflowSnapshotsAgreement,
 	ideasAgreement,
 	projectsAgreement,
+	legacyDataAgreement,
+	legacyDataTableAgreement,
+	legacyDataRowAgreement,
 	accountAgreement,
 	secondStepAgreement,
+	adminAgreement,
 	tradeReadyRefundCheckAgreement,
 	tradeReadyChecklistAgreement,
 	tradeReadyExpensesAgreement,
