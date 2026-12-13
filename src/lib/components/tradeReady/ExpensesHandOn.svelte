@@ -9,7 +9,8 @@
 	const context = tradeReady();
 	const { expenses } = $derived(context.wording);
 	const { device } = context;
-	const isLimitedCompany = $derived(device.answers.workingArrangement === workingArrangements.limitedCompany);
+	const answers = $derived(device.answers);
+	const isLimitedCompany = $derived(answers.workingArrangement === workingArrangements.limitedCompany);
 </script>
 
 <div class="flex flex-col gap-3 border-t border-line pt-3">

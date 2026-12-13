@@ -9,10 +9,15 @@
 	const { expenses, questions } = $derived(context.wording);
 	const { trade: tradeQuestion } = $derived(questions);
 	const { choices: tradeChoices } = $derived(tradeQuestion);
+
+	function pick(event: Event & { currentTarget: HTMLSelectElement }): void {
+		const { value } = event.currentTarget;
+		onPick(value as Trade);
+	}
 </script>
 
 <FormField label={expenses.tradeLabel}>
-	<select id="expense-trade" class="min-h-11" value={trade} onchange={(event) => onPick(event.currentTarget.value as Trade)}>
+	<select id="expense-trade" class="min-h-11" value={trade} onchange={pick}>
 		{#each trades as choice (choice)}
 			{@const { label } = tradeChoices[choice]}
 			<option value={choice}>{label}</option>

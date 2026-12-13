@@ -32,7 +32,8 @@ export class TradeReadyDevice {
 		this.workCosts = refundCheck.workCosts;
 		this.answers = { ...remembered.answers };
 		this.statuses = { ...remembered.statuses };
-		this.expenses.recall({ ...nothingRemembered.expenses, ...remembered.expenses });
+		const { expenses } = this;
+		expenses.recall({ ...nothingRemembered.expenses, ...remembered.expenses });
 		this.hasRecalled = true;
 	}
 

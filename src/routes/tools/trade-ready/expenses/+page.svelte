@@ -17,13 +17,15 @@
 	const { expenses: wording, questions, refund } = $derived(context.wording);
 	const { device, rules } = context;
 	const { expenses } = device;
-	const trade = $derived(expenses.trade ?? device.answers.trade ?? 'other');
+	const answers = $derived(device.answers);
+	const trade = $derived(expenses.trade ?? answers.trade ?? 'other');
 	const tradeItems = $derived(tradeExpenses[trade]);
 	const { trade: tradeQuestion } = $derived(questions);
-	const { label: tradeName } = $derived(tradeQuestion.choices[trade]);
+	const { choices: tradeChoices } = $derived(tradeQuestion);
+	const { label: tradeName } = $derived(tradeChoices[trade]);
 	const itemsShown = $derived(expensesShownFor(trade));
 	const estimate = $derived(
-		expensesEstimateFor({ amounts: expenses.typedAmounts, itemsShown, miles: expenses.typedMiles }, device.answers, device.typedFigures, rules)
+		expensesEstimateFor({ amounts: expenses.typedAmounts, itemsShown, miles: expenses.typedMiles }, answers, device.typedFigures, rules)
 	);
 
 	function useInRefundCheck(total: number): void {
