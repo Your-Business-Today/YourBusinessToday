@@ -9,6 +9,8 @@ import { onceForThisRequest } from '$lib/server/http/onceForThisRequest';
 import { readRememberedPicks } from '$lib/server/frame/rememberedPicks';
 import { fetchWithDeadline } from '$lib/server/supabase/fetchWithDeadline';
 import { sendAwaitingAccountsToContact } from '$lib/server/admission/sendAwaitingAccountsToContact';
+import { readSecondStepStanding } from '$lib/server/auth/secondStep/secondStepStanding';
+import { sendUnprovenToSecondStep } from '$lib/server/auth/secondStep/sendUnprovenToSecondStep';
 import { sendUnacceptedAccountsToTerms } from '$lib/server/termsAcceptance/sendUnacceptedAccountsToTerms';
 import { themeAttributeFor, themeChoiceFrom, themeCookieName, themePlaceholder } from '$lib/theme/themeChoice';
 import type { Cookies, Handle } from '@sveltejs/kit';
@@ -30,6 +32,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 	locals.portalOrganisationId = event.cookies.get(portalOrganisationCookie) ?? null;
 	locals.rememberedPicks = readRememberedPicks(event.cookies);
 	locals.safeGetSession = onceForThisRequest(() => readSession(locals));
+	locals.readSecondStep = onceForThisRequest(() => readSecondStepStanding(locals));
+	await sendUnprovenToSecondStep(locals, event.url);
 	await sendAwaitingAccountsToContact(locals, event.url);
 	await sendUnacceptedAccountsToTerms(locals, event.url);
 	const themeAttribute = themeAttributeFor(themeChoiceFrom(event.cookies.get(themeCookieName)));
