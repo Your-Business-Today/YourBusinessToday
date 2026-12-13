@@ -6,6 +6,7 @@ import {
 	jbbArchiveRfiRegisterAgreement,
 	jbbArchiveRfisAgreement
 } from './jbbArchiveRequests';
+import { jbbArchiveProgressAgreement, jbbArchiveSiteNotesAgreement, jbbArchiveSitePhotosAgreement } from './jbbArchiveProgress';
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
 import type { PageAgreement } from './pageAgreement';
@@ -24,5 +25,8 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveRfiRegisterAgreement,
 	jbbArchiveGeneralRegisterAgreement,
 	jbbArchiveRequestAgreement,
-	jbbArchiveRfisAgreement
+	jbbArchiveRfisAgreement,
+	jbbArchiveProgressAgreement,
+	jbbArchiveSiteNotesAgreement,
+	jbbArchiveSitePhotosAgreement
 ];
