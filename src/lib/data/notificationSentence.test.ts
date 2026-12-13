@@ -12,6 +12,11 @@ describe('notificationSentence', () => {
 		expect(`${sentence.who}${sentence.what}${sentence.which}`).toBe('Nigel said on the task Profit summary');
 	});
 
+	it('tells of an error the project’s system reported', () => {
+		const sentence = notificationSentence({ subjectKind: 'error', subjectTitle: 'Timed out reading the valuation', eventKind: null, actorName: null });
+		expect(`${sentence.who}${sentence.what}${sentence.which}`).toBe('The project’s system reported the error Timed out reading the valuation');
+	});
+
 	it('tells of a message in a chat room as said in the room', () => {
 		const sentence = notificationSentence({ subjectKind: 'room', subjectTitle: 'Finance', eventKind: null, actorName: 'Nigel' });
 		expect(`${sentence.who}${sentence.what}${sentence.which}`).toBe('Nigel said in the room Finance');

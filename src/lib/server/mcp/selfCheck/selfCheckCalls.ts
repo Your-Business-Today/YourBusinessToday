@@ -24,7 +24,7 @@ export const readsOfTheAccount = [
 	'list_waiting_on_me'
 ];
 
-export const readsOfAProject = ['read_project', 'find_tasks', 'find_goals', 'read_deploy_history', 'list_project_people'];
+export const readsOfAProject = ['read_project', 'find_tasks', 'find_goals', 'read_deploy_history', 'list_project_people', 'list_project_errors'];
 
 function toolCall(tool: string, argumentValues: Record<string, unknown>): SelfCheckCall {
 	return { name: tool, tool, arguments: argumentValues };

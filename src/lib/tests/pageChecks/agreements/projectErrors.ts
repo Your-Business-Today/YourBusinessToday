@@ -7,7 +7,7 @@ const address = `/projects/${madeUpProjectId}/errors`;
 export const projectErrorsAgreement: PageAgreement = {
 	route: '/projects/[projectId]/errors',
 	agreed:
-		"The errors the project's own system reported, open first: what failed and where, how many times, when first and last seen, the release, the signed-in role and whether it is open or resolved; then the reporting key the system sends them with.",
+		"The errors the project's own system reported, open first: what failed and where, how many times, when first and last seen, the release, the signed-in role and whether it is open or resolved; with a press to mark an open one resolved; then the reporting key the system sends them with.",
 	visits: [
 		{
 			name: 'with an open and a resolved error',
@@ -16,7 +16,7 @@ export const projectErrorsAgreement: PageAgreement = {
 			isEmpty: false,
 			madeUp: () => projectWithErrors(madeUpErrorRows, true),
 			mustShow: ['Errors', 'Timed out reading the valuation sheet', '/jobs/{id}/valuation', '14 times', 'Surveyor', 'Open', 'Resolved', 'Reporting key'],
-			mustOffer: ['Make a new key']
+			mustOffer: ['Mark resolved', 'Make a new key']
 		},
 		{
 			name: 'with nothing reported yet',

@@ -16,3 +16,5 @@ export function keyStanding(keyMadeAt: string | null, madeOn: string): string {
 export function makeKeyLabel(keyMadeAt: string | null): string {
 	return keyMadeAt === null ? 'Make a key' : 'Make a new key';
 }
+
+export const resolveLabel = 'Mark resolved';

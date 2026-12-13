@@ -5,6 +5,7 @@ import { readDevelopmentTabCounts } from '$lib/server/projects/readDevelopmentTa
 import { readTogether } from '$lib/server/http/readTogether';
 import { requireProjectAccess } from '$lib/server/auth/requireProjectAccess';
 import { errorKeyActions } from './errorKeyActions';
+import { resolveErrorActions } from './resolveErrorActions';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, params, url }) => {
@@ -18,4 +19,4 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 	return { project, isOwner, doorAddress: `${url.origin}${errorReportDoorPath(project.id)}`, ...reads };
 };
 
-export const actions = { ...errorKeyActions } satisfies Actions;
+export const actions = { ...errorKeyActions, ...resolveErrorActions } satisfies Actions;
