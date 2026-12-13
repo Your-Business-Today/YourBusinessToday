@@ -29,6 +29,8 @@ import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } fro
 import { leadQuoteTabAgreement } from './leadQuoteTab';
 import { accountAgreement, secondStepAgreement } from './secondStep';
 import { adminAgreement } from './admin';
+import { taxCalculatorAgreement } from './taxCalculator';
+import { tradeReadyChecklistAgreement, tradeReadyRefundCheckAgreement } from './tradeReady';
 import type { PageAgreement } from './pageAgreement';
 
 /** Every page with an agreement. A page joins by adding its agreement here; the Sales pages came first, then the books. */
@@ -73,5 +75,8 @@ export const agreedPages: PageAgreement[] = [
 	projectsAgreement,
 	accountAgreement,
 	secondStepAgreement,
-	adminAgreement
+	adminAgreement,
+	tradeReadyRefundCheckAgreement,
+	tradeReadyChecklistAgreement,
+	taxCalculatorAgreement
 ];
