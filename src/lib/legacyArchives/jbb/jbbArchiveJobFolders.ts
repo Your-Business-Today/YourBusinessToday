@@ -14,6 +14,7 @@ export const jbbArchiveJobFolders: ArchiveFolder[] = ([] = [
 			row('To-do', '/projects/{project}/todos'),
 			row('Progress', '/projects/{project}/progress'),
 			row('Site Photos', '/site-photos'),
+			row('Site notes', '/site-notes'),
 			row('Defects', '/projects/{project}/defects'),
 			row('Inventory', '/projects/{project}/inventory'),
 			row('Bill of Quantities', '/projects/{project}/boq'),

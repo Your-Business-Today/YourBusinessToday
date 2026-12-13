@@ -1,6 +1,6 @@
 import { jbbArchiveProject, madeUpJbbArchive, madeUpJbbArchiveId } from './madeUpJbbArchive';
 import { madeUpStaffMember } from './madeUpStaffMember';
-import { madeUpTogether, type MadeUpData } from '../standIn/madeUpData';
+import { madeUpTogether, type MadeUpData, type MadeUpRow } from '../standIn/madeUpData';
 
 /** A made-up export, its rows by the portal's table names. */
 export type MadeUpExport = Record<string, Record<string, string>[]>;
@@ -9,8 +9,8 @@ const tableIdOf = (place: number) => `99999999-9999-4999-8999-0000000005${String
 
 const columnsOf = (rows: Record<string, string>[]) => [...new Set(rows.flatMap((row) => Object.keys(row)))];
 
-/** The archive's project keeping a made-up export, each table loaded in full. */
-export function jbbArchiveHoldingOf(exportedTables: MadeUpExport): MadeUpData {
+/** The archive's project keeping a made-up export, each table loaded in full, with any stored files it carries. */
+export function jbbArchiveHoldingOf(exportedTables: MadeUpExport, storedFiles: MadeUpRow[] = []): MadeUpData {
 	const entries = Object.entries(exportedTables);
 	const tableRows = entries.map(([tableName, rows], place) => ({
 		id: tableIdOf(place),
@@ -30,6 +30,6 @@ export function jbbArchiveHoldingOf(exportedTables: MadeUpExport): MadeUpData {
 			row_words: Object.values(fields).join(' ').toLowerCase()
 		}))
 	);
-	const tables = { projects: [jbbArchiveProject], legacy_archives: [madeUpJbbArchive], legacy_archive_tables: tableRows, legacy_archive_rows: rowRows };
+	const tables = { projects: [jbbArchiveProject], legacy_archives: [madeUpJbbArchive], legacy_archive_tables: tableRows, legacy_archive_rows: rowRows, legacy_archive_files: storedFiles };
 	return madeUpTogether(madeUpStaffMember, { tables });
 }

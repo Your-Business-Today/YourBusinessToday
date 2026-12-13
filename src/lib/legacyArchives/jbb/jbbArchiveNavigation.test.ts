@@ -8,7 +8,7 @@ const labelsIn = (pathname: string, folderLabel: string) =>
 
 describe("the archive's side bar", () => {
 	it('offers Projects and the company rows before a project is picked', () => {
-		expect(labelsIn('/archive/jbb', 'Project')).toEqual(['Projects', 'Site Photos']);
+		expect(labelsIn('/archive/jbb', 'Project')).toEqual(['Projects', 'Site Photos', 'Site notes']);
 		expect(labelsIn('/archive/jbb', 'Internal')).toContain('Directory');
 	});
 
