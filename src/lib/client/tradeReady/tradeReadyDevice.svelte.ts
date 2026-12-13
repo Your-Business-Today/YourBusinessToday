@@ -9,6 +9,7 @@ import { ExpensesOnDevice } from './expensesOnDevice.svelte';
 import { GrossStatusOnDevice } from './grossStatusOnDevice.svelte';
 import { InvoiceOnDevice } from './invoiceOnDevice.svelte';
 import { MakingTaxDigitalOnDevice } from './makingTaxDigitalOnDevice.svelte';
+import { StatementsOnDevice } from './statementsOnDevice.svelte';
 import { nothingRemembered, tradeReadyStorageKey, type RememberedTradeReady } from './rememberedTradeReady';
 
 const nothingTyped = nothingRemembered.refundCheck;
@@ -26,6 +27,7 @@ export class TradeReadyDevice {
 	readonly grossStatus = new GrossStatusOnDevice();
 	readonly makingTaxDigital = new MakingTaxDigitalOnDevice();
 	readonly invoice = new InvoiceOnDevice();
+	readonly statements = new StatementsOnDevice();
 	hasRecalled = $state(false);
 
 	recall(): void {
@@ -43,13 +45,14 @@ export class TradeReadyDevice {
 	}
 
 	remember(): void {
-		const { refundCheck, answers, statuses, expenses, grossStatus, makingTaxDigital, invoice } = this;
+		const { refundCheck, answers, statuses, expenses, grossStatus, makingTaxDigital, invoice, statements } = this;
 		const remembered: RememberedTradeReady = {
 			refundCheck,
 			expenses: expenses.remembered,
 			grossStatus: grossStatus.remembered,
 			makingTaxDigital: makingTaxDigital.remembered,
 			invoice: invoice.remembered,
+			statements: statements.remembered,
 			answers,
 			statuses
 		};
@@ -57,11 +60,12 @@ export class TradeReadyDevice {
 	}
 
 	private recallTools(remembered: RememberedTradeReady, paid: string): void {
-		const { expenses, grossStatus, makingTaxDigital, invoice } = this;
+		const { expenses, grossStatus, makingTaxDigital, invoice, statements } = this;
 		expenses.recall({ ...nothingRemembered.expenses, ...remembered.expenses });
 		grossStatus.recall({ ...nothingRemembered.grossStatus, ...remembered.grossStatus });
 		makingTaxDigital.recall({ ...nothingRemembered.makingTaxDigital, ...remembered.makingTaxDigital }, paid);
 		invoice.recall(remembered.invoice ?? {});
+		statements.recall({ ...nothingRemembered.statements, ...remembered.statements });
 	}
 
 	get refundCheck() {

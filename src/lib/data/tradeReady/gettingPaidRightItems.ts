@@ -24,6 +24,7 @@ export const gettingPaidRightItems: ChecklistItem[] = [
 	},
 	{
 		id: 'statements',
+		toolPath: tradeReadyPaths.statements,
 		group: 'gettingPaidRight',
 		isShownFor: (answers) => !isPaidGross(answers),
 		stakeFor: ({ basis }) => stakeOf(basis.deducted, 'risk', 'proofOfTaxPaid')

@@ -11,6 +11,7 @@ import { englishQuestionsWording } from './englishQuestionsWording';
 import { englishRefundWording } from './englishRefundWording';
 import { englishSavingItems } from './englishSavingItems';
 import { englishShellWording } from './englishShellWording';
+import { englishStatementsWording } from './englishStatementsWording';
 
 export const englishWording: TradeReadyWording = {
 	shell: englishShellWording,
@@ -21,5 +22,6 @@ export const englishWording: TradeReadyWording = {
 	expenses: englishExpensesWording,
 	grossStatus: englishGrossStatusWording,
 	makingTaxDigital: englishMakingTaxDigitalWording,
-	invoice: englishInvoiceWording
+	invoice: englishInvoiceWording,
+	statements: englishStatementsWording
 };

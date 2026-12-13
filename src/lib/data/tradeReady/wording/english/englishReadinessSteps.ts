@@ -1,11 +1,6 @@
 import type { MakingTaxDigitalWording } from '../makingTaxDigitalWordingType';
+import { englishDayAndMonth } from './englishMonths';
 
-const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-function dayAndMonth(isoDate: string): string {
-	const [, month, day] = isoDate.split('-').map(Number);
-	return `${day} ${monthNames[month - 1]}`;
-}
 
 export const englishReadinessSteps: Pick<MakingTaxDigitalWording, 'steps' | 'diary'> = {
 	steps: {
@@ -36,6 +31,6 @@ export const englishReadinessSteps: Pick<MakingTaxDigitalWording, 'steps' | 'dia
 	},
 	diary: {
 		label: 'Put the four update dates in your phone',
-		detail: (dueDays) => `${dueDays.map(dayAndMonth).join(', ')}. Set a reminder a week before each.`
+		detail: (dueDays) => `${dueDays.map(englishDayAndMonth).join(', ')}. Set a reminder a week before each.`
 	}
 };
