@@ -33,6 +33,7 @@
 	<InvoiceTermsPanel cis={draft.cis} vat={draft.vat} />
 </form>
 <InvoiceGapsLine {missing} />
+{#if wording.paperInEnglish !== null}<p class={`${smallPrintClasses} print:hidden`}>{wording.paperInEnglish}</p>{/if}
 <InvoicePaper {draft} {totals} />
 <div class="flex flex-col gap-2 print:hidden">
 	<Button look="primary" size="large" onclick={() => window.print()}>{wording.print}</Button>

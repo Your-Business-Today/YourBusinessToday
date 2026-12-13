@@ -2,6 +2,7 @@ import type { PaperWording } from '../invoiceWordingType';
 
 export const englishInvoicePaper: PaperWording = {
 	invoice: 'Invoice',
+	kinds: { labour: 'Labour', materials: 'Materials' },
 	to: 'To',
 	number: 'Invoice number',
 	date: 'Date',

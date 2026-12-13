@@ -1,8 +1,7 @@
 <script lang="ts">
 	import { tradeReady } from '$lib/client/tradeReady/tradeReadyContext';
-	import { formatMiles } from '$lib/data/taxCalculator/taxCalculatorFormatting';
 	import type { ExpensesEstimate } from '$lib/data/tradeReady/expenses/expensesEstimate';
-	import { formatPounds } from '$lib/data/tradeReady/tradeReadyFormatting';
+	import { formatCount, formatPounds } from '$lib/data/tradeReady/tradeReadyFormatting';
 	import ExpensesHandOn from './ExpensesHandOn.svelte';
 	import RefundRow from './RefundRow.svelte';
 	import TradingAllowanceRow from './TradingAllowanceRow.svelte';
@@ -24,7 +23,7 @@
 		<p class="text-sm text-ink-subtle">{expenses.typeToSee}</p>
 	{:else}
 		{#if claim.mileage > 0}
-			<RefundRow label={expenses.mileageRow} detail={expenses.mileageDetail(formatMiles(miles))} amount={claim.mileage} />
+			<RefundRow label={expenses.mileageRow} detail={expenses.mileageDetail(formatCount(miles))} amount={claim.mileage} />
 		{/if}
 		<RefundRow label={expenses.saved} detail={expenses.savedDetail(formatPounds(estimate.pay), payFromWording[estimate.paySource])} amount={claim.saved} />
 		{#if claim.isClaimingMileageWithVehicleCosts}

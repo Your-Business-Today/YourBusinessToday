@@ -1,0 +1,36 @@
+import type { StatementsWording } from '../statementsWordingType';
+import { romanianMonthAndYear } from './romanianMonths';
+
+export const romanianStatementsWording: StatementsWording = {
+	heading: 'Extrasele tale CIS',
+	lead: 'Notează fiecare extras lunar când vine. Vezi ce lipsește, verifică dacă reținerea e corectă și trimite totalurile anului în verificarea rambursării. Salvat doar pe acest telefon.',
+	nextDue: (dueOn, endsOn) => `Următoarele extrase până pe ${dueOn}, pentru luna fiscală până pe 5 ${romanianMonthAndYear(endsOn)}.`,
+	addHeading: 'Notează un extras',
+	contractor: 'Contractor',
+	taxMonth: 'Luna fiscală',
+	gross: 'Suma brută plătită',
+	grossHint: 'Înainte de reținerea CIS, inclusiv materialele.',
+	materials: 'Din care materiale',
+	materialsHint: 'Materialele la cost. Din ele nu se reține CIS. Lasă gol dacă nu sunt.',
+	cis: 'CIS reținut',
+	save: 'Salvează extrasul',
+	needed: 'Pune contractorul, suma brută și CIS-ul reținut.',
+	monthTo: (endsOn) => `Luna până pe 5 ${romanianMonthAndYear(endsOn)}`,
+	dueBy: (dueOn) => `Termenul era ${dueOn}`,
+	checksOut: (rate) => `Reținerea se potrivește cu ${rate}`,
+	unregisteredRate: (rate) => `Reținut ${rate}: s-ar putea să nu fii verificat ca înregistrat. Cere-i contractorului să te verifice din nou.`,
+	offTheRate: (expected, rate) => `Ne așteptam la aproximativ ${expected} la ${rate}. Cere-i contractorului să verifice.`,
+	gap: 'Niciun extras notat',
+	gapDetail: (contractor) => `Ai extrase de la ${contractor} înainte și după luna aceasta. Cere-l sau marchează că nu ai lucrat.`,
+	noWork: 'Fără lucru în luna aceea',
+	remove: 'Șterge',
+	empty: 'Încă nu ai notat niciun extras.',
+	totals: (taxYear) => `Totaluri pentru ${taxYear}`,
+	count: (statements, contractors) => `Extrase: ${statements}, contractori: ${contractors}`,
+	grossPaid: 'Plătit brut',
+	materialsTotal: 'Materiale',
+	cisTaken: 'CIS reținut',
+	useInRefundCheck: 'Folosește aceste totaluri în verificarea rambursării',
+	downloadCsv: 'Descarcă pentru contabil (CSV, în engleză)',
+	csvHeadings: ['Contractor', 'Tax month', 'Gross paid', 'Materials', 'CIS taken off']
+};

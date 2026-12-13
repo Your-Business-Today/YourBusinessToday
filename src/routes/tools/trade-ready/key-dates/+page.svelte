@@ -6,16 +6,15 @@
 	import NextKeyDateCard from '$lib/components/tradeReady/NextKeyDateCard.svelte';
 	import SourceLine from '$lib/components/tradeReady/SourceLine.svelte';
 	import { leadClasses, panelClasses } from '$lib/components/tradeReady/tradeReadyStyles';
-	import { isPaidUnder20Thousand, isSelfEmployed } from '$lib/data/tradeReady/answerReadings';
+	import { isInMakingTaxDigital } from '$lib/data/tradeReady/answerReadings';
 	import { keyDatesAfter } from '$lib/data/tradeReady/keyDates/keyDates';
 
 	const context = tradeReady();
 	const { keyDates: wording } = $derived(context.wording);
 	const { device, rules } = context;
 	const answers = $derived(device.answers);
-	const isInMakingTaxDigital = $derived(isSelfEmployed(answers) && !isPaidUnder20Thousand(answers));
-	const hasAnsweredPay = $derived(answers.payBracket !== undefined);
-	const keyDates = $derived(keyDatesAfter(new Date(), isInMakingTaxDigital));
+		const hasAnsweredPay = $derived(answers.payBracket !== undefined);
+	const keyDates = $derived(keyDatesAfter(new Date(), isInMakingTaxDigital(answers)));
 	const [next] = $derived(keyDates);
 	const { sourceUrl } = rules.filingDeadlines;
 </script>

@@ -3,10 +3,10 @@ import { makingTaxDigitalPenaltyRules, selfAssessmentPenaltyRules } from '$lib/d
 import { paymentsOnAccountRules } from '$lib/data/taxCalculator/sharedRules';
 import type { TaxYearRules } from '$lib/data/taxCalculator/taxRuleTypes';
 import { reverseChargeRules, vatRegistrationRules } from '$lib/data/taxCalculator/vatRules';
-import { formatMiles, formatPencePerMile } from '$lib/data/taxCalculator/taxCalculatorFormatting';
+import { formatPencePerMile } from '$lib/data/taxCalculator/taxCalculatorFormatting';
 import { makingTaxDigitalStages } from './makingTaxDigitalStages';
 import { taxSavedPerPound } from './stakeFigures';
-import { formatPounds, formatRate, formatShortDate } from './tradeReadyFormatting';
+import { formatCount, formatPounds, formatRate, formatShortDate } from './tradeReadyFormatting';
 
 export type ChecklistFigures = {
 	registeredRate: string;
@@ -48,7 +48,7 @@ export function checklistFiguresFor(rules: TaxYearRules): ChecklistFigures {
 		lateFilingPenalty: formatPounds(selfAssessmentPenaltyRules.lateFiling),
 		savingOnEveryHundredPounds: formatPounds(hundredPounds * taxSavedPerPound(rules)),
 		firstMilesRate: formatPencePerMile(mileage.carOrVanFirstMilesRate),
-		firstMiles: formatMiles(mileage.carOrVanFirstMiles),
+		firstMiles: formatCount(mileage.carOrVanFirstMiles),
 		vatThreshold: formatPounds(vatRegistrationRules.threshold),
 		vatDaysToRegister: vatRegistrationRules.daysToRegister,
 		reverseChargeWording: reverseChargeRules.invoiceWording,

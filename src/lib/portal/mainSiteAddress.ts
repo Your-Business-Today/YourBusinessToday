@@ -8,6 +8,7 @@ const pathSeparator = '/';
 export const sectionsServedOnlyAtThePortal = new Set([
 	'account',
 	'admin',
+	'archive',
 	'captures',
 	'clients',
 	'ideas',
