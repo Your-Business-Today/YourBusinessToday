@@ -18,7 +18,7 @@
 				{#if row.amount === undefined}
 					<td colspan="2" class="pb-2 pl-3">{row.label}</td>
 				{:else}
-					<td class={row.kind === 'total' ? 'pt-4 pr-4' : 'py-3 pr-4'}>{row.label}</td>
+					<th scope="row" class={`text-left [font-weight:inherit] ${row.kind === 'total' ? 'pt-4 pr-4' : 'py-3 pr-4'}`}>{row.label}</th>
 					<td class={`text-right font-mono whitespace-nowrap ${row.kind === 'total' ? 'pt-4 text-positive' : 'py-3'}`}>{row.amount}</td>
 				{/if}
 			</tr>

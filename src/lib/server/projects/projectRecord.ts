@@ -25,6 +25,7 @@ export type Project = {
 	kitVersion: string;
 	kitVersionReadAt: string | null;
 	database: ProjectDatabase;
+	projectType: string | null;
 	createdAt: string;
 };
 
@@ -48,6 +49,7 @@ export function parseProjectRecord(row: Record<string, unknown>): Project {
 		kitVersion: (row.kit_version as string) ?? '',
 		kitVersionReadAt: (row.kit_version_read_at as string) ?? null,
 		database: parseProjectDatabase(row),
+		projectType: (row.project_type as string) ?? null,
 		createdAt: row.created_at as string
 	};
 }

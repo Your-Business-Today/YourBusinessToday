@@ -2,6 +2,7 @@ import { caseStudyPath } from '$lib/data/caseStudies';
 import { whatWeDoLabel, whatWeDoPath } from '$lib/data/consultancyOffer';
 import { discoveryCallPath, discoveryCallShortLabel } from '$lib/data/discoveryCall';
 import { taxCalculatorLabel, taxCalculatorPath } from '$lib/data/taxCalculator/taxCalculatorPath';
+import { tradeReadyLabel, tradeReadyPaths } from '$lib/data/tradeReady/tradeReadyPaths';
 
 export type NavigationLink = {
 	href: string;
@@ -29,7 +30,10 @@ export const primaryNavigationLinks: NavigationLink[] = [
 ];
 
 /** Tools a business can use on the main site without the rest of Your Business Today; a new one is a new link here. */
-export const businessToolLinks: NavigationLink[] = [{ href: taxCalculatorPath, label: taxCalculatorLabel }];
+export const businessToolLinks: NavigationLink[] = [
+	{ href: taxCalculatorPath, label: taxCalculatorLabel },
+	{ href: tradeReadyPaths.refundCheck, label: tradeReadyLabel }
+];
 
 export const projectsLink: NavigationLink = { href: '/projects', label: 'Projects' };
 

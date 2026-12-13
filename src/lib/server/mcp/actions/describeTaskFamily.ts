@@ -1,11 +1,16 @@
 import { taskStatusLabelFor } from '$lib/data/taskKind';
+import { sharedFixLines } from './describeSharedFix';
 import type { FamilyTask } from '$lib/data/taskDeletion';
+import type { SharedFixSibling } from '$lib/data/sharedFaults/sharedFault';
 
-type TaskFamilyShown = { parentTask: FamilyTask | null; subtasks: FamilyTask[] };
+type TaskFamilyShown = { parentTask: FamilyTask | null; subtasks: FamilyTask[]; sharedFixSiblings?: SharedFixSibling[] };
 
-/** Where a task sits in its tree: the task it is a subtask of, and the subtasks under it with where each stands. */
-export function taskFamilyLines({ parentTask, subtasks }: TaskFamilyShown): string[] {
-	return [...parentLines(parentTask), ...subtaskLines(subtasks)];
+/**
+ * Where a task sits in its tree: the task it is a subtask of, the subtasks under it with where each stands, and
+ * for a shared fault the same FIX on the type's other products.
+ */
+export function taskFamilyLines({ parentTask, subtasks, sharedFixSiblings = [] }: TaskFamilyShown): string[] {
+	return [...parentLines(parentTask), ...subtaskLines(subtasks), ...sharedFixLines(sharedFixSiblings)];
 }
 
 /** One task in a list of a task's subtasks: its title, where it stands and its id. */
