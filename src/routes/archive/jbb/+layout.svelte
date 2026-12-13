@@ -7,8 +7,9 @@
 
 	let { children, data } = $props();
 
-	const folders = $derived(archiveNavigationFor(page.url.pathname));
-	const isHome = $derived(page.url.pathname === jbbArchiveSite.homePath);
+	const url = $derived(page.url);
+	const folders = $derived(archiveNavigationFor(url.pathname));
+	const isHome = $derived(url.pathname === jbbArchiveSite.homePath);
 </script>
 
 <div class="flex min-h-screen flex-col bg-page">

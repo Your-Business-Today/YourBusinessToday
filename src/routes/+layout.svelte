@@ -13,7 +13,7 @@
 	import { viewKeyOf } from '$lib/client/viewTransition';
 	import { isFramedPage } from '$lib/components/frame/framedPaths';
 	import { isPortalPage } from '$lib/portal/portalPaths';
-	import { isArchivePath } from '$lib/legacyArchives/jbb/jbbArchiveSite';
+	import { isArchivePage } from '$lib/legacyArchives/jbb/jbbArchiveSite';
 	import { SlowNavigation } from '$lib/client/slowNavigation.svelte';
 
 	let { children, data } = $props();
@@ -21,7 +21,7 @@
 	const isSignedIn = $derived(data.userEmail !== null);
 	const isFramed = $derived(isSignedIn && isFramedPage(page.url));
 	const isPortal = $derived(isPortalPage(page.url));
-	const isArchive = $derived(isArchivePath(page.url.pathname));
+	const isArchive = $derived(isArchivePage(page.url));
 	const viewKey = $derived(viewKeyOf(page.route, page.params));
 	const slowNavigation = new SlowNavigation();
 </script>

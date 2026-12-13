@@ -2,6 +2,7 @@
 	import ArchiveHoldings from '$lib/components/legacyArchive/ArchiveHoldings.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
+	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import { archiveHref, jbbArchiveSite } from '$lib/legacyArchives/jbb/jbbArchiveSite';
 	import { jbbRawTablesHref } from '$lib/components/legacyArchive/archiveRawTables';
 	import { quietButtonClasses } from '$lib/components/site/formStyles';
@@ -17,7 +18,7 @@
 </svelte:head>
 
 <div class={workspaceBodyClasses}>
-	<h1 class="font-display text-2xl font-bold text-ink">The {jbbArchiveSite.portalName}, kept as it was</h1>
+	<PageTitle size="compact">The {jbbArchiveSite.portalName}, kept as it was</PageTitle>
 	{#if archive !== null}
 		<DashboardPanel title="What the archive holds">
 			<p class="border-b border-line px-6 py-3 text-sm text-ink-subtle">

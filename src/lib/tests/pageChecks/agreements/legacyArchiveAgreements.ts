@@ -1,0 +1,15 @@
+import { jbbArchiveHomeAgreement, jbbArchiveNotYetAgreement } from './jbbArchive';
+import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
+import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
+import type { PageAgreement } from './pageAgreement';
+
+/** The pages that read an old system's archive: its raw tables and files, and the old portal rebuilt over them. */
+export const legacyArchiveAgreements: PageAgreement[] = [
+	legacyDataAgreement,
+	legacyDataTableAgreement,
+	legacyDataRowAgreement,
+	legacyDataFilesAgreement,
+	legacyDataSqlFileAgreement,
+	jbbArchiveHomeAgreement,
+	jbbArchiveNotYetAgreement
+];

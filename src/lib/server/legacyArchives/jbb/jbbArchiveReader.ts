@@ -18,7 +18,7 @@ export const refusalForOthers = `The archive is read by the people on the ${jbbA
  */
 export async function requireJbbArchiveReader(locals: App.Locals, url: URL): Promise<User> {
 	const { user } = await locals.safeGetSession();
-	if (user === null) redirect(seeOther, signInPageReturningTo(url));
+	if (user === null) sendToSignIn(url);
 	const project = await getProject(locals.supabase, jbbArchiveSite.projectId);
 	if (project === null) error(forbidden, refusalForOthers);
 	return user;
@@ -28,6 +28,10 @@ export async function requireJbbArchiveReader(locals: App.Locals, url: URL): Pro
 export async function readJbbArchive(locals: App.Locals): Promise<LegacyArchive | null> {
 	const archives = await readArchivesOnProject(locals.supabase, jbbArchiveSite.projectId);
 	return archives.find(isFinished) ?? archives[0] ?? null;
+}
+
+function sendToSignIn(url: URL): never {
+	redirect(seeOther, signInPageReturningTo(url));
 }
 
 function signInPageReturningTo(url: URL): string {

@@ -5,6 +5,8 @@
 	import { jbbRawTablesHref } from '$lib/components/legacyArchive/archiveRawTables';
 	import { quietButtonClasses } from '$lib/components/site/formStyles';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
+
+	let { data } = $props();
 </script>
 
 <svelte:head>
@@ -15,7 +17,7 @@
 	<DashboardPanel>
 		<EmptyState
 			title="This page is not in the archive yet"
-			message="The portal's pages are being rebuilt to read the archive. Until this one is, its records are in the raw tables."
+			message="The portal's {data.portalPath} page is being rebuilt to read the archive. Until it is, its records are in the raw tables."
 		>
 			{#snippet action()}
 				<a href={jbbRawTablesHref} class={quietButtonClasses}>Read the raw tables</a>

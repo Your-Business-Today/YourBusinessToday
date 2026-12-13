@@ -14,9 +14,7 @@ import { organisationDocumentAgreement, projectDocumentAgreement } from './docum
 import { ideasAgreement } from './ideas';
 import { leadsAgreement } from './leads';
 import { notificationsAgreement } from './notifications';
-import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
-import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
-import { jbbArchiveHomeAgreement, jbbArchiveNotYetAgreement } from './jbbArchive';
+import { legacyArchiveAgreements } from './legacyArchiveAgreements';
 import { organisationAgreement } from './organisation';
 import { privacyNoticeAgreement } from './privacyNotice';
 import { projectDeploysAgreement } from './projectDeploys';
@@ -83,13 +81,7 @@ export const agreedPages: PageAgreement[] = [
 	booksCashflowSnapshotsAgreement,
 	ideasAgreement,
 	projectsAgreement,
-	legacyDataAgreement,
-	legacyDataTableAgreement,
-	legacyDataRowAgreement,
-	legacyDataFilesAgreement,
-	legacyDataSqlFileAgreement,
-	jbbArchiveHomeAgreement,
-	jbbArchiveNotYetAgreement,
+	...legacyArchiveAgreements,
 	accountAgreement,
 	secondStepAgreement,
 	adminAgreement,

@@ -23,6 +23,9 @@ export function isAtJbbArchiveAddress(url: URL): boolean {
 	return url.hostname === jbbArchiveSite.hostName;
 }
 
+/** Whether the address is a page of a legacy archive. */
+export const isArchivePage = (url: URL): boolean => isArchivePath(url.pathname);
+
 /** A page of a legacy archive; a path may carry its query. */
 export function isArchivePath(path: string | null): boolean {
 	if (path === null) return false;
