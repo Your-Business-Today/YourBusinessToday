@@ -36,7 +36,7 @@
 		<RecordsCell label={rankLabel}>
 			<span class="inline-flex items-center gap-2">
 				<span class="w-6 font-medium text-ink">{rank}</span>
-				<IdeaRankButtons ideaId={idea.id} summary={idea.summary} {shownCategory} isFirst={rank === 1} isLast={rank === ideas.length} />
+				<IdeaRankButtons ideaId={idea.id} {shownCategory} isFirst={rank === 1} isLast={rank === ideas.length} />
 			</span>
 		</RecordsCell>
 		<RecordsCell label="Idea">

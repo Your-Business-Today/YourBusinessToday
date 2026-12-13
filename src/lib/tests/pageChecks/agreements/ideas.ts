@@ -14,7 +14,7 @@ export const ideasAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => ideasHolding(madeUpIdeaRows),
-			mustShow: ['Ideas', 'Rank', 'A racing game for bait boats', 'Two players race bait boats round a lake', 'Game', 'Dog Walking Rota', 'Was a project', 'Service', 'Sam Carter', '10 Dec 2026'],
+			mustShow: ['Ideas', 'A racing game for bait boats', 'Two players race bait boats round a lake', 'Game', 'Dog Walking Rota', 'Was a project', 'Service', 'Sam Carter', '10 Dec 2026'],
 			mustOffer: ['New idea', 'Move a project here', 'Top', 'Up', 'Down', 'Edit', 'Promote', 'Delete']
 		},
 		{

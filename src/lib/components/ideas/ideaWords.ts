@@ -23,7 +23,3 @@ export function deletionWarningFor(summary: string): string {
 	return `"${summary}" is deleted for good.`;
 }
 export const rankLabel = 'Rank';
-
-export function moveIdeaLabel(moveLabel: string, summary: string): string {
-	return `${moveLabel}: ${summary}`;
-}
