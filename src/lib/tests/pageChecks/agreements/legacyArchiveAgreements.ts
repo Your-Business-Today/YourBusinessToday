@@ -7,6 +7,7 @@ import {
 	jbbArchiveRfisAgreement
 } from './jbbArchiveRequests';
 import { jbbArchiveProgressAgreement, jbbArchiveSiteNotesAgreement, jbbArchiveSitePhotosAgreement } from './jbbArchiveProgress';
+import { jbbArchiveContractorsReportAgreement, jbbArchiveContractorsReportsAgreement } from './jbbArchiveContractorsReports';
 import { jbbArchiveProjectLabourAgreement, jbbArchiveWorkersAgreement } from './jbbArchiveLabour';
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
@@ -28,6 +29,8 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveRequestAgreement,
 	jbbArchiveRfisAgreement,
 	jbbArchiveProgressAgreement,
+	jbbArchiveContractorsReportsAgreement,
+	jbbArchiveContractorsReportAgreement,
 	jbbArchiveSiteNotesAgreement,
 	jbbArchiveSitePhotosAgreement,
 	jbbArchiveWorkersAgreement,
