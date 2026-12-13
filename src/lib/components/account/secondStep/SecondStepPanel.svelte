@@ -1,16 +1,12 @@
 <script lang="ts">
 	import SubmitButton from '$lib/components/site/SubmitButton.svelte';
 	import { confirmButtonClasses, dangerButtonClasses } from '$lib/components/site/formStyles';
-	import { secondStepMethods, secondStepPath, type SecondStepMethod } from '$lib/data/secondStep/secondStepRules';
+	import { secondStepPath, type SecondStepMethod } from '$lib/data/secondStep/secondStepRules';
+	import { secondStepSentence } from '$lib/data/secondStep/secondStepSentence';
 
 	let { method, emailAddress }: { method: SecondStepMethod | null; emailAddress: string } = $props();
 
-	const methodNames: Record<SecondStepMethod, string> = {
-		[secondStepMethods.authenticatorApp]: 'On, with an authenticator app',
-		[secondStepMethods.emailedCode]: `On, with a code emailed to ${emailAddress}`
-	};
-
-	const standing = $derived(method === null ? 'Off: your password alone signs you in' : methodNames[method]);
+	const standing = $derived(secondStepSentence(method, emailAddress));
 	const setUpAddress = `${secondStepPath}?next=${encodeURIComponent('/account')}`;
 </script>
 

@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { sendUnprovenToSecondStep } from './sendUnprovenToSecondStep';
 import type { SecondStepStanding } from './secondStepStanding';
 
-function localsWhere(isPassed: boolean): App.Locals {
-	const standing: SecondStepStanding = { accountId: 'a', emailAddress: 'a@example.test', method: 'emailed_code', isPassed, sessionId: 's' };
+function localsWhere(isPassed: boolean, mustSetUp = false): App.Locals {
+	const standing: SecondStepStanding = { accountId: 'a', emailAddress: 'a@example.test', method: 'emailed_code', isPassed, mustSetUp, sessionId: 's' };
 	return { readSecondStep: async () => standing } as unknown as App.Locals;
 }
 
-async function whereSent(isPassed: boolean, address: string): Promise<string | null> {
+async function whereSent(isPassed: boolean, address: string, mustSetUp = false): Promise<string | null> {
 	try {
-		await sendUnprovenToSecondStep(localsWhere(isPassed), new URL(address, 'https://portal.yourbusiness.today'));
+		await sendUnprovenToSecondStep(localsWhere(isPassed, mustSetUp), new URL(address, 'https://portal.yourbusiness.today'));
 		return null;
 	} catch (thrown) {
 		return (thrown as { location: string }).location;
@@ -32,6 +32,10 @@ describe('a sign-in that has not given its second step', () => {
 			expect(await whereSent(false, address)).toBeNull();
 		}
 	);
+
+	it('sends a member of staff with no second step to add one', async () => {
+		expect(await whereSent(true, '/projects', true)).toBe('/account/second-step?next=%2Fprojects');
+	});
 
 	it('goes anywhere once the second step is given', async () => {
 		expect(await whereSent(true, '/projects')).toBeNull();

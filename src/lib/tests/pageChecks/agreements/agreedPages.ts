@@ -27,6 +27,7 @@ import { staffRegisterAgreement } from './staffRegister';
 import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } from './salesQuotes';
 import { leadQuoteTabAgreement } from './leadQuoteTab';
 import { accountAgreement, secondStepAgreement } from './secondStep';
+import { adminAgreement } from './admin';
 import type { PageAgreement } from './pageAgreement';
 
 /** Every page with an agreement. A page joins by adding its agreement here; the Sales pages came first, then the books. */
@@ -69,5 +70,6 @@ export const agreedPages: PageAgreement[] = [
 	ideasAgreement,
 	projectsAgreement,
 	accountAgreement,
-	secondStepAgreement
+	secondStepAgreement,
+	adminAgreement
 ];

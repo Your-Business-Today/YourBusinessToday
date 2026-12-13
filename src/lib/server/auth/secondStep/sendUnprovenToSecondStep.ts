@@ -6,13 +6,14 @@ const openPrefixes = [secondStepPath, '/auth/'];
 
 /**
  * A signed-in session that has a second step and has not given it reaches the second-step page and nothing else, so
- * a password alone, or a Google sign-in alone, opens no signed-in page, form or connector login. It returns there
- * afterwards.
+ * a password alone, or a Google sign-in alone, opens no signed-in page, form or connector login; and a member of staff
+ * with no second step is sent there to add one. It returns there afterwards.
  */
 export async function sendUnprovenToSecondStep(locals: App.Locals, url: URL): Promise<void> {
 	if (isOpenBeforeSecondStep(url.pathname)) return;
 	const standing = await locals.readSecondStep();
-	if (standing.isPassed) return;
+	const mayGoOn = standing.isPassed && !standing.mustSetUp;
+	if (mayGoOn) return;
 	redirect(seeOther, secondStepPageReturningTo(url));
 }
 

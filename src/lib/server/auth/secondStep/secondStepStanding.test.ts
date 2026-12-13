@@ -9,13 +9,15 @@ function tokenAt(aal: string): string {
 	return [encoded({ alg: 'HS256' }), encoded({ aal, session_id: sessionId }), 'signature'].join('.');
 }
 
-type Person = { factors: unknown[]; aal: string; emailedRows: string[] };
+type Person = { factors: unknown[]; aal: string; emailedRows: string[]; isStaff?: boolean };
 
-function localsFor({ factors, aal, emailedRows }: Person): App.Locals {
+function localsFor({ factors, aal, emailedRows, isStaff = false }: Person): App.Locals {
 	const user = { id: 'account-1', email: 'sam@example.test', factors };
 	const session = { access_token: tokenAt(aal) };
+	const profile = { is_admin: false, is_staff: isStaff, is_restricted: false };
 	const from = (table: string) => ({
 		select: () => ({
+			maybeSingle: async () => ({ data: profile, error: null }),
 			eq: () => ({
 				maybeSingle: async () => ({ data: emailedRows.includes(table) ? { found: true } : null, error: null })
 			})
@@ -36,6 +38,14 @@ describe('whether a sign-in has given its second step', () => {
 		const standing = await readSecondStepStanding(localsFor({ ...person, factors: [...person.factors], emailedRows: [...person.emailedRows] }));
 		expect(standing.method).toBe(method);
 		expect(standing.isPassed).toBe(isPassed);
+	});
+
+	it.each([
+		['a member of staff with no second step', { factors: [], aal: 'aal1', emailedRows: [], isStaff: true }, true],
+		['a member of staff with emailed codes', { factors: [], aal: 'aal1', emailedRows: ['emailed_second_steps'], isStaff: true }, false],
+		['an account holder with no second step', { factors: [], aal: 'aal1', emailedRows: [] }, false]
+	])('%s must add one first: %s', async (_case, person, mustSetUp) => {
+		expect((await readSecondStepStanding(localsFor(person))).mustSetUp).toBe(mustSetUp);
 	});
 
 	it('asks nothing of a visitor who is not signed in', async () => {
