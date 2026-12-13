@@ -7,3 +7,7 @@ James, 13 Dec 2026: the Portal Template project is closed and each project is ta
 - **The reference** is chosen by staff alone: *Make the reference of its type* in the project's menu, or `make_project_type_reference`.
 - **Readings**: the project header names the type and links its reference; `read_project` says it; `list_projects` names each project's type and narrows to one with `projectType`; `list_project_types` lists them all.
 - Every reader of the types on a page's path answers empty until 0400 has run (`projectTypesOrNoneYet`).
+
+## A shared fault is one FIX per product, raised at once
+
+A fault in what a type shares is raised once, with `create_task` and `sharedByType` true or the tick on the Bugs tab's raise form, and the same FIX lands on every other product of the type that is scoping, building, testing or in maintenance; one on hold, complete or closed gets none. Each copy carries the same details with its own repository named, and all of them carry the first one's id in `tasks.shared_fault_id` (migration 0401), so `read_task` on any of them lists the others and where each stands. Each is fixed in its own repository by its own pull request; nothing goes through a template.

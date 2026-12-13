@@ -23,3 +23,9 @@ export function findProjectType(types: ProjectType[], key: string | null): Proje
 export function isReferenceOf(type: ProjectType, projectId: string): boolean {
 	return type.referenceProjectId === projectId;
 }
+
+/** The name of the project's type, or null for a project with none. */
+export function projectTypeNameOf(types: ProjectType[], project: { projectType: string | null }): string | null {
+	const type = findProjectType(types, project.projectType);
+	return type === null ? null : type.name;
+}
