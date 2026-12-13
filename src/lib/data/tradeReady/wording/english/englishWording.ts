@@ -2,6 +2,8 @@ import type { TradeReadyWording } from '../tradeReadyWording';
 import { englishChecklistWording } from './englishChecklistWording';
 import { englishDeadlineItems } from './englishDeadlineItems';
 import { englishExpensesWording } from './englishExpensesWording';
+import { englishGrossStatusWording } from './englishGrossStatusWording';
+import { englishMakingTaxDigitalWording } from './englishMakingTaxDigitalWording';
 import { englishOnSiteItems } from './englishOnSiteItems';
 import { englishPaidRightItems } from './englishPaidRightItems';
 import { englishQuestionsWording } from './englishQuestionsWording';
@@ -15,5 +17,7 @@ export const englishWording: TradeReadyWording = {
 	questions: englishQuestionsWording,
 	checklist: englishChecklistWording,
 	items: { ...englishPaidRightItems, ...englishSavingItems, ...englishDeadlineItems, ...englishOnSiteItems },
-	expenses: englishExpensesWording
+	expenses: englishExpensesWording,
+	grossStatus: englishGrossStatusWording,
+	makingTaxDigital: englishMakingTaxDigitalWording
 };

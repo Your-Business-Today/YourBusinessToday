@@ -27,7 +27,8 @@ export const englishPaidRightItems: Record<'taxReference' | 'cisRegistration' | 
 		title: () => 'Check if you could be paid gross',
 		why: () => 'With gross payment status nothing is taken off, so the money stays in your account until your tax is due.',
 		how: ({ figures }) =>
-			`You usually need at least ${figures.grossTurnoverPerPerson} a year of construction work (not counting VAT or materials), paid through a bank account, and your tax returns and payments on time. Apply online or call ${figures.cisHelpline}.`
+			`You usually need at least ${figures.grossTurnoverPerPerson} a year of construction work (not counting VAT or materials), paid through a bank account, and your tax returns and payments on time. Apply online or call ${figures.cisHelpline}.`,
+		toolLink: 'Check if you qualify'
 	},
 	companyDeductions: {
 		title: () => 'Your company claims CIS back through payroll',

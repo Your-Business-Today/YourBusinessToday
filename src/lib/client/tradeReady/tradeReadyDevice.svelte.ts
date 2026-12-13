@@ -6,6 +6,8 @@ import type { ChecklistItemId, ItemStatus } from '$lib/data/tradeReady/checklist
 import type { DeductionChoice } from '$lib/data/tradeReady/deductionChoices';
 import { amountTypedIn } from '$lib/data/tradeReady/tradeReadyFormatting';
 import { ExpensesOnDevice } from './expensesOnDevice.svelte';
+import { GrossStatusOnDevice } from './grossStatusOnDevice.svelte';
+import { MakingTaxDigitalOnDevice } from './makingTaxDigitalOnDevice.svelte';
 import { nothingRemembered, tradeReadyStorageKey, type RememberedTradeReady } from './rememberedTradeReady';
 
 const nothingTyped = nothingRemembered.refundCheck;
@@ -20,6 +22,8 @@ export class TradeReadyDevice {
 	answers = $state<ChecklistAnswers>({});
 	statuses = $state<ItemStatuses>({});
 	readonly expenses = new ExpensesOnDevice();
+	readonly grossStatus = new GrossStatusOnDevice();
+	readonly makingTaxDigital = new MakingTaxDigitalOnDevice();
 	hasRecalled = $state(false);
 
 	recall(): void {
@@ -32,15 +36,28 @@ export class TradeReadyDevice {
 		this.workCosts = refundCheck.workCosts;
 		this.answers = { ...remembered.answers };
 		this.statuses = { ...remembered.statuses };
-		const { expenses } = this;
-		expenses.recall({ ...nothingRemembered.expenses, ...remembered.expenses });
+		this.recallTools(remembered, refundCheck.paid);
 		this.hasRecalled = true;
 	}
 
 	remember(): void {
-		const { refundCheck, answers, statuses, expenses } = this;
-		const remembered: RememberedTradeReady = { refundCheck, expenses: expenses.remembered, answers, statuses };
+		const { refundCheck, answers, statuses, expenses, grossStatus, makingTaxDigital } = this;
+		const remembered: RememberedTradeReady = {
+			refundCheck,
+			expenses: expenses.remembered,
+			grossStatus: grossStatus.remembered,
+			makingTaxDigital: makingTaxDigital.remembered,
+			answers,
+			statuses
+		};
 		if (this.hasRecalled) writeStored('device', tradeReadyStorageKey, remembered);
+	}
+
+	private recallTools(remembered: RememberedTradeReady, paid: string): void {
+		const { expenses, grossStatus, makingTaxDigital } = this;
+		expenses.recall({ ...nothingRemembered.expenses, ...remembered.expenses });
+		grossStatus.recall({ ...nothingRemembered.grossStatus, ...remembered.grossStatus });
+		makingTaxDigital.recall({ ...nothingRemembered.makingTaxDigital, ...remembered.makingTaxDigital }, paid);
 	}
 
 	get refundCheck() {

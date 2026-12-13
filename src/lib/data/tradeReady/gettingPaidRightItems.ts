@@ -2,6 +2,7 @@ import { hasLimitedCompany, isPaidGross, isPaidOver30Thousand, isRegisteredForCi
 import type { ChecklistItem, StakeContext } from './checklistItemTypes';
 import { nothingAtStake, stakeOf, type Stake, type StakeReason } from './checklistStakes';
 import { tiedUpByUnregisteredRate } from './stakeFigures';
+import { tradeReadyPaths } from './tradeReadyPaths';
 
 function tiedUpUntil(context: StakeContext, reasonIfRegistered: StakeReason, reason: StakeReason): Stake {
 	if (isRegisteredForCis(context.answers)) return nothingAtStake(reasonIfRegistered);
@@ -31,7 +32,8 @@ export const gettingPaidRightItems: ChecklistItem[] = [
 		id: 'grossPayment',
 		group: 'gettingPaidRight',
 		isShownFor: (answers) => isPaidOver30Thousand(answers) && isRegisteredForCis(answers),
-		stakeFor: ({ basis }) => stakeOf(basis.deducted, 'cash', 'keptInYourAccount')
+		stakeFor: ({ basis }) => stakeOf(basis.deducted, 'cash', 'keptInYourAccount'),
+		toolPath: tradeReadyPaths.grossStatus
 	},
 	{
 		id: 'companyDeductions',

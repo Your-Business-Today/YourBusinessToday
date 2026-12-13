@@ -27,7 +27,8 @@ export const englishDeadlineItems: Record<'makingTaxDigital' | 'taxReturn' | 'pa
 		title: makingTaxDigitalTitle,
 		why: makingTaxDigitalReason,
 		how: () =>
-			'Pick software on HMRC’s recognised list, record income and costs as you go, and send a short update every three months. The final return is still due by 31 January.'
+			'Pick software on HMRC’s recognised list, record income and costs as you go, and send a short update every three months. The final return is still due by 31 January.',
+		toolLink: 'Check when you start and get ready'
 	},
 	taxReturn: {
 		title: () => 'Your tax return goes in by 31 January',

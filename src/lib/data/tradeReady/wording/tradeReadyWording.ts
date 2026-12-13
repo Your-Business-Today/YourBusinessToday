@@ -1,6 +1,8 @@
 import type { ChecklistWording, QuestionsWording } from './checklistWordingType';
 import type { ExpensesWording } from './expensesWordingType';
+import type { GrossStatusWording } from './grossStatusWordingType';
 import type { ItemsWording } from './itemWordingType';
+import type { MakingTaxDigitalWording } from './makingTaxDigitalWordingType';
 import type { RefundWording } from './refundWordingType';
 import type { ShellWording } from './shellWordingType';
 
@@ -11,4 +13,6 @@ export type TradeReadyWording = {
 	checklist: ChecklistWording;
 	items: ItemsWording;
 	expenses: ExpensesWording;
+	grossStatus: GrossStatusWording;
+	makingTaxDigital: MakingTaxDigitalWording;
 };

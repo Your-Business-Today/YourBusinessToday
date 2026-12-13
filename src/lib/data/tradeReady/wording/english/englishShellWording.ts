@@ -5,7 +5,9 @@ export const englishShellWording: ShellWording = {
 	tools: {
 		refundCheck: 'Refund check',
 		checklist: 'My checklist',
-		expenses: 'Expenses'
+		expenses: 'Expenses',
+		grossStatus: 'Gross status',
+		makingTaxDigital: 'MTD'
 	},
 	pageTitle: 'Trade Ready: free CIS checklist and tools for subcontractors | Your Business Today',
 	pageDescription:
