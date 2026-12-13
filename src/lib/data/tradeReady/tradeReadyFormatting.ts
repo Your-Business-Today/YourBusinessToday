@@ -1,9 +1,14 @@
 import { formatWholePounds } from '$lib/data/taxCalculator/taxCalculatorFormatting';
 
 const percentInWhole = 100;
+const countFormatter = new Intl.NumberFormat('en-GB');
 
 export function formatPounds(amount: number): string {
 	return formatWholePounds(Math.abs(amount));
+}
+
+export function formatCount(count: number): string {
+	return countFormatter.format(count);
 }
 
 export function formatRate(rate: number): string {

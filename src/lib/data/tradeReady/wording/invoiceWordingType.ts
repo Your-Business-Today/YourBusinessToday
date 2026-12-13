@@ -4,6 +4,7 @@ import type { Choice } from './refundWordingType';
 
 export type PaperWording = {
 	invoice: string;
+	kinds: Record<LineKind, string>;
 	to: string;
 	number: string;
 	date: string;
@@ -46,4 +47,5 @@ export type InvoiceWording = {
 	ready: string;
 	missingNames: Record<InvoiceField, string>;
 	paper: PaperWording;
+	paperInEnglish: string | null;
 };
