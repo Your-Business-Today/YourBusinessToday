@@ -5,7 +5,11 @@ import type { InvoiceWording } from './invoiceWordingType';
 import type { ItemsWording } from './itemWordingType';
 import type { MakingTaxDigitalWording } from './makingTaxDigitalWordingType';
 import type { RefundWording } from './refundWordingType';
+import type { KeyDatesWording } from './keyDatesWordingType';
+import type { SetUpWording } from './setUpWordingType';
 import type { ShellWording } from './shellWordingType';
+import type { StatementsWording } from './statementsWordingType';
+import type { WhoToCallWording } from './whoToCallWordingType';
 
 export type TradeReadyWording = {
 	shell: ShellWording;
@@ -17,4 +21,8 @@ export type TradeReadyWording = {
 	grossStatus: GrossStatusWording;
 	makingTaxDigital: MakingTaxDigitalWording;
 	invoice: InvoiceWording;
+	statements: StatementsWording;
+	setUp: SetUpWording;
+	keyDates: KeyDatesWording;
+	whoToCall: WhoToCallWording;
 };

@@ -6,7 +6,7 @@ export const englishPaidRightItems: Record<'taxReference' | 'cisRegistration' | 
 		title: () => 'You have a UTR from HMRC',
 		why: () => 'Your Unique Taxpayer Reference is a 10-digit number. You need it to register for CIS, send your tax return and claim refunds.',
 		how: ({ figures }) =>
-			`Register for Self Assessment as self-employed on GOV.UK. It takes about 15 minutes. The UTR arrives by post, ${figures.taxReferenceWait}. Stuck? Call the Self Assessment helpline on ${figures.selfAssessmentHelpline}.`
+			`Register for Self Assessment as self-employed on GOV.UK. It takes about 15 minutes. The UTR arrives by post, usually within ${figures.taxReferenceWaitDays} working days, longer if you are abroad. Stuck? Call the Self Assessment helpline on ${figures.selfAssessmentHelpline}.`
 	},
 	cisRegistration: {
 		title: () => 'You are registered for CIS as a subcontractor',
@@ -21,7 +21,8 @@ export const englishPaidRightItems: Record<'taxReference' | 'cisRegistration' | 
 		title: () => 'You keep every monthly CIS statement',
 		why: () => 'Each statement is proof of the tax already paid for you. Without them it is harder to claim it back.',
 		how: ({ figures }) =>
-			`Contractors must give you one within ${figures.statementDueDays} days of the tax month ending on the 5th, so by the ${figures.statementDueDay}th. If one is missing, ask. Photograph each one and keep them in one folder per tax year.`
+			`Contractors must give you one within ${figures.statementDueDays} days of the tax month ending on the 5th, so by the ${figures.statementDueDay}th. If one is missing, ask. Photograph each one and keep them in one folder per tax year.`,
+		toolLink: 'Log your statements'
 	},
 	grossPayment: {
 		title: () => 'Check if you could be paid gross',

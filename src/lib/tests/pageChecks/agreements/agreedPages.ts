@@ -33,11 +33,8 @@ import { leadQuoteTabAgreement } from './leadQuoteTab';
 import { accountAgreement, secondStepAgreement } from './secondStep';
 import { adminAgreement } from './admin';
 import { taxCalculatorAgreement } from './taxCalculator';
-import { tradeReadyChecklistAgreement, tradeReadyRefundCheckAgreement } from './tradeReady';
-import { tradeReadyGrossStatusAgreement, tradeReadyMakingTaxDigitalAgreement } from './tradeReadyChecks';
-import { tradeReadyExpensesAgreement } from './tradeReadyExpenses';
-import { tradeReadyInvoiceAgreement } from './tradeReadyInvoice';
 import type { PageAgreement } from './pageAgreement';
+import { tradeReadyAgreements } from './tradeReadyAgreements';
 
 /** Every page with an agreement. A page joins by adding its agreement here; the Sales pages came first, then the books. */
 export const agreedPages: PageAgreement[] = [
@@ -85,11 +82,6 @@ export const agreedPages: PageAgreement[] = [
 	accountAgreement,
 	secondStepAgreement,
 	adminAgreement,
-	tradeReadyRefundCheckAgreement,
-	tradeReadyChecklistAgreement,
-	tradeReadyExpensesAgreement,
-	tradeReadyGrossStatusAgreement,
-	tradeReadyMakingTaxDigitalAgreement,
-	tradeReadyInvoiceAgreement,
+	...tradeReadyAgreements,
 	taxCalculatorAgreement
 ];

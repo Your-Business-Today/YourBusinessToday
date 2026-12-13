@@ -13,7 +13,7 @@ export type ChecklistFigures = {
 	unregisteredRate: string;
 	statementDueDays: number;
 	statementDueDay: number;
-	taxReferenceWait: string;
+	taxReferenceWaitDays: number;
 	selfAssessmentHelpline: string;
 	cisHelpline: string;
 	grossTurnoverPerPerson: string;
@@ -41,7 +41,7 @@ export function checklistFiguresFor(rules: TaxYearRules): ChecklistFigures {
 		unregisteredRate: formatRate(scheme.unregisteredRate),
 		statementDueDays: scheme.statementDueDaysAfterTaxMonth,
 		statementDueDay: scheme.taxMonthEndsOnDay + scheme.statementDueDaysAfterTaxMonth,
-		taxReferenceWait: taxReferenceWait.description,
+		taxReferenceWaitDays: taxReferenceWait.usualWorkingDays,
 		selfAssessmentHelpline: selfAssessmentHelpline.number,
 		cisHelpline: cisHelpline.number,
 		grossTurnoverPerPerson: formatPounds(grossPaymentStatus.turnoverPerPerson),
