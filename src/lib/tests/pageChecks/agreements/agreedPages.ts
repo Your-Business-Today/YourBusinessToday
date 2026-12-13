@@ -13,6 +13,7 @@ import { clientsAgreement } from './clients';
 import { organisationDocumentAgreement, projectDocumentAgreement } from './documentSigning';
 import { ideasAgreement } from './ideas';
 import { leadsAgreement } from './leads';
+import { notificationsAgreement } from './notifications';
 import { organisationAgreement } from './organisation';
 import { privacyNoticeAgreement } from './privacyNotice';
 import { projectDeploysAgreement } from './projectDeploys';
@@ -35,6 +36,7 @@ export const agreedPages: PageAgreement[] = [
 	clientsAgreement,
 	projectDeploysAgreement,
 	projectErrorsAgreement,
+	notificationsAgreement,
 	organisationAgreement,
 	privacyNoticeAgreement,
 	organisationDocumentAgreement,
