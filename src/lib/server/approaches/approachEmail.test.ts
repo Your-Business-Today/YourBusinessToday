@@ -53,7 +53,7 @@ describe('an approach email as it leaves', () => {
 	});
 
 	it('ends with why, who we are and the stop line, in that order, after the drafted words', () => {
-		const footer = email.text.split('\n\n--\n\n')[1];
+		const footer = (email.text ?? '').split('\n\n--\n\n')[1];
 		const [why, whoWeAre, stop] = footer.split('\n');
 		expect(why).toMatch(/^Why this email:/);
 		expect(whoWeAre).toBe('Your Business Today Ltd, registered in England and Wales, number 17329446, 8 Eastleigh Close, Sutton, England, SM2 6QY.');
