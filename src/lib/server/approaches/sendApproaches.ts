@@ -65,7 +65,8 @@ async function sendOne(sending: Sending, draft: ProspectApproach): Promise<void>
 	if (suppressed.has(draft.companyNumber)) return withhold(supabase, draft, tally);
 	const isOverCap = tally.sent >= sending.room;
 	if (isOverCap || tally.isEmailUnconfigured) return holdForLater(tally);
-	const delivery = await sendTransactionalEmail(approachEmailOf(draft));
+	const firmName = companies.get(draft.companyNumber)?.name ?? draft.firmName;
+	const delivery = await sendTransactionalEmail(approachEmailOf({ ...draft, firmName }));
 	if (delivery === emailDeliveries.skipped) return markUnconfigured(tally);
 	if (delivery === emailDeliveries.failed) return failed(supabase, draft, tally);
 	await markApproach(supabase, draft.id, approachStates.sent);

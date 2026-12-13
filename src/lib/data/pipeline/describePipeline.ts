@@ -58,6 +58,6 @@ function describeEmail(card: Omit<FirmCard, 'route'>): string {
 	});
 	const regarding = describeRegarding(regardedNames(card, card.linked, approach));
 	const heading = `The email (${approach.state}, approach ${approach.id}), to ${approach.toEmail}${regarding}:`;
-	const footer = approachFooterOf(approach.firmName, stopLinkPlaceholder);
+	const footer = approachFooterOf(card.name, stopLinkPlaceholder);
 	return [heading, `Subject: ${approach.subject}`, '', ...lines, '', '--', footer, '', describeDiscussion(card.discussion)].join('\n');
 }

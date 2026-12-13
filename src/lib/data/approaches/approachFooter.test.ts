@@ -9,4 +9,8 @@ describe('the footer every approach email ends with', () => {
 		expect(footer).toMatch(/Stop emails from us here and we will not write again: \[the firm’s own stop link\]$/);
 		expect(footer).not.toContain('/approach/stop/');
 	});
+
+	it('speaks of your business where the register gives the firm no name', () => {
+		expect(approachFooterOf('', stopLinkPlaceholder)).toContain('we read your business’s details');
+	});
 });

@@ -8,11 +8,11 @@
 	import { approachFooterOf, stopLinkPlaceholder } from '$lib/data/approaches/approachFooter';
 	import type { ProspectApproach } from '$lib/data/approaches/approach';
 
-	let { approach, companyNumber, regarding }: { approach: ProspectApproach | null; companyNumber: string; regarding: string[] } = $props();
+	let { approach, companyNumber, firmName, regarding }: { approach: ProspectApproach | null; companyNumber: string; firmName: string; regarding: string[] } = $props();
 
 	const paragraphs = $derived(approach === null ? [] : paragraphsWithFindings(approach.body, approach.paragraphFindings));
 	const lines = $derived(paragraphs.map(({ paragraph, finding }) => ({ paragraph, number: findingNumberOf(finding) })));
-	const footer = $derived(approach === null ? '' : approachFooterOf(approach.firmName, stopLinkPlaceholder));
+	const footer = $derived(approach === null ? '' : approachFooterOf(firmName, stopLinkPlaceholder));
 </script>
 
 <div class="flex min-w-0 flex-col gap-4 p-6">
