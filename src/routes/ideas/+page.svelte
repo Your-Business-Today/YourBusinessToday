@@ -34,7 +34,7 @@
 	<FormOutcomeNote message={form?.message} />
 	<IdeaCategoryChips ideas={data.ideas} bind:chosenCategory />
 	<DashboardPanel title={ideasTitle} count={shownIdeas.length}>
-		<IdeasTable ideas={shownIdeas} {emptyMessage} onChoose={(kind, idea) => dialogs.show(kind, idea)} />
+		<IdeasTable ideas={shownIdeas} shownCategory={chosenCategory} {emptyMessage} onChoose={(kind, idea) => dialogs.show(kind, idea)} />
 	</DashboardPanel>
 </div>
 
