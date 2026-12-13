@@ -7,7 +7,8 @@ export const legacyArchiveActionNames = {
 	start: 'start_legacy_archive',
 	grant: 'grant_legacy_archive_uploads',
 	record: 'record_legacy_archive_arrivals',
-	finish: 'finish_legacy_archive'
+	finish: 'finish_legacy_archive',
+	load: 'load_legacy_archive_rows'
 } as const;
 
 export const scriptPlace = 'tools/legacy_archive in the Your-Business-Today/YourBusinessToday repository';
