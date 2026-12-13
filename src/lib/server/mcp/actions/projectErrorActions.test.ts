@@ -4,6 +4,7 @@ import { answerErrorReport } from '$lib/server/projectErrors/errorReportDoor';
 import { noReachableProject, notTheOwner } from '../projectAccess';
 import { projectErrorActions } from './projectErrorActions';
 import { nothingReportedYet } from './describeProjectErrors';
+import { resolveWords } from '$lib/server/projectErrors/resolveProjectError';
 import type { McpCaller } from '../resolveMcpCaller';
 
 const harbour = { id: 'harbour', name: 'Harbour Lane Portal' };
@@ -18,7 +19,7 @@ const owner = callerWith([harbour.id], []);
 const member = callerWith([], [harbour.id]);
 const stranger = callerWith([], []);
 
-function run(name: string, caller: McpCaller, input = { projectId: harbour.id }): Promise<string> {
+function run(name: string, caller: McpCaller, input: Record<string, unknown> = { projectId: harbour.id }): Promise<string> {
 	return projectErrorActions.find((action) => action.name === name)!.run(caller, input).then(String);
 }
 
@@ -45,5 +46,28 @@ describe('a project error log over the connector', () => {
 		expect(await run('make_project_error_key', member)).toBe(notTheOwner);
 		expect(await run('list_project_errors', stranger)).toBe(noReachableProject);
 		expect(database.keys).toHaveLength(0);
+	});
+});
+
+describe('resolving a project error over the connector', () => {
+	const reported = { id: 'b7d1a0f2-3c4e-4f5a-8b6c-7d8e9f0a1b2c', project_id: harbour.id, what_failed: 'Timeout', where_failed: '/jobs', release: '', signed_in_role: '', occurrence_count: 3, first_seen_at: '2026-12-13T10:00:00Z', last_seen_at: '2026-12-13T16:00:00Z', status: 'open', resolved_at: null };
+
+	beforeEach(() => {
+		database = new ErrorLogStandIn();
+		database.errors.push({ ...reported });
+	});
+
+	it('marks the error resolved for anyone on the project, under who resolved it', async () => {
+		expect(await run('resolve_project_error', member, { projectId: harbour.id, errorId: reported.id })).toBe(resolveWords.resolved);
+		expect(database.errors[0]).toMatchObject({ status: 'resolved', resolved_by: 'joe' });
+		expect(await run('list_project_errors', member)).toContain('- Resolved: Timeout');
+	});
+
+	it('refuses an id that is not one, an error of another project, and an error already resolved', async () => {
+		expect(await run('resolve_project_error', member, { projectId: harbour.id, errorId: 'not-an-id' })).toContain('The errorId must be an id');
+		expect(await run('resolve_project_error', member, { projectId: harbour.id, errorId: '00000000-0000-4000-8000-000000000000' })).toBe(resolveWords.unknownError);
+		await run('resolve_project_error', member, { projectId: harbour.id, errorId: reported.id });
+		expect(await run('resolve_project_error', member, { projectId: harbour.id, errorId: reported.id })).toBe(resolveWords.alreadyResolved);
+		expect(await run('resolve_project_error', stranger, { projectId: harbour.id, errorId: reported.id })).toBe(noReachableProject);
 	});
 });

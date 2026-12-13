@@ -8,11 +8,12 @@ import {
 export const notificationPageSize = 50;
 const columnsBeforeChat =
 	'*, tasks(title, project_id), goals(title, project_id), task_comments(body, author_id), conversation_messages(body, author_account_id), project_events(kind, actor_account_id)';
-export const notificationColumns = `${columnsBeforeChat}, chat_rooms(name, organisation_id), chat_messages(body, author_account_id)`;
+const notificationColumns = `${columnsBeforeChat}, chat_rooms(name, organisation_id), chat_messages(body, author_account_id)`;
 const columnsWithChatFiles = `${columnsBeforeChat}, chat_rooms(name, organisation_id), chat_messages(body, author_account_id, chat_message_files(content_type))`;
+const columnsWithProjectErrors = `${columnsWithChatFiles}, project_errors(what_failed, project_id)`;
 
-/** The columns the bell reads, newest schema first: each is tried while the migration it needs (0272, 0275) has not run. */
-const columnsByMigration = [columnsWithChatFiles, notificationColumns, columnsBeforeChat];
+/** The columns the bell reads, newest schema first: each is tried while the migration it needs (0272, 0275, 0391) has not run. */
+export const columnsByMigration = [columnsWithProjectErrors, columnsWithChatFiles, notificationColumns, columnsBeforeChat];
 
 function readLatestNotifications(supabase: SupabaseClient, recipientId: string, columns: string, pageSize: number) {
 	return supabase

@@ -1,6 +1,7 @@
 import { errorReportDoorPath } from '$lib/server/projectErrors/errorReportDoor';
 import { findProjectErrors } from '$lib/server/projectErrors/keptProjectErrors';
 import { makeProjectErrorKey } from '$lib/server/projectErrors/projectErrorKeys';
+import { resolveProjectError } from '$lib/server/projectErrors/resolveProjectError';
 import { portalAddress } from '$lib/portal/portalAddress';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { objectSchema, readText, textField, type McpAction } from '../actionTypes';
@@ -8,6 +9,11 @@ import { noReachableProject, notTheOwner, ownedProject, reachableProject } from 
 import { describeProjectErrors } from './describeProjectErrors';
 
 const projectOnly = objectSchema({ projectId: textField('The project, as list_projects gives its id') }, ['projectId']);
+
+const resolvedError = objectSchema(
+	{ projectId: textField('The project, as list_projects gives its id'), errorId: textField('The error, as list_project_errors gives it as errorId') },
+	['projectId', 'errorId']
+);
 
 const keyGuidance =
 	'The key is shown once, here, and only its fingerprint is kept: give it straight to the person setting up the reporting system. ' +
@@ -48,6 +54,20 @@ export const projectErrorActions: McpAction[] = [
 			if (project === null) return notTheOwner;
 			const key = await makeProjectErrorKey(supabaseServiceClient(), project.id, caller.accountId);
 			return madeKeyWords(project.id, key);
+		}
+	},
+	{
+		name: 'resolve_project_error',
+		area: 'projects',
+		audience: 'everyone',
+		isWrite: true,
+		summary: "mark one of a project's open errors resolved, which clears its notice for everyone on the project; if it happens again it opens again",
+		inputSchema: resolvedError,
+		run: async (caller, input) => {
+			const project = await reachableProject(caller, readText(input, 'projectId'));
+			if (project === null) return noReachableProject;
+			const resolution = await resolveProjectError(supabaseServiceClient(), project.id, readText(input, 'errorId'), caller.accountId);
+			return resolution.message;
 		}
 	}
 ];

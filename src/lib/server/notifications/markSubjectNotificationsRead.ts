@@ -4,10 +4,11 @@ import type { NotificationSubjectKind } from './notificationSubject';
 const subjectColumns: Record<NotificationSubjectKind, string> = {
 	task: 'task_id',
 	goal: 'goal_id',
-	room: 'chat_room_id'
+	room: 'chat_room_id',
+	error: 'project_error_id'
 };
 
-/** Marks read every notification of the recipient's about one task, goal or room. */
+/** Marks read every notification of the recipient's about one task, goal, room or project error. */
 export async function markSubjectNotificationsRead(
 	supabase: SupabaseClient,
 	recipientId: string,
