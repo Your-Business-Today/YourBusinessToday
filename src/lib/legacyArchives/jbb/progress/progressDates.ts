@@ -33,3 +33,10 @@ export function observedMomentOf(kept: string): string {
 	if (parts === null || clock === undefined) return '';
 	return `${parts.weekday} ${parts.day} ${parts.month}, ${clock}`;
 }
+
+/** A kept day as the Labour tab wrote a timesheet's day and the site register's date, "Mon 05 Oct". */
+export function shortDayOf(kept: string): string {
+	const parts = dayPartsOf(kept);
+	if (parts === null) return '';
+	return `${parts.weekday} ${parts.day} ${parts.month}`;
+}
