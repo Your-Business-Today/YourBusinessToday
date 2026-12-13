@@ -9,7 +9,7 @@ export function tiedUpByUnregisteredRate(basis: ChecklistBasis, rules: TaxYearRu
 	return roundToPence(basis.pay * (unregisteredRate - registeredRate));
 }
 
-export function savingOnEachPoundOfCosts(rules: TaxYearRules): number {
+export function taxSavedPerPound(rules: TaxYearRules): number {
 	const { incomeTax, nationalInsurance } = rules;
 	const { bandsByRegion } = incomeTax;
 	const [basicRateBand] = bandsByRegion.restOfUk;
@@ -18,7 +18,7 @@ export function savingOnEachPoundOfCosts(rules: TaxYearRules): number {
 }
 
 export function savingFromWorkCosts(basis: ChecklistBasis, rules: TaxYearRules): number {
-	return roundToPence(basis.workCosts * savingOnEachPoundOfCosts(rules));
+	return roundToPence(basis.workCosts * taxSavedPerPound(rules));
 }
 
 export function penaltiesIfSixMonthsLate(): number {

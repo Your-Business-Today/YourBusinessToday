@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { rulesFor } from '$lib/data/taxCalculator/taxYearRules';
 import type { ChecklistAnswers } from './checklistAnswers';
-import { rankChecklist } from './checklistRanking';
+import { rankChecklist, type RankedChecklist } from './checklistRanking';
 
 const rules = rulesFor('2026/27');
 const electricianAt30Percent: ChecklistAnswers = {
@@ -13,9 +13,14 @@ const electricianAt30Percent: ChecklistAnswers = {
 };
 const nothingTyped = { paid: null, workCosts: null };
 
+function stakeOf({ shown }: RankedChecklist, id: string) {
+	const item = shown.find((shownItem) => shownItem.id === id);
+	return item?.stake;
+}
+
 describe('the checklist ranked by money at stake', () => {
 	const ranked = rankChecklist(electricianAt30Percent, nothingTyped, {}, rules);
-	const amountOf = (id: string) => ranked.shown.find((item) => item.id === id)?.stake.amount;
+	const amountOf = (id: string) => stakeOf(ranked, id)?.amount;
 
 	it.each([
 		['statements', 12000],
@@ -48,8 +53,8 @@ describe('the checklist ranked by money at stake', () => {
 
 	it('takes the pay and costs typed into the refund check, keeping the 30% answer', () => {
 		const typed = rankChecklist(electricianAt30Percent, { paid: 30000, workCosts: 3000 }, {}, rules);
-		const refund = typed.shown.find((item) => item.id === 'refund');
+		const refund = stakeOf(typed, 'refund');
 		expect(typed.basis).toMatchObject({ pay: 30000, workCosts: 3000, deductionRate: 0.3, isPayTyped: true, areWorkCostsTyped: true });
-		expect(refund?.stake.amount).toBeCloseTo(5248.2, 2);
+		expect(refund?.amount).toBeCloseTo(5248.2, 2);
 	});
 });

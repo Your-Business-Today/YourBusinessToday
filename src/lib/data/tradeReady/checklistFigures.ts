@@ -5,7 +5,7 @@ import type { TaxYearRules } from '$lib/data/taxCalculator/taxRuleTypes';
 import { reverseChargeRules, vatRegistrationRules } from '$lib/data/taxCalculator/vatRules';
 import { formatMiles, formatPencePerMile } from '$lib/data/taxCalculator/taxCalculatorFormatting';
 import { makingTaxDigitalStages } from './makingTaxDigitalStages';
-import { savingOnEachPoundOfCosts } from './stakeFigures';
+import { taxSavedPerPound } from './stakeFigures';
 import { formatPounds, formatRate, formatShortDate } from './tradeReadyFormatting';
 
 export type ChecklistFigures = {
@@ -46,7 +46,7 @@ export function checklistFiguresFor(rules: TaxYearRules): ChecklistFigures {
 		cisHelpline: cisHelpline.number,
 		grossTurnoverPerPerson: formatPounds(grossPaymentStatus.turnoverPerPerson),
 		lateFilingPenalty: formatPounds(selfAssessmentPenaltyRules.lateFiling),
-		savingOnEveryHundredPounds: formatPounds(hundredPounds * savingOnEachPoundOfCosts(rules)),
+		savingOnEveryHundredPounds: formatPounds(hundredPounds * taxSavedPerPound(rules)),
 		firstMilesRate: formatPencePerMile(mileage.carOrVanFirstMilesRate),
 		firstMiles: formatMiles(mileage.carOrVanFirstMiles),
 		vatThreshold: formatPounds(vatRegistrationRules.threshold),

@@ -7,8 +7,10 @@
 
 	const context = tradeReady();
 	const { shell } = $derived(context.wording);
-	const tabs: Tab[] = $derived(tradeReadyTools.map(({ key, path }) => ({ key, label: shell.tools[key], count: null, href: path })));
-	const pickedTool = $derived(tradeReadyTools.find(({ path }) => path === page.url.pathname));
+	const { tools: toolNames } = $derived(shell);
+	const tabs: Tab[] = $derived(tradeReadyTools.map(({ key, path }) => ({ key, label: toolNames[key], count: null, href: path })));
+	const { pathname } = $derived(page.url);
+	const pickedTool = $derived(tradeReadyTools.find(({ path }) => path === pathname));
 	let selectedKey = $derived(pickedTool?.key ?? '');
 </script>
 
