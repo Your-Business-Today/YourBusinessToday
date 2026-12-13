@@ -7,7 +7,10 @@ export const tradeReadyPaths = {
 	grossStatus: `${tradeReadyRoot}/gross-status`,
 	makingTaxDigital: `${tradeReadyRoot}/making-tax-digital`,
 	invoice: `${tradeReadyRoot}/invoice`,
-	statements: `${tradeReadyRoot}/statements`
+	statements: `${tradeReadyRoot}/statements`,
+	setUp: `${tradeReadyRoot}/getting-set-up`,
+	keyDates: `${tradeReadyRoot}/key-dates`,
+	whoToCall: `${tradeReadyRoot}/who-to-call`
 };
 
 export const tradeReadyLabel = 'Trade Ready';

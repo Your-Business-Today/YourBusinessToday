@@ -15,6 +15,7 @@ export const deadlineItems: ChecklistItem[] = [
 	},
 	{
 		id: 'taxReturn',
+		toolPath: tradeReadyPaths.keyDates,
 		group: 'deadlinesAndRules',
 		isShownFor: isSelfEmployed,
 		stakeFor: () => stakeOf(penaltiesIfSixMonthsLate(), 'penalty', 'penaltiesIfSixMonthsLate')

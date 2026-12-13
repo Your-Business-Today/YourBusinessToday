@@ -12,12 +12,14 @@ function tiedUpUntil(context: StakeContext, reasonIfRegistered: StakeReason, rea
 export const gettingPaidRightItems: ChecklistItem[] = [
 	{
 		id: 'taxReference',
+		toolPath: tradeReadyPaths.setUp,
 		group: 'gettingPaidRight',
 		isShownFor: isSelfEmployed,
 		stakeFor: (context) => tiedUpUntil(context, 'neededToClaimRefund', 'tiedUpUntilReference')
 	},
 	{
 		id: 'cisRegistration',
+		toolPath: tradeReadyPaths.setUp,
 		group: 'gettingPaidRight',
 		isShownFor: (answers) => !isPaidGross(answers),
 		stakeFor: (context) => tiedUpUntil(context, 'alreadyRegistered', 'tiedUpUntilRegistered')
