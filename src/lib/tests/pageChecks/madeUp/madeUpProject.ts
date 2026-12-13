@@ -43,6 +43,12 @@ export function projectHolding(tasks: MadeUpRow[]): MadeUpData {
 	return madeUpTogether(madeUpStaffMember, { tables: { projects: [madeUpProject], tasks }, functions: boardFunctions });
 }
 
+/** The made-up project with some of its columns answered otherwise, such as how it deploys, holding these tasks. */
+export function projectHoldingWith(columns: MadeUpRow, tasks: MadeUpRow[]): MadeUpData {
+	const project = { ...madeUpProject, ...columns };
+	return madeUpTogether(madeUpStaffMember, { tables: { projects: [project], tasks }, functions: boardFunctions });
+}
+
 const referencePortal = { id: '77777777-7777-4777-8777-000000000099', name: 'Quay Street Portal', owner_id: madeUpViewer.id, status: 'maintenance' };
 const customerPortalType = { key: 'customer_portal', name: 'Customer portal', reference_project_id: referencePortal.id };
 
