@@ -22,8 +22,7 @@ export class ErrorLogStandIn {
 			then: (onAnswered: (answered: Answer) => unknown) => Promise.resolve(answer()).then(onAnswered),
 			upsert: async (row: Row): Promise<Answer> => {
 				const kept = rows.findIndex((candidate) => candidate.project_id === row.project_id);
-				if (kept === -1) rows.push(row);
-				else rows[kept] = row;
+				rows.splice(kept === -1 ? rows.length : kept, 1, row);
 				return { data: null, error: null };
 			}
 		};

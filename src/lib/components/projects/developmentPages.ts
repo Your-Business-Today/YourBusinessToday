@@ -5,7 +5,7 @@ import { boardQueryKeys, projectHref, projectSegments } from './projectAddresses
 import type { BadgeTone } from '$lib/components/site/badgeTones';
 import type { DevelopmentTabCounts } from './developmentTabCounts';
 
-/** A page inside Development: one backlog per kind of work, the requests awaiting YBT, what is staged and deployed, the errors its system reported, the site map, the goals and the people. */
+/** A page inside Development: a backlog per kind of work, the requests, the staged, the deploys, the errors, the site map, the goals and the people. */
 export type DevelopmentPage = BoardTab | 'requested' | 'staged' | 'deploys' | 'errors' | 'site-map' | 'goals' | 'people';
 
 export const developmentPages = {

@@ -34,9 +34,10 @@ function occurredAtOf(report: Record<string, unknown>, receivedAt: Date): string
 	if (typeof written !== 'string') return written;
 	if (written === '') return receivedAt.toISOString();
 	const occurredAt = new Date(written);
-	if (Number.isNaN(occurredAt.getTime())) return { refusal: `${field} must be a date and time, such as 2026-12-13T16:30:00Z.` };
+	const occurredAtMilliseconds = occurredAt.getTime();
+	if (Number.isNaN(occurredAtMilliseconds)) return { refusal: `${field} must be a date and time, such as 2026-12-13T16:30:00Z.` };
 	const latestAllowed = receivedAt.getTime() + allowedClockDriftMinutes * millisecondsInAMinute;
-	if (occurredAt.getTime() > latestAllowed) return { refusal: `${field} is in the future: check the reporting system's clock.` };
+	if (occurredAtMilliseconds > latestAllowed) return { refusal: `${field} is in the future: check the reporting system's clock.` };
 	return occurredAt.toISOString();
 }
 
