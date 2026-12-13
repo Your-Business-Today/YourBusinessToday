@@ -4,7 +4,8 @@ export const englishShellWording: ShellWording = {
 	sectionsLabel: 'Trade Ready sections',
 	tools: {
 		refundCheck: 'Refund check',
-		checklist: 'My checklist'
+		checklist: 'My checklist',
+		expenses: 'Expenses'
 	},
 	pageTitle: 'Trade Ready: free CIS checklist and tools for subcontractors | Your Business Today',
 	pageDescription:

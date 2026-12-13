@@ -13,7 +13,8 @@ export const englishSavingItems: Record<'refund' | 'workCosts' | 'workAccount' |
 		why: ({ figures }) =>
 			`Every £100 of costs you claim saves you at least ${figures.savingOnEveryHundredPounds} in tax and National Insurance. Costs you do not claim are lost for good.`,
 		how: ({ figures }) =>
-			`Keep receipts for tools, PPE, workwear, van costs, fuel, phone and training. In your own car or van you can claim ${figures.firstMilesRate} a mile for the first ${figures.firstMiles} instead of fuel. A photo on your phone is fine.`
+			`Keep receipts for tools, PPE, workwear, van costs, fuel, phone and training. In your own car or van you can claim ${figures.firstMilesRate} a mile for the first ${figures.firstMiles} instead of fuel. A photo on your phone is fine.`,
+		toolLink: 'See what your trade can claim'
 	},
 	workAccount: {
 		title: () => 'You use a separate account for work money',
