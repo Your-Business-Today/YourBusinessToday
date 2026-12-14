@@ -1,0 +1,53 @@
+name: Load a legacy archive from a link
+
+# Loads a shut-down system's export into a project's legacy archive without anyone's own machine: the runner
+# fetches the export's zip from the signed link the old system gives, unzips it, and runs tools/legacy_archive
+# with the link the connector's action gave. Run it twice, as the tool is run by hand: first `manifest` with the
+# link start_legacy_archive gave, then, after grant_legacy_archive_uploads, `send` with its sending list link.
+# A send that stops part way is run again with a fresh sending list link: pieces already there are skipped.
+# Every link is signed and short-lived, and is masked in the log. Started by hand only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: manifest or send
+        required: true
+        type: choice
+        options: [manifest, send]
+      export_link:
+        description: The signed link to the export's zip
+        required: true
+      archive_link:
+        description: The manifest upload link (manifest) or the sending list link (send)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  load:
+    name: Run the archive step
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Mask the links
+        run: |
+          echo "::add-mask::$EXPORT_LINK"
+          echo "::add-mask::$ARCHIVE_LINK"
+        env:
+          EXPORT_LINK: ${{ inputs.export_link }}
+          ARCHIVE_LINK: ${{ inputs.archive_link }}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and unzip the export
+        run: bash scripts/legacy-archive/fetch-export.sh "$RUNNER_TEMP/export"
+        env:
+          EXPORT_LINK: ${{ inputs.export_link }}
+      - name: Run the step
+        run: python3 tools/legacy_archive "$STEP" "$RUNNER_TEMP/export" "$ARCHIVE_LINK"
+        env:
+          STEP: ${{ inputs.step }}
+          ARCHIVE_LINK: ${{ inputs.archive_link }}
