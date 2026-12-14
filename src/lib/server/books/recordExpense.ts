@@ -7,6 +7,8 @@ import { SystemAccounts } from '$lib/data/books/systemAccounts';
 import { BooksRefusal, refuseWhen } from './booksRefusal';
 import { runBooksStep } from './booksStep';
 import { costMoveWords } from './costSteps';
+import type { CostVat } from '$lib/data/books/costVat/costVat';
+import { costVatArgument, readCostVatPosting, type CostVatPosting } from './costVatReclaimed';
 import type { Expense } from './expenses';
 import { expenseTargetRefusal, withCostAccount } from './expenseTargets';
 import { isJournalPosted, journalArgument, prepareStepJournal, type StepJournal } from './journalStep';
@@ -33,7 +35,7 @@ export async function recordExpense(supabase: SupabaseClient, organisationId: st
 }
 
 /** A cost ready to be kept, with the journal that posts it, each given its id. */
-export type PreparedExpense = { recorded: Expense; journal: StepJournal };
+export type PreparedExpense = { recorded: Expense; journal: StepJournal; vatPosting: CostVatPosting };
 
 /**
  * The cost checked and its journal made, crediting the account it was paid from when one is given; otherwise the bank
@@ -50,25 +52,28 @@ export async function prepareExpense(
 	const expense = await withCostAccount(supabase, organisationId, request);
 	refuseWhen(await expenseTargetRefusal(supabase, organisationId, expense));
 	const settledFrom = expense.isPaid ? SystemAccounts.bank : SystemAccounts.tradeCreditors;
+	const vatPosting = await readCostVatPosting(supabase, organisationId, fields, expense.amount);
 	const settledFromAccountId = paidFromAccountId ?? (await findOrOpenSystemAccount(supabase, organisationId, settledFrom));
 	const journal = await prepareStepJournal(supabase, organisationId, {
 		journalDate: expense.expenseDate,
 		description: costJournalDescription(expense),
 		kind: ExpenseJournalKinds.record,
-		lines: recordedCostLines(expense, settledFromAccountId)
+		lines: recordedCostLines(expense, settledFromAccountId, vatPosting.reclaimed)
 	});
-	return { recorded: recordedExpense(expense, journal.id), journal };
+	return { recorded: recordedExpense(expense, vatPosting.vat, journal.id), journal, vatPosting };
 }
 
 /** What 0198's recording step is given: the cost's columns and its journal. */
 export function expenseStepInputs(organisationId: string, prepared: PreparedExpense) {
-	return { target_organisation_id: organisationId, ...stepColumns(prepared.recorded), recorded_journal: journalArgument(prepared.journal) };
+	const recordedJournal = { ...journalArgument(prepared.journal), cost_vat: costVatArgument(prepared.vatPosting) };
+	return { target_organisation_id: organisationId, ...stepColumns(prepared.recorded), recorded_journal: recordedJournal };
 }
 
-function recordedExpense(expense: ExpenseInput, journalId: string): Expense {
+function recordedExpense(expense: ExpenseInput, vat: CostVat, journalId: string): Expense {
 	const { isPaid, ...cost } = expense;
 	const paidOn = isPaid ? expense.expenseDate : null;
-	return { ...cost, id: crypto.randomUUID(), paidOn, recordedJournalId: journalId, paymentJournalId: null, paidByLoanAccountId: null };
+	const unpaidAsYet = { paymentJournalId: null, paidByLoanAccountId: null };
+	return { ...cost, vat, id: crypto.randomUUID(), paidOn, recordedJournalId: journalId, ...unpaidAsYet };
 }
 
 function stepColumns(expense: Expense) {
