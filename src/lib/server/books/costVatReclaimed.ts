@@ -3,6 +3,7 @@ import type { CostVat } from '$lib/data/books/costVat/costVat';
 import { costVatOf, validateCostVatRequest } from '$lib/data/books/costVat/costVatRules';
 import type { VatReclaimed } from '$lib/data/books/expensePostings';
 import { SystemAccounts } from '$lib/data/books/systemAccounts';
+import { isReverseCharge } from '$lib/data/vat/lineVatRates';
 import { findVatSetup } from '$lib/server/organisations/findVatSetup';
 import { BooksRefusal } from './booksRefusal';
 import { findOrOpenSystemAccount } from './systemAccounts';
@@ -24,7 +25,13 @@ export async function readCostVatPosting(
 	const vat = keptOrRefused(costVatOf(request, amount, setup));
 	if (vat.vatAmount === nothing) return { vat, reclaimed: null };
 	const accountId = await findOrOpenSystemAccount(supabase, organisationId, SystemAccounts.vatReclaimable);
-	return { vat, reclaimed: { accountId, amount: vat.vatAmount } };
+	const owedOnAccountId = await reverseChargeOwedAccountId(supabase, organisationId, vat);
+	return { vat, reclaimed: { accountId, amount: vat.vatAmount, owedOnAccountId } };
+}
+
+async function reverseChargeOwedAccountId(supabase: SupabaseClient, organisationId: string, vat: CostVat): Promise<string | null> {
+	if (!isReverseCharge(vat.vatRate)) return null;
+	return findOrOpenSystemAccount(supabase, organisationId, SystemAccounts.vatOwed);
 }
 
 function keptOrRefused<Kept>(checked: Kept | string): Kept {
@@ -38,6 +45,7 @@ export function costVatArgument({ vat, reclaimed }: CostVatPosting) {
 		vat_rate: vat.vatRate,
 		vat_percent: vat.vatPercent,
 		vat_amount: vat.vatAmount,
-		reclaimed_on_account_id: reclaimed?.accountId ?? null
+		reclaimed_on_account_id: reclaimed?.accountId ?? null,
+		owed_on_account_id: reclaimed?.owedOnAccountId ?? null
 	};
 }

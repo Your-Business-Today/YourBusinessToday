@@ -1,4 +1,4 @@
-import { everyLineVatRate } from '$lib/data/vat/lineVatRates';
+import { everyBooksVatRate } from '$lib/data/vat/lineVatRates';
 import { textField } from '../actionTypes';
 
 export const expenseIdField = textField('The cost, by its id as list_expenses gives it');
@@ -13,8 +13,10 @@ export const expenseFields = {
 	},
 	vatRate: {
 		type: 'string',
-		enum: everyLineVatRate,
-		description: "Leave out for no VAT, or the rate the supplier's bill charges VAT at, for a VAT registered organisation"
+		enum: everyBooksVatRate,
+		description:
+			"Leave out for no VAT, or the rate the supplier's bill charges VAT at, for a VAT registered organisation; reverse_standard or " +
+			'reverse_reduced when the bill says the construction reverse charge applies, so the books both owe and reclaim its VAT'
 	},
 	vatAmount: {
 		type: 'number',
