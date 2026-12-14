@@ -57,6 +57,10 @@ export const ledgerDatabase = {
 				filters.push((row) => String(valueAt(row, column)) <= value);
 				return chain;
 			},
+			gte: (column: string, value: string) => {
+				filters.push((row) => String(valueAt(row, column)) >= value);
+				return chain;
+			},
 			is: (column: string, value: unknown) => {
 				filters.push((row) => (row[column] ?? null) === value);
 				return chain;
@@ -70,6 +74,13 @@ export const ledgerDatabase = {
 				const rows = (Array.isArray(given) ? given : [given]).map((row) => ({ id: insertedId((insertedCount += 1)), ...row }));
 				ledgerTables[table] = [...held(), ...rows];
 				write = () => rows;
+				return chain;
+			},
+			upsert: (given: Row, options: { onConflict: string }) => {
+				record('upsert', given);
+				const key = options.onConflict;
+				ledgerTables[table] = [...held().filter((row) => row[key] !== given[key]), { ...given }];
+				write = () => [given];
 				return chain;
 			},
 			update: (columns: Row) => {

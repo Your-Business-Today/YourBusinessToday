@@ -6,7 +6,7 @@ export type SystemAccount = { code: string; name: string; accountType: LedgerAcc
 /**
  * What customers owe on issued invoices, where money arrives and leaves, what is paid up front for months to come,
  * what is owed to suppliers for costs not yet paid, costs incurred but not yet billed, and the VAT charged on invoices
- * that is owed to HMRC.
+ * that is owed to HMRC, and the CIS taken off subcontractors' pay until it is paid over to HMRC.
  */
 export const SystemAccounts = {
 	tradeDebtors: { code: '1100', name: 'Trade debtors', accountType: LedgerAccountTypes.asset },
@@ -14,5 +14,6 @@ export const SystemAccounts = {
 	prepayments: { code: '1300', name: 'Prepayments', accountType: LedgerAccountTypes.asset },
 	tradeCreditors: { code: '2100', name: 'Trade creditors', accountType: LedgerAccountTypes.liability },
 	accruals: { code: '2200', name: 'Accruals', accountType: LedgerAccountTypes.liability },
-	vatOwed: { code: '2250', name: 'VAT owed to HMRC', accountType: LedgerAccountTypes.liability }
+	vatOwed: { code: '2250', name: 'VAT owed to HMRC', accountType: LedgerAccountTypes.liability },
+	cisOwed: { code: '2260', name: 'CIS owed to HMRC', accountType: LedgerAccountTypes.liability }
 } as const satisfies Record<string, SystemAccount>;

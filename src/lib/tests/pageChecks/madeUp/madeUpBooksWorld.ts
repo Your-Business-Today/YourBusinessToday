@@ -15,6 +15,7 @@ export function booksInUse(): MadeUpData {
 			...madeUpMoneyOut,
 			...madeUpCisSubcontractors,
 			books_suppliers: [...madeUpMoneyOut.books_suppliers, ...madeUpCisSubcontractors.books_suppliers],
+			books_expenses: [...madeUpMoneyOut.books_expenses, ...madeUpCisSubcontractors.books_expenses],
 			...madeUpLoansAndForecast,
 			...madeUpSchedulesAndSnapshots
 		}

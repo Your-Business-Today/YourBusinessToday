@@ -12,15 +12,19 @@ import { isJournalPosted, journalArgument, prepareStepJournal, type StepJournal 
 import { findOrOpenSystemAccount } from './systemAccounts';
 import { payRunRefusals } from '$lib/data/books/payRuns/payRunRules';
 import { isInRunAwaitingApproval } from './payRuns/payRunRecords';
+import { cisPaymentLines } from '$lib/data/books/cis/cisPaymentPostings';
+import { findCisDeduction } from './cis/cisDeductions';
+import type { JournalLineInput } from '$lib/data/books/journalLine';
 
 /** A cost marked paid, with the day it was paid and the journal that posted the payment. */
 export type PaidExpense = Expense & { paidOn: string; paymentJournalId: string };
 
 const paymentStep = 'pay_books_expense';
+const noDeduction = 0;
 
 /**
  * Marks one of the organisation's unpaid costs paid from the bank on the day given: trade creditors fall by its amount
- * and it leaves the bank. The step locks the cost and goes ahead only while it is still unpaid, posting the payment's
+ * and it leaves the bank, less any CIS taken off it, which is owed to HMRC instead. The step locks the cost and goes ahead only while it is still unpaid, posting the payment's
  * journal and marking the cost paid together, so two payments at once pay it once. A cost paid already, or paid or
  * deleted meanwhile, is refused and nothing is posted, and so is one in a pay run still waiting for its director.
  */
@@ -43,15 +47,24 @@ export async function payExpense(supabase: SupabaseClient, organisationId: strin
 	throw new BooksRefusal(`${meanwhile}; list_expenses says where it stands.`);
 }
 
-async function preparePaymentJournal(supabase: SupabaseClient, organisationId: string, expense: Expense, paidOn: string): Promise<StepJournal> {
-	const [creditorsAccountId, bankAccountId] = await Promise.all([
+/** The payment's lines: the whole cost from the bank, or, with CIS taken, the rest from the bank and the deduction owed to HMRC. */
+async function paymentLinesOf(supabase: SupabaseClient, organisationId: string, expense: Expense): Promise<JournalLineInput[]> {
+	const [creditorsAccountId, bankAccountId, cis] = await Promise.all([
 		findOrOpenSystemAccount(supabase, organisationId, SystemAccounts.tradeCreditors),
-		findOrOpenSystemAccount(supabase, organisationId, SystemAccounts.bank)
+		findOrOpenSystemAccount(supabase, organisationId, SystemAccounts.bank),
+		findCisDeduction(supabase, organisationId, expense.id)
 	]);
+	const deduction = cis?.deduction ?? noDeduction;
+	if (deduction === noDeduction) return costPaymentLines(creditorsAccountId, bankAccountId, expense.amount);
+	const cisOwedAccountId = await findOrOpenSystemAccount(supabase, organisationId, SystemAccounts.cisOwed);
+	return cisPaymentLines({ creditorsAccountId, bankAccountId, cisOwedAccountId }, expense.amount, deduction);
+}
+
+async function preparePaymentJournal(supabase: SupabaseClient, organisationId: string, expense: Expense, paidOn: string): Promise<StepJournal> {
 	return prepareStepJournal(supabase, organisationId, {
 		journalDate: paidOn,
 		description: `Paid ${costJournalDescription(expense)}`,
 		kind: ExpenseJournalKinds.payment,
-		lines: costPaymentLines(creditorsAccountId, bankAccountId, expense.amount)
+		lines: await paymentLinesOf(supabase, organisationId, expense)
 	});
 }
