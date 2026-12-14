@@ -45,4 +45,18 @@ describe('an approach email as it leaves', () => {
 			'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click'
 		});
 	});
+
+	it('says where we got the firm’s details, what we hold and where to read how we use them and object', () => {
+		expect(email.text).toContain(
+			'Why this email: we read Brightwell Joinery Ltd’s details on its own website and at Companies House, and we hold this business email address and what those public pages say. How we use them, and your right to object: https://yourbusiness.today/privacy'
+		);
+	});
+
+	it('ends with why, who we are and the stop line, in that order, after the drafted words', () => {
+		const footer = (email.text ?? '').split('\n\n--\n\n')[1];
+		const [why, whoWeAre, stop] = footer.split('\n');
+		expect(why).toMatch(/^Why this email:/);
+		expect(whoWeAre).toBe('Your Business Today Ltd, registered in England and Wales, number 17329446, 8 Eastleigh Close, Sutton, England, SM2 6QY.');
+		expect(stop).toMatch(/^Not for you\? Stop emails from us here/);
+	});
 });

@@ -5,12 +5,14 @@
 	import { firmContextActions } from '$lib/data/prospectContext/firmContextActions';
 	import { findingNumberOf } from '$lib/data/pipeline/findingNumbers';
 	import { paragraphsWithFindings } from '$lib/data/approaches/paragraphFindings';
+	import { approachFooterOf, stopLinkPlaceholder } from '$lib/data/approaches/approachFooter';
 	import type { ProspectApproach } from '$lib/data/approaches/approach';
 
-	let { approach, companyNumber, regarding }: { approach: ProspectApproach | null; companyNumber: string; regarding: string[] } = $props();
+	let { approach, companyNumber, firmName, regarding }: { approach: ProspectApproach | null; companyNumber: string; firmName: string; regarding: string[] } = $props();
 
 	const paragraphs = $derived(approach === null ? [] : paragraphsWithFindings(approach.body, approach.paragraphFindings));
 	const lines = $derived(paragraphs.map(({ paragraph, finding }) => ({ paragraph, number: findingNumberOf(finding) })));
+	const footer = $derived(approach === null ? '' : approachFooterOf(firmName, stopLinkPlaceholder));
 </script>
 
 <div class="flex min-w-0 flex-col gap-4 p-6">
@@ -29,5 +31,6 @@
 				{paragraph}{#if number !== null}<sup class="ml-0.5 font-display text-xs font-semibold text-positive">{number}</sup>{/if}
 			</p>
 		{/each}
+		<p class="border-t border-line pt-3 text-xs whitespace-pre-line text-ink-subtle">{footer}</p>
 	{/if}
 </div>
