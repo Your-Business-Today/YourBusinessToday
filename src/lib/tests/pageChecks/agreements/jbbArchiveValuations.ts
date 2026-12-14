@@ -21,16 +21,25 @@ export const jbbArchiveValuationAgreement: PageAgreement = {
 		'with its summary figures, and the valuation invoices raised against them with where each had got to.',
 	visits: [
 		{
-			name: "a project's valuations and invoices",
+			name: "the newest claim's working copy and the invoices",
 			address: '/archive/jbb/projects/mu-project-alder/valuation',
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: jbbArchiveValuationsHolding,
-			mustShow: ['Made-up November valuation', 'Contract Works', 'Made-up excavation', 'Variations', 'VI-0001', 'Paid', 'Made-up wrong period'],
-			mustOffer: ['Made-up December valuation'],
+			mustShow: ['Made-up December valuation — working copy', 'Contract Works', 'Made-up foundations', 'VI-0001', 'Paid', 'Made-up wrong period'],
+			mustOffer: ['Made-up November valuation'],
 			rowsAreOnlyRead: recordsAreOnlyRead
 		},
-		awaitingVisit('/archive/jbb/projects/mu-project-alder/valuation')
+		{
+			name: "a locked claim's statement",
+			address: '/archive/jbb/projects/mu-project-alder/valuation?claim=mu-claim-1',
+			isSignedIn: true,
+			isEmpty: false,
+			madeUp: jbbArchiveValuationsHolding,
+			mustShow: ['Statement locked', 'Made-up excavation', 'Variations', 'Made-up rooflight supply', 'Provisional Sums (PC)'],
+			mustOffer: ['Made-up December valuation'],
+			rowsAreOnlyRead: recordsAreOnlyRead
+		}
 	]
 };
 
