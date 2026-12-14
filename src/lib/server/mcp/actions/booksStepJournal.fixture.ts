@@ -1,5 +1,6 @@
 import { toPence } from '$lib/data/books/money';
 import { ledgerTables } from './booksLedgerDatabase.fixture';
+import { refuseInFiledVatPeriod } from './booksVatReturnSteps.fixture';
 
 type Row = Record<string, unknown>;
 
@@ -25,6 +26,7 @@ export function beginStep(): void {
 export function postStepJournal(organisationId: unknown, journal: Row): void {
 	journalsInStep += 1;
 	if (journalsInStep === journalRefusal.atJournal) throw { message: `Journal ${journal.id} names an account the books no longer hold` };
+	refuseInFiledVatPeriod(organisationId, journal.journal_date);
 	const lines = journal.lines as Row[];
 	if (totalOf(lines, 'debit') !== totalOf(lines, 'credit')) throw { message: `Journal ${journal.id} does not balance` };
 	const { id, journal_date, description, kind, reverses_journal_id } = journal;

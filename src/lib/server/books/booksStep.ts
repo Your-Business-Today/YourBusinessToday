@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { refuseFiledVatPeriod } from './filedVatPeriod';
 
 /**
  * A step of the database that makes one move of the books whole: its name, what it is given, how to tell afterwards
@@ -19,10 +20,12 @@ export class UnsettledBooksStep extends Error {}
  * Runs the step and answers whether it made its move, or false when the record no longer stood as the server read it
  * and nothing was changed. When the answer does not come back, whether the move happened is looked for rather than
  * assumed, and nothing is ever taken back; when it cannot be told, the error says to read the record before asking again.
+ * A move dated in a period whose VAT return is filed is refused, as the books refused it.
  */
 export async function runBooksStep(supabase: SupabaseClient, step: BooksStep): Promise<boolean> {
 	const answer = await supabase.rpc(step.name, step.inputs);
 	if (answer.error === null) return answer.data === true;
+	refuseFiledVatPeriod(answer.error);
 	if (await isKnownToHaveHappened(step)) return true;
 	const failure = messageOf(answer.error);
 	const advice = `${step.whereItStands}; read it before asking again, so nothing is posted twice.`;

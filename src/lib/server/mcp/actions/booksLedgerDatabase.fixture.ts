@@ -38,16 +38,14 @@ export const ledgerDatabase = {
 				filters.push((row) => row[column] === undefined || row[column] === value);
 				return chain;
 			},
-			lte: (column: string, value: string) => {
-				filters.push((row) => String(valueAt(row, column)) <= value);
-				return chain;
-			},
+			lte: (column: string, value: string) => (filters.push((row) => String(valueAt(row, column)) <= value), chain),
+			gte: (column: string, value: string) => (filters.push((row) => String(valueAt(row, column)) >= value), chain),
 			is: (column: string, value: unknown) => {
 				filters.push((row) => (row[column] ?? null) === value);
 				return chain;
 			},
 			in: (column: string, values: unknown[]) => {
-				filters.push((row) => values.includes(row[column]));
+				filters.push((row) => values.includes(valueAt(row, column)));
 				return chain;
 			},
 			insert: (given: Row | Row[]) => {
