@@ -43,7 +43,8 @@ describe('whether a sign-in has given its second step', () => {
 	it.each([
 		['a member of staff with no second step', { factors: [], aal: 'aal1', emailedRows: [], isStaff: true }, true],
 		['a member of staff with emailed codes', { factors: [], aal: 'aal1', emailedRows: ['emailed_second_steps'], isStaff: true }, false],
-		['an account holder with no second step', { factors: [], aal: 'aal1', emailedRows: [] }, false]
+		['an account holder with no second step', { factors: [], aal: 'aal1', emailedRows: [] }, true],
+		['an account holder with emailed codes', { factors: [], aal: 'aal1', emailedRows: ['emailed_second_steps'] }, false]
 	])('%s must add one first: %s', async (_case, person, mustSetUp) => {
 		expect((await readSecondStepStanding(localsFor(person))).mustSetUp).toBe(mustSetUp);
 	});

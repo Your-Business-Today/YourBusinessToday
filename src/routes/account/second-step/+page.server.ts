@@ -16,7 +16,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		const destination = await destinationAfterSignIn(locals, next);
 		redirect(seeOther, destination);
 	}
-	return { method: standing.method, mustSetUp: standing.mustSetUp, emailAddress: standing.emailAddress, next };
+	return { method: standing.method, emailAddress: standing.emailAddress, next };
 };
 
 export const actions: Actions = secondStepActions;
