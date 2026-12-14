@@ -3,6 +3,7 @@
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import ProgressReportsTable from '$lib/components/legacyArchive/jbbProgress/ProgressReportsTable.svelte';
 	import ProgressUpdateCard from '$lib/components/legacyArchive/jbbProgress/ProgressUpdateCard.svelte';
+	import { contractorsReportsHrefOf } from '$lib/legacyArchives/jbb/contractorsReports/reportListing';
 	import { counted } from '$lib/legacyArchives/jbb/requests/requestRegister';
 	import { jbbArchiveSite } from '$lib/legacyArchives/jbb/jbbArchiveSite';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
@@ -19,6 +20,7 @@
 <div class={workspaceBodyClasses}>
 	<p class="font-mono text-sm text-ink-subtle">{project.reference}</p>
 	<PageTitle size="compact">{project.name}: progress</PageTitle>
+	<a href={contractorsReportsHrefOf(project.projectId)} class="text-sm text-ink underline-offset-2 hover:underline">Contractor's Reports</a>
 	<DashboardPanel title="Progress reports">
 		<ProgressReportsTable {reports} />
 	</DashboardPanel>
