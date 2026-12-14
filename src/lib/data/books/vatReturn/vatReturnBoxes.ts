@@ -31,7 +31,7 @@ const { vatOwed, vatReclaimable } = SystemAccounts;
 export function vatReturnBoxesOf(periodEntries: VatEntry[]): VatReturnBoxes {
 	const entries = periodEntries.filter((entry) => vatReturnKinds.includes(entry.journalKind));
 	const vatDueSalesPence = creditsLessDebits(entries.filter((entry) => entry.accountCode === vatOwed.code));
-	const reclaimedPence = -creditsLessDebits(entries.filter((entry) => entry.accountCode === vatReclaimable.code));
+	const reclaimedPence = debitsLessCredits(entries.filter((entry) => entry.accountCode === vatReclaimable.code));
 	const totalVatDuePence = vatDueSalesPence + noAcquisitionsFromTheEu;
 	const balancePence = totalVatDuePence - reclaimedPence;
 	return {
@@ -60,6 +60,10 @@ function isPurchaseBeforeVat(entry: VatEntry): boolean {
 
 function creditsLessDebits(entries: VatEntry[]): number {
 	return entries.reduce((total, entry) => total + toPence(entry.credit) - toPence(entry.debit), nothing);
+}
+
+function debitsLessCredits(entries: VatEntry[]): number {
+	return entries.reduce((total, entry) => total + toPence(entry.debit) - toPence(entry.credit), nothing);
 }
 
 function debitsOf(entries: VatEntry[]): number {

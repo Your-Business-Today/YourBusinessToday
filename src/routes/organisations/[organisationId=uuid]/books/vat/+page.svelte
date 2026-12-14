@@ -21,9 +21,6 @@
 </svelte:head>
 
 <WorkspaceHeader crumbs={[]} {title}>
-	{#snippet actions()}
-		<BooksPeriodForm start={period.start} end={period.end} />
-	{/snippet}
 	<p class="text-sm text-ink-subtle">
 		The nine boxes of {booksOrganisation.name}'s VAT return for {formatBritishDate(period.start)} to {formatBritishDate(period.end)}, worked from the books
 		under the standard scheme. {standing} Sending the return to HMRC is not done here.
@@ -31,6 +28,7 @@
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
+	<BooksPeriodForm start={period.start} end={period.end} />
 	<DashboardPanel title="The nine boxes" errorMessage={refusal ?? ''}>
 		<VatBoxesTable {boxLines} />
 		{#if canMarkFiled}

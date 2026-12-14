@@ -13,7 +13,8 @@ export const booksVatReturnsAgreement: PageAgreement = {
 			isEmpty: false,
 			madeUp: booksInUse,
 			mustShow: ['VAT returns', 'The nine boxes', 'VAT due on sales and other outputs', 'Filed VAT returns'],
-			mustOffer: ['Mark filed']
+			mustOffer: ['Mark filed'],
+			rowsAreOnlyRead: 'Each box is a figure HMRC asks for, to be read; what can be done with the return is the press to mark it filed beneath them.'
 		}
 	]
 };

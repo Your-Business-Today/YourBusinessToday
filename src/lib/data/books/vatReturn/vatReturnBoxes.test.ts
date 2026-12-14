@@ -55,4 +55,8 @@ describe('the nine boxes of a quarter', () => {
 		expect(boxes.netVatDue).toBe(60);
 		expect(boxes.isRefundDue).toBe(true);
 	});
+
+	it('read nought, never minus nought, when nothing was sold or bought', () => {
+		expect(Object.is(vatReturnBoxesOf([]).vatReclaimedCurrPeriod, 0)).toBe(true);
+	});
 });
