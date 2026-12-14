@@ -1,6 +1,6 @@
 import { madeUpViewer } from '../standIn/madeUpViewer';
 import { madeUpTogether, type MadeUpData } from '../standIn/madeUpData';
-import { withNoSecondStep } from './madeUpSecondSteps';
+import { withAccountHolderSignedIn } from './madeUpSecondSteps';
 
 const accountId = madeUpViewer.id;
 
@@ -15,10 +15,10 @@ const madeUpYesToReminders = { account_id: accountId, has_asked_for_reminders: t
 
 /** A free account holder who has not saved Trade Ready to their account yet. */
 export function withNothingSaved(): MadeUpData {
-	return madeUpTogether(withNoSecondStep(), { tables: { trade_ready_saves: [], trade_ready_reminder_consents: [] } });
+	return madeUpTogether(withAccountHolderSignedIn(), { tables: { trade_ready_saves: [], trade_ready_reminder_consents: [] } });
 }
 
 /** A free account holder whose checklist is saved to their account and who said yes to reminders. */
 export function withSaveAndReminders(): MadeUpData {
-	return madeUpTogether(withNoSecondStep(), { tables: { trade_ready_saves: [madeUpSave], trade_ready_reminder_consents: [madeUpYesToReminders] } });
+	return madeUpTogether(withAccountHolderSignedIn(), { tables: { trade_ready_saves: [madeUpSave], trade_ready_reminder_consents: [madeUpYesToReminders] } });
 }

@@ -10,6 +10,11 @@ export function withNoSecondStep(): MadeUpData {
 	return madeUpTogether(madeUpStaffMember, { tables: { ...noSecondStep, profiles: [accountHolderProfile] } });
 }
 
+/** An account holder, not staff, whose second step is an emailed code, and this session has given it. */
+export function withAccountHolderSignedIn(): MadeUpData {
+	return madeUpTogether(madeUpStaffMember, { tables: { profiles: [accountHolderProfile] } });
+}
+
 /** The made-up person whose second step is an emailed code, signed in on a session that has not yet given it. */
 export function withSecondStepToGive(): MadeUpData {
 	const { emailed_second_steps } = madeUpStaffMember.tables;
