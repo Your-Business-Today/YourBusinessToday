@@ -1,4 +1,5 @@
 import { describeCisDeduction } from '$lib/data/books/cis/describeCisTaken';
+import { amountBeforeVatOf } from '$lib/server/books/cis/billBeforeVat';
 import { describeCisStatement } from '$lib/data/books/cis/describeCisStatement';
 import { takeCisOnBill } from '$lib/server/books/cis/takeCisOnBill';
 import { readCisStatement } from '$lib/server/books/cis/cisStatements';
@@ -29,7 +30,7 @@ export const booksCisDeductionActions: McpAction[] = [
 		run: async (caller, input, organisation) =>
 			answerOrRefusal(booksRefusalOpenings.saving, async () => {
 				const { expense, deduction } = await takeCisOnBill(caller.supabase, organisation.id, input);
-				return describeCisDeduction(expense.supplier, expense.amount, deduction);
+				return describeCisDeduction(expense.supplier, amountBeforeVatOf(expense), deduction);
 			})
 	}),
 	moduleAction('books', {

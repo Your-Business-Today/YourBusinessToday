@@ -3,6 +3,7 @@ import type { BillCis } from '$lib/data/books/cis/billCis';
 import { cisStatementMonthsOf, type CisStatementMonth } from '$lib/data/books/cis/cisStatement';
 import { findExpense } from '$lib/server/books/expenses';
 import { subcontractorsGroup } from '$lib/data/books/suppliers/supplierRules';
+import { amountBeforeVatOf } from './billBeforeVat';
 import { findCisDeduction } from './cisDeductions';
 import { findCisPayments } from './cisPayments';
 import { findSubcontractorOfBill } from './subcontractorOfBill';
@@ -15,7 +16,7 @@ export async function readBillCisOnPage(supabase: SupabaseClient, organisationId
 		findCisDeduction(supabase, organisationId, expense.id)
 	]);
 	const isSubcontractor = registration !== null || supplier?.group === subcontractorsGroup || deduction !== null;
-	return { supplierId: supplier?.id ?? null, supplierName: expense.supplier, isSubcontractor, registration, deduction, isPaid: expense.paidOn !== null };
+	return { supplierId: supplier?.id ?? null, supplierName: expense.supplier, isSubcontractor, registration, deduction, isPaid: expense.paidOn !== null, amountBeforeVat: amountBeforeVatOf(expense) };
 }
 
 /** The tax months a subcontractor was paid in with CIS taken, the latest first, for its page. */

@@ -3,6 +3,7 @@ import { cisPaymentOf, type CisPayment } from '$lib/data/books/cis/cisStatement'
 import { isInTaxMonth, type TaxMonth } from '$lib/data/books/cis/taxMonths';
 import { findExpenses, type Expense } from '$lib/server/books/expenses';
 import { billOf, findBills } from '$lib/server/books/suppliers/bills';
+import { amountBeforeVatOf } from './billBeforeVat';
 import { findCisDeductions, type KeptCisDeduction } from './cisDeductions';
 
 const everyCost = false;
@@ -10,7 +11,8 @@ const everyCost = false;
 function paymentOf(deduction: KeptCisDeduction, expense: Expense, reference: string): CisPayment {
 	const { expenseId, supplierId, ...split } = deduction;
 	const paidOn = expense.paidOn as string;
-	return cisPaymentOf({ ...split, expenseId, supplierId, description: expense.description, reference, paidOn, gross: expense.amount });
+	const bill = { ...split, expenseId, supplierId, description: expense.description, reference, paidOn, gross: amountBeforeVatOf(expense) };
+	return cisPaymentOf(bill, expense.amount);
 }
 
 /** Every payment made with CIS taken, to every subcontractor, by the day each was paid. */

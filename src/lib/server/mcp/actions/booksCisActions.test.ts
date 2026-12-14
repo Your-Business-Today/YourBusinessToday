@@ -52,10 +52,10 @@ describe('CIS taken off a subcontractor’s bill', () => {
 	it('is worked on the labour alone at the status rate, and refuses more labour than the bill', async () => {
 		await run('keep_cis_subcontractor', registration);
 		expect(await run('take_cis_on_bill', { expenseId, labour: 800 })).toBe(
-			'The £1,000.00 bill from Harbour Brickwork splits into labour £800.00, materials £200.00; £160.00 CIS at Net, 20% is taken off the labour when it is paid.'
+			'The £1,000.00 bill before VAT from Harbour Brickwork splits into labour £800.00, materials £200.00; £160.00 CIS at Net, 20% is taken off the labour when it is paid.'
 		);
 		expect(await run('take_cis_on_bill', { expenseId, labour: 1000.01 })).toBe(
-			"Nothing was saved. labour is at most the bill's amount, 1000; the rest of the bill is its materials."
+			"Nothing was saved. labour is at most the bill's amount before VAT, 1000; the rest of it is the bill's materials."
 		);
 	});
 
@@ -80,5 +80,15 @@ describe('CIS taken off a subcontractor’s bill', () => {
 		expect(statement).toContain('tax month 6 Dec 2026 to 5 Jan 2027');
 		expect(statement).toContain('- Paid 10 Dec 2026 (Garden wall): gross £1,000.00, materials £200.00, labour £800.00, CIS deducted £160.00, paid £840.00');
 		expect(await run('read_cis_statement', { supplierId: subcontractorId, taxMonth: '2026-12' })).toContain('No payment was made to Harbour Brickwork in the tax month.');
+	});
+
+	it('is worked on the bill before its VAT, and the subcontractor is still paid the VAT', async () => {
+		Object.assign(ledgerTables.books_expenses[0], { amount: 1200, vat_rate: 'standard', vat_percent: 20, vat_amount: 200 });
+		await run('keep_cis_subcontractor', registration);
+		expect(await run('take_cis_on_bill', { expenseId, labour: 1000.01 })).toContain("labour is at most the bill's amount before VAT, 1000;");
+		expect(await run('take_cis_on_bill', { expenseId, labour: 800 })).toContain('The £1,000.00 bill before VAT from Harbour Brickwork splits into labour £800.00, materials £200.00');
+		await run('pay_expense', { expenseId, paidOn: '2026-12-10' });
+		const statement = await run('read_cis_statement', { supplierId: subcontractorId, taxMonth: '2027-01' });
+		expect(statement).toContain('gross £1,000.00, materials £200.00, labour £800.00, CIS deducted £160.00, paid £1,040.00');
 	});
 });

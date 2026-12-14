@@ -41,7 +41,7 @@
 		<MapCostForm {allocations} {invoices} />
 	</DashboardPanel>
 	{#if cis.isSubcontractor}
-		<BillCisPanel {cis} {amount} {supplierHref} />
+		<BillCisPanel {cis} {supplierHref} />
 	{/if}
 	<DeleteCostPanel {supplier} {expenseDate} />
 </div>

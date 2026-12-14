@@ -40,9 +40,9 @@ export function cisTotalsOf(payments: CisPayment[]): CisTotals {
 	};
 }
 
-/** A payment as the statement shows it, from the bill and its deduction once the bill was paid. */
-export function cisPaymentOf(bill: Omit<CisPayment, 'paidNet'>): CisPayment {
-	return { ...bill, paidNet: differenceOf(bill.gross, bill.deduction) };
+/** A payment as the statement shows it, from the bill and its deduction once the bill was paid: the gross is before VAT, and what was paid is the whole bill less the deduction. */
+export function cisPaymentOf(bill: Omit<CisPayment, 'paidNet'>, billAmount: number): CisPayment {
+	return { ...bill, paidNet: differenceOf(billAmount, bill.deduction) };
 }
 
 /** One tax month of a subcontractor's statements: the month and what its payments add up to. */
