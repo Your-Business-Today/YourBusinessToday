@@ -36,6 +36,7 @@ const moduleSubpages: Partial<Record<OrganisationModule, ModuleSubpage[]>> = {
 		{ segment: 'payables', label: framePageLabels.payables, icon: 'creditCard' },
 		{ segment: 'pay-runs', label: framePageLabels.payRuns, icon: 'listChecks' },
 		{ segment: 'vat', label: framePageLabels.vatReturns, icon: 'fileText' },
+		{ segment: 'cis', label: framePageLabels.cisReturns, icon: 'fileText' },
 		{ segment: 'bank', label: framePageLabels.bank, icon: 'landmark' },
 		{ segment: 'loans', label: framePageLabels.loans, icon: 'handCoins' },
 		{ segment: 'cashflow', label: framePageLabels.cashflow, icon: 'trendingUp' },

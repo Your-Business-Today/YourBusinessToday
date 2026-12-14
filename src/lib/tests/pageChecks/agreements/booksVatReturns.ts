@@ -1,6 +1,7 @@
 import { madeUpBooksAddress } from '../madeUp/madeUpBooks';
 import { booksInUse } from '../madeUp/madeUpBooksWorld';
 import type { PageAgreement } from './pageAgreement';
+import { booksNewCostAgreement } from './booksNewCost';
 
 export const booksVatReturnsAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/books/vat',
@@ -18,3 +19,6 @@ export const booksVatReturnsAgreement: PageAgreement = {
 		}
 	]
 };
+
+/** The pages that carry VAT in the books: a new cost with its VAT, and the VAT returns. */
+export const booksVatAgreements: PageAgreement[] = [booksNewCostAgreement, booksVatReturnsAgreement];

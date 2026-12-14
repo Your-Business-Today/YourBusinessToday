@@ -1,3 +1,4 @@
+import type { CisRegistration } from '$lib/data/books/cis/cisRegistration';
 import type { SupplierGroup } from './supplierRules';
 
 /** One supplier on the register. */
@@ -15,8 +16,8 @@ export type SupplierBill = BillDetails & {
 	paidOn: string | null;
 };
 
-/** A supplier with every bill kept against it, newest first, and what is still owed to it. */
-export type SupplierWithBills = Supplier & { bills: SupplierBill[]; billCount: number; owed: number };
+/** A supplier with every bill kept against it, newest first, what is still owed to it, and its CIS standing if it has one. */
+export type SupplierWithBills = Supplier & { bills: SupplierBill[]; billCount: number; owed: number; cis: CisRegistration | null };
 
 export const noBillDetails: BillDetails = { reference: '', dueOn: null, fileUrl: '' };
 

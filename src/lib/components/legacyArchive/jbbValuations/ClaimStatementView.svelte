@@ -8,8 +8,8 @@
 	import type { StatementSection } from '$lib/legacyArchives/jbb/valuations/statementSections';
 	import type { DepositBalance, SummaryRow } from '$lib/legacyArchives/jbb/valuations/valuationSummary';
 
-	type Statement = { claim: ArchivedClaim; label: string; sections: StatementSection[]; summary: SummaryRow[]; deposit: DepositBalance | null };
-	let { statement }: { statement: Statement } = $props();
+	type ClaimStatement = { claim: ArchivedClaim; label: string; sections: StatementSection[]; summary: SummaryRow[]; deposit: DepositBalance | null };
+	let { statement }: { statement: ClaimStatement } = $props();
 
 	const { claim, label, sections, summary, deposit } = $derived(statement);
 </script>

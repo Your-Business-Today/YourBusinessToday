@@ -46,10 +46,23 @@ describe('the bill behind a cost', () => {
 describe('a supplier read with its bills', () => {
 	it('names each bill with its reference, due day and whether it is paid', () => {
 		const bill = { expenseId: 'cost', expenseDate: '2026-12-01', description: 'Screws', amount: 12.5, paidOn: null, reference: 'INV-1', dueOn: '2026-12-31', fileUrl: '' };
-		const supplier = { id: 'screwfix', name: 'Screwfix', group: 'suppliers', email: '', bills: [bill], billCount: 1, owed: 12.5 } as const;
+		const supplier = { id: 'screwfix', name: 'Screwfix', group: 'suppliers', email: '', bills: [bill], billCount: 1, owed: 12.5, cis: null } as const;
 		expect(describeSupplierWithBills({ ...supplier, bills: [bill] })).toBe(
 			'Screwfix (Suppliers; id screwfix): 1 bill, £12.50 owed\n- 1 Dec 2026 Screws: £12.50, ref INV-1, due 31 Dec 2026, unpaid (cost id cost)'
 		);
+	});
+});
+
+describe('a subcontractor read with its CIS standing', () => {
+	const subcontractor = { id: 'brickwork', name: 'Ali Brickwork', group: 'subcontractors' as const, email: '', bills: [], billCount: 0, owed: 0 };
+
+	it('says when it has no status, so no CIS is taken from it', () => {
+		expect(describeSupplierWithBills({ ...subcontractor, cis: null })).toContain('; no CIS status, so no CIS is taken from it');
+	});
+
+	it('names its status and the day it was verified', () => {
+		const cis = { uniqueTaxpayerReference: '1234567890', verificationNumber: '', deductionStatus: 'gross', verifiedOn: '2026-10-01' } as const;
+		expect(describeSupplierWithBills({ ...subcontractor, cis })).toContain('; CIS Gross, 0%, verified 1 Oct 2026, UTR 1234567890');
 	});
 });
 

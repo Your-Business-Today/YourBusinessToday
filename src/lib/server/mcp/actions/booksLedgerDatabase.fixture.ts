@@ -1,4 +1,4 @@
-type Row = Record<string, unknown>;
+import { insertedId, valueAt, type Row } from './booksLedgerRows.fixture';
 
 type Filter = (row: Row) => boolean;
 
@@ -12,25 +12,10 @@ export const ledgerWrites: LedgerWrite[] = [];
 
 let insertedCount = 0;
 
-/** The value at a column, or at a joined table's column written as books_journals.journal_date. */
-function valueAt(row: Row, column: string): unknown {
-	const [table, joinedColumn] = column.split('.');
-	if (joinedColumn === undefined) return row[column];
-	const joined = row[table] as Row | undefined;
-	return joined?.[joinedColumn];
-}
-
-const insertedIdDigits = 12;
-
 export function clearLedgerTables(): void {
 	for (const table of Object.keys(ledgerTables)) delete ledgerTables[table];
 	ledgerWrites.length = 0;
 	insertedCount = 0;
-}
-
-/** The id the stand-in gives the nth row it inserts, counting from one across every table, shaped as the database's. */
-function insertedId(count: number): string {
-	return `00000000-0000-4000-8000-${String(count).padStart(insertedIdDigits, '0')}`;
 }
 
 /**
@@ -68,6 +53,13 @@ export const ledgerDatabase = {
 				const rows = (Array.isArray(given) ? given : [given]).map((row) => ({ id: insertedId((insertedCount += 1)), ...row }));
 				ledgerTables[table] = [...held(), ...rows];
 				write = () => rows;
+				return chain;
+			},
+			upsert: (given: Row, options: { onConflict: string }) => {
+				record('upsert', given);
+				const key = options.onConflict;
+				ledgerTables[table] = [...held().filter((row) => row[key] !== given[key]), { ...given }];
+				write = () => [given];
 				return chain;
 			},
 			update: (columns: Row) => {

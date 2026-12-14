@@ -5,6 +5,7 @@
 	import CostAllocationsTable from '$lib/components/books/CostAllocationsTable.svelte';
 	import MapCostForm from '$lib/components/books/MapCostForm.svelte';
 	import DeleteCostPanel from '$lib/components/books/DeleteCostPanel.svelte';
+	import BillCisPanel from '$lib/components/books/BillCisPanel.svelte';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import { formatBritishDate } from '$lib/data/britishDate';
@@ -13,7 +14,7 @@
 
 	let { data, form } = $props();
 
-	const { booksOrganisation, mapping, invoices, costsHref, costsToMapHref } = $derived(data);
+	const { booksOrganisation, mapping, invoices, costsHref, costsToMapHref, cis, supplierHref } = $derived(data);
 	const { supplier, description, expenseDate, amount, allocated, unallocated, allocations } = $derived(mapping);
 	const crumbs = $derived([{ label: framePageLabels.costs, href: costsHref }, { label: 'Costs to map', href: costsToMapHref }]);
 	const title = $derived(`${supplier}: ${description}`);
@@ -39,5 +40,8 @@
 	<DashboardPanel title="Map it">
 		<MapCostForm {allocations} {invoices} />
 	</DashboardPanel>
+	{#if cis.isSubcontractor}
+		<BillCisPanel {cis} {supplierHref} />
+	{/if}
 	<DeleteCostPanel {supplier} {expenseDate} />
 </div>
