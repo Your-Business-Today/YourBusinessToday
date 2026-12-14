@@ -5,8 +5,8 @@ import { describeCisRegistration } from './describeCisRegistration';
 import { describeTaxMonth } from './taxMonths';
 
 function lineOf(line: CisReturnLine): string {
-	const { name, registration, totals } = line;
-	const amounts = `gross ${formatPoundsAndPence(totals.gross)}, materials ${formatPoundsAndPence(totals.materials)}, CIS deducted ${formatPoundsAndPence(totals.deduction)}`;
+	const { name, registration, gross, materials, deduction } = line;
+	const amounts = `gross ${formatPoundsAndPence(gross)}, materials ${formatPoundsAndPence(materials)}, CIS deducted ${formatPoundsAndPence(deduction)}`;
 	return `- ${name} (${describeCisRegistration(registration)}): ${amounts}`;
 }
 

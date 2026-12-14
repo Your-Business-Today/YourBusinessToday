@@ -8,6 +8,8 @@
 	let { cis, amount, supplierHref }: { cis: BillCis; amount: number; supplierHref: string | null } = $props();
 
 	const canTake = $derived(cis.registration !== null && !cis.isPaid);
+	const deduction = $derived(cis.deduction);
+	const labourTaken = $derived(deduction ? deduction.labour : null);
 </script>
 
 <DashboardPanel title="CIS">
@@ -20,7 +22,7 @@
 		{/if}
 	</div>
 	{#if canTake}
-		<TakeCisForm labour={cis.deduction?.labour ?? null} {amount} />
+		<TakeCisForm labour={labourTaken} {amount} />
 	{:else}
 		<p class="px-6 pb-6 pt-2 text-sm text-ink-subtle">
 			{cis.isPaid ? 'The bill is paid, so its CIS stands as it was paid.' : 'Keep its CIS status on its supplier page to take CIS off this bill.'}

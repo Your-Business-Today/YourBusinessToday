@@ -8,7 +8,7 @@ import { taxMonthDaysOf, type TaxMonth } from './taxMonths';
 export type CisSubcontractor = { supplierId: string; name: string; registration: CisRegistration | null };
 
 /** One subcontractor's line on the return: who, and what it was paid in the month. */
-export type CisReturnLine = CisSubcontractor & { totals: CisTotals };
+export type CisReturnLine = CisSubcontractor & CisTotals;
 
 /** A return once a person has marked it filed: the totals as they stood then, and who marked it when. */
 export type FiledCisReturn = {
@@ -44,7 +44,7 @@ export function cisDueDaysOf(taxMonth: TaxMonth): { returnDueOn: string; payment
 
 function lineOf(subcontractor: CisSubcontractor, payments: CisPayment[]): CisReturnLine {
 	const own = payments.filter((payment) => payment.supplierId === subcontractor.supplierId);
-	return { ...subcontractor, totals: cisTotalsOf(own) };
+	return { ...subcontractor, ...cisTotalsOf(own) };
 }
 
 /** What the month asks of the return: the payments made in it with CIS taken, by subcontractor, or a nil return when none was. */

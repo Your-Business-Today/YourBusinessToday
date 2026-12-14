@@ -7,7 +7,8 @@
 	import { describeCisRegistration } from '$lib/data/books/cis/describeCisRegistration';
 	import { describeTaxMonth } from '$lib/data/books/cis/taxMonths';
 	import { formatPoundsAndPence } from '$lib/data/books/money';
-	import { booksCostPathOf, booksSuppliersPathOf } from '$lib/data/books/page/booksPaths';
+	import { booksSuppliersPathOf } from '$lib/data/books/page/booksPaths';
+	import { booksCostPathOf } from '$lib/data/books/page/cisPaths';
 
 	let { data } = $props();
 

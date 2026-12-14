@@ -13,7 +13,7 @@ export function describeCisContractor(contractor: CisContractor): string {
 
 function monthLine(month: CisReturnMonth): string {
 	const standing = month.filed === null ? 'not marked filed' : 'marked filed';
-	const paid = month.subcontractorCount === 0 ? 'nil return' : `${month.subcontractorCount} paid, ${formatPoundsAndPence(month.totals.deduction)} CIS deducted`;
+	const paid = month.subcontractorCount === 0 ? 'nil return' : `${month.subcontractorCount} paid, ${formatPoundsAndPence(month.deduction)} CIS deducted`;
 	return `- ${describeTaxMonth(month.taxMonth)} (${month.taxMonth}): ${paid}, ${standing}`;
 }
 

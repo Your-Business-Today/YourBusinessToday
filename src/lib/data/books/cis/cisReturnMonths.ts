@@ -3,7 +3,7 @@ import { cisTotalsOf, type CisPayment, type CisTotals } from './cisStatement';
 import { taxMonthOf, type TaxMonth } from './taxMonths';
 
 /** One tax month in the list of returns: what its payments add up to, how many subcontractors were paid, and whether it is filed. */
-export type CisReturnMonth = { taxMonth: TaxMonth; subcontractorCount: number; totals: CisTotals; filed: FiledCisReturn | null };
+export type CisReturnMonth = CisTotals & { taxMonth: TaxMonth; subcontractorCount: number; filed: FiledCisReturn | null };
 
 const monthsShown = 12;
 const monthsInYear = 12;
@@ -20,7 +20,7 @@ function taxMonthsBefore(taxMonth: TaxMonth, count: number): TaxMonth[] {
 function monthOf(taxMonth: TaxMonth, payments: CisPayment[], filed: Map<TaxMonth, FiledCisReturn>): CisReturnMonth {
 	const own = payments.filter((payment) => taxMonthOf(payment.paidOn) === taxMonth);
 	const subcontractorCount = new Set(own.map((payment) => payment.supplierId)).size;
-	return { taxMonth, subcontractorCount, totals: cisTotalsOf(own), filed: filed.get(taxMonth) ?? null };
+	return { taxMonth, subcontractorCount, ...cisTotalsOf(own), filed: filed.get(taxMonth) ?? null };
 }
 
 /** The last twelve tax months to today's, the latest first, each with its return's totals and whether it is filed. */

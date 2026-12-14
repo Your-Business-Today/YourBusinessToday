@@ -2,7 +2,7 @@ import { readCisContractor, type CisContractor } from '$lib/data/books/cis/cisCo
 import { describeCisReturn } from '$lib/data/books/cis/describeCisReturn';
 import { describeCisContractor, describeCisReturnMonths } from '$lib/data/books/cis/describeCisReturnMonths';
 import { keepCisContractor, findCisContractor } from '$lib/server/books/cis/cisContractors';
-import { markCisReturnFiled, readCisReturn, readCisReturnMonths } from '$lib/server/books/cis/cisReturns';
+import { markCisReturnFiled, readCisReturn, readReturnMonthsToToday } from '$lib/server/books/cis/cisReturns';
 import { refuseWhen } from '$lib/server/books/booksRefusal';
 import { moduleAction } from '../organisationModuleGate';
 import { objectSchema, textField, type McpAction } from '../actionTypes';
@@ -30,7 +30,7 @@ export const booksCisReturnActions: McpAction[] = [
 		guidance: 'Give the person the months as the answer lists them; read_cis_return reads one in full.',
 		inputSchema: objectSchema({ organisationId: booksOrganisationField }, ['organisationId']),
 		run: async (caller, _input, organisation) => {
-			const [contractor, months] = await Promise.all([findCisContractor(caller.supabase, organisation.id), readCisReturnMonths(caller.supabase, organisation.id)]);
+			const [contractor, months] = await Promise.all([findCisContractor(caller.supabase, organisation.id), readReturnMonthsToToday(caller.supabase, organisation.id)]);
 			return describeCisReturnMonths(organisation.name, contractor, months);
 		}
 	}),

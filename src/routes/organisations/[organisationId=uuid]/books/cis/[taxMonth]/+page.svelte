@@ -10,7 +10,8 @@
 	import { formatPoundsAndPence } from '$lib/data/books/money';
 	import { describeTaxMonth } from '$lib/data/books/cis/taxMonths';
 	import { describeCisContractor } from '$lib/data/books/cis/describeCisReturnMonths';
-	import { booksCisReturnsPathOf, booksSupplierPathOf } from '$lib/data/books/page/booksPaths';
+	import { booksSupplierPathOf } from '$lib/data/books/page/booksPaths';
+	import { booksCisReturnsPathOf } from '$lib/data/books/page/cisPaths';
 
 	let { data, form } = $props();
 

@@ -11,3 +11,9 @@ export function describeCisRegistration(registration: CisRegistration | null): s
 	const verification = verificationNumber === '' ? '' : `, verification ${verificationNumber}`;
 	return `CIS ${cisDeductionStatusLabels[deductionStatus]}, verified ${formatBritishDate(verifiedOn)}, UTR ${uniqueTaxpayerReference}${verification}`;
 }
+
+/** A subcontractor's status and the day it was verified, short enough for a table cell; empty when it has none. */
+export function describeCisStatus(registration: CisRegistration | null): string {
+	if (registration === null) return '';
+	return `${cisDeductionStatusLabels[registration.deductionStatus]}, verified ${formatBritishDate(registration.verifiedOn)}`;
+}

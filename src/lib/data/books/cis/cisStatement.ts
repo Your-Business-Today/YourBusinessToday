@@ -46,12 +46,12 @@ export function cisPaymentOf(bill: Omit<CisPayment, 'paidNet'>): CisPayment {
 }
 
 /** One tax month of a subcontractor's statements: the month and what its payments add up to. */
-export type CisStatementMonth = { taxMonth: TaxMonth; paymentCount: number; totals: CisTotals };
+export type CisStatementMonth = CisTotals & { taxMonth: TaxMonth; paymentCount: number };
 
 /** The tax months a subcontractor was paid in with CIS taken, the latest first, each with its totals. */
 export function cisStatementMonthsOf(payments: CisPayment[]): CisStatementMonth[] {
 	const taxMonths = [...new Set(payments.map((payment) => taxMonthOf(payment.paidOn)))];
 	const monthOf = (taxMonth: TaxMonth) => payments.filter((payment) => taxMonthOf(payment.paidOn) === taxMonth);
-	const months = taxMonths.map((taxMonth) => ({ taxMonth, paymentCount: monthOf(taxMonth).length, totals: cisTotalsOf(monthOf(taxMonth)) }));
+	const months = taxMonths.map((taxMonth) => ({ taxMonth, paymentCount: monthOf(taxMonth).length, ...cisTotalsOf(monthOf(taxMonth)) }));
 	return months.sort((first, second) => second.taxMonth.localeCompare(first.taxMonth));
 }

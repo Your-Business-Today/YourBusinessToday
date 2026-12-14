@@ -5,11 +5,17 @@ const { taxMonthEndsOnDay, statementDueDaysAfterTaxMonth } = sharedConstructionI
 /** The day of the month a tax month's return is due by, and the day its deductions are due to HMRC when paid electronically. */
 export const cisDueDays = { returnDueDay: taxMonthEndsOnDay + statementDueDaysAfterTaxMonth, electronicPaymentDueDay: 22 } as const;
 
-/** The shapes HMRC writes the contractor's own references in (migration 0452 holds the same patterns). */
+/** The shapes HMRC writes the contractor's own references in, as the form's patterns take them (migration 0452 holds the same patterns). */
+export const cisContractorPatternSources = {
+	employerReference: '^[0-9]{3}/[A-Z0-9]{1,10}$',
+	accountsOfficeReference: '^[0-9]{3}P[A-Z][0-9]{7}[0-9X]$',
+	uniqueTaxpayerReference: '^[0-9]{10}$'
+} as const;
+
 export const cisContractorPatterns = {
-	employerReference: /^[0-9]{3}\/[A-Z0-9]{1,10}$/,
-	accountsOfficeReference: /^[0-9]{3}P[A-Z][0-9]{7}[0-9X]$/,
-	uniqueTaxpayerReference: /^[0-9]{10}$/
+	employerReference: new RegExp(cisContractorPatternSources.employerReference),
+	accountsOfficeReference: new RegExp(cisContractorPatternSources.accountsOfficeReference),
+	uniqueTaxpayerReference: new RegExp(cisContractorPatternSources.uniqueTaxpayerReference)
 } as const;
 
 export const cisReturnRefusals = {

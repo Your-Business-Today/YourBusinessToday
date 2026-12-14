@@ -13,19 +13,20 @@
 		{ key: 'name', label: 'Subcontractor', sortValue: (line) => line.name },
 		{ key: 'utr', label: 'UTR', isWideOnly: true },
 		{ key: 'status', label: 'Status', isWideOnly: true },
-		{ key: 'gross', label: 'Gross', isFigure: true, sortValue: (line) => line.totals.gross },
+		{ key: 'gross', label: 'Gross', isFigure: true, sortValue: (line) => line.gross },
 		{ key: 'materials', label: 'Materials', isFigure: true },
-		{ key: 'deduction', label: 'CIS deducted', isFigure: true, sortValue: (line) => line.totals.deduction }
+		{ key: 'deduction', label: 'CIS deducted', isFigure: true, sortValue: (line) => line.deduction }
 	];
 </script>
 
 <RecordsTable label="Subcontractors paid" {columns} rows={lines} keyOf={(line) => line.supplierId} {emptyMessage} isCardsOnPhone>
 	{#snippet cells(line)}
 		<RecordsCell label="Subcontractor"><a href={hrefOf(line.supplierId)} class="font-semibold underline">{line.name}</a></RecordsCell>
-		<RecordsCell label="UTR" isWideOnly>{line.registration?.uniqueTaxpayerReference ?? 'Not kept'}</RecordsCell>
-		<RecordsCell label="Status" isWideOnly>{line.registration ? cisDeductionStatusLabels[line.registration.deductionStatus] : 'No status'}</RecordsCell>
-		<RecordsCell kind="figure" label="Gross">{formatPoundsAndPence(line.totals.gross)}</RecordsCell>
-		<RecordsCell kind="figure" label="Materials">{formatPoundsAndPence(line.totals.materials)}</RecordsCell>
-		<RecordsCell kind="figure" label="CIS deducted">{formatPoundsAndPence(line.totals.deduction)}</RecordsCell>
+		{@const registration = line.registration}
+		<RecordsCell label="UTR" isWideOnly>{registration?.uniqueTaxpayerReference ?? 'Not kept'}</RecordsCell>
+		<RecordsCell label="Status" isWideOnly>{registration ? cisDeductionStatusLabels[registration.deductionStatus] : 'No status'}</RecordsCell>
+		<RecordsCell kind="figure" label="Gross">{formatPoundsAndPence(line.gross)}</RecordsCell>
+		<RecordsCell kind="figure" label="Materials">{formatPoundsAndPence(line.materials)}</RecordsCell>
+		<RecordsCell kind="figure" label="CIS deducted">{formatPoundsAndPence(line.deduction)}</RecordsCell>
 	{/snippet}
 </RecordsTable>

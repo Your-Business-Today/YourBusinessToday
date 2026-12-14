@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { cisDueDaysOf } from './cisReturn';
-import { cisContractorPatterns } from './cisReturnRules';
+import { cisContractorPatternSources } from './cisReturnRules';
 import { cisReturnMonthsOf } from './cisReturnMonths';
 
 describe('when a tax month’s return is due', () => {
@@ -23,7 +23,7 @@ describe('0452 holds the same shapes as the door', () => {
 	const migration = readFileSync('migrations/0452_books_cis_returns.sql', 'utf8');
 
 	it('allows the same employer and Accounts Office references', () => {
-		expect(migration).toContain(`employer_reference ~ '${cisContractorPatterns.employerReference.source.replace('\\/', '/')}'`);
-		expect(migration).toContain(`accounts_office_reference ~ '${cisContractorPatterns.accountsOfficeReference.source}'`);
+		expect(migration).toContain(`employer_reference ~ '${cisContractorPatternSources.employerReference}'`);
+		expect(migration).toContain(`accounts_office_reference ~ '${cisContractorPatternSources.accountsOfficeReference}'`);
 	});
 });

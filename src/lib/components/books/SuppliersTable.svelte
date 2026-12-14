@@ -6,8 +6,7 @@
 	import { booksSupplierPathOf } from '$lib/data/books/page/booksPaths';
 	import type { SupplierWithBills } from '$lib/data/books/suppliers/supplierRegister';
 	import { supplierGroupLabels } from '$lib/data/books/suppliers/supplierRules';
-	import { cisDeductionStatusLabels } from '$lib/data/books/cis/cisRegistrationRules';
-	import { formatBritishDate } from '$lib/data/britishDate';
+	import { describeCisStatus } from '$lib/data/books/cis/describeCisRegistration';
 
 	let { suppliers, organisationId }: { suppliers: SupplierWithBills[]; organisationId: string } = $props();
 
@@ -15,7 +14,7 @@
 	const columns: RecordsColumn<SupplierWithBills>[] = [
 		{ key: 'name', label: 'Supplier', sortValue: (supplier) => supplier.name },
 		{ key: 'group', label: 'Group', sortValue: (supplier) => supplier.group },
-		{ key: 'cis', label: 'CIS status', sortValue: (supplier) => supplier.cis?.deductionStatus ?? '' },
+		{ key: 'cis', label: 'CIS status', sortValue: (supplier) => describeCisStatus(supplier.cis) },
 		{ key: 'email', label: 'Email', isWideOnly: true },
 		{ key: 'bills', label: 'Bills', isFigure: true, sortValue: (supplier) => supplier.billCount },
 		{ key: 'owed', label: 'Owed', isFigure: true, sortValue: (supplier) => supplier.owed }
@@ -27,7 +26,7 @@
 		<RecordsCell label="Supplier"><a href={booksSupplierPathOf(organisationId, supplier.id)} class="font-semibold underline">{supplier.name}</a></RecordsCell>
 		<RecordsCell label="Group">{supplierGroupLabels[supplier.group]}</RecordsCell>
 		<RecordsCell label="CIS status">
-			{#if supplier.cis}{cisDeductionStatusLabels[supplier.cis.deductionStatus]}, verified {formatBritishDate(supplier.cis.verifiedOn)}{/if}
+			{describeCisStatus(supplier.cis)}
 		</RecordsCell>
 		<RecordsCell label="Email" isWideOnly>{supplier.email}</RecordsCell>
 		<RecordsCell kind="figure" label="Bills">{supplier.billCount}</RecordsCell>

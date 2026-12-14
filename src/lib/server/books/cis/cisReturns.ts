@@ -1,13 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { cisReturnOf, type CisReturn, type CisSubcontractor } from '$lib/data/books/cis/cisReturn';
 import { cisReturnRefusals } from '$lib/data/books/cis/cisReturnRules';
-import { describeTaxMonth, taxMonthDaysOf, taxMonthRefusal, type TaxMonth } from '$lib/data/books/cis/taxMonths';
+import { describeTaxMonth, isTaxMonthOver, taxMonthRefusal, type TaxMonth } from '$lib/data/books/cis/taxMonths';
 import { ukToday } from '$lib/data/ukClock';
 import { getDisplayNameOf } from '$lib/server/auth/getDisplayNameOf';
 import { findSuppliers } from '$lib/server/books/suppliers/suppliers';
 import { refuseWhen } from '$lib/server/books/booksRefusal';
 import { findCisContractor } from './cisContractors';
-import { findCisPayments, findCisPaymentsInTaxMonth } from './cisPayments';
+import { findCisPayments, findTaxMonthPayments } from './cisPayments';
 import { cisReturnMonthsOf, type CisReturnMonth } from '$lib/data/books/cis/cisReturnMonths';
 import { findCisRegistrations } from './cisRegistrations';
 import { findFiledCisReturns, keepFiledCisReturn } from './filedCisReturns';
@@ -23,7 +23,7 @@ export async function readCisReturn(supabase: SupabaseClient, organisationId: st
 	const taxMonth = taxMonthGiven as TaxMonth;
 	const [contractor, payments, subcontractors, filedReturns] = await Promise.all([
 		findCisContractor(supabase, organisationId),
-		findCisPaymentsInTaxMonth(supabase, organisationId, taxMonth),
+		findTaxMonthPayments(supabase, organisationId, taxMonth),
 		findCisSubcontractors(supabase, organisationId),
 		findFiledCisReturns(supabase, organisationId)
 	]);
@@ -42,11 +42,11 @@ export async function markCisReturnFiled(supabase: SupabaseClient, marked: CisFi
 	const cisReturn = await readCisReturn(supabase, organisationId, marked.taxMonth);
 	const monthWords = describeTaxMonth(cisReturn.taxMonth);
 	refuseWhen(cisReturn.filed === null ? null : cisReturnRefusals.filedAlready(monthWords));
-	const isOver = taxMonthDaysOf(cisReturn.taxMonth).endsOn < ukToday();
-	refuseWhen(isOver ? null : cisReturnRefusals.monthNotOver(monthWords));
-	const { gross, materials, deduction } = cisReturn.totals;
+	refuseWhen(isTaxMonthOver(cisReturn.taxMonth, ukToday()) ? null : cisReturnRefusals.monthNotOver(monthWords));
+	const { lines, totals } = cisReturn;
+	const { gross, materials, deduction } = totals;
 	const markedFiledByName = await getDisplayNameOf(supabase, accountId);
-	const filed = { subcontractorCount: cisReturn.lines.length, gross, materials, deduction, markedFiledByName, markedFiledAt: new Date().toISOString() };
+	const filed = { subcontractorCount: lines.length, gross, materials, deduction, markedFiledByName, markedFiledAt: new Date().toISOString() };
 	await keepFiledCisReturn(supabase, organisationId, cisReturn.taxMonth, { ...filed, markedFiledBy: accountId });
 	return { ...cisReturn, filed };
 }
@@ -58,7 +58,7 @@ export async function filedMonthRefusal(supabase: SupabaseClient, organisationId
 }
 
 /** The last twelve tax months to today's, each with its return's totals and whether it is marked filed. */
-export async function readCisReturnMonths(supabase: SupabaseClient, organisationId: string): Promise<CisReturnMonth[]> {
+export async function readReturnMonthsToToday(supabase: SupabaseClient, organisationId: string): Promise<CisReturnMonth[]> {
 	const [payments, filed] = await Promise.all([findCisPayments(supabase, organisationId), findFiledCisReturns(supabase, organisationId)]);
 	return cisReturnMonthsOf(ukToday(), payments, filed);
 }

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { error } from '@sveltejs/kit';
 import type { CisReturn } from '$lib/data/books/cis/cisReturn';
-import { taxMonthDaysOf } from '$lib/data/books/cis/taxMonths';
+import { isTaxMonthOver } from '$lib/data/books/cis/taxMonths';
 import { ukToday } from '$lib/data/ukClock';
 import { BooksRefusal } from '$lib/server/books/booksRefusal';
 import { readCisReturn } from './cisReturns';
@@ -14,6 +14,6 @@ export async function readCisReturnOnPage(supabase: SupabaseClient, organisation
 		if (failure instanceof BooksRefusal) error(httpNotFound, 'No such tax month.');
 		throw failure;
 	});
-	const isOver = taxMonthDaysOf(cisReturn.taxMonth).endsOn < ukToday();
-	return { cisReturn, canMarkFiled: isOver && cisReturn.filed === null };
+	const { filed } = cisReturn;
+	return { cisReturn, canMarkFiled: isTaxMonthOver(taxMonth, ukToday()) && filed === null };
 }

@@ -8,7 +8,7 @@ import { expenseId, holdUnpaidHosting } from './booksExpenseWorld.fixture';
 const subcontractorId = '00000000-0000-4000-8000-00000000b001';
 const registration = { supplierId: subcontractorId, uniqueTaxpayerReference: '1234567890', verificationNumber: 'V1234567890', deductionStatus: 'net', verifiedOn: '2026-10-02' };
 
-async function payBrickworkBillOn(paidOn: string): Promise<string> {
+async function payBrickworkBillOn(paidOn: string): Promise<void> {
 	holdUnpaidHosting();
 	Object.assign(ledgerTables.books_expenses[0], { supplier: 'Harbour Brickwork', description: 'Garden wall', amount: 1000 });
 	ledgerTables.books_suppliers = [{ id: subcontractorId, name: 'Harbour Brickwork', supplier_group: 'subcontractors', email: '' }];
@@ -16,7 +16,7 @@ async function payBrickworkBillOn(paidOn: string): Promise<string> {
 	ledgerTables.profiles = [{ display_name: 'Nigel Ward' }];
 	await run('keep_cis_subcontractor', registration);
 	await run('take_cis_on_bill', { expenseId, labour: 800 });
-	return run('pay_expense', { expenseId, paidOn });
+	await run('pay_expense', { expenseId, paidOn });
 }
 
 describe('the CIS300 for a tax month', () => {

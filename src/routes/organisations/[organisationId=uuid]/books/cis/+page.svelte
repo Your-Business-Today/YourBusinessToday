@@ -6,7 +6,7 @@
 	import CisReturnMonthsTable from '$lib/components/books/CisReturnMonthsTable.svelte';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
-	import { booksCisReturnPathOf } from '$lib/data/books/page/booksPaths';
+	import { booksCisReturnPathOf } from '$lib/data/books/page/cisPaths';
 
 	let { data, form } = $props();
 

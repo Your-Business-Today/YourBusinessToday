@@ -5,7 +5,7 @@
 	import FormField from '$lib/components/site/FormField.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import type { CisRegistration } from '$lib/data/books/cis/cisRegistration';
-	import { cisDeductionStatusLabels, cisDeductionStatuses, cisPatterns } from '$lib/data/books/cis/cisRegistrationRules';
+	import { cisDeductionStatusLabels, cisDeductionStatuses, cisPatternSources } from '$lib/data/books/cis/cisRegistrationRules';
 
 	let { registration, today }: { registration: CisRegistration | null; today: string } = $props();
 
@@ -14,10 +14,10 @@
 
 <form method="POST" action="?/keepCisSubcontractor" use:enhance={tracker.submit(undefined, { shouldKeepFields: true })} class="grid gap-4 p-6 md:grid-cols-2">
 	<FormField label="UTR" hint="The subcontractor's 10 digit Unique Taxpayer Reference.">
-		<input name="uniqueTaxpayerReference" required inputmode="numeric" pattern={cisPatterns.uniqueTaxpayerReference.source} value={registration?.uniqueTaxpayerReference ?? ''} />
+		<input name="uniqueTaxpayerReference" required inputmode="numeric" pattern={cisPatternSources.uniqueTaxpayerReference} value={registration?.uniqueTaxpayerReference ?? ''} />
 	</FormField>
 	<FormField label="Verification number" hint="As HMRC gave it, such as V1234567890.">
-		<input name="verificationNumber" pattern={cisPatterns.verificationNumber.source} value={registration?.verificationNumber ?? ''} />
+		<input name="verificationNumber" pattern={cisPatternSources.verificationNumber} value={registration?.verificationNumber ?? ''} />
 	</FormField>
 	<FormField label="Deduction status" hint="What HMRC said to take off the labour.">
 		<select name="deductionStatus" required>

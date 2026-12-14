@@ -19,7 +19,7 @@ export async function readBillCisOnPage(supabase: SupabaseClient, organisationId
 }
 
 /** The tax months a subcontractor was paid in with CIS taken, the latest first, for its page. */
-export async function readCisStatementMonths(supabase: SupabaseClient, organisationId: string, supplierId: string): Promise<CisStatementMonth[]> {
+export async function readMonthsPaidTo(supabase: SupabaseClient, organisationId: string, supplierId: string): Promise<CisStatementMonth[]> {
 	const payments = await findCisPayments(supabase, organisationId);
 	return cisStatementMonthsOf(payments.filter((payment) => payment.supplierId === supplierId));
 }

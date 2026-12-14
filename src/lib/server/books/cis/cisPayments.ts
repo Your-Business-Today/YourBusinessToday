@@ -24,7 +24,7 @@ export async function findCisPayments(supabase: SupabaseClient, organisationId: 
 }
 
 /** Every payment made with CIS taken in the tax month, to every subcontractor, by the day each was paid. */
-export async function findCisPaymentsInTaxMonth(supabase: SupabaseClient, organisationId: string, taxMonth: TaxMonth): Promise<CisPayment[]> {
+export async function findTaxMonthPayments(supabase: SupabaseClient, organisationId: string, taxMonth: TaxMonth): Promise<CisPayment[]> {
 	const payments = await findCisPayments(supabase, organisationId);
 	return payments.filter((payment) => isInTaxMonth(payment.paidOn, taxMonth));
 }

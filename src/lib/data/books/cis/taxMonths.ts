@@ -39,6 +39,12 @@ export function describeTaxMonth(taxMonth: TaxMonth): string {
 	return `${formatBritishDate(startsOn)} to ${formatBritishDate(endsOn)}`;
 }
 
+/** Whether the tax month has ended by the day given. */
+export function isTaxMonthOver(taxMonth: TaxMonth, today: string): boolean {
+	const { endsOn } = taxMonthDaysOf(taxMonth);
+	return endsOn < today;
+}
+
 /** Whether the day falls within the tax month. */
 export function isInTaxMonth(isoDate: string, taxMonth: TaxMonth): boolean {
 	return taxMonthOf(isoDate) === taxMonth;

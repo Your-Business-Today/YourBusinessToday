@@ -8,7 +8,8 @@
 	import CisStatementMonthsTable from '$lib/components/books/CisStatementMonthsTable.svelte';
 	import StatementsTable from '$lib/components/books/StatementsTable.svelte';
 	import FileStatementForm from '$lib/components/books/FileStatementForm.svelte';
-	import { booksCisStatementPathOf, booksStatementPathOf } from '$lib/data/books/page/booksPaths';
+	import { booksStatementPathOf } from '$lib/data/books/page/booksPaths';
+	import { booksCisStatementPathOf } from '$lib/data/books/page/cisPaths';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import { formatPoundsAndPence } from '$lib/data/books/money';

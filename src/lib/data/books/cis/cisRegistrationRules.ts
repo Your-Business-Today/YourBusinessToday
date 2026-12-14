@@ -15,10 +15,15 @@ export const cisDeductionStatusLabels: Record<CisDeductionStatus, string> = {
 	unmatched: 'Unmatched, 30%'
 };
 
-/** The shapes HMRC writes them in (migration 0450 holds the same patterns). */
+/** The shapes HMRC writes them in, as the form's patterns take them (migration 0450 holds the same patterns). */
+export const cisPatternSources = {
+	uniqueTaxpayerReference: '^[0-9]{10}$',
+	verificationNumber: '^V[0-9]{10}[A-Z]{0,2}$'
+} as const;
+
 export const cisPatterns = {
-	uniqueTaxpayerReference: /^[0-9]{10}$/,
-	verificationNumber: /^V[0-9]{10}[A-Z]{0,2}$/
+	uniqueTaxpayerReference: new RegExp(cisPatternSources.uniqueTaxpayerReference),
+	verificationNumber: new RegExp(cisPatternSources.verificationNumber)
 } as const;
 
 export const cisRefusals = {

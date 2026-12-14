@@ -12,7 +12,7 @@ import { isJournalPosted, journalArgument, prepareStepJournal, type StepJournal 
 import { findOrOpenSystemAccount } from './systemAccounts';
 import { payRunRefusals } from '$lib/data/books/payRuns/payRunRules';
 import { isInRunAwaitingApproval } from './payRuns/payRunRecords';
-import { cisPaymentLines } from '$lib/data/books/cis/cisPaymentPostings';
+import { cisPaymentLines } from '$lib/data/books/cis/cisPaymentLines';
 import { findCisDeduction } from './cis/cisDeductions';
 import { cisPaymentLockRefusal } from './cis/cisPaymentLock';
 import type { JournalLineInput } from '$lib/data/books/journalLine';

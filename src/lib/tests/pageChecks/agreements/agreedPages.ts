@@ -3,8 +3,7 @@ import { booksCashflowAgreement } from './booksCashflow';
 import { booksCashflowSnapshotAgreement } from './booksCashflowSnapshot';
 import { booksChartAgreement } from './booksChart';
 import { booksCostAgreement } from './booksCost';
-import { booksCisStatementAgreement, booksSupplierAgreement, booksSuppliersAgreement } from './booksSuppliers';
-import { booksCisReturnAgreement, booksCisReturnsAgreement } from './booksCisReturns';
+import { booksSupplierAndCisAgreements } from './booksSupplierAndCisAgreements';
 import { booksDraftChangeAgreement, booksInvoiceAgreement } from './booksInvoice';
 import { portalBilledInvoiceAgreement, portalBillingAgreement } from './portalBilling';
 import { booksInvoicesAgreement } from './booksInvoices';
@@ -77,11 +76,7 @@ export const agreedPages: PageAgreement[] = [
 	leadQuoteTabAgreement,
 	booksNewScheduleAgreement,
 	booksCostAgreement,
-	booksSuppliersAgreement,
-	booksSupplierAgreement,
-	booksCisStatementAgreement,
-	booksCisReturnsAgreement,
-	booksCisReturnAgreement,
+	...booksSupplierAndCisAgreements,
 	booksLoansAgreement,
 	staffRegisterAgreement,
 	staffRecordAgreement,
