@@ -1,5 +1,9 @@
 import { madeUpBooksAddress } from '../madeUp/madeUpBooks';
-import { madeUpBrickworkTaxMonth, madeUpSubcontractorId } from '../madeUp/madeUpBooksCis';
+import { madeUpBrickworkPaidOn, madeUpBrickworkTaxMonth, madeUpSubcontractorId } from '../madeUp/madeUpBooksCis';
+import { describeTaxMonth } from '$lib/data/books/cis/taxMonths';
+import { formatBritishDate } from '$lib/data/britishDate';
+
+const brickworkMonth = describeTaxMonth(madeUpBrickworkTaxMonth);
 import { booksInUse, booksNotYetUsed } from '../madeUp/madeUpBooksWorld';
 import type { PageAgreement } from './pageAgreement';
 
@@ -38,8 +42,8 @@ export const booksSupplierAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: booksInUse,
-			mustShow: ['Harbour Brickwork', 'CIS Net, 20%, verified', 'UTR 1234567890', 'CIS statements', '6 Nov 2026 to 5 Dec 2026'],
-			mustOffer: ['Save CIS status', 'Save', '6 Nov 2026 to 5 Dec 2026']
+			mustShow: ['Harbour Brickwork', 'CIS Net, 20%, verified', 'UTR 1234567890', 'CIS statements', brickworkMonth],
+			mustOffer: ['Save CIS status', 'Save', brickworkMonth]
 		}
 	]
 };
@@ -54,12 +58,12 @@ export const booksCisStatementAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: booksInUse,
-			mustShow: ['CIS statement for Harbour Brickwork', '6 Nov 2026 to 5 Dec 2026', 'CIS deducted £160.00', 'paid to them £840.00'],
-			mustOffer: ['20 Nov 2026']
+			mustShow: ['CIS statement for Harbour Brickwork', brickworkMonth, 'CIS deducted £160.00', 'paid to them £840.00'],
+			mustOffer: [formatBritishDate(madeUpBrickworkPaidOn)]
 		},
 		{
 			name: 'a month with no payment',
-			address: `${madeUpBooksAddress}/suppliers/${madeUpSubcontractorId}/cis/2026-10`,
+			address: `${madeUpBooksAddress}/suppliers/${madeUpSubcontractorId}/cis/2025-10`,
 			isSignedIn: true,
 			isEmpty: true,
 			madeUp: booksInUse,

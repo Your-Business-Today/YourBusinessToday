@@ -28,6 +28,7 @@ describe('moduleFrameLinks', () => {
 			{ href: '/organisations/harbour/books/suppliers', label: 'Suppliers', icon: 'users' },
 			{ href: '/organisations/harbour/books/payables', label: 'Payables', icon: 'creditCard' },
 			{ href: '/organisations/harbour/books/pay-runs', label: 'Pay runs', icon: 'listChecks' },
+			{ href: '/organisations/harbour/books/cis', label: 'CIS returns', icon: 'fileText' },
 			{ href: '/organisations/harbour/books/bank', label: 'Bank', icon: 'landmark' },
 			{ href: '/organisations/harbour/books/loans', label: 'Loans', icon: 'handCoins' },
 			{ href: '/organisations/harbour/books/cashflow', label: 'Cashflow', icon: 'trendingUp' },

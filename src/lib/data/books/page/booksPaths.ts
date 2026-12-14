@@ -108,3 +108,15 @@ const cisStatementsSegment = 'cis';
 export function booksCisStatementPathOf(organisationId: string, supplierId: string, taxMonth: string): string {
 	return `${booksSupplierPathOf(organisationId, supplierId)}/${cisStatementsSegment}/${taxMonth}`;
 }
+
+const cisReturnsSegment = 'cis';
+
+/** The page of the organisation's CIS300 returns, a tax month to a row. */
+export function booksCisReturnsPathOf(organisationId: string): string {
+	return `${booksPathOf(organisationId)}/${cisReturnsSegment}`;
+}
+
+/** One tax month's CIS300 return. */
+export function booksCisReturnPathOf(organisationId: string, taxMonth: string): string {
+	return `${booksCisReturnsPathOf(organisationId)}/${taxMonth}`;
+}

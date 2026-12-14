@@ -13,6 +13,7 @@ import { booksBillActions } from './booksBillActions';
 import { booksStatementActions } from './booksStatementActions';
 import { booksCisRegistrationActions } from './booksCisRegistrationActions';
 import { booksCisDeductionActions } from './booksCisDeductionActions';
+import { booksCisReturnActions } from './booksCisReturnActions';
 import type { McpCaller } from '../resolveMcpCaller';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
 
@@ -91,5 +92,6 @@ export const booksSupplierActions: McpAction[] = [
 	...booksBillActions,
 	...booksStatementActions,
 	...booksCisRegistrationActions,
-	...booksCisDeductionActions
+	...booksCisDeductionActions,
+	...booksCisReturnActions
 ];

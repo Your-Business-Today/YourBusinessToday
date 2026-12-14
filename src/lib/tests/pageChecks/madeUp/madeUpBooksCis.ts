@@ -1,6 +1,7 @@
 import { madeUpOrganisationId } from './madeUpStaffMember';
 import { dateDaysAgo } from './madeUpFollowUps';
 import { madeUpAccounts } from './madeUpBooks';
+import { taxMonthOf } from '$lib/data/books/cis/taxMonths';
 import type { MadeUpData } from '../standIn/madeUpData';
 
 const organisation_id = madeUpOrganisationId;
@@ -24,14 +25,14 @@ const brickworkBill = (id: string, daysAgo: number, description: string, paid_on
 	paid_by_loan_account_id: null
 });
 
-/** The day the paid bill was paid, kept in the tax month the statement visit opens. */
-export const madeUpBrickworkPaidOn = '2026-11-20';
-export const madeUpBrickworkTaxMonth = '2026-12';
+/** The day the paid bill was paid, and the tax month the statement and return visits open. */
+export const madeUpBrickworkPaidOn = dateDaysAgo(25);
+export const madeUpBrickworkTaxMonth = taxMonthOf(madeUpBrickworkPaidOn);
 
 /** A subcontractor on the supplier register, verified with HMRC as paid net of 20%, with a bill paid after CIS and one not yet paid. */
 export const madeUpCisSubcontractors: MadeUpData['tables'] = {
 	books_suppliers: [
-		{ id: madeUpSubcontractorId, organisation_id, name: 'Harbour Brickwork', supplier_group: 'subcontractors', email: 'accounts@harbour-brickwork.example' }
+		{ id: madeUpSubcontractorId, organisation_id, name: 'Harbour Brickwork', supplier_group: 'subcontractors', email: 'hb@example.test' }
 	],
 	books_expenses: [
 		brickworkBill(madeUpPaidBrickworkId, 30, 'Garden wall', madeUpBrickworkPaidOn),
