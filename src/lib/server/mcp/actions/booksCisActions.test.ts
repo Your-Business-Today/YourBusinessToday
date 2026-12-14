@@ -91,4 +91,10 @@ describe('CIS taken off a subcontractor’s bill', () => {
 		const statement = await run('read_cis_statement', { supplierId: subcontractorId, taxMonth: '2027-01' });
 		expect(statement).toContain('gross £1,000.00, materials £200.00, labour £800.00, CIS deducted £160.00, paid £1,040.00');
 	});
+
+	it('is worked on the whole bill when its VAT is reverse charged, as the subcontractor is owed no VAT', async () => {
+		Object.assign(ledgerTables.books_expenses[0], { amount: 1000, vat_rate: 'reverse_standard', vat_percent: 0, vat_amount: 200 });
+		await run('keep_cis_subcontractor', registration);
+		expect(await run('take_cis_on_bill', { expenseId, labour: 1000 })).toContain('The £1,000.00 bill before VAT from Harbour Brickwork splits into labour £1,000.00, materials £0.00');
+	});
 });
