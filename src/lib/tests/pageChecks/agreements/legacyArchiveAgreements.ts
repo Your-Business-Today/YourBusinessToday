@@ -11,6 +11,7 @@ import { jbbArchiveProgressAgreement, jbbArchiveSiteNotesAgreement, jbbArchiveSi
 import { jbbArchiveContractorsReportAgreement, jbbArchiveContractorsReportsAgreement } from './jbbArchiveContractorsReports';
 import { jbbArchiveProjectLabourAgreement, jbbArchiveWorkersAgreement } from './jbbArchiveLabour';
 import { jbbArchiveLabourOverviewAgreement, jbbArchiveWeekPlannerAgreement } from './jbbArchiveLabourCompany';
+import { jbbArchivePaymentCertificatesAgreement, jbbArchiveValuationAgreement } from './jbbArchiveValuations';
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
 import type { PageAgreement } from './pageAgreement';
@@ -40,5 +41,7 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveLabourOverviewAgreement,
 	jbbArchiveWeekPlannerAgreement,
 	jbbArchiveComplianceAgreement,
-	jbbArchiveEmergencyContactsAgreement
+	jbbArchiveEmergencyContactsAgreement,
+	jbbArchiveValuationAgreement,
+	jbbArchivePaymentCertificatesAgreement
 ];
