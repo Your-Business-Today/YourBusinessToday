@@ -1,6 +1,6 @@
 <script lang="ts">
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
-	import EmergencyContactCard from '$lib/components/legacyArchive/jbbCompliance/EmergencyContactCard.svelte';
+	import EmergencyContactList from '$lib/components/legacyArchive/jbbCompliance/EmergencyContactList.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import { archiveHref, jbbArchiveSite } from '$lib/legacyArchives/jbb/jbbArchiveSite';
@@ -21,16 +21,7 @@
 	{#if archive !== null}
 		<p class="text-sm text-ink-subtle">Each person's latest emergency contact, for whoever is on site when something happens.</p>
 		<DashboardPanel>
-			{#if contacts.length === 0}
-				<EmptyState title="No emergency contacts yet" message="They arrive with each new starter's Emergency Contact Form." />
-			{/if}
-			{#if contacts.length > 0}
-				<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-					{#each contacts as contact (contact.key)}
-						<EmergencyContactCard {contact} />
-					{/each}
-				</ul>
-			{/if}
+			<EmergencyContactList {contacts} />
 		</DashboardPanel>
 	{/if}
 	{#if archive === null}

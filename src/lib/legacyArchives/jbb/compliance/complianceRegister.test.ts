@@ -35,9 +35,9 @@ describe('the archived compliance register', () => {
 	});
 
 	it('says who is on site, but not on a completed project', () => {
-		const [oak, ash] = rows;
-		expect(oak.company.onSiteAt).toEqual(['Alder Row']);
-		expect(ash.company.onSiteAt).toEqual([]);
+		const [oak, ash] = rows.map(({ company }) => company.onSiteAt);
+		expect(oak).toEqual(['Alder Row']);
+		expect(ash).toEqual([]);
 	});
 
 	it('sums the register up as the portal did', () => {

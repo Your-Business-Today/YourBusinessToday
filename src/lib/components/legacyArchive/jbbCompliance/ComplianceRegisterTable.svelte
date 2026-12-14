@@ -20,8 +20,8 @@
 		{ key: 'company', label: 'Company' },
 		{ key: 'trade', label: 'Trade', isWideOnly: true },
 		{ key: 'document', label: 'Document' },
-		{ key: 'expires', label: 'Expires' },
-		{ key: 'cover', label: 'PL cover', isFigure: true },
+		{ key: 'expires', label: 'Expires', isWideOnly: true },
+		{ key: 'cover', label: 'PL cover', isFigure: true, isWideOnly: true },
 		{ key: 'standing', label: 'Compliance' }
 	];
 </script>
@@ -35,8 +35,8 @@
 			{#if href !== null}<a {href} target="_blank" rel="noopener" class="underline" title={row.fileName}>{row.documentKind}</a>{/if}
 			{#if href === null}{row.documentKind}{/if}
 		</RecordsCell>
-		<RecordsCell label="Expires">{keptDateOf(row.expiresOn)}</RecordsCell>
-		<RecordsCell kind="figure" label="PL cover">
+		<RecordsCell label="Expires" isWideOnly>{keptDateOf(row.expiresOn)}</RecordsCell>
+		<RecordsCell kind="figure" label="PL cover" isWideOnly>
 			<span class={row.isBelowPublicLiability ? 'text-caution' : ''}>{row.publicLiabilityCover}</span>
 		</RecordsCell>
 		<RecordsCell label="Compliance"><Badge label={statusLabelOf(row.status)} tone={statusToneOf(row.status)} /></RecordsCell>

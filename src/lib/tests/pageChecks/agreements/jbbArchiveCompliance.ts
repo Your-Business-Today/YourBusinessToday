@@ -31,7 +31,7 @@ export const jbbArchiveComplianceAgreement: PageAgreement = {
 				'On site · Alder Row',
 				'Expired',
 				'Expiring soon',
-				'£2.5m',
+				'1 insured under £5m public liability',
 				'Missing',
 				'No documents on file',
 				'1 on site with insurance lapsed'
