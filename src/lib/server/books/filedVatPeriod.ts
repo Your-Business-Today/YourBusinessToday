@@ -4,7 +4,9 @@ import { BooksRefusal } from './booksRefusal';
 export const filedVatPeriodErrorCode = 'YBVAT';
 
 /** Refuses, in the database's own words, a write the books turned away because its date is in a filed VAT period. */
-export function refuseWhenInFiledVatPeriod(failure: unknown): void {
+export function refuseFiledVatPeriod(failure: unknown): void {
 	const { code, message } = (failure ?? {}) as { code?: unknown; message?: unknown };
-	if (code === filedVatPeriodErrorCode) throw new BooksRefusal(String(message));
+	const isFiledVatPeriod = code === filedVatPeriodErrorCode;
+	if (!isFiledVatPeriod) return;
+	throw new BooksRefusal(String(message));
 }

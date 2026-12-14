@@ -30,7 +30,8 @@ export async function readVatReturnOnPage(supabase: SupabaseClient, organisation
 	const shown = { period, boxLines: [], filedAt: null, canMarkFiled: false, refusal: null, filedReturns };
 	try {
 		const reading = await readVatReturn(supabase, organisationId, period.start, period.end);
-		const filedAt = reading.filed?.filedAt ?? null;
+		const { filed } = reading;
+		const filedAt = filed?.filedAt ?? null;
 		const canMarkFiled = filedAt === null && vatPeriodFilingRefusal(reading.period, today) === null;
 		return { ...shown, boxLines: vatBoxLinesOf(reading.boxes), filedAt, canMarkFiled };
 	} catch (failure) {

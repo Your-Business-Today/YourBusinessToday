@@ -20,16 +20,21 @@ export async function markVatReturnFiled(
 	filer: VatFiler,
 	today: string
 ): Promise<VatReturnReading> {
-	const reading = await readVatReturn(supabase, organisationId, period.start, period.end);
-	refuseWhen(vatPeriodFilingRefusal(reading.period, today));
+	const { period: checked, boxes } = await readVatReturn(supabase, organisationId, period.start, period.end);
+	refuseWhen(vatPeriodFilingRefusal(checked, today));
 	const id = crypto.randomUUID();
-	const filed = { id, period_start: reading.period.start, period_end: reading.period.end, ...boxColumnsOf(reading.boxes), filed_by_account_id: filer.accountId };
+	const filed = { id, period_start: checked.start, period_end: checked.end, ...boxColumnsOf(boxes), filed_by_account_id: filer.accountId };
 	await runBooksStep(supabase, {
 		name: 'file_books_vat_return',
 		inputs: { target_organisation_id: organisationId, filed },
-		hasHappened: async () => (await findFiledVatReturns(supabase, organisationId)).some((held) => held.id === id),
-		move: `the VAT return for ${reading.period.start} to ${reading.period.end} was marked filed`,
+		hasHappened: async () => isFiled(supabase, organisationId, id),
+		move: `the VAT return for ${checked.start} to ${checked.end} was marked filed`,
 		whereItStands: 'The VAT returns list shows which periods are filed'
 	});
 	return readVatReturn(supabase, organisationId, period.start, period.end);
+}
+
+async function isFiled(supabase: SupabaseClient, organisationId: string, id: string): Promise<boolean> {
+	const filedReturns = await findFiledVatReturns(supabase, organisationId);
+	return filedReturns.some((held) => held.id === id);
 }
