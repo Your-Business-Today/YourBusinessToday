@@ -14,6 +14,6 @@ describe('migration 0441, the construction reverse charge', () => {
 
 	it('expects a reverse charge cost to post its VAT both reclaimed and owed', () => {
 		expect(migration).toContain("(cost_vat ->> 'owed_on_account_id')::uuid");
-		expect(migration).toContain('expected_debits := amount + case when is_reverse_charge then kept_vat_amount else 0 end;');
+		expect(migration).toContain('expected_debits := amount + (case when is_reverse_charge then kept_vat_amount else 0 end);');
 	});
 });

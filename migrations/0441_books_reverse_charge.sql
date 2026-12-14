@@ -57,6 +57,7 @@ declare
 	expected_debits numeric;
 	reclaimed numeric;
 	owed numeric;
+	expected_owed numeric;
 begin
 	if new_expense_id is null then
 		raise exception 'A cost recorded in one step is given its id by the server.' using errcode = '22023';
@@ -67,7 +68,7 @@ begin
 
 	posted_journal_id := public.post_books_journal_in_step(target_organisation_id, recorded_journal);
 	journal_amount := public.books_journal_debits(target_organisation_id, posted_journal_id);
-	expected_debits := amount + case when is_reverse_charge then kept_vat_amount else 0 end;
+	expected_debits := amount + (case when is_reverse_charge then kept_vat_amount else 0 end);
 	if journal_amount is distinct from expected_debits then
 		raise exception 'Journal % posts % but the cost is %.', posted_journal_id, journal_amount, expected_debits using errcode = '22023';
 	end if;
@@ -87,7 +88,8 @@ begin
 	where line.organisation_id = target_organisation_id
 		and line.journal_id = posted_journal_id
 		and line.account_id = (cost_vat ->> 'owed_on_account_id')::uuid;
-	if owed is distinct from case when is_reverse_charge then kept_vat_amount else 0 end then
+	expected_owed := (case when is_reverse_charge then kept_vat_amount else 0 end);
+	if owed is distinct from expected_owed then
 		raise exception 'Journal % owes % of VAT under the reverse charge but the cost carries %.', posted_journal_id, owed, kept_vat_amount
 			using errcode = '22023';
 	end if;
