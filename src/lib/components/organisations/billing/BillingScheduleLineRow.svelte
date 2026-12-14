@@ -5,7 +5,7 @@
 	import { pennyStep } from './billingFormChoices';
 	import type { BillingLineDraft } from '$lib/data/books/billingLineDraft';
 	import type { BillingChoice } from '$lib/data/books/organisationBilling';
-	import { everyLineVatRate, lineVatRateShortWords, lineVatRateWords } from '$lib/data/vat/lineVatRates';
+	import { everyBooksVatRate, lineVatRateShortWords, lineVatRateWords } from '$lib/data/vat/lineVatRates';
 
 	let {
 		line = $bindable(),
@@ -59,7 +59,7 @@
 	{#if isVatRegistered}
 		<FormField label="VAT">
 			<select bind:value={line.vatRate}>
-				{#each everyLineVatRate as rate (rate)}
+				{#each everyBooksVatRate as rate (rate)}
 					<option value={rate} title={lineVatRateWords[rate]}>{lineVatRateShortWords[rate]}</option>
 				{/each}
 			</select>

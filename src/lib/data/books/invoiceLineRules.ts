@@ -3,7 +3,7 @@ import { chargedVatOf, lineVatRateRefusal } from '$lib/data/vat/chargedVat';
 import type { VatCharged } from '$lib/data/vat/lineVat';
 import { moneyOfLines } from './linesWithVat';
 import { formatPoundsAndPence } from './money';
-import type { LineVatRate } from '$lib/data/vat/lineVatRates';
+import { everyBooksVatRate, type LineVatRate } from '$lib/data/vat/lineVatRates';
 import type { VatSetup } from '$lib/data/vat/vatSetup';
 import { validateQuantity, validateSignedMoney } from './moneyColumn';
 
@@ -45,7 +45,7 @@ function validateInvoiceLine(candidate: unknown, lineNumber: number, vatSetup: V
 	const isObject = typeof candidate === 'object' && candidate !== null && !Array.isArray(candidate);
 	if (!isObject) return `${name} has a description, quantity, unitPrice and incomeAccountId.`;
 	const fields = candidate as InvoiceLineFields;
-	const refusal = descriptionRefusal(name, fields.description) ?? lineIdRefusal(name, fields) ?? lineVatRateRefusal(name, fields.vatRate);
+	const refusal = descriptionRefusal(name, fields.description) ?? lineIdRefusal(name, fields) ?? lineVatRateRefusal(name, fields.vatRate, everyBooksVatRate);
 	if (refusal !== null) return refusal;
 	const quantity = validateQuantity(`${name} quantity`, fields.quantity);
 	if (typeof quantity === 'string') return quantity;
