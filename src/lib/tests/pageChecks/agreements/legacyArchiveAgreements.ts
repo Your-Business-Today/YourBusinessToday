@@ -1,3 +1,4 @@
+import { jbbArchiveComplianceAgreement, jbbArchiveEmergencyContactsAgreement } from './jbbArchiveCompliance';
 import { jbbArchiveHomeAgreement, jbbArchiveNotYetAgreement } from './jbbArchive';
 import { jbbArchiveProjectSettingsAgreement, jbbArchiveProjectsAgreement } from './jbbArchiveProjects';
 import {
@@ -37,5 +38,7 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveWorkersAgreement,
 	jbbArchiveProjectLabourAgreement,
 	jbbArchiveLabourOverviewAgreement,
-	jbbArchiveWeekPlannerAgreement
+	jbbArchiveWeekPlannerAgreement,
+	jbbArchiveComplianceAgreement,
+	jbbArchiveEmergencyContactsAgreement
 ];
