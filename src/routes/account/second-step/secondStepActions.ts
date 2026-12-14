@@ -13,7 +13,7 @@ import type { SecondStepStanding } from '$lib/server/auth/secondStep/secondStepS
 
 const badRequest = 400;
 const seeOther = 303;
-const alreadySetUp = 'You already have a second step. Remove it from your account page first.';
+const alreadySetUp = 'You already have a second step. Change it from your account page.';
 const startAgain = 'Start setting up the app again.';
 const wayBackInAsked =
 	'An administrator has been asked to confirm it is you. Once they have, sign in with your password and add a new second step.';
