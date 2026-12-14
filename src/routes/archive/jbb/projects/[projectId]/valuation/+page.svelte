@@ -12,6 +12,7 @@
 	let { data } = $props();
 
 	const { project, claims, statement, invoices } = $derived(data);
+	const shownClaim = $derived(statement?.claim);
 </script>
 
 <svelte:head>
@@ -22,7 +23,7 @@
 	<p class="font-mono text-sm text-ink-subtle">{project.reference}</p>
 	<PageTitle size="compact">{project.name}: valuation</PageTitle>
 	{#if statement !== null}
-		<TabStrip tabs={claimTabsOf(claims)} selectedKey={statement.claim.claimId} />
+		<TabStrip tabs={claimTabsOf(claims)} selectedKey={shownClaim?.claimId ?? ""} />
 		<ClaimStatementView {statement} />
 	{/if}
 	{#if statement === null}

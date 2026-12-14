@@ -12,11 +12,16 @@ export type ClaimStatementRows = { claimLines: Record<string, string>[]; lineIte
 export function statementLinesOf(claim: ArchivedClaim, rows: ClaimStatementRows): StatementLine[] {
 	const { claimId } = claim;
 	const ownRows = rows.claimLines.filter((fields) => fields.ValuationClaimId === claimId);
-	if (!claim.isDraft) return ownRows.map((fields) => statementLineOf(fields, fields));
+	const { isDraft } = claim;
+	if (!isDraft) return frozenLinesOf(ownRows);
 	const entries = new Map(ownRows.map((fields) => [fields.ValuationLineItemId ?? '', fields]));
 	const { projectId } = claim;
 	const projectLines = rows.lineItems.filter((fields) => fields.ProjectId === projectId);
 	return projectLines.map((fields) => statementLineOf(fields, entries.get(fields.ValuationLineItemId ?? '')));
+}
+
+function frozenLinesOf(ownRows: Record<string, string>[]): StatementLine[] {
+	return ownRows.map((fields) => statementLineOf(fields, fields));
 }
 
 /** What the statement is called: the claim's name, marked as a working copy while it is a draft. */

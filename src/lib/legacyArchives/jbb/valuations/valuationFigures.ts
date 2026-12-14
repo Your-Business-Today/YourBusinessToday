@@ -35,6 +35,7 @@ const noValueMark = '—';
 /** A kept month as the invoices section wrote it: "Nov 2026"; a dash where none was kept. */
 export function monthOf(isoDate: string): string {
 	const moment = new Date(isoDate);
-	if (isoDate === '' || Number.isNaN(moment.getTime())) return noValueMark;
+	const isUnreadable = Number.isNaN(moment.getTime());
+	if (isoDate === '' || isUnreadable) return noValueMark;
 	return monthYear.format(moment);
 }
