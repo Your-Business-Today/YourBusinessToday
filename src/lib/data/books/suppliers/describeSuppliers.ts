@@ -1,17 +1,20 @@
 import { formatBritishDate } from '$lib/data/britishDate';
 import { formatPoundsAndPence } from '$lib/data/books/money';
 import type { SupplierBill, SupplierWithBills } from './supplierRegister';
-import { supplierGroupLabels } from './supplierRules';
+import { subcontractorsGroup, supplierGroupLabels } from './supplierRules';
+import { describeCisRegistration } from '$lib/data/books/cis/describeCisRegistration';
 
 const singleBill = 1;
 
 const billCountWords = (count: number) => (count === singleBill ? '1 bill' : `${count} bills`);
 
-/** One supplier in a sentence: its name, group, email, id, bills and what is owed to it. */
+const cisWords = (supplier: SupplierWithBills) => (supplier.cis === null && supplier.group !== subcontractorsGroup ? '' : `; ${describeCisRegistration(supplier.cis)}`);
+
+/** One supplier in a sentence: its name, group, email, id, bills, what is owed to it and, for a subcontractor, its CIS standing. */
 export function describeSupplier(supplier: SupplierWithBills): string {
 	const { name, group, email, id, billCount, owed } = supplier;
 	const emailWords = email === '' ? '' : `, ${email}`;
-	return `${name} (${supplierGroupLabels[group]}${emailWords}; id ${id}): ${billCountWords(billCount)}, ${formatPoundsAndPence(owed)} owed`;
+	return `${name} (${supplierGroupLabels[group]}${emailWords}; id ${id}): ${billCountWords(billCount)}, ${formatPoundsAndPence(owed)} owed${cisWords(supplier)}`;
 }
 
 const listed = (supplier: SupplierWithBills) => `- ${describeSupplier(supplier)}`;
