@@ -9,6 +9,7 @@ vi.mock('$env/static/public', () => ({ PUBLIC_SUPABASE_URL: 'https://x.example',
 vi.mock('$env/dynamic/private', () => ({ env: {} }));
 vi.mock('$lib/server/auth/getDisplayNameOf', () => ({ getDisplayNameOf: async () => profile.displayName }));
 vi.mock('$lib/server/auth/saveDisplayNameFor', () => ({ saveDisplayNameFor: nameSaved }));
+vi.mock('$lib/server/auth/secondStep/secondStepMethodOf', () => ({ secondStepMethodOf: async () => 'authenticator_app' }));
 
 const james = {
 	accountId: 'james-1',
@@ -33,7 +34,7 @@ describe('the account through the connector', () => {
 	});
 
 	it('says who the caller is, with the name they go by', async () => {
-		expect(await run('who_am_i', {})).toBe('Email: james@example.com\nName: James\nStanding: administrator\nProjects: 2 owned, 1 as a team member');
+		expect(await run('who_am_i', {})).toBe('Email: james@example.com\nName: James\nStanding: administrator\nProjects: 2 owned, 1 as a team member\nTwo-step sign-in: On, with an authenticator app');
 		profile.displayName = '';
 		expect(await run('who_am_i', {})).toContain('Name: not set, so your email is shown');
 	});

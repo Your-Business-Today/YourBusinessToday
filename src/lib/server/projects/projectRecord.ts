@@ -21,10 +21,12 @@ export type Project = {
 	defaultBranch: string;
 	refactorEveryDeploys: number;
 	deployStagingAt: DeployTime;
+	deploysOnMerge: boolean;
 	lastRefactorRaisedAt: string | null;
 	kitVersion: string;
 	kitVersionReadAt: string | null;
 	database: ProjectDatabase;
+	projectType: string | null;
 	createdAt: string;
 };
 
@@ -44,10 +46,12 @@ export function parseProjectRecord(row: Record<string, unknown>): Project {
 		defaultBranch: (row.default_branch as string) || defaultBranchWhenUnset,
 		refactorEveryDeploys: parseRefactorEveryDeploys(row.refactor_every_deploys),
 		deployStagingAt: parseDeployTime(row.deploy_staging_at),
+		deploysOnMerge: row.deploys_on_merge === true,
 		lastRefactorRaisedAt: (row.last_refactor_raised_at as string) ?? null,
 		kitVersion: (row.kit_version as string) ?? '',
 		kitVersionReadAt: (row.kit_version_read_at as string) ?? null,
 		database: parseProjectDatabase(row),
+		projectType: (row.project_type as string) ?? null,
 		createdAt: row.created_at as string
 	};
 }

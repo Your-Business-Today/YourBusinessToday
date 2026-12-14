@@ -4,11 +4,14 @@ import { isForbiddenCrossSiteForm } from '$lib/server/http/crossSiteFormSubmissi
 import { PUBLIC_SUPABASE_PUBLISHABLE_KEY, PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { reportServerError } from '$lib/server/http/reportServerError';
 import { portalPageInsteadOf } from '$lib/portal/mainSiteAddress';
+import { archivePageInsteadOf } from '$lib/legacyArchives/jbb/jbbArchiveSite';
 import { portalOrganisationCookie } from '$lib/portal/portalVisitor';
 import { onceForThisRequest } from '$lib/server/http/onceForThisRequest';
 import { readRememberedPicks } from '$lib/server/frame/rememberedPicks';
 import { fetchWithDeadline } from '$lib/server/supabase/fetchWithDeadline';
 import { sendAwaitingAccountsToContact } from '$lib/server/admission/sendAwaitingAccountsToContact';
+import { readSecondStepStanding } from '$lib/server/auth/secondStep/secondStepStanding';
+import { sendUnprovenToSecondStep } from '$lib/server/auth/secondStep/sendUnprovenToSecondStep';
 import { sendUnacceptedAccountsToTerms } from '$lib/server/termsAcceptance/sendUnacceptedAccountsToTerms';
 import { themeAttributeFor, themeChoiceFrom, themeCookieName, themePlaceholder } from '$lib/theme/themeChoice';
 import type { Cookies, Handle } from '@sveltejs/kit';
@@ -25,11 +28,15 @@ export const handle: Handle = async ({ event, resolve }) => {
 	}
 	const portalPage = portalPageInsteadOf(event.url);
 	if (portalPage !== null) return movedTo(portalPage);
+	const archivePage = archivePageInsteadOf(event.url);
+	if (archivePage !== null) return movedTo(archivePage);
 	const { locals } = event;
 	locals.supabase = supabaseClientFor(event.cookies);
 	locals.portalOrganisationId = event.cookies.get(portalOrganisationCookie) ?? null;
 	locals.rememberedPicks = readRememberedPicks(event.cookies);
 	locals.safeGetSession = onceForThisRequest(() => readSession(locals));
+	locals.readSecondStep = onceForThisRequest(() => readSecondStepStanding(locals));
+	await sendUnprovenToSecondStep(locals, event.url);
 	await sendAwaitingAccountsToContact(locals, event.url);
 	await sendUnacceptedAccountsToTerms(locals, event.url);
 	const themeAttribute = themeAttributeFor(themeChoiceFrom(event.cookies.get(themeCookieName)));

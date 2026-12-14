@@ -3,8 +3,12 @@ import { getDisplayNameOf } from '$lib/server/auth/getDisplayNameOf';
 import { displayNameMaxLength, validateDisplayName } from '$lib/data/displayNameRules';
 import { notificationActions } from './notificationActions';
 import { trustFactActions } from './trustFactActions';
+import { tradeReadyActions } from './tradeReadyActions';
+import { secondStepRecoveryActions } from './secondStepRecoveryActions';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { saveDisplayNameFor } from '$lib/server/auth/saveDisplayNameFor';
+import { secondStepMethodOf } from '$lib/server/auth/secondStep/secondStepMethodOf';
+import { secondStepSentence } from '$lib/data/secondStep/secondStepSentence';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
@@ -17,7 +21,7 @@ export const accountActions: McpAction[] = [
 		area: 'account',
 		audience: 'everyone',
 		isWrite: false,
-		summary: 'Your email address, the name you go by, your standing here, and what that lets you do',
+		summary: 'Your email address, the name you go by, your standing here, what that lets you do, and whether two-step sign-in is on',
 		inputSchema: objectSchema({}),
 		run: async (caller) => describeAccount(caller)
 	},
@@ -34,17 +38,21 @@ export const accountActions: McpAction[] = [
 	},
 	...notificationActions,
 	...accountAdminActions,
-	...trustFactActions
+	...secondStepRecoveryActions,
+	...trustFactActions,
+	...tradeReadyActions
 ];
 
 async function describeAccount(caller: McpCaller): Promise<string> {
 	const { ownedProjectIds, memberProjectIds } = caller;
 	const displayName = await getDisplayNameOf(caller.supabase, caller.accountId);
+	const secondStep = await secondStepMethodOf(caller.supabase, caller.accountId);
 	return [
 		`Email: ${caller.email}`,
 		`Name: ${displayName === '' ? noNameSet : displayName}`,
 		`Standing: ${standingOf(caller)}`,
-		`Projects: ${ownedProjectIds.length} owned, ${memberProjectIds.length} as a team member`
+		`Projects: ${ownedProjectIds.length} owned, ${memberProjectIds.length} as a team member`,
+		`Two-step sign-in: ${secondStepSentence(secondStep, caller.email)}`
 	].join('\n');
 }
 

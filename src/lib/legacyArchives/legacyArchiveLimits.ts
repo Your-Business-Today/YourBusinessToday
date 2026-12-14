@@ -18,6 +18,22 @@ export const LegacyArchiveLimits = {
 	mostMissingNamed: 20
 } as const;
 
+/** How the rows of an archive's tables are loaded and read (migration 0371): a batch at a time, a page at a time. */
+export const LegacyArchiveRowLimits = {
+	rowsPerLoadingBatch: 500,
+	loadingMillisecondsPerCall: 60_000,
+	rowsPerPage: 50,
+	longestSearch: 200
+} as const;
+
+/** How a legacy archive's stored files are listed and opened: a folder at a time, through links that soon expire. */
+export const LegacyArchiveFileLimits = {
+	filesPerPage: 100,
+	mostFoldersListed: 500,
+	clickThroughLinkSeconds: 60,
+	connectorLinkSeconds: 10 * 60
+} as const;
+
 /** A SHA-256 checksum as the export's files are fingerprinted: 64 lower-case hexadecimal characters. */
 export const sha256Pattern = /^[0-9a-f]{64}$/;
 

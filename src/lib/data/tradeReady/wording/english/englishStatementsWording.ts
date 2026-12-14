@@ -1,0 +1,36 @@
+import type { StatementsWording } from '../statementsWordingType';
+import { englishMonthAndYear } from './englishMonths';
+
+export const englishStatementsWording: StatementsWording = {
+	heading: 'Your CIS statements',
+	lead: 'Log each monthly statement as it arrives. See what is missing, check the deduction is right, and send the year’s totals to your refund check. Saved on this phone only.',
+	nextDue: (dueOn, endsOn) => `Next statements due by ${dueOn}, for the tax month to 5 ${englishMonthAndYear(endsOn)}.`,
+	addHeading: 'Log a statement',
+	contractor: 'Contractor',
+	taxMonth: 'Tax month',
+	gross: 'Gross amount paid',
+	grossHint: 'Before CIS was taken off, including materials.',
+	materials: 'Materials included',
+	materialsHint: 'Materials at cost. CIS is not taken off these. Leave blank if none.',
+	cis: 'CIS taken off',
+	save: 'Save statement',
+	needed: 'Put in the contractor, gross amount and CIS taken off.',
+	monthTo: (endsOn) => `Month to 5 ${englishMonthAndYear(endsOn)}`,
+	dueBy: (dueOn) => `It was due by ${dueOn}`,
+	checksOut: (rate) => `Deduction checks out at ${rate}`,
+	unregisteredRate: (rate) => `Taken at ${rate}: you may not be verified as registered. Ask the contractor to verify you again.`,
+	offTheRate: (expected, rate) => `Expected about ${expected} at ${rate}. Ask the contractor to check.`,
+	gap: 'No statement logged',
+	gapDetail: (contractor) => `You have statements from ${contractor} either side of this month. Ask for it, or mark it if there was no work.`,
+	noWork: 'No work that month',
+	remove: 'Delete',
+	empty: 'No statements logged yet.',
+	totals: (taxYear) => `Totals for ${taxYear}`,
+	count: (statements, contractors) => `${statements} statements from ${contractors} contractors`,
+	grossPaid: 'Gross paid',
+	materialsTotal: 'Materials',
+	cisTaken: 'CIS taken off',
+	useInRefundCheck: 'Use these totals in my refund check',
+	downloadCsv: 'Download for your accountant (CSV)',
+	csvHeadings: ['Contractor', 'Tax month', 'Gross paid', 'Materials', 'CIS taken off']
+};

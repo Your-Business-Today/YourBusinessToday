@@ -5,13 +5,15 @@ export const projectSegments = {
 	requested: 'requested',
 	staged: 'staged',
 	deploys: 'deploys',
+	errors: 'errors',
 	videos: 'videos',
 	brand: 'brand',
 	documents: 'documents',
 	deleted: 'deleted',
 	goals: 'goals',
 	people: 'people',
-	agentSkills: 'agent-skills'
+	agentSkills: 'agent-skills',
+	legacyData: 'legacy-data'
 } as const;
 
 /** What the board's address can name: the department open on it. */

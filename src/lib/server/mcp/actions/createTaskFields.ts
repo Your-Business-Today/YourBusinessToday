@@ -8,6 +8,7 @@ import { developmentKindField } from './developmentKindField';
 import { designChangeField } from './designChangeField';
 import { subtasksField } from './subtasksField';
 import { raisedCauseClassField } from './raisedFixCause';
+import { sharedByTypeField } from './sharedByTypeField';
 
 /** The fields create_task takes, which every action that raises a task the same way takes too. */
 export const createTaskFields = {
@@ -30,5 +31,6 @@ export const createTaskFields = {
 	designChange: designChangeField,
 	subtasks: subtasksField,
 	causeClass: raisedCauseClassField,
+	sharedByType: sharedByTypeField,
 	...storyFields
 };

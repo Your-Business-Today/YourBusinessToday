@@ -23,6 +23,12 @@ vi.mock('$lib/server/admin/findAccountStanding', () => ({
 vi.mock('$lib/server/admin/setAccountStanding', () => ({ setStaffAccessFor: staffSet, setAccountRestrictionFor: restrictionSet }));
 vi.mock('$lib/server/admin/sendUserPasswordReset', () => ({ sendUserPasswordReset: resetSent }));
 vi.mock('$lib/server/admin/deleteAccountFor', () => ({ deleteAccountFor: accountDeleted }));
+vi.mock('$lib/server/secondStepRecoveries/readWaysBackIn', () => ({
+	readWaysBackIn: async () => [
+		{ id: 'r-1', accountEmail: 'sam@example.com', askedAt: '2026-12-13T10:00:00Z', confirmedByEmail: null, confirmedAt: null },
+		{ id: 'r-0', accountEmail: 'sam@example.com', askedAt: '2026-12-01T10:00:00Z', confirmedByEmail: 'james@example.com', confirmedAt: '2026-12-01T11:00:00Z' }
+	]
+}));
 
 const james = { id: jamesId, email: 'james@example.com', isAdmin: true, isStaff: true, isRestricted: false, joinedAt: '2026-01-05T09:00:00Z' };
 const sam = { id: samId, email: 'sam@example.com', isAdmin: false, isStaff: false, isRestricted: true, joinedAt: '2026-11-02T09:00:00Z' };
@@ -39,10 +45,15 @@ describe('the accounts register through the connector', () => {
 		register.accounts = [sam, james];
 	});
 
-	it('lists every account with its standing, as the admin page does', async () => {
-		expect(await run('list_accounts', {})).toBe(
+	it('lists every account with its standing, then the ways back in, as the admin page does', async () => {
+		const listing = await run('list_accounts', {});
+		expect(listing).toContain(
 			`sam@example.com — restricted — joined 2 Nov 2026 — account ${samId}\njames@example.com — admin, staff — joined 5 Jan 2026 — account ${jamesId}`
 		);
+		expect(listing).toContain('- sam@example.com, asked 13 Dec, 10:00');
+		expect(listing).toContain('— recovery r-1');
+		expect(listing).toContain('second step removed 1 Dec, 11:00');
+		expect(listing).toContain('by james@example.com');
 		expect(accountAdminActions.every((action) => action.audience === 'admin')).toBe(true);
 	});
 

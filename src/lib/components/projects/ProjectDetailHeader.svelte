@@ -12,6 +12,9 @@
 	import { projectHeaderFacts, type ProjectHeaderFact } from '$lib/data/projectHeaderFacts';
 	import type { Organisation } from '$lib/server/organisations/organisationRecord';
 	import type { Project } from '$lib/server/projects/projectRecord';
+	import type { ProjectTypeStanding } from '$lib/server/projectTypes/projectTypeStanding';
+	import { canBecomeReference } from '$lib/data/projectTypes/projectTypeReference';
+	import { projectTypeFacts } from '$lib/data/projectTypes/projectTypeFacts';
 
 	let {
 		project,
@@ -19,6 +22,7 @@
 		latestKitVersion,
 		isInternalProject,
 		agentSkillFacts = [],
+		typeStanding,
 		onAddTask
 	}: {
 		project: Project;
@@ -26,6 +30,7 @@
 		latestKitVersion: string;
 		isInternalProject: boolean;
 		agentSkillFacts?: ProjectHeaderFact[];
+		typeStanding: ProjectTypeStanding;
 		onAddTask: () => void;
 	} = $props();
 
@@ -34,7 +39,10 @@
 	const { framePicks } = $derived(page.data);
 	const pickedOrganisationId = $derived(framePicks?.pickedOrganisationId ?? null);
 	const organisationName = $derived(organisationNameLookup(organisations)(project.organisationId));
-	const facts = $derived([...projectHeaderFacts(project, { organisationName, pickedOrganisationId }), ...agentSkillFacts]);
+	const { projectTypes } = $derived(typeStanding);
+	const typeFacts = $derived(projectTypeFacts(project, projectTypes));
+	const facts = $derived([...projectHeaderFacts(project, { organisationName, pickedOrganisationId }), ...typeFacts, ...agentSkillFacts]);
+	const canMakeTypeReference = $derived(canBecomeReference(project, typeStanding));
 </script>
 
 <ProjectPageHeader {project} {isInternalProject}>
@@ -53,7 +61,7 @@
 		{/if}
 	{/snippet}
 	{#snippet actions()}
-		<ProjectHeaderMenu {project} onEdit={() => (isEditModalOpen = true)} />
+		<ProjectHeaderMenu {project} {canMakeTypeReference} onEdit={() => (isEditModalOpen = true)} />
 		<button type="button" onclick={onAddTask} class={headerPrimaryButtonClasses}>Add task</button>
 	{/snippet}
 	{#if project.description !== ''}
@@ -63,5 +71,5 @@
 </ProjectPageHeader>
 
 <Modal title={`Edit ${project.name}`} bind:isOpen={isEditModalOpen}>
-	<EditProjectForm {project} {organisations} onSaved={() => (isEditModalOpen = false)} />
+	<EditProjectForm {project} {organisations} {projectTypes} onSaved={() => (isEditModalOpen = false)} />
 </Modal>

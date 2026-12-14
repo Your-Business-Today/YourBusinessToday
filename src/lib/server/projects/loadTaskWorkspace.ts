@@ -1,4 +1,5 @@
 import { conversationAccountIds } from '$lib/server/conversations/conversationAccountIds';
+import { getSharedFixSiblings } from '$lib/server/sharedFaults/getSharedFixSiblings';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getAccountsById } from '$lib/server/accounts/getAccountsById';
 import { getBuildModelSettings } from '$lib/server/buildModels/getBuildModelSettings';
@@ -45,14 +46,15 @@ export async function loadTaskWorkspace(
 }
 
 async function loadTaskRecords(supabase: SupabaseClient, task: ProjectTask) {
-	const [projectRecords, conversationRecords, planRecords, family, fixCause] = await Promise.all([
+	const [projectRecords, conversationRecords, planRecords, family, fixCause, sharedFixSiblings] = await Promise.all([
 		loadProjectRecords(supabase, task.projectId),
 		loadConversationRecords(supabase, task.id),
 		loadPlanRecords(supabase, task),
 		getTaskFamily(supabase, task),
-		loadFixCause(supabase, task)
+		loadFixCause(supabase, task),
+		getSharedFixSiblings(supabase, task.id)
 	]);
-	return { ...projectRecords, ...conversationRecords, ...planRecords, ...family, fixCause };
+	return { ...projectRecords, ...conversationRecords, ...planRecords, ...family, fixCause, sharedFixSiblings };
 }
 
 async function loadProjectRecords(supabase: SupabaseClient, projectId: string) {

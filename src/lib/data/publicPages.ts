@@ -2,6 +2,7 @@ import { caseStudyPath } from '$lib/data/caseStudies';
 import { whatWeDoPath } from '$lib/data/consultancyOffer';
 import { newsletterPath } from '$lib/data/newsletterSignUp';
 import { taxCalculatorPath } from '$lib/data/taxCalculator/taxCalculatorPath';
+import { tradeReadyPaths } from '$lib/data/tradeReady/tradeReadyPaths';
 
 const frontPagePath = '/';
 
@@ -12,6 +13,16 @@ export const indexedPublicPagePaths = [
 	whatWeDoPath,
 	caseStudyPath,
 	taxCalculatorPath,
+	tradeReadyPaths.refundCheck,
+	tradeReadyPaths.expenses,
+	tradeReadyPaths.grossStatus,
+	tradeReadyPaths.makingTaxDigital,
+	tradeReadyPaths.invoice,
+	tradeReadyPaths.statements,
+	tradeReadyPaths.setUp,
+	tradeReadyPaths.keyDates,
+	tradeReadyPaths.whoToCall,
+	tradeReadyPaths.account,
 	'/demo',
 	'/contact',
 	newsletterPath,

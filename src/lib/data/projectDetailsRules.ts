@@ -13,13 +13,15 @@ export type ProjectDetails = {
 	defaultBranch: string;
 	refactorEveryDeploys: number;
 	deployStagingAt: DeployTime;
+	deploysOnMerge: boolean;
 	database: ProjectDatabase;
 };
 
-/** The same details as they arrive, before the status and the database kind are known to be ones the columns allow. */
-export type ProjectDetailsClaim = Omit<ProjectDetails, 'status' | 'deployStagingAt' | 'database'> & {
+/** The same details as they arrive, before the status, the deploy on merge answer and the database kind are known to be ones the columns allow. */
+export type ProjectDetailsClaim = Omit<ProjectDetails, 'status' | 'deployStagingAt' | 'deploysOnMerge' | 'database'> & {
 	status: string;
 	deployStagingAt: string;
+	deploysOnMerge: boolean | null;
 	database: Omit<ProjectDatabase, 'kind'> & { kind: string };
 };
 
@@ -28,6 +30,7 @@ export const mostDeploysBetweenRefactors = 2147483647;
 
 export const projectNeedsName = 'A project name is required.';
 export const wrongStatus = `A project is ${projectStatusOrder.join(', ')}. Pick one of those.`;
+export const deploysOnMergeRefusal = 'Deploy on merge is true or false: true promotes staging after each merge, false keeps the window and Deploy now.';
 export const wrongDatabaseKind = `A database is ${databaseKindOrder.join(', ')}. Pick one of those.`;
 export const deploysBetweenRefactorsRefusal =
 	`Refactor every … deploys is a whole number from ${fewestDeploysBetweenRefactors} ` +

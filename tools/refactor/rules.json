@@ -230,7 +230,18 @@
       "src/routes/promo/+page.server.ts",
       "src/routes/tax-calculator/+page.server.ts",
       "src/routes/terms/+page.server.ts",
+      "src/routes/tools/trade-ready/+page.server.ts",
+      "src/routes/tools/trade-ready/checklist/+page.server.ts",
+      "src/routes/tools/trade-ready/expenses/+page.server.ts",
+      "src/routes/tools/trade-ready/gross-status/+page.server.ts",
+      "src/routes/tools/trade-ready/making-tax-digital/+page.server.ts",
+      "src/routes/tools/trade-ready/invoice/+page.server.ts",
+      "src/routes/tools/trade-ready/statements/+page.server.ts",
+      "src/routes/tools/trade-ready/getting-set-up/+page.server.ts",
+      "src/routes/tools/trade-ready/key-dates/+page.server.ts",
+      "src/routes/tools/trade-ready/who-to-call/+page.server.ts",
       "src/routes/organisations/[organisationId=uuid]/sales/+page.svelte",
+      "src/routes/archive/jbb/projects/[projectId]/+page.svelte",
       "src/lib/server/mcp/actions/businessBrainBatchActions.ts",
       "src/lib/server/mcp/actions/businessBrainBatchSchemas.ts",
       "src/lib/server/businessBrain/businessBrainFieldActions.ts",
@@ -433,7 +444,7 @@
       "src/routes/api/stripe-webhook/+server.ts",
       "src/routes/api/github-webhook/+server.ts",
       "src/routes/oauth/**/*.ts",
-      "src/routes/sign/**/*.ts",
+      "src/routes/sign/**/*.ts", "src/routes/account/second-step/**/*.ts",
       "src/routes/api/watch/*/+server.ts",
       "**/*.test.ts"
     ],
@@ -447,7 +458,8 @@
       "src/lib/server/conversations/**",
       "src/lib/server/agent/**",
       "src/lib/server/mcp/**",
-      "src/lib/server/documentReviews/documentReviewStore.ts"
+      "src/lib/server/documentReviews/documentReviewStore.ts",
+      "src/lib/server/legacyArchives/supabaseArchiveRowLoading.ts"
     ]
   }
 }

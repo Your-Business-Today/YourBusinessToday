@@ -1,21 +1,33 @@
 import { formatBritishDateTime } from './britishDate';
-import { deployWindowOutcomes, isManualDeploy, type DeployWindow, type DeployWindowHistory } from './deployWindow';
+import { deployWindowOutcomes, deployWindowStarts, type DeployWindow, type DeployWindowHistory, type DeployWindowStart } from './deployWindow';
 import { stagingBranch } from './stagingBranch';
 import type { DeployTime } from './deployTime';
 import type { UkClock } from './ukClock';
 
 export type DeployWindowFact = { label: string; href?: string; detail?: string };
 
-type WindowedProject = { deployStagingAt: DeployTime; defaultBranch: string };
+type WindowedProject = { deployStagingAt: DeployTime; defaultBranch: string; deploysOnMerge?: boolean };
 
 const failedMark = '✗';
 
+const deploysOnMergeFact: DeployWindowFact = { label: `${stagingBranch} deploys after each merge` };
+
+/** How the last promotion is said to have started; the timed window needs no words. */
+const startedByWords: Record<DeployWindowStart, string> = {
+	[deployWindowStarts.window]: '',
+	[deployWindowStarts.manual]: ' by hand',
+	[deployWindowStarts.merge]: ' on merge'
+};
+
 /**
- * The project header's facts: when the next timed window is, for a project with a deploy time, and what the last
- * promotion did, by the window or by hand, with the tasks it carried as the detail.
+ * The project header's facts: that staging deploys after each merge, for a project set to deploy on merge; when the next
+ * timed window is, for a project with a deploy time; and what the last promotion did, by the window, by hand or on merge,
+ * with the tasks it carried as the detail.
  */
 export function deployWindowFacts(project: WindowedProject, history: DeployWindowHistory, clock: UkClock): DeployWindowFact[] {
-	const facts = [nextWindowFact(project.deployStagingAt, history.lastTimed, clock), lastRunFact(history.latest, project.defaultBranch)];
+	const onMergeFact = project.deploysOnMerge === true ? deploysOnMergeFact : null;
+	const windowFact = nextWindowFact(project.deployStagingAt, history.lastTimed, clock);
+	const facts = [onMergeFact, windowFact, lastRunFact(history.latest, project.defaultBranch)];
 	return facts.filter((fact) => fact !== null);
 }
 
@@ -37,10 +49,10 @@ function nextWindowFact(deployTime: DeployTime, lastTimed: DeployWindow | null, 
 function lastRunFact(lastRun: DeployWindow | null, defaultBranch: string): DeployWindowFact | null {
 	if (lastRun === null) return null;
 	const when = formatBritishDateTime(lastRun.ranAt);
-	const byHand = isManualDeploy(lastRun) ? ' by hand' : '';
-	if (lastRun.outcome === deployWindowOutcomes.failed) return { label: `${failedMark} deploy${byHand} ${when}: ${lastRun.note}` };
-	if (lastRun.outcome === deployWindowOutcomes.nothingToPromote) return { label: `nothing to promote${byHand} ${when}` };
-	return { label: `${stagingBranch} sent to ${defaultBranch}${byHand} ${when}`, href: lastRun.pullRequestUrl, ...detailOf(lastRun) };
+	const startedBy = startedByWords[lastRun.startedBy] ?? '';
+	if (lastRun.outcome === deployWindowOutcomes.failed) return { label: `${failedMark} deploy${startedBy} ${when}: ${lastRun.note}` };
+	if (lastRun.outcome === deployWindowOutcomes.nothingToPromote) return { label: `nothing to promote${startedBy} ${when}` };
+	return { label: `${stagingBranch} sent to ${defaultBranch}${startedBy} ${when}`, href: lastRun.pullRequestUrl, ...detailOf(lastRun) };
 }
 
 function detailOf(lastRun: DeployWindow): { detail?: string } {

@@ -10,12 +10,18 @@ import { booksLoansAgreement } from './booksLoans';
 import { booksNewInvoiceAgreement, booksNewScheduleAgreement } from './booksNewInvoices';
 import { booksReportsAgreement } from './booksReports';
 import { clientsAgreement } from './clients';
+import { companyPageAgreement, privacyPageAgreement, securityPageAgreement } from './hostingPages';
 import { organisationDocumentAgreement, projectDocumentAgreement } from './documentSigning';
 import { ideasAgreement } from './ideas';
 import { leadsAgreement } from './leads';
+import { notificationsAgreement } from './notifications';
+import { legacyArchiveAgreements } from './legacyArchiveAgreements';
 import { organisationAgreement } from './organisation';
 import { privacyNoticeAgreement } from './privacyNotice';
 import { projectDeploysAgreement } from './projectDeploys';
+import { projectBoardAgreement } from './projectBoard';
+import { projectErrorsAgreement } from './projectErrors';
+import { projectStagedAgreement } from './projectStaged';
 import { projectsAgreement } from './projects';
 import { signerPageAgreement } from './signerPage';
 import { staffRecordAgreement } from './staffRecord';
@@ -26,13 +32,24 @@ import { booksCashflowSnapshotsAgreement, booksCashflowWeekAgreement } from './b
 import { staffRegisterAgreement } from './staffRegister';
 import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } from './salesQuotes';
 import { leadQuoteTabAgreement } from './leadQuoteTab';
+import { accountAgreement, secondStepAgreement } from './secondStep';
+import { adminAgreement } from './admin';
+import { taxCalculatorAgreement } from './taxCalculator';
 import type { PageAgreement } from './pageAgreement';
+import { tradeReadyAgreements } from './tradeReadyAgreements';
 
 /** Every page with an agreement. A page joins by adding its agreement here; the Sales pages came first, then the books. */
 export const agreedPages: PageAgreement[] = [
 	leadsAgreement,
 	clientsAgreement,
+	companyPageAgreement,
+	privacyPageAgreement,
+	securityPageAgreement,
 	projectDeploysAgreement,
+	projectBoardAgreement,
+	projectErrorsAgreement,
+	projectStagedAgreement,
+	notificationsAgreement,
 	organisationAgreement,
 	privacyNoticeAgreement,
 	organisationDocumentAgreement,
@@ -66,5 +83,11 @@ export const agreedPages: PageAgreement[] = [
 	booksCashflowWeekAgreement,
 	booksCashflowSnapshotsAgreement,
 	ideasAgreement,
-	projectsAgreement
+	projectsAgreement,
+	...legacyArchiveAgreements,
+	accountAgreement,
+	secondStepAgreement,
+	adminAgreement,
+	...tradeReadyAgreements,
+	taxCalculatorAgreement
 ];

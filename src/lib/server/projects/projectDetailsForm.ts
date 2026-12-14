@@ -13,6 +13,7 @@ export function parseProjectDetailsForm(formData: FormData): ProjectDetailsEdit 
 		defaultBranch: text(formData, 'defaultBranch') || defaultBranchWhenUnset,
 		refactorEveryDeploys: readDeploysBetweenRefactors(text(formData, 'refactorEveryDeploys')),
 		deployStagingAt: text(formData, 'deployStagingAt'),
+		deploysOnMerge: formData.has('deploysOnMerge'),
 		database: readDatabaseFromForm(formData)
 	});
 }

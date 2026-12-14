@@ -8,6 +8,8 @@ export type StandInAnswer = { status: number; body: unknown; headers: Record<str
 const tablesAddress = '/rest/v1/';
 const functionsAddress = '/rest/v1/rpc/';
 const viewerAddress = '/auth/v1/user';
+const storedObjectsAddress = '/storage/v1/object/';
+const textType = { 'content-type': 'text/plain; charset=utf-8' };
 const oneRowOnly = 'vnd.pgrst.object';
 const ok = 200;
 const notAcceptable = 406;
@@ -21,6 +23,7 @@ export function standInAnswerTo(request: StandInRequest, madeUp: MadeUpData): St
 	const { pathname } = request.address;
 	if (pathname.startsWith(viewerAddress)) return answered(madeUpViewer);
 	if (pathname.startsWith(functionsAddress)) return functionAnswer(pathname, madeUp);
+	if (pathname.startsWith(storedObjectsAddress)) return storedTextAnswer(pathname, madeUp);
 	if (pathname.startsWith(tablesAddress) && readingMethods.has(request.method)) return tableAnswer(request, madeUp);
 	return answered([]);
 }
@@ -33,6 +36,13 @@ function functionAnswer(pathname: string, madeUp: MadeUpData): StandInAnswer {
 	const name = pathname.slice(functionsAddress.length);
 	const isMadeUp = name in madeUp.functions;
 	return answered(madeUp.functions[name] ?? null, isMadeUp ? null : `the function ${name}`);
+}
+
+function storedTextAnswer(pathname: string, madeUp: MadeUpData): StandInAnswer {
+	const objectPath = decodeURIComponent(pathname.slice(storedObjectsAddress.length)).replace(/^(authenticated|public)\//, '');
+	const text = madeUp.storedTexts?.[objectPath];
+	if (text === undefined) return answered([], `the stored file ${objectPath}`);
+	return { status: ok, body: text, headers: textType, notMadeUp: null };
 }
 
 function tableAnswer(request: StandInRequest, madeUp: MadeUpData): StandInAnswer {

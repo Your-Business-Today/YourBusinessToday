@@ -4,6 +4,8 @@ import { deleteUserAccount } from '$lib/server/admin/deleteUserAccount';
 import { getAdminUserList } from '$lib/server/admin/getAdminUserList';
 import { getBuildModelSettings } from '$lib/server/buildModels/getBuildModelSettings';
 import { passwordActions } from './passwordActions';
+import { readWaysBackIn } from '$lib/server/secondStepRecoveries/readWaysBackIn';
+import { wayBackInActions } from './wayBackInActions';
 import { requireAdmin } from '$lib/server/admin/requireAdmin';
 import { setAccountRestriction } from '$lib/server/admin/setAccountRestriction';
 import { setStaffAccess } from '$lib/server/admin/setStaffAccess';
@@ -17,6 +19,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	return {
 		users: await getAdminUserList(locals.supabase),
 		buildModels: await getBuildModelSettings(locals.supabase),
+		waysBackIn: await readWaysBackIn(locals.supabase),
 		stripePaymentsToCheck: stripeEventsToCheck.length
 	};
 };
@@ -24,6 +27,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 export const actions: Actions = {
 	...passwordActions,
 	...buildModelActions,
+	...wayBackInActions,
 	setRestriction: async ({ locals, request }) => {
 		await requireAdmin(locals);
 		const formData = await request.formData();

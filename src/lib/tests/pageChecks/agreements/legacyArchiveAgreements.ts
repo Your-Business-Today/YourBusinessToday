@@ -1,0 +1,38 @@
+import { jbbArchiveHomeAgreement, jbbArchiveNotYetAgreement } from './jbbArchive';
+import { jbbArchiveProjectSettingsAgreement, jbbArchiveProjectsAgreement } from './jbbArchiveProjects';
+import {
+	jbbArchiveGeneralRegisterAgreement,
+	jbbArchiveRequestAgreement,
+	jbbArchiveRfiRegisterAgreement,
+	jbbArchiveRfisAgreement
+} from './jbbArchiveRequests';
+import { jbbArchiveProgressAgreement, jbbArchiveSiteNotesAgreement, jbbArchiveSitePhotosAgreement } from './jbbArchiveProgress';
+import { jbbArchiveProjectLabourAgreement, jbbArchiveWorkersAgreement } from './jbbArchiveLabour';
+import { jbbArchiveLabourOverviewAgreement, jbbArchiveWeekPlannerAgreement } from './jbbArchiveLabourCompany';
+import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
+import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
+import type { PageAgreement } from './pageAgreement';
+
+/** The pages that read an old system's archive: its raw tables and files, and the old portal rebuilt over them. */
+export const legacyArchiveAgreements: PageAgreement[] = [
+	legacyDataAgreement,
+	legacyDataTableAgreement,
+	legacyDataRowAgreement,
+	legacyDataFilesAgreement,
+	legacyDataSqlFileAgreement,
+	jbbArchiveHomeAgreement,
+	jbbArchiveNotYetAgreement,
+	jbbArchiveProjectsAgreement,
+	jbbArchiveProjectSettingsAgreement,
+	jbbArchiveRfiRegisterAgreement,
+	jbbArchiveGeneralRegisterAgreement,
+	jbbArchiveRequestAgreement,
+	jbbArchiveRfisAgreement,
+	jbbArchiveProgressAgreement,
+	jbbArchiveSiteNotesAgreement,
+	jbbArchiveSitePhotosAgreement,
+	jbbArchiveWorkersAgreement,
+	jbbArchiveProjectLabourAgreement,
+	jbbArchiveLabourOverviewAgreement,
+	jbbArchiveWeekPlannerAgreement
+];

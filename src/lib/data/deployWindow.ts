@@ -7,8 +7,8 @@ export const deployWindowOutcomes = {
 
 export type DeployWindowOutcome = (typeof deployWindowOutcomes)[keyof typeof deployWindowOutcomes];
 
-/** What set a promotion going: the project's timed window, or a person pressing Deploy now. */
-export const deployWindowStarts = { window: 'window', manual: 'manual' } as const;
+/** What set a promotion going: the project's timed window, a person pressing Deploy now, or a merge into staging on a project that deploys on merge. */
+export const deployWindowStarts = { window: 'window', manual: 'manual', merge: 'merge' } as const;
 
 export type DeployWindowStart = (typeof deployWindowStarts)[keyof typeof deployWindowStarts];
 
@@ -28,7 +28,3 @@ export type DeployWindow = {
 export type DeployWindowHistory = { latest: DeployWindow | null; lastTimed: DeployWindow | null };
 
 export const noDeployWindows: DeployWindowHistory = { latest: null, lastTimed: null };
-
-export function isManualDeploy(window: DeployWindow): boolean {
-	return window.startedBy === deployWindowStarts.manual;
-}

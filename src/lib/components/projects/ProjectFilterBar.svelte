@@ -1,22 +1,16 @@
 <script lang="ts">
-	import FinishedProjectsToggle from './FinishedProjectsToggle.svelte';
 	import { paneToolbarClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let {
 		searchText = $bindable(),
-		isShowingFinished = $bindable(),
-		finishedCount,
 		countLabel
 	}: {
 		searchText: string;
-		isShowingFinished: boolean;
-		finishedCount: number;
 		countLabel: string;
 	} = $props();
 </script>
 
 <div class={paneToolbarClasses}>
-	<FinishedProjectsToggle bind:isShowingFinished {finishedCount} />
 	<span class="shrink-0 font-display text-xs text-ink-subtle">{countLabel}</span>
 	<input
 		bind:value={searchText}

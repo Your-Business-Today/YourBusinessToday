@@ -1,7 +1,8 @@
 import { accountIdField, findMemberOn, projectIdField } from './findMemberOn';
 import { noSuchProject } from './describeProject';
 import { notTheOwner, ownedProject, reachableProject } from '../projectAccess';
-import { objectSchema, readText } from '../actionTypes';
+import { objectSchema, readText, textField } from '../actionTypes';
+import { addMeToProject } from '$lib/server/projects/everyProject/addMeToProject';
 import { removalRefusalFor } from '$lib/data/projectMemberStanding';
 import { removeProjectMember } from '$lib/server/members/removeProjectMember';
 import { transferProjectOwnership } from '$lib/server/members/transferProjectOwnership';
@@ -47,6 +48,19 @@ export const projectMembershipActions: McpAction[] = [
 			if (member === null) return 'The new owner must already be a member of the project.';
 			await transferProjectOwnership(caller.supabase, project.id, member.id);
 			return `${member.name} now owns ${project.name}. You are on it as a member.`;
+		}
+	},
+	{
+		name: 'add_me_to_project',
+		area: 'projects',
+		audience: 'admin',
+		isWrite: true,
+		summary: 'put yourself on any project, as an administrator, at once and with no approval — list_projects shows the ones you are not on',
+		inputSchema: objectSchema({ projectId: textField('The project to join, as list_projects gives it') }, ['projectId']),
+		run: async (caller, input) => {
+			const outcome = await addMeToProject(caller.supabase, caller, readText(input, 'projectId'));
+			if ('refusal' in outcome) return outcome.refusal;
+			return `You are now on ${outcome.projectName}.`;
 		}
 	}
 ];
