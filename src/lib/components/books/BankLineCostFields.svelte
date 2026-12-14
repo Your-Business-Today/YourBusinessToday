@@ -2,6 +2,7 @@
 	import FormField from '$lib/components/site/FormField.svelte';
 	import type { MoneyOutChoices } from '$lib/data/books/presses/moneyOutChoices';
 	import CostCodingFields from './CostCodingFields.svelte';
+	import CostVatFields from './CostVatFields.svelte';
 
 	let { choices, counterparty }: { choices: MoneyOutChoices; counterparty: string } = $props();
 
@@ -13,5 +14,6 @@
 	<FormField label="Supplier" hint={supplierHint} class="md:col-span-2">
 		<input type="text" name="supplier" placeholder={counterparty} />
 	</FormField>
+	<CostVatFields vatChoice={choices.vatChoice} />
 	<CostCodingFields {choices} />
 </div>

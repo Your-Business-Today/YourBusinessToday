@@ -1,6 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { validateRecordId } from '$lib/data/isUuid';
 import type { ExpenseCost } from '$lib/data/books/expensePostings';
+import { noVat, type LineVatRate } from '$lib/data/vat/lineVatRates';
+import type { CostVat } from '$lib/data/books/costVat/costVat';
 import { BooksRefusal, refuseWhen } from './booksRefusal';
 
 /** A cost from a supplier as the books keep it: when, from whom, for what, where it is coded, and when it was paid. */
@@ -13,6 +15,7 @@ export type Expense = ExpenseCost & {
 	recordedJournalId: string | null;
 	paymentJournalId: string | null;
 	paidByLoanAccountId: string | null;
+	vat: CostVat;
 };
 
 type ExpenseRow = {
@@ -27,12 +30,15 @@ type ExpenseRow = {
 	recorded_journal_id: string | null;
 	payment_journal_id: string | null;
 	paid_by_loan_account_id: string | null;
+	vat_rate: LineVatRate;
+	vat_percent: number | string;
+	vat_amount: number | string;
 };
 
 export const expensesTable = 'books_expenses';
 
 export const expenseColumns =
-	'id, expense_date, supplier, description, amount, expense_account_id, cost_centre_id, paid_on, recorded_journal_id, payment_journal_id, paid_by_loan_account_id';
+	'id, expense_date, supplier, description, amount, expense_account_id, cost_centre_id, paid_on, recorded_journal_id, payment_journal_id, paid_by_loan_account_id, vat_rate, vat_percent, vat_amount';
 
 /** The organisation's costs, the newest first; only those still owed when asked. */
 export async function findExpenses(supabase: SupabaseClient, organisationId: string, isUnpaidOnly: boolean): Promise<Expense[]> {
@@ -76,7 +82,8 @@ export function fromExpenseRow(row: ExpenseRow): Expense {
 		paidOn: row.paid_on,
 		recordedJournalId: row.recorded_journal_id,
 		paymentJournalId: row.payment_journal_id,
-		paidByLoanAccountId: row.paid_by_loan_account_id ?? null
+		paidByLoanAccountId: row.paid_by_loan_account_id ?? null,
+		vat: { vatRate: row.vat_rate ?? noVat, vatPercent: Number(row.vat_percent ?? 0), vatAmount: Number(row.vat_amount ?? 0) }
 	};
 }
 

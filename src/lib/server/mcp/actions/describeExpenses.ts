@@ -1,3 +1,5 @@
+import type { CostVat } from '$lib/data/books/costVat/costVat';
+import { lineVatRateShortWords, noVat } from '$lib/data/vat/lineVatRates';
 import { formatBritishDate } from '$lib/data/britishDate';
 import { formatPoundsAndPence, sumMoney } from '$lib/data/books/money';
 import type { Expense } from '$lib/server/books/expenses';
@@ -16,8 +18,13 @@ export function describeExpense(expense: Expense, namings: CostNamings): string 
 	const forWhat = expense.description === '' ? '' : `, ${expense.description}`;
 	const coded = `${nameOf(namings.accountNames, expense.expenseAccountId)}${describeCostCentre(expense, namings)}`;
 	const settlement = describeSettlement(expense, namings);
-	const cost = `${expense.supplier}${forWhat}, ${formatPoundsAndPence(expense.amount)}`;
+	const cost = `${expense.supplier}${forWhat}, ${formatPoundsAndPence(expense.amount)}${describeCostVat(expense.vat)}`;
 	return `- ${formatBritishDate(expense.expenseDate)}: ${cost}; ${coded}; ${settlement}. Id ${expense.id}`;
+}
+
+function describeCostVat(vat: CostVat): string {
+	if (vat.vatRate === noVat) return '';
+	return ` with ${formatPoundsAndPence(vat.vatAmount)} VAT at ${lineVatRateShortWords[vat.vatRate]} reclaimed`;
 }
 
 function describeSettlement(expense: Expense, namings: CostNamings): string {

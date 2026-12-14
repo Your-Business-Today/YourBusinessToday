@@ -5,8 +5,8 @@ import { billFieldNames } from './supplierPresses';
 
 const { bankLineId, cashflowItemId, expenseId } = moneyOutFormFields;
 
-const costNames = ['expenseDate', 'supplier', 'description', 'amount', 'expenseAccountId', 'costCentreId', ...billFieldNames];
-const matchedCostNames = ['supplier', 'description', 'expenseAccountId', 'costCentreId'];
+const costNames = ['expenseDate', 'supplier', 'description', 'amount', 'vatRate', 'vatAmount', 'expenseAccountId', 'costCentreId', ...billFieldNames];
+const matchedCostNames = ['supplier', 'description', 'vatRate', 'vatAmount', 'expenseAccountId', 'costCentreId'];
 const cashflowNames = ['title', 'direction', 'amount', 'repeats', 'firstMonth'];
 const upFront = ['isPaidUpFront'];
 
