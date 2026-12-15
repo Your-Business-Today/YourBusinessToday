@@ -56,7 +56,7 @@ describe('the workflows a product delivers', () => {
 	const inPortal = { station: { ...plainStation('claim'), state: stationState.planned, productId: portalId }, lineKey: null, afterKey: null };
 	const payroll = { ...billAudit, key: 'payroll', stationKeys: ['share-invoice'] };
 	const after = { ...amended({ workflows: [billAudit, payroll], stations: [inPortal] }).draft, versionNumber: 1, recordedAt: '2026-12-15T09:00:00Z' };
-	const maps = { before: null, after, productNames: new Map([[portalId, 'Harbour Lane Portal']]) };
+	const maps = { before: null, after, productNames: { [portalId]: 'Harbour Lane Portal' } };
 
 	it('are those that pass a station the AI-first map puts in that product, and no others', () => {
 		const delivered = workflowsOfProduct(maps, portalId);
