@@ -23,9 +23,10 @@
 
 <RecordsTable label={workflowWords.label} {columns} rows={workflows} keyOf={({ workflow }) => workflow.key} isCardsOnPhone emptyMessage={workflowWords.noneNamed}>
 	{#snippet cells(onMap)}
-		<RecordsCell>{onMap.workflow.name}</RecordsCell>
-		<RecordsCell label={workflowWords.startedBy}>{onMap.workflow.startedBy}</RecordsCell>
-		<RecordsCell label={workflowWords.outcome}>{onMap.workflow.outcome}</RecordsCell>
+		{@const { workflow } = onMap}
+		<RecordsCell>{workflow.name}</RecordsCell>
+		<RecordsCell label={workflowWords.startedBy}>{workflow.startedBy}</RecordsCell>
+		<RecordsCell label={workflowWords.outcome}>{workflow.outcome}</RecordsCell>
 		<RecordsCell label={workflowWords.stations}>{stepsListed(stationNames(onMap), '')}</RecordsCell>
 		<RecordsCell label={workflowWords.standsToday}>{standingSentence(onMap)}</RecordsCell>
 	{/snippet}

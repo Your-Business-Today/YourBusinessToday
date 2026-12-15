@@ -1,4 +1,4 @@
-import { readFiledMapWorkflows } from './readFiledMapWorkflows';
+import { readVersionWorkflows } from './readVersionWorkflows';
 import { readMapArrivals } from './readMapArrivals';
 import { readMapHandovers } from './readMapHandovers';
 import { readMapStations } from './readMapStations';
@@ -25,7 +25,7 @@ export async function readMapContents(supabase: SupabaseClient, version: Version
 	}));
 	const handovers = await readMapHandovers(supabase, versionId, keysById);
 	const arrivals = await readMapArrivals(supabase, versionId, keysById);
-	const workflows = await readFiledMapWorkflows(supabase, versionId);
+	const workflows = await readVersionWorkflows(supabase, versionId);
 	return {
 		stage: String(version.stage) as MapStage,
 		versionNumber: Number(version.version_number),

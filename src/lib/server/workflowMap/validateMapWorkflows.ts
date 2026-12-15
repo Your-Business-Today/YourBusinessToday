@@ -9,7 +9,7 @@ import type { Refusal } from '$lib/server/portal/portalFormReading';
 const workflowList = { most: limits.mostWorkflows, field: 'workflows', label: 'Workflow' };
 
 /** Reads the workflows a connector call gives, every value checked against its column, each key used once. */
-export function readMapWorkflows(value: unknown): MapWorkflow[] | Refusal {
+export function readWorkflowsGiven(value: unknown): MapWorkflow[] | Refusal {
 	const workflows = readEach(value, workflowList, readMapWorkflow);
 	if (isRefused(workflows)) return workflows;
 	const keys = workflows.map((workflow) => workflow.key);
@@ -20,7 +20,7 @@ export function readMapWorkflows(value: unknown): MapWorkflow[] | Refusal {
 
 /** The workflows of a whole version, refused where one names a station the version's lines do not hold. */
 export function validateMapWorkflows(value: unknown, lines: MapLine[]): MapWorkflow[] | Refusal {
-	const workflows = readMapWorkflows(value);
+	const workflows = readWorkflowsGiven(value);
 	if (isRefused(workflows)) return workflows;
 	const stray = strayWorkflowStation(workflows, lines);
 	if (stray !== null) return { refusal: stray };

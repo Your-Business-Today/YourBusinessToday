@@ -7,15 +7,7 @@ import type { Refusal } from '$lib/server/portal/portalFormReading';
 
 /** What an amendment takes off the map, each named by its key and checked against the shape of a key. */
 export function validateMapRemovals(input: Record<string, unknown>): MapRemovals | Refusal {
-	const stationKeys = readEach(
-		input.removeStations,
-		{
-			most: limits.mostStations,
-			field: 'removeStations',
-			label: 'Station to remove'
-		},
-		readMapKey
-	);
+	const stationKeys = readEach(input.removeStations, { most: limits.mostStations, field: 'removeStations', label: 'Station to remove' }, readMapKey);
 	if (isRefused(stationKeys)) return stationKeys;
 	const lineKeys = readEach(input.removeLines, { most: limits.mostLines, field: 'removeLines', label: 'Line to remove' }, readMapKey);
 	if (isRefused(lineKeys)) return lineKeys;

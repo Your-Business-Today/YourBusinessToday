@@ -7,7 +7,7 @@ import { validateArrivalWords } from './validateMapArrivals';
 import { readHandoverWords } from './validateMapHandovers';
 import { validateMapRemovals } from './validateMapRemovals';
 import { validateMapStation } from './validateMapStation';
-import { readMapWorkflows } from './validateMapWorkflows';
+import { readWorkflowsGiven } from './validateMapWorkflows';
 import type { MapArrival, MapHandover } from '$lib/data/workflowMap/workflowMap';
 import type { LinePut, StationPut, WorkflowMapAmendment } from '$lib/data/workflowMap/workflowMapAmendment';
 import type { Refusal } from '$lib/server/portal/portalFormReading';
@@ -24,7 +24,7 @@ export function validateMapAmendment(input: Record<string, unknown>): WorkflowMa
 	if (isRefused(handovers)) return handovers;
 	const arrivals = readEach(input.arrivals, { most: limits.mostArrivals, field: 'arrivals', label: 'Arrival' }, readArrival);
 	if (isRefused(arrivals)) return arrivals;
-	const workflows = readMapWorkflows(input.workflows);
+	const workflows = readWorkflowsGiven(input.workflows);
 	if (isRefused(workflows)) return workflows;
 	const remove = validateMapRemovals(input);
 	if (isRefused(remove)) return remove;

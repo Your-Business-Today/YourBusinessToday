@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { lineKind, type MapLine, type WorkflowMapDraft } from '$lib/data/workflowMap/workflowMap';
+import { lineKind, type MapLine, type MapWorkflow, type WorkflowMapDraft } from '$lib/data/workflowMap/workflowMap';
 
 type Row = Record<string, unknown>;
 const tableNames = ['workflow_map_versions', 'workflow_map_lines', 'workflow_map_stations', 'workflow_map_handovers', 'workflow_map_arrivals', 'workflow_map_workflows'] as const;
@@ -47,10 +47,12 @@ function fileInto(tables: Tables, { target_organisation, map }: FilingArguments)
 			arrives_from: arrival.arrivesFrom
 		})
 	);
-	map.workflows.forEach(({ key, name, startedBy, outcome, stationKeys }, index) =>
-		tables.workflow_map_workflows.push({ version_id: versionId, workflow_key: key, position: index + 1, name, started_by: startedBy, outcome, station_keys: stationKeys })
-	);
+	tables.workflow_map_workflows.push(...map.workflows.map((workflow, index) => workflowRow(versionId, workflow, index + 1)));
 	return versionNumber;
+}
+
+function workflowRow(versionId: string, { key, name, startedBy, outcome, stationKeys }: MapWorkflow, position: number): Row {
+	return { version_id: versionId, workflow_key: key, position, name, started_by: startedBy, outcome, station_keys: stationKeys };
 }
 
 type LineFiling = { versionId: string; line: MapLine; position: number; stationIds: Map<string, string> };

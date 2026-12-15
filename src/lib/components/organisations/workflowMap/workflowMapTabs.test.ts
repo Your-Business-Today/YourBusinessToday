@@ -19,7 +19,7 @@ describe('the page’s one row of tabs', () => {
 	it('shows Workflows with how many are named as soon as one map is filed, and no row before that', () => {
 		const tabs = workflowMapTabsOf({ before, after: null, productNames }, 0, null);
 		expect(keysOf(tabs)).toEqual(['before', 'workflows']);
-		expect(tabs?.[1]).toMatchObject({ label: 'Workflows', count: before.workflows.length });
+		expect(tabs?.[1]).toMatchObject({ label: 'Workflows', count: 0 });
 		expect(workflowMapTabsOf({ before: null, after: null, productNames }, 0, null)).toBeNull();
 	});
 

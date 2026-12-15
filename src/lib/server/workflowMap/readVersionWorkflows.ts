@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { MapWorkflow } from '$lib/data/workflowMap/workflowMap';
 
 /** A version's workflows in the order they were filed; none until migration 0461 has run. */
-export async function readFiledMapWorkflows(supabase: SupabaseClient, versionId: string): Promise<MapWorkflow[]> {
+export async function readVersionWorkflows(supabase: SupabaseClient, versionId: string): Promise<MapWorkflow[]> {
 	const { data, error } = await supabase
 		.from('workflow_map_workflows')
 		.select('workflow_key, name, started_by, outcome, station_keys')
