@@ -348,6 +348,15 @@ A lead's contact signs in at `/portal` like any client's contact, with no portal
   organisation, `aiFirstMapFirstSeen.ts`), from the portal page or `read_my_workflow_map`. Staff read it on the
   company's Workflow map tab and in `read_workflow_map`. It is the day the clock starts for a lead that never signs.
 
+### The savings in the lead's view
+
+Under the map on `/portal/workflow-map`, once the business has typed its pre-onboarding answers, sit the two panels
+of the meeting's savings screen (`ClientSavingsPanels.svelte`): each office task today and automated, and what it
+gives back a year after our fee. They are worked out by the same function from the same answers
+(`savingsScreenOf`, read by `portal/leadView/readSavingsOfClient.ts` from the latest reply the business answered), so
+the figures in the login are the meeting's figures. The portal home links to them as Your savings, and the
+contact's Claude reads them with `read_my_savings`. Nothing is stored: the answers are the one source.
+
 ### A business that cannot connect sends an export
 
 `/portal/export` (Send an export), linked from Connect your Claude and from Your business brain, is for a business

@@ -2,13 +2,14 @@ import { madeUpBrainPageIds } from '../madeUp/madeUpBusinessBrain';
 import { portalBillingHolding } from '../madeUp/madeUpPortalBilling';
 import { leadViewHolding } from './leadViewHolding';
 import { leadExportAgreements } from './leadExportPagesAgreed';
+import { meetingSavingsAgreement } from './meetingSavings';
 import type { PageAgreement } from './pageAgreement';
 
 const headerIsRead = 'The header says where the person is and links to each part of their portal; it holds nothing to change.';
 
 const portalHomeAgreement: PageAgreement = {
 	route: '/portal',
-	agreed: "A client contact's home: who they are signed in as, and the way to their business brain, their workflow map and connecting their Claude, before any portal is built for them.",
+	agreed: "A client contact's home: who they are signed in as, and the way to their business brain, their workflow map, their savings once they have answered our questions, and connecting their Claude, before any portal is built for them.",
 	visits: [
 		{
 			name: 'a contact of a business with no portal built',
@@ -16,8 +17,8 @@ const portalHomeAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: leadViewHolding,
-			mustShow: ['Elm Row Property Care', 'Your business brain', 'Your workflow map'],
-			mustOffer: ['Your business brain', 'Your workflow map', 'Connect your Claude'],
+			mustShow: ['Elm Row Property Care', 'Your business brain', 'Your workflow map', 'Your savings'],
+			mustOffer: ['Your business brain', 'Your workflow map', 'Your savings', 'Connect your Claude'],
 			rowsAreOnlyRead: headerIsRead
 		}
 	]
@@ -64,5 +65,11 @@ const portalBrainPageAgreement: PageAgreement = {
 	]
 };
 
-/** What a lead's contact sees from their own login before any portal is built. */
-export const leadViewAgreements: PageAgreement[] = [portalHomeAgreement, portalBrainAgreement, portalBrainPageAgreement, ...leadExportAgreements];
+/** What a lead's contact sees from their own login before any portal is built, and the meeting screen whose savings it repeats. */
+export const leadViewAgreements: PageAgreement[] = [
+	portalHomeAgreement,
+	portalBrainAgreement,
+	portalBrainPageAgreement,
+	...leadExportAgreements,
+	meetingSavingsAgreement
+];
