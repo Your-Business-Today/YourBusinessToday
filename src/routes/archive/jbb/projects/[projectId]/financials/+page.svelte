@@ -1,6 +1,7 @@
 <script lang="ts">
 	import FinancialsFootnote from '$lib/components/legacyArchive/jbbFinancials/FinancialsFootnote.svelte';
 	import FinancialsTables from '$lib/components/legacyArchive/jbbFinancials/FinancialsTables.svelte';
+	import PackagesSection from '$lib/components/legacyArchive/jbbFinancials/PackagesSection.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import { jbbArchiveSite } from '$lib/legacyArchives/jbb/jbbArchiveSite';
 	import { moneyOf } from '$lib/legacyArchives/jbb/valuations/valuationFigures';
@@ -8,7 +9,7 @@
 
 	let { data } = $props();
 
-	const { project, financials } = $derived(data);
+	const { project, financials, unpackaged } = $derived(data);
 </script>
 
 <svelte:head>
@@ -24,6 +25,7 @@
 			only once approved on the Labour tab.
 		</p>
 	{/if}
-	<FinancialsTables lines={financials.lines} total={financials.total} />
+	<FinancialsTables {financials} />
 	<FinancialsFootnote />
+	<PackagesSection packages={financials.packages} {unpackaged} />
 </div>
