@@ -15,6 +15,7 @@ export const framePageLabels = {
 	payRuns: 'Pay runs',
 	vatReturns: 'VAT returns',
 	cisReturns: 'CIS returns',
+	serviceCosts: 'Service costs',
 	agedDebts: 'Aged debts',
 	chases: 'Chases',
 	margins: 'Margins',
