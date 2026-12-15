@@ -54,8 +54,8 @@ export const jbbArchiveCompanyFolders: ArchiveFolder[] = [
 	{
 		label: 'Sales',
 		rows: [
-			row('Leads', '/sales/leads'),
-			row('Pipeline', '/sales/pipeline'),
+			row('Leads', '/leads'),
+			row('Pipeline', '/pipeline'),
 			row('Strategies', '/sales/strategies'),
 			row('Marketing', '/sales/marketing')
 		]

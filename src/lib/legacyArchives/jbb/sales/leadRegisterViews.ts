@@ -14,7 +14,7 @@ const stageKeys: Record<string, string> = Object.fromEntries(
 const viewKeys = [openView, ...stageLadder.map((stage) => stageKeys[stage])];
 
 /** The archive's address of the lead register. */
-export const leadsHref = archiveHref('/sales/leads');
+export const leadsHref = archiveHref('/leads');
 
 /** What the register's address asks it to show: a stage view, a strategy and the words searched. */
 export function registerViewAskedFor(url: URL) {

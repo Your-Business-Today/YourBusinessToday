@@ -83,7 +83,7 @@ function stageOf(stage: string) {
 }
 
 /** The archive's address of a lead's page. */
-export const leadHrefOf = (leadId: string): string => archiveHref(`/sales/leads/${leadId}`);
+export const leadHrefOf = (leadId: string): string => archiveHref(`/leads/${leadId}`);
 
 function leadReferenceOf(fields: Record<string, string>): string {
 	const number = Number(fields.Number ?? '');

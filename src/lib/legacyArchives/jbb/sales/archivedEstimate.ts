@@ -42,7 +42,7 @@ export function archivedEstimateOf(fields: Record<string, string>): ArchivedEsti
 		leadId,
 		number,
 		reference: `EST-${String(number).padStart(referenceDigits, '0')}`,
-		href: archiveHref(`/sales/leads/${leadId}/estimates/${estimateId}`),
+		href: archiveHref(`/leads/${leadId}/estimates/${estimateId}`),
 		scope: fields.Scope ?? '',
 		architectName: fields.ArchitectName ?? '',
 		priceDueOn: fields.PriceDueOn ?? '',
