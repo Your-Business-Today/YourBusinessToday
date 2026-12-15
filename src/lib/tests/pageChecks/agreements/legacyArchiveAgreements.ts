@@ -18,6 +18,7 @@ import { jbbArchiveProjectCashflowAgreement } from './jbbArchiveProjectCashflow'
 import { jbbArchiveBidPackageAgreement, jbbArchiveBidPackagesAgreement } from './jbbArchiveBidPackages';
 import { jbbArchiveReconciliationAuditAgreement } from './jbbArchiveFinance';
 import { jbbArchiveWeeklyCashflowAsAtAgreement } from './jbbArchiveWeeklyCashflow';
+import { jbbArchivePurchaseOrderAgreement, jbbArchiveWorkOrdersAgreement } from './jbbArchiveWorkOrders';
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
 import type { PageAgreement } from './pageAgreement';
@@ -55,6 +56,8 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveFinancialsAgreement,
 	jbbArchiveProfitSummaryAgreement,
 	jbbArchiveProjectCashflowAgreement,
+	jbbArchiveWorkOrdersAgreement,
+	jbbArchivePurchaseOrderAgreement,
 	jbbArchiveBidPackagesAgreement,
 	jbbArchiveBidPackageAgreement
 ];
