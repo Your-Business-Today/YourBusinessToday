@@ -1,15 +1,16 @@
 <script lang="ts">
 	import FormField from '$lib/components/site/FormField.svelte';
-	import { registerServices } from '$lib/data/books/serviceCosts/registerServices';
+	import { registerServices, type ServiceKey } from '$lib/data/books/serviceCosts/registerServices';
 	import type { PayingCompany } from '$lib/data/books/serviceCosts/payingCompany';
 
-	let { companies, companyLabel }: { companies: PayingCompany[]; companyLabel: string } = $props();
+	type ChoiceProps = { companies: PayingCompany[]; companyLabel: string; chosenService?: ServiceKey | null };
+	let { companies, companyLabel, chosenService = null }: ChoiceProps = $props();
 </script>
 
 <FormField label="Service">
 	<select name="service" required>
 		{#each registerServices as service (service.key)}
-			<option value={service.key}>{service.title}</option>
+			<option value={service.key} selected={service.key === chosenService}>{service.title}</option>
 		{/each}
 	</select>
 </FormField>

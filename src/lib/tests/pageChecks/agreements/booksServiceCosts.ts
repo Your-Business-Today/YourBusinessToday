@@ -16,7 +16,7 @@ export const booksServiceCostsAgreement: PageAgreement = {
 			isEmpty: false,
 			madeUp: booksWithServiceCosts,
 			mustShow: ['Service costs', 'November 2026', 'Vercel', '£20.98', 'Twilio', '£41.20', 'Harbour Lettings', 'Paid by the wrong company'],
-			mustOffer: ['Type in a bill', 'Set who should pay']
+			mustOffer: ['Type in a bill', 'Set who should pay for Twilio']
 		},
 		{
 			name: 'no bill this month',

@@ -5,8 +5,11 @@
 	import { formatBritishDate } from '$lib/data/britishDate';
 	import { formatPoundsAndPence } from '$lib/data/books/money';
 	import type { ServiceCostLine } from '$lib/data/books/serviceCosts/serviceCostLines';
+	import type { ServiceKey } from '$lib/data/books/serviceCosts/registerServices';
+	import Button from '$lib/components/site/Button.svelte';
 
-	let { lines, emptyMessage }: { lines: ServiceCostLine[]; emptyMessage: string } = $props();
+	type TableProps = { lines: ServiceCostLine[]; emptyMessage: string; onsetpayer: (service: ServiceKey) => void };
+	let { lines, emptyMessage, onsetpayer }: TableProps = $props();
 
 	const notSet = 'Not set';
 	const wrongCompany = 'Paid by the wrong company';
@@ -27,7 +30,10 @@
 			{#if line.isPaidByWrongCompany}<span class="block text-sm font-semibold text-negative">{wrongCompany}</span>{/if}
 		</RecordsCell>
 		<RecordsCell label="Paid by">{line.paidBy.join(', ')}</RecordsCell>
-		<RecordsCell label="Should pay">{line.shouldPay ?? notSet}</RecordsCell>
+		<RecordsCell label="Should pay">
+			{line.shouldPay ?? notSet}
+			<Button onclick={() => onsetpayer(line.service)}>Set who should pay for {line.title}</Button>
+		</RecordsCell>
 		<RecordsCell label="Bills" isWideOnly>
 			{#each line.costs as cost (`${cost.billedOn}${cost.billReference}${cost.payerOrganisationId}`)}
 				<span class="block text-sm">{formatBritishDate(cost.billedOn)}, {formatPoundsAndPence(cost.amount)}, {cost.readFrom}</span>

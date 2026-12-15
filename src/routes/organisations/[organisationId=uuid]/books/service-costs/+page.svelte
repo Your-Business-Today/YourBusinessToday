@@ -10,6 +10,7 @@
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import { describeMonth } from '$lib/data/books/monthKey';
+	import type { ServiceKey } from '$lib/data/books/serviceCosts/registerServices';
 
 	let { data, form } = $props();
 
@@ -19,6 +20,12 @@
 	const pressMessage = $derived(form?.pressMessage);
 	let isTyping = $state(false);
 	let isSettingPayer = $state(false);
+	let chosenService = $state<ServiceKey | null>(null);
+
+	function setPayerFor(service: ServiceKey | null) {
+		chosenService = service;
+		isSettingPayer = true;
+	}
 </script>
 
 <svelte:head>
@@ -27,7 +34,7 @@
 
 <WorkspaceHeader crumbs={[]} title={serviceCostsTitle}>
 	{#snippet actions()}
-		<Button onclick={() => (isSettingPayer = true)}>Set who should pay</Button>
+		<Button onclick={() => setPayerFor(null)}>Set who should pay</Button>
 		<Button look="primary" onclick={() => (isTyping = true)}>Type in a bill</Button>
 	{/snippet}
 	<p class="text-sm text-ink-subtle">
@@ -39,9 +46,9 @@
 	<FlashMessage message={pressMessage} />
 	<DashboardPanel>
 		<ServiceCostMonthForm month={register.month} />
-		<ServiceCostsTable lines={register.lines} emptyMessage={`No bill from any service in ${monthName}.`} />
+		<ServiceCostsTable lines={register.lines} emptyMessage={`No bill from any service in ${monthName}.`} onsetpayer={setPayerFor} />
 	</DashboardPanel>
 </div>
 
 <RecordServiceCostModal bind:isOpen={isTyping} companies={register.companies} />
-<SetServicePayerModal bind:isOpen={isSettingPayer} companies={register.companies} />
+<SetServicePayerModal bind:isOpen={isSettingPayer} companies={register.companies} {chosenService} />
