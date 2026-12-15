@@ -74,3 +74,11 @@ export const jbbArchiveFormSubmissionAgreement: PageAgreement = {
 		])
 	]
 };
+
+/** Every forms page, as the archive's list of agreements takes them. */
+export const jbbArchiveFormsAgreements: PageAgreement[] = [
+	jbbArchiveFormsAgreement,
+	jbbArchiveFormsSentAgreement,
+	jbbArchiveFormFoldersAgreement,
+	jbbArchiveFormSubmissionAgreement
+];
