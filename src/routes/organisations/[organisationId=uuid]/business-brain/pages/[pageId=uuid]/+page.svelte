@@ -1,5 +1,6 @@
 <script lang="ts">
 	import BusinessBrainFilesPanel from '$lib/components/businessBrain/BusinessBrainFilesPanel.svelte';
+	import BusinessBrainKeepingPanel from '$lib/components/businessBrain/BusinessBrainKeepingPanel.svelte';
 	import BusinessBrainHistoryPanel from '$lib/components/businessBrain/BusinessBrainHistoryPanel.svelte';
 	import BusinessBrainLinksPanel from '$lib/components/businessBrain/BusinessBrainLinksPanel.svelte';
 	import BusinessBrainPageText from '$lib/components/businessBrain/BusinessBrainPageText.svelte';
@@ -15,7 +16,7 @@
 
 	let { data } = $props();
 
-	const { organisation, page, history, links, files, parentPage, revision } = $derived(data);
+	const { organisation, page, history, links, files, parentPage, revision, keeping, otherPages } = $derived(data);
 	const addresses = $derived(businessBrainAddresses(organisation.id));
 	const shown = $derived(pageAsShown(page, revision));
 	const noFilesMessage = 'This page names no source file.';
@@ -38,6 +39,7 @@
 			<BusinessBrainPageText {shown} currentHref={addresses.page(page.pageId)} />
 		</div>
 		<aside class="flex min-w-0 flex-col gap-4">
+			<BusinessBrainKeepingPanel {keeping} {otherPages} {addresses} />
 			<BusinessBrainSourcePanel source={shown.source} />
 			<BusinessBrainFilesPanel title="Source files" {files} fileCount={files.length} emptyMessage={noFilesMessage} {addresses} />
 			<BusinessBrainHistoryPanel {page} {history} revisionShown={revision} {addresses} />
