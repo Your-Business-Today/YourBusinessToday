@@ -24,6 +24,10 @@ export const trustIncidentsAndLeavingSections: LegalSection[] = [
 	{
 		heading: 'What we do not do yet',
 		paragraphs: ['We say plainly what we do not hold yet, so you can weigh it.'],
-		listItems: [openFact('what we do not hold yet, such as ISO 27001 or SOC 2, and anything else we do not do yet')]
+		listItems: [
+			'We do not hold Cyber Essentials Plus, ISO 27001 or SOC 2.',
+			'We have not yet restored a portal backup to test it.',
+			'The client portals do not have two-step sign-in yet.'
+		]
 	}
 ];

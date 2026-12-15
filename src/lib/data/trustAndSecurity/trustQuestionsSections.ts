@@ -8,9 +8,9 @@ export const trustQuestionsSections: LegalSection[] = [
 		listItems: [
 			'Can another client see our data? No. Each portal runs in its own Azure subscription, and on yourbusiness.today every record is checked before it is read.',
 			'Can YBT staff read our data? Only those working on your system, and every change they make is recorded under their name.',
-			'Does AI learn from our data? No. Model training is switched off on the Claude accounts our people use.',
+			'Does AI learn from our data? Your portal sends nothing to an AI model by itself. Whether a conversation with Claude is used for training is under each person’s own agreement with their AI provider.',
 			'Can we take everything with us? Yes. You get a full export when you leave, then we delete it.',
-			'Is it kept in the UK? Your portal is in the UK or European regions your order form names. yourbusiness.today is in London.'
+			'Is it kept in the UK? yourbusiness.today is, in London. Your portal is in Microsoft’s North Europe region, in Ireland, with backups in a second region in the European Union.'
 		]
 	},
 	{
