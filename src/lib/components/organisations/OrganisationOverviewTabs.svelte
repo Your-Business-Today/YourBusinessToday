@@ -8,6 +8,7 @@
 	import TabStrip from '$lib/components/workspace/TabStrip.svelte';
 	import { organisationOverviewTabs, organisationOverviewTabsFor } from './organisationOverviewTabs';
 	import type { BoardroomDirector } from '$lib/data/boardroomDirector';
+	import type { OrganisationConnector } from '$lib/data/organisationConnectors';
 	import type { Organisation } from '$lib/server/organisations/organisationRecord';
 	import type { OrganisationMember } from '$lib/server/organisations/organisationMemberRecord';
 	import type { OrganisationExportRecord } from '$lib/server/organisationExport/organisationExportRecord';
@@ -20,6 +21,7 @@
 	let {
 		organisation,
 		connectorAddress,
+		connectorsFound,
 		members,
 		accountClosures = [],
 		modules,
@@ -34,6 +36,7 @@
 	}: {
 		organisation: Organisation;
 		connectorAddress: string;
+		connectorsFound: OrganisationConnector[];
 		members: OrganisationMember[];
 		accountClosures?: AccountClosureConfirmation[];
 		modules: OrganisationModule[];
@@ -70,7 +73,7 @@
 {#if shownTab === organisationOverviewTabs.people}
 	<OrganisationPeoplePanel {organisation} {members} {accountClosures} {canManage} />
 {:else if shownTab === organisationOverviewTabs.details}
-	<OrganisationDetailsPanel {organisation} {connectorAddress} {canManage} />
+	<OrganisationDetailsPanel {organisation} {connectorAddress} {connectorsFound} {canManage} />
 {:else if shownTab === organisationOverviewTabs.modules}
 	<OrganisationModulesPanel {modules} canSwitch={isStaff} />
 {:else if shownTab === organisationOverviewTabs.directors}

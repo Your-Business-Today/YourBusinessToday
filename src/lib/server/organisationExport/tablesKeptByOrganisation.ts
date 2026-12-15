@@ -4,6 +4,7 @@ import { booksTablesKeptByOrganisation } from './booksTablesKeptByOrganisation';
 export const tablesKeptByOrganisation = [
 	'organisation_members',
 	'organisation_modules',
+	'organisation_connectors',
 	'organisation_copy_downs',
 	'organisation_data_exports',
 	...booksTablesKeptByOrganisation,

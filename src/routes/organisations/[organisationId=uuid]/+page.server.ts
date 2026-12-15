@@ -13,6 +13,7 @@ import { organisationBillingActions } from '$lib/server/books/organisationBillin
 import { readOrganisationBilling } from '$lib/server/books/organisationBilling/readOrganisationBilling';
 import { serviceEndFormActions } from '$lib/server/serviceEnding/serviceEndFormActions';
 import { readServiceEndingOf } from '$lib/server/serviceEnding/readServiceEndingOf';
+import { readConnectorsFound } from '$lib/server/onboardingRun/readConnectorsFound';
 import { readAccountClosuresOf } from '$lib/server/accountClosure/readAccountClosuresOf';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { requireOrganisationAccess } from '$lib/server/auth/requireOrganisationAccess';
@@ -22,7 +23,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, params, url }) => {
 	const { organisation, canManage, isStaff, visitor, user } = await requireOrganisationAccess(locals, params.organisationId);
-	const [members, switchedOn, directors, billing, exports, exportRun, serviceEnding, accountClosures] = await Promise.all([
+	const [members, switchedOn, directors, billing, exports, exportRun, serviceEnding, accountClosures, connectorsFound] = await Promise.all([
 		getMembersOfOrganisation(locals.supabase, organisation.id),
 		getSwitchedOnModules(locals.supabase, organisation.id),
 		getDirectorsOfOrganisation(locals.supabase, organisation.id),
@@ -30,12 +31,14 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 		canManage ? findOrganisationExports(locals.supabase, organisation.id) : null,
 		canManage ? readExportRun(organisation.id, user.id) : null,
 		isStaff ? readServiceEndingOf(supabaseServiceClient(), organisation.id) : null,
-		canManage ? readAccountClosuresOf(supabaseServiceClient(), organisation.id) : null
+		canManage ? readAccountClosuresOf(supabaseServiceClient(), organisation.id) : null,
+		readConnectorsFound(supabaseServiceClient(), organisation.id)
 	]);
 	const modules = usableModules(visitor, { organisation, switchedOn });
 	return {
 		organisation,
 		connectorAddress: companyConnectorAddressFor(url, organisation.id),
+		connectorsFound,
 		members,
 		modules,
 		directors: modules.includes('boardroom') ? sittingDirectors(directors) : [],
