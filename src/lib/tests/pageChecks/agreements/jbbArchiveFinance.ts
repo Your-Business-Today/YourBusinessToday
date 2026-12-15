@@ -1,4 +1,4 @@
-import { jbbArchiveReconciliationHolding } from '../madeUp/madeUpJbbArchiveReconciliation';
+import { jbbArchiveReconciliationHolding } from '../madeUp/madeUpJbbArchiveReconciliationMoves';
 import type { PageAgreement } from './pageAgreement';
 
 export const jbbArchiveReconciliationAuditAgreement: PageAgreement = {
