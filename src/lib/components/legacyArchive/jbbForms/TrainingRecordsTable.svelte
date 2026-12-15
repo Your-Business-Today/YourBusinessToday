@@ -18,27 +18,29 @@
 		{ key: 'completed', label: 'Completed', isWideOnly: true },
 		{ key: 'expires', label: 'Expires' },
 		{ key: 'standing', label: 'Standing' },
-		{ key: 'renewal', label: 'Renewal asked', isWideOnly: true }
+		{ key: 'renewal', label: 'Renewal asked' }
 	];
 	const certificateHrefOf = ({ certificateUploadId }: ArchivedTrainingRecord) => photoHrefOf(certificateFileIds[certificateUploadId] ?? null);
 </script>
 
-<RecordsTable label="Training records" {columns} rows={records} keyOf={(record) => record.recordId} emptyMessage="No certificates here.">
+<RecordsTable label="Training records" {columns} rows={records} keyOf={(record) => record.recordId} isCardsOnPhone emptyMessage="No certificates here.">
 	{#snippet cells(record)}
 		{@const standing = trainingStandingOf(record, asAtDay)}
 		{@const href = certificateHrefOf(record)}
 		<RecordsCell label="Who">
-			{record.personName}<span class="block text-xs text-ink-subtle">{record.email}</span>
+			<div>{record.personName}<span class="block text-xs text-ink-subtle">{record.email}</span></div>
 		</RecordsCell>
 		<RecordsCell label="Course">{record.course}</RecordsCell>
 		<RecordsCell label="Provider" isWideOnly>{record.provider}</RecordsCell>
 		<RecordsCell label="Certificate" isWideOnly>
-			{record.certificateNumber}
-			{#if href !== null}<a {href} target="_blank" rel="noopener" class="block text-xs underline">Certificate</a>{/if}
+			<div>
+				{record.certificateNumber}
+				{#if href !== null}<a {href} target="_blank" rel="noopener" class="block text-xs underline">Certificate</a>{/if}
+			</div>
 		</RecordsCell>
 		<RecordsCell label="Completed" isWideOnly>{keptDateOf(record.completedOn)}</RecordsCell>
 		<RecordsCell label="Expires">{keptDateOf(record.expiresOn)}</RecordsCell>
 		<RecordsCell label="Standing"><Badge label={standing.label} tone={standing.tone} /></RecordsCell>
-		<RecordsCell label="Renewal asked" isWideOnly>{chaseTextOf(record)}</RecordsCell>
+		<RecordsCell label="Renewal asked">{chaseTextOf(record)}</RecordsCell>
 	{/snippet}
 </RecordsTable>

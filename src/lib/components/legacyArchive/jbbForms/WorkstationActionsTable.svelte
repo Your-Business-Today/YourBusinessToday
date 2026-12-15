@@ -11,28 +11,30 @@
 
 	const columns: RecordsColumn<ArchivedWorkstationAction>[] = [
 		{ key: 'who', label: 'Who' },
-		{ key: 'workstation', label: 'Workstation', isWideOnly: true },
+		{ key: 'workstation', label: 'Workstation' },
 		{ key: 'action', label: 'To sort out' },
 		{ key: 'raised', label: 'Raised', isWideOnly: true },
 		{ key: 'standing', label: 'Standing' },
-		{ key: 'done', label: 'What was done', isWideOnly: true }
+		{ key: 'done', label: 'What was done' }
 	];
 	const assessmentHrefOf = ({ submissionId }: ArchivedWorkstationAction) => archiveHref(`/forms/received/${submissionId}`);
 </script>
 
-<RecordsTable label="Workstation actions" {columns} rows={actions} keyOf={(action) => action.actionId} emptyMessage="Nothing to sort out.">
+<RecordsTable label="Workstation actions" {columns} rows={actions} keyOf={(action) => action.actionId} isCardsOnPhone emptyMessage="Nothing to sort out.">
 	{#snippet cells(action)}
 		{@const { standing } = action}
 		<RecordsCell label="Who">
-			{action.personName}
-			<a href={assessmentHrefOf(action)} class="block text-xs underline">The assessment</a>
+			<div>
+				{action.personName}
+				<a href={assessmentHrefOf(action)} class="block text-xs underline">The assessment</a>
+			</div>
 		</RecordsCell>
-		<RecordsCell label="Workstation" isWideOnly>{action.workstation}</RecordsCell>
+		<RecordsCell label="Workstation">{action.workstation}</RecordsCell>
 		<RecordsCell label="To sort out">{action.action}</RecordsCell>
 		<RecordsCell label="Raised" isWideOnly>{keptDateOf(action.raisedOn)}</RecordsCell>
 		<RecordsCell label="Standing"><Badge label={standing.label} tone={standing.tone} /></RecordsCell>
-		<RecordsCell label="What was done" isWideOnly>
-			{action.note}<span class="block text-xs text-ink-subtle">{action.resolvedByEmail}</span>
+		<RecordsCell label="What was done">
+			<div>{action.note}<span class="block text-xs text-ink-subtle">{action.resolvedByEmail}</span></div>
 		</RecordsCell>
 	{/snippet}
 </RecordsTable>

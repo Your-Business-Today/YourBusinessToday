@@ -21,13 +21,15 @@
 	const evidenceNameOf = ({ evidenceUploadId }: ArchivedRightToWorkCheck) => evidenceFileNames[evidenceUploadId] ?? '';
 </script>
 
-<RecordsTable label="Right to work checks" {columns} rows={checks} keyOf={(check) => check.checkId} emptyMessage="No checks here.">
+<RecordsTable label="Right to work checks" {columns} rows={checks} keyOf={(check) => check.checkId} isCardsOnPhone emptyMessage="No checks here.">
 	{#snippet cells(check)}
 		{@const expiry = expiryOf(check, asAtDay)}
 		{@const outcome = outcomeOf(check)}
 		<RecordsCell label="Who">
-			<span class="block font-semibold">{check.personName}</span>
-			{#if check.jobRole !== ''}<span class="block text-xs text-ink-subtle">{check.jobRole}</span>{/if}
+			<div>
+				<span class="block font-semibold">{check.personName}</span>
+				{#if check.jobRole !== ''}<span class="block text-xs text-ink-subtle">{check.jobRole}</span>{/if}
+			</div>
 		</RecordsCell>
 		<RecordsCell label="Engaged" isWideOnly>
 			{check.engagedAs}
@@ -35,13 +37,17 @@
 		</RecordsCell>
 		<RecordsCell label="Check"><RightToWorkCheckCell {check} /></RecordsCell>
 		<RecordsCell label="Expiry">
-			<Badge label={expiry.label} tone={expiry.tone} />
-			{#if check.followUpOn !== ''}<span class="mt-1 block text-xs text-ink-subtle">follow up {keptDateOf(check.followUpOn)}</span>{/if}
+			<div>
+				<Badge label={expiry.label} tone={expiry.tone} />
+				{#if check.followUpOn !== ''}<span class="mt-1 block text-xs text-ink-subtle">follow up {keptDateOf(check.followUpOn)}</span>{/if}
+			</div>
 		</RecordsCell>
 		<RecordsCell label="Outcome">
-			<Badge label={outcome.label} tone={outcome.tone} />
-			{#if evidenceNameOf(check) !== ''}<span class="mt-1 block text-xs text-ink-subtle">Evidence: {evidenceNameOf(check)}</span>{/if}
-			{#if check.confirmedOn !== ''}<span class="mt-1 block text-xs text-ink-subtle">confirmed {keptDateOf(check.confirmedOn)}</span>{/if}
+			<div class="min-w-0">
+				<Badge label={outcome.label} tone={outcome.tone} />
+				{#if evidenceNameOf(check) !== ''}<span class="mt-1 block text-xs break-all text-ink-subtle">Evidence: {evidenceNameOf(check)}</span>{/if}
+				{#if check.confirmedOn !== ''}<span class="mt-1 block text-xs text-ink-subtle">confirmed {keptDateOf(check.confirmedOn)}</span>{/if}
+			</div>
 		</RecordsCell>
 	{/snippet}
 </RecordsTable>
