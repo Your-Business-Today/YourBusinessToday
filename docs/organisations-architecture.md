@@ -232,6 +232,23 @@ call, is kept before it accepts. The brain check reads "told and never verified"
 Everything kept before the migration reads as own systems, except a brain source that says nowhere it can be
 read, which the migration marks told once.
 
+### A lead's organisation opens by itself (no migration)
+
+Nobody presses anything to give a lead its organisation. It opens the first time something is filed for it:
+
+- **Its research.** When a firm joins the register as a lead (`addProspectAsLead`, the one command every door
+  calls), what was found about it before first contact is filed into its own brain, one public page per finding
+  (`src/lib/server/prospectResearch/fileResearchOnLead.ts`, the page shape in
+  `src/lib/data/prospectResearch/researchPages.ts`). A finding already filed is not filed again, so finding the lead
+  on the register a second time changes nothing.
+- **The first filing through the connector.** `file_business_brain_page`, `file_business_brain_pages`,
+  `file_business_brain_domain` and `file_workflow_map` take a lead's `clientId` in place of `organisationId`. The
+  dispatcher opens the lead's organisation and files into it (`src/lib/server/mcp/leadOrganisationOpening.ts`),
+  before the first terms are asked, so material of the lead's own systems is still held. Staff only.
+
+Both go through `openLeadOrganisation`, which still answers the press on a lead's tabs and `open_lead_organisation`
+for linking an organisation that already exists under another name.
+
 ### The company context, retired
 
 The company context came before the workflow map and did the same job: versions, marks, confirmation and

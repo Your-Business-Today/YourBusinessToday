@@ -5,6 +5,7 @@ import { everySubdomainKind } from '$lib/data/areaRelationshipFacts';
 import { eventFactProperties, ruleFactProperties } from './businessBrainDomainEventRuleEntries';
 import { assumedProperty, fieldEntry, lifecycleEntry, relationshipEntry, termEntry } from './businessBrainDomainFactEntries';
 import { objectSchema, proseField, textField } from '../actionTypes';
+import { leadToFileForField } from '../leadOrganisationFiling';
 import { organisationField, sourceNamingFields } from './businessBrainSchemas';
 
 const { longestTitle, longestSummary, longestSlug } = businessBrainLimits;
@@ -90,6 +91,6 @@ const filingFields = {
 	retires: { type: 'array', items: retireEntry, description: `The pages this modelling supersedes, at most ${mostRetires}` }
 };
 
-export const fileBusinessBrainDomainSchema = objectSchema({ organisationId: organisationField, ...filingFields }, ['organisationId']);
+export const fileBusinessBrainDomainSchema = objectSchema({ organisationId: organisationField, clientId: leadToFileForField, ...filingFields }, []);
 
 export const readBusinessBrainDomainSchema = objectSchema({ organisationId: organisationField }, ['organisationId']);

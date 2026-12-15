@@ -4,6 +4,7 @@ import { keepFiledWorkflows } from '$lib/server/workflowMap/keepFiledWorkflows';
 import { validateWorkflowMap } from '$lib/server/workflowMap/validateWorkflowMap';
 import { sourceKindRefusal, validateSourceKind } from '$lib/server/businessBrain/validateSourceKind';
 import { sourceKindField } from './sourceKindField';
+import { leadToFileForField } from '../leadOrganisationFiling';
 import { objectSchema } from '../actionTypes';
 import { amendWorkflowMapActionName } from './amendWorkflowMapActionName';
 import { contextOrganisation } from './contextOrganisation';
@@ -35,8 +36,8 @@ export const workflowMapActions: McpAction[] = [
 			`the AI-first map is filed again as each product ships. Current is never filed: it is worked out from the two. ${mapShapeSentence} ${mapConceptsNotSpecimens} File it on the person's yes. ` +
 			'Every value is checked against its limit and refused, never cut.',
 		inputSchema: objectSchema(
-			{ organisationId: organisationIdField, ...workflowMapFields, workflows: mapWorkflowsField, sourceKind: sourceKindField },
-			['organisationId', 'stage', 'lines']
+			{ organisationId: organisationIdField, clientId: leadToFileForField, ...workflowMapFields, workflows: mapWorkflowsField, sourceKind: sourceKindField },
+			['stage', 'lines']
 		),
 		run: async (caller, input) => fileMap(caller, input)
 	},
