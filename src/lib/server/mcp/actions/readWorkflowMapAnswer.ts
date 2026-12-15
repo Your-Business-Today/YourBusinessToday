@@ -1,10 +1,13 @@
+import { aiFirstMapSeenSentence } from '$lib/data/workflowMap/aiFirstMapSeen';
 import { confirmationOf } from '$lib/data/workflowMap/mapConfirmationsOf';
 import { currentView, mapViews, type MapView } from '$lib/data/workflowMap/currentMap';
 import { isRefused, readChoice } from '$lib/server/filing/filedText';
+import { readAiFirstMapSighting } from '$lib/server/workflowMap/aiFirstMapFirstSeen';
 import { readConfirmedMapVersions } from '$lib/server/workflowMap/readConfirmedMapVersions';
 import { readOrganisationWorkflowMaps } from '$lib/server/workflowMap/readOrganisationWorkflowMaps';
 import { readMapVocabulary } from '$lib/server/businessBrain/readMapVocabulary';
 import { readStationStandings } from '$lib/server/workflowMap/readStationStandings';
+import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { contextOrganisation } from './contextOrganisation';
 import { describeCurrentWorkflowMap } from './describeCurrentWorkflowMap';
 import { describeWorkflowMap, noWorkflowMapYet } from './describeWorkflowMap';
@@ -17,10 +20,11 @@ export async function readWorkflowMapAnswer(caller: McpCaller, input: Record<str
 	if (typeof organisation === 'string') return organisation;
 	const views = viewsAskedFor(input.stage);
 	if (isRefused(views)) return views.refusal;
-	const [maps, confirmed, vocabulary] = await Promise.all([
+	const [maps, confirmed, vocabulary, firstSeenAt] = await Promise.all([
 		readOrganisationWorkflowMaps(caller.supabase, organisation.id),
 		readConfirmedMapVersions(caller.supabase, organisation.id),
-		readMapVocabulary(caller.supabase, organisation.id)
+		readMapVocabulary(caller.supabase, organisation.id),
+		readAiFirstMapSighting(supabaseServiceClient(), organisation.id)
 	]);
 	const productNames = new Map(Object.entries(maps.productNames));
 	const sections = views.map(async (view) => {
@@ -31,7 +35,8 @@ export async function readWorkflowMapAnswer(caller: McpCaller, input: Record<str
 		const described = describeWorkflowMap(organisation.name, map, { productNames, standings, confirmation: confirmationOf(confirmed, map) });
 		return [described, phrasesNotWordsSection(map, vocabulary)].join('\n\n');
 	});
-	return (await Promise.all(sections)).join('\n\n');
+	const seen = firstSeenAt === null ? [] : [aiFirstMapSeenSentence(firstSeenAt)];
+	return [...(await Promise.all(sections)), ...seen].join('\n\n');
 }
 
 function viewsAskedFor(value: unknown): MapView[] | { refusal: string } {

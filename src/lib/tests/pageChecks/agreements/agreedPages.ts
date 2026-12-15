@@ -34,6 +34,7 @@ import { signerPageAgreement } from './signerPage';
 import { booksCashflowSnapshotsAgreement, booksCashflowWeekAgreement } from './booksCashflowWeeks';
 import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } from './salesQuotes';
 import { leadQuoteTabAgreement } from './leadQuoteTab';
+import { leadViewAgreements } from './leadViewPagesAgreed';
 import { accountAgreement, secondStepAgreement } from './secondStep';
 import { adminAgreement } from './admin';
 import { taxCalculatorAgreement } from './taxCalculator';
@@ -91,6 +92,7 @@ export const agreedPages: PageAgreement[] = [
 	...tradeReadyAgreements,
 	taxCalculatorAgreement,
 	...workflowMapAgreements,
+	...leadViewAgreements,
 	businessBrainPageAgreement,
 	organisationBrainAgreement,
 	companyBrainAgreement
