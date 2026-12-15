@@ -5,7 +5,8 @@
 	import ManualModulesTable from './ManualModulesTable.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import TabStrip from '$lib/components/workspace/TabStrip.svelte';
-	import { familiesOf, type ArchivedManualModule } from '$lib/legacyArchives/jbb/manual/archivedManualModule';
+	import { familiesOf } from '$lib/legacyArchives/jbb/manual/manualFamilies';
+	import type { ArchivedManualModule } from '$lib/legacyArchives/jbb/manual/archivedManualModule';
 	import { jbbArchiveSite } from '$lib/legacyArchives/jbb/jbbArchiveSite';
 	import { manualViewTabs } from '$lib/legacyArchives/jbb/manual/manualViews';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';

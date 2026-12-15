@@ -7,6 +7,7 @@
 
 	let { module }: { module: ArchivedManualModule } = $props();
 
+	const { linkedFormSlugs } = $derived(module);
 	const readLine = $derived(`Read by ${module.acknowledgedCount}`);
 </script>
 
@@ -21,8 +22,8 @@
 			<Badge label={readLine} tone="neutral" />
 		</div>
 		<ProseText text={module.publishedBody} />
-		{#if module.linkedFormSlugs.length > 0}
-			<p class="text-xs text-ink-subtle">Forms: {module.linkedFormSlugs.join(', ')}</p>
+		{#if linkedFormSlugs.length > 0}
+			<p class="text-xs text-ink-subtle">Forms: {linkedFormSlugs.join(', ')}</p>
 		{/if}
 		{#if module.linkedStandards !== ''}
 			<p class="text-xs text-ink-subtle">Standards: {module.linkedStandards}</p>

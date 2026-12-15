@@ -6,7 +6,7 @@
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import TabStrip from '$lib/components/workspace/TabStrip.svelte';
 	import type { ManualViewPage } from '$lib/server/legacyArchives/jbb/manual/manualPages';
-	import { familiesOf } from '$lib/legacyArchives/jbb/manual/archivedManualModule';
+	import { familiesOf } from '$lib/legacyArchives/jbb/manual/manualFamilies';
 	import { jbbArchiveSite } from '$lib/legacyArchives/jbb/jbbArchiveSite';
 	import { keptDateOf } from '$lib/legacyArchives/jbb/requests/requestReadings';
 	import { manualHref, manualViewTabs } from '$lib/legacyArchives/jbb/manual/manualViews';
@@ -14,8 +14,9 @@
 
 	let { page, hasArrived }: { page: ManualViewPage; hasArrived: boolean } = $props();
 
-	const families = $derived(familiesOf(page.modules));
-	const issueLine = $derived(`As at the export, ${keptDateOf(page.issuedAt)} · ${page.modules.length} approved modules`);
+	const { modules } = $derived(page);
+	const families = $derived(familiesOf(modules));
+	const issueLine = $derived(`As at the export, ${keptDateOf(page.issuedAt)} · ${modules.length} approved modules`);
 </script>
 
 <svelte:head>
