@@ -14,7 +14,7 @@
 	];
 </script>
 
-<RecordsTable label="Cost centre moves" {columns} rows={moves} keyOf={(move) => move.moveId} emptyMessage="No cost centre moves recorded.">
+<RecordsTable label="Cost centre moves" {columns} rows={moves} keyOf={(move) => move.moveId} emptyMessage="No cost centre moves recorded." isCardsOnPhone>
 	{#snippet cells(move)}
 		<RecordsCell label="When">{movedAtOf(move)}</RecordsCell>
 		<RecordsCell label="Moved by">{keptOrDash(move.movedBy)}</RecordsCell>
