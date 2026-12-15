@@ -7,7 +7,7 @@ import { mapStageNames } from '$lib/data/workflowMap/workflowMapWords';
 import { mapStages } from '$lib/data/workflowMap/workflowMap';
 import { markWorkflowMapStation } from '$lib/server/workflowMap/markWorkflowMapStation';
 import { objectSchema, textField } from '../actionTypes';
-import { readWorkflowMapOfClient, type ClientWorkflowMap } from '$lib/server/workflowMap/readWorkflowMapOfClient';
+import { readWorkflowMapForContact, type ClientWorkflowMap } from '$lib/server/workflowMap/readWorkflowMapOfClient';
 import { stationMarkStates } from '$lib/data/workflowMap/stationReview';
 import { validateStationMark } from '$lib/server/workflowMap/validateStationMark';
 import type { McpAction } from '../actionTypes';
@@ -32,7 +32,7 @@ export const portalWorkflowMapActions: McpAction[] = [
 			'and whether you have confirmed it',
 		guidance: 'Read it before marking a station: a mark names the map, its version and the station by the key shown beside its name.',
 		inputSchema: objectSchema({ clientId: clientIdField }),
-		run: async (caller, input) => withPortalVisitor(caller, input, readMap)
+		run: async (caller, input) => withPortalVisitor(caller, input, (visitor) => readMap(caller, visitor))
 	},
 	{
 		name: 'mark_workflow_map_station',
@@ -57,9 +57,9 @@ export const portalWorkflowMapActions: McpAction[] = [
 	confirmWorkflowMapAction
 ];
 
-async function readMap(visitor: PortalVisitor): Promise<string> {
+async function readMap(caller: McpCaller, visitor: PortalVisitor): Promise<string> {
 	const standing = describeVisitorStanding(visitor);
-	const reading = await readWorkflowMapOfClient(visitor.clientId);
+	const reading = await readWorkflowMapForContact(visitor.clientId, caller.accountId);
 	const sections = reading === null ? [] : filedSections(visitor.organisationName, reading);
 	if (sections.length === 0) return `${standing} ${noWorkflowMapFiledYet}`;
 	return [standing, ...sections].join('\n\n');

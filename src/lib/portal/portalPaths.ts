@@ -4,6 +4,8 @@ export const portalHomePath = '/portal';
 export const portalPeoplePath = `${portalHomePath}/people`;
 export const portalConnectPath = `${portalHomePath}/connect`;
 export const portalWorkflowMapPath = `${portalHomePath}/workflow-map`;
+export const portalBrainPath = `${portalHomePath}/brain`;
+export const portalExportPath = `${portalHomePath}/export`;
 export const portalBillingPath = `${portalHomePath}/billing`;
 export const portalContractPath = `${portalHomePath}/contract`;
 export const portalNewsPath = `${portalHomePath}/news`;
@@ -31,6 +33,11 @@ export function isPathForClientContact(path: string): boolean {
 export function isPortalPage(url: URL): boolean {
 	const destination = url.searchParams.get(destinationParameter) ?? '';
 	return isAtPortalAddress(url) || isPortalPath(url.pathname) || isPortalPath(destination);
+}
+
+/** One page of the client's own brain, to read. */
+export function portalBrainPagePath(pageId: string): string {
+	return `${portalBrainPath}/${pageId}`;
 }
 
 export function portalProjectPath(projectId: string): string {

@@ -23,7 +23,7 @@ vi.mock('$lib/server/portal/getPortalVisitor', () => ({
 	}
 }));
 vi.mock('$lib/server/workflowMap/readWorkflowMapOfClient', () => ({
-	readWorkflowMapOfClient: async (clientId: string) => {
+	readWorkflowMapForContact: async (clientId: string) => {
 		mapOfClient.readFor.push(clientId);
 		return mapOfClient.reading;
 	}
