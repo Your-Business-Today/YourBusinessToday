@@ -16,10 +16,7 @@ const brain = vi.hoisted(() => ({
 
 jewelStanding.switchedOn = ['business_brain'];
 
-vi.mock('$lib/server/businessBrain/pageKeeping/readPageKeeping', async () => {
-	const { pageNotKeptYet } = await import('$lib/data/businessBrainPageKeeping');
-	return { readPageKeeping: async () => pageNotKeptYet };
-});
+vi.mock('$lib/server/businessBrain/pageKeeping/readPageKeeping', () => ({ readPageKeeping: async () => null }));
 vi.mock('$lib/server/businessBrain/readBusinessBrainIndex', () => ({ readBusinessBrainIndex: async () => ({ entries: [openingHours], pageCount: 1 }) }));
 vi.mock('$lib/server/businessBrain/readKeptBusinessBrainFiles', async () => (await import('./businessBrainKeptFileFixtures')).noKeptFiles);
 vi.mock('$lib/server/businessBrain/searchBusinessBrain', () => ({ searchBusinessBrain: async () => brain.matches }));

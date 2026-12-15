@@ -19,9 +19,7 @@ import {
 	type BusinessBrainPageSurroundings
 } from './describeBusinessBrainPage';
 import { organisationDoor, type BusinessBrainDoor } from './businessBrainDoor';
-import { describePageKeeping } from './describePageKeeping';
-import { pageNotKeptYet } from '$lib/data/businessBrainPageKeeping';
-import { readPageKeeping } from '$lib/server/businessBrain/pageKeeping/readPageKeeping';
+import { readKeepingSentence } from './businessBrainKeepingRuns';
 import type { McpCaller } from '../resolveMcpCaller';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -55,9 +53,8 @@ export async function readPage(caller: McpCaller, input: Record<string, unknown>
 	const { revisionId } = asked;
 	if (revisionId !== null) return readRevisionOfPage(supabase, door, page, { organisationId: organisation.id, revisionId });
 	const place = { organisationId: organisation.id, pageId: page.pageId };
-	const [files, keeping] = await Promise.all([readFilesNamedByPage(supabase, place), readPageKeeping(supabase, place.organisationId, place.pageId)]);
-	const described = await readCurrentPage(supabase, organisation, page, files);
-	return [describePageKeeping(keeping ?? pageNotKeptYet), described].join('\n\n');
+	const [files, keeping] = await Promise.all([readFilesNamedByPage(supabase, place), readKeepingSentence(supabase, place)]);
+	return [keeping, await readCurrentPage(supabase, organisation, page, files)].join('\n\n');
 }
 
 /** The page as it now reads, with the page above it, its links, its history and any files it names. */
