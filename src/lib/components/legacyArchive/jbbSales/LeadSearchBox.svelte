@@ -10,7 +10,7 @@
 		strategies
 	}: { action: string; view: string; search: string; strategyId: string; strategies: { strategyId: string; name: string }[] } = $props();
 
-	const placeholder = 'Search name, company, postcode, ref';
+	const placeholder = 'Search leads';
 </script>
 
 <form method="get" {action} class="flex flex-wrap items-center gap-2 border-b border-line px-6 py-3">

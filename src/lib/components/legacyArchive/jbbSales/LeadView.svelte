@@ -29,8 +29,8 @@
 		<Badge label={lead.stageName} tone={lead.stageTone} />
 	</div>
 	{#if lead.summary !== ''}<p class="text-sm text-ink-subtle">{lead.summary}</p>{/if}
-	<div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
-		<div class="flex flex-col gap-6 xl:col-span-2">
+	<div class="grid grid-cols-1 gap-6 2xl:grid-cols-3">
+		<div class="flex flex-col gap-6 2xl:col-span-2">
 			<DashboardPanel>
 				<ArchivedLabelledList items={page.facts} />
 				{#if page.projectHref !== ''}

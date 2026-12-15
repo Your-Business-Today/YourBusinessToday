@@ -11,19 +11,19 @@
 		{ key: 'version', label: 'Version' },
 		{ key: 'title', label: 'Title' },
 		{ key: 'price', label: 'Base price', isFigure: true },
-		{ key: 'sent', label: 'Sent', isWideOnly: true },
-		{ key: 'outcome', label: 'Outcome', isWideOnly: true },
+		{ key: 'sent', label: 'Sent' },
+		{ key: 'outcome', label: 'Outcome' },
 		{ key: 'status', label: 'Status' }
 	];
 </script>
 
-<RecordsTable label="Proposals" {columns} rows={proposals} keyOf={(proposal) => proposal.proposalId} emptyMessage="No proposals yet">
+<RecordsTable label="Proposals" {columns} rows={proposals} keyOf={(proposal) => proposal.proposalId} isCardsOnPhone emptyMessage="No proposals yet">
 	{#snippet cells(proposal)}
 		<RecordsCell label="Version">v{proposal.version}</RecordsCell>
 		<RecordsCell label="Title">{proposal.title}</RecordsCell>
 		<RecordsCell kind="figure" label="Base price">{keptPoundsOf(proposal.basePrice)}</RecordsCell>
-		<RecordsCell label="Sent" isWideOnly>{keptDateOf(proposal.sentAt)}</RecordsCell>
-		<RecordsCell label="Outcome" isWideOnly>{proposalOutcomeOf(proposal)}</RecordsCell>
+		<RecordsCell label="Sent">{keptDateOf(proposal.sentAt)}</RecordsCell>
+		<RecordsCell label="Outcome">{proposalOutcomeOf(proposal)}</RecordsCell>
 		<RecordsCell label="Status">{proposal.statusName}</RecordsCell>
 	{/snippet}
 </RecordsTable>
