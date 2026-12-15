@@ -15,6 +15,7 @@ import { jbbArchivePaymentCertificatesAgreement, jbbArchiveValuationAgreement } 
 import { jbbArchiveFinancialsAgreement } from './jbbArchiveFinancials';
 import { jbbArchiveProfitSummaryAgreement } from './jbbArchiveProfitSummary';
 import { jbbArchiveProjectCashflowAgreement } from './jbbArchiveProjectCashflow';
+import { jbbArchiveVariationAgreement, jbbArchiveVariationsAgreement } from './jbbArchiveVariations';
 import { jbbArchiveBidPackageAgreement, jbbArchiveBidPackagesAgreement } from './jbbArchiveBidPackages';
 import { jbbArchiveReconciliationAuditAgreement } from './jbbArchiveFinance';
 import { jbbArchiveWeeklyCashflowAsAtAgreement } from './jbbArchiveWeeklyCashflow';
@@ -65,6 +66,8 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveCostCodesAgreement,
 	jbbArchiveRateLibraryAgreement,
 	jbbArchiveBidPackagesAgreement,
+	jbbArchiveVariationsAgreement,
+	jbbArchiveVariationAgreement,
 	jbbArchiveBidPackageAgreement,
 	jbbArchiveProjectActivityAgreement,
 	jbbArchiveProjectCalendarAgreement,

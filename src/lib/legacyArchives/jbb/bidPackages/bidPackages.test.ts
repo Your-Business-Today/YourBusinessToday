@@ -19,6 +19,7 @@ function madeUpKept(): KeptBidPackages {
 		],
 		lineItems: [
 			{ LineItemId: 'mu-l2', BidPackageId: roofing, Description: 'Made-up battens', Trade: 'Roofing', SortOrder: '2', Coverage: '0' },
+			{ LineItemId: 'mu-l3', BidPackageId: roofing, Description: 'Made-up rooflight', Trade: 'Roofing', SortOrder: '3', Coverage: '2', VariationOrderQuoteId: 'MU-V4' },
 			{ LineItemId: 'mu-l1', BidPackageId: roofing, Description: 'Made-up tiles', Trade: 'Roofing', SortOrder: '1', Coverage: '1', CostCode: 'MU-ROOF' }
 		],
 		approaches: [{ BidPackageApproachId: 'mu-a1', BidPackageId: roofing, RecipientId: 'mu-r1', RecipientEmail: 'tiles@made-up.example', ApproachType: '3', Subject: 'Made-up invitation', SentAt: '2026-10-04T08:30:00' }],
@@ -30,7 +31,10 @@ function madeUpKept(): KeptBidPackages {
 		companyTrades: [],
 		costCentres: [{ Code: 'MU-ROOF', Name: 'Made-up roofing' }],
 		boqLines: [],
-		variations: []
+		variations: [
+			{ VariationOrderQuoteId: 'mu-v3', Number: '3', Title: 'Made-up wider door' },
+			{ VariationOrderQuoteId: 'mu-v4', Number: '4', Title: 'Made-up rooflight' }
+		]
 	};
 }
 
@@ -47,11 +51,12 @@ describe('one bid package', () => {
 	it('groups its lines by trade in the package order, naming the cost centre and what covers each', () => {
 		const detail = bidPackageDetailOf(madeUpKept(), roofing.toUpperCase());
 		const lines = detail?.lineGroups[0].lines ?? [];
-		expect(lines.map((line) => line.lineItemId)).toEqual(['mu-l1', 'mu-l2']);
+		expect(lines.map((line) => line.lineItemId)).toEqual(['mu-l1', 'mu-l2', 'mu-l3']);
 		expect(lines[0].costCodeTitle).toBe('MU-ROOF — Made-up roofing');
 		expect(lines[0].coveredBy).toBe('CC · MU-ROOF');
 		expect(lines[1].costCode).toBe('');
 		expect(lines[1].coveredBy).toBe('Not linked');
+		expect(lines[2].coveredBy).toBe('V4 · Made-up rooflight');
 	});
 
 	it('shows each firm on the tender list with its status and the latest approach sent to it', () => {
