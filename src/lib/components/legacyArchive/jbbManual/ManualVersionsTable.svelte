@@ -14,11 +14,11 @@
 		{ key: 'by', label: 'By', isWideOnly: true },
 		{ key: 'superseded', label: 'Superseded' },
 		{ key: 'read', label: 'Read by', isFigure: true },
-		{ key: 'summary', label: 'Change summary', isWideOnly: true }
+		{ key: 'summary', label: 'Change summary' }
 	];
 </script>
 
-<RecordsTable label="Approved versions" {columns} rows={versions} keyOf={(version) => version.versionId} emptyMessage="Nothing approved yet." isDense>
+<RecordsTable label="Approved versions" {columns} rows={versions} keyOf={(version) => version.versionId} emptyMessage="Nothing approved yet." isDense isCardsOnPhone>
 	{#snippet cells(version)}
 		<RecordsCell label="Version">v{version.version}</RecordsCell>
 		<RecordsCell label="Title">{version.title}</RecordsCell>
@@ -26,6 +26,6 @@
 		<RecordsCell label="By" isWideOnly>{version.approvedByEmail}</RecordsCell>
 		<RecordsCell label="Superseded">{supersededTextOf(version)}</RecordsCell>
 		<RecordsCell kind="figure" label="Read by">{version.acknowledgedCount}</RecordsCell>
-		<RecordsCell label="Change summary" isWideOnly><span class="whitespace-pre-line">{version.changeSummary}</span></RecordsCell>
+		<RecordsCell label="Change summary"><span class="whitespace-pre-line">{version.changeSummary}</span></RecordsCell>
 	{/snippet}
 </RecordsTable>

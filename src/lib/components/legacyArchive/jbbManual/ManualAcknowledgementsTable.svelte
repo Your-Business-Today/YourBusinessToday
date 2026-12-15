@@ -21,6 +21,7 @@
 	keyOf={(acknowledgement) => acknowledgement.acknowledgementId}
 	emptyMessage="Nobody has acknowledged a version yet."
 	isDense
+	isCardsOnPhone
 >
 	{#snippet cells(acknowledgement)}
 		<RecordsCell label="Version">v{acknowledgement.version}</RecordsCell>
