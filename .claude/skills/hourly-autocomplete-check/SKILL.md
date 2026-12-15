@@ -50,7 +50,7 @@ Add one line to the run log (the project memory file `autocomplete-run-log`, whe
 >
 > Load the connector and follow `get_current_context` in full: `read_task` and every attachment, the task in progress, its repositories from `read_project` attached with push access, each repository's `CLAUDE.md` and `PROJECT.md`, a `fix/` or `feature/` branch from the fresh base branch, `set_task_branch`, one pull request per repository with auto-merge on, the work log, and the task tied off. Use `list_waiting_on_me`, never `read_latest_messages`.
 >
-> If the task needs someone's information or an infrastructure change, record considered with that outcome, post the question waiting on them or raise a subtask for the owner, release the claim, and say so.
+> A blocked route is yours to get round: try every way a Claude has (another tool, the repository, a workflow, the browser) before deciding a person is needed. Only if the task needs information or a setting that only a person holds, record considered with that outcome, post the question waiting on them or raise a subtask for the owner, release the claim, and say so.
 
 ## What this skill never does
 

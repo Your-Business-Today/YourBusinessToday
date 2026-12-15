@@ -31,6 +31,7 @@ import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } fro
 import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
 import { jbbArchiveProjectTodosAgreement, jbbArchiveTodoAgreement, jbbArchiveTodosAgreement } from './jbbArchiveTodos';
 import { jbbArchiveConversationAgreement, jbbArchiveMessagesAgreement } from './jbbArchiveMessages';
+import { jbbArchiveCommunicationsAgreements } from './jbbArchiveCommunications';
 import { jbbArchivePoliciesAgreement } from './jbbArchivePolicies';
 import { jbbArchiveManualAgreement, jbbArchiveManualModuleAgreement } from './jbbArchiveManual';
 import { jbbArchiveManualViewAgreement } from './jbbArchiveManualView';
@@ -98,5 +99,6 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveProjectTodosAgreement,
 	jbbArchiveTodoAgreement,
 	jbbArchiveMessagesAgreement,
-	jbbArchiveConversationAgreement
+	jbbArchiveConversationAgreement,
+	...jbbArchiveCommunicationsAgreements
 ];
