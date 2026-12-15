@@ -4,27 +4,12 @@ import { financialsOf } from './financialsLines';
 
 const project = 'project-1';
 
+const tables = ['valuationLines', 'claims', 'claimLines', 'ledgerLines', 'costSplits', 'timesheetCovers', 'workOrderLinks', 'workOrders'];
+const moreTables = ['workOrderLines', 'costProgress', 'timesheets', 'settlementVariances', 'workers', 'costCentres', 'costCentreGroups'];
+
 function keptWith(rows: Partial<FinancialsExport>): FinancialsExport {
-	return {
-		projectId: project,
-		valuationLines: [],
-		claims: [],
-		claimLines: [],
-		ledgerLines: [],
-		costSplits: [],
-		timesheetCovers: [],
-		workOrderLinks: [],
-		workOrders: [],
-		workOrderLines: [],
-		costProgress: [],
-		timesheets: [],
-		settlementVariances: [],
-		workers: [],
-		costCentres: [],
-		costCentreGroups: [],
-		costCentreGroupMembers: [],
-		...rows
-	};
+	const empty = Object.fromEntries([...tables, ...moreTables, 'costCentreGroupMembers'].map((table) => [table, []]));
+	return { ...empty, projectId: project, ...rows } as FinancialsExport;
 }
 
 const centres = [
@@ -83,11 +68,7 @@ describe('the financials of a project', () => {
 				costCentreGroupMembers: [{ CostCentreGroupId: 'group-1', CostCode: 'ROOF' }]
 			})
 		);
-		expect(financials.lines.map((line) => [line.code, line.name, line.isGroup])).toEqual([
-			['ZZ-EXTRA', '', false],
-			['BRK', 'Brickwork', false],
-			['', 'Envelope', true]
-		]);
+		expect(financials.lines.map((line) => [line.code, line.name, line.isGroup])).toEqual([['ZZ-EXTRA', '', false], ['BRK', 'Brickwork', false], ['', 'Envelope', true]]);
 	});
 
 	it('reads profit on a finalised centre instead of drawdown, and totals every code', () => {
@@ -101,8 +82,8 @@ describe('the financials of a project', () => {
 		);
 		const roofing = financials.lines.find((line) => line.code === 'ROOF');
 		expect(roofing?.figures).toMatchObject({ drawdown: 0, profitLoss: 700, isAllFinalised: true, costCompletion: 100 });
-		expect(financials.total.profitLoss).toBe(700);
-		expect(financials.total.costOfSales).toBe(1500);
+		const { total } = financials;
+		expect(total).toMatchObject({ profitLoss: 700, costOfSales: 1500 });
 	});
 
 	it('adds up the labour waiting on approval', () => {

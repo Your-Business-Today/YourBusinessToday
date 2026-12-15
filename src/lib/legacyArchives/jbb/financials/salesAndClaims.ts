@@ -24,7 +24,8 @@ export function claimedByCode(kept: FinancialsExport): CodeSums {
 	const claimLines = kept.claimLines.filter((claimLine) => claimLine.ValuationClaimId === latestClaim.ValuationClaimId);
 	for (const claimLine of claimLines) {
 		const line = countedLines.get(claimLine.ValuationLineItemId);
-		if (line !== undefined) claimed.add(line.CostCode, numberOf(claimLine.CumulativeClaimed));
+		if (line === undefined) continue;
+		claimed.add(line.CostCode, numberOf(claimLine.CumulativeClaimed));
 	}
 	return claimed;
 }

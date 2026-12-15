@@ -14,7 +14,12 @@ export interface FinancialsLine {
 	isGroup: boolean;
 	codes: string[];
 	figures: LineFigures;
+	isInPlay: boolean;
+	isLocked: boolean;
 }
+
+/** What names a line, before its figures are worked out. */
+type LineHeading = Pick<FinancialsLine, 'key' | 'code' | 'name' | 'isGroup' | 'codes'>;
 
 /** The project's financials: every line, in the portal's own default order, and the total. */
 export interface Financials {
@@ -29,10 +34,7 @@ export function financialsOf(kept: FinancialsExport): Financials {
 	const committed = committedByCode(kept);
 	const figures = new CentreFigures(summaries, committed);
 	const codesWithFigures = codesAcross([committed]).concat(summaries.map((summary) => summary.code));
-	const lines = linesOf(kept, uniqueIgnoringCase(codesWithFigures)).map((line) => ({
-		...line,
-		figures: lineFiguresOf(figures, line.codes)
-	}));
+	const lines = linesOf(kept, uniqueIgnoringCase(codesWithFigures)).map((line) => lineWithFigures(line, lineFiguresOf(figures, line.codes)));
 	return {
 		lines: lines.sort((first, second) => byName(first.name, second.name)),
 		total: lineFiguresOf(figures, uniqueIgnoringCase(codesWithFigures)),
@@ -40,7 +42,11 @@ export function financialsOf(kept: FinancialsExport): Financials {
 	};
 }
 
-function linesOf(kept: FinancialsExport, codesWithFigures: string[]): Omit<FinancialsLine, 'figures'>[] {
+function lineWithFigures(line: LineHeading, lineFigures: LineFigures): FinancialsLine {
+	return { ...line, figures: lineFigures, isInPlay: line.isGroup || lineFigures.hasAnyValue, isLocked: lineFigures.isAllFinalised };
+}
+
+function linesOf(kept: FinancialsExport, codesWithFigures: string[]): LineHeading[] {
 	const groups = groupsOf(kept);
 	const grouped = new Set(groups.flatMap((group) => group.codes).map(lowered));
 	const centres = activeCentresOf(kept).filter((centre) => !grouped.has(lowered(centre.Code)));

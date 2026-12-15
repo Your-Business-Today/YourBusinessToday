@@ -12,8 +12,8 @@
 
 	let isEveryCentreShown = $state(false);
 
-	const shownLines = $derived(lines.filter((line) => isEveryCentreShown || line.isGroup || line.figures.hasAnyValue));
-	const hiddenCount = $derived(lines.length - lines.filter((line) => line.isGroup || line.figures.hasAnyValue).length);
+	const shownLines = $derived(lines.filter((line) => isEveryCentreShown || line.isInPlay));
+	const hiddenCount = $derived(lines.filter((line) => !line.isInPlay).length);
 	const columns: RecordsColumn<FinancialsLine>[] = [
 		{ key: 'code', label: 'Code' },
 		{ key: 'name', label: 'Cost Centre' },
@@ -33,7 +33,7 @@
 		<RecordsCell label="Cost Centre">
 			<span class="block font-semibold">{line.name}</span>
 			{#if line.isGroup}<span class="block text-xs text-ink-subtle">{line.codes.join(', ')}</span>{/if}
-			{#if line.figures.isAllFinalised}<Badge label="Locked" tone="neutral" />{/if}
+			{#if line.isLocked}<Badge label="Locked" tone="neutral" />{/if}
 		</RecordsCell>
 		{#each financialsColumns as column (column.key)}
 			<FinancialsFigureCell {column} figures={line.figures} />

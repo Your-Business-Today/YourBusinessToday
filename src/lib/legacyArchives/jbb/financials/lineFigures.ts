@@ -55,7 +55,8 @@ function costCompletionOf(figures: CentreFigures, codes: string[]): number {
 	const targetOf = (code: string) => figures.summaryOf(code)?.budgetedCost ?? 0;
 	const percentOf = (code: string) => figures.summaryOf(code)?.costCompletionPercent ?? 0;
 	const target = figures.sumOf(codes, targetOf);
-	if (target !== 0) return toTenths(figures.sumOf(codes, (code) => percentOf(code) * targetOf(code)) / target);
+	const weightedPercent = figures.sumOf(codes, (code) => percentOf(code) * targetOf(code));
+	if (target !== 0) return toTenths(weightedPercent / target);
 	if (codes.length === 0) return 0;
 	return toTenths(figures.sumOf(codes, percentOf) / codes.length);
 }

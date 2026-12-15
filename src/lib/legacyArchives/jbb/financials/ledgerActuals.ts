@@ -20,11 +20,14 @@ export function actualByCode(kept: FinancialsExport): CodeSums {
 	const costLines = costLinesById(kept);
 	for (const line of costLines.values()) {
 		const code = line.CostCenterCode ?? '';
-		if (line.ProjectId === kept.projectId && code !== '') actual.add(code, signedNetOf(line, numberOf(line.Net)));
+		const isCodedHere = line.ProjectId === kept.projectId && code !== '';
+		if (!isCodedHere) continue;
+		actual.add(code, signedNetOf(line, numberOf(line.Net)));
 	}
 	for (const split of kept.costSplits.filter((each) => each.ProjectId === kept.projectId)) {
 		const line = costLines.get(split.XeroLedgerLineId);
-		if (line !== undefined) actual.add(split.CostCenterCode, signedNetOf(line, numberOf(split.Net)));
+		if (line === undefined) continue;
+		actual.add(split.CostCenterCode, signedNetOf(line, numberOf(split.Net)));
 	}
 	return actual;
 }

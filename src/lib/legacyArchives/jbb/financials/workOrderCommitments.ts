@@ -10,8 +10,10 @@ export function committedByCode(kept: FinancialsExport): CodeSums {
 	);
 	const committed = new CodeSums();
 	for (const line of kept.workOrderLines) {
-		const isCounted = liveOrders.has(line.WorkOrderId) && (line.CostCode ?? '').trim() !== '';
-		if (isCounted) committed.add(line.CostCode, numberOf(line.LineTotal));
+		const code = (line.CostCode ?? '').trim();
+		const isCounted = liveOrders.has(line.WorkOrderId) && code !== '';
+		if (!isCounted) continue;
+		committed.add(line.CostCode, numberOf(line.LineTotal));
 	}
 	return committed;
 }
