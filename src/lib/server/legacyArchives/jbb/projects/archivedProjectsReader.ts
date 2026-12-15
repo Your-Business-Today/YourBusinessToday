@@ -28,6 +28,12 @@ export async function readRowsOfProject(supabase: SupabaseClient, archive: Legac
 	return fieldsOf(rows).filter((fields) => fields.ProjectId === projectId);
 }
 
+/** One project's row as the export kept it; none for no such project. */
+export async function readProjectFieldsOf(supabase: SupabaseClient, archive: LegacyArchive, projectId: string) {
+	const rows = await readArchivedTableRows(supabase, archive.id, ProjectTables.projects);
+	return fieldsOf(rows).find((fields) => fields.ProjectId === projectId) ?? null;
+}
+
 function fieldsOf(rows: { fields: Record<string, string> }[]): Record<string, string>[] {
 	return rows.map(({ fields }) => fields);
 }
