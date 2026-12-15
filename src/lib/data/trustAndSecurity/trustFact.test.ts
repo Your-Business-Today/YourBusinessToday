@@ -34,9 +34,16 @@ describe('the facts the trust and security page reads', () => {
 	});
 
 	it('takes a lapsed fact off the page and shows it as still to confirm', () => {
+		const lapsedCertificate = { ...certificate, lapsesOn: '2026-12-07' };
+		const text = pageText([lapsedCertificate]);
+		expect(text).not.toContain(lapsedCertificate.statement);
+		expect(text).toContain('[To confirm: certificate number and level');
+	});
+
+	it('claims no restore test once the last one recorded has lapsed', () => {
 		const text = pageText([lapsedRestoreTest]);
 		expect(text).not.toContain(lapsedRestoreTest.statement);
-		expect(text).toContain('[To confirm: the date the last restore test was run');
+		expect(text).toContain('Restore tests: none is on record.');
 	});
 
 	it('keeps a fact on the last day before it lapses', () => {

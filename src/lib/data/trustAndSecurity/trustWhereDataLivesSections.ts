@@ -1,8 +1,13 @@
 import { portalHosting, siteHosting } from '$lib/data/legal/hostingStatement';
 import type { LegalSection } from '$lib/data/legalDocument';
-import { openFact } from './openFact';
 import { trustFactKeys } from './trustFactKeys';
 import { trustFactLine, type FactsInForce } from './trustFactLine';
+
+function restoreTestLine(facts: FactsInForce): string {
+	const lastRestoreTest = facts.get(trustFactKeys.lastRestoreTest);
+	if (lastRestoreTest === undefined) return 'Restore tests: none is on record.';
+	return `Restore tests: ${trustFactLine(facts, trustFactKeys.lastRestoreTest, 'the date the last restore test was run')}`;
+}
 
 function whereDataLivesSection(facts: FactsInForce): LegalSection {
 	return {
@@ -12,10 +17,10 @@ function whereDataLivesSection(facts: FactsInForce): LegalSection {
 			`${siteHosting} What you keep there, such as your Books, your Business Brain, your Boardroom and your workflow map, is kept apart from every other client by checks on every record.`
 		],
 		listItems: [
-			'Encryption: everything is encrypted on the way (TLS 1.2 or higher) and where it is kept, backups included.',
-			'Backups for portals: automatic, copied to a second Azure region, kept 35 days for point-in-time restore, with weekly backups kept 12 weeks and monthly backups 12 months.',
+			'Encryption: everything is encrypted on the way (TLS 1.2 or higher) and where it is kept, backups included. Each portal database has Azure’s transparent data encryption on, with keys Microsoft manages.',
+			'Backups for portals: automatic and geo-redundant, copied to a second region in the European Union, kept 35 days for point-in-time restore, with weekly copies kept 12 weeks and monthly copies 12 months.',
 			'Backups for yourbusiness.today: the database is backed up every day.',
-			`Restore tests: at least every six months, each one recorded. ${trustFactLine(facts, trustFactKeys.lastRestoreTest, 'the date the last restore test was run, for the portals and for yourbusiness.today')}`
+			restoreTestLine(facts)
 		]
 	};
 }
@@ -27,7 +32,8 @@ const accessSection: LegalSection = {
 		'Roles: each person sees only what their role and their projects allow, whichever way they come in.',
 		'Client logins: a client’s people see their own business’s records and nothing else.',
 		'Leavers: access is removed on the day someone stops working on your system.',
-		`Two-step sign-in: every administrative and privileged account uses it. ${openFact('whether it is on for client logins to the portals and to yourbusiness.today')}`,
+		'Two-step sign-in on yourbusiness.today: everyone can add an authenticator app or a code emailed to them, and YBT staff and administrators must. Once it is added, a password alone opens nothing.',
+		'Two-step sign-in on the client portals: not yet.',
 		'YBT staff: we see a client’s work only on projects we are on, and every change we make is recorded with our name.'
 	]
 };
