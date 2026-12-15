@@ -1,5 +1,6 @@
 import { madeUpBrainPageIds } from '../madeUp/madeUpBusinessBrain';
 import { portalBillingHolding } from '../madeUp/madeUpPortalBilling';
+import { firstTermsAgreements } from './firstTermsPagesAgreed';
 import { leadViewHolding } from './leadViewHolding';
 import { leadExportAgreements } from './leadExportPagesAgreed';
 import { meetingSavingsAgreement } from './meetingSavings';
@@ -71,5 +72,6 @@ export const leadViewAgreements: PageAgreement[] = [
 	portalBrainAgreement,
 	portalBrainPageAgreement,
 	...leadExportAgreements,
-	meetingSavingsAgreement
+	meetingSavingsAgreement,
+	...firstTermsAgreements
 ];
