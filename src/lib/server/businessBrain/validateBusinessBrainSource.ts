@@ -1,5 +1,6 @@
 import { businessBrainLimits, type BusinessBrainSourceGiven } from '$lib/data/businessBrainRules';
 import { lengthRefusal } from './businessBrainFieldRefusals';
+import { sourceKindRefusal, validateSourceKind } from './validateSourceKind';
 import { trimmedText } from '$lib/data/trimmedText';
 import { validateRecordId } from '$lib/data/isUuid';
 
@@ -28,5 +29,7 @@ function validateNewSource(title: string, input: Record<string, unknown>): Busin
 		lengthRefusal('sourceOrigin', origin, longestOrigin, false) ??
 		lengthRefusal('sourceSummary', summary, longestSourceSummary, false);
 	if (refusal !== null) return refusal;
-	return { title, origin, summary };
+	const kind = validateSourceKind(input.sourceKind);
+	if (kind === null) return sourceKindRefusal;
+	return { title, origin, summary, kind };
 }

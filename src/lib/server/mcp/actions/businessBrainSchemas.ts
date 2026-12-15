@@ -1,5 +1,7 @@
 import { businessBrainLimits, businessBrainPartKinds, businessBrainReadLimits } from '$lib/data/businessBrainRules';
 import { businessBrainFileLimits } from '$lib/data/businessBrainFileRules';
+import { sourceKindField } from './sourceKindField';
+import { leadToFileForField } from '../leadOrganisationFiling';
 import { objectSchema, proseField, textField } from '../actionTypes';
 
 const { longestTitle, longestSummary, longestSlug, longestKind, longestSourceTitle, longestOrigin, longestSourceSummary } =
@@ -15,6 +17,7 @@ export const sourceNamingFields = {
 			`the mailbox and subject of a mail thread, the Teams team and channel, or a file name — at most ${longestOrigin} characters`
 	),
 	sourceSummary: textField(`What the source is, in a sentence — at most ${longestSourceSummary} characters`),
+	sourceKind: sourceKindField,
 	sourceId: textField('A source filed before, as an earlier filing gave it back; leave out when naming a new source')
 };
 
@@ -47,8 +50,8 @@ export const newPageFields = {
 export const newPageRequiredFields = ['part', 'kind', 'title', 'body'];
 
 export const fileBusinessBrainPageSchema = objectSchema(
-	{ organisationId: organisationField, ...newPageFields },
-	['organisationId', ...newPageRequiredFields]
+	{ organisationId: organisationField, clientId: leadToFileForField, ...newPageFields },
+	newPageRequiredFields
 );
 
 export const fileBusinessBrainRevisionSchema = objectSchema(

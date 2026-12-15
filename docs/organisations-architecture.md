@@ -213,6 +213,42 @@ Today says, so the steps can change without sending anyone a new prompt.
   the business. Only a person's Claude can list a chat's connectors, so this is the connector's own command;
   the organisation's Details tab shows the list.
 
+### Every source says what kind it is (migration `0470`)
+
+What is kept about a business came from one of three kinds of place: **public** (a website, Companies House),
+**told** (a person said it and nothing has checked it) or **own systems** (the business's own systems, files and
+mail). `src/lib/data/sourceKind.ts` states the kinds once. A brain source carries its kind
+(`business_brain_sources.kind`) and a map version the kind it was drawn from
+(`workflow_map_versions.source_kind`); every filing takes it as `sourceKind`, and one that names none is own
+systems. Every brain page and every map shows it, on the site and through the connector, and a told source reads
+as not verified.
+
+The first terms hold back only own systems. For a lead that has not accepted them, the runs that read its systems
+and the file uploads are refused as before, and a filing is refused only when a source it names, new or filed
+before, is of its own systems or it names none (`src/lib/server/leadFirstTerms/sourceKindsFiled.ts`, asked by
+`src/lib/server/mcp/leadFirstTermsGate.ts`). A page from its website, or a map drawn from what its owner said on a
+call, is kept before it accepts. The brain check reads "told and never verified" from the kind.
+
+Everything kept before the migration reads as own systems, except a brain source that says nowhere it can be
+read, which the migration marks told once.
+
+### A lead's organisation opens by itself (no migration)
+
+Nobody presses anything to give a lead its organisation. It opens the first time something is filed for it:
+
+- **Its research.** When a firm joins the register as a lead (`addProspectAsLead`, the one command every door
+  calls), what was found about it before first contact is filed into its own brain, one public page per finding
+  (`src/lib/server/prospectResearch/fileResearchOnLead.ts`, the page shape in
+  `src/lib/data/prospectResearch/researchPages.ts`). A finding already filed is not filed again, so finding the lead
+  on the register a second time changes nothing.
+- **The first filing through the connector.** `file_business_brain_page`, `file_business_brain_pages`,
+  `file_business_brain_domain` and `file_workflow_map` take a lead's `clientId` in place of `organisationId`. The
+  dispatcher opens the lead's organisation and files into it (`src/lib/server/mcp/leadOrganisationOpening.ts`),
+  before the first terms are asked, so material of the lead's own systems is still held. Staff only.
+
+Both go through `openLeadOrganisation`, which still answers the press on a lead's tabs and `open_lead_organisation`
+for linking an organisation that already exists under another name.
+
 ### The company context, retired
 
 The company context came before the workflow map and did the same job: versions, marks, confirmation and

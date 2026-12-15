@@ -1,4 +1,5 @@
 import { completeJoineryMap } from '$lib/server/workflowMap/mapGaps/tests/joineryMap';
+import { sourceKind } from '$lib/data/sourceKind';
 import { domainWordsOf } from '$lib/data/domainWords';
 import { organisationDomainOf } from '../../organisationDomainOf';
 import { readDomainPageFacts } from '$lib/data/businessBrainDomainFacts';
@@ -47,7 +48,7 @@ export function completeJoineryPages(): DomainPage[] {
 
 /** Today's joinery map, as filed. */
 export function joineryMapVersion(): WorkflowMapVersion {
-	return { ...completeJoineryMap(), versionNumber: 1, recordedAt: '2026-11-13T09:00:00Z' };
+	return { ...completeJoineryMap(), versionNumber: 1, recordedAt: '2026-11-13T09:00:00Z', sourceKind: sourceKind.ownSystems };
 }
 
 /** The joinery pages with one page put in place of the page of the same slug, or added. */

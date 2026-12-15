@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { sourceKind } from '$lib/data/sourceKind';
 import { strayWorkflowStation, workflowStanding, workflowsOfProduct, workflowsOnMap } from './mapWorkflows';
 import { amendableMap, amended, plainStation, refusalOf } from './tests/amendableMap';
 import { stationState, type MapWorkflow, type WorkflowMapVersion } from './workflowMap';
@@ -15,7 +16,7 @@ const liveStation = (key: string) => ({ ...plainStation(key), state: stationStat
 
 function mapWithLive(liveKeys: string[]): WorkflowMapVersion {
 	const draft = amended({ workflows: [billAudit], stations: liveKeys.map((key) => ({ station: liveStation(key), lineKey: null, afterKey: null })) }).draft;
-	return { ...draft, versionNumber: 1, recordedAt: '2026-12-15T09:00:00Z' };
+	return { ...draft, versionNumber: 1, recordedAt: '2026-12-15T09:00:00Z', sourceKind: sourceKind.ownSystems };
 }
 
 describe('where a workflow stands on a map', () => {
@@ -55,7 +56,7 @@ describe('the workflows a product delivers', () => {
 	const portalId = 'product-portal';
 	const inPortal = { station: { ...plainStation('claim'), state: stationState.planned, productId: portalId }, lineKey: null, afterKey: null };
 	const payroll = { ...billAudit, key: 'payroll', stationKeys: ['share-invoice'] };
-	const after = { ...amended({ workflows: [billAudit, payroll], stations: [inPortal] }).draft, versionNumber: 1, recordedAt: '2026-12-15T09:00:00Z' };
+	const after = { ...amended({ workflows: [billAudit, payroll], stations: [inPortal] }).draft, versionNumber: 1, recordedAt: '2026-12-15T09:00:00Z', sourceKind: sourceKind.ownSystems };
 	const maps = { before: null, after, productNames: { [portalId]: 'Harbour Lane Portal' } };
 
 	it('are those that pass a station the AI-first map puts in that product, and no others', () => {

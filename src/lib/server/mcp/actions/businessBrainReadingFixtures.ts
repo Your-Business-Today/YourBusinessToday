@@ -1,4 +1,5 @@
 import { businessBrainActions } from './businessBrainActions';
+import { sourceKind } from '$lib/data/sourceKind';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
@@ -14,7 +15,7 @@ export const openingHours = {
 	updatedAt: '2026-11-03T09:00:00Z'
 };
 
-export const staffHandbook = { sourceId: 'source-1', title: 'Staff handbook', origin: 'handbook.pdf', summary: '', filedAt: '2026-11-03T09:00:00Z' };
+export const staffHandbook = { sourceId: 'source-1', title: 'Staff handbook', origin: 'handbook.pdf', summary: '', kind: sourceKind.ownSystems, filedAt: '2026-11-03T09:00:00Z' };
 
 export const nigelOnJewel = {
 	accountId: 'nigel',

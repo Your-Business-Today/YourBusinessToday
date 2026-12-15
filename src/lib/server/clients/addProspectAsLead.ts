@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { createClient } from './createClient';
 import { emptyCompanyProfile } from './companyProfile';
 import { findClientByCompanyNumber, findNumberlessClientByName, stampCompanyNumber } from './findClientByNumber';
+import { fileResearchOnLead } from '$lib/server/prospectResearch/fileResearchOnLead';
 import { postcodeIn } from '$lib/data/postcode';
 import type { ProspectSeed } from '$lib/data/prospectRules';
 
@@ -18,11 +19,22 @@ export function readProspectSeed(formData: FormData): ProspectSeed {
 	};
 }
 
+/**
+ * Puts the firm on the register as a lead, or finds it there, and files what was found about it before first
+ * contact into its own brain, opening its organisation for that with no press.
+ */
 export async function addProspectAsLead(
 	supabase: SupabaseClient,
 	prospect: ProspectSeed,
 	actorAccountId: string
 ): Promise<AddProspectOutcome> {
+	const outcome = await listProspectAsLead(supabase, prospect, actorAccountId);
+	const { clientId } = outcome;
+	await fileResearchOnLead({ clientId, companyNumber: prospect.companyNumber, actorAccountId });
+	return outcome;
+}
+
+async function listProspectAsLead(supabase: SupabaseClient, prospect: ProspectSeed, actorAccountId: string): Promise<AddProspectOutcome> {
 	const existingClientId = await findClientByCompanyNumber(supabase, prospect.companyNumber);
 	if (existingClientId !== null) return { clientId: existingClientId, wasAlreadyListed: true };
 	const numberlessClientId = await findNumberlessClientByName(supabase, prospect.name);

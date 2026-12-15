@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { sourceKind } from '$lib/data/sourceKind';
 import { juneWorkflowMapInput } from '$lib/server/workflowMap/juneMap/juneWorkflowMap';
 import { validateWorkflowMap } from '$lib/server/workflowMap/validateWorkflowMap';
 import { describeWorkflowMap } from './describeWorkflowMap';
@@ -25,7 +26,7 @@ const enquiry = { whatArrives: 'Subcontractor enquiry', arrivesFrom: 'a subcontr
 function juneWith(arrivals: WorkflowMapVersion['arrivals']): WorkflowMapVersion {
 	const draft = validateWorkflowMap(juneWorkflowMapInput());
 	if ('refusal' in draft) throw new Error(draft.refusal);
-	return { ...draft, lines: [...draft.lines, bankFeed], arrivals, versionNumber: 2, recordedAt: '2026-11-13T05:00:00Z' };
+	return { ...draft, lines: [...draft.lines, bankFeed], arrivals, versionNumber: 2, recordedAt: '2026-11-13T05:00:00Z', sourceKind: sourceKind.ownSystems };
 }
 
 const surroundings = { productNames: new Map<string, string>(), standings: {}, confirmation: null };

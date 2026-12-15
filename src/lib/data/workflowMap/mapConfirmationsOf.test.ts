@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { sourceKind } from '$lib/data/sourceKind';
 import { confirmationOf, confirmedBeforeOf } from './mapConfirmationsOf';
 import type { MapConfirmation } from './mapConfirmed';
 import type { WorkflowMapVersion } from './workflowMap';
@@ -10,7 +11,7 @@ const confirmed: MapConfirmation[] = [
 	{ stage: 'before', versionNumber: 2, confirmedAt }
 ];
 const mapOf = (stage: 'before' | 'after', versionNumber: number) =>
-	({ stage, versionNumber, recordedAt: confirmedAt, lines: [], handovers: [], arrivals: [], workflows: [] }) satisfies WorkflowMapVersion;
+	({ stage, versionNumber, recordedAt: confirmedAt, sourceKind: sourceKind.ownSystems, lines: [], handovers: [], arrivals: [], workflows: [] }) satisfies WorkflowMapVersion;
 
 describe('which versions of a workflow map the client confirmed', () => {
 	it('finds the confirmation of the very version shown, and none for a version filed since', () => {

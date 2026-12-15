@@ -5,7 +5,7 @@ import { madeUpTogether, type MadeUpData } from '../standIn/madeUpData';
 import { quotedCompanyId, quotesKept } from '../madeUp/madeUpQuotes';
 import type { PageAgreement } from './pageAgreement';
 
-const whatTheCheckFinds = ['2 candidates open.', 'Thin page', 'How a quote is written', 'How an invoice is raised'];
+const whatTheCheckFinds = ['3 candidates open.', 'Thin page', 'Told and never verified', 'How a quote is written', 'How an invoice is raised'];
 
 function clientWithBrain(): MadeUpData {
 	const world = quotesKept();
@@ -21,7 +21,7 @@ export const organisationBrainAgreement: PageAgreement = {
 		'Your Business Brain for an organisation: the brain drawn, its pages, its kept files, and a Check tab counting what the brain check finds open across every page, each candidate with the pages it names and a press to keep it as it is with a reason.',
 	visits: [
 		{
-			name: 'the Check tab with two thin pages open',
+			name: 'the Check tab with two thin pages and one told and never verified',
 			address: `/organisations/${madeUpOrganisationId}/business-brain?tab=check`,
 			isSignedIn: true,
 			isEmpty: false,
@@ -37,7 +37,7 @@ export const companyBrainAgreement: PageAgreement = {
 	agreed: "A company's Business Brain tab on YBT's register: its brain, pages, files and Check tab, as its own organisation holds them.",
 	visits: [
 		{
-			name: 'a client whose brain check finds two thin pages',
+			name: 'a client whose brain check finds two thin pages and one told and never verified',
 			address: `/clients/${quotedCompanyId}/brain?tab=check`,
 			isSignedIn: true,
 			isEmpty: false,

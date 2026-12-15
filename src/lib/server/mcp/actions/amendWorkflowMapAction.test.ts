@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { sourceKind } from '$lib/data/sourceKind';
 import { fakeMapDatabase } from '$lib/server/workflowMap/juneMap/fakeMapDatabase';
 import { juneDraft } from '$lib/server/workflowMap/juneMap/juneDraft';
 import { fileWorkflowMap } from '$lib/server/workflowMap/fileWorkflowMap';
@@ -28,7 +29,8 @@ async function filedJuneMap(): Promise<McpCaller> {
 	await fileWorkflowMap(supabase, {
 		organisationId,
 		recordedBy: 'james',
-		draft: juneDraft()
+		draft: juneDraft(),
+		sourceKind: sourceKind.ownSystems
 	});
 	return { accountId: 'james', supabase } as unknown as McpCaller;
 }

@@ -1,5 +1,6 @@
 import { formatBritishDate } from '$lib/data/britishDate';
 import { countOf } from '$lib/data/countOf';
+import { sourceKindSentence } from '$lib/data/sourceKind';
 import type { BusinessBrainLinkRead } from '$lib/server/businessBrain/readBusinessBrainPageLinks';
 import type { BusinessBrainRevisionEntry } from '$lib/server/businessBrain/readBusinessBrainPageHistory';
 import type { BusinessBrainSourceRead } from '$lib/server/businessBrain/readBusinessBrainPageWhole';
@@ -13,7 +14,8 @@ export function sourceSection(source: BusinessBrainSourceRead | null): string[] 
 	const origin = source.origin === '' ? [] : [`- Where it can be found: ${source.origin}`];
 	const summary = source.summary === '' ? [] : [`- What it is: ${source.summary}`];
 	const filed = `- Filed ${formatBritishDate(source.filedAt)} (source id ${source.sourceId})`;
-	return ['', '## Source', `**${source.title}**`, ...origin, ...summary, filed];
+	const kind = `- Kind of source: ${sourceKindSentence(source.kind)}`;
+	return ['', '## Source', `**${source.title}**`, kind, ...origin, ...summary, filed];
 }
 
 /** The page's facts, one to a line, or nothing when it has none. */

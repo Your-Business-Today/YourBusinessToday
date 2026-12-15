@@ -85,7 +85,7 @@
 {/if}
 {#if shownView !== null && shownLineMap !== null && shownMap !== null}
 	<WorkflowMapPanel map={shownLineMap} label={mapLabelOf(shownView)} legendItems={legendItemsOf(shownMap)} layout={drawn.layout}
-		selectedStationId={details?.key} onChooseStation={chooseStation} />
+		drawnFrom={shownMap.sourceKind} selectedStationId={details?.key} onChooseStation={chooseStation} />
 	{#if details !== null}
 		<StationPanel {details} {stationDomain} {organisationId} />
 	{/if}

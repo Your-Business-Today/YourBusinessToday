@@ -3,9 +3,10 @@ export function noLeadOrganisationWords(companyName: string, clientId: string) {
 	return {
 		message:
 			`${companyName} has no organisation of its own yet, so nothing has been built for them here. ` +
-			'Open its organisation, then ask your Claude to set its domain and map its workflows.',
+			'It opens by itself the first time something is filed for it: its research when it joins the register from the Pipeline, ' +
+			'or the first page, domain or map your Claude files for it. You can also open it now.',
 		prompt:
-			`Open the organisation for ${companyName} (client id ${clientId}) on Your Business Today, ` +
-			'then set its domain and map its workflows. Show me what you find before filing anything.'
+			`Set the domain and map the workflows of ${companyName} on Your Business Today, filing for it by its client id ${clientId}: ` +
+			'its organisation opens by itself with the first thing filed. Show me what you find before filing anything.'
 	};
 }

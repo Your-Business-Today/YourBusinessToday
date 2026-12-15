@@ -4,6 +4,7 @@ import { trimmedText } from '$lib/data/trimmedText';
 const { mostPagesPerCall } = businessBrainFilingLimits;
 
 const sourceFieldNames = ['sourceTitle', 'sourceOrigin', 'sourceSummary', 'sourceId'] as const;
+const sharedSourceFieldNames = [...sourceFieldNames, 'sourceKind'] as const;
 
 /** One page of a list as it was given, its values not yet checked. */
 export type BusinessBrainPageEntry = Record<string, unknown>;
@@ -33,7 +34,7 @@ export function namesASource(input: Record<string, unknown>): boolean {
 
 /** The source fields of the input alone, to stand in for a page's own. */
 export function sourceFieldsOf(input: Record<string, unknown>): Record<string, unknown> {
-	return Object.fromEntries(sourceFieldNames.map((fieldName) => [fieldName, input[fieldName]]));
+	return Object.fromEntries(sharedSourceFieldNames.map((fieldName) => [fieldName, input[fieldName]]));
 }
 
 /** The page entry's title, to say which page an answer is about. */

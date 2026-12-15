@@ -1,3 +1,4 @@
+import { sourceKind } from '$lib/data/sourceKind';
 import { deadlinesHolding } from './madeUpDeadlines';
 import { madeUpOrganisationId } from './madeUpStaffMember';
 import { madeUpTogether, type MadeUpData, type MadeUpRow } from '../standIn/madeUpData';
@@ -45,7 +46,7 @@ function pageRow({ id, title, summary, keeping }: MadeUpPage, organisationId: st
 /** The tables of a brain switched on for the organisation: two process pages in use, short enough for its check to list, and one retired into the first. */
 export function businessBrainTablesOf(organisationId: string): MadeUpData['tables'] {
 	const held = { organisation_id: organisationId };
-	const source = { ...held, id: sourceId, title: 'Call with the office manager', origin: 'Notes of the call on 28 November 2026', summary: 'How the office prices and bills a job.', filed_at: '2026-11-28T15:00:00Z' };
+	const source = { ...held, id: sourceId, title: 'Call with the office manager', origin: 'Notes of the call on 28 November 2026', summary: 'How the office prices and bills a job.', kind: sourceKind.told, filed_at: '2026-11-28T15:00:00Z' };
 	return {
 		organisation_modules: [{ ...held, module: 'business_brain', is_on: true }],
 		business_brains: [held],

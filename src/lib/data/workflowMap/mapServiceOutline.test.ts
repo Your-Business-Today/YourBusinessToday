@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { sourceKind } from '$lib/data/sourceKind';
 import { outlineMapServices } from './mapServiceOutline';
 import type { MapStation, StationState, WorkflowMapVersion } from './workflowMap';
 
@@ -13,7 +14,7 @@ const portal = 'product-portal';
 const map: WorkflowMapVersion = {
 	stage: 'after',
 	versionNumber: 2,
-	recordedAt: '2026-11-13T06:00:00Z',
+	recordedAt: '2026-11-13T06:00:00Z', sourceKind: sourceKind.ownSystems,
 	lines: [
 		{ key: 'estimator', name: 'Estimator', kind: 'role', stations: [station('price-job', 'planned', portal), station('send-quote', 'ours', portal)] },
 		{

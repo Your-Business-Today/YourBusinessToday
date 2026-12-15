@@ -1,4 +1,5 @@
 import { isBrainCheckKind } from '$lib/data/brainCheck';
+import { sourceKind } from '$lib/data/sourceKind';
 import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { brainCheckCandidates } from './brainCheckCandidates';
 import { keptKeyOf, type BrainCheckHeld, type CheckedPage } from './brainCheckHeld';
@@ -10,7 +11,7 @@ type PageRow = { id: string; title: string; slug: string; body: string; source_i
 
 const mostPagesChecked = 2000;
 
-/** What the brain check finds open across the organisation's own pages in use; nothing until 0460 and 0463 have run. */
+/** What the brain check finds open across the organisation's own pages in use; nothing until 0460, 0463 and 0470 have run. */
 export async function readBrainCheck(supabase: SupabaseClient, organisationId: string): Promise<BrainCheckCandidate[]> {
 	try {
 		return brainCheckCandidates(await readBrainCheckHeld(supabase, organisationId));
@@ -56,9 +57,9 @@ async function readPagesInUse(supabase: SupabaseClient, organisationId: string):
 	return (data ?? []) as PageRow[];
 }
 
-/** The sources that say nowhere they can be read: what a person told a Claude. */
+/** The sources of the told kind: what a person said, checked against nothing. */
 async function readToldSourceIds(supabase: SupabaseClient, organisationId: string): Promise<Set<string>> {
-	const { data, error } = await supabase.from('business_brain_sources').select('id').eq('organisation_id', organisationId).eq('origin', '');
+	const { data, error } = await supabase.from('business_brain_sources').select('id').eq('organisation_id', organisationId).eq('kind', sourceKind.told);
 	if (error) throw error;
 	return new Set((data ?? []).map((row) => row.id as string));
 }

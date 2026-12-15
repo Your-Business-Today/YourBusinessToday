@@ -5,12 +5,12 @@ type Row = Record<string, unknown>;
 const tableNames = ['workflow_map_versions', 'workflow_map_lines', 'workflow_map_stations', 'workflow_map_handovers', 'workflow_map_arrivals', 'workflow_map_workflows'] as const;
 type TableName = (typeof tableNames)[number];
 type Tables = Record<TableName, Row[]>;
-type FilingArguments = { target_organisation: string; recorder: string; map: WorkflowMapDraft };
+type FilingArguments = { target_organisation: string; recorder: string; map: WorkflowMapDraft; kind_of_source?: string };
 type Answer = { data: unknown; error: null };
 
 const filedAt = '2026-11-13T05:00:00Z';
 
-/** A stand-in for the database in tests: file_workflow_map writes rows as migrations 0210, 0215 and 0461 do, and they read back. */
+/** A stand-in for the database in tests: file_workflow_map writes rows as migrations 0210, 0215, 0461 and 0470 do, and they read back. */
 export function fakeMapDatabase(): SupabaseClient {
 	const tables = Object.fromEntries(tableNames.map((tableName) => [tableName, [] as Row[]])) as Tables;
 	const supabase = {
@@ -20,12 +20,12 @@ export function fakeMapDatabase(): SupabaseClient {
 	return supabase as unknown as SupabaseClient;
 }
 
-function fileInto(tables: Tables, { target_organisation, map }: FilingArguments): number {
+function fileInto(tables: Tables, { target_organisation, map, kind_of_source }: FilingArguments): number {
 	const versions = tables.workflow_map_versions;
 	const earlier = versions.filter((row) => row.organisation_id === target_organisation && row.stage === map.stage);
 	const versionNumber = earlier.length + 1;
 	const versionId = crypto.randomUUID();
-	versions.push({ id: versionId, organisation_id: target_organisation, stage: map.stage, version_number: versionNumber, recorded_at: filedAt });
+	versions.push({ id: versionId, organisation_id: target_organisation, stage: map.stage, version_number: versionNumber, recorded_at: filedAt, source_kind: kind_of_source });
 	const stationIds = new Map<string, string>();
 	map.lines.forEach((line, index) => fileLine(tables, { versionId, line, position: index + 1, stationIds }));
 	map.handovers.forEach((handover, index) =>

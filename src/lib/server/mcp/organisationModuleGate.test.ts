@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { actionsFor } from './actionRegistry';
 import { isGatedByModuleRule, moduleAction, moduleNotSwitchedOn, moduleOrganisationField } from './organisationModuleGate';
 import { objectSchema, type McpAction } from './actionTypes';
+import { filingsThatOpenALeadsOrganisation } from './leadOrganisationFiling';
 import { organisationModules, type OrganisationModule } from '$lib/data/organisationModules';
 import type { AccountStanding } from './resolveAccountStanding';
 import type { McpCaller } from './resolveMcpCaller';
@@ -67,10 +68,11 @@ describe('every connector action of a module asks the one rule', () => {
 		expect(ungated.map((action) => action.name)).toEqual([]);
 	});
 
-	it('names the organisation it works on', () => {
+	it('names the organisation it works on, or the lead whose organisation its filing opens', () => {
 		const moduleActions = everyAction.filter((action) => action.module !== undefined);
 		const isNamed = ({ inputSchema }: McpAction) => (inputSchema.required as string[]).includes(moduleOrganisationField);
-		const unnamed = moduleActions.filter((action) => !isNamed(action));
+		const opensALeads = ({ name }: McpAction) => filingsThatOpenALeadsOrganisation.has(name);
+		const unnamed = moduleActions.filter((action) => !isNamed(action) && !opensALeads(action));
 		expect(unnamed.map((action) => action.name)).toEqual([]);
 	});
 });

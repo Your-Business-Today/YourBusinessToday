@@ -15,7 +15,7 @@ const pageFaults: PageFault[] = [
 	{
 		kind: brainCheckKind.toldNeverVerified,
 		isFound: (page) => page.wasTold && page.lastCheckedOn === null,
-		findingOf: (title) => `"${title}" was told to a Claude, its source says nowhere it can be read, and nobody has checked it since.`
+		findingOf: (title) => `"${title}" came from what a person told us, and nobody has checked it since.`
 	},
 	{
 		kind: brainCheckKind.stale,
