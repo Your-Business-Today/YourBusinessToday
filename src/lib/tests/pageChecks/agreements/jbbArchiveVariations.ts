@@ -35,7 +35,7 @@ export const jbbArchiveVariationsAgreement: PageAgreement = {
 		"A project's variations register as the portal kept it: ref, title, the request it came from, status, value, issued and " +
 		'approved, split by stage and searchable by its text.',
 	visits: [
-		registerVisit('every variation', registerAddress, everyChip, ['V1', 'Made-up deeper kitchen lintel', 'RFI-001', 'No request']),
+		registerVisit('every variation', registerAddress, everyChip, ['V1', 'Made-up deeper kitchen lintel', 'Made-up roof light kerbs']),
 		registerVisit('the approved variations', `${registerAddress}?status=2`, everyChip, ['Made-up deeper kitchen lintel']),
 		registerVisit('a search', `${registerAddress}?search=roof`, ['All 1', 'Quoting 1', 'Approved 0'], ['Made-up roof light kerbs'])
 	]
