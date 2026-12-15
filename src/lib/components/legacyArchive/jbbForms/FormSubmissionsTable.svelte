@@ -13,7 +13,7 @@
 	const columns: RecordsColumn<ArchivedFormSubmission>[] = [
 		{ key: 'received', label: 'Received' },
 		{ key: 'form', label: 'Form' },
-		{ key: 'from', label: 'From' },
+		{ key: 'from', label: 'From', isWideOnly: true },
 		{ key: 'folder', label: 'Filed under', isWideOnly: true },
 		{ key: 'how', label: 'Came by', isWideOnly: true },
 		{ key: 'status', label: 'Status' }
@@ -25,8 +25,11 @@
 <RecordsTable label="Forms received" {columns} rows={submissions} keyOf={(submission) => submission.submissionId} {hrefOf} {emptyMessage}>
 	{#snippet cells(submission)}
 		<RecordsCell label="Received">{keptDateOf(submission.submittedAt)}</RecordsCell>
-		<RecordsCell kind="link" label="Form"><a href={hrefOf(submission)} class="hover:text-negative">{submission.formTitle}</a></RecordsCell>
-		<RecordsCell label="From">{keptTextOf(submission.submitterName)}</RecordsCell>
+		<RecordsCell kind="link" label="Form">
+			<a href={hrefOf(submission)} class="hover:text-negative">{submission.formTitle}</a>
+			<span class="block text-xs text-ink-subtle md:hidden">{keptTextOf(submission.submitterName)}</span>
+		</RecordsCell>
+		<RecordsCell label="From" isWideOnly>{keptTextOf(submission.submitterName)}</RecordsCell>
 		<RecordsCell label="Filed under" isWideOnly>{folderNameOf(folders, submission.folderId)}</RecordsCell>
 		<RecordsCell label="Came by" isWideOnly>{submission.linkText}</RecordsCell>
 		<RecordsCell kind="status" label="Status"><Badge label={submission.statusName} tone={submission.statusTone} /></RecordsCell>
