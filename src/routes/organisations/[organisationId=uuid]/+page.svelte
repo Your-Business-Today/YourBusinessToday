@@ -32,6 +32,7 @@
 	<OrganisationOverviewTabs
 		{organisation}
 		connectorAddress={data.connectorAddress}
+		connectorsFound={data.connectorsFound}
 		members={data.members}
 		accountClosures={data.accountClosures ?? []}
 		modules={data.modules}

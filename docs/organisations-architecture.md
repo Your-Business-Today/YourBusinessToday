@@ -198,10 +198,20 @@ portal's Connect your Claude page (`PortalOnePrompt.svelte`) and written out in 
 line names the workflow map. It only connects the client's Claude and tells it to follow what Your Business
 Today says, so the steps can change without sending anyone a new prompt.
 
-- **`get_current_context` points the way.** A person on an organisation is told to call
-  `start_workflow_map_run` with that organisation's id first (`workflowMapRunLine.ts`), whether they ran the
-  one prompt as it reads now, as it was first worded ("Run my company context with Your Business Today."), or
-  said "map the workflows".
+- **`get_current_context` points the way.** A person on an organisation who runs the one prompt, as it reads
+  now or as it was first worded ("Run my company context with Your Business Today."), is told to call
+  `start_onboarding_run` with that organisation's id first (`workflowMapRunLine.ts`). "Map the workflows"
+  still starts `start_workflow_map_run` alone.
+- **`start_onboarding_run` gives one next step** (`describeOnboardingRun.ts`, `onboardingSteps.ts`). It reads
+  where the business stands and takes the steps in order: first terms accepted, connectors found, domain set,
+  Before map filed, AI-first map filed, brain check clear. It hands out the run that takes the step
+  (`start_business_brain_domain_run`, `start_workflow_map_run`, `start_business_brain_check`) and never
+  restates it. On an empty lead the step is a broad first conversation that ends with the connectors
+  recorded; on a business with most of it filed it asks only for what is missing.
+- **The connectors a Claude finds are kept** (`organisation_connectors`, migration 0464) by
+  `record_organisation_connectors`: each by the name the chat gives it, with one sentence on what it holds of
+  the business. Only a person's Claude can list a chat's connectors, so this is the connector's own command;
+  the organisation's Details tab shows the list.
 
 ### The company context, retired
 
