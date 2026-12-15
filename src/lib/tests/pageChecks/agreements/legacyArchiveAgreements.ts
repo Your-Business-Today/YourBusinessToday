@@ -26,6 +26,8 @@ import { jbbArchiveCompanyCalendarAgreement, jbbArchiveProjectActivityAgreement,
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
 import type { PageAgreement } from './pageAgreement';
+import { jbbArchiveDefectAgreement, jbbArchiveDefectsAgreement } from './jbbArchiveDefects';
+import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } from './jbbArchiveBuildingControl';
 import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
 import {
 	jbbArchiveFormFoldersAgreement,
@@ -83,6 +85,10 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveProjectCalendarAgreement,
 	jbbArchiveCompanyCalendarAgreement,
 	jbbArchiveUsefulInformationAgreement,
+	jbbArchiveDefectsAgreement,
+	jbbArchiveDefectAgreement,
+	jbbArchiveBuildingControlAgreement,
+	jbbArchiveInspectionAgreement,
 	jbbArchiveHsAgreement,
 	jbbArchiveHsAuditAgreement,
 	jbbArchiveFormsAgreement,
