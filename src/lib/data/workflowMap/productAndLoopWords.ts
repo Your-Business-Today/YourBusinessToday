@@ -12,7 +12,7 @@ export const productWords = {
 	fixes: 'What goes wrong there today',
 	noSteps: 'No steps yet',
 	nothingGoesWrong: 'Nothing the map says goes wrong',
-	noProducts: 'The After puts no step in one of our products yet.'
+	noProducts: 'The AI-first map puts no step in one of our products yet.'
 } as const;
 
 /** The words of the People in the loop table. */
@@ -24,7 +24,7 @@ export const loopWords = {
 	takenOffTheirHands: 'Taken off their hands',
 	nothing: 'Nothing',
 	noLongerDone: 'no longer done',
-	noRoles: 'The After has no role lines yet.'
+	noRoles: 'The AI-first map has no role lines yet.'
 } as const;
 
 /** A list of steps in one cell: each step, separated, or the word for none. */

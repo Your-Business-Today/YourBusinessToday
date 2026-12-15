@@ -35,7 +35,7 @@ describe('the confirmed workflow map a goal is raised from', () => {
 	it('links a confirmed version of the project’s own organisation, and says so', async () => {
 		const link = await readGoalMapLink(staff, clientProject, { workflowMapVersionId: confirmedVersionId });
 		expect(link).toEqual({ workflowMapVersionId: confirmedVersionId, confirmed });
-		expect(mapLinkSentence(link)).toContain("the After version 2 of the client's confirmed workflow map");
+		expect(mapLinkSentence(link)).toContain("the AI-first version 2 of the client's confirmed workflow map");
 	});
 
 	it('refuses anyone but staff', async () => {

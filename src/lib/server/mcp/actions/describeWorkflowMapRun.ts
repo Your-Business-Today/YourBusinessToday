@@ -17,7 +17,7 @@ const stationsPutRight =
 	'Put right each station the client marked not right; leave a station they marked right exactly as it is, so it keeps its mark.';
 
 const keysKept =
-	'Give every line and station a key of lower-case words joined by hyphens, kept the same in every later version and in Before and After.';
+	'Give every line and station a key of lower-case words joined by hyphens, kept the same in every later version and in Before and AI-first.';
 
 /** The workflow map run: the walk a person's Claude follows on "map the workflows", fitted to what is already filed. */
 export function describeWorkflowMapRun(standing: WorkflowMapRunStanding): string {

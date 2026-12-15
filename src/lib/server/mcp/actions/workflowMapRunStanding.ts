@@ -63,7 +63,7 @@ function stageSentence(standing: WorkflowMapRunStanding): string {
 	const stage = stageToFile(standing);
 	const isFirst = latestMapOf(standing) === null;
 	if (stage === mapStage.before && isFirst)
-		return `${organisation.name} has no product of ours yet, so this first map is the Before: the business as we find it, every station elsewhere. The After is filed as each product ships.`;
+		return `${organisation.name} has no product of ours yet, so this first map is the Before: the business as we find it, every station elsewhere. The AI-first map (stage after) is filed as each product ships.`;
 	if (stage === mapStage.before)
 		return `File it as the next before version. Once one of our products is in use for some of its tasks, file today's map as after instead, with the same keys.`;
 	const productList = products.map((product) => `${product.name} (${product.id})`).join(', ') || 'none yet';

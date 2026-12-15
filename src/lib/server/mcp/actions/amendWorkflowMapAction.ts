@@ -22,13 +22,13 @@ export const amendWorkflowMapAction: McpAction = {
 	audience: 'everyone',
 	isWrite: true,
 	summary:
-		"change one part of an organisation's latest Before or After workflow map, a station, a line, a hand-over or an arrival, " +
+		"change one part of an organisation's latest Before or AI-first workflow map, a station, a line, a hand-over or an arrival, " +
 		'and file the result as the next version without giving the whole map again',
 	guidance:
 		'Use it for a small change while a lead or a client is talking; file_workflow_map files a whole map. Read_workflow_map ' +
 		'gives the keys. Name only what changes: a station is put whole, with its lineKey when it is new or moves; whatever is ' +
 		'not named is carried forward exactly, so an untouched station keeps its mark with the client. Keys stay the same in ' +
-		'Before and After, and amending one stage never touches the other. A station removed takes its hand-overs and arrivals ' +
+		'Before and AI-first, and amending one stage never touches the other. A station removed takes its hand-overs and arrivals ' +
 		"with it; a line is removed only once it holds no stations. File it on the person's yes. Every value is checked against " +
 		'its limit and refused, never cut.',
 	inputSchema: objectSchema({ organisationId: organisationIdField, ...amendWorkflowMapFields }, ['organisationId', 'stage']),

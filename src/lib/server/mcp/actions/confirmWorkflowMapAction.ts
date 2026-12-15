@@ -19,7 +19,7 @@ export const confirmWorkflowMapAction: McpAction = {
 	guidance:
 		'Confirm only when the person says so: confirming tells Your Business Today this is how their business works, and ' +
 		'the services we build for them are raised from it. A confirmed version takes no more marks, a confirmed Before is ' +
-		'kept as the business as we found it, and a later After needs confirming again.',
+		'kept as the business as we found it, and a later AI-first map needs confirming again.',
 	inputSchema: objectSchema(
 		{
 			clientId: clientIdField,

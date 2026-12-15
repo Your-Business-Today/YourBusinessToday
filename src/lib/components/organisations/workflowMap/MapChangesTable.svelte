@@ -11,16 +11,16 @@
 		{ key: 'kind', label: 'Kind', sortValue: (change) => change.kind },
 		{ key: 'role', label: 'Role', sortValue: (change) => change.role },
 		{ key: 'before', label: 'Before' },
-		{ key: 'after', label: 'After', sortValue: (change) => change.after }
+		{ key: 'after', label: 'AI-first', sortValue: (change) => change.after }
 	];
 </script>
 
-<RecordsTable label="What changes from the Before to the After" {columns} rows={changes} keyOf={(change) => change.key} isCardsOnPhone {emptyMessage}>
+<RecordsTable label="What changes from the Before to the AI-first map" {columns} rows={changes} keyOf={(change) => change.key} isCardsOnPhone {emptyMessage}>
 	{#snippet cells(change)}
 		<RecordsCell>{change.what}</RecordsCell>
 		<RecordsCell label="Kind">{change.kind}</RecordsCell>
 		<RecordsCell label="Role">{change.role}</RecordsCell>
 		<RecordsCell label="Before">{change.before}</RecordsCell>
-		<RecordsCell label="After">{change.after}</RecordsCell>
+		<RecordsCell label="AI-first">{change.after}</RecordsCell>
 	{/snippet}
 </RecordsTable>

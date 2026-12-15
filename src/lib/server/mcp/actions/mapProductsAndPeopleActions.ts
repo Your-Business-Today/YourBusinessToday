@@ -16,7 +16,7 @@ import type { WorkflowMapVersion } from '$lib/data/workflowMap/workflowMap';
 
 type FiledMaps = OrganisationWorkflowMaps & { after: WorkflowMapVersion };
 
-const readFromTheAfter = 'Both are read from the After map, as the Products and People in the loop tabs of the Workflow map page show them.';
+const readFromTheAfter = 'Both are read from the AI-first map, as the Products and People in the loop tabs of the Workflow map page show them.';
 
 export const mapProductsAndPeopleActions: McpAction[] = [
 	{
@@ -25,7 +25,7 @@ export const mapProductsAndPeopleActions: McpAction[] = [
 		audience: 'everyone',
 		isWrite: false,
 		summary:
-			"read the products an organisation's After workflow map recommends: each one live or planned, the steps it takes on " +
+			"read the products an organisation's AI-first workflow map recommends: each one live or planned, the steps it takes on " +
 			'with the line each sits on, and what goes wrong today in the hand-overs those steps touch',
 		guidance: `${readFromTheAfter} A product is named by its project, else by where its steps are done (doneIn).`,
 		inputSchema: objectSchema({ organisationId: organisationIdField }, ['organisationId']),
@@ -38,7 +38,7 @@ export const mapProductsAndPeopleActions: McpAction[] = [
 		audience: 'everyone',
 		isWrite: false,
 		summary:
-			"read where people stay in the loop on an organisation's After workflow map: for each role, the steps that stay theirs, " +
+			"read where people stay in the loop on an organisation's AI-first workflow map: for each role, the steps that stay theirs, " +
 			'the steps they do inside one of our products, and the steps taken off their hands since the Before',
 		guidance: readFromTheAfter,
 		inputSchema: objectSchema({ organisationId: organisationIdField }, ['organisationId']),

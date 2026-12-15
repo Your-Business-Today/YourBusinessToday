@@ -79,7 +79,7 @@ describe('amending a workflow map through the connector', () => {
 			stage: 'after',
 			stations: [checkedCover]
 		});
-		expect(noAfter).toContain('no After map filed yet');
+		expect(noAfter).toContain('no AI-first map filed yet');
 		const badKey = await amendWorkflowMapAction.run(caller, {
 			organisationId,
 			stage: 'before',
