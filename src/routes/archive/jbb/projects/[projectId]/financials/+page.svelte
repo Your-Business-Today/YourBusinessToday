@@ -1,7 +1,6 @@
 <script lang="ts">
-	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import FinancialsFootnote from '$lib/components/legacyArchive/jbbFinancials/FinancialsFootnote.svelte';
-	import FinancialsTable from '$lib/components/legacyArchive/jbbFinancials/FinancialsTable.svelte';
+	import FinancialsTables from '$lib/components/legacyArchive/jbbFinancials/FinancialsTables.svelte';
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import { jbbArchiveSite } from '$lib/legacyArchives/jbb/jbbArchiveSite';
 	import { moneyOf } from '$lib/legacyArchives/jbb/valuations/valuationFigures';
@@ -25,8 +24,6 @@
 			only once approved on the Labour tab.
 		</p>
 	{/if}
-	<DashboardPanel>
-		<FinancialsTable lines={financials.lines} total={financials.total} />
-	</DashboardPanel>
+	<FinancialsTables lines={financials.lines} total={financials.total} />
 	<FinancialsFootnote />
 </div>

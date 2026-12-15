@@ -55,15 +55,19 @@ const profitLoss: FinancialsColumn = {
 	toneOf: (figures, isTotal) => (isProfitUnrealised(figures, isTotal) ? 'plain' : signed(figures.profitLoss))
 };
 
-/** The figure columns, in the order the portal's table read across. */
-export const financialsColumns: FinancialsColumn[] = [
+/** The sales side of a line: what it sells for, how far it has been claimed, and what is committed against its target. */
+export const salesSideColumns: FinancialsColumn[] = [
 	money('contractSales', 'Contract Sales Value', false, (figures) => figures.contractSales),
 	percent('salesCompletion', '% Complete', (figures) => figures.salesCompletion),
 	money('claim', 'Claim Value', false, (figures) => figures.claim),
 	money('target', 'Target Cost Value', true, (figures) => figures.target),
 	money('workOrders', 'Work Orders', true, (figures) => figures.workOrders),
 	money('nonWorkOrder', 'Non-WO Cost of Sales', true, (figures) => figures.nonWorkOrder),
-	money('committed', 'Committed Cost of Sales', false, (figures) => figures.committed),
+	money('committed', 'Committed Cost of Sales', false, (figures) => figures.committed)
+];
+
+/** The cost side of a line: what is left of its target, where it is forecast to finish and what it has made. */
+export const costSideColumns: FinancialsColumn[] = [
 	drawdown,
 	overspend,
 	money('forecast', 'Forecasted Cost of Sales', false, (figures) => figures.forecast),
@@ -71,3 +75,6 @@ export const financialsColumns: FinancialsColumn[] = [
 	percent('costCompletion', 'Cost % Complete', (figures) => figures.costCompletion),
 	money('costOfSales', 'Actual Cost of Sales', true, (figures) => figures.costOfSales)
 ];
+
+/** The figure columns, in the order the portal's table read across. */
+export const financialsColumns: FinancialsColumn[] = [...salesSideColumns, ...costSideColumns];

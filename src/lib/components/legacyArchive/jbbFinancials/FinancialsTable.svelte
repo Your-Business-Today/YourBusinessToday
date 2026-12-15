@@ -3,31 +3,26 @@
 	import RecordsCell from '$lib/components/workspace/RecordsCell.svelte';
 	import RecordsTable from '$lib/components/workspace/RecordsTable.svelte';
 	import FinancialsFigureCell from './FinancialsFigureCell.svelte';
-	import { financialsColumns } from '$lib/legacyArchives/jbb/financials/financialsColumns';
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
+	import type { FinancialsColumn } from '$lib/legacyArchives/jbb/financials/financialsColumns';
 	import type { FinancialsLine } from '$lib/legacyArchives/jbb/financials/financialsLines';
 	import type { LineFigures } from '$lib/legacyArchives/jbb/financials/lineFigures';
 
-	let { lines, total }: { lines: FinancialsLine[]; total: LineFigures } = $props();
+	let {
+		label,
+		figureColumns,
+		lines,
+		total
+	}: { label: string; figureColumns: FinancialsColumn[]; lines: FinancialsLine[]; total: LineFigures } = $props();
 
-	let isEveryCentreShown = $state(false);
-
-	const shownLines = $derived(lines.filter((line) => isEveryCentreShown || line.isInPlay));
-	const hiddenCount = $derived(lines.filter((line) => !line.isInPlay).length);
-	const columns: RecordsColumn<FinancialsLine>[] = [
+	const columns: RecordsColumn<FinancialsLine>[] = $derived([
 		{ key: 'code', label: 'Code' },
 		{ key: 'name', label: 'Cost Centre' },
-		...financialsColumns.map(({ key, label, isWideOnly }) => ({ key, label, isFigure: true, isWideOnly }))
-	];
+		...figureColumns.map(({ key, label, isWideOnly }) => ({ key, label, isFigure: true, isWideOnly }))
+	]);
 </script>
 
-{#if hiddenCount > 0}
-	<label class="flex items-center gap-2 text-sm text-ink-subtle">
-		<input type="checkbox" bind:checked={isEveryCentreShown} />
-		Show every cost centre ({hiddenCount} with nothing in them)
-	</label>
-{/if}
-<RecordsTable label="Cost centre financials" {columns} rows={shownLines} keyOf={(line) => line.key} isCardsOnPhone isDense emptyMessage="The export kept no cost centre figures for this project.">
+<RecordsTable {label} {columns} rows={lines} keyOf={(line) => line.key} isCardsOnPhone isDense emptyMessage="The export kept no cost centre figures for this project.">
 	{#snippet cells(line)}
 		<RecordsCell label="Code"><span class="font-mono">{line.code}</span></RecordsCell>
 		<RecordsCell label="Cost Centre">
@@ -35,14 +30,14 @@
 			{#if line.isGroup}<span class="block text-xs text-ink-subtle">{line.codes.join(', ')}</span>{/if}
 			{#if line.isLocked}<Badge label="Locked" tone="neutral" />{/if}
 		</RecordsCell>
-		{#each financialsColumns as column (column.key)}
+		{#each figureColumns as column (column.key)}
 			<FinancialsFigureCell {column} figures={line.figures} />
 		{/each}
 	{/snippet}
 	{#snippet totals()}
 		<RecordsCell>{''}</RecordsCell>
 		<RecordsCell label="Cost Centre">Total</RecordsCell>
-		{#each financialsColumns as column (column.key)}
+		{#each figureColumns as column (column.key)}
 			<FinancialsFigureCell {column} figures={total} isTotal />
 		{/each}
 	{/snippet}
