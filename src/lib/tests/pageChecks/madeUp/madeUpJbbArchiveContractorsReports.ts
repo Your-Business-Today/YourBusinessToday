@@ -57,8 +57,8 @@ const reportTables: MadeUpExport = {
 		{ RequestId: 'mu-cr-rfi', ProjectId: alderRowId, Kind: '0', Status: '1', Number: '4', Reference: 'RFI-004', Title: 'Made-up lintel size', ResponseDue: '2026-11-10' }
 	],
 	VariationOrderQuotes: [
-		{ VariationOrderId: 'mu-cr-v7', ProjectId: alderRowId, Number: '7', Reference: 'VOQ-0007', Title: 'Made-up extra rooflight', Status: '1', IssuedAt: keptMoment('2026-11-02') },
-		{ VariationOrderId: 'mu-cr-v6', ProjectId: alderRowId, Number: '6', Reference: 'VOQ-0006', Title: 'Made-up wider door', Status: '2', ApprovedAt: keptMoment('2026-11-17') }
+		{ VariationOrderQuoteId: 'mu-cr-v7', ProjectId: alderRowId, Number: '7', Reference: 'VOQ-0007', Title: 'Made-up extra rooflight', Status: '1', IssuedAt: keptMoment('2026-11-02') },
+		{ VariationOrderQuoteId: 'mu-cr-v6', ProjectId: alderRowId, Number: '6', Reference: 'VOQ-0006', Title: 'Made-up wider door', Status: '2', ApprovedAt: keptMoment('2026-11-17') }
 	],
 	ArchitectInstructions: [],
 	BuildingControlCases: [

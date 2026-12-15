@@ -16,7 +16,7 @@ export const BidPackageTables = {
 	trades: 'Trades',
 	companyTrades: 'SubcontractorTrades',
 	boqLines: 'BoqLineItems',
-	variations: 'VariationOrders'
+	variations: 'VariationOrderQuotes'
 } as const;
 
 /** A project's bid packages and every row their pages read, kept as the export held them; none for no such project. */
