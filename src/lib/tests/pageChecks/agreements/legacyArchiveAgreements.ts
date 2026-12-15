@@ -1,12 +1,7 @@
 import { jbbArchiveComplianceAgreement, jbbArchiveEmergencyContactsAgreement } from './jbbArchiveCompliance';
 import { jbbArchiveHomeAgreement, jbbArchiveNotYetAgreement } from './jbbArchive';
 import { jbbArchiveProjectSettingsAgreement, jbbArchiveProjectsAgreement } from './jbbArchiveProjects';
-import {
-	jbbArchiveGeneralRegisterAgreement,
-	jbbArchiveRequestAgreement,
-	jbbArchiveRfiRegisterAgreement,
-	jbbArchiveRfisAgreement
-} from './jbbArchiveRequests';
+import { jbbArchiveGeneralRegisterAgreement, jbbArchiveRequestAgreement, jbbArchiveRfiRegisterAgreement, jbbArchiveRfisAgreement } from './jbbArchiveRequests';
 import { jbbArchiveProgressAgreement, jbbArchiveSiteNotesAgreement, jbbArchiveSitePhotosAgreement } from './jbbArchiveProgress';
 import { jbbArchiveContractorsReportAgreement, jbbArchiveContractorsReportsAgreement } from './jbbArchiveContractorsReports';
 import { jbbArchiveProjectLabourAgreement, jbbArchiveWorkersAgreement } from './jbbArchiveLabour';
@@ -25,19 +20,11 @@ import { jbbArchiveBoqAgreement, jbbArchiveCostCodesAgreement, jbbArchiveInvento
 import { jbbArchiveCompanyCalendarAgreement, jbbArchiveProjectActivityAgreement, jbbArchiveProjectCalendarAgreement, jbbArchiveUsefulInformationAgreement } from './jbbArchiveActivity';
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
-import { jbbArchiveProjectTodosAgreement, jbbArchiveTodoAgreement, jbbArchiveTodosAgreement } from './jbbArchiveTodos';
-import { jbbArchiveConversationAgreement, jbbArchiveMessagesAgreement } from './jbbArchiveMessages';
+import { jbbArchiveOfficeAgreements } from './jbbArchiveOfficeAgreements';
 import type { PageAgreement } from './pageAgreement';
 import { jbbArchiveDefectAgreement, jbbArchiveDefectsAgreement } from './jbbArchiveDefects';
 import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } from './jbbArchiveBuildingControl';
 import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
-import { jbbArchiveRightToWorkAgreement, jbbArchiveTrainingAgreement, jbbArchiveWorkstationsAgreement } from './jbbArchiveFormsRegisters';
-import { jbbArchiveFormsAgreements } from './jbbArchiveForms';
-import { jbbArchiveMarketingAgreement, jbbArchiveStrategiesAgreement, jbbArchiveStrategyAgreement } from './jbbArchiveSales';
-import { jbbArchiveCommunicationsAgreements } from './jbbArchiveCommunications';
-import { jbbArchivePoliciesAgreement } from './jbbArchivePolicies';
-import { jbbArchiveManualAgreement, jbbArchiveManualModuleAgreement } from './jbbArchiveManual';
-import { jbbArchiveManualViewAgreement } from './jbbArchiveManualView';
 
 /** The pages that read an old system's archive: its raw tables and files, and the old portal rebuilt over them. */
 export const legacyArchiveAgreements: PageAgreement[] = [
@@ -65,9 +52,6 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveWeekPlannerAgreement,
 	jbbArchiveComplianceAgreement,
 	jbbArchiveEmergencyContactsAgreement,
-	jbbArchiveRightToWorkAgreement,
-	jbbArchiveTrainingAgreement,
-	jbbArchiveWorkstationsAgreement,
 	jbbArchiveValuationAgreement,
 	jbbArchivePaymentCertificatesAgreement,
 	jbbArchiveReconciliationAuditAgreement,
@@ -90,15 +74,6 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveProjectActivityAgreement,
 	jbbArchiveProjectCalendarAgreement,
 	jbbArchiveCompanyCalendarAgreement,
-	jbbArchiveTodosAgreement,
-	jbbArchiveProjectTodosAgreement,
-	jbbArchiveTodoAgreement,
-	jbbArchiveMessagesAgreement,
-	jbbArchiveConversationAgreement,
-	jbbArchivePoliciesAgreement,
-	jbbArchiveManualAgreement,
-	jbbArchiveManualModuleAgreement,
-	jbbArchiveManualViewAgreement,
 	jbbArchiveUsefulInformationAgreement,
 	jbbArchiveDefectsAgreement,
 	jbbArchiveDefectAgreement,
@@ -106,9 +81,5 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveInspectionAgreement,
 	jbbArchiveHsAgreement,
 	jbbArchiveHsAuditAgreement,
-	...jbbArchiveFormsAgreements,
-	jbbArchiveStrategiesAgreement,
-	jbbArchiveStrategyAgreement,
-	jbbArchiveMarketingAgreement,
-	...jbbArchiveCommunicationsAgreements
+	...jbbArchiveOfficeAgreements
 ];
