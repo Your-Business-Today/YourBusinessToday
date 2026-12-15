@@ -16,6 +16,7 @@ export type Goal = {
 	createdBy: string | null;
 	createdAt: string;
 	workflowMapVersionId: string | null;
+	workflowKey: string | null;
 };
 
 export function parseGoalRecord(row: Record<string, unknown>): Goal {
@@ -31,6 +32,7 @@ export function parseGoalRecord(row: Record<string, unknown>): Goal {
 		isAutocomplete: parseGoalAutocomplete(row.is_autocomplete),
 		createdBy: (row.created_by as string) ?? null,
 		createdAt: row.created_at as string,
-		workflowMapVersionId: (row.workflow_map_version_id as string) ?? null
+		workflowMapVersionId: (row.workflow_map_version_id as string) ?? null,
+		workflowKey: (row.workflow_key as string) ?? null
 	};
 }

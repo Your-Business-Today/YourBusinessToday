@@ -48,6 +48,15 @@ export function workflowsToday(maps: OrganisationWorkflowMaps): WorkflowOnMap[] 
 	return workflowsOnMap(today);
 }
 
+/** The workflows a product delivers: those of today that pass a station the AI-first map puts in that product. */
+export function workflowsOfProduct(maps: OrganisationWorkflowMaps, productId: string): WorkflowOnMap[] {
+	const { after } = maps;
+	if (after === null) return [];
+	const stationsInProduct = stationsOf(after.lines).filter((station) => station.productId === productId);
+	const keysInProduct = new Set(stationsInProduct.map((station) => station.key));
+	return workflowsToday(maps).filter(({ workflow }) => workflow.stationKeys.some((stationKey) => keysInProduct.has(stationKey)));
+}
+
 function standingOf(liveCount: number, stationCount: number): WorkflowStanding {
 	if (liveCount === 0) return workflowStanding.notStarted;
 	if (liveCount < stationCount) return workflowStanding.partLive;

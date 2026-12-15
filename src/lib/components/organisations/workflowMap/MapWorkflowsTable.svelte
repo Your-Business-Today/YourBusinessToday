@@ -6,7 +6,7 @@
 	import type { WorkflowOnMap } from '$lib/data/workflowMap/mapWorkflows';
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
 
-	let { workflows }: { workflows: WorkflowOnMap[] } = $props();
+	let { workflows, emptyMessage = workflowWords.noneNamed }: { workflows: WorkflowOnMap[]; emptyMessage?: string } = $props();
 
 	const columns: RecordsColumn<WorkflowOnMap>[] = [
 		{ key: 'workflow', label: workflowWords.workflow, sortValue: ({ workflow }) => workflow.name },
@@ -21,7 +21,7 @@
 	}
 </script>
 
-<RecordsTable label={workflowWords.label} {columns} rows={workflows} keyOf={({ workflow }) => workflow.key} isCardsOnPhone emptyMessage={workflowWords.noneNamed}>
+<RecordsTable label={workflowWords.label} {columns} rows={workflows} keyOf={({ workflow }) => workflow.key} isCardsOnPhone {emptyMessage}>
 	{#snippet cells(onMap)}
 		{@const { workflow } = onMap}
 		<RecordsCell>{workflow.name}</RecordsCell>
