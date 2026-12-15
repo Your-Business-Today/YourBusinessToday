@@ -16,8 +16,9 @@ readonly report="$outputFolder/report.md"
 readonly screenshotsPlace='SCREENSHOTS/'
 readonly commentOpening='<!-- pages as a person sees them -->'
 readonly screenshotsRef="refs/page-checks/pull-${PULL_REQUEST}"
-readonly commentBytesAllowed=60000
-readonly pageHeading='### '
+# GitHub refuses a comment longer than this (it answers 422), so a report of many
+# pages is cut at a whole page and the rest are left to the run's summary.
+readonly commentLimit=60000
 
 if [ ! -f "$report" ]; then
 	echo "The page check wrote no report, so there is nothing to put on the pull request."
@@ -45,28 +46,25 @@ writeTheComment() {
 	} > "$comment"
 }
 
-fitTheComment() {
-	local comment="$1" fitted="$2"
-	local wholeReport="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID:-}"
-	if [ "$(wc -c < "$comment")" -le "$commentBytesAllowed" ]; then
-		cp "$comment" "$fitted"
-		return 0
-	fi
-	LC_ALL=C awk -v allowed="$commentBytesAllowed" -v heading="$pageHeading" -v wholeReport="$wholeReport" '
-		function keepSection() {
+keepWithinTheLimit() {
+	local comment="$1" kept
+	[ "$(wc -c < "$comment")" -le "$commentLimit" ] && return 0
+	kept="$(mktemp)"
+	awk -v limit="$((commentLimit - 400))" '
+		function keep() {
 			if (section == "") return
-			if (!isFull && length(kept) + length(section) <= allowed - 400) kept = kept section
-			else { isFull = 1; if (isPage) leftOut++ }
+			if (!cut && used + length(section) <= limit) { printf "%s", section; used += length(section) }
+			else { cut = 1; if (section ~ /^### /) left++ }
 			section = ""
 		}
-		index($0, heading) == 1 { keepSection(); isPage = 1; pageCount++ }
+		/^### / { keep() }
 		{ section = section $0 "\n" }
 		END {
-			keepSection()
-			printf "%s", kept
-			printf "\n_%d of the %d pages are left out, as the whole report is too long for a comment. Every page is in [this run'"'"'s summary](%s)._\n", leftOut, pageCount, wholeReport
+			keep()
+			if (left) printf "\n%d more pages are not shown here, because GitHub refuses a longer comment: they are in the run'"'"'s summary.\n", left
 		}
-	' "$comment" > "$fitted"
+	' "$comment" > "$kept"
+	mv "$kept" "$comment"
 }
 
 postTheComment() {
@@ -80,9 +78,8 @@ postTheComment() {
 }
 
 comment="$(mktemp)"
-fittedComment="$(mktemp)"
 writeTheComment "$(keepTheScreenshots)" "$comment"
-fitTheComment "$comment" "$fittedComment"
-postTheComment "$fittedComment"
 cat "$comment" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+keepWithinTheLimit "$comment"
+postTheComment "$comment"
 echo "The pages are on pull request ${PULL_REQUEST}, as its comment and under ${screenshotsRef}."
