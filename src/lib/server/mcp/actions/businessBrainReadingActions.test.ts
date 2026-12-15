@@ -82,6 +82,7 @@ describe('reading Your Business Brain', () => {
 			expect(answer).toContain(part);
 		}
 		expect(answer).toContain(`Cite it as "Opening hours" (page id ${pageId}, from "Staff handbook")`);
+		expect(answer).toContain("- Kind of source: Their own systems: read from the organisation's own systems, files or mail.");
 	});
 
 	it('answers plainly for a page or a revision the organisation does not have', async () => {

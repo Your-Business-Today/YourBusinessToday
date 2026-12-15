@@ -1,3 +1,5 @@
+import type { SourceKind } from './sourceKind';
+
 /** The parts an organisation's brain is kept in, as business_brain_parts.kind accepts them (migration 0152). */
 export const businessBrainPartKinds = ['expertise', 'experience', 'process', 'people'] as const;
 
@@ -31,10 +33,10 @@ export const businessBrainPatterns = {
 	kind: /^[a-z]+(_[a-z]+)*$/
 } as const;
 
-/** Where what is filed came from: an earlier source by its id, or a new one described. */
+/** Where what is filed came from: an earlier source by its id, or a new one described with the kind of place it is. */
 export type BusinessBrainSourceGiven =
 	| { sourceId: string }
-	| { title: string; origin: string; summary: string };
+	| { title: string; origin: string; summary: string; kind: SourceKind };
 
 /** A new page as a client's Claude files it, checked against its columns before anything is written. */
 export type BusinessBrainPageGiven = {

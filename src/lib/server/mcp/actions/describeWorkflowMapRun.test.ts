@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { sourceKind } from '$lib/data/sourceKind';
 import { juneWorkflowMapInput } from '$lib/server/workflowMap/juneMap/juneWorkflowMap';
 import { validateWorkflowMap } from '$lib/server/workflowMap/validateWorkflowMap';
 import { describeWorkflowMapRun } from './describeWorkflowMapRun';
@@ -13,7 +14,7 @@ const portal = { id: 'p-1', name: 'Jewel Portal' };
 function juneMapFiledAs(stage: 'before' | 'after'): WorkflowMapVersion {
 	const draft = validateWorkflowMap({ ...juneWorkflowMapInput(), stage });
 	if ('refusal' in draft) throw new Error(draft.refusal);
-	return { ...draft, versionNumber: 2, recordedAt: '2026-11-13T05:00:00Z' };
+	return { ...draft, versionNumber: 2, recordedAt: '2026-11-13T05:00:00Z', sourceKind: sourceKind.ownSystems };
 }
 
 describe('the walk "map the workflows" starts', () => {

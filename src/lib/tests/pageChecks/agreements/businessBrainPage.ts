@@ -7,7 +7,7 @@ const pageAddress = (pageId: string) => `/organisations/${madeUpOrganisationId}/
 export const businessBrainPageAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/business-brain/pages/[pageId=uuid]',
 	agreed:
-		'One page of Your Business Brain: its words, where it came from, its files, history and links, and how it is kept right: the role that owns it, the day it was last checked, a press to say it reads right today and a press to retire it, alone or folded into another page. A retired page says when it was retired and links to the page it was folded into.',
+		'One page of Your Business Brain: its words, where it came from and the kind of place that is (public, told to us and not verified, or their own systems), its files, history and links, and how it is kept right: the role that owns it, the day it was last checked, a press to say it reads right today and a press to retire it, alone or folded into another page. A retired page says when it was retired and links to the page it was folded into.',
 	visits: [
 		{
 			name: 'a page in use with an owner',
@@ -15,7 +15,7 @@ export const businessBrainPageAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: businessBrainHolding,
-			mustShow: ['How a quote is written', 'Keeping this page right', 'Owner role', 'Last checked', '1 Dec 2026', 'Retire this page'],
+			mustShow: ['How a quote is written', 'Told to us, not verified', 'Keeping this page right', 'Owner role', 'Last checked', '1 Dec 2026', 'Retire this page'],
 			mustOffer: ['It reads right today', 'Retire']
 		},
 		{

@@ -4,6 +4,7 @@ import { arrivalSection } from './describeMapArrivals';
 import { stationStates } from '$lib/data/workflowMap/workflowMap';
 import { describeMapStation } from './describeMapStation';
 import { workflowSection } from './describeMapWorkflows';
+import { sourceKindSentence } from '$lib/data/sourceKind';
 import { stationReviewTallyOf } from '$lib/data/workflowMap/stationReviewTally';
 import type { MapHandover, MapLine, MapStage, WorkflowMapVersion } from '$lib/data/workflowMap/workflowMap';
 import type { StationStandings } from '$lib/data/workflowMap/stationReview';
@@ -29,7 +30,8 @@ export function describeWorkflowMap(organisationName: string, map: WorkflowMapVe
 	const header = `## ${mapStageNames[map.stage]}: workflow map of ${organisationName}, version ${map.versionNumber}, filed ${recordedDay}`;
 	const marks = marksSentence(map, surroundings.standings ?? {});
 	const confirmed = confirmedSentence(surroundings.confirmation);
-	return [header, `${tallySentence(map)} ${marks} ${confirmed}`, describeMapContents(map, surroundings)].join('\n\n');
+	const drawnFrom = `Drawn from: ${sourceKindSentence(map.sourceKind)}`;
+	return [header, `${tallySentence(map)} ${marks} ${confirmed} ${drawnFrom}`, describeMapContents(map, surroundings)].join('\n\n');
 }
 
 /** Every line with its stations in order, then the hand-overs, the arrivals and the workflows. */

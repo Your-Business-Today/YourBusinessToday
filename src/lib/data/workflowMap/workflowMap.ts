@@ -1,3 +1,5 @@
+import type { SourceKind } from '$lib/data/sourceKind';
+
 /** Before is the business as we find it; After is the business with our products in it. */
 export const mapStages = ['before', 'after'] as const;
 export type MapStage = (typeof mapStages)[number];
@@ -59,4 +61,5 @@ export type WorkflowMapDraft = {
 	workflows: MapWorkflow[];
 };
 
-export type WorkflowMapVersion = WorkflowMapDraft & { versionNumber: number; recordedAt: string };
+/** A filed version: the map, its number, when it was filed and the kind of place it was drawn from. */
+export type WorkflowMapVersion = WorkflowMapDraft & { versionNumber: number; recordedAt: string; sourceKind: SourceKind };

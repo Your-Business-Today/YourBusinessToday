@@ -1,9 +1,14 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { BusinessBrainPartKind } from '$lib/data/businessBrainRules';
+import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
+import { sourceKindOf, type SourceKind } from '$lib/data/sourceKind';
 import { readPartKinds } from './readBusinessBrainIndex';
 
-/** Where a page's words came from, as it was filed. */
-export type BusinessBrainSourceRead = { sourceId: string; title: string; origin: string; summary: string; filedAt: string };
+/** Where a page's words came from, as it was filed, and the kind of place that is. */
+export type BusinessBrainSourceRead = { sourceId: string; title: string; origin: string; summary: string; kind: SourceKind; filedAt: string };
+
+const sourceColumns = 'id, title, origin, summary, filed_at, kind';
+const sourceColumnsBeforeKind = 'id, title, origin, summary, filed_at';
 
 /** A page as a client's Claude reads it: its words, its facts, its part and its source. */
 export type BusinessBrainPageRead = {
@@ -58,14 +63,12 @@ export async function readBusinessBrainSource(
 	sourceId: string | null
 ): Promise<BusinessBrainSourceRead | null> {
 	if (sourceId === null) return null;
-	const { data, error } = await supabase
-		.from('business_brain_sources')
-		.select('id, title, origin, summary, filed_at')
-		.eq('id', sourceId)
-		.eq('organisation_id', organisationId)
-		.maybeSingle();
+	const findSource = (columns: string) =>
+		supabase.from('business_brain_sources').select(columns).eq('id', sourceId).eq('organisation_id', organisationId).maybeSingle();
+	const withKind = await findSource(sourceColumns);
+	const { data, error } = isSchemaNotYetMigrated(withKind.error) ? await findSource(sourceColumnsBeforeKind) : withKind;
 	if (error) throw error;
 	if (data === null) return null;
-	const { id, filed_at: filedAt, ...words } = data;
-	return { sourceId: id, filedAt, ...words } as BusinessBrainSourceRead;
+	const { id, filed_at: filedAt, kind, ...words } = data as unknown as Record<string, string>;
+	return { sourceId: id, filedAt, kind: sourceKindOf(kind), ...words } as BusinessBrainSourceRead;
 }

@@ -11,6 +11,7 @@
 	import { productLegendItemsOf } from '$lib/components/organisations/workflowMap/workflowMapLegend';
 	import { productStationsOf } from './productStations';
 	import { workflowsOfProduct } from '$lib/data/workflowMap/mapWorkflows';
+	import { sourceKindWhenUnnamed } from '$lib/data/sourceKind';
 	import { workflowWords } from '$lib/data/workflowMap/workflowWords';
 	import { workflowMapStationHref } from '$lib/components/organisations/organisationPages';
 	import type { MapStage } from '$lib/data/workflowMap/workflowMap';
@@ -39,6 +40,7 @@
 	const drawn = $derived(drawnWorkflowMapsOf(maps, measure));
 	const shownMap = $derived(maps[stage]);
 	const shownLineMap = $derived(drawn.lineMaps[stage]);
+	const drawnFrom = $derived(shownMap === null ? sourceKindWhenUnnamed : shownMap.sourceKind);
 	const stations = $derived(shownMap === null ? [] : productStationsOf(shownMap, productId, drawn.colours));
 	const litStationIds = $derived(stations.map((station) => station.key));
 	const workflows = $derived(workflowsOfProduct(maps, productId));
@@ -56,6 +58,7 @@
 		label={messages.mapLabel}
 		legendItems={productLegendItemsOf(shownMap)}
 		layout={drawn.layout}
+		{drawnFrom}
 		{litStationIds}
 		onChooseStation={openOnOrganisationMap}
 	/>

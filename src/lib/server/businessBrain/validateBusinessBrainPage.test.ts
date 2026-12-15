@@ -3,6 +3,8 @@ import { businessBrainLimits } from '$lib/data/businessBrainRules';
 import { bodyRefusal, kindRefusal, slugFromTitle, slugRefusal } from './businessBrainFieldRefusals';
 import { partRefusal, validateBusinessBrainPage } from './validateBusinessBrainPage';
 import { sourceRefusal } from './validateBusinessBrainSource';
+import { sourceKindRefusal } from './validateSourceKind';
+import { sourceKind } from '$lib/data/sourceKind';
 
 const aPage = {
 	part: 'process',
@@ -23,7 +25,7 @@ describe('a page filed into Your Business Brain', () => {
 			title: aPage.title,
 			summary: aPage.summary,
 			body: aPage.body,
-			source: { title: aPage.sourceTitle, origin: aPage.sourceOrigin, summary: '' }
+			source: { title: aPage.sourceTitle, origin: aPage.sourceOrigin, summary: '', kind: sourceKind.ownSystems }
 		});
 	});
 
@@ -61,6 +63,12 @@ describe('a page filed into Your Business Brain', () => {
 		const fromEarlierSource = validateBusinessBrainPage({ ...unsourced, sourceId: '00000000-0000-0000-0000-000000000001' });
 		expect(fromEarlierSource).toMatchObject({ source: { sourceId: '00000000-0000-0000-0000-000000000001' } });
 		expect(validateBusinessBrainPage({ ...unsourced, sourceId: 'the-email' })).toMatch(/sourceId must be an id/);
+	});
+
+	it('keeps the kind its source names, and refuses one that is not a kind', () => {
+		const fromAWebsite = validateBusinessBrainPage({ ...aPage, sourceKind: sourceKind.public });
+		expect(fromAWebsite).toMatchObject({ source: { kind: sourceKind.public } });
+		expect(validateBusinessBrainPage({ ...aPage, sourceKind: 'open' })).toBe(sourceKindRefusal);
 	});
 
 	it('refuses a source origin longer than its column', () => {

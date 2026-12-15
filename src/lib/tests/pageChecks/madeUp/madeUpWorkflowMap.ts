@@ -48,7 +48,7 @@ function idOf(versionId: string, key: string): string {
 }
 
 function rowsOf({ stage, versionId, lines, quoteGoesWrong }: MadeUpMap, organisationId: string): Record<string, MadeUpRow[]> {
-	const version = { id: versionId, organisation_id: organisationId, stage, version_number: 1, recorded_at: '2026-12-10T09:00:00Z' };
+	const version = { id: versionId, organisation_id: organisationId, stage, version_number: 1, recorded_at: '2026-12-10T09:00:00Z', source_kind: 'told' };
 	const lineRows = lines.map((line, position) => ({ id: idOf(versionId, line.key), version_id: versionId, line_key: line.key, name: line.name, kind: line.kind, position }));
 	const stationRows = lines.flatMap((line) => line.stations.map((placed, position) => stationRow(versionId, line.key, placed, position)));
 	const handover = {
