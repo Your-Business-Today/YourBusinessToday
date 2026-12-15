@@ -6,8 +6,8 @@
 	import type { BusinessBrainIndexEntry } from '$lib/server/businessBrain/readBusinessBrainIndex';
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
 
-	let { pages, addresses, emptyMessage }: { pages: BusinessBrainIndexEntry[]; addresses: BusinessBrainAddresses; emptyMessage: string } =
-		$props();
+	type PageAddresses = Pick<BusinessBrainAddresses, 'page'>;
+	let { pages, addresses, emptyMessage }: { pages: BusinessBrainIndexEntry[]; addresses: PageAddresses; emptyMessage: string } = $props();
 
 	const columns: RecordsColumn<BusinessBrainIndexEntry>[] = [
 		{ key: 'title', label: 'Page', sortValue: (page) => page.title },

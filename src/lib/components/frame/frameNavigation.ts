@@ -9,6 +9,7 @@ import {
 } from '$lib/components/site/siteNavigation';
 import {
 	portalBillingPath,
+	portalBrainPath,
 	portalConnectPath,
 	portalContractPath,
 	portalHomePath,
@@ -32,6 +33,7 @@ export type FrameAccess = {
 
 const portalLinks: FrameLink[] = [
 	{ href: portalHomePath, label: 'Your projects', icon: 'folderKanban' },
+	{ href: portalBrainPath, label: 'Your business brain', icon: 'brain' },
 	{ href: portalWorkflowMapPath, label: 'Your workflow map', icon: 'route' },
 	{ href: portalBillingPath, label: 'Billing', icon: 'creditCard' },
 	{ href: portalContractPath, label: 'Your contract', icon: 'fileText' },
