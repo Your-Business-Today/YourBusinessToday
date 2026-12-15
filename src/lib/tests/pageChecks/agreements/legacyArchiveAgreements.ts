@@ -30,6 +30,7 @@ import { jbbArchiveDefectAgreement, jbbArchiveDefectsAgreement } from './jbbArch
 import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } from './jbbArchiveBuildingControl';
 import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
 import { jbbArchiveRightToWorkAgreement, jbbArchiveTrainingAgreement, jbbArchiveWorkstationsAgreement } from './jbbArchiveForms';
+import { jbbArchiveCommunicationsAgreements } from './jbbArchiveCommunications';
 import { jbbArchivePoliciesAgreement } from './jbbArchivePolicies';
 import { jbbArchiveManualAgreement, jbbArchiveManualModuleAgreement } from './jbbArchiveManual';
 import { jbbArchiveManualViewAgreement } from './jbbArchiveManualView';
@@ -95,5 +96,6 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveBuildingControlAgreement,
 	jbbArchiveInspectionAgreement,
 	jbbArchiveHsAgreement,
-	jbbArchiveHsAuditAgreement
+	jbbArchiveHsAuditAgreement,
+	...jbbArchiveCommunicationsAgreements
 ];
