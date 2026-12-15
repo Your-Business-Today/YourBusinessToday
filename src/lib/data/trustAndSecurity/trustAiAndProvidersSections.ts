@@ -1,5 +1,4 @@
 import type { LegalSection } from '$lib/data/legalDocument';
-import { openFact } from './openFact';
 import { trustFactKeys } from './trustFactKeys';
 import { trustFactLine, type FactsInForce } from './trustFactLine';
 
@@ -10,7 +9,7 @@ const aiSection: LegalSection = {
 		'Our people build and support your system with Claude. Claude reads what the work needs, with no more access than the person using it.',
 		'Claude cannot send, pay or post anything without a person saying yes.',
 		'When your own people connect their Claude to your portal, it works under their own sign-in and your own account with your AI provider.',
-		`Training: our people work on your data only in Claude accounts with model training switched off. ${openFact('confirmed on every YBT Claude account, and when last checked')}`
+		'Your portal calls no AI model of its own and uses no AI credits: AI reaches it only through a person’s own Claude. What that AI provider does with a conversation is under that person’s own agreement with it, so we make no claim about it here.'
 	]
 };
 
@@ -21,7 +20,7 @@ function providersSection(facts: FactsInForce): LegalSection {
 			'These are the providers that handle your data, what each sees and where. The same list is Annex C of our data processing agreement.'
 		],
 		listItems: [
-			'Microsoft Azure: hosting, database, file storage and backups for your portal, in the UK or European regions your order form names.',
+			'Microsoft Azure: hosting, database, file storage and backups for your portal, in Microsoft’s North Europe region (Ireland), with backups in a second region in the European Union.',
 			'Supabase: the database, sign-in and file storage behind yourbusiness.today, in London.',
 			'Vercel: runs yourbusiness.today, in London.',
 			'Anthropic: the Claude sessions our people work with, in the United States.',
