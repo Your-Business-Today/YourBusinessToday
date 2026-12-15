@@ -4,7 +4,8 @@ import type { MadeUpData } from '../standIn/madeUpData';
 
 const madeUpCentre = (code: string, name: string, sortOrder: string) => ({ Code: code, Name: name, IsActive: 'true', SortOrder: sortOrder });
 
-const madeUpFinancialsTables: MadeUpExport = {
+/** The made-up financials of Alder Row, for other made-up exports to build on. */
+export const madeUpFinancialsTables: MadeUpExport = {
 	CostCenters: [madeUpCentre('MU-BRK', 'Made-up brickwork', '1'), madeUpCentre('MU-ROOF', 'Made-up roofing', '2'), madeUpCentre('MU-PAINT', 'Made-up painting', '3')],
 	ValuationLineItems: [
 		{ ValuationLineItemId: 'mu-fin-line-1', ProjectId: alderRowId, CostCode: 'MU-BRK', LineAmount: '11000.0000', LineType: '0' },
