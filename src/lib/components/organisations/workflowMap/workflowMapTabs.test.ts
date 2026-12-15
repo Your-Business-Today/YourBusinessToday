@@ -12,7 +12,7 @@ describe('the page’s one row of tabs', () => {
 		const tabs = workflowMapTabsOf({ before, after: null, productNames }, 0, 5);
 		expect(keysOf(tabs)).toEqual(['before', 'questions']);
 		expect(tabs?.[1]).toMatchObject({ label: 'Questions', count: 5 });
-		const allTabs = ['before', 'after', 'changes', 'products', 'people', 'questions'];
+		const allTabs = ['before', 'current', 'after', 'changes', 'products', 'people', 'questions'];
 		expect(keysOf(workflowMapTabsOf({ before, after, productNames }, 6, 0))).toEqual(allTabs);
 	});
 
@@ -22,9 +22,11 @@ describe('the page’s one row of tabs', () => {
 
 	it('shows Products and People in the loop with their counts once an After is filed, before Questions', () => {
 		const tabs = workflowMapTabsOf({ before: null, after, productNames }, 0, null);
-		expect(keysOf(tabs)).toEqual(['after', 'products', 'people']);
-		expect(tabs?.[1]).toMatchObject({ label: 'Products' });
-		expect(tabs?.[2]).toMatchObject({ label: 'People in the loop' });
-		expect(keysOf(workflowMapTabsOf({ before, after, productNames }, 6, null))).toEqual(['before', 'after', 'changes', 'products', 'people']);
+		expect(keysOf(tabs)).toEqual(['current', 'after', 'products', 'people']);
+		expect(tabs?.[0]).toMatchObject({ label: 'Current' });
+		expect(tabs?.[1]).toMatchObject({ label: 'AI-first' });
+		expect(tabs?.[2]).toMatchObject({ label: 'Products' });
+		expect(tabs?.[3]).toMatchObject({ label: 'People in the loop' });
+		expect(keysOf(workflowMapTabsOf({ before, after, productNames }, 6, null))).toEqual(['before', 'current', 'after', 'changes', 'products', 'people']);
 	});
 });

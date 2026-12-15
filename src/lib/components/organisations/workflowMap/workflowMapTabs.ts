@@ -1,5 +1,5 @@
-import { mapStage, mapStages, type MapStage } from '$lib/data/workflowMap/workflowMap';
-import { mapStageNames } from '$lib/data/workflowMap/workflowMapWords';
+import { mapStage, type MapStage } from '$lib/data/workflowMap/workflowMap';
+import { mapOfView, mapViewNames, mapViews, type MapView } from '$lib/data/workflowMap/currentMap';
 import { peopleInTheLoopOf } from '$lib/data/workflowMap/peopleInTheLoop';
 import { productsOnTheMap } from '$lib/data/workflowMap/productsOnTheMap';
 import type { OrganisationWorkflowMaps } from '$lib/data/workflowMap/organisationWorkflowMaps';
@@ -9,8 +9,8 @@ import type { Tab } from '$lib/components/workspace/TabStrip.svelte';
 export const tablePanes = ['changes', 'products', 'people', 'questions'] as const;
 export type WorkflowMapTable = (typeof tablePanes)[number];
 
-/** What the page's one row of tabs shows: the Before, the After, or one of the tables. */
-export type WorkflowMapPane = MapStage | WorkflowMapTable;
+/** What the page's one row of tabs shows: the Before, the Current, the AI-first, or one of the tables. */
+export type WorkflowMapPane = MapView | WorkflowMapTable;
 
 export const changesPane = 'changes' satisfies WorkflowMapPane;
 
@@ -39,10 +39,10 @@ export function isComparing(maps: OrganisationWorkflowMaps): boolean {
 	return maps.before !== null && maps.after !== null;
 }
 
-/** The row of tabs: each map filed, What changes when there are two, Products and People in the loop once an After is filed, and Questions where the page asks them; none for one tab. */
+/** The row of tabs: each map filed, Current once an AI-first map is, What changes when there are two, Products and People in the loop once an After is filed, and Questions where the page asks them; none for one tab. */
 export function workflowMapTabsOf(maps: OrganisationWorkflowMaps, changeCount: number, questionCount: number | null): Tab[] | null {
-	const filedStages = mapStages.filter((stage) => maps[stage] !== null);
-	const stageTabs = filedStages.map((stage) => ({ key: stage, label: mapStageNames[stage], count: null }));
+	const shownViews = mapViews.filter((view) => mapOfView(maps, view) !== null);
+	const stageTabs = shownViews.map((view) => ({ key: view, label: mapViewNames[view], count: null }));
 	const changesTabs = isComparing(maps) ? [tableTab(changesPane, changeCount)] : [];
 	const afterTabs = maps.after === null ? [] : afterTabsOf(maps);
 	const questionsTabs = questionCount === null ? [] : [tableTab(questionsPane, questionCount)];
@@ -64,7 +64,7 @@ export function isTablePane(pane: WorkflowMapPane): pane is WorkflowMapTable {
 }
 
 /** The map a pane draws, or null for a table. */
-export function shownStageOf(pane: WorkflowMapPane): MapStage | null {
+export function shownViewOf(pane: WorkflowMapPane): MapView | null {
 	if (isTablePane(pane)) return null;
 	return pane;
 }

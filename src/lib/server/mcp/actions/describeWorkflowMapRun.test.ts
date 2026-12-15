@@ -43,7 +43,7 @@ describe('the walk "map the workflows" starts', () => {
 
 	it('builds on a filed map, asking only what is missing or has changed', () => {
 		const walk = describeWorkflowMapRun({ ...newClient, after: juneMapFiledAs('after'), products: [portal] });
-		expect(walk).toContain("Version 2 of Jewel Bespoke Build's After map, filed 2026-11-13: 6 lines, 29 stations and 7 hand-overs");
+		expect(walk).toContain("Version 2 of Jewel Bespoke Build's AI-first map, filed 2026-11-13: 6 lines, 29 stations and 7 hand-overs");
 		expect(walk).toMatch(/\*\*The map fails \d+ tests of a complete map\.\*\* Ask these in this order/);
 		expect(walk).toContain('Ask the person the questions above, in their order');
 		expect(walk).toContain('say what has changed since 2026-11-13');

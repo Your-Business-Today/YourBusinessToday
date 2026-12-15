@@ -1,3 +1,4 @@
+import { mapViews } from '$lib/data/workflowMap/currentMap';
 import { workflowMapLimits as limits } from '$lib/data/workflowMap/workflowMapLimits';
 import { lineKinds, mapStages, stationStates } from '$lib/data/workflowMap/workflowMap';
 import { objectSchema, textField } from '../actionTypes';
@@ -5,7 +6,14 @@ import { objectSchema, textField } from '../actionTypes';
 export const mapStageField = {
 	type: 'string',
 	enum: [...mapStages],
-	description: 'before (the business as we find it) or after (the business with our products in it)'
+	description: 'before (the business as we find it) or after (the AI-first map: the business with our products in it)'
+};
+
+export const mapViewField = {
+	type: 'string',
+	enum: [...mapViews],
+	description:
+		'before (the business as we find it), current (the business today, worked out and never filed) or after (the AI-first map: the business with our products in it)'
 };
 
 const wordsField = (description: string, limit: number) => ({
@@ -17,7 +25,7 @@ const wordsField = (description: string, limit: number) => ({
 export const stationFields = {
 	key: textField(
 		`Your own key for the task, lower-case words joined by hyphens, at most ${limits.keyLength} characters; ` +
-			'keep it in every version and in Before and After'
+			'keep it in every version and in Before and AI-first'
 	),
 	name: textField(`What the business calls the task, at most ${limits.nameLength} characters`),
 	summary: textField(`One sentence on it, at most ${limits.summaryLength} characters`),

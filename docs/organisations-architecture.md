@@ -245,7 +245,13 @@ listed and shown only where Your Business Brain is open to the person, as Domain
 - **It draws what is filed and nothing is edited there.** The latest Before and After are read whole
   (`readOrganisationWorkflowMaps.ts`) and drawn with the LineMap widget, laid out together so a station keeps
   its place and its role its colour (`drawnWorkflowMaps.ts`, `workflowLineMap.ts`).
-- **One row of tabs when there is something to compare:** Before, After and What changes, whose table lists
+- **Three maps of one business.** Before and AI-first are filed (the stored stage of the AI-first map stays
+  `after`, and nothing in the database is renamed). Current is the business today and is worked out on every
+  read, never filed (`currentMap.ts`): the AI-first map, with each station still only planned shown as the
+  Before has it done, and a hand-over at such a station as the Before has it, so it changes the moment the
+  AI-first map is filed again with a station gone live. A planned station the Before never held stays as filed.
+  Nobody marks or confirms Current, and `read_workflow_map` gives it between the other two.
+- **One row of tabs when there is something to compare:** Before, Current, AI-first and What changes, whose table lists
   each task that moves into one of our products and each hand-over that stops going wrong
   (`workflowMapChanges.ts`). With only a Before filed it is drawn alone, with no tabs; with none, the page
   says to ask for "map the workflows".
@@ -262,8 +268,8 @@ listed and shown only where Your Business Brain is open to the person, as Domain
 ### A client checks their workflow map (migration `0212`)
 
 `/portal/workflow-map`, linked from the portal home and the portal's side bar as Your workflow map, draws the
-client's own map with the same pieces as the Workflow map page (`WorkflowMapView`): Before, After and What changes
-as its one row of tabs, or today's map alone.
+client's own map with the same pieces as the Workflow map page (`WorkflowMapView`): Before, Current, AI-first and
+What changes as its one row of tabs, or today's map alone. The Current tab takes no marks.
 
 - **The client marks each station right, or not right with what is wrong**, in a panel under the station's own
   (`StationReviewPanel.svelte`, form action `markStation`), or through their own Claude with

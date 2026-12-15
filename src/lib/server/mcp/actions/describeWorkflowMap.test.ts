@@ -28,14 +28,14 @@ describe('describeWorkflowMap', () => {
 	const confirmedMarkdown = describeWorkflowMap('Jewel Bespoke Build', juneAfter(), { productNames, standings, confirmation });
 
 	it('heads the map with its stage, version and day, and tallies it', () => {
-		expect(markdown).toContain('## After: workflow map of Jewel Bespoke Build, version 3, filed 2026-11-13');
+		expect(markdown).toContain('## AI-first: workflow map of Jewel Bespoke Build, version 3, filed 2026-11-13');
 		expect(markdown).toContain('6 lines, 29 stations, 7 hand-overs and 0 arrivals. Stations: 1 in our products, 1 planned, 27 done elsewhere.');
 		expect(markdown).toContain("The client's marks: 1 right, 1 not right, 27 not checked yet.");
 	});
 
 	it('says whether the client has confirmed this version', () => {
 		expect(markdown).toContain('The client has not confirmed this version yet.');
-		expect(confirmedMarkdown).toContain('The client confirmed version 3 of their After map as right on 13 Nov 2026.');
+		expect(confirmedMarkdown).toContain('The client confirmed version 3 of their AI-first map as right on 13 Nov 2026.');
 	});
 
 	it("says where each station stands with the client, and when a mark was carried forward", () => {

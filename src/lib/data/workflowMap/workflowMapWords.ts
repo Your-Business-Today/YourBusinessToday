@@ -1,6 +1,6 @@
 import type { LineKind, MapStage } from './workflowMap';
 
-export const mapStageNames: Record<MapStage, string> = { before: 'Before', after: 'After' };
+export const mapStageNames: Record<MapStage, string> = { before: 'Before', after: 'AI-first' };
 
 /** What a line's kind is called on a page, beside the line's name. */
 export const lineKindNames: Record<LineKind, string> = { role: 'Role', outside_party: 'Outside party', system: 'System' };
