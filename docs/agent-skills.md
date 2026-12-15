@@ -17,3 +17,13 @@ Expected on customer portals alone (`isCustomerPortal`, the project type of `doc
 
 - **Create a customer portal** (`create_customer_portal`, `/ybt-new-portal`, cadence off): a Claude reads the reference portal and the other live portals, takes what they hold in common (the reference's copy winning), writes it into the new repository in the new company's words, keeps the template stamp's exclusion lists (`skills/portalStampLists.ts`, read from portal-template's `portals/portals.json` on 13 Dec 2026) so no client's records, wording or brand cross over, starts the skills feature with an empty list, and ends by setting the new project to the customer portal type. Its run is recorded on the new project with the pull request's link.
 - **Portal drift check** (`portal_drift_check`, `/ybt-portal-drift`, monthly): a Claude compares what the type shares across the live portals and reports the files that differ and the commits one has that the others lack. It reads only, and its run is recorded with its report link on every live portal.
+
+## Service costs from bills
+
+**Service costs from bills** (`service_costs_from_bills`, `/ybt-service-costs`, monthly, recorded on the YourBusinessToday project): on the first working day of each month a Claude reads each service's bills for the month before into the services register (Jeremy, 14 Dec 2026; built on James's approval of 15 Dec 2026).
+
+- **YBT's own costs are read from YBT's books** whenever the register is read (`readServiceCostsFromBooks`), matched to a service by the words in its supplier's name (`src/lib/data/books/serviceCosts/registerServices.ts`). They are never kept twice.
+- **Jewel Property Serve's and Jewel PFP's bills are read through each portal's own connector**, which reads that company's Xero over its existing live connection, read only, and kept with `record_service_cost` in `books_service_costs` (0465). No new Xero connection is made: Xero takes no new custom connections since 1 Dec 2026.
+- **Jewel Enterprises' and Jewel Bespoke Build's bills are typed in**, on the books' *Service costs* page or with `record_service_cost` and source `typed`.
+- **Who should pay** each service is set with `set_service_payer` (`books_service_payers`); a bill paid by any other company is flagged on the page and in `read_service_costs`.
+- The Claude then saves the next version of the project document *Services register* with each service's cost and who pays now.
