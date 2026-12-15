@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { strayWorkflowStation, workflowStanding, workflowsOnMap } from './mapWorkflows';
+import { strayWorkflowStation, workflowStanding, workflowsOfProduct, workflowsOnMap } from './mapWorkflows';
 import { amendableMap, amended, plainStation, refusalOf } from './tests/amendableMap';
 import { stationState, type MapWorkflow, type WorkflowMapVersion } from './workflowMap';
 
@@ -48,5 +48,20 @@ describe('a workflow never names a station its map does not hold', () => {
 		const { draft, changes } = amended({ stations: [station], workflows: [{ ...billAudit, stationKeys: ['call', 'switch-supply'] }] });
 		expect(draft.workflows.map((workflow) => workflow.stationKeys)).toEqual([['call', 'switch-supply']]);
 		expect(changes.added).toContain('workflow "bill-audit"');
+	});
+});
+
+describe('the workflows a product delivers', () => {
+	const portalId = 'product-portal';
+	const inPortal = { station: { ...plainStation('claim'), state: stationState.planned, productId: portalId }, lineKey: null, afterKey: null };
+	const payroll = { ...billAudit, key: 'payroll', stationKeys: ['share-invoice'] };
+	const after = { ...amended({ workflows: [billAudit, payroll], stations: [inPortal] }).draft, versionNumber: 1, recordedAt: '2026-12-15T09:00:00Z' };
+	const maps = { before: null, after, productNames: new Map([[portalId, 'Harbour Lane Portal']]) };
+
+	it('are those that pass a station the AI-first map puts in that product, and no others', () => {
+		const delivered = workflowsOfProduct(maps, portalId);
+		expect(delivered.map(({ workflow }) => workflow.key)).toEqual(['bill-audit']);
+		expect(workflowsOfProduct(maps, 'another-product')).toEqual([]);
+		expect(workflowsOfProduct({ ...maps, after: null }, portalId)).toEqual([]);
 	});
 });

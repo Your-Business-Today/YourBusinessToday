@@ -8,6 +8,8 @@ export const workflowWords = {
 	outcome: 'Outcome',
 	stations: 'Stations in order',
 	standsToday: 'Stands today',
+	deliveredByProduct: 'Workflows this product delivers',
+	noneThroughProduct: 'No named workflow passes a station of this product yet.',
 	noneNamed: 'No workflows are named on this map yet. Ask your Claude to "map the workflows" and it will name them with the map.'
 } as const;
 

@@ -11,6 +11,7 @@
 		{ key: 'product', label: productWords.product, sortValue: (product) => product.name },
 		{ key: 'stage', label: productWords.stage, sortValue: (product) => product.stage },
 		{ key: 'steps', label: productWords.steps },
+		{ key: 'workflows', label: productWords.workflows },
 		{ key: 'fixes', label: productWords.fixes }
 	];
 
@@ -24,6 +25,7 @@
 		<RecordsCell>{product.name}</RecordsCell>
 		<RecordsCell label={productWords.stage}>{productStageNames[product.stage]}</RecordsCell>
 		<RecordsCell label={productWords.steps}>{stepsListed(product.steps.map(stepOnItsLine), productWords.noSteps)}</RecordsCell>
+		<RecordsCell label={productWords.workflows}>{stepsListed(product.workflowNames, productWords.noWorkflows)}</RecordsCell>
 		<RecordsCell label={productWords.fixes}>{stepsListed(product.fixes, productWords.nothingGoesWrong)}</RecordsCell>
 	{/snippet}
 </RecordsTable>
