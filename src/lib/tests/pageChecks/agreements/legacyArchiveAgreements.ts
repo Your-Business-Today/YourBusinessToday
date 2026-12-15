@@ -33,8 +33,9 @@ import {
 	jbbArchiveFormFoldersAgreement,
 	jbbArchiveFormsAgreement,
 	jbbArchiveFormsSentAgreement,
-	jbbArchiveFormSubmissionAgreement
+	jbbArchiveFormSubmissionAgreement,
 } from './jbbArchiveForms';
+import { jbbArchiveCommunicationsAgreements } from './jbbArchiveCommunications';
 import { jbbArchivePoliciesAgreement } from './jbbArchivePolicies';
 import { jbbArchiveManualAgreement, jbbArchiveManualModuleAgreement } from './jbbArchiveManual';
 import { jbbArchiveManualViewAgreement } from './jbbArchiveManualView';
@@ -101,5 +102,6 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveFormsAgreement,
 	jbbArchiveFormsSentAgreement,
 	jbbArchiveFormFoldersAgreement,
-	jbbArchiveFormSubmissionAgreement
+	jbbArchiveFormSubmissionAgreement,
+	...jbbArchiveCommunicationsAgreements
 ];
