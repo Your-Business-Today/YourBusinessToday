@@ -58,7 +58,8 @@ const requests = [
 	madeUpRequest('mu-request-general-1', '7', '4', 'Made-up skip permit', {})
 ];
 
-const requestTables: MadeUpExport = {
+/** The made-up requests tables, for fixtures whose records link to a request. */
+export const requestTables: MadeUpExport = {
 	Requests: requests,
 	RequestItems: [
 		{
