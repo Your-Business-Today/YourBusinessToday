@@ -50,6 +50,23 @@ from any other organisation's books goes from the same mailbox in its seller's n
 `"Jewel Passive Fire Protection Ltd via Your Business Today" <accounts@yourbusiness.today>`,
 so the customer sees who is billing them. The same verified domain covers it, so it
 needs no setting of its own.
+
+### Where replies go
+
+A Reply-To is always a business mailbox, never the login of the person an email is sent
+for: a login is often a personal Gmail, and Gmail then warns the reader that the message
+"appears to be from yourbusiness.today but replies go to another email address".
+
+| Email | Replies go to |
+| --- | --- |
+| Signing requests, reminders and the signed copy | `consulting@yourbusiness.today` |
+| Approaches, pre-onboarding questions, the meeting booked, YBT Weekly | `consulting@yourbusiness.today` |
+| Service ending, exit steps, account closed | `consulting@yourbusiness.today` |
+| Invoices and chasers | The seller's company email in the books, when they keep one |
+| The meeting notice to the host | The prospect who booked |
+
+`replyToAddresses.test.ts` holds the same table and fails on a Reply-To set anywhere it
+does not name.
 The live domain is `yourbusiness.today`; no other domain is ever used as a sender.
 
 Redeploy after changing them. The app reads these through `$env/dynamic/private`, so a
