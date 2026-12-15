@@ -1,16 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { FinancialsExport } from './financialsExport';
+import { keptFinancialsProject, keptFinancialsWith } from '$lib/tests/keptFinancialsExport';
 import { financialsOf } from './financialsLines';
 
-const project = 'project-1';
-
-const tables = ['valuationLines', 'claims', 'claimLines', 'ledgerLines', 'costSplits', 'timesheetCovers', 'workOrderLinks', 'workOrders'];
-const moreTables = ['workOrderLines', 'costProgress', 'timesheets', 'settlementVariances', 'workers', 'costCentres', 'costCentreGroups'];
-
-function keptWith(rows: Partial<FinancialsExport>): FinancialsExport {
-	const empty = Object.fromEntries([...tables, ...moreTables, 'costCentreGroupMembers'].map((table) => [table, []]));
-	return { ...empty, projectId: project, ...rows } as FinancialsExport;
-}
+const project = keptFinancialsProject;
+const keptWith = keptFinancialsWith;
 
 const centres = [
 	{ Code: 'BRK', Name: 'Brickwork', IsActive: 'true', SortOrder: '1' },
@@ -20,7 +13,7 @@ const centres = [
 
 describe('the financials of a project', () => {
 	it('works each centre out from its sales, claim, spend and orders', () => {
-		const financials = financialsOf(
+		const { netted } = financialsOf(
 			keptWith({
 				costCentres: centres,
 				valuationLines: [
@@ -43,7 +36,7 @@ describe('the financials of a project', () => {
 				workOrderLines: [{ WorkOrderId: 'order-1', CostCode: 'BRK', LineTotal: '6000' }]
 			})
 		);
-		const brickwork = financials.lines.find((line) => line.code === 'BRK');
+		const brickwork = netted.lines.find((line) => line.code === 'BRK');
 		expect(brickwork?.figures).toMatchObject({
 			contractSales: 11000,
 			claim: 5500,
@@ -60,7 +53,7 @@ describe('the financials of a project', () => {
 	});
 
 	it('lists active centres by name, codes the master lacks, and roll-ups in place of their codes', () => {
-		const financials = financialsOf(
+		const { netted } = financialsOf(
 			keptWith({
 				costCentres: centres,
 				valuationLines: [{ ValuationLineItemId: 'line-1', CostCode: 'ZZ-EXTRA', LineAmount: '100', LineType: '0' }],
@@ -68,11 +61,11 @@ describe('the financials of a project', () => {
 				costCentreGroupMembers: [{ CostCentreGroupId: 'group-1', CostCode: 'ROOF' }]
 			})
 		);
-		expect(financials.lines.map((line) => [line.code, line.name, line.isGroup])).toEqual([['ZZ-EXTRA', '', false], ['BRK', 'Brickwork', false], ['', 'Envelope', true]]);
+		expect(netted.lines.map((line) => [line.code, line.name, line.isGroup])).toEqual([['ZZ-EXTRA', '', false], ['BRK', 'Brickwork', false], ['', 'Envelope', true]]);
 	});
 
 	it('reads profit on a finalised centre instead of drawdown, and totals every code', () => {
-		const financials = financialsOf(
+		const { netted } = financialsOf(
 			keptWith({
 				costCentres: centres,
 				valuationLines: [{ ValuationLineItemId: 'line-1', CostCode: 'ROOF', LineAmount: '2200', LineType: '0' }],
@@ -80,9 +73,9 @@ describe('the financials of a project', () => {
 				timesheets: [{ CostCode: 'ROOF', Status: '1', CostAmount: '1500', WorkerId: 'worker-1' }]
 			})
 		);
-		const roofing = financials.lines.find((line) => line.code === 'ROOF');
+		const roofing = netted.lines.find((line) => line.code === 'ROOF');
 		expect(roofing?.figures).toMatchObject({ drawdown: 0, profitLoss: 700, isAllFinalised: true, costCompletion: 100 });
-		const { total } = financials;
+		const { total } = netted;
 		expect(total).toMatchObject({ profitLoss: 700, costOfSales: 1500 });
 	});
 

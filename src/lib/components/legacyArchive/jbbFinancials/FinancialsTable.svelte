@@ -28,10 +28,11 @@
 		<RecordsCell label="Cost Centre">
 			<span class="block font-semibold">{line.name}</span>
 			{#if line.isGroup}<span class="block text-xs text-ink-subtle">{line.codes.join(', ')}</span>{/if}
+			{#if line.isPackage}<Badge label="Package" tone="progress" />{/if}
 			{#if line.isLocked}<Badge label="Locked" tone="neutral" />{/if}
 		</RecordsCell>
 		{#each figureColumns as column (column.key)}
-			<FinancialsFigureCell {column} figures={line.figures} />
+			<FinancialsFigureCell {column} figures={line.figures} isDashed={line.dashedColumns.includes(column.key)} />
 		{/each}
 	{/snippet}
 	{#snippet totals()}
