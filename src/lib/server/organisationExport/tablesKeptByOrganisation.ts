@@ -16,6 +16,7 @@ export const tablesKeptByOrganisation = [
 	'business_brain_page_links',
 	'business_brain_files',
 	'business_brain_page_files',
+	'business_brain_check_keeps',
 	'business_brain_chatbots',
 	'business_brain_chatbot_parts',
 	'business_brain_chatbot_members',

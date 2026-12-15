@@ -23,10 +23,10 @@ const pages: MadeUpPage[] = [
 	{ id: madeUpBrainPageIds.oldQuoting, title: 'Quoting by spreadsheet', summary: 'How quotes were priced before the rate card.', keeping: foldedIntoQuoting }
 ];
 
-function pageRow({ id, title, summary, keeping }: MadeUpPage): MadeUpRow {
+function pageRow({ id, title, summary, keeping }: MadeUpPage, organisationId: string): MadeUpRow {
 	return {
 		id,
-		organisation_id: madeUpOrganisationId,
+		organisation_id: organisationId,
 		part_id: processPartId,
 		parent_page_id: null,
 		project_id: null,
@@ -42,26 +42,20 @@ function pageRow({ id, title, summary, keeping }: MadeUpPage): MadeUpRow {
 	};
 }
 
-const source = {
-	id: sourceId,
-	organisation_id: madeUpOrganisationId,
-	title: 'Call with the office manager',
-	origin: 'Notes of the call on 28 November 2026',
-	summary: 'How the office prices and bills a job.',
-	filed_at: '2026-11-28T15:00:00Z'
-};
+/** The tables of a brain switched on for the organisation: two process pages in use, short enough for its check to list, and one retired into the first. */
+export function businessBrainTablesOf(organisationId: string): MadeUpData['tables'] {
+	const held = { organisation_id: organisationId };
+	const source = { ...held, id: sourceId, title: 'Call with the office manager', origin: 'Notes of the call on 28 November 2026', summary: 'How the office prices and bills a job.', filed_at: '2026-11-28T15:00:00Z' };
+	return {
+		organisation_modules: [{ ...held, module: 'business_brain', is_on: true }],
+		business_brains: [held],
+		business_brain_parts: [{ ...held, id: processPartId, kind: 'process' }],
+		business_brain_sources: [source],
+		business_brain_pages: pages.map((page) => pageRow(page, organisationId))
+	};
+}
 
 /** An organisation with Your Business Brain on, holding two process pages in use and one retired into the first. */
 export function businessBrainHolding(): MadeUpData {
-	const brainOn = { organisation_id: madeUpOrganisationId, module: 'business_brain', is_on: true };
-	const part = { id: processPartId, organisation_id: madeUpOrganisationId, kind: 'process' };
-	return madeUpTogether(deadlinesHolding({}), {
-		tables: {
-			organisation_modules: [brainOn],
-			business_brains: [{ organisation_id: madeUpOrganisationId }],
-			business_brain_parts: [part],
-			business_brain_sources: [source],
-			business_brain_pages: pages.map(pageRow)
-		}
-	});
+	return madeUpTogether(deadlinesHolding({}), { tables: businessBrainTablesOf(madeUpOrganisationId) });
 }

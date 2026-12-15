@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BrainCheckTable from './BrainCheckTable.svelte';
 	import BusinessBrainDrawn from './BusinessBrainDrawn.svelte';
 	import BusinessBrainFilesTable from './BusinessBrainFilesTable.svelte';
 	import BusinessBrainQuestionRecordLinks from './BusinessBrainQuestionRecordLinks.svelte';
@@ -14,11 +15,11 @@
 
 	let { organisationId, brain }: { organisationId: string; brain: BusinessBrainForPage } = $props();
 
-	const { index, listedFiles, drawing, brainsWithRecords } = $derived(brain);
+	const { index, listedFiles, drawing, brainsWithRecords, checkCandidates } = $derived(brain);
 	const { entries: pages, pageCount } = $derived(index);
 	const { files, fileCount } = $derived(listedFiles);
 	const addresses = $derived(businessBrainAddresses(organisationId));
-	const tabs = $derived(businessBrainTabsFor({ pageCount, fileCount }));
+	const tabs = $derived(businessBrainTabsFor({ pageCount, fileCount, openCandidateCount: checkCandidates.length }));
 	const shownTab = $derived(businessBrainTabOf(page.url));
 	const hasMorePages = $derived(pages.length < pageCount);
 	const hasMoreFiles = $derived(files.length < fileCount);
@@ -42,5 +43,7 @@
 		{#if hasMorePages}
 			<p class={panelEmptyClasses}>{pagesListedSentence(pages.length, pageCount)}</p>
 		{/if}
+	{:else if shownTab === businessBrainTabKeys.check}
+		<BrainCheckTable candidates={checkCandidates} {addresses} />
 	{/if}
 </DashboardPanel>

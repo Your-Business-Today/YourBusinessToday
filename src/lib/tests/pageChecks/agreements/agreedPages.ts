@@ -1,4 +1,5 @@
 import { businessBrainPageAgreement } from './businessBrainPage';
+import { companyBrainAgreement, organisationBrainAgreement } from './brainHomePages';
 import { staffAgreements } from './staffPagesAgreed';
 import { workflowMapAgreements } from './workflowMapPagesAgreed';
 import { booksBankAgreement } from './booksBank';
@@ -90,5 +91,7 @@ export const agreedPages: PageAgreement[] = [
 	...tradeReadyAgreements,
 	taxCalculatorAgreement,
 	...workflowMapAgreements,
-	businessBrainPageAgreement
+	businessBrainPageAgreement,
+	organisationBrainAgreement,
+	companyBrainAgreement
 ];

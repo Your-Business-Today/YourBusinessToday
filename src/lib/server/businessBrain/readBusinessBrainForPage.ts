@@ -1,17 +1,20 @@
+import { readBrainCheck } from './brainCheck/readBrainCheck';
 import { readBusinessBrainChatbots } from './readBusinessBrainChatbots';
 import { readBusinessBrainDrawing } from './readBusinessBrainDrawing';
 import { readBusinessBrainIndex, type BusinessBrainIndex } from './readBusinessBrainIndex';
 import { readListedBusinessBrainFiles, type ListedBusinessBrainFiles } from './readListedBusinessBrainFiles';
+import type { BrainCheckCandidate } from '$lib/data/brainCheck';
 import type { BusinessBrainChatbot } from '$lib/data/businessBrainChatbotRules';
 import type { BusinessBrainDrawing } from '$lib/data/businessBrainDrawing';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-/** Everything the brain's own page shows: the drawn brain, its pages, its kept files and the brains with question records. */
+/** Everything the brain's own page shows: the drawn brain, its pages, its kept files, the brains with question records and what its check finds open. */
 export type BusinessBrainForPage = {
 	index: BusinessBrainIndex;
 	listedFiles: ListedBusinessBrainFiles;
 	drawing: BusinessBrainDrawing;
 	brainsWithRecords: BusinessBrainChatbot[];
+	checkCandidates: BrainCheckCandidate[];
 };
 
 const everyPart = null;
@@ -29,11 +32,12 @@ export async function readBusinessBrainForPage(
 	organisationId: string,
 	canManage: boolean
 ): Promise<BusinessBrainForPage> {
-	const [index, listedFiles, drawing, brainsWithRecords] = await Promise.all([
+	const [index, listedFiles, drawing, brainsWithRecords, checkCandidates] = await Promise.all([
 		readBusinessBrainIndex(supabase, organisationId, everyPart),
 		readListedBusinessBrainFiles(supabase, organisationId),
 		readBusinessBrainDrawing(supabase, organisationId),
-		readBrainsWithQuestionRecords(supabase, organisationId, canManage)
+		readBrainsWithQuestionRecords(supabase, organisationId, canManage),
+		readBrainCheck(supabase, organisationId)
 	]);
-	return { index, listedFiles, drawing, brainsWithRecords };
+	return { index, listedFiles, drawing, brainsWithRecords, checkCandidates };
 }
