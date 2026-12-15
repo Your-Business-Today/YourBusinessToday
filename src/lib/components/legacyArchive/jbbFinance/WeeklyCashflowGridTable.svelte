@@ -12,7 +12,7 @@
 	const columns = $derived([lineColumn, ...figureColumns]);
 </script>
 
-<RecordsTable label="The grid" {columns} {rows} keyOf={(row) => row.key} isDense emptyMessage="Nothing was planned.">
+<RecordsTable label="The grid" {columns} {rows} keyOf={(row) => row.key} isDense isCardsOnPhone emptyMessage="Nothing was planned.">
 	{#snippet cells(row)}
 		<RecordsCell label="Line"><span class={gridLineClassesOf(row)}>{row.label}</span></RecordsCell>
 		{#each figureColumns as figureColumn, index (figureColumn.key)}
