@@ -1,8 +1,9 @@
-import { jbbArchiveFormsHolding } from '../madeUp/madeUpJbbArchiveForms';
+import { emergencyFormId, jbbArchiveFormsHolding, toolboxTalkFormId } from '../madeUp/madeUpJbbArchiveForms';
 import { jbbArchiveAwaitingHolding } from '../madeUp/madeUpJbbArchive';
 import type { PageAgreement } from './pageAgreement';
 
-const registersAreOnlyRead = 'The registers are as the portal kept them; nothing is recorded, accepted, closed or sent from here.';
+const formsAreOnlyRead = 'The forms are as the portal kept them; nothing is handled, sent or chased from here.';
+const receivedAddress = '/archive/jbb/forms';
 
 const awaitingVisit = (address: string) => ({
 	name: 'before the export has arrived',
@@ -22,48 +23,62 @@ const formsVisit = (name: string, address: string, mustShow: string[]) => ({
 	madeUp: jbbArchiveFormsHolding,
 	mustShow,
 	mustOffer: [],
-	rowsAreOnlyRead: registersAreOnlyRead
+	rowsAreOnlyRead: formsAreOnlyRead
 });
 
-export const jbbArchiveRightToWorkAgreement: PageAgreement = {
-	route: '/archive/jbb/forms/right-to-work',
+export const jbbArchiveFormsAgreement: PageAgreement = {
+	route: receivedAddress,
 	agreed:
-		'The right to work register as the portal showed it on the day the export was built: each check, its expiry and outcome, ' +
-		"what was missing and the register's line on what needed a look, with the evidence named but never opened and share codes never shown.",
+		'The forms the portal received, newest first, on its To handle, Handled and Everything chips, each with who sent it, where it was filed and how it came.',
 	visits: [
-		formsVisit('the people still engaged', '/archive/jbb/forms/right-to-work', [
-			'Made-up Sam Field',
-			'reference kept, not shown',
-			'Late check, no statutory excuse for the period before this date',
-			'20 Jan 2027 · 41d left',
-			'Evidence: made-up-share-code-result.pdf',
-			'Not finished',
-			'no checker named, evidence not filed',
-			'1 check not finished · 1 expiring or expired · 1 late check'
+		formsVisit('the forms still to handle', receivedAddress, ['Toolbox Talk Register', 'Emergency Contact Form', 'Made-up Sam Field']),
+		formsVisit('every form', `${receivedAddress}?show=everything`, ['Toolbox Talk Register', 'Made-up Sam Field']),
+		awaitingVisit(receivedAddress)
+	]
+};
+
+export const jbbArchiveFormsSentAgreement: PageAgreement = {
+	route: '/archive/jbb/forms/sent',
+	agreed: 'The new starter packs and one-time links the portal sent, to whom, by whom, and where each got to.',
+	visits: [
+		formsVisit('the packs and links', '/archive/jbb/forms/sent', ['Made-up Alex Brook', 'Made-up Sam Field', 'Came back']),
+		awaitingVisit('/archive/jbb/forms/sent')
+	]
+};
+
+export const jbbArchiveFormFoldersAgreement: PageAgreement = {
+	route: '/archive/jbb/forms/folders',
+	agreed: 'The people, companies and sites the portal filed forms under, A–Z.',
+	visits: [
+		formsVisit('the folders', '/archive/jbb/forms/folders', ['Made-up Alder Row', 'Made-up Sam Field', 'Site', 'Person']),
+		awaitingVisit('/archive/jbb/forms/folders')
+	]
+};
+
+export const jbbArchiveFormSubmissionAgreement: PageAgreement = {
+	route: '/archive/jbb/forms/received/[submissionId]',
+	agreed:
+		'One form as the office read it: its facts, every answer, registers as tables, the files that came with it where the archive may open them, ' +
+		'and the answers the portal withheld still withheld.',
+	visits: [
+		formsVisit('a toolbox talk register', `${receivedAddress}/received/${toolboxTalkFormId}`, [
+			'Toolbox Talk Register',
+			'Made-up Pat Ash',
+			'Made-up working at height',
+			'made-up-register.jpg',
+			'kept, but not opened here'
 		]),
-		formsVisit('the people who had left', '/archive/jbb/forms/right-to-work?show=left', ['Made-up Kit Moss', 'Do not start']),
-		awaitingVisit('/archive/jbb/forms/right-to-work')
+		formsVisit('an emergency contact form', `${receivedAddress}/received/${emergencyFormId}`, [
+			'Made-up Robin Field',
+			'Withheld, as the portal withheld it'
+		])
 	]
 };
 
-export const jbbArchiveTrainingAgreement: PageAgreement = {
-	route: '/archive/jbb/forms/training',
-	agreed:
-		'The training register as the portal showed it: each certificate by its expiry, where it stood on the day the export was built, ' +
-		'how often the renewal was asked for, and the stored certificate opened where the export kept it.',
-	visits: [
-		formsVisit('the certificates needing renewal', '/archive/jbb/forms/training', ['CSCS card', 'Expired', 'First aid at work', 'Expiring soon', '2× · 25 Nov 2026']),
-		formsVisit('every certificate', '/archive/jbb/forms/training?show=all', ['Asbestos awareness', 'Valid', 'PASMA', 'Ended']),
-		awaitingVisit('/archive/jbb/forms/training')
-	]
-};
-
-export const jbbArchiveWorkstationsAgreement: PageAgreement = {
-	route: '/archive/jbb/forms/workstations',
-	agreed: 'Every NO from the workstation assessments as the portal showed it, open first, with what was done about each one fixed or accepted.',
-	visits: [
-		formsVisit('the open actions', '/archive/jbb/forms/workstations', ['Made-up Sam Field', 'Office desk', 'Get a footrest', 'Open', 'The assessment']),
-		formsVisit('the actions fixed or accepted', '/archive/jbb/forms/workstations?show=closed', ['Raise the screen to eye level', 'Fixed', 'Riser fitted']),
-		awaitingVisit('/archive/jbb/forms/workstations')
-	]
-};
+/** Every forms page, as the archive's list of agreements takes them. */
+export const jbbArchiveFormsAgreements: PageAgreement[] = [
+	jbbArchiveFormsAgreement,
+	jbbArchiveFormsSentAgreement,
+	jbbArchiveFormFoldersAgreement,
+	jbbArchiveFormSubmissionAgreement
+];

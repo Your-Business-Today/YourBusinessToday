@@ -1,65 +1,98 @@
 import { jbbArchiveHoldingOf, type MadeUpExport } from './madeUpJbbArchiveExport';
 import { madeUpJbbArchiveId } from './madeUpJbbArchive';
-import { keptMoment, madeUpAction, madeUpCertificate, madeUpCheck } from './madeUpJbbArchiveFormRows';
+import { keptMoment } from './madeUpJbbArchiveSitePhotos';
 import type { MadeUpData, MadeUpRow } from '../standIn/madeUpData';
+import { emergencyFormId, madeUpFormSubmissions, toolboxTalkFormId } from './madeUpJbbArchiveFormSubmissions';
 
-const keptCertificatePath = 'mu-session/mu-upload-cert-1/made-up-cscs-card.pdf';
+export { emergencyFormId, toolboxTalkFormId };
+const healthAndSafetyContainer = 'form-health-and-safety';
+const keptRegisterPath = 'mu-forms-talk/made-up-register.jpg';
 
-/** A made-up export of three right to work checks, four certificates and two workstation actions, read as at 10 Dec 2026. */
-export const madeUpFormsTables: MadeUpExport = {
-	RightToWorkChecks: [
-		madeUpCheck('mu-rtw-1', 'Made-up Sam Field', {
-			EngagedSince: '2026-03-02',
-			Route: '1',
-			Reference: 'MADE-UP-SHARE-CODE',
-			CheckedOn: '2026-03-05',
-			RecordedAt: keptMoment('2026-03-06'),
-			IsTimeLimited: 'true',
-			PermissionExpiresOn: '2027-01-20',
-			FollowUpOn: '2026-11-11',
-			EvidenceUploadId: 'mu-upload-rtw-1',
-			ConfirmedOn: '2026-03-07'
-		}),
-		madeUpCheck('mu-rtw-2', 'Made-up Alex Brook', { EngagedAs: '1', CheckedByName: '', IsEvidenceFiled: 'false' }),
-		madeUpCheck('mu-rtw-3', 'Made-up Kit Moss', { Outcome: '1', EngagementEndedOn: '2026-08-01' })
+const madeUpFormsTables: MadeUpExport = {
+	FormFolders: [
+		{
+			FormFolderId: 'mu-forms-folder-sam',
+			Name: 'Made-up Sam Field',
+			Kind: '0',
+			EngagementEndedOn: '',
+			VehicleReturnedOn: '',
+			LastSubmittedAt: keptMoment('2026-11-20')
+		},
+		{
+			FormFolderId: 'mu-forms-folder-site',
+			Name: 'Made-up Alder Row',
+			Kind: '2',
+			EngagementEndedOn: '',
+			VehicleReturnedOn: '',
+			LastSubmittedAt: keptMoment('2026-11-21')
+		}
 	],
-	TrainingRecords: [
-		madeUpCertificate('mu-tr-1', 'Made-up Sam Field', 'CSCS card', '2026-12-01', {
-			CertificateUploadId: 'mu-upload-cert-1',
-			LastChasedAt: keptMoment('2026-11-25'),
-			ChaseCount: '2'
-		}),
-		madeUpCertificate('mu-tr-2', 'Made-up Alex Brook', 'First aid at work', '2026-12-30'),
-		madeUpCertificate('mu-tr-3', 'Made-up Alex Brook', 'Asbestos awareness', '2027-06-01'),
-		madeUpCertificate('mu-tr-4', 'Made-up Kit Moss', 'PASMA', '2027-02-01', { EndedOn: '2026-08-01' })
-	],
-	WorkstationActions: [
-		madeUpAction('mu-ws-1', 'Made-up Sam Field', 'Office desk', 'Get a footrest', { RaisedAt: keptMoment('2026-11-02') }),
-		madeUpAction('mu-ws-2', 'Made-up Alex Brook', 'Home desk', 'Raise the screen to eye level', {
-			State: '1',
-			Note: 'Riser fitted',
-			ResolvedByEmail: 'office@made-up.example',
-			ResolvedAt: keptMoment('2026-10-08')
-		})
-	],
+	FormSubmissions: madeUpFormSubmissions,
 	FormUploads: [
-		{ FormUploadId: 'mu-upload-rtw-1', FileName: 'made-up-share-code-result.pdf', BlobRef: 'right-to-work/mu-rtw-1/mu-upload-rtw-1/made-up-share-code-result.pdf' },
-		{ FormUploadId: 'mu-upload-cert-1', FileName: 'made-up-cscs-card.pdf', BlobRef: keptCertificatePath }
+		{
+			FormUploadId: 'mu-forms-upload-register',
+			FormSubmissionId: toolboxTalkFormId,
+			QuestionKey: 'photo',
+			FileName: 'made-up-register.jpg',
+			BlobRef: `${healthAndSafetyContainer}/${keptRegisterPath}`,
+			Store: '3',
+			DeletedAt: ''
+		},
+		{
+			FormUploadId: 'mu-forms-upload-passport',
+			FormSubmissionId: toolboxTalkFormId,
+			QuestionKey: 'id',
+			FileName: 'made-up-passport.jpg',
+			BlobRef: 'form-right-to-work/mu/made-up-passport.jpg',
+			Store: '1',
+			DeletedAt: ''
+		}
+	],
+	FormInvites: [
+		{
+			FormInviteId: 'mu-forms-invite',
+			FormSlug: 'emergency',
+			PersonName: 'Made-up Sam Field',
+			CompanyName: '',
+			Email: 'sam@made-up.example',
+			SentByName: 'Made-up Office',
+			SentAt: keptMoment('2026-11-18'),
+			OpenedAt: keptMoment('2026-11-19'),
+			UsedAt: keptMoment('2026-11-20'),
+			ExpiresAt: keptMoment('2026-12-02'),
+			FormSubmissionId: emergencyFormId,
+			CancelledAt: ''
+		}
+	],
+	FormPacks: [
+		{
+			FormPackId: 'mu-forms-pack',
+			PersonName: 'Made-up Alex Brook',
+			Email: 'alex@made-up.example',
+			EngagedAs: 'Employee',
+			SentByName: 'Made-up Office',
+			SentAt: keptMoment('2026-11-17'),
+			OpenedAt: '',
+			CompletedAt: '',
+			ChaseCount: '1',
+			ExpiresAt: keptMoment('2026-12-01'),
+			CancelledAt: ''
+		}
 	]
 };
 
-const storedCertificate: MadeUpRow = {
+const storedRegister: MadeUpRow = {
 	id: '99999999-9999-4999-8999-000000000801',
 	archive_id: madeUpJbbArchiveId,
-	container: 'form-uploads',
-	file_path: keptCertificatePath,
-	folder_path: keptCertificatePath.slice(0, keptCertificatePath.lastIndexOf('/')),
-	byte_count: 2048,
+	container: healthAndSafetyContainer,
+	file_path: keptRegisterPath,
+	folder_path: keptRegisterPath.slice(0, keptRegisterPath.lastIndexOf('/')),
+	byte_count: 4096,
 	sha256: '8'.repeat(64),
-	arrived_at: '2026-12-10T09:20:00Z'
+	arrived_at: '2026-12-03T15:20:00Z'
 };
 
-/** The archive's project keeping the made-up forms registers and the one certificate the export stored. */
+/** A made-up export of forms: a toolbox talk register, emergency contact forms handled, waiting and destroyed, a link and a pack. */
 export function jbbArchiveFormsHolding(): MadeUpData {
-	return jbbArchiveHoldingOf(madeUpFormsTables, [storedCertificate]);
+	return jbbArchiveHoldingOf(madeUpFormsTables, [storedRegister]);
 }

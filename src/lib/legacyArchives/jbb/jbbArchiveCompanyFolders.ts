@@ -6,6 +6,7 @@ export const jbbArchiveCompanyFolders: ArchiveFolder[] = [
 		label: 'Internal',
 		rows: [
 			row('Todo', '/todos'),
+			row('Messages', '/messages'),
 			row('Calendar', '/calendar'),
 			row('Directory', '/directory'),
 			row('Communications', '/internal/communications'),

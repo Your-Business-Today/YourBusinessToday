@@ -1,0 +1,1758 @@
+[
+	{
+		"slug": "starter",
+		"title": "New Starter Checklist",
+		"store": "PayrollStarters",
+		"questions": [
+			{
+				"key": "title",
+				"label": "Title",
+				"kind": "Choice"
+			},
+			{
+				"key": "first_name",
+				"label": "First names",
+				"kind": "Text"
+			},
+			{
+				"key": "last_name",
+				"label": "Last name",
+				"kind": "Text"
+			},
+			{
+				"key": "previous_name",
+				"label": "Any previous name",
+				"kind": "Text"
+			},
+			{
+				"key": "sex",
+				"label": "What is your sex?",
+				"kind": "Choice",
+				"isWithheld": true
+			},
+			{
+				"key": "dob",
+				"label": "Date of birth",
+				"kind": "Date",
+				"isWithheld": true
+			},
+			{
+				"key": "ni_number",
+				"label": "National Insurance number",
+				"kind": "Text",
+				"isWithheld": true
+			},
+			{
+				"key": "address",
+				"label": "Home address",
+				"kind": "LongText"
+			},
+			{
+				"key": "mobile",
+				"label": "Mobile number",
+				"kind": "Text"
+			},
+			{
+				"key": "email",
+				"label": "Personal email address",
+				"kind": "Text"
+			},
+			{
+				"key": "start_date",
+				"label": "Date you started, or are starting, with us",
+				"kind": "Date"
+			},
+			{
+				"key": "statement",
+				"label": "Which one of these is true for you",
+				"kind": "Choice"
+			},
+			{
+				"key": "student_loan",
+				"label": "Do you have a student loan that is not fully repaid",
+				"kind": "Choice"
+			},
+			{
+				"key": "loan_plan",
+				"label": "If yes, which plan",
+				"kind": "Choice"
+			},
+			{
+				"key": "pg_loan",
+				"label": "Do you have a postgraduate loan that is not fully repaid",
+				"kind": "Choice"
+			},
+			{
+				"key": "declaration",
+				"label": "Declaration",
+				"kind": "Signature"
+			},
+			{
+				"key": "notes",
+				"label": "Anything we should know",
+				"kind": "LongText"
+			}
+		]
+	},
+	{
+		"slug": "emergency",
+		"title": "Emergency Contact Form",
+		"store": "General",
+		"questions": [
+			{
+				"key": "name",
+				"label": "Your Full Name",
+				"kind": "Text"
+			},
+			{
+				"key": "ec_name",
+				"label": "Emergency contact's full name",
+				"kind": "Text"
+			},
+			{
+				"key": "ec_email",
+				"label": "Emergency contact's email address",
+				"kind": "Text"
+			},
+			{
+				"key": "ec_phone",
+				"label": "Emergency contact's phone number",
+				"kind": "Text"
+			},
+			{
+				"key": "ec_address",
+				"label": "Emergency contact's home address",
+				"kind": "LongText"
+			},
+			{
+				"key": "relationship",
+				"label": "Relationship to you",
+				"kind": "Text"
+			},
+			{
+				"key": "medical_detail",
+				"label": "Anything a paramedic should know in an emergency?",
+				"kind": "LongText",
+				"isWithheld": true
+			},
+			{
+				"key": "support_detail",
+				"label": "Anything that would help us keep you safe or comfortable at work?",
+				"kind": "LongText",
+				"isWithheld": true
+			}
+		]
+	},
+	{
+		"slug": "rtw",
+		"title": "Right to Work Check",
+		"store": "RightToWork",
+		"questions": [
+			{
+				"key": "full_name",
+				"label": "Your full name",
+				"kind": "Text"
+			},
+			{
+				"key": "dob",
+				"label": "Date of birth",
+				"kind": "Date",
+				"isWithheld": true
+			},
+			{
+				"key": "email",
+				"label": "Email",
+				"kind": "Text"
+			},
+			{
+				"key": "mobile",
+				"label": "Mobile",
+				"kind": "Text"
+			},
+			{
+				"key": "status",
+				"label": "Which describes you",
+				"kind": "Choice"
+			},
+			{
+				"key": "share_code",
+				"label": "Share code (if Other)",
+				"kind": "Text",
+				"isWithheld": true
+			},
+			{
+				"key": "start_date",
+				"label": "Date you are due to start",
+				"kind": "Date"
+			},
+			{
+				"key": "engaged_as",
+				"label": "Engaged as",
+				"kind": "Choice"
+			},
+			{
+				"key": "declaration",
+				"label": "Declaration",
+				"kind": "Signature"
+			}
+		]
+	},
+	{
+		"slug": "dse",
+		"title": "Workstation Assessment",
+		"store": "General",
+		"questions": [
+			{
+				"key": "full_name",
+				"label": "Your name",
+				"kind": "Text"
+			},
+			{
+				"key": "job_role",
+				"label": "Your role",
+				"kind": "Text"
+			},
+			{
+				"key": "where",
+				"label": "Which workstation is this about",
+				"kind": "Choice"
+			},
+			{
+				"key": "hours",
+				"label": "Roughly how long are you at a screen on a normal day",
+				"kind": "Choice"
+			},
+			{
+				"key": "kb_separate",
+				"label": "Is your keyboard separate from the screen, or on a stand if it is a laptop",
+				"kind": "Choice"
+			},
+			{
+				"key": "kb_comfort",
+				"label": "Can you type with your wrists straight and your forearms roughly level",
+				"kind": "Choice"
+			},
+			{
+				"key": "mouse_close",
+				"label": "Is your mouse close enough that you are not reaching for it",
+				"kind": "Choice"
+			},
+			{
+				"key": "screen_clear",
+				"label": "Is the text on screen big enough and sharp enough to read without leaning in",
+				"kind": "Choice"
+			},
+			{
+				"key": "screen_height",
+				"label": "Is the top of the screen roughly at eye level",
+				"kind": "Choice"
+			},
+			{
+				"key": "screen_glare",
+				"label": "Is the screen free of glare and reflections",
+				"kind": "Choice"
+			},
+			{
+				"key": "chair_adjust",
+				"label": "Can you adjust your chair height, and does the back support your lower back",
+				"kind": "Choice"
+			},
+			{
+				"key": "feet_flat",
+				"label": "Can you put your feet flat on the floor, or on a footrest",
+				"kind": "Choice"
+			},
+			{
+				"key": "leg_room",
+				"label": "Is there room for your legs under the desk, with nothing stored where they go",
+				"kind": "Choice"
+			},
+			{
+				"key": "space",
+				"label": "Is there enough desk space for what you need in front of you",
+				"kind": "Choice"
+			},
+			{
+				"key": "environment",
+				"label": "Is the lighting, temperature and noise reasonable to work in",
+				"kind": "Choice"
+			},
+			{
+				"key": "breaks",
+				"label": "Are you able to break up screen work with other tasks, or take short breaks",
+				"kind": "Choice"
+			},
+			{
+				"key": "discomfort",
+				"label": "Have you had any aches or discomfort you think is caused by this workstation",
+				"kind": "Choice"
+			},
+			{
+				"key": "discomfort_detail",
+				"label": "If yes, where and how long has it been going on",
+				"kind": "LongText"
+			},
+			{
+				"key": "eye_test",
+				"label": "Would you like us to arrange a free eye test",
+				"kind": "Choice"
+			},
+			{
+				"key": "training",
+				"label": "Have you been shown how to set your workstation up",
+				"kind": "Choice"
+			},
+			{
+				"key": "needs",
+				"label": "Anything you need to make this workstation work better",
+				"kind": "LongText"
+			},
+			{
+				"key": "photo",
+				"label": "A photo of your workstation, if you can",
+				"kind": "Upload"
+			}
+		]
+	},
+	{
+		"slug": "vehicle",
+		"title": "Company Vehicle Form",
+		"store": "General",
+		"questions": [
+			{
+				"key": "_sec_you",
+				"label": "Your details",
+				"kind": "Section"
+			},
+			{
+				"key": "name",
+				"label": "Full name (as shown on your licence)",
+				"kind": "Text"
+			},
+			{
+				"key": "dob",
+				"label": "Date of birth",
+				"kind": "Date",
+				"isWithheld": true
+			},
+			{
+				"key": "mobile",
+				"label": "Mobile number",
+				"kind": "Text"
+			},
+			{
+				"key": "postcode",
+				"label": "Postcode where the vehicle will be parked overnight",
+				"kind": "Text"
+			},
+			{
+				"key": "_sec_licence",
+				"label": "Your licence",
+				"kind": "Section",
+				"isWithheld": true
+			},
+			{
+				"key": "licence",
+				"label": "Photo of your driving licence",
+				"kind": "Upload",
+				"isWithheld": true
+			},
+			{
+				"key": "licence_last8",
+				"label": "Last 8 characters of your licence number",
+				"kind": "Text",
+				"isWithheld": true
+			},
+			{
+				"key": "uk_licence",
+				"label": "Is your licence issued in the UK?",
+				"kind": "Choice",
+				"isWithheld": true
+			},
+			{
+				"key": "test_date",
+				"label": "When did you pass your driving test?",
+				"kind": "Date"
+			},
+			{
+				"key": "_sec_dvla",
+				"label": "DVLA check code",
+				"kind": "Section",
+				"isWithheld": true
+			},
+			{
+				"key": "dvla_code",
+				"label": "DVLA check code",
+				"kind": "Text",
+				"isWithheld": true
+			},
+			{
+				"key": "_sec_record",
+				"label": "Driving record",
+				"kind": "Section"
+			},
+			{
+				"key": "points",
+				"label": "Do you currently have any points, endorsements or convictions on your licence?",
+				"kind": "Choice",
+				"isWithheld": true
+			},
+			{
+				"key": "points_detail",
+				"label": "If yes, give details",
+				"kind": "LongText",
+				"isWithheld": true
+			},
+			{
+				"key": "disqualified",
+				"label": "Have you ever been disqualified from driving?",
+				"kind": "Choice",
+				"isWithheld": true
+			},
+			{
+				"key": "disqualified_detail",
+				"label": "If yes, give details",
+				"kind": "LongText",
+				"isWithheld": true
+			},
+			{
+				"key": "tacho",
+				"label": "In the last three years, have you been convicted of any tachograph or drivers' hours offence, or had an operator's licence revoked or restricted?",
+				"kind": "Choice",
+				"isWithheld": true
+			},
+			{
+				"key": "unspent",
+				"label": "Do you have any unspent criminal conviction or police caution for a non-motoring offence?",
+				"kind": "Choice",
+				"isWithheld": true
+			},
+			{
+				"key": "medical",
+				"label": "Do you have any medical condition that must be notified to the DVLA?",
+				"kind": "Choice",
+				"isWithheld": true
+			},
+			{
+				"key": "eyesight",
+				"label": "Do you need glasses or contact lenses to drive?",
+				"kind": "Choice",
+				"isWithheld": true
+			},
+			{
+				"key": "_sec_declaration",
+				"label": "Declaration",
+				"kind": "Section"
+			},
+			{
+				"key": "dec_accurate",
+				"label": "The information above is accurate and complete.",
+				"kind": "Declaration"
+			},
+			{
+				"key": "dec_notify",
+				"label": "I will tell the office immediately, and in any event within 7 days, if I receive any points, endorsement or disqualification, or if my licence status, medical fitness to drive, or overnight parking address changes. I understand I must stop driving company vehicles immediately if I am disqualified, and that failure to notify may affect the company's insurance and is a breach of my subcontract terms.",
+				"kind": "Declaration"
+			},
+			{
+				"key": "dec_goods",
+				"label": "I understand the vehicle is insured for carriage of the company's own goods only, and must not be used to carry goods or passengers for hire or reward.",
+				"kind": "Declaration"
+			},
+			{
+				"key": "dec_policy",
+				"label": "I have read and accept the Company Vehicle Policy.",
+				"kind": "Declaration"
+			},
+			{
+				"key": "declaration",
+				"label": "Signature",
+				"kind": "Signature"
+			}
+		]
+	},
+	{
+		"slug": "training",
+		"title": "Training Certificate",
+		"store": "General",
+		"questions": [
+			{
+				"key": "name",
+				"label": "Your Full Name",
+				"kind": "Text"
+			},
+			{
+				"key": "course",
+				"label": "Course or qualification",
+				"kind": "Text"
+			},
+			{
+				"key": "provider",
+				"label": "Training provider",
+				"kind": "Text"
+			},
+			{
+				"key": "completed",
+				"label": "Date completed",
+				"kind": "Date"
+			},
+			{
+				"key": "expiry",
+				"label": "Expiry date (if shown)",
+				"kind": "Date"
+			},
+			{
+				"key": "cert_no",
+				"label": "Certificate or card number (if shown)",
+				"kind": "Text"
+			},
+			{
+				"key": "certificate",
+				"label": "Photo or PDF of the certificate",
+				"kind": "Upload"
+			},
+			{
+				"key": "notes",
+				"label": "Anything else we should know",
+				"kind": "LongText"
+			}
+		]
+	},
+	{
+		"slug": "accident",
+		"title": "Vehicle Accident Report",
+		"store": "General",
+		"questions": [
+			{
+				"key": "name",
+				"label": "Your Full Name",
+				"kind": "Text"
+			},
+			{
+				"key": "reg",
+				"label": "Vehicle Registration Number",
+				"kind": "Text"
+			},
+			{
+				"key": "statement",
+				"label": "Accident Statement",
+				"kind": "LongText"
+			},
+			{
+				"key": "photos",
+				"label": "Photos",
+				"kind": "Upload"
+			},
+			{
+				"key": "location",
+				"label": "Location of the accident",
+				"kind": "Text"
+			},
+			{
+				"key": "when",
+				"label": "Date and time of the accident",
+				"kind": "DateAndTime"
+			},
+			{
+				"key": "third_party",
+				"label": "Do you have third party details?",
+				"kind": "Choice"
+			},
+			{
+				"key": "third_party_detail",
+				"label": "If yes: their name, contact details, registration and insurer",
+				"kind": "LongText"
+			}
+		]
+	},
+	{
+		"slug": "subcontractor",
+		"title": "Sub Contractor Questionnaire 2025",
+		"store": "General",
+		"questions": [
+			{
+				"key": "company",
+				"label": "Company / Sole Trader Name",
+				"kind": "Text"
+			},
+			{
+				"key": "address",
+				"label": "Full Address",
+				"kind": "LongText"
+			},
+			{
+				"key": "legal_form",
+				"label": "Limited Company, Partner or Sole Trader",
+				"kind": "Choice"
+			},
+			{
+				"key": "trade",
+				"label": "Specialist Trade",
+				"kind": "Text"
+			},
+			{
+				"key": "contact_name",
+				"label": "Contact Full Name",
+				"kind": "Text"
+			},
+			{
+				"key": "contact_number",
+				"label": "Contact Number",
+				"kind": "Text"
+			},
+			{
+				"key": "email",
+				"label": "Email Address",
+				"kind": "Text"
+			},
+			{
+				"key": "utr",
+				"label": "UTR Number",
+				"kind": "Text",
+				"isWithheld": true
+			},
+			{
+				"key": "ni_crn",
+				"label": "NI number (sole trader) or Company Registration Number",
+				"kind": "Text",
+				"isWithheld": true
+			},
+			{
+				"key": "qualifications",
+				"label": "Qualifications",
+				"kind": "Upload"
+			},
+			{
+				"key": "hs_notice",
+				"label": "Have you been served with any improvement notices or been prosecuted for a Health & Safety or any other offence in the last 3 years?",
+				"kind": "Choice"
+			},
+			{
+				"key": "hs_notice_detail",
+				"label": "If yes, give details",
+				"kind": "LongText"
+			},
+			{
+				"key": "hs_policy",
+				"label": "Health & Safety policy",
+				"kind": "Upload"
+			},
+			{
+				"key": "trade_org",
+				"label": "Are you a member of, or accredited by, a trade organisation?",
+				"kind": "Upload"
+			},
+			{
+				"key": "id_photo",
+				"label": "Photo of your ID / Passport",
+				"kind": "Upload"
+			},
+			{
+				"key": "dbs",
+				"label": "DBS record check",
+				"kind": "Upload"
+			},
+			{
+				"key": "insurance_confirm",
+				"label": "Do you currently hold valid insurance?",
+				"kind": "Choice"
+			},
+			{
+				"key": "insurance_docs",
+				"label": "Insurance certificates or broker letters",
+				"kind": "Upload"
+			},
+			{
+				"key": "pl_insurer",
+				"label": "Public Liability insurer or broker",
+				"kind": "Text"
+			},
+			{
+				"key": "pl_policy_ref",
+				"label": "Public Liability policy number",
+				"kind": "Text"
+			},
+			{
+				"key": "pl_expiry",
+				"label": "Public Liability expiry / renewal date",
+				"kind": "Date"
+			},
+			{
+				"key": "el_expiry",
+				"label": "Employers Liability expiry date (if held)",
+				"kind": "Date"
+			},
+			{
+				"key": "references",
+				"label": "Two references from similar jobs in the past 12 months",
+				"kind": "Upload"
+			},
+			{
+				"key": "appoint_subs",
+				"label": "Do you appoint sub-contractors yourself? If yes, how do you assess their competence?",
+				"kind": "LongText"
+			},
+			{
+				"key": "uniform",
+				"label": "Uniform size",
+				"kind": "Choice"
+			},
+			{
+				"key": "policies_sig",
+				"label": "Our policies",
+				"kind": "Signature"
+			},
+			{
+				"key": "nda_sig",
+				"label": "NDA and Terms & Conditions",
+				"kind": "Signature"
+			},
+			{
+				"key": "notes",
+				"label": "Anything else we should know",
+				"kind": "LongText"
+			}
+		]
+	},
+	{
+		"slug": "insurance",
+		"title": "Sub-Contractor Insurance Update",
+		"store": "General",
+		"questions": [
+			{
+				"key": "company",
+				"label": "Company / Sole Trader Name",
+				"kind": "Text"
+			},
+			{
+				"key": "contact_name",
+				"label": "Your Full Name",
+				"kind": "Text"
+			},
+			{
+				"key": "email",
+				"label": "Email Address",
+				"kind": "Text"
+			},
+			{
+				"key": "contact_number",
+				"label": "Contact Number",
+				"kind": "Text"
+			},
+			{
+				"key": "cover_type",
+				"label": "Type of cover",
+				"kind": "Choice"
+			},
+			{
+				"key": "insurer",
+				"label": "Insurer or broker",
+				"kind": "Text"
+			},
+			{
+				"key": "policy_ref",
+				"label": "Policy number",
+				"kind": "Text"
+			},
+			{
+				"key": "limit",
+				"label": "Limit of indemnity",
+				"kind": "Text"
+			},
+			{
+				"key": "expiry",
+				"label": "Policy expiry / renewal date",
+				"kind": "Date"
+			},
+			{
+				"key": "certificate",
+				"label": "Certificate or broker letter",
+				"kind": "Upload"
+			},
+			{
+				"key": "other_covers",
+				"label": "Any other policies you hold",
+				"kind": "LongText"
+			},
+			{
+				"key": "notes",
+				"label": "Anything else we should know",
+				"kind": "LongText"
+			}
+		]
+	},
+	{
+		"slug": "cyber-quiz",
+		"title": "IT, Cyber, AI & Monitoring Quiz",
+		"store": "General",
+		"questions": [
+			{
+				"key": "name",
+				"label": "Full name",
+				"kind": "Text"
+			},
+			{
+				"key": "email",
+				"label": "Email address",
+				"kind": "Text"
+			},
+			{
+				"key": "company",
+				"label": "Company name",
+				"kind": "Text"
+			},
+			{
+				"key": "completed",
+				"label": "Date completed",
+				"kind": "Date"
+			},
+			{
+				"key": "installing_software",
+				"label": "Installing software - You find a free tool online that claims to \"optimise\" Windows. What should you do?",
+				"kind": "Choice"
+			},
+			{
+				"key": "passwords_and_mfa",
+				"label": "Password manager and MFA - Which combination best matches Jewel Bespoke Build's requirements for access security?",
+				"kind": "Choice"
+			},
+			{
+				"key": "suspicious_request",
+				"label": "Suspicious email or payment request - You receive an email that appears to be from Nigel, Jeremy, a supplier or any other contact, asking you to make a payment, change bank details, buy gift cards, open an attachment or click a link. What should you do?",
+				"kind": "Choice"
+			},
+			{
+				"key": "fake_payment_link",
+				"label": "Fake invoice or payment link - You receive an email with a link to pay an invoice or re-enter payment details, but something feels off. What is the correct action?",
+				"kind": "Choice"
+			},
+			{
+				"key": "acceptable_use",
+				"label": "Acceptable use of IT systems - You are using your JBB laptop during a break. Which of the following uses is acceptable?",
+				"kind": "Choice"
+			},
+			{
+				"key": "company_card",
+				"label": "Company card usage - When using a JBB company payment card (e.g. Capital on Tap / Pleo), which of the following is correct?",
+				"kind": "Choice"
+			},
+			{
+				"key": "personal_card",
+				"label": "Personal card usage - When is it acceptable to use your personal payment card for JBB purchases?",
+				"kind": "Choice"
+			},
+			{
+				"key": "card_problem",
+				"label": "Reporting card or payment issues - You notice an unexpected transaction on a JBB company card statement that you don't recognise. What should you do?",
+				"kind": "Choice"
+			},
+			{
+				"key": "approved_ai_tools",
+				"label": "Approved AI tools - Which statement best reflects Jewel Bespoke Build's rules on AI tools?",
+				"kind": "Choice"
+			},
+			{
+				"key": "software_updates",
+				"label": "Software updates - Your laptop or phone shows a notification that Windows, macOS or an app update is ready. What should you do?",
+				"kind": "Choice"
+			},
+			{
+				"key": "data_in_ai",
+				"label": "Data in AI tools - Which of the following should NEVER be pasted into an AI tool unless it is an approved enterprise AI service?",
+				"kind": "Choice"
+			},
+			{
+				"key": "ai_outputs",
+				"label": "Using AI outputs - You've used an approved AI tool to draft a client email. What should you do before sending it?",
+				"kind": "Choice"
+			},
+			{
+				"key": "ai_best_practice",
+				"label": "Perplexity / AI tool best practice - When using Perplexity or another approved AI tool for JBB work, what should you do?",
+				"kind": "Choice"
+			},
+			{
+				"key": "monitoring",
+				"label": "Monitoring - Which statement best describes Jewel Bespoke Build's monitoring of work activity?",
+				"kind": "Choice"
+			},
+			{
+				"key": "individual_monitoring",
+				"label": "Individual monitoring - If Jewel Bespoke Build reviews individual activity logs, when would this normally happen?",
+				"kind": "Choice"
+			},
+			{
+				"key": "shadow_it",
+				"label": "Shadow IT - You discover a great new web tool that would speed up your work. What should you do?",
+				"kind": "Choice"
+			},
+			{
+				"key": "storing_documents",
+				"label": "Storing work documents - Where should JBB work documents be stored?",
+				"kind": "Choice"
+			},
+			{
+				"key": "lost_device",
+				"label": "Lost or stolen device - Your JBB work laptop or phone is lost or stolen. What should you do first?",
+				"kind": "Choice"
+			},
+			{
+				"key": "copilot_contracts",
+				"label": "Microsoft 365 Copilot with external data - You want to use Copilot to summarise a client contract. What is the correct approach?",
+				"kind": "Choice"
+			},
+			{
+				"key": "reporting_concerns",
+				"label": "Reporting concerns - You think a colleague may be misusing IT systems, sharing data improperly, or ignoring cyber rules. What should you do?",
+				"kind": "Choice"
+			},
+			{
+				"key": "screen_lock",
+				"label": "Clean desk and screen lock - You are leaving your desk or van to attend a meeting or site visit. What should you do?",
+				"kind": "Choice"
+			},
+			{
+				"key": "public_wifi",
+				"label": "Public Wi-Fi and working away from the office - You are working from a cafe, hotel or client site and need to access JBB systems. What should you do?",
+				"kind": "Choice"
+			},
+			{
+				"key": "data_breach",
+				"label": "Data breach (GDPR) - You accidentally emailed a spreadsheet containing client or staff personal data to the wrong person, or you've lost a JBB phone/laptop. What should you do?",
+				"kind": "Choice"
+			},
+			{
+				"key": "deepfakes",
+				"label": "AI deepfakes and voice cloning - You get a phone call, voicemail or video message that sounds like Nigel or Jeremy urgently asking you to make a payment, share login details or buy gift cards. What should you do?",
+				"kind": "Choice"
+			},
+			{
+				"key": "usb_sticks",
+				"label": "USB and removable media - You find an unlabelled USB stick in the office, on site or in a vehicle. What should you do?",
+				"kind": "Choice"
+			}
+		]
+	},
+	{
+		"slug": "policy-sign-off",
+		"title": "Policy Sign-off",
+		"store": "General",
+		"questions": [
+			{
+				"key": "policy",
+				"label": "Policy and revision",
+				"kind": "Fixed"
+			},
+			{
+				"key": "declaration",
+				"label": "Declaration",
+				"kind": "Fixed"
+			},
+			{
+				"key": "read",
+				"label": "I have read the policy",
+				"kind": "Declaration"
+			},
+			{
+				"key": "name",
+				"label": "Full name",
+				"kind": "Text"
+			},
+			{
+				"key": "company",
+				"label": "Company",
+				"kind": "Text"
+			},
+			{
+				"key": "position",
+				"label": "Position in company",
+				"kind": "Text"
+			},
+			{
+				"key": "signature",
+				"label": "Signature",
+				"kind": "Signature"
+			}
+		]
+	},
+	{
+		"slug": "toolbox-talk",
+		"title": "Toolbox Talk Register",
+		"store": "HealthAndSafety",
+		"questions": [
+			{
+				"key": "company",
+				"label": "Company",
+				"kind": "Text"
+			},
+			{
+				"key": "site",
+				"label": "Site",
+				"kind": "Text"
+			},
+			{
+				"key": "talk",
+				"label": "Title and number of toolbox talk",
+				"kind": "Choice"
+			},
+			{
+				"key": "further_talks",
+				"label": "Any further talk(s) given at the same time",
+				"kind": "Text"
+			},
+			{
+				"key": "_sec_declaration",
+				"label": "Declaration",
+				"kind": "Section"
+			},
+			{
+				"key": "attendance",
+				"label": "Attendance",
+				"kind": "Table",
+				"columns": [
+					{
+						"key": "attendee",
+						"label": "Name (print)"
+					},
+					{
+						"key": "company",
+						"label": "Company"
+					},
+					{
+						"key": "signature",
+						"label": "Signature (type your name to sign)"
+					}
+				]
+			},
+			{
+				"key": "_sec_presenter",
+				"label": "Presenter",
+				"kind": "Section"
+			},
+			{
+				"key": "presenter_name",
+				"label": "Name",
+				"kind": "Text"
+			},
+			{
+				"key": "presenter_position",
+				"label": "Position",
+				"kind": "Text"
+			},
+			{
+				"key": "presenter_date",
+				"label": "Date",
+				"kind": "Date"
+			},
+			{
+				"key": "presenter_signature",
+				"label": "Signature",
+				"kind": "Signature"
+			},
+			{
+				"key": "_sec_consultation",
+				"label": "Consultation with employees",
+				"kind": "Section"
+			},
+			{
+				"key": "consultation",
+				"label": "Comments made and answers given",
+				"kind": "LongText"
+			},
+			{
+				"key": "consultation_signed",
+				"label": "Signed",
+				"kind": "Text"
+			},
+			{
+				"key": "consultation_date",
+				"label": "Date",
+				"kind": "Date"
+			}
+		]
+	},
+	{
+		"slug": "ladder-inspection",
+		"title": "Ladder, Stepladder and Hop-up Inspection Record",
+		"store": "HealthAndSafety",
+		"questions": [
+			{
+				"key": "site",
+				"label": "Site",
+				"kind": "Text"
+			},
+			{
+				"key": "inspections",
+				"label": "Inspections",
+				"kind": "Table",
+				"columns": [
+					{
+						"key": "date",
+						"label": "Date"
+					},
+					{
+						"key": "description",
+						"label": "Description"
+					},
+					{
+						"key": "location",
+						"label": "Location"
+					},
+					{
+						"key": "hazards",
+						"label": "Hazards identified"
+					},
+					{
+						"key": "action",
+						"label": "Action taken"
+					},
+					{
+						"key": "inspector",
+						"label": "Inspection carried out by"
+					},
+					{
+						"key": "signed",
+						"label": "Signed"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "equipment-schedule",
+		"title": "Work Equipment Inspection Schedule",
+		"store": "HealthAndSafety",
+		"questions": [
+			{
+				"key": "site",
+				"label": "Site address",
+				"kind": "Text"
+			},
+			{
+				"key": "equipment",
+				"label": "Equipment",
+				"kind": "Table",
+				"columns": [
+					{
+						"key": "description",
+						"label": "Description of equipment"
+					},
+					{
+						"key": "make",
+						"label": "Make / manufacturer"
+					},
+					{
+						"key": "equipment_id",
+						"label": "Equipment ID no."
+					},
+					{
+						"key": "owner",
+						"label": "Owner / user company"
+					},
+					{
+						"key": "frequency",
+						"label": "Inspection frequency"
+					},
+					{
+						"key": "brought_on",
+						"label": "Date brought on site"
+					},
+					{
+						"key": "removed",
+						"label": "Date removed from site"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "puwer-inspection",
+		"title": "PUWER Inspection Record",
+		"store": "HealthAndSafety",
+		"questions": [
+			{
+				"key": "site",
+				"label": "Site address",
+				"kind": "Text"
+			},
+			{
+				"key": "inspections",
+				"label": "Inspections",
+				"kind": "Table",
+				"columns": [
+					{
+						"key": "date",
+						"label": "Date"
+					},
+					{
+						"key": "description",
+						"label": "Description of equipment"
+					},
+					{
+						"key": "equipment_id",
+						"label": "Equipment ID no."
+					},
+					{
+						"key": "result",
+						"label": "Result of inspection"
+					},
+					{
+						"key": "action",
+						"label": "Action taken"
+					},
+					{
+						"key": "next_due",
+						"label": "Next inspection due"
+					},
+					{
+						"key": "signed",
+						"label": "Signed"
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "site-incident",
+		"title": "Site Incident Report",
+		"store": "HealthAndSafety",
+		"questions": [
+			{
+				"key": "summary",
+				"label": "Brief description of the incident",
+				"kind": "LongText"
+			},
+			{
+				"key": "site",
+				"label": "Site / workplace address",
+				"kind": "Text"
+			},
+			{
+				"key": "date",
+				"label": "Date",
+				"kind": "Date"
+			},
+			{
+				"key": "location",
+				"label": "Location",
+				"kind": "Text"
+			},
+			{
+				"key": "time",
+				"label": "Time",
+				"kind": "Text"
+			},
+			{
+				"key": "manager",
+				"label": "Manager's name",
+				"kind": "Text"
+			},
+			{
+				"key": "manager_tel",
+				"label": "Manager's telephone",
+				"kind": "Text"
+			},
+			{
+				"key": "supervisor",
+				"label": "Supervisor's name",
+				"kind": "Text"
+			},
+			{
+				"key": "supervisor_tel",
+				"label": "Supervisor's telephone",
+				"kind": "Text"
+			},
+			{
+				"key": "_sec_injured",
+				"label": "Injured person",
+				"kind": "Section"
+			},
+			{
+				"key": "injured_name",
+				"label": "Name",
+				"kind": "Text"
+			},
+			{
+				"key": "injured_job_title",
+				"label": "Job title",
+				"kind": "Text"
+			},
+			{
+				"key": "injured_address",
+				"label": "Address",
+				"kind": "LongText"
+			},
+			{
+				"key": "injury_type",
+				"label": "Type of injury",
+				"kind": "Text",
+				"isWithheld": true
+			},
+			{
+				"key": "body_part",
+				"label": "Part of body",
+				"kind": "Text",
+				"isWithheld": true
+			},
+			{
+				"key": "injured_status",
+				"label": "Status",
+				"kind": "Choice"
+			},
+			{
+				"key": "_sec_account",
+				"label": "The incident",
+				"kind": "Section"
+			},
+			{
+				"key": "description",
+				"label": "Description of the incident",
+				"kind": "LongText"
+			},
+			{
+				"key": "conclusions",
+				"label": "Conclusions (reason for the incident)",
+				"kind": "LongText"
+			},
+			{
+				"key": "immediate_actions",
+				"label": "Immediate actions taken",
+				"kind": "LongText"
+			},
+			{
+				"key": "further_actions",
+				"label": "Further actions required",
+				"kind": "LongText"
+			},
+			{
+				"key": "further_actions_complete",
+				"label": "Date further actions complete",
+				"kind": "Date"
+			},
+			{
+				"key": "head_office_informed",
+				"label": "Who at head office was informed",
+				"kind": "Text"
+			},
+			{
+				"key": "_sec_signed",
+				"label": "Signed",
+				"kind": "Section"
+			},
+			{
+				"key": "reporter_position",
+				"label": "Position",
+				"kind": "Text"
+			},
+			{
+				"key": "reporter_signature",
+				"label": "Signed (print your name and sign)",
+				"kind": "Signature"
+			},
+			{
+				"key": "_sec_head_office",
+				"label": "Head office use only",
+				"kind": "Section"
+			},
+			{
+				"key": "incident_reference",
+				"label": "Incident reference",
+				"kind": "Text"
+			},
+			{
+				"key": "report_received",
+				"label": "Date report received",
+				"kind": "Date"
+			},
+			{
+				"key": "closed_out_by",
+				"label": "Closed out (signed / print)",
+				"kind": "Text"
+			},
+			{
+				"key": "riddor",
+				"label": "RIDDOR 2013 reportable",
+				"kind": "Choice"
+			},
+			{
+				"key": "riddor_reported_by",
+				"label": "Reported by",
+				"kind": "Text"
+			},
+			{
+				"key": "riddor_job_title",
+				"label": "Job title",
+				"kind": "Text"
+			},
+			{
+				"key": "riddor_reported_on",
+				"label": "Date reported",
+				"kind": "Date"
+			},
+			{
+				"key": "riddor_reference",
+				"label": "RIDDOR reference",
+				"kind": "Text"
+			}
+		]
+	},
+	{
+		"slug": "personnel-incident",
+		"title": "Personnel Incident Report",
+		"store": "HealthAndSafety",
+		"questions": [
+			{
+				"key": "site",
+				"label": "Project",
+				"kind": "Text"
+			},
+			{
+				"key": "_sec_injured",
+				"label": "Injured person",
+				"kind": "Section"
+			},
+			{
+				"key": "injured_name",
+				"label": "Full name",
+				"kind": "Text"
+			},
+			{
+				"key": "injured_address",
+				"label": "Address",
+				"kind": "LongText"
+			},
+			{
+				"key": "occupation",
+				"label": "Occupation",
+				"kind": "Text"
+			},
+			{
+				"key": "ni_number",
+				"label": "National Insurance number",
+				"kind": "Text",
+				"isWithheld": true
+			},
+			{
+				"key": "sex",
+				"label": "Sex",
+				"kind": "Choice",
+				"isWithheld": true
+			},
+			{
+				"key": "dob",
+				"label": "Date of birth",
+				"kind": "Date",
+				"isWithheld": true
+			},
+			{
+				"key": "injured_status",
+				"label": "Status",
+				"kind": "Choice"
+			},
+			{
+				"key": "_sec_completing",
+				"label": "Person completing this report",
+				"kind": "Section"
+			},
+			{
+				"key": "completer_name",
+				"label": "Name",
+				"kind": "Text"
+			},
+			{
+				"key": "completer_address",
+				"label": "Address",
+				"kind": "LongText"
+			},
+			{
+				"key": "completer_occupation",
+				"label": "Occupation",
+				"kind": "Text"
+			},
+			{
+				"key": "completer_tel",
+				"label": "Telephone",
+				"kind": "Text"
+			},
+			{
+				"key": "witnesses",
+				"label": "Witness names",
+				"kind": "LongText"
+			},
+			{
+				"key": "_sec_incident",
+				"label": "The incident",
+				"kind": "Section"
+			},
+			{
+				"key": "occurred_at",
+				"label": "Date and time of the incident",
+				"kind": "DateAndTime"
+			},
+			{
+				"key": "reported_at",
+				"label": "Date and time reported",
+				"kind": "DateAndTime"
+			},
+			{
+				"key": "where",
+				"label": "Where it happened",
+				"kind": "Text"
+			},
+			{
+				"key": "injury",
+				"label": "Injury",
+				"kind": "LongText",
+				"isWithheld": true
+			},
+			{
+				"key": "body_part",
+				"label": "Part of body",
+				"kind": "Text",
+				"isWithheld": true
+			},
+			{
+				"key": "how",
+				"label": "How it happened (cause)",
+				"kind": "LongText",
+				"isWithheld": true
+			},
+			{
+				"key": "immediate_action",
+				"label": "Immediate action taken (treatment, prevention)",
+				"kind": "LongText",
+				"isWithheld": true
+			},
+			{
+				"key": "_sec_employer",
+				"label": "Employer",
+				"kind": "Section"
+			},
+			{
+				"key": "returned_to_work",
+				"label": "Date of return to work",
+				"kind": "Date"
+			},
+			{
+				"key": "absence",
+				"label": "Days / hours absent",
+				"kind": "Text",
+				"isWithheld": true
+			},
+			{
+				"key": "riddor",
+				"label": "Reportable under RIDDOR",
+				"kind": "Choice"
+			},
+			{
+				"key": "riddor_reported_on",
+				"label": "Date reported to the HSE",
+				"kind": "Date"
+			},
+			{
+				"key": "employer_company",
+				"label": "Company",
+				"kind": "Text"
+			},
+			{
+				"key": "employer_signature",
+				"label": "Signature",
+				"kind": "Signature"
+			},
+			{
+				"key": "notes",
+				"label": "Notes (duties on return, investigation outcome, claims)",
+				"kind": "LongText",
+				"isWithheld": true
+			}
+		]
+	},
+	{
+		"slug": "first-aid-kit",
+		"title": "First Aid Kit Contents Checklist",
+		"store": "HealthAndSafety",
+		"questions": [
+			{
+				"key": "site",
+				"label": "Site address",
+				"kind": "Text"
+			},
+			{
+				"key": "kit_location",
+				"label": "Kit location",
+				"kind": "Text"
+			},
+			{
+				"key": "kit_size",
+				"label": "Kit size",
+				"kind": "Choice"
+			},
+			{
+				"key": "contents",
+				"label": "Contents",
+				"kind": "Table",
+				"columns": [
+					{
+						"key": "item",
+						"label": "Item"
+					},
+					{
+						"key": "small",
+						"label": "Small"
+					},
+					{
+						"key": "medium",
+						"label": "Medium"
+					},
+					{
+						"key": "large",
+						"label": "Large"
+					},
+					{
+						"key": "travel",
+						"label": "Travel"
+					},
+					{
+						"key": "suitable",
+						"label": "Suitable"
+					},
+					{
+						"key": "actions",
+						"label": "Actions"
+					}
+				]
+			},
+			{
+				"key": "extra_items",
+				"label": "Extra items per assessment",
+				"kind": "Table",
+				"columns": [
+					{
+						"key": "item",
+						"label": "Item"
+					},
+					{
+						"key": "suitable",
+						"label": "Suitable"
+					},
+					{
+						"key": "actions",
+						"label": "Actions"
+					}
+				]
+			},
+			{
+				"key": "comments",
+				"label": "Comments",
+				"kind": "LongText"
+			},
+			{
+				"key": "_sec_confirmation",
+				"label": "Confirmation",
+				"kind": "Section"
+			},
+			{
+				"key": "checked_by",
+				"label": "Name",
+				"kind": "Text"
+			},
+			{
+				"key": "checked_by_job_title",
+				"label": "Job title",
+				"kind": "Text"
+			},
+			{
+				"key": "checked_by_signature",
+				"label": "Signature",
+				"kind": "Signature"
+			},
+			{
+				"key": "checked_on",
+				"label": "Date",
+				"kind": "Date"
+			}
+		]
+	},
+	{
+		"slug": "fire-extinguishers",
+		"title": "Site Fire Extinguisher Inspection Record",
+		"store": "HealthAndSafety",
+		"questions": [
+			{
+				"key": "site",
+				"label": "Site location",
+				"kind": "Text"
+			},
+			{
+				"key": "extinguishers",
+				"label": "Extinguishers",
+				"kind": "Table",
+				"columns": [
+					{
+						"key": "fire_point",
+						"label": "Fire point no."
+					},
+					{
+						"key": "location",
+						"label": "Location"
+					},
+					{
+						"key": "type",
+						"label": "Type"
+					},
+					{
+						"key": "capacity",
+						"label": "Capacity"
+					},
+					{
+						"key": "check_1",
+						"label": "Check 1 - date"
+					},
+					{
+						"key": "check_2",
+						"label": "Check 2 - date"
+					},
+					{
+						"key": "check_3",
+						"label": "Check 3 - date"
+					},
+					{
+						"key": "check_4",
+						"label": "Check 4 - date"
+					},
+					{
+						"key": "check_5",
+						"label": "Check 5 - date"
+					},
+					{
+						"key": "check_6",
+						"label": "Check 6 - date"
+					},
+					{
+						"key": "check_7",
+						"label": "Check 7 - date"
+					},
+					{
+						"key": "check_8",
+						"label": "Check 8 - date"
+					}
+				]
+			},
+			{
+				"key": "_sec_footer",
+				"label": "Carried out by",
+				"kind": "Section"
+			},
+			{
+				"key": "carried_out_by",
+				"label": "Carried out by",
+				"kind": "Text"
+			},
+			{
+				"key": "initials",
+				"label": "Initials",
+				"kind": "Text"
+			}
+		]
+	}
+]

@@ -1,64 +1,91 @@
 import { describe, expect, it } from 'vitest';
-import { rightToWorkCheckOf } from './archivedRightToWorkCheck';
-import { archivedTrainingRecordOf, byExpiry, chaseTextOf, trainingStandingOf } from './archivedTrainingRecord';
-import { archivedWorkstationActionOf, inQueueOrder } from './archivedWorkstationAction';
-import { expiryOf, needsALookOf, outcomeOf } from './rightToWorkStanding';
-import { gapsIn, isLate } from './rightToWorkRules';
-import { routeLineOf } from './rightToWorkWords';
-import { madeUpFormsTables } from '$lib/tests/pageChecks/madeUp/madeUpJbbArchiveForms';
+import { answerLinesOf, otherFilesOf } from './formAnswers';
+import { archivedFormFileOf, isLookedFor } from './formFiles';
+import { archivedFormLinkOf, archivedFormPackOf } from './formLinks';
+import { archivedFormSubmissionOf, newestFirst } from './formSubmissions';
+import { formChipTabsOf, submissionsShownFor } from './formChips';
+import { formSubmissionNoteOf } from './formSubmissionFacts';
 
-const asAtDay = '2026-12-10';
-const checks = madeUpFormsTables.RightToWorkChecks.map(rightToWorkCheckOf);
-const [sam, alex, kit] = checks;
-const records = madeUpFormsTables.TrainingRecords.map(archivedTrainingRecordOf);
+const submissionOf = (more: Record<string, string>) =>
+	archivedFormSubmissionOf({ FormSubmissionId: 'mu-1', FormSlug: 'emergency', Status: '0', SubmittedAt: '2026-10-01', ...more });
 
-describe('the archived right to work register', () => {
-	it('reads each outcome as the register did', () => {
-		expect(checks.map((check) => outcomeOf(check).label)).toEqual(['Cleared', 'Not finished', 'Do not start']);
+describe('a submission as the received list read it', () => {
+	it('names its form and how it came', () => {
+		const submission = submissionOf({ FormPackId: 'mu-pack' });
+		expect(submission.formTitle).toBe('Emergency Contact Form');
+		expect(submission.linkText).toBe('New starter pack');
+		expect(submissionOf({ IsVerifiedLink: 'true' }).linkText).toBe('One-time link');
+		expect(submissionOf({}).linkText).toBe('Open address');
 	});
 
-	it('names what is missing, and nothing for a do-not-start', () => {
-		expect(gapsIn(alex)).toEqual(['no checker named', 'evidence not filed']);
-		expect(gapsIn(kit)).toEqual([]);
+	it('is to handle while new or in progress, and destroyed once the portal destroyed it', () => {
+		expect(submissionOf({ Status: '1' }).isToHandle).toBe(true);
+		expect(submissionOf({ Status: '2' }).isToHandle).toBe(false);
+		expect(submissionOf({ DestroyedAt: '2026-11-01' }).isDestroyed).toBe(true);
 	});
 
-	it('marks an employee checked after their first day as late', () => {
-		expect(checks.map(isLate)).toEqual([true, false, false]);
+	it('lists newest first and narrows by chip and folder', () => {
+		const older = submissionOf({ FormSubmissionId: 'mu-old', SubmittedAt: '2026-01-01', Status: '2', FormFolderId: 'mu-f' });
+		const newer = submissionOf({ FormSubmissionId: 'mu-new', SubmittedAt: '2026-12-01' });
+		const listed = newestFirst([older, newer]);
+		expect(listed.map(({ submissionId }) => submissionId)).toEqual(['mu-new', 'mu-old']);
+		expect(submissionsShownFor(listed, 'to-handle', '')).toEqual([newer]);
+		expect(submissionsShownFor(listed, 'everything', 'mu-f')).toEqual([older]);
+		expect(formChipTabsOf(listed, '').map(({ count }) => count)).toEqual([1, 1, 2]);
 	});
 
-	it('counts the days left on time-limited permission', () => {
-		expect(expiryOf(sam, asAtDay)).toEqual({ label: '20 Jan 2027 · 41d left', tone: 'warning' });
-		expect(expiryOf(alex, asAtDay).label).toBe('No time limit');
-	});
-
-	it('never shows the share code itself', () => {
-		expect(routeLineOf(sam)).toBe('Share code (Home Office online) reference kept, not shown');
-		expect(JSON.stringify(sam)).not.toContain('MADE-UP-SHARE-CODE');
-		expect(JSON.stringify(sam)).not.toContain('MADE-UP-DOC-0001');
-	});
-
-	it('sums up what needs a look among the people still engaged', () => {
-		expect(needsALookOf(checks, asAtDay)).toBe('1 check not finished · 1 expiring or expired · 1 late check');
-	});
-});
-
-describe('the archived training register', () => {
-	it('reads each certificate as it stood when the export was built, soonest expiry first', () => {
-		const inOrder = [...records].sort(byExpiry);
-		expect(inOrder.map((record) => trainingStandingOf(record, asAtDay).label)).toEqual(['Expired', 'Expiring soon', 'Ended', 'Valid']);
-	});
-
-	it('says how often the renewal was asked for', () => {
-		expect(records.map(chaseTextOf)).toEqual(['2× · 25 Nov 2026', '—', '—', '—']);
+	it('says when the portal had destroyed or redacted it', () => {
+		expect(formSubmissionNoteOf(submissionOf({ Status: '3' }))).toContain('destroyed');
+		expect(formSubmissionNoteOf(submissionOf({ RedactedAt: '2026-11-02T00:00:00Z' }))).toContain('removed');
+		expect(formSubmissionNoteOf(submissionOf({}))).toBe('');
 	});
 });
 
-describe('the archived workstation actions', () => {
-	it('lists the open actions first', () => {
-		const actions = madeUpFormsTables.WorkstationActions.map(archivedWorkstationActionOf).reverse().sort(inQueueOrder);
-		expect(actions.map(({ action, standing }) => [action, standing.label])).toEqual([
-			['Get a footrest', 'Open'],
-			['Raise the screen to eye level', 'Fixed']
-		]);
+describe('what a submission answered', () => {
+	it('withholds the answers the portal withheld, saying only that there was one', () => {
+		const answers = JSON.stringify({ ec_name: 'Made-up Robin', medical_detail: 'Made-up condition' });
+		const lines = answerLinesOf('emergency', answers, []);
+		const medical = lines.find(({ key }) => key === 'medical_detail');
+		expect(medical?.isWithheld).toBe(true);
+		expect(medical?.text).toBe('');
+		expect(JSON.stringify(lines)).not.toContain('Made-up condition');
+		expect(lines.some(({ key }) => key === 'support_detail')).toBe(false);
+	});
+
+	it('reads a register as rows under its columns and a signature by its typed name', () => {
+		const answers = JSON.stringify({
+			attendance: JSON.stringify([{ attendee: 'Made-up Sam', company: 'Made-up Ltd' }, { attendee: '' }]),
+			presenter_signature_name: 'Made-up Presenter'
+		});
+		const lines = answerLinesOf('toolbox-talk', answers, []);
+		const attendance = lines.find(({ key }) => key === 'attendance');
+		expect(attendance?.table).toEqual(expect.objectContaining({ rows: [{ attendee: 'Made-up Sam', company: 'Made-up Ltd' }] }));
+		expect(lines.find(({ key }) => key === 'presenter_signature')?.text).toBe('Made-up Presenter');
+		expect(lines.some(({ key }) => key === '_sec_consultation')).toBe(false);
+	});
+
+	it('keeps files the form asked for on their question and the rest apart', () => {
+		const asked = archivedFormFileOf({ FormUploadId: 'u1', QuestionKey: 'ec_name', BlobRef: 'b', Store: '0' });
+		const loose = archivedFormFileOf({ FormUploadId: 'u2', QuestionKey: 'other', BlobRef: 'b', Store: '0' });
+		const lines = answerLinesOf('emergency', '{}', [asked, loose]);
+		expect(lines.find(({ key }) => key === 'ec_name')?.files).toEqual([asked]);
+		expect(otherFilesOf('emergency', [asked, loose])).toEqual([loose]);
+	});
+
+	it('never opens a right-to-work or payroll file, or one the portal deleted', () => {
+		expect(isLookedFor(archivedFormFileOf({ BlobRef: 'b', Store: '1' }))).toBe(false);
+		expect(isLookedFor(archivedFormFileOf({ BlobRef: 'b', Store: '2' }))).toBe(false);
+		expect(isLookedFor(archivedFormFileOf({ BlobRef: 'b', Store: '3', DeletedAt: '2026-01-01' }))).toBe(false);
+		expect(isLookedFor(archivedFormFileOf({ BlobRef: 'b', Store: '3' }))).toBe(true);
+	});
+});
+
+describe('what was sent out', () => {
+	it('reads a link and a pack by how far they got', () => {
+		const stateNameOf = ({ state }: { state: { name: string } }) => state.name;
+		expect(stateNameOf(archivedFormLinkOf({ FormSlug: 'emergency', OpenedAt: 'x' }))).toBe('Opened');
+		expect(stateNameOf(archivedFormLinkOf({ UsedAt: 'x', OpenedAt: 'x' }))).toBe('Came back');
+		expect(stateNameOf(archivedFormPackOf({ CancelledAt: 'x', CompletedAt: 'x' }))).toBe('Cancelled');
+		expect(stateNameOf(archivedFormPackOf({}))).toBe('Not opened');
 	});
 });
