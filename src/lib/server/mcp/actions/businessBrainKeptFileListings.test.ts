@@ -8,6 +8,10 @@ const brain = vi.hoisted(() => ({
 	kept: { keptCount: 0, unnamed: [] as unknown[], unnamedCount: 0 }
 }));
 
+vi.mock('$lib/server/businessBrain/pageKeeping/readPageKeeping', async () => {
+	const { pageNotKeptYet } = await import('$lib/data/businessBrainPageKeeping');
+	return { readPageKeeping: async () => pageNotKeptYet };
+});
 vi.mock('$lib/server/businessBrain/readBusinessBrainIndex', () => ({ readBusinessBrainIndex: async () => ({ entries: [openingHours], pageCount: 1 }) }));
 vi.mock('$lib/server/businessBrain/readBusinessBrainPageWhole', () => ({
 	readBusinessBrainPageWhole: async () => ({ ...openingHours, parentPageId: null, body: 'Eight to six.', facts: {}, source: staffHandbook })
