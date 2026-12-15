@@ -10,6 +10,8 @@ export const productWords = {
 	stage: 'Live or planned',
 	steps: 'Steps it takes on',
 	fixes: 'What goes wrong there today',
+	workflows: 'Workflows it delivers',
+	noWorkflows: 'No named workflow yet',
 	noSteps: 'No steps yet',
 	nothingGoesWrong: 'Nothing the map says goes wrong',
 	noProducts: 'The AI-first map puts no step in one of our products yet.'

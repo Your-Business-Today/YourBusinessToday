@@ -25,8 +25,9 @@ export function goalLine(goal: Goal): string {
 }
 
 function serviceOrigin(goal: Goal): string {
-	if (goal.workflowMapVersionId !== null) return ", a service from the client's confirmed workflow map";
-	return '';
+	if (goal.workflowMapVersionId === null) return '';
+	const delivers = goal.workflowKey === null ? '' : ` delivering its workflow \`${goal.workflowKey}\``;
+	return `, a service from the client's confirmed workflow map${delivers}`;
 }
 
 /** "Current goals, in priority order:" and the lines under it, then the long term ones. */

@@ -1,3 +1,4 @@
+import { productWorkflowMapAgreement } from './projectMapTab';
 import { companyDomainAgreement, organisationDomainAgreement } from './domainPages';
 import { projectTaskAgreement } from './projectTask';
 import { serviceGoalAgreement } from './serviceGoal';
@@ -9,6 +10,7 @@ export const workflowMapAgreements: PageAgreement[] = [
 	organisationWorkflowMapAgreement,
 	companyWorkflowMapAgreement,
 	portalWorkflowMapAgreement,
+	productWorkflowMapAgreement,
 	serviceGoalAgreement,
 	organisationDomainAgreement,
 	companyDomainAgreement,

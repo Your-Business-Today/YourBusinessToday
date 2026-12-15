@@ -10,6 +10,7 @@ export type NewGoalSeed = {
 	horizon: GoalHorizon;
 	department?: Department;
 	workflowMapVersionId?: string;
+	workflowKey?: string;
 };
 
 export function readNewGoalSeed(formData: FormData): NewGoalSeed | null {
@@ -39,7 +40,7 @@ export async function createGoal(
 			priority: await nextGoalRank(supabase, projectId, seed.horizon),
 			created_by: createdBy,
 			...departmentColumns(seed.department),
-			...workflowMapVersionColumns(seed.workflowMapVersionId)
+			...workflowMapColumns(seed)
 		})
 		.select('id')
 		.single();
@@ -47,8 +48,9 @@ export async function createGoal(
 	return data.id;
 }
 
-/** The confirmed workflow map a service goal came from; a goal raised any other way writes nothing, as before migration 0213. */
-function workflowMapVersionColumns(workflowMapVersionId: string | undefined): Record<string, string> {
+/** The confirmed workflow map a service goal came from and the workflow it delivers; a goal raised any other way writes nothing, as before migrations 0213 and 0462. */
+function workflowMapColumns({ workflowMapVersionId, workflowKey }: NewGoalSeed): Record<string, string> {
 	if (workflowMapVersionId === undefined) return {};
-	return { workflow_map_version_id: workflowMapVersionId };
+	if (workflowKey === undefined) return { workflow_map_version_id: workflowMapVersionId };
+	return { workflow_map_version_id: workflowMapVersionId, workflow_key: workflowKey };
 }

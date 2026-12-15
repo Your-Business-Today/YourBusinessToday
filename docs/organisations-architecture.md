@@ -260,6 +260,12 @@ listed and shown only where Your Business Brain is open to the person, as Domain
   version before it (`keepFiledWorkflows`); `amend_workflow_map` puts and removes them by key. The Workflows tab
   lists the workflows of the business today, each as Not started, Part live or Live by how many of its stations
   are done in our products (`workflowsToday`), and the workflow map run asks for them.
+- **A project is the workflows it delivers.** Nothing is kept by hand: a product's workflows are those of today
+  that pass a station the AI-first map puts in that product (`workflowsOfProduct`). They are listed on the
+  product's Workflow map tab with where each stands, in the Products table and in `read_map_products`. A service
+  goal raised from a confirmed map can name the workflow it delivers (`goals.workflow_key`, migration 0462;
+  `workflowKey` on `create_goal_with_tasks`, refused unless that confirmed version names it), and the goal's page
+  says so beside its link back to the map.
 - **One row of tabs when there is something to compare:** Before, Current, AI-first and What changes, whose table lists
   each task that moves into one of our products and each hand-over that stops going wrong
   (`workflowMapChanges.ts`). With only a Before filed it is drawn alone, with no tabs; with none, the page

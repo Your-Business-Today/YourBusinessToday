@@ -9,7 +9,7 @@ import { projectIdField } from './goalReadActions';
 import { raiseAnywayField } from './similarTaskCheck';
 import { similarTasksRefusal } from './similarTasksRefusal';
 import { departmentField, readDepartment, isDepartmentRefused } from './departmentChoice';
-import { isMapLinkRefused, mapLinkSentence, readGoalMapLink, workflowMapVersionIdField } from './goalWorkflowMapVersion';
+import { isMapLinkRefused, mapLinkSentence, readGoalMapLink, workflowKeyField, workflowMapVersionIdField } from './goalWorkflowMapVersion';
 import { designRequestSentence, raiseDesignRequest } from './raiseDesignRequest';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -42,7 +42,8 @@ export const goalWithTasksAction: McpAction = {
 			department: departmentField,
 			tasks: goalTasksField,
 			raiseAnyway: raiseAnywayField,
-			workflowMapVersionId: workflowMapVersionIdField
+			workflowMapVersionId: workflowMapVersionIdField,
+			workflowKey: workflowKeyField
 		},
 		['projectId', 'title', 'tasks']
 	),
@@ -60,7 +61,8 @@ export const goalWithTasksAction: McpAction = {
 		const seeds = listedSeeds.map((seed) => withRaiserAutocomplete({ ...seed, department }, caller.isStaff));
 		const refusal = await firstTaskRefusal(caller, project, seeds, input.raiseAnyway);
 		if (refusal !== null) return `Nothing was raised. ${refusal}`;
-		const goal = { ...goalSeedFrom(input, title), department, workflowMapVersionId: mapLink.workflowMapVersionId };
+		const { workflowMapVersionId, workflow } = mapLink;
+		const goal = { ...goalSeedFrom(input, title), department, workflowMapVersionId, workflowKey: workflow?.key };
 		const raised = await createGoalWithTasks(caller.supabase, project.id, goal, seeds, caller.accountId);
 		for (const [index, seed] of seeds.entries()) await raiseDesignRequest(caller, project, raised.taskIds[index], seed);
 		const heading = `"${title}" added to ${project.name} as a ${goal.horizon} goal (goal id: ${raised.goalId}).${mapLinkSentence(mapLink)} With:`;
