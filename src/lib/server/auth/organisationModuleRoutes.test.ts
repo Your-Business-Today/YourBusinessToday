@@ -5,6 +5,7 @@ import { organisationModuleRouteSegments, organisationModules, type Organisation
 
 const routesDirectory = join(import.meta.dirname, '../../../routes');
 const layoutFile = '+layout.server.ts';
+const oldSystemArchives = join(routesDirectory, 'archive');
 const moduleGateCall = 'requireOrganisationModule(';
 const boardroomGateCall = 'requireBoardroomDirector(';
 const portalNewsGateCall = 'requirePortalNews(';
@@ -12,7 +13,13 @@ const portalNewsGateCall = 'requirePortalNews(';
 function directoriesUnder(directory: string): string[] {
 	return readdirSync(directory, { recursive: true, withFileTypes: true })
 		.filter((entry) => entry.isDirectory())
-		.map((entry) => join(entry.parentPath, entry.name));
+		.map((entry) => join(entry.parentPath, entry.name))
+		.filter(isOurOwnPage);
+}
+
+/** An old system's archive draws that system's own addresses, its /sales among them, behind the archive's own reader gate. */
+function isOurOwnPage(directory: string): boolean {
+	return !directory.startsWith(oldSystemArchives);
 }
 
 function moduleDirectories(): { module: OrganisationModule; directory: string }[] {

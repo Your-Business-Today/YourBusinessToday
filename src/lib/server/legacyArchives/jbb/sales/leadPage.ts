@@ -5,7 +5,7 @@ import { archivedProposalOf, proposalsNewestFirst } from '$lib/legacyArchives/jb
 import { leadActivityOf, timelineInOrder } from '$lib/legacyArchives/jbb/sales/leadTimeline';
 import { leadFactsOf } from '$lib/legacyArchives/jbb/sales/salesFacts';
 import { archiveHref } from '$lib/legacyArchives/jbb/jbbArchiveSite';
-import { readArchivedLeads, readRowsOfLead, SalesTables } from './salesTables';
+import { readArchivedLeads, readRowsOfLead, LeadTables } from './leadTables';
 import type { LegacyArchive } from '../../legacyArchiveRecord';
 
 const notFound = 404;
@@ -17,9 +17,9 @@ export async function loadLead(supabase: SupabaseClient, archive: LegacyArchive 
 	const read = (tableName: string) => readRowsOfLead(supabase, archive.id, tableName, leadId);
 	const [{ leads }, estimateRows, proposalRows, activityRows] = await Promise.all([
 		readArchivedLeads(supabase, archive.id),
-		read(SalesTables.estimates),
-		read(SalesTables.proposals),
-		read(SalesTables.activities)
+		read(LeadTables.estimates),
+		read(LeadTables.proposals),
+		read(LeadTables.activities)
 	]);
 	const lead = leads.find((kept) => kept.leadId === leadId);
 	if (lead === undefined) error(notFound, noSuchLead);

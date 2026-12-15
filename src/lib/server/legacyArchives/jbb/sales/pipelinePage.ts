@@ -3,7 +3,7 @@ import { liveEstimateTotalsOf, pipelineCardOf } from '$lib/legacyArchives/jbb/sa
 import { archivedEstimateOf } from '$lib/legacyArchives/jbb/sales/archivedEstimate';
 import { leadActivityOf, type LeadActivity } from '$lib/legacyArchives/jbb/sales/leadTimeline';
 import { salesPipelineOf } from '$lib/legacyArchives/jbb/sales/salesPipeline';
-import { readArchivedLeads, SalesTables } from './salesTables';
+import { readArchivedLeads, LeadTables } from './leadTables';
 import { readFieldsOf } from '../progress/progressTables';
 import type { LegacyArchive } from '../../legacyArchiveRecord';
 
@@ -12,8 +12,8 @@ export async function loadSalesPipeline(supabase: SupabaseClient, archive: Legac
 	if (archive === null) return null;
 	const [{ leads }, activityRows, estimateRows] = await Promise.all([
 		readArchivedLeads(supabase, archive.id),
-		readFieldsOf(supabase, archive.id, SalesTables.activities),
-		readFieldsOf(supabase, archive.id, SalesTables.estimates)
+		readFieldsOf(supabase, archive.id, LeadTables.activities),
+		readFieldsOf(supabase, archive.id, LeadTables.estimates)
 	]);
 	const timelines = timelinesByLead(activityRows.map(leadActivityOf));
 	const liveTotals = liveEstimateTotalsOf(estimateRows.map(archivedEstimateOf));

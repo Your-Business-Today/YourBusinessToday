@@ -29,7 +29,12 @@ import type { PageAgreement } from './pageAgreement';
 import { jbbArchiveDefectAgreement, jbbArchiveDefectsAgreement } from './jbbArchiveDefects';
 import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } from './jbbArchiveBuildingControl';
 import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
-import { jbbArchiveEstimateAgreement, jbbArchiveLeadAgreement, jbbArchiveLeadsAgreement, jbbArchivePipelineAgreement } from './jbbArchiveSales';
+import { jbbArchiveEstimateAgreement, jbbArchiveLeadAgreement, jbbArchiveLeadsAgreement, jbbArchivePipelineAgreement } from './jbbArchiveLeads';
+import { jbbArchiveMarketingAgreement, jbbArchiveStrategiesAgreement, jbbArchiveStrategyAgreement } from './jbbArchiveSales';
+import { jbbArchiveCommunicationsAgreements } from './jbbArchiveCommunications';
+import { jbbArchivePoliciesAgreement } from './jbbArchivePolicies';
+import { jbbArchiveManualAgreement, jbbArchiveManualModuleAgreement } from './jbbArchiveManual';
+import { jbbArchiveManualViewAgreement } from './jbbArchiveManualView';
 
 /** The pages that read an old system's archive: its raw tables and files, and the old portal rebuilt over them. */
 export const legacyArchiveAgreements: PageAgreement[] = [
@@ -79,6 +84,10 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveProjectActivityAgreement,
 	jbbArchiveProjectCalendarAgreement,
 	jbbArchiveCompanyCalendarAgreement,
+	jbbArchivePoliciesAgreement,
+	jbbArchiveManualAgreement,
+	jbbArchiveManualModuleAgreement,
+	jbbArchiveManualViewAgreement,
 	jbbArchiveUsefulInformationAgreement,
 	jbbArchiveDefectsAgreement,
 	jbbArchiveDefectAgreement,
@@ -86,6 +95,10 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveInspectionAgreement,
 	jbbArchiveHsAgreement,
 	jbbArchiveHsAuditAgreement,
+	jbbArchiveStrategiesAgreement,
+	jbbArchiveStrategyAgreement,
+	jbbArchiveMarketingAgreement,
+	...jbbArchiveCommunicationsAgreements,
 	jbbArchiveLeadsAgreement,
 	jbbArchiveLeadAgreement,
 	jbbArchiveEstimateAgreement,

@@ -4,7 +4,7 @@ import { archivedEstimateOf } from '$lib/legacyArchives/jbb/sales/archivedEstima
 import { breakdownOf, breakdownTotalOf } from '$lib/legacyArchives/jbb/sales/estimateBreakdown';
 import { estimateFactsOf, estimateWritingOf } from '$lib/legacyArchives/jbb/sales/salesFacts';
 import { leadsHref } from '$lib/legacyArchives/jbb/sales/leadRegisterViews';
-import { readArchivedLeads, readRowsOfLead, SalesTables } from './salesTables';
+import { readArchivedLeads, readRowsOfLead, LeadTables } from './leadTables';
 import { readFieldsOf } from '../progress/progressTables';
 import type { LegacyArchive } from '../../legacyArchiveRecord';
 
@@ -16,8 +16,8 @@ export async function loadEstimate(supabase: SupabaseClient, archive: LegacyArch
 	if (archive === null) error(notFound, noSuchEstimate);
 	const [{ leads }, estimateRows, lineRows] = await Promise.all([
 		readArchivedLeads(supabase, archive.id),
-		readRowsOfLead(supabase, archive.id, SalesTables.estimates, leadId),
-		readFieldsOf(supabase, archive.id, SalesTables.estimateLines)
+		readRowsOfLead(supabase, archive.id, LeadTables.estimates, leadId),
+		readFieldsOf(supabase, archive.id, LeadTables.estimateLines)
 	]);
 	const lead = leads.find((kept) => kept.leadId === leadId);
 	const estimateFields = estimateRows.find((fields) => fields.EstimateId === estimateId);

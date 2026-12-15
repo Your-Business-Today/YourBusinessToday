@@ -1,73 +1,84 @@
 import { jbbArchiveHoldingOf, type MadeUpExport } from './madeUpJbbArchiveExport';
-import { MadeUpLeadIds, madeUpActivities, madeUpLeads, madeUpStrategies } from './madeUpJbbArchiveSalesLeads';
+import { alderRowId, projectTables } from './madeUpJbbArchiveProjects';
 import type { MadeUpData } from '../standIn/madeUpData';
 
-/** The made-up estimate the lead page links to. */
-export const madeUpEstimateId = 'mu-estimate-1';
+const keptDate = (day: string) => `${day}T09:00:00.0000000+00:00`;
+const owner = 'sales@made-up.example';
 
-const madeUpLine = (lineId: string, section: string, sectionOrder: string, isProvisional: string, description: string, total: string) => ({
-	LineId: lineId,
-	EstimateId: madeUpEstimateId,
-	Section: section,
-	SectionOrder: sectionOrder,
-	SectionProvisional: isProvisional,
-	CostCode: '',
-	Description: description,
-	Quantity: '1.0000',
-	Unit: 'item',
-	UnitPrice: total,
-	Total: total,
-	SortOrder: '1'
+/** The made-up strategy the strategy page opens. */
+export const madeUpStrategyId = 'mu-strategy-1';
+
+const madeUpStrategy = (strategyId: string, name: string, more: Record<string, string>) => ({
+	StrategyId: strategyId,
+	Name: name,
+	Brief: '',
+	Audience: '0',
+	TargetArea: '',
+	Hypothesis: '',
+	Evidence: '',
+	Channel: '0',
+	Proposition: '',
+	ApproachPlan: '',
+	PlanGeneratedAt: '',
+	Status: '0',
+	OwnerEmail: owner,
+	CreatedAt: keptDate('2026-09-06'),
+	UpdatedAt: keptDate('2026-09-06'),
+	ResearchStatus: '0',
+	ResearchRequestedAt: '',
+	ResearchCompletedAt: '',
+	ResearchError: '',
+	ResearchFindings: '',
+	...more
 });
 
-const salesTables: MadeUpExport = {
-	Leads: madeUpLeads,
-	SalesStrategies: madeUpStrategies,
-	LeadActivities: madeUpActivities,
-	LeadEstimates: [
-		{
-			EstimateId: madeUpEstimateId,
-			LeadId: MadeUpLeadIds.fernhill,
-			Number: '1',
-			Scope: 'Made-up rear extension and loft conversion',
-			ArchitectName: 'Made-up Architects',
-			PriceDueOn: '2026-12-20',
-			BudgetMentioned: '280000.0000',
-			Total: '312000.0000',
-			Notes: '',
-			Status: '2',
-			StatusChangedAt: '2026-12-01T09:00:00.0000000+00:00',
-			CreatedByEmail: 'sales@made-up.example',
-			CreatedAt: '2026-11-26T09:00:00.0000000+00:00',
-			ExecutiveSummary: 'Made-up: a two-storey rear extension with a dormer loft.',
-			BuildTime: 'Made-up: 26 weeks on site.',
-			Exclusions: 'Made-up: VAT and kitchens.',
-			HouseModelJson: '',
-			HouseModelSource: '',
-			HouseModelSetAt: ''
-		}
-	],
-	LeadEstimateLines: [
-		madeUpLine('mu-line-1', 'Made-up preliminaries', '1', 'false', 'Made-up scaffold and welfare', '12000.0000'),
-		madeUpLine('mu-line-2', 'Made-up structural steelwork', '2', 'true', 'Made-up steel allowance', '300000.0000')
-	],
-	SalesProposals: [
-		{
-			ProposalId: 'mu-proposal-1',
-			LeadId: MadeUpLeadIds.fernhill,
-			Version: '1',
-			Title: 'Made-up proposal for the extension',
-			BasePrice: '312000.0000',
+const madeUpLead = (leadId: string, number: string, contactName: string, stage: string, estimatedValue: string) => ({
+	LeadId: leadId,
+	Reference: '',
+	Number: number,
+	ContactName: contactName,
+	CompanyName: '',
+	SiteAddress: 'Made-up 12 Old Hill',
+	Postcode: 'ZZ1 1ZZ',
+	Summary: 'Made-up kitchen extension',
+	EstimatedValue: estimatedValue,
+	Stage: stage,
+	StrategyId: madeUpStrategyId,
+	CapturedAt: keptDate(`2026-10-0${number}`)
+});
+
+/** Made-up strategies, leads and marketing records; never rows of a real export. */
+export const madeUpSalesTables: MadeUpExport = {
+	SalesStrategies: [
+		madeUpStrategy(madeUpStrategyId, 'Made-up homeowners about to move', {
 			Status: '1',
-			SentAt: '2026-12-02T09:00:00.0000000+00:00',
-			AcceptedByName: '',
-			DeclineReason: '',
-			AcceptedClientHash: 'made-up-hash-never-shown'
-		}
-	]
+			TargetArea: 'Made-up Chislehurst',
+			Hypothesis: 'Made-up prices are about to rise here.',
+			ApproachPlan: 'Made-up letter in week one, then a call.',
+			ResearchStatus: '3',
+			ResearchCompletedAt: keptDate('2026-09-08'),
+			ResearchFindings: 'Made-up findings with their sources.'
+		}),
+		madeUpStrategy('mu-strategy-2', 'Made-up architects', { Audience: '1', Channel: '1', Brief: 'Made-up brief for architects.' })
+	],
+	Leads: [madeUpLead('mu-lead-1', '1', 'Made-up Julia', '4', '85000'), madeUpLead('mu-lead-2', '2', 'Made-up Sam', '5', '40000')],
+	MarketingTags: [
+		{ MarketingTagId: 'mu-tag-1', ProjectId: alderRowId, Kind: '0', ContentId: 'mu-update-1', TaggedByEmail: owner, TaggedAt: keptDate('2026-10-10') },
+		{ MarketingTagId: 'mu-tag-2', ProjectId: alderRowId, Kind: '2', ContentId: 'mu-task-1', TaggedByEmail: owner, TaggedAt: keptDate('2026-10-11') }
+	],
+	ProgressUpdates: [{ ProgressUpdateId: 'mu-update-1', ProjectId: alderRowId, Title: 'Made-up roof on', WorkDate: keptDate('2026-10-09'), CreatedAt: keptDate('2026-10-09') }],
+	ProgrammeTasks: [{ ProgrammeTaskId: 'mu-task-1', ProjectId: alderRowId, Title: 'Made-up first fix', ProgressPercent: '100', PlannedEnd: keptDate('2026-10-20') }],
+	MarketingMailshots: [
+		{ MailshotId: 'mu-mailshot-1', Status: '1', Subject: 'Made-up news from site', Body: 'Made-up body', DraftedByEmail: owner, DraftedAt: keptDate('2026-10-12'), ApprovedByEmail: 'director@made-up.example', SentAt: keptDate('2026-10-13'), RecipientCount: '42', FailedCount: '1' }
+	],
+	MarketingMailshotContents: [{ MailshotContentId: 'mu-mailshot-content-1', MailshotId: 'mu-mailshot-1', MarketingTagId: 'mu-tag-1', ProjectName: 'Alder Row', Kind: '0', Title: 'Made-up roof on' }],
+	MarketingBrochures: [
+		{ BrochureId: 'mu-brochure-1', ProjectId: alderRowId, Status: '1', Title: 'Made-up Alder Row case study', Story: 'Made-up story of the build.', DraftedByEmail: owner, DraftedAt: keptDate('2026-10-14'), ApprovedByEmail: 'director@made-up.example', ApprovedAt: keptDate('2026-10-15') }
+	],
+	MarketingBrochureContents: []
 };
 
-/** The archive's project keeping a made-up export of four leads, their timelines, one priced estimate and one proposal. */
+/** A made-up export of Alder Row with two sales strategies, two leads, two tagged pieces of content, a sent mailshot and a brochure. */
 export function jbbArchiveSalesHolding(): MadeUpData {
-	return jbbArchiveHoldingOf(salesTables);
+	return jbbArchiveHoldingOf({ ...projectTables, ...madeUpSalesTables }, []);
 }

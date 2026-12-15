@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { isInStageView, leadsHref, leadsInRegisterOrder, matchesLeadSearch, registerViewAskedFor, stageChipsOf } from '$lib/legacyArchives/jbb/sales/leadRegisterViews';
 import { leadFiguresOf } from '$lib/legacyArchives/jbb/sales/leadFigures';
-import { readArchivedLeads } from './salesTables';
+import { readArchivedLeads } from './leadTables';
 import type { LegacyArchive } from '../../legacyArchiveRecord';
 
 /** The lead register: its four figures, its stage chips and the leads in the view, strategy and search the address asks for. */

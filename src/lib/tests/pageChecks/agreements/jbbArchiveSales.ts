@@ -1,13 +1,12 @@
 import { jbbArchiveAwaitingHolding } from '../madeUp/madeUpJbbArchive';
-import { jbbArchiveSalesHolding, madeUpEstimateId } from '../madeUp/madeUpJbbArchiveSales';
-import { MadeUpLeadIds } from '../madeUp/madeUpJbbArchiveSalesLeads';
-import type { AgreedVisit, PageAgreement } from './pageAgreement';
+import { jbbArchiveSalesHolding, madeUpStrategyId } from '../madeUp/madeUpJbbArchiveSales';
+import type { PageAgreement } from './pageAgreement';
 
-const leadsAddress = '/archive/jbb/sales/leads';
-const leadAddress = `${leadsAddress}/${MadeUpLeadIds.fernhill}`;
-const keptAsItWas = 'Each lead is kept as the portal left it, to be read and never changed; opening one is the only thing done with it.';
+const recordsAreOnlyRead = 'The strategies, leads, mailshots, brochures and tags are as the portal kept them; nothing is drafted, approved, sent or untagged from here.';
+const strategiesAddress = '/archive/jbb/sales/strategies';
+const marketingAddress = '/archive/jbb/sales/marketing';
 
-const salesVisit = (name: string, address: string, mustShow: string[], mustOffer: string[]): AgreedVisit => ({
+const salesVisit = (name: string, address: string, mustShow: string[], mustOffer: string[]) => ({
 	name,
 	address,
 	isSignedIn: true,
@@ -15,10 +14,10 @@ const salesVisit = (name: string, address: string, mustShow: string[], mustOffer
 	madeUp: jbbArchiveSalesHolding,
 	mustShow,
 	mustOffer,
-	rowsAreOnlyRead: keptAsItWas
+	rowsAreOnlyRead: recordsAreOnlyRead
 });
 
-const notArrivedVisit = (address: string): AgreedVisit => ({
+const beforeArrival = (address: string) => ({
 	name: 'before the export has arrived',
 	address,
 	isSignedIn: true,
@@ -28,52 +27,28 @@ const notArrivedVisit = (address: string): AgreedVisit => ({
 	mustOffer: ["Back to the archive's home"]
 });
 
-export const jbbArchiveLeadsAgreement: PageAgreement = {
-	route: '/archive/jbb/sales/leads',
-	agreed:
-		"The portal's lead register as it kept it: the four figures, the stage chips with their counts, and each lead's reference, name, property, " +
-		'the work, what found it, stage, value, owner and when it was captured, narrowed by stage, strategy and search.',
+export const jbbArchiveStrategiesAgreement: PageAgreement = {
+	route: '/archive/jbb/sales/strategies',
+	agreed: 'The sales strategies as the portal carded them, Active first: audience, channel and area, the argument, the research and the funnel its leads made.',
 	visits: [
-		salesVisit('the open leads', leadsAddress, ['£330,000', 'Won this year', 'LD-0001', 'Made-up Ada Fernhill', 'Made-up house-price strategy', 'Made-up Brook Developments', 'Inbound enquiry'], ['Search', 'LD-0001']),
-		salesVisit('the won leads', `${leadsAddress}?stage=won`, ['LD-0003', 'Made-up Cara Holt', 'Won'], ['Search']),
-		salesVisit('a search', `${leadsAddress}?stage=open&search=brook`, ['LD-0002', 'Made-up new build on the plot'], ['Search']),
-		notArrivedVisit(leadsAddress)
+		salesVisit('the strategies', strategiesAddress, ['Made-up homeowners about to move', 'Active', 'Made-up Chislehurst', 'Researched', '£85,000 open', 'Made-up architects', 'Draft', 'no approach plan yet'], ['Made-up homeowners about to move']),
+		beforeArrival(strategiesAddress)
 	]
 };
 
-export const jbbArchiveLeadAgreement: PageAgreement = {
-	route: '/archive/jbb/sales/leads/[leadId]',
-	agreed: 'One lead as the portal kept it: its details and notes, its estimates, its proposals, its timeline newest first and where it stood on the ladder.',
+export const jbbArchiveStrategyAgreement: PageAgreement = {
+	route: '/archive/jbb/sales/strategies/[strategyId]',
+	agreed: "One strategy as the portal showed it: its funnel, research findings, approach plan, the leads it found, its argument and the funnel's steps.",
 	visits: [
-		salesVisit(
-			'an engaged lead',
-			leadAddress,
-			['Made-up Ada Fernhill', 'Engaged', 'Made-up: prefers calls after six.', 'EST-0001', '£312,000.00', 'Made-up proposal for the extension', 'Next action', 'Made-up call back with drawings'],
-			['← Leads', 'EST-0001']
-		)
+		salesVisit('one strategy', `${strategiesAddress}/${madeUpStrategyId}`, ['Leads found', 'Open pipeline', 'Made-up findings with their sources.', 'Made-up letter in week one', 'LD-0001', 'Made-up Julia', 'Proposal', 'Won', 'The argument'], ['← Strategies', 'LD-0001'])
 	]
 };
 
-export const jbbArchiveEstimateAgreement: PageAgreement = {
-	route: '/archive/jbb/sales/leads/[leadId]/estimates/[estimateId]',
-	agreed: "One estimate as the portal kept it: its priced breakdown section by section, its details and the text its document printed.",
+export const jbbArchiveMarketingAgreement: PageAgreement = {
+	route: '/archive/jbb/sales/marketing',
+	agreed: 'Marketing as the portal kept it: the mailshots sent with whom they reached, the project brochures and the content tagged under each project.',
 	visits: [
-		salesVisit(
-			'a submitted estimate',
-			`${leadAddress}/estimates/${madeUpEstimateId}`,
-			['EST-0001', 'Submitted', 'Made-up preliminaries', 'Made-up steel allowance', 'Provisional', 'Breakdown total £312,000.00', '£280,000', 'Made-up: 26 weeks on site.'],
-			['Leads', 'LD-0001']
-		)
-	]
-};
-
-export const jbbArchivePipelineAgreement: PageAgreement = {
-	route: '/archive/jbb/sales/pipeline',
-	agreed:
-		'The pipeline as it stood when the export was taken: every open lead in its stage, the totals and weighted values, the next action on each card, ' +
-		'and the leads won, lost or parked beneath.',
-	visits: [
-		salesVisit('the board', '/archive/jbb/sales/pipeline', ['£392,000', '£132,800', 'Need attention', 'overdue since 5 Dec 2026', 'Made-up site walk · due 15 Dec 2026', 'Made-up went with another builder', 'Nobody parked.'], []),
-		notArrivedVisit('/archive/jbb/sales/pipeline')
+		salesVisit('the marketing records', marketingAddress, ['Made-up news from site', '42 lead(s)', '1 failed', 'Made-up Alder Row case study', 'Approved by director@made-up.example', 'Alder Row', 'Made-up roof on', 'Programme milestone, completed'], []),
+		beforeArrival(marketingAddress)
 	]
 };
