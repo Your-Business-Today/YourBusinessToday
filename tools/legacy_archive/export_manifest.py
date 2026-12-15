@@ -10,6 +10,7 @@ from schema_types import read_column_types
 
 kept_sql_file_names = ("database.bacpac", "schema.md", "README.md")
 chunk_size = 1024 * 1024
+utf8_with_or_without_mark = "utf-8-sig"
 
 
 def fingerprint(path: Path) -> dict:
@@ -22,7 +23,7 @@ def fingerprint(path: Path) -> dict:
 
 def read_table(csv_path: Path, column_types: dict) -> dict:
     csv.field_size_limit(sys.maxsize)
-    with csv_path.open(newline="", encoding="utf-8") as stream:
+    with csv_path.open(newline="", encoding=utf8_with_or_without_mark) as stream:
         records = csv.reader(stream)
         header = next(records, [])
         row_count = sum(1 for _ in records)
@@ -46,7 +47,7 @@ def read_files(files_folder: Path) -> list:
 
 def read_manifest(export_folder: Path) -> dict:
     schema = export_folder / "schema.md"
-    column_types = read_column_types(schema.read_text(encoding="utf-8")) if schema.is_file() else {}
+    column_types = read_column_types(schema.read_text(encoding=utf8_with_or_without_mark)) if schema.is_file() else {}
     tables_folder = export_folder / "tables"
     csv_paths = sorted(tables_folder.glob("*.csv")) if tables_folder.is_dir() else []
     sql_files = [{"name": name, **fingerprint(export_folder / name)} for name in kept_sql_file_names if (export_folder / name).is_file()]
