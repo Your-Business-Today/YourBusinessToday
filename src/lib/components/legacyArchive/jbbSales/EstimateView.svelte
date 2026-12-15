@@ -33,7 +33,7 @@
 			{:else}
 				<DashboardPanel><p class="px-6 py-4 text-sm text-ink-subtle italic">No priced breakdown was kept for this estimate.</p></DashboardPanel>
 			{/each}
-			{#if page.sections.length > 0}
+			{#if page.hasBreakdown}
 				<p class="text-right text-sm font-semibold text-ink">Breakdown total {pencePoundsOf(page.breakdownTotal)}</p>
 			{/if}
 		</div>

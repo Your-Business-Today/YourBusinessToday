@@ -26,6 +26,11 @@ export function registerViewAskedFor(url: URL) {
 	};
 }
 
+/** The leads newest captured first, as the register listed them. */
+export function leadsInRegisterOrder(leads: ArchivedLead[]): ArchivedLead[] {
+	return [...leads].sort((first, second) => Date.parse(second.capturedAt) - Date.parse(first.capturedAt));
+}
+
 /** Whether a lead is in a stage view: Open holds every lead still being worked. */
 export function isInStageView(lead: ArchivedLead, view: string): boolean {
 	if (view === openView) return lead.isOpen;

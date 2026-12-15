@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isInStageView, leadsHref, matchesLeadSearch, registerViewAskedFor, stageChipsOf } from '$lib/legacyArchives/jbb/sales/leadRegisterViews';
+import { isInStageView, leadsHref, leadsInRegisterOrder, matchesLeadSearch, registerViewAskedFor, stageChipsOf } from '$lib/legacyArchives/jbb/sales/leadRegisterViews';
 import { leadFiguresOf } from '$lib/legacyArchives/jbb/sales/leadFigures';
-import { leadsInRegisterOrder } from '$lib/legacyArchives/jbb/sales/archivedLead';
 import { readArchivedLeads } from './salesTables';
 import type { LegacyArchive } from '../../legacyArchiveRecord';
 

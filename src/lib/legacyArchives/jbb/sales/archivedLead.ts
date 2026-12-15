@@ -36,36 +36,23 @@ export type ArchivedLead = {
 
 const referenceDigits = 4;
 const idStemLength = 8;
+const noNumber = 0;
 
 /** A lead from its kept row, found by the strategy it names when the export kept that strategy. */
 export function archivedLeadOf(fields: Record<string, string>, strategyNames: Map<string, string> = new Map()): ArchivedLead {
 	const leadId = fields.LeadId ?? '';
-	const stage = fields.Stage ?? '';
 	const strategyId = fields.StrategyId ?? '';
 	const ownerEmail = fields.OwnerEmail ?? '';
-	const contactName = fields.ContactName ?? '';
-	const companyName = fields.CompanyName ?? '';
 	return {
 		leadId,
 		reference: leadReferenceOf(fields),
 		href: leadHrefOf(leadId),
-		name: contactName.trim() === '' ? companyName : contactName,
-		contactName,
-		contactEmail: fields.ContactEmail ?? '',
-		contactPhone: fields.ContactPhone ?? '',
-		companyName,
-		prospectKindName: prospectKindNameOf(fields.ProspectKind ?? ''),
-		propertyAddress: fields.SiteAddress ?? '',
-		postcode: fields.Postcode ?? '',
+		...prospectOf(fields),
 		summary: fields.Summary ?? '',
 		notes: fields.Notes ?? '',
 		foundBy: strategyNames.get(strategyId) ?? sourceNameOf(fields.Source ?? ''),
 		strategyId,
-		stage,
-		stageName: stageNameOf(stage),
-		stageMeaning: stageMeaningOf(stage),
-		stageTone: stageToneOf(stage),
-		isOpen: isOpenStage(stage),
+		...stageOf(fields.Stage ?? ''),
 		stageChangedAt: fields.StageChangedAt ?? '',
 		estimatedValue: fields.EstimatedValue ?? '',
 		ownerEmail,
@@ -76,18 +63,35 @@ export function archivedLeadOf(fields: Record<string, string>, strategyNames: Ma
 	};
 }
 
+function prospectOf(fields: Record<string, string>) {
+	const contactName = fields.ContactName ?? '';
+	const companyName = fields.CompanyName ?? '';
+	return {
+		name: contactName.trim() === '' ? companyName : contactName,
+		contactName,
+		contactEmail: fields.ContactEmail ?? '',
+		contactPhone: fields.ContactPhone ?? '',
+		companyName,
+		prospectKindName: prospectKindNameOf(fields.ProspectKind ?? ''),
+		propertyAddress: fields.SiteAddress ?? '',
+		postcode: fields.Postcode ?? ''
+	};
+}
+
+function stageOf(stage: string) {
+	return { stage, stageName: stageNameOf(stage), stageMeaning: stageMeaningOf(stage), stageTone: stageToneOf(stage), isOpen: isOpenStage(stage) };
+}
+
 /** The archive's address of a lead's page. */
 export const leadHrefOf = (leadId: string): string => archiveHref(`/sales/leads/${leadId}`);
 
-/** The leads newest captured first, as the register listed them. */
-export function leadsInRegisterOrder(leads: ArchivedLead[]): ArchivedLead[] {
-	return [...leads].sort((first, second) => second.capturedAt.localeCompare(first.capturedAt));
-}
-
 function leadReferenceOf(fields: Record<string, string>): string {
 	const number = Number(fields.Number ?? '');
-	if (number > 0) return `LD-${String(number).padStart(referenceDigits, '0')}`;
-	const kept = (fields.Reference ?? '').trim();
-	if (kept !== '') return kept;
-	return `LD-${(fields.LeadId ?? '').padEnd(idStemLength, '0').slice(0, idStemLength).toUpperCase()}`;
+	const numberedReference = `LD-${String(number).padStart(referenceDigits, '0')}`;
+	if (number > noNumber) return numberedReference;
+	const keptReference = (fields.Reference ?? '').trim();
+	if (keptReference !== '') return keptReference;
+	const leadId = fields.LeadId ?? '';
+	const idStem = leadId.padEnd(idStemLength, '0').slice(0, idStemLength);
+	return `LD-${idStem.toUpperCase()}`;
 }

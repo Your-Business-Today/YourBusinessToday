@@ -55,6 +55,12 @@ export function archivedEstimateOf(fields: Record<string, string>): ArchivedEsti
 		submittedAt: fields.SubmittedAt ?? '',
 		createdByEmail: fields.CreatedByEmail ?? '',
 		createdAt: fields.CreatedAt ?? '',
+		...documentOf(fields)
+	};
+}
+
+function documentOf(fields: Record<string, string>) {
+	return {
 		executiveSummary: fields.ExecutiveSummary ?? '',
 		buildTime: fields.BuildTime ?? '',
 		exclusions: fields.Exclusions ?? '',

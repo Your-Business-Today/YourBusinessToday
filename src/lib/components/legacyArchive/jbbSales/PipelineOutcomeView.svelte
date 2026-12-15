@@ -6,7 +6,7 @@
 
 <div class="rounded border border-line bg-canvas p-2.5">
 	<div class="mb-1.5 flex items-center justify-between gap-2 px-0.5" title={outcome.meaning}>
-		<p class="text-sm font-semibold text-ink">{outcome.name} <span class="ml-1 text-ink-subtle">{outcome.cards.length}</span></p>
+		<p class="text-sm font-semibold text-ink">{outcome.name} <span class="ml-1 text-ink-subtle">{outcome.cardCount}</span></p>
 		<span class="text-sm font-medium text-ink">{wholePoundsOf(outcome.total)}</span>
 	</div>
 	<ul class="flex flex-col gap-1 text-xs">

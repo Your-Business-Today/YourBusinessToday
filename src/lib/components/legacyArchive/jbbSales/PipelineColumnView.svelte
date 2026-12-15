@@ -8,7 +8,7 @@
 <div class="flex flex-col rounded border border-line bg-canvas p-2.5">
 	<div class="mb-2 px-0.5" title={column.meaning}>
 		<div class="flex items-center justify-between gap-2">
-			<p class="text-sm font-semibold text-ink">{column.name} <span class="ml-1 text-ink-subtle">{column.cards.length}</span></p>
+			<p class="text-sm font-semibold text-ink">{column.name} <span class="ml-1 text-ink-subtle">{column.cardCount}</span></p>
 			<span class="text-sm font-medium text-ink">{wholePoundsOf(column.total)}</span>
 		</div>
 		<p class="text-right text-xs text-ink-subtle">{wholePoundsOf(column.weightedTotal)} weighted at {column.weightText}</p>

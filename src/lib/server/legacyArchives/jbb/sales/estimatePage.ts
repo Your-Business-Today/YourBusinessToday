@@ -31,6 +31,7 @@ export async function loadEstimate(supabase: SupabaseClient, archive: LegacyArch
 		facts: estimateFactsOf(lead, estimate),
 		writing: estimateWritingOf(estimate),
 		sections,
+		hasBreakdown: sections.length > 0,
 		breakdownTotal: breakdownTotalOf(sections)
 	};
 }
