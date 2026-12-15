@@ -79,3 +79,13 @@ export const jbbArchiveAuditTrailAgreement: PageAgreement = {
 		awaitingVisit('/archive/jbb/audit')
 	]
 };
+
+/** The communications, registers and audit trail pages, in the order the archive's menu lists them. */
+export const jbbArchiveCommunicationsAgreements: PageAgreement[] = [
+	jbbArchiveProjectCommunicationsAgreement,
+	jbbArchiveFamilyCommunicationsAgreement,
+	jbbArchiveSupplierCommunicationsAgreement,
+	jbbArchiveInternalCommunicationsAgreement,
+	jbbArchiveRegistersAgreement,
+	jbbArchiveAuditTrailAgreement
+];
