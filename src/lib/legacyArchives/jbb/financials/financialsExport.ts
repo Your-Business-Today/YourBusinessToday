@@ -20,6 +20,11 @@ export interface FinancialsExport {
 	costCentres: KeptRow[];
 	costCentreGroups: KeptRow[];
 	costCentreGroupMembers: KeptRow[];
+	packages: KeptRow[];
+	packageOrders: KeptRow[];
+	packageSalesLines: KeptRow[];
+	packageCostLines: KeptRow[];
+	subcontractors: KeptRow[];
 }
 
 /** The numbers the portal stored its statuses and line types as. */
@@ -29,6 +34,7 @@ export const KeptCodes = {
 	allocated: '1',
 	approvedTimesheet: '1',
 	submittedTimesheet: '0',
+	draftOrder: '0',
 	cancelledOrder: '3',
 	rejectedOrder: '4',
 	supplierCredit: 'ACCPAYCREDIT'
