@@ -24,12 +24,12 @@ const pageFaults: PageFault[] = [
 	},
 	{
 		kind: brainCheckKind.thin,
-		isFound: (page) => page.body.trim().length < brainCheckLimits.shortestBody,
+		isFound: ({ body }) => body.trim().length < brainCheckLimits.shortestBody,
 		findingOf: (title) => `"${title}" says less than a line or two. Is there more to say, or is it not a page of its own?`
 	},
 	{
 		kind: brainCheckKind.oversized,
-		isFound: (page) => page.body.length > brainCheckLimits.longestBody,
+		isFound: ({ body }) => body.length > brainCheckLimits.longestBody,
 		findingOf: (title) => `"${title}" runs past ${brainCheckLimits.longestBody} characters. Does it hold more than one subject?`
 	}
 ];
