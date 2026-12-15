@@ -7,6 +7,7 @@ import { matchAsCostStep, matchAsInvoicePaymentStep, matchToAccountStep, tieBank
 import { takeBackPaymentStep, unmatchAccountStep, unmatchCostStep, unmatchInvoicePaymentStep, untieBankLineStep } from './booksBankUnmatchSteps.fixture';
 
 import { matchAsInvoicePaymentsStep, unmatchInvoicePaymentsStep } from './booksBankInvoicePaymentsSteps.fixture';
+import { fileVatReturnStep } from './booksVatReturnSteps.fixture';
 
 type Row = Record<string, unknown>;
 
@@ -49,7 +50,8 @@ const databaseSteps: Record<string, (args: Row) => unknown> = {
 	unmatch_books_bank_line_invoice_payment: unmatchInvoicePaymentStep,
 	unmatch_books_bank_line_invoice_payments: unmatchInvoicePaymentsStep,
 	unmatch_books_bank_line_cost: unmatchCostStep,
-	unmatch_books_bank_line_account: unmatchAccountStep
+	unmatch_books_bank_line_account: unmatchAccountStep,
+	file_books_vat_return: fileVatReturnStep
 };
 
 /** Runs the work once, after the server has read the row and before the step locks it, as another caller could. */

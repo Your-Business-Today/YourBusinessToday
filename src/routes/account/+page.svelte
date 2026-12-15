@@ -53,7 +53,9 @@
 			Edit profile
 		</button>
 	</div>
-	<SecondStepPanel method={data.secondStepMethod} emailAddress={data.userEmail ?? ''} />
+	{#if data.secondStepMethod !== null}
+		<SecondStepPanel method={data.secondStepMethod} emailAddress={data.userEmail ?? ''} />
+	{/if}
 </div>
 
 <Modal title="Edit profile" bind:isOpen={isProfileModalOpen}>

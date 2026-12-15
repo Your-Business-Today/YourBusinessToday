@@ -2,6 +2,9 @@
 export const supplierGroups = ['suppliers', 'subcontractors', 'labour', 'staff', 'overheads'] as const;
 export type SupplierGroup = (typeof supplierGroups)[number];
 
+/** The group a contractor's CIS subcontractors are kept in. */
+export const subcontractorsGroup: SupplierGroup = 'subcontractors';
+
 export const supplierGroupLabels: Record<SupplierGroup, string> = {
 	suppliers: 'Suppliers',
 	subcontractors: 'Subcontractors',

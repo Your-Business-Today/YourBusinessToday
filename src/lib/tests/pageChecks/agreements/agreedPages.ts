@@ -3,6 +3,8 @@ import { booksCashflowAgreement } from './booksCashflow';
 import { booksCashflowSnapshotAgreement } from './booksCashflowSnapshot';
 import { booksChartAgreement } from './booksChart';
 import { booksCostAgreement } from './booksCost';
+import { booksVatAgreements } from './booksVatReturns';
+import { booksSupplierAndCisAgreements } from './booksSupplierAndCisAgreements';
 import { booksDraftChangeAgreement, booksInvoiceAgreement } from './booksInvoice';
 import { portalBilledInvoiceAgreement, portalBillingAgreement } from './portalBilling';
 import { booksInvoicesAgreement } from './booksInvoices';
@@ -10,6 +12,7 @@ import { booksLoansAgreement } from './booksLoans';
 import { booksNewInvoiceAgreement, booksNewScheduleAgreement } from './booksNewInvoices';
 import { booksReportsAgreement } from './booksReports';
 import { clientsAgreement } from './clients';
+import { pickedFirmAgreement, pipelineAgreement } from './pipeline';
 import { companyPageAgreement, privacyPageAgreement, securityPageAgreement } from './hostingPages';
 import { organisationDocumentAgreement, projectDocumentAgreement } from './documentSigning';
 import { ideasAgreement } from './ideas';
@@ -42,6 +45,8 @@ import { tradeReadyAgreements } from './tradeReadyAgreements';
 export const agreedPages: PageAgreement[] = [
 	leadsAgreement,
 	clientsAgreement,
+	pipelineAgreement,
+	pickedFirmAgreement,
 	companyPageAgreement,
 	privacyPageAgreement,
 	securityPageAgreement,
@@ -72,6 +77,8 @@ export const agreedPages: PageAgreement[] = [
 	leadQuoteTabAgreement,
 	booksNewScheduleAgreement,
 	booksCostAgreement,
+	...booksVatAgreements,
+	...booksSupplierAndCisAgreements,
 	booksLoansAgreement,
 	staffRegisterAgreement,
 	staffRecordAgreement,

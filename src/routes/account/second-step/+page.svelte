@@ -17,12 +17,9 @@
 	const isGivingCode = $derived(data.method !== null || isEmailed);
 	const introductions = {
 		answering: 'Your account has two-step sign-in. Give your second step to finish signing in.',
-		required: 'Your Business Today staff add a second step before anything else, so a stolen password alone cannot open a company\'s records. Choose one.',
-		choosing: 'Add a second step, so a stolen password alone cannot open your account. Choose one.'
+		required: 'Every Your Business Today login adds a second step before anything else, so a stolen password alone cannot open a company\'s records. Choose one.'
 	};
-	const introduction = $derived(
-		data.method !== null ? introductions.answering : data.mustSetUp ? introductions.required : introductions.choosing
-	);
+	const introduction = $derived(data.method !== null ? introductions.answering : introductions.required);
 </script>
 
 <svelte:head>
@@ -52,8 +49,5 @@
 		<form method="POST" action="?/signOut">
 			<SubmitButton class={quietButtonClasses} savingLabel="Signing out…">Sign out</SubmitButton>
 		</form>
-		{#if data.method === null && !data.mustSetUp}
-			<a href="/account" class={quietButtonClasses}>Not now</a>
-		{/if}
 	</div>
 </div>

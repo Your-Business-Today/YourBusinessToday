@@ -1,3 +1,4 @@
+import { everyBooksVatRate } from '$lib/data/vat/lineVatRates';
 import { textField } from '../actionTypes';
 
 export const expenseIdField = textField('The cost, by its id as list_expenses gives it');
@@ -6,7 +7,21 @@ export const expenseFields = {
 	expenseDate: textField('The day of the cost, as the person said it or as the bill is dated, written as 2026-11-30'),
 	supplier: textField('Who the cost is from, as the person named them'),
 	description: textField('Leave out, or what the cost was for, in the words the person gave'),
-	amount: { type: 'number', description: 'How much the cost was in pounds, as the person gave it, above zero and to at most two places, such as 84.99' },
+	amount: {
+		type: 'number',
+		description: 'How much the cost was in pounds, VAT included, as the person gave it, above zero and to at most two places, such as 84.99'
+	},
+	vatRate: {
+		type: 'string',
+		enum: everyBooksVatRate,
+		description:
+			"Leave out for no VAT, or the rate the supplier's bill charges VAT at, for a VAT registered organisation; reverse_standard or " +
+			'reverse_reduced when the bill says the construction reverse charge applies, so the books both owe and reclaim its VAT'
+	},
+	vatAmount: {
+		type: 'number',
+		description: 'Leave out to have the VAT worked out from the amount at vatRate, or the VAT the bill itself shows, in pounds: part of amount, never added to it'
+	},
 	expenseAccountId: textField(
 		'The expense account the cost is coded to, by its id as read_chart_of_accounts gives it; leave out when isPaidUpFront is true'
 	),

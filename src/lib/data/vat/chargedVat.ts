@@ -5,11 +5,11 @@ import type { VatSetup } from './vatSetup';
 const unregisteredRefusal =
 	'carries no VAT: the organisation is not VAT registered. Leave vatRate out, or set its VAT up first with change_vat_setup.';
 
-/** Why a line's vatRate cannot be read, or null when it was left out or names a rate. */
-export function lineVatRateRefusal(name: string, given: unknown): string | null {
+/** Why a line's vatRate cannot be read, or null when it was left out or names one of the rates the line may carry. */
+export function lineVatRateRefusal(name: string, given: unknown, rates: LineVatRate[] = everyLineVatRate): string | null {
 	const isLeftOut = given === undefined || given === null;
-	if (isLeftOut || everyLineVatRate.includes(given as LineVatRate)) return null;
-	return `${name} vatRate is one of ${everyLineVatRate.join(', ')}, or left out for the organisation's default.`;
+	if (isLeftOut || rates.includes(given as LineVatRate)) return null;
+	return `${name} vatRate is one of ${rates.join(', ')}, or left out for the organisation's default.`;
 }
 
 /** The VAT a line is charged: the rate given, or the organisation's default; none at all while it is not registered. */

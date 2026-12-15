@@ -1,7 +1,7 @@
 import { textField } from '../actionTypes';
 import { expenseFields } from './booksExpenseFields';
 
-const { description, expenseAccountId, isPaidUpFront, costCentreId } = expenseFields;
+const { description, vatRate, vatAmount, expenseAccountId, isPaidUpFront, costCentreId } = expenseFields;
 
 const matchDetails = (description: string, properties: Record<string, unknown>, required: string[]) => ({
 	type: 'object',
@@ -39,6 +39,8 @@ export const bankLineMatchFields = {
 		{
 			supplier: textField('Leave out for the counterparty as the statement names it, or who the cost is from as the person named them'),
 			description,
+			vatRate,
+			vatAmount,
 			expenseAccountId,
 			isPaidUpFront,
 			costCentreId

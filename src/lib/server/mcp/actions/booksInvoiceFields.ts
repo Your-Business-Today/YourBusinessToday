@@ -1,7 +1,7 @@
 import { invoiceStatusNames } from '$lib/data/books/invoiceStatuses';
 import { sentToLimits } from '$lib/data/books/invoiceSendingRules';
 import { textField } from '../actionTypes';
-import { everyLineVatRate } from '$lib/data/vat/lineVatRates';
+import { everyBooksVatRate } from '$lib/data/vat/lineVatRates';
 
 export const invoiceIdField = textField('The invoice, by its id as list_invoices gives it');
 
@@ -23,10 +23,11 @@ const invoiceLineField = {
 		costCentreId: textField('Leave out, or keep the line within one cost centre by its id as list_cost_centres gives it'),
 		vatRate: {
 			type: 'string',
-			enum: everyLineVatRate,
+			enum: everyBooksVatRate,
 			description:
 				"Leave out for the organisation's default rate from its VAT setup, or the rate the person named; none for no VAT. " +
-				'An organisation not VAT registered charges none on every line'
+				'reverse_standard or reverse_reduced when the construction reverse charge applies: the line charges no VAT and the ' +
+				'customer pays it to HMRC. An organisation not VAT registered charges none on every line'
 		}
 	},
 	required: ['description', 'quantity', 'unitPrice', 'incomeAccountId'],

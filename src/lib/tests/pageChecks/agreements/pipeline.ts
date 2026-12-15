@@ -1,0 +1,49 @@
+import { madeUpFirmReadyToSend, madeUpPickedFirmName, madeUpPickedFirmNumber } from '../madeUp/madeUpPipeline';
+import { madeUpStaffMember } from '../madeUp/madeUpStaffMember';
+import { nothingProspectedYet } from '../madeUp/madeUpProspecting';
+import { madeUpTogether } from '../standIn/madeUpData';
+import type { PageAgreement } from './pageAgreement';
+
+const footerOpening = 'Why this email: we read Kestrel Lane Kitchens Ltd’s details';
+
+export const pipelineAgreement: PageAgreement = {
+	route: '/clients/pipeline',
+	agreed:
+		'The sales Pipeline: every picked firm counted by stage, the firms at one stage, and one firm open to its email exactly as it will leave, its footer below the drafted words.',
+	visits: [
+		{
+			name: 'with one firm’s email ready to send',
+			address: `/clients/pipeline?firm=${madeUpPickedFirmNumber}`,
+			isSignedIn: true,
+			isEmpty: false,
+			madeUp: () => madeUpFirmReadyToSend,
+			mustShow: ['Ready to send', madeUpPickedFirmName, 'Your quotes'],
+			mustOffer: ['Line up to send', 'Send now']
+		},
+		{
+			name: 'with nothing picked yet',
+			address: '/clients/pipeline',
+			isSignedIn: true,
+			isEmpty: true,
+			madeUp: () => madeUpTogether(madeUpStaffMember, nothingProspectedYet),
+			mustShow: ['Ready to send'],
+			mustOffer: ['Pick more now']
+		}
+	]
+};
+
+export const pickedFirmAgreement: PageAgreement = {
+	route: '/clients/picked/[companyNumber]',
+	agreed: 'A picked firm’s own page: its directors, what we hold on them, the warmest way in and its email exactly as it will leave, footer and all.',
+	visits: [
+		{
+			name: 'with its email drafted',
+			address: `/clients/picked/${madeUpPickedFirmNumber}`,
+			isSignedIn: true,
+			isEmpty: false,
+			madeUp: () => madeUpFirmReadyToSend,
+			mustShow: [madeUpPickedFirmName, 'Your quotes', footerOpening, 'number 17329446', 'Stop emails from us here'],
+			mustOffer: ['Send now']
+		}
+	]
+};

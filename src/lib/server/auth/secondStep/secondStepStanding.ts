@@ -1,10 +1,9 @@
 import { hasEmailedSecondStep, hasSessionPassedByEmail } from './emailedSecondStepReads';
 import { readSessionClaims } from './sessionClaims';
 import { secondStepMethods, type SecondStepMethod } from '$lib/data/secondStep/secondStepRules';
-import { getProfileFlags } from '$lib/server/auth/getProfileFlags';
 import type { User } from '@supabase/supabase-js';
 
-/** The second step a signed-in person has, if any, whether this session has given it, and whether they must add one first. */
+/** The second step a signed-in person has, if any, whether this session has given it, and whether they must add one first, which everyone signed in with none must. */
 export type SecondStepStanding = {
 	accountId: string | null;
 	emailAddress: string;
@@ -28,15 +27,9 @@ export async function readSecondStepStanding(locals: App.Locals): Promise<Second
 		return { ...person, method: secondStepMethods.authenticatorApp, isPassed: assuranceLevel === assuredBySecondFactor };
 	}
 	const isEmailed = await hasEmailedSecondStep(locals.supabase, user.id);
-	if (!isEmailed) return { ...person, method: null, isPassed: true, mustSetUp: await isStaffOrAdministrator(locals) };
+	if (!isEmailed) return { ...person, method: null, isPassed: true, mustSetUp: true };
 	const isPassed = await hasSessionPassedByEmail(locals.supabase, sessionId);
 	return { ...person, method: secondStepMethods.emailedCode, isPassed };
-}
-
-/** YBT's staff and administrators add a second step before they reach anything else. */
-async function isStaffOrAdministrator(locals: App.Locals): Promise<boolean> {
-	const { isStaff, isAdmin } = await getProfileFlags(locals.supabase);
-	return isStaff || isAdmin;
 }
 
 export function hasAuthenticatorApp(user: User): boolean {

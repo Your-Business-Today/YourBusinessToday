@@ -8,6 +8,7 @@
 	import type { CostFormChoices } from '$lib/data/books/presses/moneyOutChoices';
 	import CostCodingFields from './CostCodingFields.svelte';
 	import BillFields from './BillFields.svelte';
+	import CostVatFields from './CostVatFields.svelte';
 
 	let { choices }: { choices: CostFormChoices } = $props();
 
@@ -25,13 +26,14 @@
 		<FormField label="Dated" hint="As the bill is dated.">
 			<input type="date" name="expenseDate" required value={choices.today} />
 		</FormField>
-		<FormField label="Amount" hint="In pounds, as the bill gives it.">
+		<FormField label="Amount" hint="In pounds, as the bill gives it, VAT included.">
 			<input type="number" name="amount" required min={pennyStep} step={pennyStep} />
 		</FormField>
 		<label class="flex items-center gap-2 self-end text-sm text-ink">
 			<input type="checkbox" name="isPaid" />
 			Paid already
 		</label>
+		<CostVatFields vatChoice={choices.vatChoice} />
 		<CostCodingFields {choices} />
 		<BillFields />
 	</div>

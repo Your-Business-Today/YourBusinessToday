@@ -1,5 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
-import { optOutAddress } from '$lib/server/approaches/approachEmail';
+import { optOutAddress } from '$lib/data/approaches/approachFooter';
 import { optOutOfApproaches, readStopLink } from '$lib/server/approaches/optOutOfApproaches';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import type { RequestHandler } from './$types';

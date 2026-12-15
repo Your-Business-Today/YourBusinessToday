@@ -1,3 +1,4 @@
+import { jbbArchiveComplianceAgreement, jbbArchiveEmergencyContactsAgreement } from './jbbArchiveCompliance';
 import { jbbArchiveHomeAgreement, jbbArchiveNotYetAgreement } from './jbbArchive';
 import { jbbArchiveProjectSettingsAgreement, jbbArchiveProjectsAgreement } from './jbbArchiveProjects';
 import {
@@ -7,8 +8,10 @@ import {
 	jbbArchiveRfisAgreement
 } from './jbbArchiveRequests';
 import { jbbArchiveProgressAgreement, jbbArchiveSiteNotesAgreement, jbbArchiveSitePhotosAgreement } from './jbbArchiveProgress';
+import { jbbArchiveContractorsReportAgreement, jbbArchiveContractorsReportsAgreement } from './jbbArchiveContractorsReports';
 import { jbbArchiveProjectLabourAgreement, jbbArchiveWorkersAgreement } from './jbbArchiveLabour';
 import { jbbArchiveLabourOverviewAgreement, jbbArchiveWeekPlannerAgreement } from './jbbArchiveLabourCompany';
+import { jbbArchivePaymentCertificatesAgreement, jbbArchiveValuationAgreement } from './jbbArchiveValuations';
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
 import type { PageAgreement } from './pageAgreement';
@@ -29,10 +32,16 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveRequestAgreement,
 	jbbArchiveRfisAgreement,
 	jbbArchiveProgressAgreement,
+	jbbArchiveContractorsReportsAgreement,
+	jbbArchiveContractorsReportAgreement,
 	jbbArchiveSiteNotesAgreement,
 	jbbArchiveSitePhotosAgreement,
 	jbbArchiveWorkersAgreement,
 	jbbArchiveProjectLabourAgreement,
 	jbbArchiveLabourOverviewAgreement,
-	jbbArchiveWeekPlannerAgreement
+	jbbArchiveWeekPlannerAgreement,
+	jbbArchiveComplianceAgreement,
+	jbbArchiveEmergencyContactsAgreement,
+	jbbArchiveValuationAgreement,
+	jbbArchivePaymentCertificatesAgreement
 ];
