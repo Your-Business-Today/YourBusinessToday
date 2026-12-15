@@ -1,6 +1,7 @@
 <script lang="ts">
 	import PortalClaudeAbilities from '$lib/components/portal/PortalClaudeAbilities.svelte';
 	import PortalClaudePlanSteps from '$lib/components/portal/PortalClaudePlanSteps.svelte';
+	import PortalNoClaudeYet from '$lib/components/portal/PortalNoClaudeYet.svelte';
 	import PortalConnectorAddress from '$lib/components/portal/PortalConnectorAddress.svelte';
 	import PortalOnePrompt from '$lib/components/portal/PortalOnePrompt.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
@@ -25,5 +26,6 @@
 		<PortalClaudeAbilities />
 		<PortalClaudePlanSteps />
 		<PortalOnePrompt />
+		<PortalNoClaudeYet />
 	</div>
 </div>

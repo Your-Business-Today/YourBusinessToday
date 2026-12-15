@@ -5,6 +5,7 @@ export const portalPeoplePath = `${portalHomePath}/people`;
 export const portalConnectPath = `${portalHomePath}/connect`;
 export const portalWorkflowMapPath = `${portalHomePath}/workflow-map`;
 export const portalBrainPath = `${portalHomePath}/brain`;
+export const portalExportPath = `${portalHomePath}/export`;
 export const portalBillingPath = `${portalHomePath}/billing`;
 export const portalContractPath = `${portalHomePath}/contract`;
 export const portalNewsPath = `${portalHomePath}/news`;
