@@ -8,6 +8,10 @@ Your Business Brain is an organisation's own private memory: its people, clients
 2. The person adds the Your Business Today connector to Claude, as the portal's **Connect your Claude** page shows (`/portal/connect`): the connector address, then Customize › Connectors › Add custom connector, and sign in with the account they use for the portal.
 3. Claude now has the brain's reading actions: `read_business_brain_index`, `search_business_brain` and `read_business_brain_page`.
 
+## Keeping a page
+
+Every page has an owner role and the date it was last checked, and reading a page opens with both. A manager of the organisation, or staff, dates a page as checked with `mark_business_brain_page_checked`, naming its owner role where it has one, and retires a page with `retire_business_brain_page`, folded into another where its knowledge moved there. A retired page leaves search, the index and every chatbot. Nothing is deleted: the page, its history and what was asked of it stay, and it still opens by its address with the day it was retired. The same two presses are on the page itself, under Keeping this page.
+
 ## Reading through a chatbot
 
 A manager of the organisation can open part of the brain to people who are not on it, or who should read only part of it, by making a chatbot (`make_business_brain_chatbot`): its name, the parts it reads (expertise, experience, process or people) and the people who may use it, named by the email they sign in to Your Business Today with.
