@@ -14,6 +14,8 @@ const publicPages = [
 ];
 
 const claimsWeHoldEveryPortal = [/our own Microsoft Azure/i, /Azure subscription held by YBT/i];
+const claimsPortalDataIsInTheUnitedKingdom = [/we host in the United Kingdom/i, /portal is in the UK/i, /UK or European regions/i, /United Kingdom or European regions/i];
+const claimsARestoreWasTested = [/at least every six months, each one recorded/i];
 
 describe('where the site and the portals run, said the same on every public page', () => {
 	it.each(publicPages)('$name says where yourbusiness.today and the client portals run', ({ text }) => {
@@ -23,6 +25,15 @@ describe('where the site and the portals run, said the same on every public page
 
 	it.each(publicPages)('$name never says every portal runs in an Azure YBT holds, since some run in the client’s own', ({ text }) => {
 		for (const claim of claimsWeHoldEveryPortal) expect(text).not.toMatch(claim);
+	});
+
+	it.each(publicPages)('$name says the portals’ data is in Ireland, never in the UK, as their databases are in North Europe (Jeremy, 14 Dec 2026)', ({ text }) => {
+		expect(text).toContain('North Europe region (Ireland)');
+		for (const claim of claimsPortalDataIsInTheUnitedKingdom) expect(text).not.toMatch(claim);
+	});
+
+	it.each(publicPages)('$name claims no restore test, since none has been run', ({ text }) => {
+		for (const claim of claimsARestoreWasTested) expect(text).not.toMatch(claim);
 	});
 
 	it('the privacy statement names Microsoft Azure among the providers that process data for us', () => {
