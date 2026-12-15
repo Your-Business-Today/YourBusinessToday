@@ -3,7 +3,7 @@ import { jbbArchiveSalesHolding, madeUpEstimateId } from '../madeUp/madeUpJbbArc
 import { MadeUpLeadIds } from '../madeUp/madeUpJbbArchiveSalesLeads';
 import type { AgreedVisit, PageAgreement } from './pageAgreement';
 
-const leadsAddress = '/archive/jbb/leads';
+const leadsAddress = '/archive/jbb/sales/leads';
 const leadAddress = `${leadsAddress}/${MadeUpLeadIds.fernhill}`;
 const keptAsItWas = 'Each lead is kept as the portal left it, to be read and never changed; opening one is the only thing done with it.';
 
@@ -29,7 +29,7 @@ const notArrivedVisit = (address: string): AgreedVisit => ({
 });
 
 export const jbbArchiveLeadsAgreement: PageAgreement = {
-	route: '/archive/jbb/leads',
+	route: '/archive/jbb/sales/leads',
 	agreed:
 		"The portal's lead register as it kept it: the four figures, the stage chips with their counts, and each lead's reference, name, property, " +
 		'the work, what found it, stage, value, owner and when it was captured, narrowed by stage, strategy and search.',
@@ -42,7 +42,7 @@ export const jbbArchiveLeadsAgreement: PageAgreement = {
 };
 
 export const jbbArchiveLeadAgreement: PageAgreement = {
-	route: '/archive/jbb/leads/[leadId]',
+	route: '/archive/jbb/sales/leads/[leadId]',
 	agreed: 'One lead as the portal kept it: its details and notes, its estimates, its proposals, its timeline newest first and where it stood on the ladder.',
 	visits: [
 		salesVisit(
@@ -55,7 +55,7 @@ export const jbbArchiveLeadAgreement: PageAgreement = {
 };
 
 export const jbbArchiveEstimateAgreement: PageAgreement = {
-	route: '/archive/jbb/leads/[leadId]/estimates/[estimateId]',
+	route: '/archive/jbb/sales/leads/[leadId]/estimates/[estimateId]',
 	agreed: "One estimate as the portal kept it: its priced breakdown section by section, its details and the text its document printed.",
 	visits: [
 		salesVisit(
@@ -68,12 +68,12 @@ export const jbbArchiveEstimateAgreement: PageAgreement = {
 };
 
 export const jbbArchivePipelineAgreement: PageAgreement = {
-	route: '/archive/jbb/pipeline',
+	route: '/archive/jbb/sales/pipeline',
 	agreed:
 		'The pipeline as it stood when the export was taken: every open lead in its stage, the totals and weighted values, the next action on each card, ' +
 		'and the leads won, lost or parked beneath.',
 	visits: [
-		salesVisit('the board', '/archive/jbb/pipeline', ['£392,000', '£132,800', 'Need attention', 'overdue since 5 Dec 2026', 'Made-up site walk · due 15 Dec 2026', 'Made-up went with another builder', 'Nobody parked.'], []),
-		notArrivedVisit('/archive/jbb/pipeline')
+		salesVisit('the board', '/archive/jbb/sales/pipeline', ['£392,000', '£132,800', 'Need attention', 'overdue since 5 Dec 2026', 'Made-up site walk · due 15 Dec 2026', 'Made-up went with another builder', 'Nobody parked.'], []),
+		notArrivedVisit('/archive/jbb/sales/pipeline')
 	]
 };
