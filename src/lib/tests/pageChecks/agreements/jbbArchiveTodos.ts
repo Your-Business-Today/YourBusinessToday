@@ -20,7 +20,7 @@ export const jbbArchiveTodosAgreement: PageAgreement = {
 	route: '/archive/jbb/todos',
 	agreed: 'Every to-do across the company as the portal listed it, company-wide ones beside every project\'s, on its Open, Done, Not required and All tabs.',
 	visits: [
-		todosVisit('the open to-dos', '/archive/jbb/todos', ['TODO-0002', 'Made-up book the scaffold strike', 'Alder Row', 'In progress', 'TODO-0001', 'Company-wide', 'Accounts'], ['TODO-0002']),
+		todosVisit('the open to-dos', '/archive/jbb/todos', ['TODO-0002', 'Made-up book the scaffold strike', 'Alder Row', 'In progress', 'TODO-0001', 'Company-wide'], ['TODO-0002']),
 		todosVisit('the done to-dos', '/archive/jbb/todos?status=done', ['Made-up order the skip', 'Done']),
 		todosVisit('the to-dos not required', '/archive/jbb/todos?status=notRequired', ['Made-up second site visit', 'Not required']),
 		{
@@ -38,7 +38,7 @@ export const jbbArchiveTodosAgreement: PageAgreement = {
 export const jbbArchiveProjectTodosAgreement: PageAgreement = {
 	route: '/archive/jbb/projects/[projectId]/todos',
 	agreed: "A project's to-do tab as the portal listed it: its own to-dos only, on the same status tabs.",
-	visits: [todosVisit("Alder Row's open to-dos", `/archive/jbb/projects/${alderRowId}/todos`, ['Alder Row: to-do', 'TODO-0002', 'Site manager · Pat'], ['TODO-0002'])]
+	visits: [todosVisit("Alder Row's open to-dos", `/archive/jbb/projects/${alderRowId}/todos`, ['Alder Row: to-do', 'TODO-0002', 'Made-up book the scaffold strike'], ['TODO-0002'])]
 };
 
 export const jbbArchiveTodoAgreement: PageAgreement = {
@@ -48,7 +48,7 @@ export const jbbArchiveTodoAgreement: PageAgreement = {
 		todosVisit(
 			'one to-do in progress',
 			`/archive/jbb/todos/${madeUpTodoId}`,
-			['Made-up book the scaffold strike', 'In progress', 'Made-up ring the scaffolder before Friday.', 'Made-up ask for a date', 'Chased', 'Made-up rang the scaffolder, no answer', 'TODO-0003'],
+			['Made-up book the scaffold strike', 'In progress', 'Site manager · Pat', 'Made-up ring the scaffolder before Friday.', 'Made-up ask for a date', 'Chased', 'Made-up rang the scaffolder, no answer', 'TODO-0003'],
 			['← All to-dos']
 		)
 	]

@@ -8,7 +8,7 @@
 
 	let { todos, emptyMessage, isShowingScope = false }: { todos: ArchivedTodo[]; emptyMessage: string; isShowingScope?: boolean } = $props();
 
-	const scopeColumn: RecordsColumn<ArchivedTodo> = { key: 'project', label: 'Project', isWideOnly: true };
+	const scopeColumn: RecordsColumn<ArchivedTodo> = { key: 'project', label: 'Project' };
 	const columns: RecordsColumn<ArchivedTodo>[] = $derived([
 		{ key: 'reference', label: 'Ref' },
 		{ key: 'title', label: 'To-do' },
@@ -23,7 +23,7 @@
 	{#snippet cells(todo)}
 		<RecordsCell kind="link" label="Ref"><a href={todo.href} class="font-mono hover:text-negative">{todo.reference}</a></RecordsCell>
 		<RecordsCell label="To-do"><span class={todo.isClosed ? 'text-ink-subtle line-through' : ''}>{todo.title}</span></RecordsCell>
-		{#if isShowingScope}<RecordsCell label="Project" isWideOnly>{todo.scope}</RecordsCell>{/if}
+		{#if isShowingScope}<RecordsCell label="Project">{todo.scope}</RecordsCell>{/if}
 		<RecordsCell label="Assigned to" isWideOnly>{keptTextOf(todo.assignee)}</RecordsCell>
 		<RecordsCell label="Due"><span class={todo.isOverdue ? 'text-warning' : ''}>{keptDateOf(todo.dueAt)}</span></RecordsCell>
 		<RecordsCell kind="status" label="Status"><Badge {...todo.state} /></RecordsCell>
