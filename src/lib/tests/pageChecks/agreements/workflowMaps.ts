@@ -10,7 +10,7 @@ const address = `/organisations/${madeUpOrganisationId}/workflow-map`;
 const brainOn = { organisation_id: madeUpOrganisationId, module: 'business_brain', is_on: true };
 const mapsAreRead = 'A map is drawn from what a Claude filed; its tables are read here and changed by filing the map again.';
 
-function organisationWith(tables: MadeUpData['tables']): MadeUpData {
+export function organisationWith(tables: MadeUpData['tables']): MadeUpData {
 	return madeUpTogether(deadlinesHolding({}), { tables: { organisation_modules: [brainOn], ...tables } });
 }
 
@@ -35,7 +35,7 @@ export const organisationWorkflowMapAgreement: PageAgreement = {
 const clientOrganisationId = '57575757-5757-4757-8757-000000000010';
 
 /** A world with the client's own organisation beside the ones it already holds, and that organisation's two maps filed. */
-function withClientMaps(world: MadeUpData, clientId: string): MadeUpData {
+export function withClientMaps(world: MadeUpData, clientId: string): MadeUpData {
 	const clientOrganisation = { id: clientOrganisationId, name: 'Elm Row Property Care', client_id: clientId, created_at: '2026-06-01T09:00:00Z' };
 	const { tables } = world;
 	const organisations = [...(tables.organisations ?? []), clientOrganisation];
