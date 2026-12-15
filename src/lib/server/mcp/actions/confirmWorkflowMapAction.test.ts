@@ -23,7 +23,7 @@ describe("a client contact confirming their workflow map through the connector",
 
 	it('confirms the version the person names, for their own organisation', async () => {
 		const answer = await confirm({ stage: 'after', versionNumber: '2' });
-		expect(answer).toBe("Version 2 of Acme Ltd's After workflow map is confirmed, and Your Business Today has been told.");
+		expect(answer).toBe("Version 2 of Acme Ltd's AI-first workflow map is confirmed, and Your Business Today has been told.");
 		const confirmer = { clientId: acmeId, accountId: 'contact-1', organisationName: 'Acme Ltd', siteOrigin: expect.any(String) };
 		expect(confirming).toHaveBeenCalledWith(confirmer, { stage: 'after', versionNumber: 2 });
 	});

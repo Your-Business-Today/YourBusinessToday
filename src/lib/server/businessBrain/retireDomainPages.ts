@@ -1,6 +1,7 @@
 import { domainPageOutcomes, keepDomainPage, type DomainPageKept, type DomainPagePlace } from './keepDomainPage';
 import { isDomainPageStanding, readDomainPageStanding, valuesOfStanding } from './domainPageStanding';
-import { supersededLinkKind, supersededPageKind, type DomainRetireGiven } from '$lib/data/businessBrainDomainRules';
+import { linkPageToSuccessor } from './linkPageToSuccessor';
+import { supersededPageKind, type DomainRetireGiven } from '$lib/data/businessBrainDomainRules';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /**
@@ -34,12 +35,6 @@ async function retireDomainPage(
 	const body = `Superseded: what this page knew was folded into "${foldedInto.title}" (${foldedInto.slug}).`;
 	const values = { ...valuesOfStanding(standing), kind: supersededPageKind, body };
 	const kept = await keepDomainPage(supabase, place, values);
-	await linkToSuccessor(supabase, place.organisationId, standing.pageId, foldedInto.pageId as string);
+	await linkPageToSuccessor(supabase, place.organisationId, standing.pageId, foldedInto.pageId as string);
 	return kept;
-}
-
-async function linkToSuccessor(supabase: SupabaseClient, organisationId: string, fromPageId: string, toPageId: string): Promise<void> {
-	const link = { organisation_id: organisationId, from_page_id: fromPageId, to_page_id: toPageId, link_kind: supersededLinkKind };
-	const { error } = await supabase.from('business_brain_page_links').upsert(link, { onConflict: 'from_page_id,to_page_id,link_kind', ignoreDuplicates: true });
-	if (error) throw error;
 }

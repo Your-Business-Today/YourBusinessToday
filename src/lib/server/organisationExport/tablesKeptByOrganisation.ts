@@ -4,6 +4,7 @@ import { booksTablesKeptByOrganisation } from './booksTablesKeptByOrganisation';
 export const tablesKeptByOrganisation = [
 	'organisation_members',
 	'organisation_modules',
+	'organisation_connectors',
 	'organisation_copy_downs',
 	'organisation_data_exports',
 	...booksTablesKeptByOrganisation,
@@ -16,6 +17,7 @@ export const tablesKeptByOrganisation = [
 	'business_brain_page_links',
 	'business_brain_files',
 	'business_brain_page_files',
+	'business_brain_check_keeps',
 	'business_brain_chatbots',
 	'business_brain_chatbot_parts',
 	'business_brain_chatbot_members',
@@ -62,6 +64,7 @@ export const tablesKeptByOrganisation = [
 	'brand_film_making_pictures',
 	'brand_performance_readings',
 	'workflow_map_versions',
+	'ai_first_map_first_views',
 	'news_watch_list',
 	'news_stories',
 	'chat_rooms',

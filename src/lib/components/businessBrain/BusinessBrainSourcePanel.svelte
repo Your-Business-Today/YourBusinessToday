@@ -1,6 +1,7 @@
 <script lang="ts">
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import { formatBritishDate } from '$lib/data/britishDate';
+	import { sourceKindSentence } from '$lib/data/sourceKind';
 	import { panelEmptyClasses } from '$lib/components/workspace/workspaceStyles';
 	import type { BusinessBrainSourceRead } from '$lib/server/businessBrain/readBusinessBrainPageWhole';
 
@@ -13,6 +14,7 @@
 	{:else}
 		<div class="flex flex-col gap-2 px-6 py-4 text-sm">
 			<p class="font-display text-ink">{source.title}</p>
+			<p class="text-ink">{sourceKindSentence(source.kind)}</p>
 			<p class="text-ink-muted">{source.summary}</p>
 			<p class="break-words text-ink-subtle">{source.origin}</p>
 			<p class="text-xs text-ink-subtle">Filed {formatBritishDate(source.filedAt)}</p>

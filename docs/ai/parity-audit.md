@@ -204,7 +204,10 @@ What the audit leaves out, on purpose, is listed under *By design* at the end: s
 | US-160 | see my company's projects and raise a request on one | client contact | write | `/portal/projects/{projectId}` load | `list_portal_projects` `raise_portal_request` | `/portal` `/portal/projects/{projectId}` |
 | US-161 | read where my requests stand and reply on one | client contact | write | `/portal/projects/{projectId}` load | `list_portal_requests` `reply_to_portal_request` | `/portal/projects/{projectId}` |
 | US-163 | confirm my company's workflow map | client contact | write | `confirmMap` | `confirm_workflow_map` | `/portal/workflow-map` |
-| US-179 | see my company's workflow map and mark each station right or not right | client contact | write | `markStation` | `read_my_workflow_map` `mark_workflow_map_station` | `/portal/workflow-map` |
+| US-179 | see my company's workflow map and mark each station right or not right, with my quote above it to open and answer | client contact | write | `markStation` `openQuote` | `read_my_workflow_map` `mark_workflow_map_station` `read_my_quote` `open_my_quote` | `/portal/workflow-map` |
+| US-184 | read what is written down about my own business, a page for each subject | client contact | read | `/portal/brain` load | `list_my_knowledge_pages` `read_my_knowledge_page` | `/portal/brain` `/portal/brain/{pageId}` |
+| US-185 | send my own write-up of how my business works when I cannot connect, and see what I have sent | client contact | write | `grantExport` `recordExport` | `list_my_exports` `grant_my_export_upload` `record_my_export_upload` | `/portal/export` |
+| US-186 | see the savings on software, people and time worked out from the answers my business gave | client contact | read | `/portal/workflow-map` load | `read_my_savings` | `/portal/workflow-map` |
 | US-164 | see who at my company can sign in, invite someone, take them off, make them administrator | client contact | write | `invitePerson` `removePerson` `setAdministrator` | `list_portal_people` `invite_portal_person` `remove_portal_person` `set_portal_administrator` | `/portal/people` |
 | US-165 | see my company's invoices and pay one | client contact | write | `pay` | `list_my_invoices` `pay_invoice` | `/portal/billing` |
 

@@ -1,12 +1,12 @@
 import { companyDetails } from '$lib/data/companyDetails';
 
 /**
- * The version of a lead's first terms in force, approved on 5 December 2026. A change to the wording is a new version,
+ * The version of a lead's first terms in force, published on 15 December 2026. A change to the wording is a new version,
  * and a lead who accepted an older one accepts the new one before anything more of its systems is read.
  */
-export const currentFirstTermsVersion = '1.0';
+export const currentFirstTermsVersion = '1.1';
 
-export const firstTermsPublishedOn = '5 December 2026';
+export const firstTermsPublishedOn = '15 December 2026';
 
 export const firstTermsTitle = "Before we read your systems: Your Business Today's first terms";
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { sourceKind } from '$lib/data/sourceKind';
 import { juneWorkflowMapInput } from '$lib/server/workflowMap/juneMap/juneWorkflowMap';
 import { validateWorkflowMap } from '$lib/server/workflowMap/validateWorkflowMap';
 import { describeWorkflowMap, noWorkflowMapYet } from './describeWorkflowMap';
@@ -14,7 +15,7 @@ function juneAfter(): WorkflowMapVersion {
 	const inThePortal = { ...checks, state: 'ours' as const, productId: portalId, doneIn: null, producesThings: ['compliance-record'] };
 	const plannedOnboarding = { ...onboarding, state: 'planned' as const, productId: portalId };
 	const lines = [{ ...compliance, stations: [plannedOnboarding, inThePortal, ...rest] }, ...otherLines];
-	return { ...draft, stage: 'after', lines, versionNumber: 3, recordedAt: '2026-11-13T05:00:00Z' };
+	return { ...draft, stage: 'after', lines, versionNumber: 3, recordedAt: '2026-11-13T05:00:00Z', sourceKind: sourceKind.ownSystems };
 }
 
 describe('describeWorkflowMap', () => {
@@ -28,14 +29,15 @@ describe('describeWorkflowMap', () => {
 	const confirmedMarkdown = describeWorkflowMap('Jewel Bespoke Build', juneAfter(), { productNames, standings, confirmation });
 
 	it('heads the map with its stage, version and day, and tallies it', () => {
-		expect(markdown).toContain('## After: workflow map of Jewel Bespoke Build, version 3, filed 2026-11-13');
+		expect(markdown).toContain('## AI-first: workflow map of Jewel Bespoke Build, version 3, filed 2026-11-13');
 		expect(markdown).toContain('6 lines, 29 stations, 7 hand-overs and 0 arrivals. Stations: 1 in our products, 1 planned, 27 done elsewhere.');
 		expect(markdown).toContain("The client's marks: 1 right, 1 not right, 27 not checked yet.");
+		expect(markdown).toContain("Drawn from: Their own systems: read from the organisation's own systems, files or mail.");
 	});
 
 	it('says whether the client has confirmed this version', () => {
 		expect(markdown).toContain('The client has not confirmed this version yet.');
-		expect(confirmedMarkdown).toContain('The client confirmed version 3 of their After map as right on 13 Nov 2026.');
+		expect(confirmedMarkdown).toContain('The client confirmed version 3 of their AI-first map as right on 13 Nov 2026.');
 	});
 
 	it("says where each station stands with the client, and when a mark was carried forward", () => {

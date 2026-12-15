@@ -15,12 +15,13 @@ describe('the tabs of Your Business Brain', () => {
 		expect(businessBrainTabOf(pageAt('?tab=files'))).toBe(businessBrainTabKeys.files);
 	});
 
-	it('shows the drawn brain first, then Pages and Files, each counting what it holds and none counting nothing', () => {
-		const tabs = businessBrainTabsFor({ pageCount: 12, fileCount: 0 });
+	it('shows the drawn brain first, then Pages, Files and Check, each counting what it holds and none counting nothing', () => {
+		const tabs = businessBrainTabsFor({ pageCount: 12, fileCount: 0, openCandidateCount: 3 });
 		expect(tabs.map(({ label, count, href }) => [label, count, href])).toEqual([
 			['Brain', null, '?tab=brain'],
 			['Pages', 12, '?tab=pages'],
-			['Files', null, '?tab=files']
+			['Files', null, '?tab=files'],
+			['Check', 3, '?tab=check']
 		]);
 	});
 });

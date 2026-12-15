@@ -45,6 +45,6 @@ export function mapConfirmedSentence({ stage, versionNumber, confirmedAt }: MapC
 export function beforeFrozenRefusal(organisationName: string, versionNumber: number): string {
 	return (
 		`${organisationName}'s Before map is frozen: the client confirmed version ${versionNumber} as the business as we ` +
-		'found it, so no further Before is filed. File the change as an After instead.'
+		'found it, so no further Before is filed. File the change as an AI-first map (stage after) instead.'
 	);
 }

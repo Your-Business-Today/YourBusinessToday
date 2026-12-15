@@ -17,6 +17,8 @@ import { fileBusinessBrainPagesSchema } from './businessBrainBatchSchema';
 import { fileNewPage, fileRevision } from './businessBrainFilingRuns';
 import { fileSeveralPages } from './businessBrainBatchRuns';
 import { businessBrainFileActions } from './businessBrainFileActions';
+import { businessBrainCheckActions } from './businessBrainCheckActions';
+import { businessBrainKeepingActions } from './businessBrainKeepingActions';
 import { readIndex, readPage, searchBrain } from './businessBrainReadingRuns';
 import { moduleAction } from '../organisationModuleGate';
 import type { McpAction } from '../actionTypes';
@@ -75,6 +77,8 @@ export const businessBrainActions: McpAction[] = [
 		run: readPage
 	}),
 	...businessBrainFileActions,
+	...businessBrainKeepingActions,
+	...businessBrainCheckActions,
 	moduleAction(businessBrainModule, {
 		name: 'file_business_brain_pages',
 		area: 'business_brain',

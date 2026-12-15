@@ -1,4 +1,5 @@
 import { readConfirmedMapVersions, type ConfirmedMapVersion } from './readConfirmedMapVersions';
+import { withMapVersionColumns, type MapVersionAnswer } from './mapVersionColumns';
 import { readMapContents } from './readMapContents';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { WorkflowMapVersion } from '$lib/data/workflowMap/workflowMap';
@@ -16,12 +17,11 @@ export async function readConfirmedWorkflowMap(
 ): Promise<ConfirmedWorkflowMapReading | null> {
 	const [confirmed] = await readConfirmedMapVersions(supabase, organisationId);
 	if (confirmed === undefined) return null;
-	const { data, error } = await supabase
-		.from('workflow_map_versions')
-		.select('id, stage, version_number, recorded_at')
-		.eq('id', confirmed.id)
-		.single();
+	const { data, error } = await withMapVersionColumns(
+		(columns) => supabase.from('workflow_map_versions').select(columns).eq('id', confirmed.id).single() as PromiseLike<MapVersionAnswer>
+	);
 	if (error) throw error;
+	if (data === null) return null;
 	const map = await readMapContents(supabase, data);
 	return { confirmed, map };
 }

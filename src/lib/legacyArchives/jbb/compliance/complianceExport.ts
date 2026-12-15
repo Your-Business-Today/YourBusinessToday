@@ -12,7 +12,7 @@ const releasedOrder = '1';
 const finishedStages = new Set(['7', '9']);
 
 /** Each company's trades, joined as the register wrote them: "Brickwork · Roofing". */
-export function tradesByCompany(kept: ComplianceExport): Map<string, string> {
+export function tradesByCompany(kept: Pick<ComplianceExport, 'trades' | 'companyTrades'>): Map<string, string> {
 	const tradeNames = new Map(kept.trades.map((fields) => [fields.TradeId ?? '', fields.Name ?? '']));
 	const named = new Map<string, string[]>();
 	for (const link of kept.companyTrades) {

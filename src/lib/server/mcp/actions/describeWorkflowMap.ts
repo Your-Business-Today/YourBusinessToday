@@ -3,6 +3,8 @@ import { lineKindPhrases, mapStageNames } from '$lib/data/workflowMap/workflowMa
 import { arrivalSection } from './describeMapArrivals';
 import { stationStates } from '$lib/data/workflowMap/workflowMap';
 import { describeMapStation } from './describeMapStation';
+import { workflowSection } from './describeMapWorkflows';
+import { sourceKindSentence } from '$lib/data/sourceKind';
 import { stationReviewTallyOf } from '$lib/data/workflowMap/stationReviewTally';
 import type { MapHandover, MapLine, MapStage, WorkflowMapVersion } from '$lib/data/workflowMap/workflowMap';
 import type { StationStandings } from '$lib/data/workflowMap/stationReview';
@@ -13,10 +15,10 @@ export function noWorkflowMapYet(organisationName: string, stage: MapStage): str
 	return `No ${mapStageNames[stage]} map has been filed for ${organisationName} yet.`;
 }
 
-/** What the description names beside the map: the products' names, where each station stands, and the confirmation. */
+/** What the description names beside the map: the products' names, where each station stands (null on a map nobody marks), and the confirmation. */
 export type MapSurroundings = {
 	productNames: Map<string, string>;
-	standings: StationStandings;
+	standings: StationStandings | null;
 	confirmation: MapConfirmation | null;
 };
 
@@ -26,12 +28,17 @@ const notConfirmedYet = 'The client has not confirmed this version yet.';
 export function describeWorkflowMap(organisationName: string, map: WorkflowMapVersion, surroundings: MapSurroundings): string {
 	const recordedDay = map.recordedAt.slice(0, 10);
 	const header = `## ${mapStageNames[map.stage]}: workflow map of ${organisationName}, version ${map.versionNumber}, filed ${recordedDay}`;
-	const lineSections = map.lines.map((line) => describeLine(line, surroundings));
-	const marks = marksSentence(map, surroundings.standings);
+	const marks = marksSentence(map, surroundings.standings ?? {});
 	const confirmed = confirmedSentence(surroundings.confirmation);
+	const drawnFrom = `Drawn from: ${sourceKindSentence(map.sourceKind)}`;
+	return [header, `${tallySentence(map)} ${marks} ${confirmed} ${drawnFrom}`, describeMapContents(map, surroundings)].join('\n\n');
+}
+
+/** Every line with its stations in order, then the hand-overs, the arrivals and the workflows. */
+export function describeMapContents(map: WorkflowMapVersion, surroundings: MapSurroundings): string {
+	const lineSections = map.lines.map((line) => describeLine(line, surroundings));
 	const placeOf = stationPlaces(map.lines);
-	const passing = [handoverSection(map, placeOf), arrivalSection(map, placeOf)];
-	return [header, `${tallySentence(map)} ${marks} ${confirmed}`, ...lineSections, ...passing].join('\n\n');
+	return [...lineSections, handoverSection(map, placeOf), arrivalSection(map, placeOf), workflowSection(map)].join('\n\n');
 }
 
 function confirmedSentence(confirmation: MapConfirmation | null): string {
@@ -44,7 +51,7 @@ function marksSentence(map: WorkflowMapVersion, standings: StationStandings): st
 	return `The client's marks: ${right} right, ${notRight} not right, ${notChecked} not checked yet.`;
 }
 
-function tallySentence({ lines, handovers, arrivals }: WorkflowMapVersion): string {
+export function tallySentence({ lines, handovers, arrivals }: WorkflowMapVersion): string {
 	const stations = lines.flatMap((line) => line.stations);
 	const states = stationStates.map((state) => {
 		const count = stations.filter((station) => station.state === state).length;

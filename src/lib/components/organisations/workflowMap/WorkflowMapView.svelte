@@ -6,10 +6,11 @@
 	import WorkflowMapTablePane from './WorkflowMapTablePane.svelte';
 	import { drawnWorkflowMapsOf } from './drawnWorkflowMaps';
 	import { estimatedTextWidth, loadedTextMeasure, type MeasureText } from '$lib/components/lineMap/layout/textMeasure';
-	import { shownStageOf, workflowMapTabsOf, type WorkflowMapPane } from './workflowMapTabs';
+	import { shownViewOf, workflowMapTabsOf, type WorkflowMapPane } from './workflowMapTabs';
 	import { legendItemsOf, mapLabelOf } from './workflowMapLegend';
 	import { mapChangesBetween } from './workflowMapChanges';
 	import { mapStage, type MapStage } from '$lib/data/workflowMap/workflowMap';
+	import { currentView, mapOfView } from '$lib/data/workflowMap/currentMap';
 	import { stationDetailsOf } from './stationDetails';
 	import type { MapQuestion } from '$lib/data/workflowMap/mapQuestions';
 	import type { StationDomain } from '$lib/data/domainReading';
@@ -46,14 +47,15 @@
 
 	const drawn = $derived(drawnWorkflowMapsOf(maps, measure));
 	const pane = $derived(pickedPane ?? openingStage);
-	const shownStage = $derived(shownStageOf(pane));
-	const shownMap = $derived(shownStage === null ? null : maps[shownStage]);
-	const shownLineMap = $derived(shownStage === null ? null : drawn.lineMaps[shownStage]);
+	const shownView = $derived(shownViewOf(pane));
+	const shownMap = $derived(shownView === null ? null : mapOfView(maps, shownView));
+	const shownLineMap = $derived(shownView === null ? null : drawn.lineMaps[shownView]);
+	const isReviewedHere = $derived(belowStation !== undefined && shownView !== currentView);
 	const changes = $derived(mapChangesBetween(maps));
 	const tabs = $derived(workflowMapTabsOf(maps, changes.length, questions?.length ?? null));
 	const selectedStationKey = $derived(pickedStationKey ?? chosenStationKey);
 	const surroundings = $derived({
-		earlierMap: shownStage === mapStage.after ? maps.before : null,
+		earlierMap: shownView === mapStage.before ? null : maps.before,
 		colours: drawn.colours,
 		productNames: maps.productNames,
 		vocabulary: stationDomain.vocabulary
@@ -81,14 +83,14 @@
 		<TabStrip {tabs} bind:selectedKey={() => pane, choosePane} />
 	</nav>
 {/if}
-{#if shownStage !== null && shownLineMap !== null && shownMap !== null}
-	<WorkflowMapPanel map={shownLineMap} label={mapLabelOf(shownStage)} legendItems={legendItemsOf(shownMap)} layout={drawn.layout}
-		selectedStationId={details?.key} onChooseStation={chooseStation} />
+{#if shownView !== null && shownLineMap !== null && shownMap !== null}
+	<WorkflowMapPanel map={shownLineMap} label={mapLabelOf(shownView)} legendItems={legendItemsOf(shownMap)} layout={drawn.layout}
+		drawnFrom={shownMap.sourceKind} selectedStationId={details?.key} onChooseStation={chooseStation} />
 	{#if details !== null}
 		<StationPanel {details} {stationDomain} {organisationId} />
 	{/if}
-	{#if belowStation !== undefined}
-		{@render belowStation(shownMap, details?.key ?? null)}
+	{#if isReviewedHere}
+		{@render belowStation?.(shownMap, details?.key ?? null)}
 	{:else if details === null}
 		<p class="text-sm text-ink-subtle">{messages.chooseStation}</p>
 	{/if}

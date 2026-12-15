@@ -3,8 +3,10 @@ import {
 	anotherOrganisationsMap,
 	mapLinkSentence,
 	noSuchConfirmedMap,
+	noSuchWorkflowOnMap,
 	onlyStaffRaiseMapServices,
-	readGoalMapLink
+	readGoalMapLink,
+	workflowNeedsItsMap
 } from './goalWorkflowMapVersion';
 import type { McpCaller } from '../resolveMcpCaller';
 import type { Project } from '$lib/server/projects/projectRecord';
@@ -24,6 +26,10 @@ vi.mock('$lib/server/workflowMap/readConfirmedMapVersions', () => ({
 	findConfirmedMapVersion: async (_supabase: unknown, versionId: string) => (versionId === confirmedVersionId ? confirmed : null)
 }));
 
+const quoting = { key: 'quote-to-order', name: 'Quote to order', startedBy: 'A customer asks.', outcome: 'The order is placed.', stationKeys: ['write-quote'] };
+
+vi.mock('$lib/server/workflowMap/readVersionWorkflows', () => ({ readVersionWorkflows: async () => [quoting] }));
+
 const staff = { isStaff: true, supabase: {} } as unknown as McpCaller;
 const clientProject = { id: 'project-1', organisationId: clientOrganisationId } as Project;
 
@@ -35,7 +41,7 @@ describe('the confirmed workflow map a goal is raised from', () => {
 	it('links a confirmed version of the project’s own organisation, and says so', async () => {
 		const link = await readGoalMapLink(staff, clientProject, { workflowMapVersionId: confirmedVersionId });
 		expect(link).toEqual({ workflowMapVersionId: confirmedVersionId, confirmed });
-		expect(mapLinkSentence(link)).toContain("the After version 2 of the client's confirmed workflow map");
+		expect(mapLinkSentence(link)).toContain("the AI-first version 2 of the client's confirmed workflow map");
 	});
 
 	it('refuses anyone but staff', async () => {
@@ -51,5 +57,17 @@ describe('the confirmed workflow map a goal is raised from', () => {
 		const otherProject = { ...clientProject, organisationId: 'organisation-elsewhere' };
 		const elsewhere = await readGoalMapLink(staff, otherProject, { workflowMapVersionId: confirmedVersionId });
 		expect(elsewhere).toEqual({ refusal: anotherOrganisationsMap });
+	});
+
+	it('names the workflow the service delivers when the confirmed map holds it, and says so', async () => {
+		const link = await readGoalMapLink(staff, clientProject, { workflowMapVersionId: confirmedVersionId, workflowKey: 'quote-to-order' });
+		expect(link).toEqual({ workflowMapVersionId: confirmedVersionId, confirmed, workflow: quoting });
+		expect(mapLinkSentence(link)).toContain('delivering its workflow "Quote to order"');
+	});
+
+	it('refuses a workflow the confirmed map does not name, and a workflow given with no map', async () => {
+		const stray = await readGoalMapLink(staff, clientProject, { workflowMapVersionId: confirmedVersionId, workflowKey: 'payroll' });
+		expect(stray).toEqual({ refusal: noSuchWorkflowOnMap });
+		expect(await readGoalMapLink(staff, clientProject, { workflowKey: 'quote-to-order' })).toEqual({ refusal: workflowNeedsItsMap });
 	});
 });

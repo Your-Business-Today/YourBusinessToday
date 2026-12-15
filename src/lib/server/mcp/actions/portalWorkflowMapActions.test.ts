@@ -23,7 +23,7 @@ vi.mock('$lib/server/portal/getPortalVisitor', () => ({
 	}
 }));
 vi.mock('$lib/server/workflowMap/readWorkflowMapOfClient', () => ({
-	readWorkflowMapOfClient: async (clientId: string) => {
+	readWorkflowMapForContact: async (clientId: string) => {
 		mapOfClient.readFor.push(clientId);
 		return mapOfClient.reading;
 	}
@@ -64,10 +64,10 @@ describe("a client contact's workflow map through the connector", () => {
 		const answer = String(await run('read_my_workflow_map'));
 		expect(mapOfClient.readFor).toEqual([acmeId]);
 		expect(answer).toContain(`For Acme Ltd (clientId ${acmeId}).`);
-		expect(answer).toContain('## After: workflow map of Acme Ltd, version 2, filed 2026-11-13');
+		expect(answer).toContain('## AI-first: workflow map of Acme Ltd, version 2, filed 2026-11-13');
 		expect(answer).toContain("   - Client's mark: not right: It goes to the client too.");
 		expect(answer).not.toContain('## Before');
-		expect(answer).toContain('The client confirmed version 2 of their After map as right on 13 Nov 2026.');
+		expect(answer).toContain('The client confirmed version 2 of their AI-first map as right on 13 Nov 2026.');
 	});
 
 	it('acts for the organisation named, and never reads one they are not at', async () => {
@@ -87,7 +87,7 @@ describe("a client contact's workflow map through the connector", () => {
 
 	it('marks a station as the person says, for their own organisation only', async () => {
 		const answer = await run('mark_workflow_map_station', notRightMark);
-		expect(answer).toBe("Marked pvr not right: It goes to the client too. on version 2 of Acme Ltd's After workflow map.");
+		expect(answer).toBe("Marked pvr not right: It goes to the client too. on version 2 of Acme Ltd's AI-first workflow map.");
 		expect(marking).toHaveBeenCalledWith({ clientId: acmeId, accountId: 'contact-1' }, { ...notRightMark });
 	});
 

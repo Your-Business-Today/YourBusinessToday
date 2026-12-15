@@ -198,10 +198,56 @@ portal's Connect your Claude page (`PortalOnePrompt.svelte`) and written out in 
 line names the workflow map. It only connects the client's Claude and tells it to follow what Your Business
 Today says, so the steps can change without sending anyone a new prompt.
 
-- **`get_current_context` points the way.** A person on an organisation is told to call
-  `start_workflow_map_run` with that organisation's id first (`workflowMapRunLine.ts`), whether they ran the
-  one prompt as it reads now, as it was first worded ("Run my company context with Your Business Today."), or
-  said "map the workflows".
+- **`get_current_context` points the way.** A person on an organisation who runs the one prompt, as it reads
+  now or as it was first worded ("Run my company context with Your Business Today."), is told to call
+  `start_onboarding_run` with that organisation's id first (`workflowMapRunLine.ts`). "Map the workflows"
+  still starts `start_workflow_map_run` alone.
+- **`start_onboarding_run` gives one next step** (`describeOnboardingRun.ts`, `onboardingSteps.ts`). It reads
+  where the business stands and takes the steps in order: first terms accepted, connectors found, domain set,
+  Before map filed, AI-first map filed, brain check clear. It hands out the run that takes the step
+  (`start_business_brain_domain_run`, `start_workflow_map_run`, `start_business_brain_check`) and never
+  restates it. On an empty lead the step is a broad first conversation that ends with the connectors
+  recorded; on a business with most of it filed it asks only for what is missing.
+- **The connectors a Claude finds are kept** (`organisation_connectors`, migration 0464) by
+  `record_organisation_connectors`: each by the name the chat gives it, with one sentence on what it holds of
+  the business. Only a person's Claude can list a chat's connectors, so this is the connector's own command;
+  the organisation's Details tab shows the list.
+
+### Every source says what kind it is (migration `0470`)
+
+What is kept about a business came from one of three kinds of place: **public** (a website, Companies House),
+**told** (a person said it and nothing has checked it) or **own systems** (the business's own systems, files and
+mail). `src/lib/data/sourceKind.ts` states the kinds once. A brain source carries its kind
+(`business_brain_sources.kind`) and a map version the kind it was drawn from
+(`workflow_map_versions.source_kind`); every filing takes it as `sourceKind`, and one that names none is own
+systems. Every brain page and every map shows it, on the site and through the connector, and a told source reads
+as not verified.
+
+The first terms hold back only own systems. For a lead that has not accepted them, the runs that read its systems
+and the file uploads are refused as before, and a filing is refused only when a source it names, new or filed
+before, is of its own systems or it names none (`src/lib/server/leadFirstTerms/sourceKindsFiled.ts`, asked by
+`src/lib/server/mcp/leadFirstTermsGate.ts`). A page from its website, or a map drawn from what its owner said on a
+call, is kept before it accepts. The brain check reads "told and never verified" from the kind.
+
+Everything kept before the migration reads as own systems, except a brain source that says nowhere it can be
+read, which the migration marks told once.
+
+### A lead's organisation opens by itself (no migration)
+
+Nobody presses anything to give a lead its organisation. It opens the first time something is filed for it:
+
+- **Its research.** When a firm joins the register as a lead (`addProspectAsLead`, the one command every door
+  calls), what was found about it before first contact is filed into its own brain, one public page per finding
+  (`src/lib/server/prospectResearch/fileResearchOnLead.ts`, the page shape in
+  `src/lib/data/prospectResearch/researchPages.ts`). A finding already filed is not filed again, so finding the lead
+  on the register a second time changes nothing.
+- **The first filing through the connector.** `file_business_brain_page`, `file_business_brain_pages`,
+  `file_business_brain_domain` and `file_workflow_map` take a lead's `clientId` in place of `organisationId`. The
+  dispatcher opens the lead's organisation and files into it (`src/lib/server/mcp/leadOrganisationOpening.ts`),
+  before the first terms are asked, so material of the lead's own systems is still held. Staff only.
+
+Both go through `openLeadOrganisation`, which still answers the press on a lead's tabs and `open_lead_organisation`
+for linking an organisation that already exists under another name.
 
 ### The company context, retired
 
@@ -245,7 +291,28 @@ listed and shown only where Your Business Brain is open to the person, as Domain
 - **It draws what is filed and nothing is edited there.** The latest Before and After are read whole
   (`readOrganisationWorkflowMaps.ts`) and drawn with the LineMap widget, laid out together so a station keeps
   its place and its role its colour (`drawnWorkflowMaps.ts`, `workflowLineMap.ts`).
-- **One row of tabs when there is something to compare:** Before, After and What changes, whose table lists
+- **Three maps of one business.** Before and AI-first are filed (the stored stage of the AI-first map stays
+  `after`, and nothing in the database is renamed). Current is the business today and is worked out on every
+  read, never filed (`currentMap.ts`): the AI-first map, with each station still only planned shown as the
+  Before has it done, and a hand-over at such a station as the Before has it, so it changes the moment the
+  AI-first map is filed again with a station gone live. A planned station the Before never held stays as filed.
+  Nobody marks or confirms Current, and `read_workflow_map` gives it between the other two.
+- **Named workflows.** A workflow is one named run of work through the map's stations: its key, its name, what
+  starts it, the outcome it ends in and its stations in order. It is filed with the map as part of the same
+  version (`workflow_map_workflows`, migration 0461, written by `file_workflow_map_with_workflows` in the map's own
+  transaction), so a workflow never names a station its map does not hold: the connector refuses it
+  (`validateMapWorkflows`), an amendment that would leave one stranded is refused (`refuseStrayWorkflowStations`),
+  and the database's function refuses it last. A whole map filed without `workflows` keeps the workflows of the
+  version before it (`keepFiledWorkflows`); `amend_workflow_map` puts and removes them by key. The Workflows tab
+  lists the workflows of the business today, each as Not started, Part live or Live by how many of its stations
+  are done in our products (`workflowsToday`), and the workflow map run asks for them.
+- **A project is the workflows it delivers.** Nothing is kept by hand: a product's workflows are those of today
+  that pass a station the AI-first map puts in that product (`workflowsOfProduct`). They are listed on the
+  product's Workflow map tab with where each stands, in the Products table and in `read_map_products`. A service
+  goal raised from a confirmed map can name the workflow it delivers (`goals.workflow_key`, migration 0462;
+  `workflowKey` on `create_goal_with_tasks`, refused unless that confirmed version names it), and the goal's page
+  says so beside its link back to the map.
+- **One row of tabs when there is something to compare:** Before, Current, AI-first and What changes, whose table lists
   each task that moves into one of our products and each hand-over that stops going wrong
   (`workflowMapChanges.ts`). With only a Before filed it is drawn alone, with no tabs; with none, the page
   says to ask for "map the workflows".
@@ -262,8 +329,8 @@ listed and shown only where Your Business Brain is open to the person, as Domain
 ### A client checks their workflow map (migration `0212`)
 
 `/portal/workflow-map`, linked from the portal home and the portal's side bar as Your workflow map, draws the
-client's own map with the same pieces as the Workflow map page (`WorkflowMapView`): Before, After and What changes
-as its one row of tabs, or today's map alone.
+client's own map with the same pieces as the Workflow map page (`WorkflowMapView`): Before, Current, AI-first and
+What changes as its one row of tabs, or today's map alone. The Current tab takes no marks.
 
 - **The client marks each station right, or not right with what is wrong**, in a panel under the station's own
   (`StationReviewPanel.svelte`, form action `markStation`), or through their own Claude with
@@ -279,6 +346,53 @@ as its one row of tabs, or today's map alone.
   and `start_workflow_map_run` lists the stations marked not right first, with what the client said.
 - **A client never reads another's map.** The tables have no row level security policy and are read on the server
   with the service key only after the visitor is let in to that client (`readWorkflowMapOfClient.ts`).
+
+### A lead sees their own business from their login (migration `0480`)
+
+A lead's contact signs in at `/portal` like any client's contact, with no portal built for them. From there:
+
+- **Your business brain** (`/portal/brain`, `/portal/brain/[pageId]`) lists the pages of their own organisation's
+  brain and opens each with its source, read only. A contact is no member of the organisation, so the pages are
+  read with the service key once the visitor is let in to that client (`portal/leadView/readClientBrain.ts`).
+  Their Claude reads the same with `list_my_knowledge_pages` and `read_my_knowledge_page`.
+- **Their quote sits above their workflow map** (`ClientQuotePanel.svelte`) from the moment it is sent. While it
+  waits on the signed-in person, **Read and answer your quote** (form action `openQuote`, or `open_my_quote`)
+  opens the same signing page staff sent them to. The emailed link is kept only as a hash, so the press makes
+  the signer a fresh link (`mintSigningLink`) and the emailed one stops working. A colleague the quote was not
+  sent to reads where it stands and is told who answers it. This was chosen while James was away, over emailing
+  the link again or showing the quote with no press; it is one command (`openClientQuote.ts`) to change.
+- **The day their people first open the AI-first map is kept, once** (`ai_first_map_first_views`, one row per
+  organisation, `aiFirstMapFirstSeen.ts`), from the portal page or `read_my_workflow_map`. Staff read it on the
+  company's Workflow map tab and in `read_workflow_map`. It is the day the clock starts for a lead that never signs.
+
+### The savings in the lead's view
+
+Under the map on `/portal/workflow-map`, once the business has typed its pre-onboarding answers, sit the two panels
+of the meeting's savings screen (`ClientSavingsPanels.svelte`): each office task today and automated, and what it
+gives back a year after our fee. They are worked out by the same function from the same answers
+(`savingsScreenOf`, read by `portal/leadView/readSavingsOfClient.ts` from the latest reply the business answered), so
+the figures in the login are the meeting's figures. The portal home links to them as Your savings, and the
+contact's Claude reads them with `read_my_savings`. Nothing is stored: the answers are the one source.
+
+### A business that cannot connect sends an export
+
+`/portal/export` (Send an export), linked from Connect your Claude and from Your business brain, is for a business
+with no connector of ours: its Claude belongs to a workplace that will not add one, or it would rather not.
+
+- **The prompt** (`exportPrompt` in `clientExportWords.ts`) is run in the business's own Claude. It asks for one
+  document: the business, the people, the work step by step with who does each step, from what, to what and in
+  which system, the systems, what goes wrong, and what could not be found. Every statement says whether it was
+  read from a system or told by the person.
+- **The file is sent through the brain's own upload** (`clientExportUpload.ts`): a signed link into the
+  organisation's `business_brain_files`, kept under the contact who sent it, then recorded once it arrives. The
+  page's actions `grantExport` and `recordExport` and the connector's `grant_my_export_upload` and
+  `record_my_export_upload` call the same two commands. No new table.
+- **A lead sends nothing until the first terms in force are accepted**: both commands ask
+  `refusalUntilFirstTermsAccepted`, as every upload of a lead's own material does, and the page says so in place
+  of the form.
+- **Our Claude fills the brain and the Before map from it**: the file shows in the brain's index as a file no page
+  names yet, is opened with `open_business_brain_file`, and its pages and map are filed naming it as their source.
+- **Connect your Claude gains No Claude yet?**: how to get a Claude, then the plan steps, and the way to the export.
 
 ## Directors, and who enters the boardroom (migration `0153`)
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { sourceKind } from '$lib/data/sourceKind';
 import { juneWorkflowMapInput } from '$lib/server/workflowMap/juneMap/juneWorkflowMap';
 import { validateWorkflowMap } from '$lib/server/workflowMap/validateWorkflowMap';
 import { describeWorkflowMapRun } from './describeWorkflowMapRun';
@@ -13,7 +14,7 @@ const portal = { id: 'p-1', name: 'Jewel Portal' };
 function juneMapFiledAs(stage: 'before' | 'after'): WorkflowMapVersion {
 	const draft = validateWorkflowMap({ ...juneWorkflowMapInput(), stage });
 	if ('refusal' in draft) throw new Error(draft.refusal);
-	return { ...draft, versionNumber: 2, recordedAt: '2026-11-13T05:00:00Z' };
+	return { ...draft, versionNumber: 2, recordedAt: '2026-11-13T05:00:00Z', sourceKind: sourceKind.ownSystems };
 }
 
 describe('the walk "map the workflows" starts', () => {
@@ -43,7 +44,7 @@ describe('the walk "map the workflows" starts', () => {
 
 	it('builds on a filed map, asking only what is missing or has changed', () => {
 		const walk = describeWorkflowMapRun({ ...newClient, after: juneMapFiledAs('after'), products: [portal] });
-		expect(walk).toContain("Version 2 of Jewel Bespoke Build's After map, filed 2026-11-13: 6 lines, 29 stations and 7 hand-overs");
+		expect(walk).toContain("Version 2 of Jewel Bespoke Build's AI-first map, filed 2026-11-13: 6 lines, 29 stations and 7 hand-overs");
 		expect(walk).toMatch(/\*\*The map fails \d+ tests of a complete map\.\*\* Ask these in this order/);
 		expect(walk).toContain('Ask the person the questions above, in their order');
 		expect(walk).toContain('say what has changed since 2026-11-13');

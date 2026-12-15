@@ -15,7 +15,7 @@ const goal: TasklessGoal = {
 	isAutocomplete: false,
 	createdBy: 'jeremy',
 	createdAt: '2026-10-21T18:30:00Z',
-	workflowMapVersionId: null
+	workflowMapVersionId: null, workflowKey: null
 };
 
 describe('the goals someone raised and never gave a task', () => {

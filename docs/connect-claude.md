@@ -8,6 +8,14 @@ Your Business Brain is an organisation's own private memory: its people, clients
 2. The person adds the Your Business Today connector to Claude, as the portal's **Connect your Claude** page shows (`/portal/connect`): the connector address, then Customize › Connectors › Add custom connector, and sign in with the account they use for the portal.
 3. Claude now has the brain's reading actions: `read_business_brain_index`, `search_business_brain` and `read_business_brain_page`.
 
+## Keeping a page
+
+Every page has an owner role and the date it was last checked, and reading a page opens with both. A manager of the organisation, or staff, dates a page as checked with `mark_business_brain_page_checked`, naming its owner role where it has one, and retires a page with `retire_business_brain_page`, folded into another where its knowledge moved there. A retired page leaves search, the index and every chatbot. Nothing is deleted: the page, its history and what was asked of it stay, and it still opens by its address with the day it was retired. The same two presses are on the page itself, under Keeping this page.
+
+## Checking the brain
+
+"Check the brain" (`start_business_brain_check`) lists what may be wrong across every page in use: pages whose titles differ only by number or a joining word, pages with no source, pages told to a Claude and never checked since, pages not revised or checked in 180 days, pages that say less than a line or two, and pages past 12,000 characters. It changes nothing. The person's Claude reads each page a candidate names and settles it one way on the person's yes: revise the page, fold it into another, retire it, or keep it as it is. Marking a page checked settles a stale or unverified one; any other candidate the person wants left alone is kept with `keep_business_brain_check_candidate` and their reason, which changes no page and stops the check listing it. The brain's Check tab counts what is open and has the same press to keep a candidate. A page told to a Claude is one whose source names nowhere it can be read.
+
 ## Reading through a chatbot
 
 A manager of the organisation can open part of the brain to people who are not on it, or who should read only part of it, by making a chatbot (`make_business_brain_chatbot`): its name, the parts it reads (expertise, experience, process or people) and the people who may use it, named by the email they sign in to Your Business Today with.

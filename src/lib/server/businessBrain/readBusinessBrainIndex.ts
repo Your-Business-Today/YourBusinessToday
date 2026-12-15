@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { businessBrainPartKinds, businessBrainReadLimits, type BusinessBrainPartKind } from '$lib/data/businessBrainRules';
+import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { readAnswerInScope, type DomainScope, type ScopeFilter } from './domainScope';
 
 /** One page as the index lists it: enough to choose which pages to read. */
@@ -48,16 +49,7 @@ async function readIndexOfScope(
 	pagesWanted: ScopeFilter,
 	partKinds: Map<string, BusinessBrainPartKind>
 ): Promise<BusinessBrainIndex> {
-	const answer = await readAnswerInScope(scope, (filter) =>
-		supabase
-			.from('business_brain_pages')
-			.select('id, part_id, kind, title, summary, updated_at', { count: 'exact' })
-			.eq('organisation_id', scope.organisationId)
-			.filter(...pagesWanted)
-			.filter(...filter)
-			.order('title')
-			.range(0, lastListedRow)
-	);
+	const answer = await readPagesInUse(supabase, scope, pagesWanted);
 	if (answer === null) return emptyIndex;
 	const { data, count } = answer;
 	const entries = (data ?? []).map((row) => ({
@@ -69,6 +61,29 @@ async function readIndexOfScope(
 		updatedAt: row.updated_at as string
 	}));
 	return { entries, pageCount: count ?? entries.length };
+}
+
+const inUseFilter: ScopeFilter = ['retired_at', 'is', null];
+
+/** The scope's pages still in use, by title; every page until 0460 has run, since none can be retired before it. */
+async function readPagesInUse(supabase: SupabaseClient, scope: DomainScope, pagesWanted: ScopeFilter) {
+	const listed = (keepingFilters: ScopeFilter[]) =>
+		readAnswerInScope(scope, (filter) => listedPages(supabase, scope.organisationId, [pagesWanted, filter, ...keepingFilters]));
+	try {
+		return await listed([inUseFilter]);
+	} catch (failure) {
+		if (!isSchemaNotYetMigrated(failure)) throw failure;
+		return listed([]);
+	}
+}
+
+function listedPages(supabase: SupabaseClient, organisationId: string, filters: ScopeFilter[]) {
+	const pages = supabase
+		.from('business_brain_pages')
+		.select('id, part_id, kind, title, summary, updated_at', { count: 'exact' })
+		.eq('organisation_id', organisationId);
+	const narrowed = filters.reduce((query, filter) => query.filter(...filter), pages);
+	return narrowed.order('title').range(0, lastListedRow);
 }
 
 /** Each part of the organisation's brain by its id, with the kind of part it is. */

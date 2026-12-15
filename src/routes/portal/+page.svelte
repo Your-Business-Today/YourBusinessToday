@@ -4,8 +4,9 @@
 	import PortalProjectList from '$lib/components/portal/PortalProjectList.svelte';
 	import PortalVisitorCard from '$lib/components/portal/PortalVisitorCard.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
+	import { clientSavingsWords } from '$lib/components/portal/leadView/clientSavingsWords';
 	import { newsTitle } from '$lib/components/news/newsPageWords';
-	import { portalConnectPath, portalNewsPath, portalPeoplePath, portalWorkflowMapPath } from '$lib/portal/portalPaths';
+	import { portalBrainPath, portalConnectPath, portalNewsPath, portalPeoplePath, portalWorkflowMapPath } from '$lib/portal/portalPaths';
 	import { dashboardGridClasses, workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data } = $props();
@@ -16,8 +17,11 @@
 	);
 	const connectFact = { label: 'Connect your Claude', href: portalConnectPath };
 	const workflowMapFact = { label: 'Your workflow map', href: portalWorkflowMapPath };
+	const brainFact = { label: 'Your business brain', href: portalBrainPath };
+	const savingsLink = { label: clientSavingsWords.homeLabel, href: `${portalWorkflowMapPath}#${clientSavingsWords.anchor}` };
+	const savingsFacts = $derived(data.hasSavings ? [savingsLink] : []);
 	const newsFacts = $derived(data.hasNews ? [{ label: newsTitle, href: portalNewsPath }] : []);
-	const headerFacts = $derived([{ label: 'Client portal' }, workflowMapFact, ...newsFacts, connectFact, ...peopleFacts]);
+	const headerFacts = $derived([{ label: 'Client portal' }, brainFact, workflowMapFact, ...savingsFacts, ...newsFacts, connectFact, ...peopleFacts]);
 </script>
 
 <svelte:head>

@@ -20,6 +20,13 @@ async function keepLinkHash(supabase: SupabaseClient, signer: DocumentSigner, to
 	if (error !== null) throw error;
 }
 
+/** Makes the signer a fresh link and keeps only its hash, so the link before it stops working. Answers where it opens. */
+export async function mintSigningLink(supabase: SupabaseClient, signer: DocumentSigner): Promise<string> {
+	const token = mintSecret('');
+	await keepLinkHash(supabase, signer, token);
+	return signingPageAddress(token);
+}
+
 async function recordLinkSent(supabase: SupabaseClient, signer: DocumentSigner): Promise<void> {
 	const now = new Date().toISOString();
 	const isReminder = signer.invitedAt !== null;
@@ -38,11 +45,10 @@ export async function sendSigningLink(
 	signer: DocumentSigner,
 	sender: SigningSender
 ): Promise<EmailDelivery> {
-	const token = mintSecret('');
-	await keepLinkHash(supabase, signer, token);
+	const signingUrl = await mintSigningLink(supabase, signer);
 	const email = { ...sender, signerName: signer.name, message: request.message, expiresOn: request.expiresOn, isReminder: signer.invitedAt !== null };
-	const html = renderSigningRequestEmail({ ...email, signingUrl: signingPageAddress(token) });
-	const delivery = await sendTransactionalEmail({ to: signer.email, subject: signingRequestSubject(email), html, replyTo: sender.senderEmail });
+	const html = renderSigningRequestEmail({ ...email, signingUrl });
+	const delivery = await sendTransactionalEmail({ to: signer.email, subject: signingRequestSubject(email), html, replyTo: companyDetails.consultingEmail });
 	if (delivery !== emailDeliveries.sent) return delivery;
 	await recordLinkSent(supabase, signer);
 	return delivery;

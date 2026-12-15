@@ -1,4 +1,4 @@
-import { mapStageNames } from '$lib/data/workflowMap/workflowMapWords';
+import { mapViewNames, type MapView } from '$lib/data/workflowMap/currentMap';
 import { lineKinds, type LineKind, type MapStage, type WorkflowMapVersion } from '$lib/data/workflowMap/workflowMap';
 
 /** The marks the legend draws a sample of. */
@@ -66,13 +66,13 @@ export function productLegendItemsOf(map: WorkflowMapVersion | null): LegendItem
 	return [line, ...otherLineKindItems(map), ...marks];
 }
 
-/** What the marks on a Before or an After mean, in the order the legend under the map lists them. */
+/** What the marks on a Before, a Current or an AI-first map mean, in the order the legend under the map lists them. */
 export function legendItemsOf(map: WorkflowMapVersion): LegendItem[] {
 	const [line, ...marks] = legendItems[map.stage];
 	return [line, ...otherLineKindItems(map), ...marks];
 }
 
 /** What a reader of the map's picture is told it shows. */
-export function mapLabelOf(stage: MapStage): string {
-	return `The workflow map, ${mapStageNames[stage]}`;
+export function mapLabelOf(view: MapView): string {
+	return `The workflow map, ${mapViewNames[view]}`;
 }

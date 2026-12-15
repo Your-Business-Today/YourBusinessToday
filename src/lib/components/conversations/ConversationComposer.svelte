@@ -22,6 +22,7 @@
 		name="body"
 		required
 		rows="3"
+		aria-label="Your message"
 		placeholder="Say something to the people on this project — Markdown lists and links work"
 		class="rounded-md border border-line bg-surface px-4 py-2.5 text-ink outline-none
 			"

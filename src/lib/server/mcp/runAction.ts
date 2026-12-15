@@ -1,5 +1,6 @@
 import { findAction } from './actionRegistry';
 import { firstTermsRefusalOf } from './leadFirstTermsGate';
+import { withLeadsOrganisation } from './leadOrganisationOpening';
 import { readActionToolName, writeActionToolName } from './actionToolNames';
 import { recordIdRefusal } from './recordIdRefusal';
 import { refuseUnknownFields } from './unknownFieldRefusal';
@@ -60,7 +61,9 @@ async function runGatedAction(
 	refuseUnknownFields(action.name, action.inputSchema, input);
 	const idRefusal = recordIdRefusal(action.name, action.inputSchema, input);
 	if (idRefusal !== null) return idRefusal;
-	const firstTermsRefusal = await firstTermsRefusalOf(action.name, input);
+	const filed = await withLeadsOrganisation(caller, action.name, input);
+	if (typeof filed === 'string') return filed;
+	const firstTermsRefusal = await firstTermsRefusalOf(action.name, filed);
 	if (firstTermsRefusal !== null) return firstTermsRefusal;
-	return action.run(caller, input);
+	return action.run(caller, filed);
 }

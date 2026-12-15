@@ -1,10 +1,12 @@
 <script lang="ts">
+	import ClientSavingsPanels from '$lib/components/portal/leadView/ClientSavingsPanels.svelte';
+	import ClientQuotePanel from '$lib/components/portal/leadView/ClientQuotePanel.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import PortalStationReview from '$lib/components/portal/workflowMap/PortalStationReview.svelte';
 	import WorkflowMapView from '$lib/components/organisations/workflowMap/WorkflowMapView.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { openingStageOf } from '$lib/components/organisations/workflowMap/workflowMapTabs';
-	import { portalHomePath } from '$lib/portal/portalPaths';
+	import { portalHomePath, portalWorkflowMapPath } from '$lib/portal/portalPaths';
 	import { portalWorkflowMapMessages } from '$lib/components/portal/workflowMap/portalWorkflowMapWords';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import { emptyVocabulary } from '$lib/data/workflowMap/phraseInDomain';
@@ -14,7 +16,8 @@
 
 	const domainNotShownInThePortal: StationDomain = { vocabulary: emptyVocabulary, rules: [] };
 
-	const { visitor, reading, chosenStationKey } = $derived(data);
+	const { visitor, reading, quote, savings, chosenStationKey } = $derived(data);
+	const openQuoteAction = `${portalWorkflowMapPath}?/openQuote`;
 	const crumbs = $derived([{ label: visitor.organisationName, href: portalHomePath }]);
 	const messages = $derived(portalWorkflowMapMessages(visitor.organisationName));
 	const openingStage = $derived(reading === null ? null : openingStageOf(reading.maps));
@@ -29,6 +32,9 @@
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
+	{#if quote !== null}
+		<ClientQuotePanel {quote} openAction={openQuoteAction} />
+	{/if}
 	{#if reading === null || openingStage === null}
 		<EmptyState message={messages.noMap} />
 	{:else}
@@ -49,5 +55,8 @@
 				/>
 			{/snippet}
 		</WorkflowMapView>
+	{/if}
+	{#if savings !== null}
+		<ClientSavingsPanels screen={savings} />
 	{/if}
 </div>

@@ -1,10 +1,11 @@
 import { projectReviewSkill } from './skills/projectReviewSkill';
 import { createPortalSkill } from './skills/createPortalSkill';
 import { portalDriftSkill } from './skills/portalDriftSkill';
+import { serviceCostsSkill } from './skills/serviceCostsSkill';
 import type { AgentSkill } from './agentSkill';
 
 /** Every agent skill YBT serves. Adding one is a file in skills/ and a line here; the tab, the facts and the actions read this list. */
-export const agentSkills: AgentSkill[] = [projectReviewSkill, createPortalSkill, portalDriftSkill];
+export const agentSkills: AgentSkill[] = [projectReviewSkill, createPortalSkill, portalDriftSkill, serviceCostsSkill];
 
 export const everyAgentSkillKey = agentSkills.map((skill) => skill.key);
 

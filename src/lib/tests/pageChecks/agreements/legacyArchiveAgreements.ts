@@ -12,6 +12,14 @@ import { jbbArchiveContractorsReportAgreement, jbbArchiveContractorsReportsAgree
 import { jbbArchiveProjectLabourAgreement, jbbArchiveWorkersAgreement } from './jbbArchiveLabour';
 import { jbbArchiveLabourOverviewAgreement, jbbArchiveWeekPlannerAgreement } from './jbbArchiveLabourCompany';
 import { jbbArchivePaymentCertificatesAgreement, jbbArchiveValuationAgreement } from './jbbArchiveValuations';
+import { jbbArchiveFinancialsAgreement } from './jbbArchiveFinancials';
+import { jbbArchiveProfitSummaryAgreement } from './jbbArchiveProfitSummary';
+import { jbbArchiveProjectCashflowAgreement } from './jbbArchiveProjectCashflow';
+import { jbbArchiveBidPackageAgreement, jbbArchiveBidPackagesAgreement } from './jbbArchiveBidPackages';
+import { jbbArchiveReconciliationAuditAgreement } from './jbbArchiveFinance';
+import { jbbArchiveWeeklyCashflowAsAtAgreement } from './jbbArchiveWeeklyCashflow';
+import { jbbArchivePurchaseOrderAgreement, jbbArchiveWorkOrdersAgreement } from './jbbArchiveWorkOrders';
+import { jbbArchiveBoqAgreement, jbbArchiveCostCodesAgreement, jbbArchiveInventoryAgreement, jbbArchiveRateLibraryAgreement } from './jbbArchiveStock';
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
 import type { PageAgreement } from './pageAgreement';
@@ -43,5 +51,18 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveComplianceAgreement,
 	jbbArchiveEmergencyContactsAgreement,
 	jbbArchiveValuationAgreement,
-	jbbArchivePaymentCertificatesAgreement
+	jbbArchivePaymentCertificatesAgreement,
+	jbbArchiveReconciliationAuditAgreement,
+	jbbArchiveWeeklyCashflowAsAtAgreement,
+	jbbArchiveFinancialsAgreement,
+	jbbArchiveProfitSummaryAgreement,
+	jbbArchiveProjectCashflowAgreement,
+	jbbArchiveWorkOrdersAgreement,
+	jbbArchivePurchaseOrderAgreement,
+	jbbArchiveBoqAgreement,
+	jbbArchiveInventoryAgreement,
+	jbbArchiveCostCodesAgreement,
+	jbbArchiveRateLibraryAgreement,
+	jbbArchiveBidPackagesAgreement,
+	jbbArchiveBidPackageAgreement
 ];

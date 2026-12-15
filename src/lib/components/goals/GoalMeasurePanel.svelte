@@ -4,10 +4,13 @@
 	import { goalMapOriginLink } from './goalMapOrigin';
 	import type { ConfirmedMapVersion } from '$lib/server/workflowMap/readConfirmedMapVersions';
 	import type { Goal } from '$lib/server/goals/goalRecord';
+	import type { MapWorkflow } from '$lib/data/workflowMap/workflowMap';
 
-	let { goal, mapOrigin = null }: { goal: Goal; mapOrigin?: ConfirmedMapVersion | null } = $props();
+	type MeasureParts = { goal: Goal; mapOrigin?: ConfirmedMapVersion | null; workflow?: MapWorkflow | null };
 
-	const origin = $derived(mapOrigin === null ? null : goalMapOriginLink(mapOrigin));
+	let { goal, mapOrigin = null, workflow = null }: MeasureParts = $props();
+
+	const origin = $derived(mapOrigin === null ? null : goalMapOriginLink(mapOrigin, workflow));
 </script>
 
 <DashboardPanel title="Measure">

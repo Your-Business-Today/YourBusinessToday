@@ -1,4 +1,5 @@
 import { juneDraft } from '$lib/server/workflowMap/juneMap/juneDraft';
+import { sourceKind } from '$lib/data/sourceKind';
 import { mapStage, stationState, type MapStation, type WorkflowMapVersion } from '$lib/data/workflowMap/workflowMap';
 
 export const portalProductId = '5d1e0c4a-0000-4000-8000-00000000a11d';
@@ -19,7 +20,7 @@ function afterStation(station: MapStation): MapStation {
 
 /** The June map of Jewel Bespoke Build as its Before, read back as the page reads it. */
 export function juneBefore(): WorkflowMapVersion {
-	return { ...juneDraft(), versionNumber: 1, recordedAt: filedAt };
+	return { ...juneDraft(), versionNumber: 1, recordedAt: filedAt, sourceKind: sourceKind.ownSystems };
 }
 
 /** The same map with two tasks in the portal, one planned, and the compliance hand-over going right. */

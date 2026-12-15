@@ -1,3 +1,7 @@
+import { businessBrainPageAgreement } from './businessBrainPage';
+import { companyBrainAgreement, organisationBrainAgreement } from './brainHomePages';
+import { staffAgreements } from './staffPagesAgreed';
+import { workflowMapAgreements } from './workflowMapPagesAgreed';
 import { booksBankAgreement } from './booksBank';
 import { booksCashflowAgreement } from './booksCashflow';
 import { booksCashflowSnapshotAgreement } from './booksCashflowSnapshot';
@@ -27,14 +31,10 @@ import { projectErrorsAgreement } from './projectErrors';
 import { projectStagedAgreement } from './projectStaged';
 import { projectsAgreement } from './projects';
 import { signerPageAgreement } from './signerPage';
-import { staffRecordAgreement } from './staffRecord';
-import { teamCalendarAgreement } from './teamCalendar';
-import { staffPayAgreement, staffPayPeriodAgreement } from './staffPayPages';
-import { staffPayslipAgreement, staffPayslipsAgreement } from './staffPayslipPages';
 import { booksCashflowSnapshotsAgreement, booksCashflowWeekAgreement } from './booksCashflowWeeks';
-import { staffRegisterAgreement } from './staffRegister';
 import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } from './salesQuotes';
 import { leadQuoteTabAgreement } from './leadQuoteTab';
+import { leadViewAgreements } from './leadViewPagesAgreed';
 import { accountAgreement, secondStepAgreement } from './secondStep';
 import { adminAgreement } from './admin';
 import { taxCalculatorAgreement } from './taxCalculator';
@@ -80,13 +80,7 @@ export const agreedPages: PageAgreement[] = [
 	...booksVatAgreements,
 	...booksSupplierAndCisAgreements,
 	booksLoansAgreement,
-	staffRegisterAgreement,
-	staffRecordAgreement,
-	teamCalendarAgreement,
-	staffPayAgreement,
-	staffPayPeriodAgreement,
-	staffPayslipsAgreement,
-	staffPayslipAgreement,
+	...staffAgreements,
 	booksCashflowWeekAgreement,
 	booksCashflowSnapshotsAgreement,
 	ideasAgreement,
@@ -96,5 +90,10 @@ export const agreedPages: PageAgreement[] = [
 	secondStepAgreement,
 	adminAgreement,
 	...tradeReadyAgreements,
-	taxCalculatorAgreement
+	taxCalculatorAgreement,
+	...workflowMapAgreements,
+	...leadViewAgreements,
+	businessBrainPageAgreement,
+	organisationBrainAgreement,
+	companyBrainAgreement
 ];

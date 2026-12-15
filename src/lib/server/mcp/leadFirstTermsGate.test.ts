@@ -2,6 +2,8 @@ import '$lib/server/testing/supabaseEnvironmentMocks';
 import { describe, expect, it, vi } from 'vitest';
 import { readActionDefinitions, type ActionDefinition } from '$lib/tests/emailSendingReach/actionDefinitions';
 import { SymbolReach } from '$lib/tests/emailSendingReach/symbolReach';
+import { sourceKind } from '$lib/data/sourceKind';
+import { whatALeadCanHaveKept } from '$lib/server/leadFirstTerms/sourceKindsFiled';
 import type { AccountStanding } from './resolveAccountStanding';
 import type { McpCaller } from './resolveMcpCaller';
 
@@ -49,9 +51,22 @@ describe('the connector holds back every door that keeps a lead’s own material
 
 	it('asks the first terms of every held action, and of no other', async () => {
 		for (const name of actionsHeldUntilFirstTermsAccepted) {
-			expect(await firstTermsRefusalOf(name, anOrganisation), name).toBe(heldBack);
+			expect(await firstTermsRefusalOf(name, anOrganisation), name).toContain(heldBack);
 		}
 		expect(await firstTermsRefusalOf('read_workflow_map', anOrganisation)).toBeNull();
+	});
+
+	it('lets a page from a website be filed for a lead before the first terms, and still refuses an upload', async () => {
+		const fromAWebsite = { ...anOrganisation, sourceTitle: 'Their website', sourceKind: sourceKind.public };
+		expect(await firstTermsRefusalOf('file_business_brain_page', fromAWebsite)).toBeNull();
+		expect(await firstTermsRefusalOf('file_workflow_map', { ...anOrganisation, sourceKind: sourceKind.told })).toBeNull();
+		expect(await firstTermsRefusalOf('grant_business_brain_file_upload', fromAWebsite)).toBe(heldBack);
+		expect(await firstTermsRefusalOf('start_workflow_map_run', fromAWebsite)).toBe(heldBack);
+	});
+
+	it('says what can be kept now when it refuses a filing of their own systems', async () => {
+		const fromTheirMail = { ...anOrganisation, sourceTitle: 'Mail thread' };
+		expect(await firstTermsRefusalOf('file_business_brain_page', fromTheirMail)).toBe(`${heldBack} ${whatALeadCanHaveKept}`);
 	});
 
 	it('refuses a held action at the dispatcher, before it runs', async () => {

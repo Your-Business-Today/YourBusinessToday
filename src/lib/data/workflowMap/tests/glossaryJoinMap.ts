@@ -1,4 +1,5 @@
 import { plainDomainTerm } from '../../domainTermFacts';
+import { sourceKind } from '$lib/data/sourceKind';
 import { mapStage, stationState, type MapStation, type WorkflowMapVersion } from '../workflowMap';
 import type { MapVocabulary } from '../phraseInDomain';
 
@@ -32,7 +33,7 @@ export const glossaryJoinVocabulary: MapVocabulary = {
 export const glossaryJoinMap: WorkflowMapVersion = {
 	stage: mapStage.after,
 	versionNumber: 3,
-	recordedAt: '2026-11-13T21:00:00Z',
+	recordedAt: '2026-11-13T21:00:00Z', sourceKind: sourceKind.ownSystems,
 	lines: [
 		{
 			key: 'qs',
@@ -46,5 +47,5 @@ export const glossaryJoinMap: WorkflowMapVersion = {
 		{ key: 'office', name: 'Office', kind: 'role', stations: [station('chase-payment', { takesIn: ['Payment reminder'], producesThings: ['invoice'] })] }
 	],
 	handovers: [{ fromKey: 'bill-client', toKey: 'chase-payment', handedOver: 'Sent invoice', goesWrong: null }],
-	arrivals: []
+	arrivals: [], workflows: []
 };

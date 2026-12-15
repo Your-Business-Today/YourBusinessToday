@@ -9,7 +9,8 @@ const leadOrganisationGuidance =
 	'A lead can have its own organisation before it signs, so its domain and workflow map can be built and shown at ' +
 	'the first meeting. This gives back the organisation already linked to the company, else links the one carrying ' +
 	"the company's exact name, else makes one in its name, and switches Your Business Brain on for it. It invites " +
-	'nobody, sends no email and makes no project. Setting the client up later carries on from the same organisation.';
+	'nobody, sends no email and makes no project. Setting the client up later carries on from the same organisation. ' +
+	'It is not needed before a first filing: a page, domain or map filed with the clientId opens the organisation by itself.';
 
 export const leadOrganisationActions: McpAction[] = [
 	{

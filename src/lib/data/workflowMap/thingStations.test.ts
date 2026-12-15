@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { sourceKind } from '$lib/data/sourceKind';
 import { glossaryJoinMap, glossaryJoinVocabulary } from './tests/glossaryJoinMap';
 import { thingStationsOf } from './thingStations';
 import type { MapStation, WorkflowMapVersion } from './workflowMap';
@@ -20,9 +21,9 @@ const station = (key: string, takesInThings: string[], producesThings: string[])
 const map: WorkflowMapVersion = {
 	stage: 'after',
 	versionNumber: 1,
-	recordedAt: '2026-11-13T05:00:00Z',
+	recordedAt: '2026-11-13T05:00:00Z', sourceKind: sourceKind.ownSystems,
 	handovers: [],
-	arrivals: [],
+	arrivals: [], workflows: [],
 	lines: [{ key: 'surveyor', name: 'Surveyor', kind: 'role', stations: [station('price-the-job', ['enquiry'], ['quote']), station('visit-site', [], [])] }]
 };
 

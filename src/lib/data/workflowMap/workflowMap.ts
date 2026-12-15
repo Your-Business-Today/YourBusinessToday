@@ -1,3 +1,5 @@
+import type { SourceKind } from '$lib/data/sourceKind';
+
 /** Before is the business as we find it; After is the business with our products in it. */
 export const mapStages = ['before', 'after'] as const;
 export type MapStage = (typeof mapStages)[number];
@@ -48,6 +50,16 @@ export type MapHandover = { fromKey: string; toKey: string; handedOver: string; 
 /** What arrives from outside to start a station's work, and who or what it arrives from: a customer, the first of the month. */
 export type MapArrival = { whatArrives: string; arrivesFrom: string; stationKey: string };
 
-export type WorkflowMapDraft = { stage: MapStage; lines: MapLine[]; handovers: MapHandover[]; arrivals: MapArrival[] };
+/** One named run of work through the map: what starts it, what it ends in and the stations it passes, in order. */
+export type MapWorkflow = { key: string; name: string; startedBy: string; outcome: string; stationKeys: string[] };
 
-export type WorkflowMapVersion = WorkflowMapDraft & { versionNumber: number; recordedAt: string };
+export type WorkflowMapDraft = {
+	stage: MapStage;
+	lines: MapLine[];
+	handovers: MapHandover[];
+	arrivals: MapArrival[];
+	workflows: MapWorkflow[];
+};
+
+/** A filed version: the map, its number, when it was filed and the kind of place it was drawn from. */
+export type WorkflowMapVersion = WorkflowMapDraft & { versionNumber: number; recordedAt: string; sourceKind: SourceKind };

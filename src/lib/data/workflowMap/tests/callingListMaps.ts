@@ -1,4 +1,5 @@
 import { lineKind, mapStage, stationState, type LineKind, type MapLine, type MapStation, type StationState, type WorkflowMapVersion } from '../workflowMap';
+import { sourceKind } from '$lib/data/sourceKind';
 
 type Placing = { state?: StationState; doneIn?: string | null; productId?: string | null };
 
@@ -23,7 +24,7 @@ export const productNames: Record<string, string> = { [claimsProductId]: 'Refund
 export const callingListBefore: WorkflowMapVersion = {
 	stage: mapStage.before,
 	versionNumber: 1,
-	recordedAt: '2026-11-16T20:00:00Z',
+	recordedAt: '2026-11-16T20:00:00Z', sourceKind: sourceKind.ownSystems,
 	lines: [
 		line('sales', 'Sales', lineKind.role, [station('build-list', { doneIn: 'Sales spreadsheet' }), station('find-proof'), station('make-call')]),
 		line('analyst', 'Bill analyst', lineKind.role, [station('read-bills'), station('confirm-error'), station('track-claim')]),
@@ -33,14 +34,14 @@ export const callingListBefore: WorkflowMapVersion = {
 		{ fromKey: 'build-list', toKey: 'make-call', handedOver: 'the list', goesWrong: 'The list is out of date.' },
 		{ fromKey: 'read-bills', toKey: 'confirm-error', handedOver: 'the likely errors', goesWrong: 'Errors are missed.' }
 	],
-	arrivals: []
+	arrivals: [], workflows: []
 };
 
 /** The same retailer with a planned Calling list, named only where it is done, and a live claims workbench. */
 export const callingListAfter: WorkflowMapVersion = {
 	stage: mapStage.after,
 	versionNumber: 1,
-	recordedAt: '2026-11-16T21:00:00Z',
+	recordedAt: '2026-11-16T21:00:00Z', sourceKind: sourceKind.ownSystems,
 	lines: [
 		line('sales', 'Sales', lineKind.role, [station('make-call', { state: stationState.planned, doneIn: callingList }), station('decide-who')]),
 		line('analyst', 'Bill analyst', lineKind.role, [
@@ -56,5 +57,5 @@ export const callingListAfter: WorkflowMapVersion = {
 		line('customer', 'Customer', lineKind.outsideParty, [station('send-bills')])
 	],
 	handovers: [{ fromKey: 'build-list', toKey: 'make-call', handedOver: 'the list', goesWrong: null }],
-	arrivals: []
+	arrivals: [], workflows: []
 };

@@ -15,7 +15,7 @@ export function describeMapStation(station: MapStation, position: number, surrou
 		whereItIsDone(station, productNames),
 		thingsDetail('Domain things taken in', station.takesInThings),
 		thingsDetail('Domain things produced', station.producesThings),
-		markDetail(standingOf(standings, station.key))
+		standings === null ? '' : markDetail(standingOf(standings, station.key))
 	].filter((detail) => detail !== '');
 	return [heading, ...details.map((detail) => `   - ${detail}`)].join('\n');
 }
