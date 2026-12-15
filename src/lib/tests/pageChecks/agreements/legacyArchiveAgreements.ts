@@ -30,6 +30,9 @@ import { jbbArchiveDefectAgreement, jbbArchiveDefectsAgreement } from './jbbArch
 import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } from './jbbArchiveBuildingControl';
 import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
 import { jbbArchiveCommunicationsAgreements } from './jbbArchiveCommunications';
+import { jbbArchivePoliciesAgreement } from './jbbArchivePolicies';
+import { jbbArchiveManualAgreement, jbbArchiveManualModuleAgreement } from './jbbArchiveManual';
+import { jbbArchiveManualViewAgreement } from './jbbArchiveManualView';
 
 /** The pages that read an old system's archive: its raw tables and files, and the old portal rebuilt over them. */
 export const legacyArchiveAgreements: PageAgreement[] = [
@@ -79,6 +82,10 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveProjectActivityAgreement,
 	jbbArchiveProjectCalendarAgreement,
 	jbbArchiveCompanyCalendarAgreement,
+	jbbArchivePoliciesAgreement,
+	jbbArchiveManualAgreement,
+	jbbArchiveManualModuleAgreement,
+	jbbArchiveManualViewAgreement,
 	jbbArchiveUsefulInformationAgreement,
 	jbbArchiveDefectsAgreement,
 	jbbArchiveDefectAgreement,
