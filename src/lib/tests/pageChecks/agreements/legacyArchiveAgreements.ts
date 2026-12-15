@@ -25,12 +25,13 @@ import { jbbArchiveBoqAgreement, jbbArchiveCostCodesAgreement, jbbArchiveInvento
 import { jbbArchiveCompanyCalendarAgreement, jbbArchiveProjectActivityAgreement, jbbArchiveProjectCalendarAgreement, jbbArchiveUsefulInformationAgreement } from './jbbArchiveActivity';
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
+import { jbbArchiveProjectTodosAgreement, jbbArchiveTodoAgreement, jbbArchiveTodosAgreement } from './jbbArchiveTodos';
+import { jbbArchiveConversationAgreement, jbbArchiveMessagesAgreement } from './jbbArchiveMessages';
 import type { PageAgreement } from './pageAgreement';
 import { jbbArchiveDefectAgreement, jbbArchiveDefectsAgreement } from './jbbArchiveDefects';
 import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } from './jbbArchiveBuildingControl';
 import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
-import { jbbArchiveProjectTodosAgreement, jbbArchiveTodoAgreement, jbbArchiveTodosAgreement } from './jbbArchiveTodos';
-import { jbbArchiveConversationAgreement, jbbArchiveMessagesAgreement } from './jbbArchiveMessages';
+import { jbbArchiveMarketingAgreement, jbbArchiveStrategiesAgreement, jbbArchiveStrategyAgreement } from './jbbArchiveSales';
 import { jbbArchiveCommunicationsAgreements } from './jbbArchiveCommunications';
 import { jbbArchivePoliciesAgreement } from './jbbArchivePolicies';
 import { jbbArchiveManualAgreement, jbbArchiveManualModuleAgreement } from './jbbArchiveManual';
@@ -84,6 +85,11 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveProjectActivityAgreement,
 	jbbArchiveProjectCalendarAgreement,
 	jbbArchiveCompanyCalendarAgreement,
+	jbbArchiveTodosAgreement,
+	jbbArchiveProjectTodosAgreement,
+	jbbArchiveTodoAgreement,
+	jbbArchiveMessagesAgreement,
+	jbbArchiveConversationAgreement,
 	jbbArchivePoliciesAgreement,
 	jbbArchiveManualAgreement,
 	jbbArchiveManualModuleAgreement,
@@ -95,10 +101,8 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveInspectionAgreement,
 	jbbArchiveHsAgreement,
 	jbbArchiveHsAuditAgreement,
-	jbbArchiveTodosAgreement,
-	jbbArchiveProjectTodosAgreement,
-	jbbArchiveTodoAgreement,
-	jbbArchiveMessagesAgreement,
-	jbbArchiveConversationAgreement,
+	jbbArchiveStrategiesAgreement,
+	jbbArchiveStrategyAgreement,
+	jbbArchiveMarketingAgreement,
 	...jbbArchiveCommunicationsAgreements
 ];
