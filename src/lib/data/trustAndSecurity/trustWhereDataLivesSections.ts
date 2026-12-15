@@ -32,7 +32,7 @@ const accessSection: LegalSection = {
 		'Roles: each person sees only what their role and their projects allow, whichever way they come in.',
 		'Client logins: a client’s people see their own business’s records and nothing else.',
 		'Leavers: access is removed on the day someone stops working on your system.',
-		'Two-step sign-in on yourbusiness.today: everyone can add an authenticator app or a code emailed to them, and YBT staff and administrators must. Once it is added, a password alone opens nothing.',
+		'Two-step sign-in on yourbusiness.today: everyone must add an authenticator app or a code emailed to them before they reach anything, and from then a password alone opens nothing.',
 		'Two-step sign-in on the client portals: not yet.',
 		'YBT staff: we see a client’s work only on projects we are on, and every change we make is recorded with our name.'
 	]
