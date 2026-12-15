@@ -311,6 +311,44 @@ What changes as its one row of tabs, or today's map alone. The Current tab takes
 - **A client never reads another's map.** The tables have no row level security policy and are read on the server
   with the service key only after the visitor is let in to that client (`readWorkflowMapOfClient.ts`).
 
+### A lead sees their own business from their login (migration `0480`)
+
+A lead's contact signs in at `/portal` like any client's contact, with no portal built for them. From there:
+
+- **Your business brain** (`/portal/brain`, `/portal/brain/[pageId]`) lists the pages of their own organisation's
+  brain and opens each with its source, read only. A contact is no member of the organisation, so the pages are
+  read with the service key once the visitor is let in to that client (`portal/leadView/readClientBrain.ts`).
+  Their Claude reads the same with `list_my_knowledge_pages` and `read_my_knowledge_page`.
+- **Their quote sits above their workflow map** (`ClientQuotePanel.svelte`) from the moment it is sent. While it
+  waits on the signed-in person, **Read and answer your quote** (form action `openQuote`, or `open_my_quote`)
+  opens the same signing page staff sent them to. The emailed link is kept only as a hash, so the press makes
+  the signer a fresh link (`mintSigningLink`) and the emailed one stops working. A colleague the quote was not
+  sent to reads where it stands and is told who answers it. This was chosen while James was away, over emailing
+  the link again or showing the quote with no press; it is one command (`openClientQuote.ts`) to change.
+- **The day their people first open the AI-first map is kept, once** (`ai_first_map_first_views`, one row per
+  organisation, `aiFirstMapFirstSeen.ts`), from the portal page or `read_my_workflow_map`. Staff read it on the
+  company's Workflow map tab and in `read_workflow_map`. It is the day the clock starts for a lead that never signs.
+
+### A business that cannot connect sends an export
+
+`/portal/export` (Send an export), linked from Connect your Claude and from Your business brain, is for a business
+with no connector of ours: its Claude belongs to a workplace that will not add one, or it would rather not.
+
+- **The prompt** (`exportPrompt` in `clientExportWords.ts`) is run in the business's own Claude. It asks for one
+  document: the business, the people, the work step by step with who does each step, from what, to what and in
+  which system, the systems, what goes wrong, and what could not be found. Every statement says whether it was
+  read from a system or told by the person.
+- **The file is sent through the brain's own upload** (`clientExportUpload.ts`): a signed link into the
+  organisation's `business_brain_files`, kept under the contact who sent it, then recorded once it arrives. The
+  page's actions `grantExport` and `recordExport` and the connector's `grant_my_export_upload` and
+  `record_my_export_upload` call the same two commands. No new table.
+- **A lead sends nothing until the first terms in force are accepted**: both commands ask
+  `refusalUntilFirstTermsAccepted`, as every upload of a lead's own material does, and the page says so in place
+  of the form.
+- **Our Claude fills the brain and the Before map from it**: the file shows in the brain's index as a file no page
+  names yet, is opened with `open_business_brain_file`, and its pages and map are filed naming it as their source.
+- **Connect your Claude gains No Claude yet?**: how to get a Claude, then the plan steps, and the way to the export.
+
 ## Directors, and who enters the boardroom (migration `0153`)
 
 An administrator names an organisation's directors from the people on the organisation itself, on

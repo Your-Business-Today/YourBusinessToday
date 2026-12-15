@@ -1,3 +1,4 @@
+import { leadViewTables } from '../madeUp/madeUpLeadView';
 import { deadlinesHolding } from '../madeUp/madeUpDeadlines';
 import { madeUpClientId, portalBillingHolding } from '../madeUp/madeUpPortalBilling';
 import { quotedCompanyId, quotesKept } from '../madeUp/madeUpQuotes';
@@ -42,17 +43,19 @@ export function withClientMaps(world: MadeUpData, clientId: string): MadeUpData 
 	return madeUpTogether(world, { tables: { organisations, ...workflowMapTables(clientOrganisationId) } });
 }
 
+const firstSeen = { organisation_id: clientOrganisationId, first_seen_at: '2026-12-03T09:30:00Z', seen_by: null };
+
 export const companyWorkflowMapAgreement: PageAgreement = {
 	route: '/[register=salesRegister]/[clientId]/workflow-map',
-	agreed: "A company's Workflow map tab on YBT's register: its Before, Current and AI-first maps, its named workflows and what changes between the maps, as its own organisation holds them.",
+	agreed: "A company's Workflow map tab on YBT's register: its Before, Current and AI-first maps, its named workflows and what changes between the maps, as its own organisation holds them, and the day its own people first opened the AI-first map.",
 	visits: [
 		{
 			name: 'a client with a Before and an AI-first map',
 			address: `/clients/${quotedCompanyId}/workflow-map`,
 			isSignedIn: true,
 			isEmpty: false,
-			madeUp: () => withClientMaps(quotesKept(), quotedCompanyId),
-			mustShow: ['Elm Row Property Care', 'Before', 'Current', 'AI-first', 'Workflows', 'Write the quote'],
+			madeUp: () => madeUpTogether(withClientMaps(quotesKept(), quotedCompanyId), { tables: { ai_first_map_first_views: [firstSeen] } }),
+			mustShow: ['Elm Row Property Care', 'Before', 'Current', 'AI-first', 'Workflows', 'Write the quote', 'first opened the AI-first map on 3 Dec 2026'],
 			mustOffer: ['Before', 'Current', 'AI-first'],
 			rowsAreOnlyRead: mapsAreRead
 		}
@@ -62,7 +65,7 @@ export const companyWorkflowMapAgreement: PageAgreement = {
 export const portalWorkflowMapAgreement: PageAgreement = {
 	route: '/portal/workflow-map',
 	agreed:
-		'A client contact\'s own workflow map: Before, Current and AI-first with the named workflows and what changes, each station of a filed map marked right or not right, and the map confirmed. The Current map is worked out, so it takes no marks.',
+		'A client contact\'s own workflow map: Before, Current and AI-first with the named workflows and what changes, each station of a filed map marked right or not right, and the map confirmed. The Current map is worked out, so it takes no marks. Above the map, their quote once it is sent, with the press that opens their own signing page while it waits on them.',
 	visits: [
 		{
 			name: 'a contact with a Before and an AI-first map to check',
@@ -72,6 +75,16 @@ export const portalWorkflowMapAgreement: PageAgreement = {
 			madeUp: () => withClientMaps(portalBillingHolding(), madeUpClientId),
 			mustShow: ['Your workflow map', 'Before', 'Current', 'AI-first', 'Workflows', 'Write the quote'],
 			mustOffer: ['Before', 'Current', 'AI-first', 'Confirm it is right'],
+			rowsAreOnlyRead: mapsAreRead
+		},
+		{
+			name: 'a contact whose quote waits on their answer',
+			address: '/portal/workflow-map',
+			isSignedIn: true,
+			isEmpty: false,
+			madeUp: () => madeUpTogether(withClientMaps(portalBillingHolding(), madeUpClientId), { tables: leadViewTables(madeUpClientId, clientOrganisationId) }),
+			mustShow: ['Your quote', 'Portal set-up and support, version 1', 'Your quote is waiting on your answer.', 'Sent 2 Dec 2026'],
+			mustOffer: ['Read and answer your quote', 'Confirm it is right'],
 			rowsAreOnlyRead: mapsAreRead
 		}
 	]
