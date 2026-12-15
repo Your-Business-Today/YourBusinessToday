@@ -24,6 +24,12 @@ export class CodeSums {
 		return [...this.sums.values()].map(({ code }) => code);
 	}
 
+	less(taken: CodeSums): CodeSums {
+		const left = this.copy();
+		for (const code of taken.codes) left.add(code, -taken.amountOf(code));
+		return left;
+	}
+
 	copy(): CodeSums {
 		const copied = new CodeSums();
 		for (const { code, amount } of this.sums.values()) copied.add(code, amount);

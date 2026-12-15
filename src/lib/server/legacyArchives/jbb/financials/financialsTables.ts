@@ -16,7 +16,12 @@ export const FinancialsTables = {
 	workers: 'Workers',
 	costCentres: 'CostCenters',
 	costCentreGroups: 'CostCentreGroups',
-	costCentreGroupMembers: 'CostCentreGroupMembers'
+	costCentreGroupMembers: 'CostCentreGroupMembers',
+	packages: 'ReconciliationPackages',
+	packageOrders: 'ReconciliationPackageOrders',
+	packageSalesLines: 'ReconciliationPackageSalesLines',
+	packageCostLines: 'ReconciliationPackageCostLines',
+	subcontractors: 'Subcontractors'
 } as const;
 
 /** The tables whose rows each name their project, read for the one project alone. */
@@ -27,5 +32,9 @@ export const ProjectScopedTables: ReadonlySet<string> = new Set([
 	FinancialsTables.workOrders,
 	FinancialsTables.costProgress,
 	FinancialsTables.timesheets,
-	FinancialsTables.settlementVariances
+	FinancialsTables.settlementVariances,
+	FinancialsTables.packages,
+	FinancialsTables.packageOrders,
+	FinancialsTables.packageSalesLines,
+	FinancialsTables.packageCostLines
 ]);

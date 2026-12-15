@@ -37,13 +37,18 @@ export function costCentreSummariesOf(kept: FinancialsExport): CostCentreSummary
 		code,
 		sales: sales.amountOf(code),
 		claimed: claimed.amountOf(code),
-		budgetedCost: roundedToPence(sales.amountOf(code) * costFactor),
+		budgetedCost: targetCostOf(sales.amountOf(code)),
 		actualCost: spend.actual.amountOf(code) + labour.amountOf(code),
 		nonWorkOrderCost: spend.nonWorkOrder.amountOf(code) + labour.amountOf(code),
 		costCompletionPercent: progress.percents.amountOf(code),
 		isFinalised: progress.finalised.has(code),
 		pendingLabour: pending.amountOf(code)
 	}));
+}
+
+/** The cost a sales value is meant to be bought for, at the portal's assumed markup. */
+export function targetCostOf(sales: number): number {
+	return roundedToPence(sales * costFactor);
 }
 
 /** The share of a centre's sales claimed so far, to one place. */

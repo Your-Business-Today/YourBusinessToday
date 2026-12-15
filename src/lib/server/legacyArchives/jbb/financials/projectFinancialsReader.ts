@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { archivedProjectOf } from '$lib/legacyArchives/jbb/projects/archivedProject';
 import { financialsOf } from '$lib/legacyArchives/jbb/financials/financialsLines';
+import { unpackagedScopeOf } from '$lib/legacyArchives/jbb/financials/unpackagedScope';
 import type { FinancialsExport } from '$lib/legacyArchives/jbb/financials/financialsExport';
 import { readRowsOfProject } from '../projects/archivedProjectsReader';
 import { readFieldsOf } from '../progress/progressTables';
@@ -22,5 +23,6 @@ export async function readFinancialsOf(supabase: SupabaseClient, archive: Legacy
 	const [projectFields] = projects;
 	if (projectFields === undefined) return null;
 	const financialsExport: FinancialsExport = { projectId, ...kept };
-	return { project: archivedProjectOf(projectFields), financials: financialsOf(financialsExport) };
+	const project = archivedProjectOf(projectFields);
+	return { project, financials: financialsOf(financialsExport), unpackaged: unpackagedScopeOf(financialsExport, project.reference) };
 }
