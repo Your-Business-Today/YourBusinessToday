@@ -32,7 +32,7 @@ export const organisationWorkflowMapAgreement: PageAgreement = {
 	]
 };
 
-const clientOrganisationId = '57575757-5757-4757-8757-000000000010';
+export const clientOrganisationId = '57575757-5757-4757-8757-000000000010';
 
 /** A world with the client's own organisation beside the ones it already holds, and that organisation's two maps filed. */
 export function withClientMaps(world: MadeUpData, clientId: string): MadeUpData {
