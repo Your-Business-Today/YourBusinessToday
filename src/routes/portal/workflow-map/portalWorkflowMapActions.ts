@@ -1,4 +1,5 @@
-import { fail } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
+import { openClientQuote } from '$lib/server/portal/leadView/openClientQuote';
 import { isRefused } from '$lib/server/filing/filedText';
 import { confirmWorkflowMap } from '$lib/server/workflowMap/confirmWorkflowMap';
 import { markWorkflowMapStation } from '$lib/server/workflowMap/markWorkflowMapStation';
@@ -9,6 +10,7 @@ import { validateStationMarkForm } from '$lib/server/workflowMap/validateStation
 import type { Actions } from './$types';
 
 const badRequest = 400;
+const seeOther = 303;
 
 export const portalWorkflowMapActions = {
 	markStation: async ({ locals, request }) => {
@@ -34,5 +36,12 @@ export const portalWorkflowMapActions = {
 		const refusal = await confirmWorkflowMap(confirmer, choice);
 		if (refusal !== null) return fail(badRequest, { message: refusal.refusal });
 		return { message: 'Confirmed.' };
+	},
+	openQuote: async ({ locals }) => {
+		const visitor = await requirePortalVisitor(locals);
+		const signingPage = await openClientQuote(visitor);
+		if (typeof signingPage !== 'string') return fail(badRequest, { message: signingPage.refusal });
+		const { pathname } = new URL(signingPage);
+		redirect(seeOther, pathname);
 	}
 } satisfies Actions;

@@ -64,6 +64,7 @@ export const tablesKeptByOrganisation = [
 	'brand_film_making_pictures',
 	'brand_performance_readings',
 	'workflow_map_versions',
+	'ai_first_map_first_views',
 	'news_watch_list',
 	'news_stories',
 	'chat_rooms',

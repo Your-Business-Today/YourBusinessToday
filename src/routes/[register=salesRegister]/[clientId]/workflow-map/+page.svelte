@@ -4,6 +4,7 @@
 	import LeadWorkspaceHeader from '$lib/components/clients/leadTabs/LeadWorkspaceHeader.svelte';
 	import NoLeadOrganisation from '$lib/components/clients/leadTabs/NoLeadOrganisation.svelte';
 	import { leadTabKeys } from '$lib/components/clients/leadTabs/leadTabs';
+	import { aiFirstMapSeenSentence } from '$lib/data/workflowMap/aiFirstMapSeen';
 	import { companyWorkflowMapMessages } from '$lib/components/clients/companyWorkflowMapWords';
 	import { openingStageOf } from '$lib/components/organisations/workflowMap/workflowMapTabs';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
@@ -14,7 +15,7 @@
 
 	const domainNotShownHere: StationDomain = { vocabulary: emptyVocabulary, rules: [] };
 
-	const { client, hasOrganisation, maps, chosenStationKey } = $derived(data);
+	const { client, hasOrganisation, maps, aiFirstMapFirstSeenAt, chosenStationKey } = $derived(data);
 	const messages = $derived(companyWorkflowMapMessages(client.name));
 	const openingStage = $derived(maps === null ? null : openingStageOf(maps));
 </script>
@@ -25,6 +26,9 @@
 
 <LeadWorkspaceHeader company={client} shownTab={leadTabKeys.workflowMap}>
 	<p class="text-sm text-ink-subtle">{messages.introduction}</p>
+	{#if aiFirstMapFirstSeenAt !== null}
+		<p class="text-sm text-ink-subtle">{aiFirstMapSeenSentence(aiFirstMapFirstSeenAt)}</p>
+	{/if}
 </LeadWorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

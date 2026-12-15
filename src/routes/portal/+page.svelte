@@ -5,7 +5,7 @@
 	import PortalVisitorCard from '$lib/components/portal/PortalVisitorCard.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { newsTitle } from '$lib/components/news/newsPageWords';
-	import { portalConnectPath, portalNewsPath, portalPeoplePath, portalWorkflowMapPath } from '$lib/portal/portalPaths';
+	import { portalBrainPath, portalConnectPath, portalNewsPath, portalPeoplePath, portalWorkflowMapPath } from '$lib/portal/portalPaths';
 	import { dashboardGridClasses, workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data } = $props();
@@ -16,8 +16,9 @@
 	);
 	const connectFact = { label: 'Connect your Claude', href: portalConnectPath };
 	const workflowMapFact = { label: 'Your workflow map', href: portalWorkflowMapPath };
+	const brainFact = { label: 'Your business brain', href: portalBrainPath };
 	const newsFacts = $derived(data.hasNews ? [{ label: newsTitle, href: portalNewsPath }] : []);
-	const headerFacts = $derived([{ label: 'Client portal' }, workflowMapFact, ...newsFacts, connectFact, ...peopleFacts]);
+	const headerFacts = $derived([{ label: 'Client portal' }, brainFact, workflowMapFact, ...newsFacts, connectFact, ...peopleFacts]);
 </script>
 
 <svelte:head>

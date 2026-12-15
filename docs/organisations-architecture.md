@@ -330,6 +330,24 @@ What changes as its one row of tabs, or today's map alone. The Current tab takes
 - **A client never reads another's map.** The tables have no row level security policy and are read on the server
   with the service key only after the visitor is let in to that client (`readWorkflowMapOfClient.ts`).
 
+### A lead sees their own business from their login (migration `0480`)
+
+A lead's contact signs in at `/portal` like any client's contact, with no portal built for them. From there:
+
+- **Your business brain** (`/portal/brain`, `/portal/brain/[pageId]`) lists the pages of their own organisation's
+  brain and opens each with its source, read only. A contact is no member of the organisation, so the pages are
+  read with the service key once the visitor is let in to that client (`portal/leadView/readClientBrain.ts`).
+  Their Claude reads the same with `list_my_knowledge_pages` and `read_my_knowledge_page`.
+- **Their quote sits above their workflow map** (`ClientQuotePanel.svelte`) from the moment it is sent. While it
+  waits on the signed-in person, **Read and answer your quote** (form action `openQuote`, or `open_my_quote`)
+  opens the same signing page staff sent them to. The emailed link is kept only as a hash, so the press makes
+  the signer a fresh link (`mintSigningLink`) and the emailed one stops working. A colleague the quote was not
+  sent to reads where it stands and is told who answers it. This was chosen while James was away, over emailing
+  the link again or showing the quote with no press; it is one command (`openClientQuote.ts`) to change.
+- **The day their people first open the AI-first map is kept, once** (`ai_first_map_first_views`, one row per
+  organisation, `aiFirstMapFirstSeen.ts`), from the portal page or `read_my_workflow_map`. Staff read it on the
+  company's Workflow map tab and in `read_workflow_map`. It is the day the clock starts for a lead that never signs.
+
 ## Directors, and who enters the boardroom (migration `0153`)
 
 An administrator names an organisation's directors from the people on the organisation itself, on

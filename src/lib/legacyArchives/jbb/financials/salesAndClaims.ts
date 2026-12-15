@@ -35,6 +35,7 @@ export function latestClaimedByLine(kept: FinancialsExport): Map<string, number>
 	return new Map(claimLines.map((claimLine) => [claimLine.ValuationLineItemId, numberOf(claimLine.CumulativeClaimed)]));
 }
 
-function latestClaimOf(claims: KeptRow[]): KeptRow | undefined {
+/** The claim with the highest number, the latest one made. */
+export function latestClaimOf(claims: KeptRow[]): KeptRow | undefined {
 	return [...claims].sort((first, second) => numberOf(second.ClaimNumber) - numberOf(first.ClaimNumber))[0];
 }

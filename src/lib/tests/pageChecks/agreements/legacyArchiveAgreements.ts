@@ -13,6 +13,8 @@ import { jbbArchiveProjectLabourAgreement, jbbArchiveWorkersAgreement } from './
 import { jbbArchiveLabourOverviewAgreement, jbbArchiveWeekPlannerAgreement } from './jbbArchiveLabourCompany';
 import { jbbArchivePaymentCertificatesAgreement, jbbArchiveValuationAgreement } from './jbbArchiveValuations';
 import { jbbArchiveFinancialsAgreement } from './jbbArchiveFinancials';
+import { jbbArchiveProfitSummaryAgreement } from './jbbArchiveProfitSummary';
+import { jbbArchiveProjectCashflowAgreement } from './jbbArchiveProjectCashflow';
 import { jbbArchiveReconciliationAuditAgreement } from './jbbArchiveFinance';
 import { jbbArchiveWeeklyCashflowAsAtAgreement } from './jbbArchiveWeeklyCashflow';
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
@@ -49,5 +51,7 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchivePaymentCertificatesAgreement,
 	jbbArchiveReconciliationAuditAgreement,
 	jbbArchiveWeeklyCashflowAsAtAgreement,
-	jbbArchiveFinancialsAgreement
+	jbbArchiveFinancialsAgreement,
+	jbbArchiveProfitSummaryAgreement,
+	jbbArchiveProjectCashflowAgreement
 ];
