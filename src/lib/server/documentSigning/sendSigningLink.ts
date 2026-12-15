@@ -42,7 +42,7 @@ export async function sendSigningLink(
 	await keepLinkHash(supabase, signer, token);
 	const email = { ...sender, signerName: signer.name, message: request.message, expiresOn: request.expiresOn, isReminder: signer.invitedAt !== null };
 	const html = renderSigningRequestEmail({ ...email, signingUrl: signingPageAddress(token) });
-	const delivery = await sendTransactionalEmail({ to: signer.email, subject: signingRequestSubject(email), html, replyTo: sender.senderEmail });
+	const delivery = await sendTransactionalEmail({ to: signer.email, subject: signingRequestSubject(email), html, replyTo: companyDetails.consultingEmail });
 	if (delivery !== emailDeliveries.sent) return delivery;
 	await recordLinkSent(supabase, signer);
 	return delivery;

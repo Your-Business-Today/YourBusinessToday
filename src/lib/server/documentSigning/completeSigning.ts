@@ -1,3 +1,4 @@
+import { companyDetails } from '$lib/data/companyDetails';
 import { drawSignedCopy } from './drawSignedCopy';
 import { findSigningRequest } from './readDocumentSigning';
 import { fingerprintOf, readVersionContent } from './versionBytes';
@@ -40,7 +41,7 @@ async function sendSignedCopy(finished: FinishedSigning, attachment: EmailAttach
 	const subject = signedCopySubject({ ownerName, documentTitle });
 	for (const recipient of recipients) {
 		const html = renderSignedCopyEmail({ ownerName, documentTitle, recipientName: recipient.name });
-		await sendTransactionalEmail({ to: recipient.email, subject, html, attachments: [attachment], replyTo: sender.senderEmail });
+		await sendTransactionalEmail({ to: recipient.email, subject, html, attachments: [attachment], replyTo: companyDetails.consultingEmail });
 	}
 }
 
