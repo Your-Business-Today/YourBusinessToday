@@ -12,6 +12,7 @@ import { supplierLimits } from '$lib/data/books/suppliers/supplierRules';
 import { booksBillActions } from './booksBillActions';
 import { booksStatementActions } from './booksStatementActions';
 import { booksCisRegistrationActions } from './booksCisRegistrationActions';
+import { booksServiceCostActions } from './booksServiceCostActions';
 import { booksCisDeductionActions } from './booksCisDeductionActions';
 import { booksCisReturnActions } from './booksCisReturnActions';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -93,5 +94,6 @@ export const booksSupplierActions: McpAction[] = [
 	...booksStatementActions,
 	...booksCisRegistrationActions,
 	...booksCisDeductionActions,
-	...booksCisReturnActions
+	...booksCisReturnActions,
+	...booksServiceCostActions
 ];
