@@ -48,6 +48,15 @@ export type MapHandover = { fromKey: string; toKey: string; handedOver: string; 
 /** What arrives from outside to start a station's work, and who or what it arrives from: a customer, the first of the month. */
 export type MapArrival = { whatArrives: string; arrivesFrom: string; stationKey: string };
 
-export type WorkflowMapDraft = { stage: MapStage; lines: MapLine[]; handovers: MapHandover[]; arrivals: MapArrival[] };
+/** One named run of work through the map: what starts it, what it ends in and the stations it passes, in order. */
+export type MapWorkflow = { key: string; name: string; startedBy: string; outcome: string; stationKeys: string[] };
+
+export type WorkflowMapDraft = {
+	stage: MapStage;
+	lines: MapLine[];
+	handovers: MapHandover[];
+	arrivals: MapArrival[];
+	workflows: MapWorkflow[];
+};
 
 export type WorkflowMapVersion = WorkflowMapDraft & { versionNumber: number; recordedAt: string };

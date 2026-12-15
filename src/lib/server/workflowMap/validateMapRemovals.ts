@@ -33,7 +33,10 @@ export function validateMapRemovals(input: Record<string, unknown>): MapRemovals
 	};
 	const arrivals = readEach(input.removeArrivals, arrivalList, readArrivalAt);
 	if (isRefused(arrivals)) return arrivals;
-	return { stationKeys, lineKeys, handovers, arrivals };
+	const workflowList = { most: limits.mostWorkflows, field: 'removeWorkflows', label: 'Workflow to remove' };
+	const workflowKeys = readEach(input.removeWorkflows, workflowList, readMapKey);
+	if (isRefused(workflowKeys)) return workflowKeys;
+	return { stationKeys, lineKeys, handovers, arrivals, workflowKeys };
 }
 
 function readArrivalAt(candidate: unknown, label: string): ArrivalAt | Refusal {

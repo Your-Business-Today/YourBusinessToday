@@ -17,7 +17,7 @@ function organisationWith(tables: MadeUpData['tables']): MadeUpData {
 export const organisationWorkflowMapAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/workflow-map',
 	agreed:
-		'Who does what at an organisation as three maps in one row of tabs: Before as we found it, Current as it runs today, worked out and never filed, and AI-first as it will run, with what changes, the products, the people in the loop and the open questions.',
+		'Who does what at an organisation as three maps in one row of tabs: Before as we found it, Current as it runs today, worked out and never filed, and AI-first as it will run, with the named workflows and where each stands today, what changes, the products, the people in the loop and the open questions.',
 	visits: [
 		{
 			name: 'with a Before and an AI-first map filed',
@@ -25,7 +25,7 @@ export const organisationWorkflowMapAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => organisationWith(workflowMapTables()),
-			mustShow: ['Workflow map', 'Before', 'Current', 'AI-first', 'What changes', 'Write the quote', 'Raise the invoice'],
+			mustShow: ['Workflow map', 'Before', 'Current', 'AI-first', 'Workflows', 'Write the quote', 'Raise the invoice'],
 			mustOffer: ['Before', 'Current', 'AI-first'],
 			rowsAreOnlyRead: mapsAreRead
 		}
@@ -44,7 +44,7 @@ function withClientMaps(world: MadeUpData, clientId: string): MadeUpData {
 
 export const companyWorkflowMapAgreement: PageAgreement = {
 	route: '/[register=salesRegister]/[clientId]/workflow-map',
-	agreed: "A company's Workflow map tab on YBT's register: its Before, Current and AI-first maps and what changes between them, as its own organisation holds them.",
+	agreed: "A company's Workflow map tab on YBT's register: its Before, Current and AI-first maps, its named workflows and what changes between the maps, as its own organisation holds them.",
 	visits: [
 		{
 			name: 'a client with a Before and an AI-first map',
@@ -52,7 +52,7 @@ export const companyWorkflowMapAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => withClientMaps(quotesKept(), quotedCompanyId),
-			mustShow: ['Elm Row Property Care', 'Before', 'Current', 'AI-first', 'What changes', 'Write the quote'],
+			mustShow: ['Elm Row Property Care', 'Before', 'Current', 'AI-first', 'Workflows', 'Write the quote'],
 			mustOffer: ['Before', 'Current', 'AI-first'],
 			rowsAreOnlyRead: mapsAreRead
 		}
@@ -62,7 +62,7 @@ export const companyWorkflowMapAgreement: PageAgreement = {
 export const portalWorkflowMapAgreement: PageAgreement = {
 	route: '/portal/workflow-map',
 	agreed:
-		'A client contact\'s own workflow map: Before, Current and AI-first with what changes, each station of a filed map marked right or not right, and the map confirmed. The Current map is worked out, so it takes no marks.',
+		'A client contact\'s own workflow map: Before, Current and AI-first with the named workflows and what changes, each station of a filed map marked right or not right, and the map confirmed. The Current map is worked out, so it takes no marks.',
 	visits: [
 		{
 			name: 'a contact with a Before and an AI-first map to check',
@@ -70,7 +70,7 @@ export const portalWorkflowMapAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => withClientMaps(portalBillingHolding(), madeUpClientId),
-			mustShow: ['Your workflow map', 'Before', 'Current', 'AI-first', 'What changes', 'Write the quote'],
+			mustShow: ['Your workflow map', 'Before', 'Current', 'AI-first', 'Workflows', 'Write the quote'],
 			mustOffer: ['Before', 'Current', 'AI-first', 'Confirm it is right'],
 			rowsAreOnlyRead: mapsAreRead
 		}

@@ -32,7 +32,7 @@ export function completeJoineryMap(): WorkflowMapDraft {
 		{ fromKey: 'accept-quote', toKey: 'make-joinery', handedOver: 'Accepted quote', goesWrong: 'It comes back unsigned.' }
 	];
 	const arrivals = [{ whatArrives: 'Enquiry', arrivesFrom: 'A customer', stationKey: 'price-job' }];
-	return { stage: mapStage.before, lines: [estimator(), customer(), workshop()], handovers, arrivals };
+	return { stage: mapStage.before, lines: [estimator(), customer(), workshop()], handovers, arrivals, workflows: [] };
 }
 
 /** The station of the joinery map with this key, to change in a test. */

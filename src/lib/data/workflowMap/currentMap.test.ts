@@ -10,7 +10,7 @@ function station(key: string, state: StationState, doneIn: string): MapStation {
 function mapOf(stage: 'before' | 'after', stations: MapStation[], goesWrong: string | null): WorkflowMapVersion {
 	const handovers = [{ fromKey: 'quote', toKey: 'invoice', handedOver: 'the accepted quote', goesWrong }];
 	const lines = [{ key: 'office', name: 'Office', kind: 'role' as const, stations }];
-	return { stage, lines, handovers, arrivals: [], versionNumber: 1, recordedAt: '2026-12-15T09:00:00Z' };
+	return { stage, lines, handovers, arrivals: [], workflows: [], versionNumber: 1, recordedAt: '2026-12-15T09:00:00Z' };
 }
 
 const before = mapOf('before', [station('quote', stationState.elsewhere, 'a spreadsheet'), station('invoice', stationState.elsewhere, 'Xero')], 'retyped by hand');

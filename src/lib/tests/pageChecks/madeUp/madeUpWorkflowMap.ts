@@ -1,3 +1,4 @@
+import { enquiryToInvoiceRow } from './madeUpMapWorkflows';
 import { madeUpOrganisationId } from './madeUpStaffMember';
 import type { MadeUpRow } from '../standIn/madeUpData';
 import type { MapLine, MapStage, MapStation, StationState } from '$lib/data/workflowMap/workflowMap';
@@ -64,7 +65,8 @@ function rowsOf({ stage, versionId, lines, quoteGoesWrong }: MadeUpMap, organisa
 		workflow_map_lines: lineRows,
 		workflow_map_stations: stationRows,
 		workflow_map_handovers: [handover],
-		workflow_map_arrivals: [arrival]
+		workflow_map_arrivals: [arrival],
+		workflow_map_workflows: [enquiryToInvoiceRow(versionId)]
 	};
 }
 

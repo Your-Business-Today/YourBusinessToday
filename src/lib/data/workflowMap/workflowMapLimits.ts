@@ -1,5 +1,5 @@
 /**
- * The longest each value of a workflow map may be, and how many of each a version may hold. Migrations 0210 and 0215
+ * The longest each value of a workflow map may be, and how many of each a version may hold. Migrations 0210, 0215 and 0461
  * hold the same limits on their columns; the connector refuses anything over them before writing.
  */
 export const workflowMapLimits = {
@@ -18,7 +18,11 @@ export const workflowMapLimits = {
 	mostHandovers: 500,
 	whatArrivesLength: 120,
 	arrivesFromLength: 120,
-	mostArrivals: 100
+	mostArrivals: 100,
+	startedByLength: 300,
+	outcomeLength: 300,
+	mostWorkflows: 60,
+	mostStationsInAWorkflow: 60
 } as const;
 
 /** A line's or a station's key, and a Domain thing's slug: lower-case words joined by hyphens. */

@@ -16,5 +16,5 @@ export const contractStackMap: WorkflowMapVersion = {
 		{ key: 'administrator', name: 'Administrator', kind: 'role', stations: [station('set-up-client', ['signed contract stack'], ['client record'])] }
 	],
 	handovers: [{ fromKey: 'agree-offer', toKey: 'set-up-client', handedOver: 'signed contract stack ', goesWrong: null }],
-	arrivals: []
+	arrivals: [], workflows: []
 };
