@@ -27,6 +27,7 @@ import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement }
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
 import type { PageAgreement } from './pageAgreement';
 import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
+import { jbbArchiveRightToWorkAgreement, jbbArchiveTrainingAgreement, jbbArchiveWorkstationsAgreement } from './jbbArchiveForms';
 
 /** The pages that read an old system's archive: its raw tables and files, and the old portal rebuilt over them. */
 export const legacyArchiveAgreements: PageAgreement[] = [
@@ -54,6 +55,9 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveWeekPlannerAgreement,
 	jbbArchiveComplianceAgreement,
 	jbbArchiveEmergencyContactsAgreement,
+	jbbArchiveRightToWorkAgreement,
+	jbbArchiveTrainingAgreement,
+	jbbArchiveWorkstationsAgreement,
 	jbbArchiveValuationAgreement,
 	jbbArchivePaymentCertificatesAgreement,
 	jbbArchiveReconciliationAuditAgreement,
