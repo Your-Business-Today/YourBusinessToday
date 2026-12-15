@@ -15,7 +15,7 @@ const howWeWorkSection: LegalSection = {
 		'Nothing is sent, paid or posted without a named person’s yes.',
 		'Every action is recorded under the name of the person who took it.',
 		'Your data stays yours, and you can take all of it with you when you leave.',
-		`We are ${companyDetails.legalName}, a UK company registered in ${companyDetails.registeredIn} under number ${companyDetails.registrationNumber}, with a named director, and we host in the United Kingdom.`
+		`We are ${companyDetails.legalName}, a UK company registered in ${companyDetails.registeredIn} under number ${companyDetails.registrationNumber}, with a named director. yourbusiness.today is hosted in London, and the client portals in Microsoft’s North Europe region, in Ireland.`
 	]
 };
 
