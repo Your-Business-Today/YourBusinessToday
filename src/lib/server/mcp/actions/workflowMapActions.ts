@@ -8,7 +8,8 @@ import { fileCheckedWorkflowMap } from './fileCheckedWorkflowMap';
 import { filedWorkflowMapAnswer } from './filedWorkflowMapAnswer';
 import { readWorkflowMapAnswer } from './readWorkflowMapAnswer';
 import { organisationIdField } from './organisationDetailsFields';
-import { mapStageField, mapViewField, workflowMapFields } from './workflowMapFields';
+import { mapViewField } from './mapViewField';
+import { workflowMapFields } from './workflowMapFields';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 

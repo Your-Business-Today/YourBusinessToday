@@ -12,10 +12,11 @@ export function noCurrentMapYet(organisationName: string): string {
 
 /** The Current map as Markdown a Claude can work from, with the versions it was worked out from. */
 export function describeCurrentWorkflowMap(organisationName: string, maps: OrganisationWorkflowMaps, productNames: Map<string, string>): string {
+	const { before, after } = maps;
 	const current = currentMapOf(maps);
-	if (current === null || maps.after === null) return noCurrentMapYet(organisationName);
-	const beforeVersion = maps.before === null ? 'no Before' : `Before version ${maps.before.versionNumber}`;
-	const header = `## Current: workflow map of ${organisationName}, from AI-first version ${maps.after.versionNumber} and ${beforeVersion}`;
+	if (current === null || after === null) return noCurrentMapYet(organisationName);
+	const beforeVersion = before === null ? 'no Before' : `Before version ${before.versionNumber}`;
+	const header = `## Current: workflow map of ${organisationName}, from AI-first version ${after.versionNumber} and ${beforeVersion}`;
 	const contents = describeMapContents(current, { productNames, standings: null, confirmation: null });
 	return [header, `${tallySentence(current)} ${workedOutNote}`, contents].join('\n\n');
 }

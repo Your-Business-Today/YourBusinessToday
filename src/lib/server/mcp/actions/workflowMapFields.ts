@@ -1,4 +1,3 @@
-import { mapViews } from '$lib/data/workflowMap/currentMap';
 import { workflowMapLimits as limits } from '$lib/data/workflowMap/workflowMapLimits';
 import { lineKinds, mapStages, stationStates } from '$lib/data/workflowMap/workflowMap';
 import { objectSchema, textField } from '../actionTypes';
@@ -7,13 +6,6 @@ export const mapStageField = {
 	type: 'string',
 	enum: [...mapStages],
 	description: 'before (the business as we find it) or after (the AI-first map: the business with our products in it)'
-};
-
-export const mapViewField = {
-	type: 'string',
-	enum: [...mapViews],
-	description:
-		'before (the business as we find it), current (the business today, worked out and never filed) or after (the AI-first map: the business with our products in it)'
 };
 
 const wordsField = (description: string, limit: number) => ({

@@ -1,10 +1,8 @@
 import { deadlinesHolding } from '../madeUp/madeUpDeadlines';
 import { madeUpClientId, portalBillingHolding } from '../madeUp/madeUpPortalBilling';
-import { madeUpProjectId, projectHolding } from '../madeUp/madeUpProject';
-import { madeUpViewer } from '../standIn/madeUpViewer';
 import { quotedCompanyId, quotesKept } from '../madeUp/madeUpQuotes';
 import { madeUpOrganisationId } from '../madeUp/madeUpStaffMember';
-import { madeUpAfterVersionId, workflowMapTables } from '../madeUp/madeUpWorkflowMap';
+import { workflowMapTables } from '../madeUp/madeUpWorkflowMap';
 import { madeUpTogether, type MadeUpData } from '../standIn/madeUpData';
 import type { PageAgreement } from './pageAgreement';
 
@@ -39,7 +37,8 @@ const clientOrganisationId = '57575757-5757-4757-8757-000000000010';
 /** A world with the client's own organisation beside the ones it already holds, and that organisation's two maps filed. */
 function withClientMaps(world: MadeUpData, clientId: string): MadeUpData {
 	const clientOrganisation = { id: clientOrganisationId, name: 'Elm Row Property Care', client_id: clientId, created_at: '2026-06-01T09:00:00Z' };
-	const organisations = [...(world.tables.organisations ?? []), clientOrganisation];
+	const { tables } = world;
+	const organisations = [...(tables.organisations ?? []), clientOrganisation];
 	return madeUpTogether(world, { tables: { organisations, ...workflowMapTables(clientOrganisationId) } });
 }
 
@@ -77,50 +76,3 @@ export const portalWorkflowMapAgreement: PageAgreement = {
 		}
 	]
 };
-
-const serviceGoalId = '57575757-5757-4757-8757-000000000020';
-
-const serviceGoal = {
-	id: serviceGoalId,
-	project_id: madeUpProjectId,
-	title: 'Quotes are written and sent from the portal',
-	measure: 'Met when the office writes a quote in the portal and the customer accepts it there.',
-	status: 'open',
-	horizon: 'current',
-	department: 'development',
-	priority: 1,
-	is_autocomplete: false,
-	created_by: madeUpViewer.id,
-	created_at: '2026-12-11T09:00:00Z',
-	workflow_map_version_id: madeUpAfterVersionId
-};
-
-const confirmedAfter = {
-	version_id: madeUpAfterVersionId,
-	confirmed_at: '2026-12-11T08:00:00Z',
-	workflow_map_versions: { organisation_id: madeUpOrganisationId, stage: 'after', version_number: 1 }
-};
-
-export const serviceGoalAgreement: PageAgreement = {
-	route: '/projects/[projectId]/goals/[goalId]',
-	agreed: "One goal of a project: its measure, its tasks and its conversation, and for a service raised from a client's confirmed workflow map, the link back to that AI-first version.",
-	visits: [
-		{
-			name: 'a service goal raised from a confirmed AI-first map',
-			address: `/projects/${madeUpProjectId}/goals/${serviceGoalId}`,
-			isSignedIn: true,
-			isEmpty: false,
-			madeUp: () => madeUpTogether(projectHolding([]), { tables: { goals: [serviceGoal], workflow_map_confirmations: [confirmedAfter] } }),
-			mustShow: ['Quotes are written and sent from the portal', 'Met when the office writes a quote in the portal'],
-			mustOffer: ["Raised from the client's confirmed workflow map, AI-first version 1", 'Edit goal', 'Post'],
-			rowsAreOnlyRead: 'The facts under the title are read there; the goal is changed with Edit goal.'
-		}
-	]
-};
-
-export const workflowMapAgreements: PageAgreement[] = [
-	organisationWorkflowMapAgreement,
-	companyWorkflowMapAgreement,
-	portalWorkflowMapAgreement,
-	serviceGoalAgreement
-];
