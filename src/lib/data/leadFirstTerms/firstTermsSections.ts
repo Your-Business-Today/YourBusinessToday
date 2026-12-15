@@ -14,7 +14,7 @@ export function firstTermsAcceptedBy(acceptance: { name: string; role: string; a
 	return `Accepted on YBT's link by ${acceptance.name}, ${acceptance.role} on ${acceptance.acceptedOn}.`;
 }
 
-/** The first terms of version 1.0, word for word as approved on 5 December 2026, numbered in this order. */
+/** The first terms of version 1.1 of 15 December 2026, numbered in this order: version 1.0 with what is kept before acceptance added to point 2. */
 export const firstTermsSections: LegalSection[] = [
 	{
 		heading: 'What this is for',
@@ -25,7 +25,8 @@ export const firstTermsSections: LegalSection[] = [
 	{
 		heading: 'What we read',
 		paragraphs: [
-			'Only what you give us: read-only access through your own Claude and the connectors you choose (such as Xero or Microsoft 365), or an export you send us. We never write to, change, send from or delete anything in your systems. You can disconnect at any time.'
+			'Only what you give us: read-only access through your own Claude and the connectors you choose (such as Xero or Microsoft 365), or an export you send us. We never write to, change, send from or delete anything in your systems. You can disconnect at any time.',
+			'Before you accept these terms we keep only what is public about your business, such as your website and your Companies House record, and what you tell us yourself, which we mark as told to us and not verified. We read nothing of your systems, and keep no file you send, until you accept.'
 		]
 	},
 	{
