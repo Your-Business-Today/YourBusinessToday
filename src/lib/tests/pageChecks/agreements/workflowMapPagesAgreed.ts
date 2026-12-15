@@ -1,4 +1,4 @@
-import { productWorkflowMapAgreement } from './productWorkflowMap';
+import { productWorkflowMapAgreement } from './projectMapTab';
 import { projectTaskAgreement } from './projectTask';
 import { serviceGoalAgreement } from './serviceGoal';
 import { companyWorkflowMapAgreement, organisationWorkflowMapAgreement, portalWorkflowMapAgreement } from './workflowMaps';

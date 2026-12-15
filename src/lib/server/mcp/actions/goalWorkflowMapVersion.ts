@@ -56,6 +56,7 @@ export function mapLinkSentence(link: GoalMapLink): string {
 	if (isMapLinkRefused(link) || link.confirmed === undefined) return '';
 	const { stage, versionNumber } = link.confirmed;
 	const version = `${mapStageNames[stage]} version ${versionNumber}`;
-	const delivers = link.workflow === undefined ? '' : `, delivering its workflow "${link.workflow.name}"`;
+	const { workflow } = link;
+	const delivers = workflow === undefined ? '' : `, delivering its workflow "${workflow.name}"`;
 	return ` It is a service from the ${version} of the client's confirmed workflow map${delivers}, and links back to it.`;
 }
