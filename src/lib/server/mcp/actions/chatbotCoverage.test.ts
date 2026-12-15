@@ -10,6 +10,10 @@ vi.mock('$lib/server/businessBrain/readBusinessBrainChatbots', async () => {
 	const { siteTeam: chatbot } = await import('./businessBrainChatbotFixtures');
 	return { readBusinessBrainChatbots: async () => [chatbot] };
 });
+vi.mock('$lib/server/businessBrain/pageKeeping/readPageKeeping', async () => {
+	const { pageNotKeptYet } = await import('$lib/data/businessBrainPageKeeping');
+	return { readPageKeeping: async () => pageNotKeptYet };
+});
 vi.mock('$lib/server/businessBrain/readBusinessBrainIndex', () => ({
 	readBrainIndexOfParts: async (_supabase: unknown, _organisationId: string, parts: unknown) => {
 		brain.partsListed.push(parts);
