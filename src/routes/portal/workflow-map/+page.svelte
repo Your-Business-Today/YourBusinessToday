@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ClientSavingsPanels from '$lib/components/portal/leadView/ClientSavingsPanels.svelte';
 	import ClientQuotePanel from '$lib/components/portal/leadView/ClientQuotePanel.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import PortalStationReview from '$lib/components/portal/workflowMap/PortalStationReview.svelte';
@@ -15,7 +16,7 @@
 
 	const domainNotShownInThePortal: StationDomain = { vocabulary: emptyVocabulary, rules: [] };
 
-	const { visitor, reading, quote, chosenStationKey } = $derived(data);
+	const { visitor, reading, quote, savings, chosenStationKey } = $derived(data);
 	const openQuoteAction = `${portalWorkflowMapPath}?/openQuote`;
 	const crumbs = $derived([{ label: visitor.organisationName, href: portalHomePath }]);
 	const messages = $derived(portalWorkflowMapMessages(visitor.organisationName));
@@ -54,5 +55,8 @@
 				/>
 			{/snippet}
 		</WorkflowMapView>
+	{/if}
+	{#if savings !== null}
+		<ClientSavingsPanels screen={savings} />
 	{/if}
 </div>
