@@ -36,7 +36,7 @@ export const jbbArchiveNotYetAgreement: PageAgreement = {
 	visits: [
 		{
 			name: 'a screen not rebuilt yet',
-			address: `${homeAddress}/registers`,
+			address: `${homeAddress}/sales/inbox`,
 			isSignedIn: true,
 			isEmpty: true,
 			madeUp: jbbArchiveHolding,

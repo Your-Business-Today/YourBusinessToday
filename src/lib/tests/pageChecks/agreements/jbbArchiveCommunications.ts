@@ -65,7 +65,7 @@ export const jbbArchiveRegistersAgreement: PageAgreement = {
 	agreed: 'The company registers as the portal listed them: each active insurance, subscription, van and trade account, with its dates flagged when lapsed or due inside 30 days of the export.',
 	visits: [
 		keptVisit('the insurances', '/archive/jbb/registers', ['Made-up public liability', 'Made-up Insurer', '£1,480', 'lapsed', '10 d']),
-		keptVisit('the vans', '/archive/jbb/registers?kind=vans', ['Made-up Transit', 'MU21 VAN', 'MOT due']),
+		keptVisit('the vans', '/archive/jbb/registers?kind=vans', ['Made-up Transit', 'MU21 VAN', '1 Jun 2027']),
 		awaitingVisit('/archive/jbb/registers')
 	]
 };
