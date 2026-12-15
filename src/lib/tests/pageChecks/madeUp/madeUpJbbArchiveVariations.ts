@@ -37,7 +37,7 @@ const madeUpDraftLines = JSON.stringify([
 	{ costCode: 'MU-ROOF', description: 'Made-up roof light kerb', quantity: 2, rate: 150 }
 ]);
 
-const variationTables: MadeUpExport = {
+export const variationTables: MadeUpExport = {
 	VariationOrderQuotes: [
 		madeUpVariation(approvedVariationId, '1', 'Made-up deeper kitchen lintel', {
 			RequestId: overdueRfiId,
