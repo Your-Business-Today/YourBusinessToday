@@ -65,6 +65,6 @@ describe('agent skills over the connector', () => {
 	});
 
 	it('names an unknown skill rather than guessing', async () => {
-		expect(await run('read_agent_skill', { key: 'forensics' })).toContain('The skill must be one of: project_review, create_customer_portal, portal_drift_check.');
+		expect(await run('read_agent_skill', { key: 'forensics' })).toContain('The skill must be one of: project_review, create_customer_portal, portal_drift_check, service_costs_from_bills.');
 	});
 });
