@@ -8,22 +8,22 @@
 
 	let { todos, emptyMessage, isShowingScope = false }: { todos: ArchivedTodo[]; emptyMessage: string; isShowingScope?: boolean } = $props();
 
-	const scopeColumn: RecordsColumn<ArchivedTodo> = { key: 'project', label: 'Project' };
-	const columns: RecordsColumn<ArchivedTodo>[] = $derived([
+	const columns: RecordsColumn<ArchivedTodo>[] = [
 		{ key: 'reference', label: 'Ref' },
 		{ key: 'title', label: 'To-do' },
-		...(isShowingScope ? [scopeColumn] : []),
 		{ key: 'assignee', label: 'Assigned to', isWideOnly: true },
 		{ key: 'due', label: 'Due' },
 		{ key: 'status', label: 'Status' }
-	]);
+	];
 </script>
 
 <RecordsTable label="To-dos" {columns} rows={todos} keyOf={(todo) => todo.todoId} hrefOf={(todo) => todo.href} {emptyMessage}>
 	{#snippet cells(todo)}
 		<RecordsCell kind="link" label="Ref"><a href={todo.href} class="font-mono hover:text-negative">{todo.reference}</a></RecordsCell>
-		<RecordsCell label="To-do"><span class={todo.isClosed ? 'text-ink-subtle line-through' : ''}>{todo.title}</span></RecordsCell>
-		{#if isShowingScope}<RecordsCell label="Project">{todo.scope}</RecordsCell>{/if}
+		<RecordsCell label="To-do">
+			<span class={todo.isClosed ? 'text-ink-subtle line-through' : ''}>{todo.title}</span>
+			{#if isShowingScope}<span class="block text-xs text-ink-subtle">{todo.scope}</span>{/if}
+		</RecordsCell>
 		<RecordsCell label="Assigned to" isWideOnly>{keptTextOf(todo.assignee)}</RecordsCell>
 		<RecordsCell label="Due"><span class={todo.isOverdue ? 'text-warning' : ''}>{keptDateOf(todo.dueAt)}</span></RecordsCell>
 		<RecordsCell kind="status" label="Status"><Badge {...todo.state} /></RecordsCell>
