@@ -22,7 +22,7 @@ const map: WorkflowMapVersion = {
 	versionNumber: 1,
 	recordedAt: '2026-11-13T05:00:00Z',
 	handovers: [],
-	arrivals: [],
+	arrivals: [], workflows: [],
 	lines: [{ key: 'surveyor', name: 'Surveyor', kind: 'role', stations: [station('price-the-job', ['enquiry'], ['quote']), station('visit-site', [], [])] }]
 };
 

@@ -3,6 +3,7 @@ import { isRefused, readChoice } from '$lib/server/filing/filedText';
 import { validateMapArrivals } from './validateMapArrivals';
 import { validateMapHandovers } from './validateMapHandovers';
 import { validateMapLines } from './validateMapLines';
+import { validateMapWorkflows } from './validateMapWorkflows';
 import type { WorkflowMapDraft } from '$lib/data/workflowMap/workflowMap';
 import type { Refusal } from '$lib/server/portal/portalFormReading';
 
@@ -16,5 +17,7 @@ export function validateWorkflowMap(input: Record<string, unknown>): WorkflowMap
 	if (isRefused(handovers)) return handovers;
 	const arrivals = validateMapArrivals(input.arrivals, lines);
 	if (isRefused(arrivals)) return arrivals;
-	return { stage, lines, handovers, arrivals };
+	const workflows = validateMapWorkflows(input.workflows, lines);
+	if (isRefused(workflows)) return workflows;
+	return { stage, lines, handovers, arrivals, workflows };
 }

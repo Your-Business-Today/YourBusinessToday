@@ -1,4 +1,4 @@
-import type { LineKind, MapArrival, MapHandover, MapStage, MapStation, WorkflowMapDraft } from './workflowMap';
+import type { LineKind, MapArrival, MapHandover, MapStage, MapStation, MapWorkflow, WorkflowMapDraft } from './workflowMap';
 
 /** A line to put: a new role, outside party or system, or a new name or kind for one the map holds. Its stations are put one by one. */
 export type LinePut = { key: string; name: string; kind: LineKind };
@@ -22,6 +22,7 @@ export type MapRemovals = {
 	lineKeys: string[];
 	handovers: HandoverEnds[];
 	arrivals: ArrivalAt[];
+	workflowKeys: string[];
 };
 
 /** One change to the latest version of a stage: what is put and what is removed; everything it does not name is carried forward. */
@@ -31,6 +32,7 @@ export type WorkflowMapAmendment = {
 	stations: StationPut[];
 	handovers: MapHandover[];
 	arrivals: MapArrival[];
+	workflows: MapWorkflow[];
 	remove: MapRemovals;
 };
 
@@ -55,5 +57,6 @@ export const noAmendment: Omit<WorkflowMapAmendment, 'stage'> = {
 	stations: [],
 	handovers: [],
 	arrivals: [],
-	remove: { stationKeys: [], lineKeys: [], handovers: [], arrivals: [] }
+	workflows: [],
+	remove: { stationKeys: [], lineKeys: [], handovers: [], arrivals: [], workflowKeys: [] }
 };

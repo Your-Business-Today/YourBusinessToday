@@ -3,6 +3,7 @@ import { lineKindPhrases, mapStageNames } from '$lib/data/workflowMap/workflowMa
 import { arrivalSection } from './describeMapArrivals';
 import { stationStates } from '$lib/data/workflowMap/workflowMap';
 import { describeMapStation } from './describeMapStation';
+import { workflowSection } from './describeMapWorkflows';
 import { stationReviewTallyOf } from '$lib/data/workflowMap/stationReviewTally';
 import type { MapHandover, MapLine, MapStage, WorkflowMapVersion } from '$lib/data/workflowMap/workflowMap';
 import type { StationStandings } from '$lib/data/workflowMap/stationReview';
@@ -31,11 +32,11 @@ export function describeWorkflowMap(organisationName: string, map: WorkflowMapVe
 	return [header, `${tallySentence(map)} ${marks} ${confirmed}`, describeMapContents(map, surroundings)].join('\n\n');
 }
 
-/** Every line with its stations in order, then the hand-overs and arrivals. */
+/** Every line with its stations in order, then the hand-overs, the arrivals and the workflows. */
 export function describeMapContents(map: WorkflowMapVersion, surroundings: MapSurroundings): string {
 	const lineSections = map.lines.map((line) => describeLine(line, surroundings));
 	const placeOf = stationPlaces(map.lines);
-	return [...lineSections, handoverSection(map, placeOf), arrivalSection(map, placeOf)].join('\n\n');
+	return [...lineSections, handoverSection(map, placeOf), arrivalSection(map, placeOf), workflowSection(map)].join('\n\n');
 }
 
 function confirmedSentence(confirmation: MapConfirmation | null): string {

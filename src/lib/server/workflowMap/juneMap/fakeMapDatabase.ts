@@ -1,23 +1,18 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { lineKind, type MapLine, type WorkflowMapDraft } from '$lib/data/workflowMap/workflowMap';
+import { lineKind, type MapLine, type MapWorkflow, type WorkflowMapDraft } from '$lib/data/workflowMap/workflowMap';
 
 type Row = Record<string, unknown>;
-type TableName = 'workflow_map_versions' | 'workflow_map_lines' | 'workflow_map_stations' | 'workflow_map_handovers' | 'workflow_map_arrivals';
+const tableNames = ['workflow_map_versions', 'workflow_map_lines', 'workflow_map_stations', 'workflow_map_handovers', 'workflow_map_arrivals', 'workflow_map_workflows'] as const;
+type TableName = (typeof tableNames)[number];
 type Tables = Record<TableName, Row[]>;
 type FilingArguments = { target_organisation: string; recorder: string; map: WorkflowMapDraft };
 type Answer = { data: unknown; error: null };
 
 const filedAt = '2026-11-13T05:00:00Z';
 
-/** A stand-in for the database in tests: file_workflow_map writes rows as migrations 0210 and 0215 do, and they read back. */
+/** A stand-in for the database in tests: file_workflow_map writes rows as migrations 0210, 0215 and 0461 do, and they read back. */
 export function fakeMapDatabase(): SupabaseClient {
-	const tables: Tables = {
-		workflow_map_versions: [],
-		workflow_map_lines: [],
-		workflow_map_stations: [],
-		workflow_map_handovers: [],
-		workflow_map_arrivals: []
-	};
+	const tables = Object.fromEntries(tableNames.map((tableName) => [tableName, [] as Row[]])) as Tables;
 	const supabase = {
 		rpc: async (_name: string, filing: FilingArguments): Promise<Answer> => ({ data: fileInto(tables, filing), error: null }),
 		from: (table: TableName) => queryOver(tables[table])
@@ -52,7 +47,12 @@ function fileInto(tables: Tables, { target_organisation, map }: FilingArguments)
 			arrives_from: arrival.arrivesFrom
 		})
 	);
+	tables.workflow_map_workflows.push(...map.workflows.map((workflow, index) => workflowRow(versionId, workflow, index + 1)));
 	return versionNumber;
+}
+
+function workflowRow(versionId: string, { key, name, startedBy, outcome, stationKeys }: MapWorkflow, position: number): Row {
+	return { version_id: versionId, workflow_key: key, position, name, started_by: startedBy, outcome, station_keys: stationKeys };
 }
 
 type LineFiling = { versionId: string; line: MapLine; position: number; stationIds: Map<string, string> };

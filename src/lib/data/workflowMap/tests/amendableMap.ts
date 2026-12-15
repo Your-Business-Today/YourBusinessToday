@@ -22,10 +22,10 @@ const amendableHandovers = () => [
 /** A water retailer's Before map: sales ring and audit the bill, the analyst checks it and claims, finance invoices the share. */
 export function amendableMap(): WorkflowMapDraft {
 	const arrivals = [{ whatArrives: 'Market data', arrivesFrom: 'the market operator', stationKey: 'call' }];
-	return { stage: mapStage.before, lines: amendableLines(), handovers: amendableHandovers(), arrivals };
+	return { stage: mapStage.before, lines: amendableLines(), handovers: amendableHandovers(), arrivals, workflows: [] };
 }
 
-export const noRemovals: MapRemovals = { stationKeys: [], lineKeys: [], handovers: [], arrivals: [] };
+export const noRemovals: MapRemovals = { stationKeys: [], lineKeys: [], handovers: [], arrivals: [], workflowKeys: [] };
 
 export function amendment(changes: Partial<WorkflowMapAmendment>): WorkflowMapAmendment {
 	return { stage: mapStage.before, ...noAmendment, ...changes, remove: { ...noAmendment.remove, ...changes.remove } };

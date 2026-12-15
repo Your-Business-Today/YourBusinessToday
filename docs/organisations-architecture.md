@@ -251,6 +251,15 @@ listed and shown only where Your Business Brain is open to the person, as Domain
   Before has it done, and a hand-over at such a station as the Before has it, so it changes the moment the
   AI-first map is filed again with a station gone live. A planned station the Before never held stays as filed.
   Nobody marks or confirms Current, and `read_workflow_map` gives it between the other two.
+- **Named workflows.** A workflow is one named run of work through the map's stations: its key, its name, what
+  starts it, the outcome it ends in and its stations in order. It is filed with the map as part of the same
+  version (`workflow_map_workflows`, migration 0461, written by `file_workflow_map_with_workflows` in the map's own
+  transaction), so a workflow never names a station its map does not hold: the connector refuses it
+  (`validateMapWorkflows`), an amendment that would leave one stranded is refused (`refuseStrayWorkflowStations`),
+  and the database's function refuses it last. A whole map filed without `workflows` keeps the workflows of the
+  version before it (`keepFiledWorkflows`); `amend_workflow_map` puts and removes them by key. The Workflows tab
+  lists the workflows of the business today, each as Not started, Part live or Live by how many of its stations
+  are done in our products (`workflowsToday`), and the workflow map run asks for them.
 - **One row of tabs when there is something to compare:** Before, Current, AI-first and What changes, whose table lists
   each task that moves into one of our products and each hand-over that stops going wrong
   (`workflowMapChanges.ts`). With only a Before filed it is drawn alone, with no tabs; with none, the page

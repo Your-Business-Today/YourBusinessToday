@@ -33,7 +33,7 @@ export const callingListBefore: WorkflowMapVersion = {
 		{ fromKey: 'build-list', toKey: 'make-call', handedOver: 'the list', goesWrong: 'The list is out of date.' },
 		{ fromKey: 'read-bills', toKey: 'confirm-error', handedOver: 'the likely errors', goesWrong: 'Errors are missed.' }
 	],
-	arrivals: []
+	arrivals: [], workflows: []
 };
 
 /** The same retailer with a planned Calling list, named only where it is done, and a live claims workbench. */
@@ -56,5 +56,5 @@ export const callingListAfter: WorkflowMapVersion = {
 		line('customer', 'Customer', lineKind.outsideParty, [station('send-bills')])
 	],
 	handovers: [{ fromKey: 'build-list', toKey: 'make-call', handedOver: 'the list', goesWrong: null }],
-	arrivals: []
+	arrivals: [], workflows: []
 };

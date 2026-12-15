@@ -27,7 +27,7 @@ const map: WorkflowMapVersion = {
 		{ fromKey: 'price-job', toKey: 'book-costs', handedOver: 'the priced job', goesWrong: 'Prices arrive by email and are retyped.' },
 		{ fromKey: 'send-quote', toKey: 'chase', handedOver: 'the quote', goesWrong: null }
 	],
-	arrivals: []
+	arrivals: [], workflows: []
 };
 
 describe('the services a confirmed workflow map suggests', () => {

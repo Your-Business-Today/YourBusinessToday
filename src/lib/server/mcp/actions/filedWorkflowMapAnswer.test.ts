@@ -9,7 +9,7 @@ const draft: WorkflowMapDraft = {
 	stage: 'after',
 	lines: [{ key: 'office', name: 'Office', kind: 'role', stations: [] }],
 	handovers: [],
-	arrivals: []
+	arrivals: [], workflows: []
 };
 
 describe('the answer to filing a workflow map', () => {

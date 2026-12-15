@@ -1,5 +1,6 @@
 import { mapConceptsNotSpecimens, mapShapeSentence } from '$lib/data/workflowMap/workflowMapWords';
 import { isRefused } from '$lib/server/filing/filedText';
+import { keepFiledWorkflows } from '$lib/server/workflowMap/keepFiledWorkflows';
 import { validateWorkflowMap } from '$lib/server/workflowMap/validateWorkflowMap';
 import { objectSchema } from '../actionTypes';
 import { amendWorkflowMapActionName } from './amendWorkflowMapActionName';
@@ -9,6 +10,7 @@ import { filedWorkflowMapAnswer } from './filedWorkflowMapAnswer';
 import { readWorkflowMapAnswer } from './readWorkflowMapAnswer';
 import { organisationIdField } from './organisationDetailsFields';
 import { mapViewField } from './mapViewField';
+import { mapWorkflowsField } from './mapWorkflowFields';
 import { workflowMapFields } from './workflowMapFields';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -30,7 +32,7 @@ export const workflowMapActions: McpAction[] = [
 			`files today's map as after only. Once the client confirms a Before it is frozen and no further Before is filed; ` +
 			`the AI-first map is filed again as each product ships. Current is never filed: it is worked out from the two. ${mapShapeSentence} ${mapConceptsNotSpecimens} File it on the person's yes. ` +
 			'Every value is checked against its limit and refused, never cut.',
-		inputSchema: objectSchema({ organisationId: organisationIdField, ...workflowMapFields }, ['organisationId', 'stage', 'lines']),
+		inputSchema: objectSchema({ organisationId: organisationIdField, ...workflowMapFields, workflows: mapWorkflowsField }, ['organisationId', 'stage', 'lines']),
 		run: async (caller, input) => fileMap(caller, input)
 	},
 	{
@@ -54,7 +56,10 @@ export const workflowMapActions: McpAction[] = [
 async function fileMap(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
 	const organisation = await contextOrganisation(caller, input);
 	if (typeof organisation === 'string') return organisation;
-	const draft = validateWorkflowMap(input);
+	const given = validateWorkflowMap(input);
+	if (isRefused(given)) return given.refusal;
+	const isNamingWorkflows = input.workflows !== undefined && input.workflows !== null;
+	const draft = isNamingWorkflows ? given : await keepFiledWorkflows(caller.supabase, organisation.id, given);
 	if (isRefused(draft)) return draft.refusal;
 	const filed = await fileCheckedWorkflowMap(caller, organisation, draft);
 	if (typeof filed === 'string') return filed;

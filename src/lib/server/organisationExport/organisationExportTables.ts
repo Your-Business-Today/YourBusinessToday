@@ -47,6 +47,7 @@ const tablesKeptUnderAParent: ExportedTable[] = [
 	underAParent('workflow_map_lines', 'version_id', mapVersions),
 	underAParent('workflow_map_stations', 'version_id', mapVersions),
 	underAParent('workflow_map_arrivals', 'version_id', mapVersions),
+	underAParent('workflow_map_workflows', 'version_id', mapVersions),
 	underAParent('workflow_map_handovers', 'version_id', mapVersions),
 	underAParent('workflow_map_confirmations', 'version_id', mapVersions),
 	underAParent('workflow_map_station_reviews', 'station_id', mapStations, mapVersions),

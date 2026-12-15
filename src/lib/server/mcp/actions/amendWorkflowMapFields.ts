@@ -1,4 +1,5 @@
 import { workflowMapLimits as limits } from '$lib/data/workflowMap/workflowMapLimits';
+import { amendedWorkflowsField } from './mapWorkflowFields';
 import { objectSchema, textField } from '../actionTypes';
 import { arrivalSchema, handoverSchema, lineFields, mapStageField, stationFields } from './workflowMapFields';
 
@@ -57,7 +58,9 @@ export const amendWorkflowMapFields = {
 		items: arrivalSchema,
 		description: 'Arrivals to put: the same thing arriving at the same station replaces the one held'
 	},
-	removeStations: keysField('The keys of stations to remove; their hand-overs and arrivals go with them', limits.mostStations),
+	workflows: amendedWorkflowsField,
+	removeWorkflows: keysField('The keys of workflows to remove; their stations stay on the map', limits.mostWorkflows),
+	removeStations: keysField('The keys of stations to remove; their hand-overs and arrivals go with them, and a workflow that names one is put again without it or removed in the same amendment', limits.mostStations),
 	removeLines: keysField('The keys of lines to remove, each empty once this amendment has removed or moved its stations', limits.mostLines),
 	removeHandovers: {
 		type: 'array',

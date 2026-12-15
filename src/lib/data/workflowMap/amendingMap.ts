@@ -1,15 +1,16 @@
-import type { MapArrival, MapHandover, MapLine, MapStation, WorkflowMapDraft } from './workflowMap';
+import type { MapArrival, MapHandover, MapLine, MapStation, MapWorkflow, WorkflowMapDraft } from './workflowMap';
 import type { AmendmentRefusal, ArrivalAt, HandoverEnds, MapChanges } from './workflowMapAmendment';
 
 /** A version being amended: a copy of the latest one, changed step by step, with what each step did. */
-export type AmendingMap = MapChanges & { lines: MapLine[]; handovers: MapHandover[]; arrivals: MapArrival[] };
+export type AmendingMap = MapChanges & { lines: MapLine[]; handovers: MapHandover[]; arrivals: MapArrival[]; workflows: MapWorkflow[] };
 
 export type AmendingStep = AmendmentRefusal | null;
 
 export function startAmending(latest: WorkflowMapDraft): AmendingMap {
 	const lines = latest.lines.map((line) => ({ ...line, stations: [...line.stations] }));
 	const noChanges: MapChanges = { added: [], replaced: [], moved: [], removed: [], removedWith: [] };
-	return { lines, handovers: [...latest.handovers], arrivals: [...latest.arrivals], ...noChanges };
+	const { handovers, arrivals, workflows } = latest;
+	return { lines, handovers: [...handovers], arrivals: [...arrivals], workflows: [...workflows], ...noChanges };
 }
 
 export function changesOf({ added, replaced, moved, removed, removedWith }: AmendingMap): MapChanges {

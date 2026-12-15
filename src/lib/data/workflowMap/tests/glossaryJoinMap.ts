@@ -46,5 +46,5 @@ export const glossaryJoinMap: WorkflowMapVersion = {
 		{ key: 'office', name: 'Office', kind: 'role', stations: [station('chase-payment', { takesIn: ['Payment reminder'], producesThings: ['invoice'] })] }
 	],
 	handovers: [{ fromKey: 'bill-client', toKey: 'chase-payment', handedOver: 'Sent invoice', goesWrong: null }],
-	arrivals: []
+	arrivals: [], workflows: []
 };
