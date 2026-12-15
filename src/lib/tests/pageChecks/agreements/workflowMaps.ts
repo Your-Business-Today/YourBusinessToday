@@ -65,7 +65,7 @@ export const companyWorkflowMapAgreement: PageAgreement = {
 export const portalWorkflowMapAgreement: PageAgreement = {
 	route: '/portal/workflow-map',
 	agreed:
-		'A client contact\'s own workflow map: Before, Current and AI-first with the named workflows and what changes, each station of a filed map marked right or not right, and the map confirmed. The Current map is worked out, so it takes no marks. Above the map, their quote once it is sent, with the press that opens their own signing page while it waits on them.',
+		'A client contact\'s own workflow map: Before, Current and AI-first with the named workflows and what changes, each station of a filed map marked right or not right, and the map confirmed. The Current map is worked out, so it takes no marks. Above the map, their quote once it is sent, with the press that opens their own signing page while it waits on them. Under the map, once they have answered our questions, their savings on software, people and time, the meeting\'s own figures.',
 	visits: [
 		{
 			name: 'a contact with a Before and an AI-first map to check',
@@ -78,12 +78,12 @@ export const portalWorkflowMapAgreement: PageAgreement = {
 			rowsAreOnlyRead: mapsAreRead
 		},
 		{
-			name: 'a contact whose quote waits on their answer',
+			name: 'a contact whose quote waits on their answer, with their savings',
 			address: '/portal/workflow-map',
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => madeUpTogether(withClientMaps(portalBillingHolding(), madeUpClientId), { tables: leadViewTables(madeUpClientId, clientOrganisationId) }),
-			mustShow: ['Your quote', 'Portal set-up and support, version 1', 'Your quote is waiting on your answer.', 'Sent 2 Dec 2026'],
+			mustShow: ['Your quote', 'Portal set-up and support, version 1', 'Your quote is waiting on your answer.', 'Sent 2 Dec 2026', 'What it gives back', 'Net a year, after the fee'],
 			mustOffer: ['Read and answer your quote', 'Confirm it is right'],
 			rowsAreOnlyRead: mapsAreRead
 		}

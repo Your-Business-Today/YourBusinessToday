@@ -22,9 +22,23 @@ const signingRequest: MadeUpRow = {
 	sent_by: null, sent_at: sentAt, withdrawn_at: null, completed_at: null, signed_version_number: null, document_signers: [signerAwaited]
 };
 
+const answersTyped = { bookingHours: 6, quotingHours: 4, invoicingHours: 3, busiestRoleBand: '£25,000 to £35,000', jobManagementSpend: 120 };
+
+export const madeUpMeetingId = '79797979-7979-4979-8979-000000000006';
+
+/** A firm that replied to an approach and typed its answers before its meeting. */
+export function repliedAndAnswered(clientId: string): MadeUpRow {
+	return {
+		id: madeUpMeetingId, approach_id: '79797979-7979-4979-8979-000000000007', company_number: '01234567', client_id: clientId,
+		to_email: madeUpViewer.email, reply_summary: 'Wants to hear more.', replied_at: '2026-11-25T09:00:00Z', token: 'made-up-token',
+		invited_at: '2026-11-25T09:05:00Z', reminded_at: null, answered_at: '2026-11-27T14:00:00Z', answers: answersTyped,
+		meeting_at: '2026-12-01T10:00:00Z', meeting_place: 'video_call'
+	};
+}
+
 /**
  * What a lead's own login reads beside its maps: the brain of its organisation, a quote sent to the signed-in contact and
- * still waiting on them, and the day its people first opened the AI-first map.
+ * still waiting on them, the answers it typed before its meeting, and the day its people first opened the AI-first map.
  */
 export function leadViewTables(clientId: string, organisationId: string): MadeUpData['tables'] {
 	const quote = {
@@ -35,6 +49,7 @@ export function leadViewTables(clientId: string, organisationId: string): MadeUp
 		...businessBrainTablesOf(organisationId),
 		lead_quotes: [quote],
 		lead_quote_sendings: [{ lead_quote_id: quoteId, document_id: documentId, document_signing_requests: signingRequest }],
+		pre_onboarding_invitations: [repliedAndAnswered(clientId)],
 		ai_first_map_first_views: [{ organisation_id: organisationId, first_seen_at: '2026-12-03T09:30:00Z', seen_by: madeUpViewer.id }]
 	};
 }

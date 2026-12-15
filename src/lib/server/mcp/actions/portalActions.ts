@@ -5,6 +5,7 @@ import { portalPeopleActions } from './portalPeopleActions';
 import { portalQuoteActions } from './portalQuoteActions';
 import { portalRequestReadActions } from './portalRequestReadActions';
 import { portalRequestWriteActions } from './portalRequestWriteActions';
+import { portalSavingsActions } from './portalSavingsActions';
 import { portalWorkflowMapActions } from './portalWorkflowMapActions';
 import type { McpAction } from '../actionTypes';
 
@@ -16,6 +17,7 @@ export const portalActions: McpAction[] = [
 	...portalBrainActions,
 	...portalQuoteActions,
 	...portalExportActions,
+	...portalSavingsActions,
 	...portalPeopleActions,
 	...portalBillingActions
 ];
