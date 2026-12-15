@@ -31,6 +31,7 @@ import type { PageAgreement } from './pageAgreement';
 import { jbbArchiveDefectAgreement, jbbArchiveDefectsAgreement } from './jbbArchiveDefects';
 import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } from './jbbArchiveBuildingControl';
 import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
+import { jbbArchiveRightToWorkAgreement, jbbArchiveTrainingAgreement, jbbArchiveWorkstationsAgreement } from './jbbArchiveFormsRegisters';
 import { jbbArchiveFormsAgreements } from './jbbArchiveForms';
 import { jbbArchiveMarketingAgreement, jbbArchiveStrategiesAgreement, jbbArchiveStrategyAgreement } from './jbbArchiveSales';
 import { jbbArchiveCommunicationsAgreements } from './jbbArchiveCommunications';
@@ -64,6 +65,9 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveWeekPlannerAgreement,
 	jbbArchiveComplianceAgreement,
 	jbbArchiveEmergencyContactsAgreement,
+	jbbArchiveRightToWorkAgreement,
+	jbbArchiveTrainingAgreement,
+	jbbArchiveWorkstationsAgreement,
 	jbbArchiveValuationAgreement,
 	jbbArchivePaymentCertificatesAgreement,
 	jbbArchiveReconciliationAuditAgreement,
