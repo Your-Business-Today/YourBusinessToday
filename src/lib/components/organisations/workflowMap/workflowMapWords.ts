@@ -10,7 +10,7 @@ export function workflowMapMessages(organisationName: string) {
 			'The workflow map is kept beside the domain in the brain, so it shows here once the brain is on.',
 		noMap: `No workflow map has been filed for ${organisationName} yet. Say "${workflowMapRequest}" to your Claude to start one.`,
 		chooseStation: 'Choose a station to see what it takes in, what it produces and where it is done.',
-		noChanges: 'The After changes nothing the Before shows.'
+		noChanges: 'The AI-first map changes nothing the Before shows.'
 	};
 }
 

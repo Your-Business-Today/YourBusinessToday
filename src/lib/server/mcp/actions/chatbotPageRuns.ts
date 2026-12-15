@@ -1,3 +1,5 @@
+import { isPageRetired } from '$lib/data/businessBrainPageKeeping';
+import { readPageKeeping } from '$lib/server/businessBrain/pageKeeping/readPageKeeping';
 import { readBusinessBrainPageWhole } from '$lib/server/businessBrain/readBusinessBrainPageWhole';
 import { readBusinessBrainRevision } from '$lib/server/businessBrain/readBusinessBrainPageHistory';
 import { validateBusinessBrainPageAsked, type BusinessBrainPageAsked } from '$lib/server/businessBrain/validateBusinessBrainReading';
@@ -20,6 +22,9 @@ export async function readChatbotPage(caller: McpCaller, input: Record<string, u
 	const page = await readBusinessBrainPageWhole(caller.supabase, organisation.id, asked.pageId);
 	const isCovered = page !== null && chatbot.parts.includes(page.partKind);
 	if (!isCovered) return refusedReading(noSuchPageThroughChatbot, asked);
+	const keeping = await readPageKeeping(caller.supabase, organisation.id, page.pageId);
+	const isInUse = keeping !== null && !isPageRetired(keeping);
+	if (!isInUse) return refusedReading(noSuchPageThroughChatbot, asked);
 	if (asked.revisionId !== null) return readEarlierVersion(caller, reach, page, asked);
 	return readCurrentVersion(caller, reach, page, asked);
 }

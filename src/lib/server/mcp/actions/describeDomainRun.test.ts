@@ -42,7 +42,7 @@ describe('the domain run', () => {
 
 	it('names today’s map first and has every phrase on it resolved', () => {
 		const walk = describeDomainRun({ ...firstRun, map: contractStackMap });
-		expect(walk).toContain('The workflow map: version 2 of the After map, filed 2026-11-13: 2 lines, 2 stations, 1 hand-overs and 3 phrases');
+		expect(walk).toContain('The workflow map: version 2 of the AI-first map, filed 2026-11-13: 2 lines, 2 stations, 1 hand-overs and 3 phrases');
 		expect(walk).toContain('Read it whole with read_workflow_map first');
 		expect(walk).toContain('say what each is: a record, a record in a status, a detail or an event');
 		expect(walk).not.toContain('none filed');

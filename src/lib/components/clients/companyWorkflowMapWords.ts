@@ -6,6 +6,6 @@ export function companyWorkflowMapMessages(companyName: string) {
 			`No workflow map has been filed for ${companyName} yet. It appears here once one of their people runs ` +
 			'the one prompt from Connect your Claude on their portal and says yes to what their Claude found.',
 		chooseStation: 'Choose a station to see what it takes in, what it produces and where it is done.',
-		noChanges: 'The After changes nothing the Before shows.'
+		noChanges: 'The AI-first map changes nothing the Before shows.'
 	};
 }
