@@ -77,3 +77,6 @@ export const jbbArchivePipelineAgreement: PageAgreement = {
 		notArrivedVisit('/archive/jbb/sales/pipeline')
 	]
 };
+
+/** The lead register, a lead, an estimate and the pipeline, in the order the old portal's side bar reaches them. */
+export const jbbArchiveLeadsAgreements: PageAgreement[] = [jbbArchiveLeadsAgreement, jbbArchiveLeadAgreement, jbbArchiveEstimateAgreement, jbbArchivePipelineAgreement];

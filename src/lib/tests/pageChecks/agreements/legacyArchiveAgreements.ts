@@ -1,12 +1,7 @@
 import { jbbArchiveComplianceAgreement, jbbArchiveEmergencyContactsAgreement } from './jbbArchiveCompliance';
 import { jbbArchiveHomeAgreement, jbbArchiveNotYetAgreement } from './jbbArchive';
 import { jbbArchiveProjectSettingsAgreement, jbbArchiveProjectsAgreement } from './jbbArchiveProjects';
-import {
-	jbbArchiveGeneralRegisterAgreement,
-	jbbArchiveRequestAgreement,
-	jbbArchiveRfiRegisterAgreement,
-	jbbArchiveRfisAgreement
-} from './jbbArchiveRequests';
+import { jbbArchiveGeneralRegisterAgreement, jbbArchiveRequestAgreement, jbbArchiveRfiRegisterAgreement, jbbArchiveRfisAgreement } from './jbbArchiveRequests';
 import { jbbArchiveProgressAgreement, jbbArchiveSiteNotesAgreement, jbbArchiveSitePhotosAgreement } from './jbbArchiveProgress';
 import { jbbArchiveContractorsReportAgreement, jbbArchiveContractorsReportsAgreement } from './jbbArchiveContractorsReports';
 import { jbbArchiveProjectLabourAgreement, jbbArchiveWorkersAgreement } from './jbbArchiveLabour';
@@ -29,7 +24,7 @@ import type { PageAgreement } from './pageAgreement';
 import { jbbArchiveDefectAgreement, jbbArchiveDefectsAgreement } from './jbbArchiveDefects';
 import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } from './jbbArchiveBuildingControl';
 import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
-import { jbbArchiveEstimateAgreement, jbbArchiveLeadAgreement, jbbArchiveLeadsAgreement, jbbArchivePipelineAgreement } from './jbbArchiveLeads';
+import { jbbArchiveLeadsAgreements } from './jbbArchiveLeads';
 import { jbbArchiveMarketingAgreement, jbbArchiveStrategiesAgreement, jbbArchiveStrategyAgreement } from './jbbArchiveSales';
 import { jbbArchiveCommunicationsAgreements } from './jbbArchiveCommunications';
 import { jbbArchivePoliciesAgreement } from './jbbArchivePolicies';
@@ -99,8 +94,5 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveStrategyAgreement,
 	jbbArchiveMarketingAgreement,
 	...jbbArchiveCommunicationsAgreements,
-	jbbArchiveLeadsAgreement,
-	jbbArchiveLeadAgreement,
-	jbbArchiveEstimateAgreement,
-	jbbArchivePipelineAgreement
+	...jbbArchiveLeadsAgreements
 ];
