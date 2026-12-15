@@ -1,3 +1,4 @@
+import { workflowMapAgreements } from './workflowMaps';
 import { booksBankAgreement } from './booksBank';
 import { booksCashflowAgreement } from './booksCashflow';
 import { booksCashflowSnapshotAgreement } from './booksCashflowSnapshot';
@@ -96,5 +97,6 @@ export const agreedPages: PageAgreement[] = [
 	secondStepAgreement,
 	adminAgreement,
 	...tradeReadyAgreements,
-	taxCalculatorAgreement
+	taxCalculatorAgreement,
+	...workflowMapAgreements
 ];
