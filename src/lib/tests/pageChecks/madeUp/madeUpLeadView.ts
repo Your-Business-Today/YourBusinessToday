@@ -38,3 +38,13 @@ export function leadViewTables(clientId: string, organisationId: string): MadeUp
 		ai_first_map_first_views: [{ organisation_id: organisationId, first_seen_at: '2026-12-03T09:30:00Z', seen_by: madeUpViewer.id }]
 	};
 }
+
+/** One write-up the business sent from its own login, kept with its organisation's brain. */
+export function exportSentTables(organisationId: string): MadeUpData['tables'] {
+	const sentFile = {
+		id: '79797979-7979-4979-8979-000000000005', organisation_id: organisationId, filename: 'how-we-work.docx', mime_type: 'application/msword',
+		byte_count: 48000, storage_path: `${organisationId}/how-we-work.docx`, sent_by: madeUpViewer.id, expires_at: '2026-12-02T12:00:00Z',
+		recorded_at: '2026-12-02T10:05:00Z'
+	};
+	return { business_brain_files: [sentFile] };
+}
