@@ -20,7 +20,9 @@ const sessionDoctrine = [
 	'   promise, progress or a status is raised or set in a chat session only on the person’s yes',
 	'   in that chat, and a chat session is never tied off as rule 4 says.',
 	'1. Start with read_latest_messages. Anything addressed to the person you are with, bring to',
-	'   them; post their answer on the same goal or task with post_message. To see everything that',
+	'   them; post their answer on the same goal or task with post_message.',
+	'   A session started for one named task reads that task alone (read_task): it never opens the',
+	'   inbox and brings the person nothing from outside the task. To see everything that',
 	'   needs them in one answer — the asks waiting on them, their to-dos and any open task still in',
 	'   their name — without moving the read marker, call list_waiting_on_me.',
 	'   Whatever needs a person comes back in three kinds, kept apart: information to give, things',
@@ -69,8 +71,9 @@ const sessionDoctrine = [
 	'   left in it. A build finishes the task it was given and never ends by raising a task, a',
 	'   subtask or a follow-on. What this session truly cannot finish stays on the same task, which',
 	'   stays open, and is said once in its message; whoever works it next carries on there.',
-	'   Anything noticed that the task did not ask for is never built and never raised: tell the',
-	'   person in words, and they decide whether it becomes a task. Anything a person has to give',
+	'   Anything noticed that the task did not ask for is never built on it:',
+	'   a fault is raised at once as its own FIX (rule 2), without asking, for the queue to build,',
+	'   and anything else is left unsaid. Anything a person has to give',
 	'   is a message waiting on them (rule 6). Then post one message on the task: what changed, the',
 	'   branch and pull request, which files or records, the decisions and why, and what is left.',
 	'   Then mark it done (update_task_status), unless its pull request does so by itself when it',
@@ -79,7 +82,8 @@ const sessionDoctrine = [
 	'   never for a chat to come back to it. When it is the last open piece of a parent story, mark',
 	'   the parent done too, since nothing else closes it. Marking a task done is never handed to',
 	'   someone else as an ask: whoever finishes the work marks it done. Last, tell the person in',
-	'   chat that the chat can be archived and what is still left. Nothing is deleted on completion.',
+	'   chat that the chat can be archived and what is still left of this task, nothing else.',
+	'   Nothing is deleted on completion.',
 	...filesDoctrine
 ];
 
