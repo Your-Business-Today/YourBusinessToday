@@ -38,7 +38,7 @@ export type ArchivedRightToWorkCheck = {
 };
 
 /** A check from its archived row, each choice in the register's words. */
-export function archivedRightToWorkCheckOf(fields: Record<string, string>): ArchivedRightToWorkCheck {
+export function rightToWorkCheckOf(fields: Record<string, string>): ArchivedRightToWorkCheck {
 	const routeCode = fields.Route ?? '';
 	return {
 		checkId: fields.RightToWorkCheckId ?? '',

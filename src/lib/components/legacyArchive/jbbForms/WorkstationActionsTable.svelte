@@ -22,6 +22,7 @@
 
 <RecordsTable label="Workstation actions" {columns} rows={actions} keyOf={(action) => action.actionId} emptyMessage="Nothing to sort out.">
 	{#snippet cells(action)}
+		{@const { standing } = action}
 		<RecordsCell label="Who">
 			{action.personName}
 			<a href={assessmentHrefOf(action)} class="block text-xs underline">The assessment</a>
@@ -29,7 +30,7 @@
 		<RecordsCell label="Workstation" isWideOnly>{action.workstation}</RecordsCell>
 		<RecordsCell label="To sort out">{action.action}</RecordsCell>
 		<RecordsCell label="Raised" isWideOnly>{keptDateOf(action.raisedOn)}</RecordsCell>
-		<RecordsCell label="Standing"><Badge label={action.standing.label} tone={action.standing.tone} /></RecordsCell>
+		<RecordsCell label="Standing"><Badge label={standing.label} tone={standing.tone} /></RecordsCell>
 		<RecordsCell label="What was done" isWideOnly>
 			{action.note}<span class="block text-xs text-ink-subtle">{action.resolvedByEmail}</span>
 		</RecordsCell>

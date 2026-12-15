@@ -1,4 +1,4 @@
-import { readRightToWorkRegisterIn } from '$lib/server/legacyArchives/jbb/forms/formsRegistersReader';
+import { readRightToWorkIn } from '$lib/server/legacyArchives/jbb/forms/formsRegistersReader';
 import { filterAskedFor, filterTabsOf } from '$lib/legacyArchives/jbb/forms/registerFilters';
 import { keptDayOf } from '$lib/legacyArchives/jbb/labour/labourFigures';
 import { needsALookOf } from '$lib/legacyArchives/jbb/forms/rightToWorkStanding';
@@ -10,7 +10,7 @@ export const load: PageServerLoad = async ({ locals, parent, url }) => {
 	const filter = filterAskedFor(url, rightToWorkFilters);
 	if (archive === null) return { asAtDay: '', checks: [], evidenceFileNames: {}, needsALook: '', tabs: [], selectedKey: filter.key };
 	const asAtDay = keptDayOf(archive.exportBuiltAt);
-	const { checks, evidenceFileNames } = await readRightToWorkRegisterIn(locals.supabase, archive);
+	const { checks, evidenceFileNames } = await readRightToWorkIn(locals.supabase, archive);
 	return {
 		asAtDay,
 		checks: checks.filter(filter.keeps),

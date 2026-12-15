@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { archivedRightToWorkCheckOf } from './archivedRightToWorkCheck';
+import { rightToWorkCheckOf } from './archivedRightToWorkCheck';
 import { archivedTrainingRecordOf, byExpiry, chaseTextOf, trainingStandingOf } from './archivedTrainingRecord';
 import { archivedWorkstationActionOf, inQueueOrder } from './archivedWorkstationAction';
 import { expiryOf, needsALookOf, outcomeOf } from './rightToWorkStanding';
@@ -8,7 +8,7 @@ import { routeLineOf } from './rightToWorkWords';
 import { madeUpFormsTables } from '$lib/tests/pageChecks/madeUp/madeUpJbbArchiveForms';
 
 const asAtDay = '2026-12-10';
-const checks = madeUpFormsTables.RightToWorkChecks.map(archivedRightToWorkCheckOf);
+const checks = madeUpFormsTables.RightToWorkChecks.map(rightToWorkCheckOf);
 const [sam, alex, kit] = checks;
 const records = madeUpFormsTables.TrainingRecords.map(archivedTrainingRecordOf);
 

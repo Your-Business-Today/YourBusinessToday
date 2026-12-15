@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { archivedRightToWorkCheckOf, type ArchivedRightToWorkCheck } from '$lib/legacyArchives/jbb/forms/archivedRightToWorkCheck';
+import { rightToWorkCheckOf, type ArchivedRightToWorkCheck } from '$lib/legacyArchives/jbb/forms/archivedRightToWorkCheck';
 import { archivedTrainingRecordOf, byExpiry, type ArchivedTrainingRecord } from '$lib/legacyArchives/jbb/forms/archivedTrainingRecord';
 import { archivedWorkstationActionOf, inQueueOrder, type ArchivedWorkstationAction } from '$lib/legacyArchives/jbb/forms/archivedWorkstationAction';
 import { readFieldsOf, readFileIdsOf } from '../progress/progressTables';
@@ -16,9 +16,9 @@ const fileNamesOf = (uploads: Record<string, string>[]): Record<string, string> 
 	Object.fromEntries(uploads.map((upload) => [upload.FormUploadId ?? '', upload.FileName ?? '']));
 
 /** The right to work register with the name of each check's evidence; the evidence itself is never opened from here. */
-export async function readRightToWorkRegisterIn(supabase: SupabaseClient, archive: LegacyArchive) {
+export async function readRightToWorkIn(supabase: SupabaseClient, archive: LegacyArchive) {
 	const [rows, uploads] = await Promise.all([readFieldsOf(supabase, archive.id, FormsTables.rightToWorkChecks), readUploadsIn(supabase, archive)]);
-	const checks: ArchivedRightToWorkCheck[] = rows.map(archivedRightToWorkCheckOf).sort((one, other) => one.personName.localeCompare(other.personName));
+	const checks: ArchivedRightToWorkCheck[] = rows.map(rightToWorkCheckOf).sort((one, other) => one.personName.localeCompare(other.personName));
 	return { checks, evidenceFileNames: fileNamesOf(uploads) };
 }
 
