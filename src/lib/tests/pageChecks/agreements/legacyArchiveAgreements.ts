@@ -26,6 +26,8 @@ import { jbbArchiveCompanyCalendarAgreement, jbbArchiveProjectActivityAgreement,
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
 import type { PageAgreement } from './pageAgreement';
+import { jbbArchiveDefectAgreement, jbbArchiveDefectsAgreement } from './jbbArchiveDefects';
+import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } from './jbbArchiveBuildingControl';
 
 /** The pages that read an old system's archive: its raw tables and files, and the old portal rebuilt over them. */
 export const legacyArchiveAgreements: PageAgreement[] = [
@@ -75,5 +77,9 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveProjectActivityAgreement,
 	jbbArchiveProjectCalendarAgreement,
 	jbbArchiveCompanyCalendarAgreement,
-	jbbArchiveUsefulInformationAgreement
+	jbbArchiveUsefulInformationAgreement,
+	jbbArchiveDefectsAgreement,
+	jbbArchiveDefectAgreement,
+	jbbArchiveBuildingControlAgreement,
+	jbbArchiveInspectionAgreement
 ];
