@@ -2,7 +2,7 @@ import { agentSkillCadences } from '$lib/data/agentSkills/agentSkillCadence';
 import { serviceCostsKey, serviceCostsPrompt } from './serviceCostsPrompt';
 import type { AgentSkill } from '../agentSkill';
 
-const isExpectedOnNoProjectByItself = () => false;
+const isExpectedNowhere = () => false;
 
 /** Each service's monthly cost and payer, read from the companies' bills into the services register (Jeremy, 14 Dec 2026). */
 export const serviceCostsSkill: AgentSkill = {
@@ -13,7 +13,7 @@ export const serviceCostsSkill: AgentSkill = {
 		'and flags any service paid by a company other than the one that should pay.',
 	prompt: serviceCostsPrompt,
 	startingCadence: agentSkillCadences.monthly,
-	isExpectedOn: isExpectedOnNoProjectByItself,
+	isExpectedOn: isExpectedNowhere,
 	needsReportLink: false,
 	command: {
 		name: 'ybt-service-costs',

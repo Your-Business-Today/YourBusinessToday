@@ -14,7 +14,7 @@ function describeBill(cost: ServiceCostEntry, nameOf: (organisationId: string) =
 function describeLine(line: ServiceCostLine, nameOf: (organisationId: string) => string): string[] {
 	const shouldPay = line.shouldPay === null ? noShouldPay : `should pay: ${line.shouldPay}`;
 	const flag = line.isPaidByWrongCompany ? ` — ${wrongCompanyFlag}` : '';
-	if (line.costs.length === 0) return [`- ${line.title} (${line.service}): no bill this month; ${shouldPay}`];
+	if (!line.hasBills) return [`- ${line.title} (${line.service}): no bill this month; ${shouldPay}`];
 	const heading = `- ${line.title} (${line.service}): ${formatPoundsAndPence(line.total)}, paid by ${line.paidBy.join(' and ')}; ${shouldPay}${flag}`;
 	return [heading, ...line.costs.map((cost) => describeBill(cost, nameOf))];
 }

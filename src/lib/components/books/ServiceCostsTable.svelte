@@ -13,7 +13,7 @@
 
 	const notSet = 'Not set';
 	const wrongCompany = 'Paid by the wrong company';
-	const billed = $derived(lines.filter((line) => line.costs.length > 0));
+	const billed = $derived(lines.filter((line) => line.hasBills));
 	const columns: RecordsColumn<ServiceCostLine>[] = [
 		{ key: 'service', label: 'Service', sortValue: (line) => line.title },
 		{ key: 'paidBy', label: 'Paid by', sortValue: (line) => line.paidBy.join(', ') },

@@ -8,7 +8,8 @@ const lettingsId = '56565656-5656-4656-8656-000000000001';
 /** The month the services register visits open on. */
 export const madeUpServiceCostMonth = '2026-11';
 
-const ownOrganisations = madeUpStaffMember.tables?.organisations ?? [];
+const { tables: staffTables } = madeUpStaffMember;
+const ownOrganisations = staffTables.organisations;
 
 const lettings = {
 	id: lettingsId,

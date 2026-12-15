@@ -16,6 +16,7 @@ export type ServiceCostLine = {
 	service: ServiceKey;
 	title: string;
 	costs: ServiceCostEntry[];
+	hasBills: boolean;
 	total: number;
 	paidBy: string[];
 	shouldPay: string | null;
@@ -37,6 +38,7 @@ function lineOf(service: RegisterService, { costs, shouldPayBy, companyNames }: 
 		service: service.key,
 		title: service.title,
 		costs: own,
+		hasBills: own.length > 0,
 		total: sumMoney(own.map((cost) => cost.amount)),
 		paidBy: payerIds.map(nameOf),
 		shouldPay: shouldPayId === null ? null : nameOf(shouldPayId),
