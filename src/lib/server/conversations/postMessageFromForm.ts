@@ -4,6 +4,7 @@ import { fail } from '@sveltejs/kit';
 import { getPeopleOnProject } from '$lib/server/members/getPeopleOnProject';
 import { messageFormRefusal, readMessageForm } from './readMessageForm';
 import { postMessage } from './postMessage';
+import { unmarkedAskWarningFor } from './unmarkedAskWarningFor';
 import type { ConversationSubject } from './conversationSubject';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -28,5 +29,7 @@ export async function postMessageFromForm(
 	}
 	const origin = { postedVia: postedViaChannels.site, awaiting, askKind: submission.askKind };
 	await postMessage(supabase, subject, authorAccountId, submission.body, origin);
-	return {};
+	const waitingOnId = awaiting?.accountId ?? null;
+	const warning = await unmarkedAskWarningFor(supabase, { projectId, body: submission.body, writerId: authorAccountId, waitingOnId });
+	return warning === '' ? {} : { message: warning };
 }
