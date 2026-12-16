@@ -23,6 +23,7 @@ import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDa
 import { jbbArchiveOfficeAgreements } from './jbbArchiveOfficeAgreements';
 import type { PageAgreement } from './pageAgreement';
 import { jbbArchiveDefectAgreement, jbbArchiveDefectsAgreement } from './jbbArchiveDefects';
+import { jbbArchiveDocumentAgreement, jbbArchiveDocumentsAgreement } from './jbbArchiveDocuments';
 import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } from './jbbArchiveBuildingControl';
 import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
 
@@ -76,6 +77,8 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveCompanyCalendarAgreement,
 	jbbArchiveUsefulInformationAgreement,
 	jbbArchiveDefectsAgreement,
+	jbbArchiveDocumentsAgreement,
+	jbbArchiveDocumentAgreement,
 	jbbArchiveDefectAgreement,
 	jbbArchiveBuildingControlAgreement,
 	jbbArchiveInspectionAgreement,
