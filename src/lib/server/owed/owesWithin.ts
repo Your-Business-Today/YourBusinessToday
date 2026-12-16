@@ -1,4 +1,4 @@
-import { isOnScopeProjects, isTodoInScope, type CompanyScope } from './companyScope';
+import { isAskOnScopeProjects, isOnScopeProjects, isTodoInScope, type CompanyScope } from './companyScope';
 import type { WhatPersonOwes } from './whatPersonOwes';
 
 type OwedTaskLists = Pick<WhatPersonOwes, 'assigned' | 'followUps' | 'named'>;
@@ -12,7 +12,7 @@ export function owedTasksWithin<Owed extends OwedTaskLists>(owed: Owed, scope: C
 
 /** What is owed narrowed to a scope by the same rules the reading of it follows. */
 export function owesWithin<Owed extends OwedLists>(owes: Owed, scope: CompanyScope): Owed {
-	const questions = owes.questions.filter((question) => isOnScopeProjects(question, scope));
+	const questions = owes.questions.filter((question) => isAskOnScopeProjects(question, scope));
 	const todos = owes.todos.filter((todo) => isTodoInScope(todo, scope));
 	return { ...owedTasksWithin(owes, scope), questions, todos };
 }
