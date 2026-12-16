@@ -8,7 +8,7 @@ export const privacyCookieSections: LegalSection[] = [
 			'These are the only cookies the site sets. Each one either keeps you signed in or remembers a choice you made on the site. None is used for advertising or to follow you around the web, and no one else sets cookies through our site, which is why no banner asks you to accept them.',
 			'A visitor who never signs in gets none of them, unless they choose a light or dark look for the site.'
 		],
-		listItems: siteCookies.map(describeSiteCookie)
+		namedItems: siteCookies.map(describeSiteCookie)
 	},
 	{
 		heading: 'What stays in your browser',

@@ -3,9 +3,9 @@ export type SeenBox = { left: number; top: number; right: number; bottom: number
 
 /**
  * One run of words a person can see, the box of each line it is drawn on, whether part of it is hidden with nothing
- * to say so, and whether it stays put while the page scrolls beneath it.
+ * to say so, whether it stays put while the page scrolls beneath it, and whether the page sets it as code on purpose.
  */
-export type SeenText = { words: string; lines: SeenBox[]; isCutOff: boolean; isPinned: boolean };
+export type SeenText = { words: string; lines: SeenBox[]; isCutOff: boolean; isPinned: boolean; isShownAsCode: boolean };
 
 /** A number standing by itself on the page, and the words that say what it counts, blank when nothing does. */
 export type SeenFigure = { figure: string; label: string };

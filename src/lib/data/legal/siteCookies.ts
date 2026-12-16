@@ -3,6 +3,7 @@ import { projectsTabCookie } from '$lib/data/projectsTab';
 import { pickedOrganisationCookie, pickedProjectsCookie } from '$lib/data/sideBarPickCookies';
 import { portalOrganisationCookie } from '$lib/portal/portalVisitor';
 import { themeCookieName } from '$lib/theme/themeChoice';
+import type { LegalNamedItem } from '$lib/data/legalDocument';
 
 /** A cookie the site sets, as the privacy statement describes it. */
 export type SiteCookie = {
@@ -58,6 +59,7 @@ export const siteCookies: SiteCookie[] = [
 	}
 ];
 
-export function describeSiteCookie(cookie: SiteCookie): string {
-	return `${cookie.name}: ${cookie.whatItDoes}. Lasts ${cookie.howLongItLasts}.`;
+/** A cookie as the privacy statement lists it: its name, then what it does and how long it lasts. */
+export function describeSiteCookie(cookie: SiteCookie): LegalNamedItem {
+	return { name: cookie.name, description: `${cookie.whatItDoes}. Lasts ${cookie.howLongItLasts}.` };
 }
