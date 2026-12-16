@@ -1,3 +1,4 @@
+import { companyDetails } from '$lib/data/companyDetails';
 import { portalHosting, siteHosting } from '$lib/data/legal/hostingStatement';
 import { themeCookieName } from '$lib/theme/themeChoice';
 import { madeUpStaffMember } from '../madeUp/madeUpStaffMember';
@@ -22,4 +23,21 @@ export const securityPageAgreement: PageAgreement = {
 	route: '/security',
 	agreed: 'The trust and security page for staff: where a client’s data lives, who can get in, AI, the providers we use and what happens if something goes wrong.',
 	visits: [{ name: 'with no facts recorded yet', address: '/security', isSignedIn: true, isEmpty: false, madeUp: () => madeUpStaffMember, mustShow: ['Where your data lives', ...whereThingsRun], mustOffer: [] }]
+};
+
+export const complaintsPageAgreement: PageAgreement = {
+	route: '/complaints',
+	agreed:
+		'The complaints procedure, public and with no sign-in: where to write, how quickly we acknowledge and answer, and who reviews it if the person is still unhappy.',
+	visits: [
+		{
+			name: 'as anyone sees it',
+			address: '/complaints',
+			isSignedIn: false,
+			isEmpty: false,
+			madeUp: () => nothingMadeUp,
+			mustShow: ['How to complain', companyDetails.consultingEmail, 'If you are still unhappy'],
+			mustOffer: []
+		}
+	]
 };

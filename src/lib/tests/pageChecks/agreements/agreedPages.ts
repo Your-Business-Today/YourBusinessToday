@@ -17,8 +17,7 @@ import { booksNewInvoiceAgreement, booksNewScheduleAgreement } from './booksNewI
 import { booksReportsAgreement } from './booksReports';
 import { clientsAgreement } from './clients';
 import { pickedFirmAgreement, pipelineAgreement } from './pipeline';
-import { companyPageAgreement, privacyPageAgreement, securityPageAgreement } from './hostingPages';
-import { complaintsPageAgreement } from './complaintsPage';
+import { companyPageAgreement, complaintsPageAgreement, privacyPageAgreement, securityPageAgreement } from './hostingPages';
 import { organisationDocumentAgreement, projectDocumentAgreement } from './documentSigning';
 import { ideasAgreement } from './ideas';
 import { leadsAgreement } from './leads';
