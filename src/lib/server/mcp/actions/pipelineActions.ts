@@ -1,10 +1,12 @@
 import { describeFirmCardText, describePipelineView } from '$lib/data/pipeline/describePipeline';
 import { describeRoute } from './describeNetwork';
+import { describeSendsLeft } from '$lib/data/approaches/describeDailyLimit';
 import { isPipelineStage, openingStage, shownStages } from '$lib/data/pipeline/pipelineStages';
 import { googleSearchesOf } from '$lib/data/pipeline/googleSearches';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { findFirmCard } from '$lib/server/pipeline/findFirmCard';
 import { readPipeline } from '$lib/server/pipeline/readPipeline';
+import { readTodaysSending } from '$lib/server/approaches/readTodaysSending';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
@@ -19,7 +21,7 @@ export const pipelineActions: McpAction[] = [
 		isWrite: false,
 		summary:
 			'the sales Pipeline as its page shows it: every picked firm counted by stage (researching, ready to send, sent, replied, ' +
-			'meeting booked), the firms at one stage, or, with companyNumber, one firm’s card in full: its findings, the warmest way in and its email',
+			'meeting booked) with how many sends are left today, the firms at one stage, or, with companyNumber, one firm’s card in full: its findings, the warmest way in and its email',
 		guidance: 'Read it before working the pipeline. The same server reading is behind the page at /clients/pipeline.',
 		inputSchema: objectSchema({
 			stage: { type: 'string', enum: [...shownStages, 'skipped'], description: `The stage to list, ${openingStage} when left out` },
@@ -34,7 +36,8 @@ async function readPipelineAnswer(caller: McpCaller, input: Record<string, unkno
 	if (companyNumber !== '') return readCard(caller, companyNumber);
 	const stage = readText(input, 'stage') || openingStage;
 	if (!isPipelineStage(stage)) return stageRefusal;
-	return describePipelineView(await readPipeline(caller.supabase, stage));
+	const [view, sending] = await Promise.all([readPipeline(caller.supabase, stage), readTodaysSending(caller.supabase)]);
+	return [describeSendsLeft(sending), describePipelineView(view)].join('\n');
 }
 
 async function readCard(caller: McpCaller, written: string): Promise<string> {
