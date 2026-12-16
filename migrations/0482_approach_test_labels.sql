@@ -1,4 +1,4 @@
--- 0481: each approach email can carry the test round and version it belongs to.
+-- 0482: each approach email can carry the test round and version it belongs to.
 --
 -- Nigel's query of 16 Dec 2026 (task aa34cf35), scope agreed with James the same day: outreach is tested in rounds
 -- of 10, changing one thing each round (for example close C1 against C2), and the rounds were kept in a spreadsheet

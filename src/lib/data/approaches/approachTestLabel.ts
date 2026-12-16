@@ -1,5 +1,5 @@
 /**
- * The column limits of prospect_approaches.test_round and test_version (0481), stated once for the doors, the card's
+ * The column limits of prospect_approaches.test_round and test_version (0482), stated once for the doors, the card's
  * form and the migration. Outreach is tested in rounds, changing one thing each round, and the version names the
  * wording a round tried, such as C1 against C2.
  */
