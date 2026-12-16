@@ -4,4 +4,4 @@
 	let { data } = $props();
 </script>
 
-<ProgrammeView project={data.project} programme={data.programme} />
+<ProgrammeView project={data.project} programme={data.programme} view={data.view} />
