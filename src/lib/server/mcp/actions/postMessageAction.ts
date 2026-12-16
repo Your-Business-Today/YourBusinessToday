@@ -4,27 +4,45 @@ import { chooseHandOff, handOffFields } from './handOffFields';
 import { longestMessageBody, postMessage } from '$lib/server/conversations/postMessage';
 import { objectSchema, proseField, readOptionalText, textField } from '../actionTypes';
 import { settleOpenQuestions } from '$lib/server/conversations/settleOpenQuestions';
-import { unmarkedAskWarningFor } from '$lib/server/conversations/unmarkedAskWarningFor';
+import { unmarkedAskNote } from '$lib/server/conversations/unmarkedAskWarningFor';
 import { applyProgress, progressField, progressRefusal, readProgress } from './progressField';
 import { promiseField, promiseOnGoalRefusal, promiseRefusal, raisePromise, readPromise } from './promiseField';
 import { resolveSubject, noSuchSubject } from './resolveSubject';
-import { postMessageGuidance } from './postMessageGuidance';
 import type { McpAction } from '../actionTypes';
-import type { McpCaller } from '../resolveMcpCaller';
-import type { HandOff } from '$lib/data/conversationTurn';
-import type { PostedMessage } from '$lib/server/conversations/unmarkedAskWarningFor';
-import type { ResolvedSubject } from './resolveSubject';
+
+const postMessageGuidance =
+	'Whatever you post is read by the person on the other side and by their Claude, so write ' +
+	'to them: what you found, what you need, what happens next. Everyone on the project ' +
+	'can read it; everyone in its conversation is told of it, and posting joins you. A ' +
+	'message waits on someone only when it asks them a question: name them with waitingOn, ' +
+	'and say with waitingFor whether their Claude can answer on its own or it needs them. ' +
+	'Their Claude picks it up through read_latest_messages and posts the answer here. ' +
+	'Anything asked of a person is posted here as a message waiting on them, never only on ' +
+	'WhatsApp, email or a call: an ask that is not on the task is one their Claude cannot see. ' +
+	'Say with askKind what the ask wants: information or setup. Never ask anyone to test: a ' +
+	'task is done when its work merges, and a fault found later is a new FIX task. ' +
+	'An ask is how anything a person must give reaches them — never a task raised for it. A job ' +
+	'a person does for the project is a task in its department, assigned to them; building is ' +
+	'never asked of a person. ' +
+	'Anything else waits on nobody — the default. A question for the person you are with ' +
+	'goes to them in chat, never into a message here: every other Claude on the project ' +
+	'reads this conversation and would take it as theirs to answer. A decision needed from ' +
+	'someone is a message waiting on them, never a line in ' +
+	'the task details. A task held up by ' +
+	'another waits for it (set_task_waits_for), never on hold with a note. Marking a task done ' +
+	'is never asked of someone else: whoever finishes the work marks it done (update_task_status). ' +
+	'When the person you are with promises something in the message ("I’ll do X"), give it ' +
+	'as promise: it goes on their own to-do list, linked to this task, so it is never lost in prose. ' +
+	'When the message reports work done on the task — by the person you are with or by anyone ' +
+	'they tell you about — give progress, started or finished: the task moves ' +
+	'to In progress or Done with the message. ' +
+	'When work on a task stops, the work log goes here: ' +
+	'what changed, the branch and pull request it is on, which files or records, the ' +
+	'decisions and why, and what the task asked for that is still left — then the person is told in ' +
+	'chat that the chat can be archived.';
 
 const addressedNote =
 	'It asks a question and opens by naming one person, so it waits on them as an ask. ';
-
-function postedMessageOf(caller: McpCaller, resolved: ResolvedSubject, body: string, handOff: HandOff | null): PostedMessage {
-	return { projectId: resolved.projectId, body, writerId: caller.accountId, waitingOnId: handOff?.accountId ?? null };
-}
-
-function spaced(sentence: string): string {
-	return sentence === '' ? '' : ` ${sentence}`;
-}
 
 export const postMessageAction: McpAction = {
 	name: 'post_message',
@@ -70,7 +88,9 @@ export const postMessageAction: McpAction = {
 		const promised = promise === null ? '' : await raisePromise(caller, resolved, promise);
 		const moved = progress === null ? '' : await applyProgress(caller, resolved, progress);
 		const addressed = choice.isAddressed === true ? addressedNote : '';
-		const unmarked = await unmarkedAskWarningFor(caller.supabase, postedMessageOf(caller, resolved, body, choice.handOff));
-		return `Posted on "${resolved.title}". ${addressed}${baton}${promised}${moved}${spaced(unmarked)}`;
+		const { handOff } = choice;
+		const posted = { projectId: resolved.projectId, body, writerId: caller.accountId, waitingOnId: handOff?.accountId ?? null };
+		const unmarked = await unmarkedAskNote(caller.supabase, posted);
+		return `Posted on "${resolved.title}". ${addressed}${baton}${promised}${moved}${unmarked}`;
 	}
 };

@@ -14,3 +14,9 @@ export async function unmarkedAskWarningFor(supabase: SupabaseClient, message: P
 	const { body, writerId, waitingOnId } = message;
 	return unmarkedAskWarning(peopleAskedWithoutWaiting(body, { people, writerId, waitingOnId }));
 }
+
+/** The warning as a sentence that follows others in a reply, or nothing. */
+export async function unmarkedAskNote(supabase: SupabaseClient, message: PostedMessage): Promise<string> {
+	const warning = await unmarkedAskWarningFor(supabase, message);
+	return warning === '' ? '' : ` ${warning}`;
+}
