@@ -1,4 +1,5 @@
 import type { LegalDocument } from '$lib/data/legalDocument';
+import type { PortalWithProviders } from './portalProviders';
 import type { FactsInForce } from './trustFactLine';
 import { trustAiAndProvidersSections } from './trustAiAndProvidersSections';
 import { trustHowWeWorkSections } from './trustHowWeWorkSections';
@@ -9,8 +10,8 @@ import { trustWhereDataLivesSections } from './trustWhereDataLivesSections';
 
 export const trustAndSecurityPath = '/security';
 
-/** The page as it stands with the facts in force today. */
-export function trustAndSecurityPageFor(facts: FactsInForce): LegalDocument {
+/** The page as it stands with the facts and each portal's providers in force today. */
+export function trustAndSecurityPageFor(facts: FactsInForce, portals: PortalWithProviders[]): LegalDocument {
 	return {
 		title: 'Trust and security',
 		metaDescription:
@@ -19,7 +20,7 @@ export function trustAndSecurityPageFor(facts: FactsInForce): LegalDocument {
 		sections: [
 			...trustHowWeWorkSections(facts),
 			...trustWhereDataLivesSections(facts),
-			...trustAiAndProvidersSections(facts),
+			...trustAiAndProvidersSections(portals),
 			...trustRecordsAndIntegrationsSections,
 			...trustIncidentsAndLeavingSections,
 			...trustQuestionsSections

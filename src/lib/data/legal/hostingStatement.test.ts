@@ -10,7 +10,7 @@ const textOf = (legalDocument: LegalDocument) => legalDocument.sections.flatMap(
 const publicPages = [
 	{ name: 'the company page', text: textOf(companyInformation) },
 	{ name: 'the privacy statement', text: textOf(privacyStatement) },
-	{ name: 'the trust and security page', text: textOf(trustAndSecurityPageFor(new Map())) }
+	{ name: 'the trust and security page', text: textOf(trustAndSecurityPageFor(new Map(), [])) }
 ];
 
 const claimsWeHoldEveryPortal = [/our own Microsoft Azure/i, /Azure subscription held by YBT/i];
