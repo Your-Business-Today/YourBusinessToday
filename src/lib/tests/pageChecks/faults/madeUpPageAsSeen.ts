@@ -6,7 +6,7 @@ const lineHeight = 20;
 
 /** Words on a line of their own at this height down the page, as wide as asked. */
 export function textSeen(words: string, top: number, width = 100): SeenText {
-	return { words, lines: [{ left: 0, top, right: width, bottom: top + lineHeight }], isCutOff: false, isPinned: false };
+	return { words, lines: [{ left: 0, top, right: width, bottom: top + lineHeight }], isCutOff: false, isPinned: false, isShownAsCode: false };
 }
 
 /** A page a person would find nothing wrong with, changed by whatever the test says is seen instead. */

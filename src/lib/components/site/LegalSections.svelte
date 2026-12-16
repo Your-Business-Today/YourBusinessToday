@@ -20,6 +20,13 @@
 			{/each}
 		</ul>
 	{/if}
+	{#if section.namedItems}
+		<ul class={classes.list}>
+			{#each section.namedItems as namedItem (namedItem.name)}
+				<li><code class={classes.name}>{namedItem.name}</code>: {namedItem.description}</li>
+			{/each}
+		</ul>
+	{/if}
 	{#each section.links ?? [] as link (link.href)}
 		<a href={link.href} class={classes.link}>
 			{link.label}

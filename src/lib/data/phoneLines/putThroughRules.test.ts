@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import { phoneLineRefusals } from './phoneLineRefusals';
+import { putThroughIdOf, validatePutThroughPerson, validateTeamMailbox } from './putThroughRules';
+
+const madeUpPutThroughId = '58585858-5858-4858-8858-000000000011';
+
+const wellFormedPerson = {
+	lineCode: '2041',
+	name: 'Office phone',
+	number: '+447700900150',
+	whenToUse: 'In office hours, when a caller asks for the office.'
+};
+
+describe('someone to put callers through to, checked against their columns', () => {
+	it('is added when no putThroughId is given', () => {
+		expect(validatePutThroughPerson(wellFormedPerson)).toEqual({ ...wellFormedPerson, putThroughId: null });
+	});
+
+	it('changes the one named by its putThroughId', () => {
+		const given = { ...wellFormedPerson, putThroughId: madeUpPutThroughId };
+		expect(validatePutThroughPerson(given)).toEqual(given);
+	});
+
+	it.each([
+		['a putThroughId that is not one', { putThroughId: 'office' }, phoneLineRefusals.putThroughNotKnown],
+		['a number not in international form', { number: '01234 567890' }, phoneLineRefusals.numberNotInternational],
+		['no word on when to use them', { whenToUse: '' }, phoneLineRefusals.whenToUseMissing],
+		['too many words on when to use them', { whenToUse: 'w'.repeat(1001) }, phoneLineRefusals.whenToUseTooLong]
+	])('refuses %s', (_, change, refusal) => {
+		expect(validatePutThroughPerson({ ...wellFormedPerson, ...change })).toBe(refusal);
+	});
+
+	it('names the one to take off only by an id it could hold', () => {
+		expect(putThroughIdOf({ putThroughId: madeUpPutThroughId })).toBe(madeUpPutThroughId);
+		expect(putThroughIdOf({ putThroughId: 'Office phone' })).toBeNull();
+	});
+});
+
+describe('a team mailbox on a line', () => {
+	it('is given to a team by a lower-case word', () => {
+		const given = { lineCode: '2041', team: 'accounts', mailbox: 'accounts@harbourlane.example' };
+		expect(validateTeamMailbox(given)).toEqual(given);
+	});
+
+	it('is taken off when no mailbox is given', () => {
+		expect(validateTeamMailbox({ lineCode: '2041', team: 'accounts', mailbox: '' })).toEqual({
+			lineCode: '2041',
+			team: 'accounts',
+			mailbox: null
+		});
+	});
+
+	it('refuses a team that is not a lower-case word', () => {
+		expect(validateTeamMailbox({ lineCode: '2041', team: 'Accounts Team', mailbox: '' })).toBe(phoneLineRefusals.teamNotAWord);
+	});
+});

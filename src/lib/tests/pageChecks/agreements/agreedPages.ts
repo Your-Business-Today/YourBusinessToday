@@ -17,7 +17,7 @@ import { booksNewInvoiceAgreement, booksNewScheduleAgreement } from './booksNewI
 import { booksReportsAgreement } from './booksReports';
 import { clientsAgreement } from './clients';
 import { pickedFirmAgreement, pipelineAgreement } from './pipeline';
-import { companyPageAgreement, privacyPageAgreement } from './hostingPages';
+import { legalPageAgreements } from './hostingPages';
 import { trustPageAgreements } from './trustPagesAgreed';
 import { organisationDocumentAgreement, projectDocumentAgreement } from './documentSigning';
 import { ideasAgreement } from './ideas';
@@ -37,7 +37,7 @@ import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } fro
 import { leadQuoteTabAgreement } from './leadQuoteTab';
 import { leadViewAgreements } from './leadViewPagesAgreed';
 import { accountAgreement, secondStepAgreement } from './secondStep';
-import { adminAgreement } from './admin';
+import { adminAgreement, adminPhoneLinesAgreement } from './admin';
 import { taxCalculatorAgreement } from './taxCalculator';
 import type { PageAgreement } from './pageAgreement';
 import { tradeReadyAgreements } from './tradeReadyAgreements';
@@ -48,8 +48,7 @@ export const agreedPages: PageAgreement[] = [
 	clientsAgreement,
 	pipelineAgreement,
 	pickedFirmAgreement,
-	companyPageAgreement,
-	privacyPageAgreement,
+	...legalPageAgreements,
 	...trustPageAgreements,
 	projectDeploysAgreement,
 	projectBoardAgreement,
@@ -90,6 +89,7 @@ export const agreedPages: PageAgreement[] = [
 	accountAgreement,
 	secondStepAgreement,
 	adminAgreement,
+	adminPhoneLinesAgreement,
 	...tradeReadyAgreements,
 	taxCalculatorAgreement,
 	...workflowMapAgreements,
