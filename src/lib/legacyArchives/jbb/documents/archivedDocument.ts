@@ -16,6 +16,7 @@ export type ArchivedDocument = {
 	unapprovedCount: number;
 	archivedCount: number;
 	latestRevision: ArchivedRevision | null;
+	latestRevisionId: string;
 	createdAt: string;
 	href: string;
 };
@@ -42,6 +43,7 @@ export function archivedDocumentOf(fields: Record<string, string>, revisions: Ar
 		unapprovedCount: countWithStatus(ownRevisions, RevisionApproval.unapproved),
 		archivedCount: countWithStatus(ownRevisions, RevisionApproval.archived),
 		latestRevision,
+		latestRevisionId: latestRevision?.revisionId ?? '',
 		createdAt: fields.CreatedAt ?? '',
 		href: documentHrefOf(projectId, documentId)
 	};

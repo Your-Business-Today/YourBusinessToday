@@ -45,7 +45,7 @@ function folderNodesIn(folders: DocumentFolder[], parentId: string, depth: numbe
 }
 
 function sectionOf(folder: DocumentFolder, depth: number, folders: DocumentFolder[], documents: ArchivedDocument[]): RegisterSection {
-	const subtreeIds = new Set([folder.folderId, ...folderNodesIn(folders, folder.folderId, 0).map((node) => node.folder.folderId)]);
+	const subtreeIds = new Set([folder.folderId, ...folderNodesIn(folders, folder.folderId, 0).map(({ folder: descendant }) => descendant.folderId)]);
 	return {
 		key: folder.folderId,
 		name: folder.name,

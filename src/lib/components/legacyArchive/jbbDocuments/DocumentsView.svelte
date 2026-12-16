@@ -9,7 +9,7 @@
 
 	let { page }: { page: DocumentsPage } = $props();
 
-	const { project, folderCounts } = $derived(page);
+	const { project, folderCounts, sections } = $derived(page);
 	const switchWords = $derived(page.isApprovedOnly ? 'Showing approved' : 'All documents');
 	const emptyWords = $derived(page.isApprovedOnly ? 'No approved documents yet.' : 'No documents uploaded yet.');
 </script>
@@ -32,11 +32,11 @@
 		</div>
 		<a href={page.approvedSwitchHref} class="rounded border border-line px-3 py-2 text-sm text-ink-subtle hover:text-ink">{switchWords}</a>
 	</div>
-	{#if page.sections.length === 0}
+	{#if sections.length === 0}
 		<p class="text-sm text-ink-subtle italic">{emptyWords}</p>
 	{:else}
 		<DashboardPanel>
-			{#each page.sections as section (section.key)}
+			{#each sections as section (section.key)}
 				<RegisterSection {section} />
 			{/each}
 		</DashboardPanel>

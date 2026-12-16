@@ -20,7 +20,6 @@ export async function loadDocument(supabase: SupabaseClient, archive: LegacyArch
 	const document = documents.find((candidate) => candidate.documentId === documentId);
 	if (projectFields === undefined || document === undefined) error(notFound, noSuchDocument);
 	const ownRevisions = await readRevisionsWithFiles(supabase, archive, revisions, documentId);
-	const latestRevisionId = document.latestRevision?.revisionId ?? '';
 	return {
 		project: archivedProjectOf(projectFields),
 		documentsHref: documentsHrefOf(projectId),
@@ -28,7 +27,7 @@ export async function loadDocument(supabase: SupabaseClient, archive: LegacyArch
 		name: document.name,
 		facts: documentFactsOf(document, folderPathOf(folders, document.folderId)),
 		revisions: ownRevisions,
-		extraction: await readDocumentExtraction(supabase, archive, latestRevisionId)
+		extraction: await readDocumentExtraction(supabase, archive, document.latestRevisionId)
 	};
 }
 
