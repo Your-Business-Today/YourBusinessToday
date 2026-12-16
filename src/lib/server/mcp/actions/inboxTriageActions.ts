@@ -5,13 +5,14 @@ import { readInboxTriage } from '$lib/server/emailTriage/readInboxTriage';
 import { recordTriageDecisions } from '$lib/server/emailTriage/recordTriageDecisions';
 import { validateTriageDecisions } from '$lib/server/emailTriage/validateTriageDecisions';
 import { filedEmailRefusals } from '$lib/server/filedEmails/filedEmailRefusals';
+import { mailboxKeeperFor } from '$lib/server/organisationMailboxes/mailboxOrganisation';
 import { describeInboxTriage } from './describeInboxTriage';
 import { describeTriageRecording } from './describeTriageRecording';
 import { objectSchema, textField } from '../actionTypes';
 import type { McpAction } from '../actionTypes';
 
 const { longestNote, mostPerCall } = triageDecisionLimits;
-const mailboxField = textField('The address whose inbox is being triaged, such as consulting@yourbusiness.today');
+const mailboxField = textField('The address whose inbox is being triaged, such as consulting@yourbusiness.today or a mailbox an organisation named');
 
 const decisionSchema = objectSchema(
 	{
@@ -28,21 +29,25 @@ export const inboxTriageActions: McpAction[] = [
 	{
 		name: 'read_inbox_triage',
 		area: 'clients',
-		audience: 'staff',
+		audience: 'everyone',
 		isWrite: false,
-		summary: 'where triage of a Gmail inbox stands: when the last decision was made, the Gmail search for what is left, the emails already decided to skip and the counts by outcome',
-		guidance: 'Call it first in every triage run, then search Gmail as it says and skip every message id it lists.',
+		summary: "where triage of a Gmail inbox stands: whose mailbox it is, when the last decision was made, the Gmail search for what is left, the emails already decided to skip and the counts by outcome",
+		guidance:
+			'Call it first in every triage run, then search Gmail as it says and skip every message id it lists. ' +
+			'A mailbox an organisation named is filed under that organisation\'s own records, as the answer says.',
 		inputSchema: objectSchema({ mailbox: mailboxField }, ['mailbox']),
 		run: async (caller, input) => {
 			const mailbox = trimmedText(input.mailbox).toLowerCase();
 			if (!isMailboxAddress(mailbox)) return filedEmailRefusals.mailbox;
-			return describeInboxTriage(await readInboxTriage(caller.supabase, mailbox, new Date()));
+			const keeper = await mailboxKeeperFor(caller, mailbox);
+			if (typeof keeper === 'string') return keeper;
+			return describeInboxTriage(await readInboxTriage(caller.supabase, mailbox, new Date()), keeper.organisation);
 		}
 	},
 	{
 		name: 'record_triage_decision',
 		area: 'clients',
-		audience: 'staff',
+		audience: 'everyone',
 		isWrite: true,
 		summary: `record what triage decided for each email — filed, new lead, task, to-do or set aside — up to ${mostPerCall} in one call, so no run decides it again`,
 		guidance:
@@ -55,7 +60,11 @@ export const inboxTriageActions: McpAction[] = [
 		run: async (caller, input) => {
 			const decisions = validateTriageDecisions(input);
 			if (typeof decisions === 'string') return decisions;
-			return describeTriageRecording(await recordTriageDecisions(caller.supabase, decisions, caller.accountId));
+			const [{ mailbox }] = decisions;
+			const keeper = await mailboxKeeperFor(caller, mailbox);
+			if (typeof keeper === 'string') return keeper;
+			const organisationId = keeper.organisation?.id ?? null;
+			return describeTriageRecording(await recordTriageDecisions(caller.supabase, decisions, caller.accountId, organisationId));
 		}
 	}
 ];

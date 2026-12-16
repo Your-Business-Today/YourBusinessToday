@@ -5,6 +5,7 @@ import { formatBritishDate } from '$lib/data/britishDate';
 
 const brickworkMonth = describeTaxMonth(madeUpBrickworkTaxMonth);
 import { booksInUse, booksNotYetUsed } from '../madeUp/madeUpBooksWorld';
+import { booksInUseWithTriagedEmails } from '../madeUp/madeUpMailboxes';
 import type { PageAgreement } from './pageAgreement';
 
 export const booksSuppliersAgreement: PageAgreement = {
@@ -34,16 +35,16 @@ export const booksSuppliersAgreement: PageAgreement = {
 
 export const booksSupplierAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]',
-	agreed: 'One supplier: its bills and statements, its CIS status as HMRC gave it, its CIS statement for each tax month, and its group and email.',
+	agreed: "One supplier: its bills and statements, its CIS status as HMRC gave it, its CIS statement for each tax month, its group and email, and the emails triaged under it from the organisation's mailboxes.",
 	visits: [
 		{
 			name: 'a subcontractor paid net',
 			address: `${madeUpBooksAddress}/suppliers/${madeUpSubcontractorId}`,
 			isSignedIn: true,
 			isEmpty: false,
-			madeUp: booksInUse,
-			mustShow: ['Harbour Brickwork', 'CIS Net, 20%, verified', 'UTR 1234567890', 'CIS statements', brickworkMonth],
-			mustOffer: ['Save CIS status', 'Save', brickworkMonth]
+			madeUp: booksInUseWithTriagedEmails,
+			mustShow: ['Harbour Brickwork', 'CIS Net, 20%, verified', 'UTR 1234567890', 'CIS statements', brickworkMonth, 'Brickwork valuation'],
+			mustOffer: ['Save CIS status', 'Save', brickworkMonth, 'Open in Gmail']
 		}
 	]
 };
