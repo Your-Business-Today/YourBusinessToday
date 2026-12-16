@@ -27,13 +27,13 @@
 			<h3 class="font-display text-xs font-semibold text-ink-subtle">The email, to {approach.toEmail}{describeRegarding(regarding)}</h3>
 			<ChangeAddressModal {companyNumber} toEmail={approach.toEmail} />
 		</div>
+		<EmailFindingKey entries={findingKey} />
 		<p class="font-display text-sm font-semibold text-ink">{approach.subject}</p>
 		{#each lines as { paragraph, number }, index (index)}
 			<p class="text-sm whitespace-pre-line text-ink-muted">
 				{paragraph}{#if number !== null}<sup class="ml-0.5 font-display text-xs font-semibold text-positive" title="Finding {number}, not sent">{number}</sup>{/if}
 			</p>
 		{/each}
-		<EmailFindingKey entries={findingKey} />
 		<p class="border-t border-line pt-3 text-xs whitespace-pre-line text-ink-subtle">{footer}</p>
 	{/if}
 </div>

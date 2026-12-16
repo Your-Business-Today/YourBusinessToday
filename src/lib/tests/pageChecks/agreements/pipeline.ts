@@ -14,7 +14,7 @@ const footerOpening =
 export const pipelineAgreement: PageAgreement = {
   route: "/clients/pipeline",
   agreed:
-    "The sales Pipeline: every picked firm counted by stage, the firms at one stage, and one firm open to its email exactly as it will leave, its footer below the drafted words, and a key saying what each finding number stands for and that the numbers are not sent.",
+    "The sales Pipeline: every picked firm counted by stage, the firms at one stage, and one firm open to its email exactly as it will leave, its footer below the drafted words, and above them a key saying what each finding number stands for and that the numbers are not sent.",
   visits: [
     {
       name: "with one firm’s email ready to send",
