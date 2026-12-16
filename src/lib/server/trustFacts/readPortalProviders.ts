@@ -5,18 +5,18 @@ import { projectTypeKeys } from '$lib/data/projectTypes/projectType';
 import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { parsePortalProvidersRecord, portalProvidersColumns } from './portalProvidersRecord';
 
-type RunningPortal = { projectId: string; portalName: string };
+type PortalInUse = { projectId: string; portalName: string };
 
 /** Every client portal that is running, by name, with its own providers as recorded; none recorded before 0481 has run. */
 export async function readPortalProviders(supabase: SupabaseClient): Promise<PortalWithProviders[]> {
-	const portals = await readRunningPortals(supabase);
+	const portals = await readPortalsInUse(supabase);
 	const recorded = await readRecordedProviders(supabase);
 	const byPortal = new Map(recorded.map((providers) => [providers.projectId, providers]));
 	return portals.map((portal) => ({ ...portal, providers: byPortal.get(portal.projectId) ?? null }));
 }
 
 /** The client portals that are being built or are in use, which are the ones the page names. */
-export async function readRunningPortals(supabase: SupabaseClient): Promise<RunningPortal[]> {
+export async function readPortalsInUse(supabase: SupabaseClient): Promise<PortalInUse[]> {
 	const { data, error } = await supabase
 		.from('projects')
 		.select('id, name')

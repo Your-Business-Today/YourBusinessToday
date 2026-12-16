@@ -1,4 +1,6 @@
 <script lang="ts">
+	import PortalProvidersForm from '$lib/components/admin/PortalProvidersForm.svelte';
+	import PortalProvidersList from '$lib/components/admin/PortalProvidersList.svelte';
 	import TrustFactForm from '$lib/components/admin/TrustFactForm.svelte';
 	import TrustFactList from '$lib/components/admin/TrustFactList.svelte';
 	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
@@ -8,6 +10,7 @@
 	let { data, form } = $props();
 
 	const facts = $derived(data.facts);
+	const portals = $derived(data.portals);
 </script>
 
 <svelte:head>
@@ -31,4 +34,12 @@
 	<DashboardPanel title="Record a fact" isPadded>
 		<TrustFactForm />
 	</DashboardPanel>
+	<DashboardPanel title="Each portal's own providers" count={`${portals.length} portals`}>
+		<PortalProvidersList {portals} />
+	</DashboardPanel>
+	{#if portals.length > 0}
+		<DashboardPanel title="Record a portal's providers" isPadded>
+			<PortalProvidersForm {portals} />
+		</DashboardPanel>
+	{/if}
 </div>

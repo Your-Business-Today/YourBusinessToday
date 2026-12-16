@@ -10,6 +10,14 @@ export type TrustFactKey = (typeof trustFactKeys)[keyof typeof trustFactKeys];
 
 export const everyTrustFactKey: TrustFactKey[] = Object.values(trustFactKeys);
 
+/** Each fact's name, as a person reads it in a list or a choice. */
+export const trustFactNames: Record<TrustFactKey, string> = {
+	cyber_essentials: 'Cyber Essentials certificate',
+	ico_registration: 'ICO registration',
+	cyber_insurance: 'Cyber insurance',
+	last_restore_test: 'Last restore test'
+};
+
 /** What each fact is, in words a person recording it reads. */
 export const trustFactDescriptions: Record<TrustFactKey, string> = {
 	cyber_essentials: 'The Cyber Essentials certificate: its number and level, with the register entry as evidence',

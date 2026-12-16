@@ -3,6 +3,7 @@
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import { formatBritishDate } from '$lib/data/britishDate';
 	import type { HeldTrustFact } from '$lib/data/trustAndSecurity/trustFact';
+	import { trustFactNames } from '$lib/data/trustAndSecurity/trustFactKeys';
 
 	let { facts }: { facts: HeldTrustFact[] } = $props();
 
@@ -19,7 +20,7 @@
 	<ul class="flex flex-col divide-y divide-line">
 		{#each facts as fact (fact.key)}
 			<li class="flex flex-col gap-1 px-5 py-4">
-				<span class="font-display text-xs text-ink-subtle">{fact.key}</span>
+				<span class="font-display text-xs text-ink-subtle">{trustFactNames[fact.key]}</span>
 				{#if fact.hasLapsed}
 					<Badge label="Lapsed, off the page" tone="warning" />
 				{/if}
