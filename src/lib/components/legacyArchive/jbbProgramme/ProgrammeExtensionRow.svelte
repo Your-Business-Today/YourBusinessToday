@@ -17,9 +17,11 @@
 		<div class="flex items-center gap-1.5">
 			<span class="shrink-0 font-mono text-xs text-ink-muted">{eot.reference}</span>
 			<a href={requestHrefOf(eot)} class="truncate text-sm text-ink hover:underline" title="Open the Extension of Time">{eot.title}</a>
-			<RequestStatusPill request={eot} />
 		</div>
-		<p class="mt-0.5 text-xs text-ink-subtle">{extensionDaysTextOf(row)}</p>
+		<div class="mt-0.5 flex items-center gap-1.5">
+			<RequestStatusPill request={eot} />
+			<span class="text-xs text-ink-subtle">{extensionDaysTextOf(row)}</span>
+		</div>
 	</div>
 	<div class={ganttLaneClasses}>
 		<ProgrammeTodayLine {ruler} />

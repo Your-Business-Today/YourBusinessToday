@@ -12,7 +12,7 @@
 	const { task, slipDays, pushes, dependencies, baselined } = $derived(row);
 
 	const hasSlipped = $derived(slipDays > 0);
-	const barLook = $derived(hasSlipped ? 'bg-negative/80' : 'bg-action/80');
+	const barLook = $derived(hasSlipped ? 'bg-negative/80' : 'bg-positive/80');
 	const wholeProgress = $derived(Math.trunc(task.progressPercent));
 	const barTitle = $derived(`${task.title}: ${keptDateOf(task.plannedStart)} – ${keptDateOf(task.plannedEnd)} (${wholeProgress}% complete)`);
 </script>
