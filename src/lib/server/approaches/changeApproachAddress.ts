@@ -10,7 +10,7 @@ import { readApproachAddress } from '$lib/data/approaches/approachAddress';
 import { readLinkedNumbers } from '$lib/server/prospectLinks/readLinkGroups';
 
 const waitingToGo = [approachStates.drafted, approachStates.failed];
-const greetingMadeGeneric = ' Its greeting named someone whose own mailbox this is not, so it now opens without a name.';
+const greetingMadeGeneric = ' Its greeting named someone whose own mailbox this is not, so it now opens "Hello," and says whom it is for.';
 
 /** What changing the address said: where the email goes now, and whether its greeting was made generic. */
 export function describeAddressChange(toEmail: string, isGreetingChanged: boolean): string {
