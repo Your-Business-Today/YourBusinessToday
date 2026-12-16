@@ -37,7 +37,7 @@ function groupsOf(projectIds: string[], organisationByProject: Map<string, Named
 	const distinct = [...new Map(organisations.map((organisation) => [organisation.id, organisation])).values()];
 	return distinct.map((organisation) => ({
 		organisation,
-		projectIds: projectIds.filter((_, index) => organisations[index] === organisation)
+		projectIds: projectIds.filter((_, index) => organisations[index].id === organisation.id)
 	}));
 }
 
