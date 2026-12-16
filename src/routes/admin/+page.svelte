@@ -35,6 +35,12 @@
 				>
 					Trust and security facts
 				</a>
+				<a
+					href="/admin/phone-lines"
+					class="font-display text-xs text-ink-subtle underline transition hover:text-ink"
+				>
+					Phone lines
+				</a>
 			</div>
 		</div>
 		<p class="text-ink-muted">

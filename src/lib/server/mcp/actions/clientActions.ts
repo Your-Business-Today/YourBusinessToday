@@ -1,3 +1,4 @@
+import { phoneLineActions } from './phoneLineActions';
 import { areaMapActions } from './areaMapActions';
 import { clientContactActions } from './clientContactActions';
 import { clientDocumentActions } from './clientDocumentActions';
@@ -94,5 +95,6 @@ export const clientActions: McpAction[] = [
 	...serviceEndStepActions,
 	...contractPackCountersigningActions,
 	...areaMapActions,
-	...newsletterActions
+	...newsletterActions,
+	...phoneLineActions
 ];

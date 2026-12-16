@@ -94,5 +94,6 @@ export const tablesKeptByOrganisation = [
 	'service_end_confirmations',
 	'account_closure_confirmations',
 	'service_end_steps',
-	'lead_quote_invoicings'
+	'lead_quote_invoicings',
+	'phone_lines'
 ];
