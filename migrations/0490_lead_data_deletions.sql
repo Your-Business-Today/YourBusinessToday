@@ -37,7 +37,7 @@ create table if not exists public.lead_data_deletions (
 	id uuid primary key default gen_random_uuid(),
 	client_id uuid not null unique,
 	client_name text not null check (char_length(client_name) between 1 and 200),
-	organisation_id uuid,
+	cleared_organisation_id uuid,
 	route text not null check (route in ('quote_declined', 'told_us_no', 'no_choice_in_60_days', 'first_terms_never_accepted')),
 	decided_on date not null,
 	delete_by date not null,
@@ -137,7 +137,7 @@ begin
 	end if;
 
 	insert into lead_data_deletions (
-		client_id, client_name, organisation_id, route, decided_on, delete_by, cleared, certificate, deleted_by
+		client_id, client_name, cleared_organisation_id, route, decided_on, delete_by, cleared, certificate, deleted_by
 	)
 	values (
 		p_client_id, v_client_name, p_organisation_id, p_route, p_decided_on, p_delete_by, v_cleared, p_certificate, p_deleted_by
