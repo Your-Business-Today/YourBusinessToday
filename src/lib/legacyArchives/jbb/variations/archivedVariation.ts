@@ -19,6 +19,8 @@ export type ArchivedVariation = {
 	issuedAt: string;
 	approvedAt: string;
 	draftLinesJson: string;
+	costCode: string;
+	createdAt: string;
 	selectedSubcontractorId: string;
 	fields: Record<string, string>;
 };
@@ -47,6 +49,8 @@ export function archivedVariationOf(fields: Record<string, string>): ArchivedVar
 		issuedAt: fields.IssuedAt ?? '',
 		approvedAt: fields.ApprovedAt ?? '',
 		draftLinesJson: fields.DraftLinesJson ?? '',
+		costCode: (fields.CostCode ?? '').trim(),
+		createdAt: fields.CreatedAt ?? '',
 		selectedSubcontractorId: fields.SelectedSubcontractorId ?? '',
 		fields
 	};

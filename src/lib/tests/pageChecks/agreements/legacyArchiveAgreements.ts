@@ -3,6 +3,7 @@ import { jbbArchiveHomeAgreement, jbbArchiveNotYetAgreement } from './jbbArchive
 import { jbbArchiveProjectSettingsAgreement, jbbArchiveProjectsAgreement } from './jbbArchiveProjects';
 import { jbbArchiveGeneralRegisterAgreement, jbbArchiveRequestAgreement, jbbArchiveRfiRegisterAgreement, jbbArchiveRfisAgreement } from './jbbArchiveRequests';
 import { jbbArchiveProgressAgreement, jbbArchiveSiteNotesAgreement, jbbArchiveSitePhotosAgreement } from './jbbArchiveProgress';
+import { jbbArchiveProgrammeAgreement } from './jbbArchiveProgramme';
 import { jbbArchiveContractorsReportAgreement, jbbArchiveContractorsReportsAgreement } from './jbbArchiveContractorsReports';
 import { jbbArchiveProjectLabourAgreement, jbbArchiveWorkersAgreement } from './jbbArchiveLabour';
 import { jbbArchiveLabourOverviewAgreement, jbbArchiveWeekPlannerAgreement } from './jbbArchiveLabourCompany';
@@ -43,6 +44,7 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveRfisAgreement,
 	jbbArchiveProgressAgreement,
 	jbbArchiveContractorsReportsAgreement,
+	jbbArchiveProgrammeAgreement,
 	jbbArchiveContractorsReportAgreement,
 	jbbArchiveSiteNotesAgreement,
 	jbbArchiveSitePhotosAgreement,
