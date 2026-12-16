@@ -1,6 +1,7 @@
 import { isUuid } from '$lib/data/isUuid';
 import { parsedJsonOrNull } from '$lib/data/jsonText';
 import { portalOrganisationCookie } from '$lib/portal/portalVisitor';
+import { pickedOrganisationCookie, pickedProjectsCookie } from '$lib/data/sideBarPickCookies';
 import type { Cookies } from '@sveltejs/kit';
 
 /** The organisation a person picked last in the side bar, and the project they picked last in each. */
@@ -12,8 +13,6 @@ export type RememberedPicks = {
 /** A pick to remember; a client's company is also the portal's working organisation. */
 export type PickToRemember = { organisationId: string; projectId: string | null; portalClientId: string | null };
 
-const pickedOrganisationCookie = 'frame_organisation';
-const pickedProjectsCookie = 'frame_projects';
 const yearInSeconds = 60 * 60 * 24 * 365;
 const rememberedOrganisationLimit = 20;
 const cookieOptions = { path: '/', httpOnly: true, sameSite: 'lax', maxAge: yearInSeconds } as const;
