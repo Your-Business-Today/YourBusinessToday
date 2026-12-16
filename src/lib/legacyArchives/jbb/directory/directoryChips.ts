@@ -8,7 +8,7 @@ export const directoryGroups = { clients: 'Clients', architects: 'Architects', s
 
 export type DirectoryGroup = keyof typeof directoryGroups;
 
-const companiesGroup: DirectoryGroup = 'subcontractors';
+export const companiesGroup: DirectoryGroup = 'subcontractors';
 const standingsInReadingOrder: ComplianceStatus[] = ['expired', 'expiringSoon', 'current', 'missing'];
 const belowCoverLabel = 'Below £5m PL';
 

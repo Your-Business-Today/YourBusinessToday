@@ -8,6 +8,9 @@
 
 	let { companies }: { companies: NonNullable<DirectoryPage['companies']> } = $props();
 
+	const { filters, standingTabs } = $derived(companies);
+	const selectedStanding = $derived(filters.standing);
+
 	const viewTabs = [
 		{ key: 'companies', label: 'Companies', count: null, href: archiveHref('/directory') },
 		{ key: 'compliance', label: 'Compliance register', count: null, href: archiveHref('/directory/compliance') }
@@ -15,8 +18,8 @@
 </script>
 
 <TabStrip tabs={viewTabs} selectedKey="companies" />
-<CompaniesFilters filters={companies.filters} countText={companies.countText} />
+<CompaniesFilters {filters} countText={companies.countText} />
 <DashboardPanel>
-	<div class="px-6 pt-2"><TabStrip tabs={companies.standingTabs} selectedKey={companies.filters.standing} /></div>
+	<div class="px-6 pt-2"><TabStrip tabs={standingTabs} selectedKey={selectedStanding} /></div>
 	<FirmsTable rows={companies.rows} />
 </DashboardPanel>

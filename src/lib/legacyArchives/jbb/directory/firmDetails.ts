@@ -8,8 +8,9 @@ const noAddress = 'Not recorded — the PO will print no address';
 
 /** The Details panel: what the firm's purchase orders printed and what the accounts keyed on, as the portal listed it. */
 export function firmDetailsOf(firm: ArchivedFirm): Fact[] {
+	const { addressLines } = firm;
 	const facts: (Fact | null)[] = [
-		{ label: 'Address', value: firm.addressLines.length === 0 ? noAddress : firm.addressLines.join('\n') },
+		{ label: 'Address', value: addressLines.length === 0 ? noAddress : addressLines.join('\n') },
 		{ label: 'Phone', value: orNotRecorded(firm.phone) },
 		whenHeld('Mobile', firm.mobile),
 		{ label: 'Payment terms', value: `${firm.paymentTermsDays} days` },

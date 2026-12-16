@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { directoryCountOf, directoryFiltersOf, directoryFirmsOf, firmsMatching } from '$lib/legacyArchives/jbb/directory/directoryFilters';
-import { directoryGroupOf, groupTabsOf, standingTabsOf, type DirectoryGroup } from '$lib/legacyArchives/jbb/directory/directoryChips';
-import { PartyKinds } from '$lib/legacyArchives/jbb/directory/archivedParty';
+import { companiesGroup, directoryGroupOf, groupTabsOf, standingTabsOf, type DirectoryGroup } from '$lib/legacyArchives/jbb/directory/directoryChips';
+import { PartyKinds, type PartyKind } from '$lib/legacyArchives/jbb/directory/archivedParty';
 import { readFirmsIn, readFirmStandingsIn } from './firmsReader';
 import { readPartiesIn } from './partiesReader';
 import type { LegacyArchive } from '../../legacyArchiveRecord';
@@ -11,8 +11,8 @@ export async function loadDirectory(supabase: SupabaseClient, archive: LegacyArc
 	const group = directoryGroupOf(url);
 	const groups = { tabs: groupTabsOf(url), selectedKey: group };
 	if (archive === null) return { group, groups, companies: null, parties: null };
-	if (group === 'subcontractors') return { group, groups, companies: await readCompanies(supabase, archive, url), parties: null };
-	return { group, groups, companies: null, parties: await readPartiesOfGroup(supabase, archive, group) };
+	if (group === companiesGroup) return { group, groups, companies: await readCompanies(supabase, archive, url), parties: null };
+	return { group, groups, companies: null, parties: await readPartiesOfGroup(supabase, archive, group as Exclude<DirectoryGroup, typeof companiesGroup>) };
 }
 
 async function readCompanies(supabase: SupabaseClient, archive: LegacyArchive, url: URL) {
@@ -28,9 +28,13 @@ async function readCompanies(supabase: SupabaseClient, archive: LegacyArchive, u
 	};
 }
 
-function readPartiesOfGroup(supabase: SupabaseClient, archive: LegacyArchive, group: Exclude<DirectoryGroup, 'subcontractors'>) {
-	const kind = group === 'clients' ? PartyKinds.client : PartyKinds.architect;
-	return readPartiesIn(supabase, archive, kind);
+const partyKindsOfGroups: Record<Exclude<DirectoryGroup, typeof companiesGroup>, PartyKind> = {
+	clients: PartyKinds.client,
+	architects: PartyKinds.architect
+};
+
+function readPartiesOfGroup(supabase: SupabaseClient, archive: LegacyArchive, group: Exclude<DirectoryGroup, typeof companiesGroup>) {
+	return readPartiesIn(supabase, archive, partyKindsOfGroups[group]);
 }
 
 /** The directory page as it reads it. */

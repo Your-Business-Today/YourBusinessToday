@@ -12,7 +12,8 @@
 
 	let { page }: { page: FirmPage } = $props();
 
-	const { firm, documents } = $derived(page);
+	const { firm, documents, cisVerification } = $derived(page);
+	const { current, replaced } = $derived(documents);
 	const documentCountOf = (count: number) => `${count} ${count === 1 ? 'document' : 'documents'}`;
 </script>
 
@@ -37,10 +38,10 @@
 		<FirmContactsTable contacts={page.contacts} />
 	</FirmSection>
 	<FirmSection title="CIS verification">
-		{#if page.cisVerification.length > 0}<ArchivedLabelledList items={page.cisVerification} />{:else}<p class="px-6 py-4 text-sm text-ink-subtle">No CIS verification recorded.</p>{/if}
+		{#if cisVerification.length > 0}<ArchivedLabelledList items={cisVerification} />{:else}<p class="px-6 py-4 text-sm text-ink-subtle">No CIS verification recorded.</p>{/if}
 	</FirmSection>
-	<FirmSection title="Compliance documents" note={documentCountOf(documents.current.length)}>
-		{#if documents.current.length > 0}<FirmDocumentsList documents={documents.current} />{:else}<p class="px-6 py-4 text-sm text-ink-subtle italic">No compliance documents on file.</p>{/if}
-		{#if documents.replaced.length > 0}<ReplacedDocumentsList documents={documents.replaced} />{/if}
+	<FirmSection title="Compliance documents" note={documentCountOf(current.length)}>
+		{#if current.length > 0}<FirmDocumentsList documents={current} />{:else}<p class="px-6 py-4 text-sm text-ink-subtle italic">No compliance documents on file.</p>{/if}
+		{#if replaced.length > 0}<ReplacedDocumentsList documents={replaced} />{/if}
 	</FirmSection>
 </div>

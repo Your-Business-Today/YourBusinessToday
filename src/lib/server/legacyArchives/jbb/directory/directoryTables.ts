@@ -5,7 +5,5 @@ export const DirectoryTables = {
 	firmTrades: 'SubcontractorTrades',
 	firmContacts: 'CompanyContacts',
 	documents: 'ComplianceDocuments',
-	clients: 'Clients',
-	architects: 'Architects',
 	partyContacts: 'PartyContacts'
 } as const;

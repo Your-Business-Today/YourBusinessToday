@@ -10,10 +10,10 @@ export type ArchivedParty = {
 /** One person on a party's contact book and how documents reached them. */
 export type PartyContact = { contactId: string; name: string; email: string; jobTitle: string; routing: string; isPrimary: boolean };
 
-/** The two kinds of party, by the field names and kind number the export kept for each. */
+/** The two kinds of party, by the table, field names and kind number the export kept for each. */
 export const PartyKinds = {
-	client: { kind: '0', idField: 'ClientId', contactField: 'PrimaryContactName', emailField: 'PrimaryContactEmail' },
-	architect: { kind: '1', idField: 'ArchitectId', contactField: 'ContactName', emailField: 'ContactEmail' }
+	client: { kind: '0', tableName: 'Clients', idField: 'ClientId', contactField: 'PrimaryContactName', emailField: 'PrimaryContactEmail' },
+	architect: { kind: '1', tableName: 'Architects', idField: 'ArchitectId', contactField: 'ContactName', emailField: 'ContactEmail' }
 } as const;
 
 export type PartyKind = (typeof PartyKinds)[keyof typeof PartyKinds];
