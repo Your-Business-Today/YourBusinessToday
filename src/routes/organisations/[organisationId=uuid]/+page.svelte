@@ -3,7 +3,9 @@
 	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
 	import OrganisationOverviewTabs from '$lib/components/organisations/OrganisationOverviewTabs.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
-	import { headerDangerButtonClasses, workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
+	import { briefPageAddress, briefPages } from '$lib/data/morningBrief/briefAddresses';
+	import { briefHeadings } from '$lib/data/morningBrief/briefHeadings';
+	import { headerButtonClasses, headerDangerButtonClasses, workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data, form } = $props();
 
@@ -18,6 +20,7 @@
 
 <WorkspaceHeader crumbs={[]} title={organisation.name}>
 	{#snippet actions()}
+		<a href={briefPageAddress(organisation.id, briefPages.brief)} class={headerButtonClasses}>{briefHeadings.title}</a>
 		{#if data.isStaff}
 			<button type="button" onclick={() => (isDeleteModalOpen = true)} class={headerDangerButtonClasses}>
 				Delete

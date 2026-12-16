@@ -13,6 +13,7 @@ import { organisationPeopleActions } from './organisationPeopleActions';
 import { prospectApproverActions } from './prospectApproverActions';
 import { organisationProjectActions } from './organisationProjectActions';
 import { organisationReadActions } from './organisationReadActions';
+import { morningBriefActions } from './morningBriefActions';
 import { organisationWriteActions } from './organisationWriteActions';
 import { organisationVatActions } from './organisationVatActions';
 import { teamWorkActions } from './teamWorkActions';
@@ -24,6 +25,7 @@ import type { McpAction } from '../actionTypes';
 
 export const organisationActions: McpAction[] = [
 	...organisationReadActions,
+	...morningBriefActions,
 	...organisationWriteActions,
 	...organisationVatActions,
 	...organisationInviteActions,

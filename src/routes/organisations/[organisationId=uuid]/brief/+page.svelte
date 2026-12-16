@@ -1,0 +1,44 @@
+<script lang="ts">
+	import BriefApprovalsPanel from '$lib/components/morningBrief/BriefApprovalsPanel.svelte';
+	import BriefMoneyPanel from '$lib/components/morningBrief/BriefMoneyPanel.svelte';
+	import BriefPeopleOffPanel from '$lib/components/morningBrief/BriefPeopleOffPanel.svelte';
+	import BriefUnreadPanel from '$lib/components/morningBrief/BriefUnreadPanel.svelte';
+	import DueSoonPanel from '$lib/components/deadlines/DueSoonPanel.svelte';
+	import ExpiringSoonPanel from '$lib/components/deadlines/ExpiringSoonPanel.svelte';
+	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
+	import { briefIntroduction } from '$lib/components/morningBrief/morningBriefWords';
+	import { briefHeadings } from '$lib/data/morningBrief/briefHeadings';
+	import { organisationCrumbsFor } from '$lib/components/organisations/organisationCrumbs';
+	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
+
+	let { data } = $props();
+
+	const { brief, briefOrganisation: organisation } = $derived(data);
+</script>
+
+<svelte:head>
+	<title>{briefHeadings.title} — {organisation.name} — Your Business Today</title>
+</svelte:head>
+
+<WorkspaceHeader crumbs={organisationCrumbsFor(organisation)} title={briefHeadings.title}>
+	<p class="text-sm text-ink-subtle">{briefIntroduction(organisation.name, brief.today)}</p>
+</WorkspaceHeader>
+
+<div class={workspaceBodyClasses}>
+	{#if brief.money !== null}
+		<BriefMoneyPanel money={brief.money} />
+	{/if}
+	{#if brief.approvals !== null}
+		<BriefApprovalsPanel approvals={brief.approvals} />
+	{/if}
+	{#if brief.deadlines !== null}
+		<DueSoonPanel deadlines={brief.deadlines.deadlines} />
+		<ExpiringSoonPanel rows={brief.deadlines.renewals} organisationId={organisation.id} />
+	{/if}
+	{#if brief.peopleOff !== null}
+		<BriefPeopleOffPanel people={brief.peopleOff} />
+	{/if}
+	{#if brief.unreadRooms !== null}
+		<BriefUnreadPanel rooms={brief.unreadRooms} />
+	{/if}
+</div>
