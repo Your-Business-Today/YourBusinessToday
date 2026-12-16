@@ -1,5 +1,5 @@
 import type { LegalSection } from '$lib/data/legalDocument';
-import { openFact } from './openFact';
+import { trustAndSecurityPdfPath } from './trustAndSecurityPdfPath';
 
 export const trustQuestionsSections: LegalSection[] = [
 	{
@@ -15,8 +15,7 @@ export const trustQuestionsSections: LegalSection[] = [
 	},
 	{
 		heading: 'For security questionnaires',
-		paragraphs: [
-			`A one-page PDF of this page, to attach to a questionnaire. ${openFact('the PDF, once the facts above are confirmed')}`
-		]
+		paragraphs: ['A one-page PDF of this page as it stands today, to attach to a questionnaire.'],
+		links: [{ label: 'Download the one-page PDF', href: trustAndSecurityPdfPath }]
 	}
 ];

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { isPublicPage } from '$lib/data/publicPages';
 import { trustAndSecurityPageFor, trustAndSecurityPath } from './trustAndSecurityPage';
 
-const trustAndSecurityPage = trustAndSecurityPageFor(new Map());
+const trustAndSecurityPage = trustAndSecurityPageFor(new Map(), []);
 
 const sectionsTheStoryAsksFor = [
 	'How we work',

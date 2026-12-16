@@ -15,7 +15,7 @@ export function factsInForce(facts: TrustFact[], today: string): Map<TrustFactKe
 	return new Map(inForce.map((fact) => [fact.key, fact]));
 }
 
-export function hasLapsed(fact: TrustFact, today: string): boolean {
+export function hasLapsed(fact: { lapsesOn: string | null }, today: string): boolean {
 	if (fact.lapsesOn === null) return false;
 	return fact.lapsesOn < today;
 }
