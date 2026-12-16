@@ -5,7 +5,7 @@ import { cisVerificationOf, firmDetailsOf } from './firmDetails';
 import { archivedFirmOf } from './archivedFirm';
 
 describe('clients and architects', () => {
-	const contactRows = [
+	const contactRows: Record<string, string>[] = [
 		{ PartyContactId: 'c2', PartyId: 'p1', PartyKind: '0', Name: 'Zed', Email: 'z@x', IsPrimary: 'false', DefaultRouting: '3' },
 		{ PartyContactId: 'c1', PartyId: 'p1', PartyKind: '0', Name: 'Pat', Email: 'p@x', IsPrimary: 'true', DefaultRouting: '1' },
 		{ PartyContactId: 'c3', PartyId: 'p1', PartyKind: '1', Name: 'Not a client contact', IsPrimary: 'false', DefaultRouting: '0' }
@@ -25,7 +25,7 @@ describe('clients and architects', () => {
 
 describe("a firm's page", () => {
 	it('splits current documents from replaced ones, newest version first, opening stored files', () => {
-		const rows = [
+		const rows: Record<string, string>[] = [
 			{ ComplianceDocumentId: 'old', Kind: 'PL', Version: '1', SupersededAt: '2026-01-05T00:00:00Z', BlobPath: 'a/old.pdf' },
 			{ ComplianceDocumentId: 'new', Kind: 'PL', Version: '2', ExpiresAt: '2026-12-01T00:00:00Z', BlobPath: 'a/new.pdf' }
 		];
