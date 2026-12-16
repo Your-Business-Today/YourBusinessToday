@@ -6,8 +6,8 @@ import { paragraphsOf } from './paragraphFindings';
  * dashes, and written as the meeting host, never as James. A draft that breaks one is refused, never mended. Each part
  * of the case is prose (James, 5 Dec 2026), so no paragraph opens with a label of up to three words. Becoming AI-first is a whole-business partnership,
  * so the close never offers to automate one thing first, and the email never counts our clients (James, 5 Dec 2026).
- * It never says where its research was read, such as "from your website" (James, 6 Dec 2026). The close invites a
- * reply and never asks to come over or meet, since the meeting host takes it from the reply (James, 8 Dec 2026).
+ * It never says where its research was read, such as "from your website" (James, 6 Dec 2026). A first draft's close
+ * invites a reply and never asks to come over or meet, since the meeting host takes it from the reply (James, 8 Dec 2026).
  * It never congratulates: news about the firm is the reason for what we would change, or is left out (James, 8 Dec 2026).
  */
 export const approachStyle = { longestSentenceWords: 25, longestLabelWords: 3 } as const;
@@ -39,8 +39,22 @@ function longestSentenceIn(text: string): string | null {
 	return tooLong ?? null;
 }
 
-/** Why the email does not read as it must, or null when it does. */
+/** Why a first draft does not read as it must, or null when it does: it never commits Nigel to a day or a meeting. */
 export function approachStyleRefusal(subject: string, body: string): string | null {
+	return meetingAskRefusal(`${subject}\n${body}`) ?? redraftStyleRefusal(subject, body);
+}
+
+function meetingAskRefusal(text: string): string | null {
+	const visit = visitAsk.exec(text);
+	if (visit === null) return null;
+	return `The email asks to visit or meet: "${visit[0]}". Invite a reply instead, such as "If that interests you, just reply to this email."${nothingDrafted}`;
+}
+
+/**
+ * Why a rewrite does not read as it must, or null when it does. A rewrite is crafted with a person, who may know their
+ * diary by then, so it may offer a day or a meeting; every other rule holds (James, 16 Dec 2026).
+ */
+export function redraftStyleRefusal(subject: string, body: string): string | null {
 	const text = `${subject}\n${body}`;
 	if (commaAnd.test(text)) return `The email uses ", and". Make it two short sentences instead.${nothingDrafted}`;
 	if (dash.test(text)) return `The email uses a dash. Use a full stop instead.${nothingDrafted}`;
@@ -57,8 +71,6 @@ export function approachStyleRefusal(subject: string, body: string): string | nu
 	if (praise !== null) return `The email congratulates: "${praise[0]}". Give news as the reason for what would change, or leave it out.${nothingDrafted}`;
 	const piecemeal = piecemealClose.exec(text);
 	if (piecemeal !== null) return `The email offers to automate one thing first: "${piecemeal[0]}". Offer to talk about partnering to take the whole firm AI-first.${nothingDrafted}`;
-	const visit = visitAsk.exec(text);
-	if (visit !== null) return `The email asks to visit or meet: "${visit[0]}". Invite a reply instead, such as "If that interests you, just reply to this email."${nothingDrafted}`;
 	const few = fewClients.exec(text);
 	if (few !== null) return `The email says "${few[0]}", which reads as though we have only two clients. Say we already do this for a number of UK businesses.${nothingDrafted}`;
 	const rough = roughFigure.exec(text);

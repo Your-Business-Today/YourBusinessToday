@@ -25,7 +25,8 @@ export const approachRedraftActions: McpAction[] = [
 			'is rewritten this way: read_pipeline for the firm names its linked companies, and the one email is regarding them ' +
 			'all, each named, written from the research of each. It then waits at Ready to send. The rewrite is kept in the ' +
 			'email’s discussion with the wording it replaced: say in whatChanged what you changed and why, in a sentence or two, ' +
-			'answering what was last said there.',
+			'answering what was last said there. A rewrite may offer a day or a meeting when the person asks for one; a first ' +
+			'draft never does.',
 		inputSchema: objectSchema(
 			{
 				approachId: textField('The email’s approach id, as read_pipeline for the firm or the prompt copied from its card gives it'),
