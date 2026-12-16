@@ -1,4 +1,5 @@
 import { jbbArchiveComplianceAgreement, jbbArchiveEmergencyContactsAgreement } from './jbbArchiveCompliance';
+import { jbbArchiveArchitectsAgreement, jbbArchiveClientsAgreement, jbbArchiveDirectoryAgreement, jbbArchiveFirmAgreement } from './jbbArchiveDirectory';
 import { jbbArchiveHomeAgreement, jbbArchiveNotYetAgreement } from './jbbArchive';
 import { jbbArchiveProjectSettingsAgreement, jbbArchiveProjectsAgreement } from './jbbArchiveProjects';
 import { jbbArchiveGeneralRegisterAgreement, jbbArchiveRequestAgreement, jbbArchiveRfiRegisterAgreement, jbbArchiveRfisAgreement } from './jbbArchiveRequests';
@@ -55,6 +56,10 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveWeekPlannerAgreement,
 	jbbArchiveComplianceAgreement,
 	jbbArchiveEmergencyContactsAgreement,
+	jbbArchiveDirectoryAgreement,
+	jbbArchiveFirmAgreement,
+	jbbArchiveClientsAgreement,
+	jbbArchiveArchitectsAgreement,
 	jbbArchiveValuationAgreement,
 	jbbArchivePaymentCertificatesAgreement,
 	jbbArchiveReconciliationAuditAgreement,

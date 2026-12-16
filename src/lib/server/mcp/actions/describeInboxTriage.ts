@@ -1,5 +1,6 @@
 import { triageDecisionLimits, triageOutcomeLabels, triageOutcomes } from '$lib/data/triageDecisionRules';
 import type { InboxTriage } from '$lib/server/emailTriage/readInboxTriage';
+import type { Organisation } from '$lib/server/organisations/organisationRecord';
 
 const { daysRemembered, mostIdsShown } = triageDecisionLimits;
 const notTriagedYet = 'in:inbox -label:YBT/Triaged';
@@ -14,9 +15,10 @@ export function gmailSearchForTriage(lastDecidedAt: string | null): string {
 }
 
 /** The triage reading as Claude is told it: where the last run stopped, how to search, and the ids to skip. */
-export function describeInboxTriage(triage: InboxTriage): string {
+export function describeInboxTriage(triage: InboxTriage, organisation: Organisation | null = null): string {
 	const lines = [
 		`Inbox triage of ${triage.mailbox}.`,
+		keeperLine(organisation),
 		lastDecisionLine(triage.lastDecidedAt),
 		`Search Gmail with: ${gmailSearchForTriage(triage.lastDecidedAt)}`,
 		`In the last ${daysRemembered} days ${triage.recentCount} emails were decided: ${outcomeCounts(triage)}.`,
@@ -43,4 +45,12 @@ function skipLine(triage: InboxTriage): string {
 		? `Skip these message ids, already decided (the latest ${mostIdsShown}; older ones carry the YBT/Triaged label in Gmail):`
 		: 'Skip these message ids, already decided:';
 	return `${heading} ${recentMessageIds.join(', ')}`;
+}
+
+function keeperLine(organisation: Organisation | null): string {
+	if (organisation === null) return 'No organisation has named this mailbox: file under our own clients and leads.';
+	return (
+		`It is ${organisation.name}'s mailbox (organisationId ${organisation.id}). File each email under ${organisation.name}'s own records: ` +
+		'find_organisation_records_for_email, then file_email_to_organisation_record under its customer, supplier or lead.'
+	);
 }

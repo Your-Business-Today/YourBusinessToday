@@ -13,6 +13,7 @@ import { organisationPeopleActions } from './organisationPeopleActions';
 import { prospectApproverActions } from './prospectApproverActions';
 import { organisationProjectActions } from './organisationProjectActions';
 import { organisationReadActions } from './organisationReadActions';
+import { morningBriefActions } from './morningBriefActions';
 import { organisationWriteActions } from './organisationWriteActions';
 import { organisationVatActions } from './organisationVatActions';
 import { teamWorkActions } from './teamWorkActions';
@@ -20,10 +21,15 @@ import { amendWorkflowMapAction } from './amendWorkflowMapAction';
 import { onboardingRunActions } from './onboardingRunActions';
 import { workflowMapActions } from './workflowMapActions';
 import { workflowMapRunActions } from './workflowMapRunActions';
+import { organisationMailboxActions } from './organisationMailboxActions';
+import { organisationEmailFilingActions } from './organisationEmailFilingActions';
 import type { McpAction } from '../actionTypes';
 
 export const organisationActions: McpAction[] = [
 	...organisationReadActions,
+	...morningBriefActions,
+	...organisationMailboxActions,
+	...organisationEmailFilingActions,
 	...organisationWriteActions,
 	...organisationVatActions,
 	...organisationInviteActions,

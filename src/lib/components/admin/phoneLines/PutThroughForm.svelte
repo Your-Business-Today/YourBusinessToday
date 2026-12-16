@@ -1,0 +1,25 @@
+<script lang="ts">
+	import FormField from '$lib/components/site/FormField.svelte';
+	import SubmitButton from '$lib/components/site/SubmitButton.svelte';
+	import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
+	import { phoneLineFields, phoneLineInputPatterns, phoneLineLimits } from '$lib/data/phoneLines/phoneLineLimits';
+	import LineChoiceField from './LineChoiceField.svelte';
+
+	let { lines }: { lines: PhoneLine[] } = $props();
+</script>
+
+<form method="POST" action="?/savePutThrough" class="flex flex-col gap-4">
+	<LineChoiceField {lines} />
+	<FormField label="Who" hint="A name, or a phone such as the office phone. Adding a name already on the line changes it.">
+		<input name={phoneLineFields.name} required maxlength={phoneLineLimits.longestName} />
+	</FormField>
+	<FormField label="Number they are rung on" hint="In international form, such as +447700900123.">
+		<input type="tel" name={phoneLineFields.number} required pattern={phoneLineInputPatterns.internationalNumber} />
+	</FormField>
+	<FormField label="When to put callers through">
+		<textarea name={phoneLineFields.whenToUse} required maxlength={phoneLineLimits.longestWhenToUse} rows="3"></textarea>
+	</FormField>
+	<div>
+		<SubmitButton>Add them to the line</SubmitButton>
+	</div>
+</form>

@@ -1,3 +1,4 @@
+import { phoneLineActions } from './phoneLineActions';
 import { areaMapActions } from './areaMapActions';
 import { clientContactActions } from './clientContactActions';
 import { clientDocumentActions } from './clientDocumentActions';
@@ -34,7 +35,7 @@ import { clientSetUpActions } from './clientSetUpActions';
 import { clientRemovalActions } from './clientRemovalActions';
 import { leadConversationActions } from './leadConversationActions';
 import { leadOrganisationActions } from './leadOrganisationActions';
-import { leadFirstTermsActions } from './leadFirstTermsActions';
+import { leadJourneyActions } from './leadJourneyActions';
 import { leadQuoteActions } from './leadQuoteActions';
 import { quoteSendingActions } from './quoteSendingActions';
 import { quoteBillingActions } from './quoteBillingActions';
@@ -67,7 +68,7 @@ export const clientActions: McpAction[] = [
 	...salesLeaderboardActions,
 	...companyResearchActions,
 	...leadOrganisationActions,
-	...leadFirstTermsActions,
+	...leadJourneyActions,
 	...clientSetUpActions,
 	...peopleRegisterActions,
 	...personUpdateActions,
@@ -94,5 +95,6 @@ export const clientActions: McpAction[] = [
 	...serviceEndStepActions,
 	...contractPackCountersigningActions,
 	...areaMapActions,
-	...newsletterActions
+	...newsletterActions,
+	...phoneLineActions
 ];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { approachStyleRefusal } from './approachStyle';
+import { approachStyleRefusal, redraftStyleRefusal } from './approachStyle';
 
 const subject = 'Making Active Connect an AI-first contractor';
 
@@ -67,5 +67,18 @@ describe('how an approach must read', () => {
 		expect(approachStyleRefusal(subject, 'I would like to meet you to discuss it.')).toContain('visit or meet');
 		expect(approachStyleRefusal(subject, 'Could I come to The Crescent?')).toContain('visit or meet');
 		expect(approachStyleRefusal(subject, 'If that interests you, just reply to this email.')).toBeNull();
+	});
+
+	it('lets a rewrite the person asked for offer a day or a meeting, keeping every other rule', () => {
+		expect(redraftStyleRefusal(subject, 'Could I come over to West Molesey next Friday?')).toBeNull();
+		expect(redraftStyleRefusal(subject, 'I would like to meet you next week.')).toBeNull();
+		expect(redraftStyleRefusal(subject, 'You do forecourts, and EV chargers.')).toContain('", and"');
+		expect(redraftStyleRefusal(subject, 'Congratulations on the award.')).toContain('congratulates');
+	});
+
+	it('refuses "next week" only where it asks to meet, never in a tip about the firm\'s own week', () => {
+		expect(approachStyleRefusal(subject, 'Could we speak next week?')).toContain('visit or meet');
+		expect(approachStyleRefusal(subject, 'I am free for a call next week.')).toContain('visit or meet');
+		expect(approachStyleRefusal(subject, 'A quote sent today is chased by itself next week.')).toBeNull();
 	});
 });

@@ -1,0 +1,31 @@
+/** Someone the voice agent may put a caller through to on a line, and when it should. */
+export type PutThroughPerson = {
+	id: string;
+	name: string;
+	number: string;
+	whenToUse: string;
+};
+
+/** A team's own mailbox on a line: a message the agent takes for that team goes there, the line's mailbox copied in. */
+export type TeamMailbox = {
+	team: string;
+	mailbox: string;
+};
+
+/** What a line is set up with, as the page and the connector take it. */
+export type PhoneLineSetUp = {
+	lineCode: string;
+	number: string;
+	name: string;
+	organisationId: string;
+	mailbox: string;
+	greeting: string;
+};
+
+/** A client's phone line as YBT holds it, with the company it answers for and who its calls may go to. */
+export type PhoneLine = PhoneLineSetUp & {
+	id: string;
+	companyName: string;
+	putThroughPeople: PutThroughPerson[];
+	teamMailboxes: TeamMailbox[];
+};

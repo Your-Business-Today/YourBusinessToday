@@ -54,10 +54,10 @@ export function gmailThreadLink(email: Pick<FiledEmail, 'mailbox' | 'threadId'>)
 	return `https://mail.google.com/mail/u/?authuser=${mailbox}#all/${thread}`;
 }
 
-/** What an email is filed against: a client or lead, or the task or to-do it set off. */
-export type FilingTargetKind = 'client' | 'task' | 'todo';
+/** What an email is filed against: a client or lead, an organisation's customer or supplier, or the task or to-do it set off. */
+export type FilingTargetKind = 'client' | 'task' | 'todo' | 'customer' | 'supplier';
 
 export type FilingTarget = { kind: FilingTargetKind; id: string };
 
 /** One email to keep: what it says, who at the sender it is with, and what it is filed against. */
-export type EmailFiling = EmailDetails & { personId: string | null; target: FilingTarget };
+export type EmailFiling = EmailDetails & { personId: string | null; target: FilingTarget; organisationId?: string };

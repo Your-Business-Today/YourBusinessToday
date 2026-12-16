@@ -12,6 +12,7 @@
 	import LeadConversationsSection from '$lib/components/clients/conversations/LeadConversationsSection.svelte';
 	import PreOnboardingSection from '$lib/components/clients/PreOnboardingSection.svelte';
 	import LeadFirstTermsSection from '$lib/components/clients/firstTerms/LeadFirstTermsSection.svelte';
+	import LeadNoSection from '$lib/components/clients/leadNo/LeadNoSection.svelte';
 	import FiledEmailsSection from '$lib/components/clients/emails/FiledEmailsSection.svelte';
 	import CompanyProfileForm from '$lib/components/clients/CompanyProfileForm.svelte';
 	import LeadTabs from '$lib/components/clients/leadTabs/LeadTabs.svelte';
@@ -67,6 +68,8 @@
 	<PreOnboardingSection invitations={data.preOnboarding} />
 
 	<LeadFirstTermsSection stage={client.stage} links={data.firstTermsLinks} />
+
+	<LeadNoSection stage={client.stage} reading={data.leadNo} today={data.today} />
 
 	<FiledEmailsSection emails={data.emails} />
 

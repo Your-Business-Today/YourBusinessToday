@@ -22,7 +22,7 @@ function wordsShownIn(field: WordedField): SeenText[] {
 	const style = getComputedStyle(field);
 	const roomForWords = field.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
 	const isCutOff = widthOfWords(words, style) > roomForWords + widthARoundingMayAdd;
-	return [{ words, lines: [boxOnPage(field.getBoundingClientRect())], isCutOff, isPinned: false }];
+	return [{ words, lines: [boxOnPage(field.getBoundingClientRect())], isCutOff, isPinned: false, isShownAsCode: false }];
 }
 
 function wordsOf(field: WordedField): string {

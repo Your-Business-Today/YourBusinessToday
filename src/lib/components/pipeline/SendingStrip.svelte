@@ -29,6 +29,7 @@
 	<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
 		<dl class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
 			<SendingFigure label="Sent today" figure={`${sending.sentToday} of ${sending.limit}`} />
+			<SendingFigure label="Left today" figure={String(roomToday)} />
 			<SendingFigure label="Lined up" figure={String(linedUpCount)} isGoing={linedUpCount > 0} />
 			<SendingFigure label="Drafted" figure={String(draftedCount)} />
 		</dl>

@@ -20,6 +20,7 @@ const sectionsKeptOnTheMainSite = new Set([
 	'case-studies',
 	'case-study',
 	'company',
+	'complaints',
 	'construction-demo',
 	'contact',
 	'demo',

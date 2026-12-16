@@ -1,4 +1,5 @@
 import { caseStudyPath } from '$lib/data/caseStudies';
+import { complaintsPath } from '$lib/data/complaintsHandling';
 import { whatWeDoPath } from '$lib/data/consultancyOffer';
 import { newsletterPath } from '$lib/data/newsletterSignUp';
 import { taxCalculatorPath } from '$lib/data/taxCalculator/taxCalculatorPath';
@@ -29,6 +30,7 @@ export const indexedPublicPagePaths = [
 	'/terms',
 	'/privacy',
 	'/company',
+	complaintsPath,
 	'/links',
 	'/account/sign-in'
 ];

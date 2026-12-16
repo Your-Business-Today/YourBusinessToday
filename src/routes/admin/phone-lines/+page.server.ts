@@ -1,0 +1,52 @@
+import { fail } from '@sveltejs/kit';
+import { requireAdmin } from '$lib/server/admin/requireAdmin';
+import { requireUser } from '$lib/server/auth/requireUser';
+import { getOrganisations } from '$lib/server/organisations/getOrganisations';
+import { readPhoneLines } from '$lib/server/phoneLines/readPhoneLines';
+import { removePutThroughPerson } from '$lib/server/phoneLines/removePutThroughPerson';
+import { savePhoneLine } from '$lib/server/phoneLines/savePhoneLine';
+import { savePutThroughPerson } from '$lib/server/phoneLines/savePutThroughPerson';
+import { setTeamMailbox } from '$lib/server/phoneLines/setTeamMailbox';
+import type { Actions, PageServerLoad } from './$types';
+
+const badRequest = 400;
+
+async function givenIn(request: Request): Promise<Record<string, string>> {
+	const formData = await request.formData();
+	return Object.fromEntries([...formData.entries()].map(([field, value]) => [field, String(value)]));
+}
+
+export const load: PageServerLoad = async ({ locals }) => {
+	await requireAdmin(locals);
+	const organisations = await getOrganisations(locals.supabase);
+	const companies = organisations.map((organisation) => ({ id: organisation.id, name: organisation.name }));
+	return { lines: await readPhoneLines(locals.supabase), companies };
+};
+
+export const actions = {
+	saveLine: async ({ locals, request }) => {
+		await requireAdmin(locals);
+		const administrator = await requireUser(locals);
+		const saved = await savePhoneLine(locals.supabase, await givenIn(request), administrator.id);
+		if (typeof saved === 'string') return fail(badRequest, { message: saved });
+		return { message: `Line ${saved.lineCode} is set up.` };
+	},
+	savePutThrough: async ({ locals, request }) => {
+		await requireAdmin(locals);
+		const saved = await savePutThroughPerson(locals.supabase, await givenIn(request));
+		if (typeof saved === 'string') return fail(badRequest, { message: saved });
+		return { message: `Callers on line ${saved.lineCode} may be put through to ${saved.name}.` };
+	},
+	removePutThrough: async ({ locals, request }) => {
+		await requireAdmin(locals);
+		const removed = await removePutThroughPerson(locals.supabase, await givenIn(request));
+		if (typeof removed === 'string') return fail(badRequest, { message: removed });
+		return { message: `${removed.name} is taken off the line.` };
+	},
+	setTeamMailbox: async ({ locals, request }) => {
+		await requireAdmin(locals);
+		const set = await setTeamMailbox(locals.supabase, await givenIn(request));
+		if (typeof set === 'string') return fail(badRequest, { message: set });
+		return { message: `Messages for ${set.team} on line ${set.lineCode} go to ${set.mailbox ?? "the line's own mailbox"}.` };
+	}
+} satisfies Actions;

@@ -8,6 +8,7 @@
 	import CisStatementMonthsTable from '$lib/components/books/CisStatementMonthsTable.svelte';
 	import StatementsTable from '$lib/components/books/StatementsTable.svelte';
 	import FileStatementForm from '$lib/components/books/FileStatementForm.svelte';
+	import FiledEmailsSection from '$lib/components/clients/emails/FiledEmailsSection.svelte';
 	import { booksStatementPathOf } from '$lib/data/books/page/booksPaths';
 	import { booksCisStatementPathOf } from '$lib/data/books/page/cisPaths';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
@@ -18,7 +19,7 @@
 
 	let { data, form } = $props();
 
-	const { supplier, statements, cisMonths, suppliersHref, booksOrganisation, today } = $derived(data);
+	const { supplier, statements, cisMonths, emails, suppliersHref, booksOrganisation, today } = $derived(data);
 	const cisStatementHrefOf = (taxMonth: string) => booksCisStatementPathOf(booksOrganisation.id, supplier.id, taxMonth);
 	const isUnderCis = $derived(supplier.cis !== null || cisMonths.length > 0);
 	const statementHrefOf = (statementId: string) => booksStatementPathOf(booksOrganisation.id, supplier.id, statementId);
@@ -57,4 +58,5 @@
 	<DashboardPanel title="Group and email">
 		<SupplierSettingsForm {supplier} />
 	</DashboardPanel>
+	<FiledEmailsSection {emails} />
 </div>

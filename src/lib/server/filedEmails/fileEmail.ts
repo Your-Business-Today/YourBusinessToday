@@ -6,7 +6,9 @@ const uniqueViolation = '23505';
 export const filingTargetColumns: Record<FilingTargetKind, string> = {
 	client: 'client_id',
 	task: 'task_id',
-	todo: 'todo_id'
+	todo: 'todo_id',
+	customer: 'books_customer_id',
+	supplier: 'books_supplier_id'
 };
 
 /** Where a filing left the email: the row that holds it, and whether that row was already there. */
@@ -40,8 +42,14 @@ function rowOf(filing: EmailFiling, filedByAccountId: string): Record<string, un
 		subject: filing.subject,
 		sent_at: filing.sentAt,
 		summary: filing.summary,
-		filed_by_account_id: filedByAccountId
+		filed_by_account_id: filedByAccountId,
+		...organisationColumnOf(filing)
 	};
+}
+
+function organisationColumnOf(filing: EmailFiling): Record<string, string> {
+	if (filing.organisationId === undefined) return {};
+	return { organisation_id: filing.organisationId };
 }
 
 async function findFiledAlready(supabase: SupabaseClient, filing: EmailFiling): Promise<FilingOutcome> {

@@ -9,7 +9,8 @@ const mailbox = 'consulting@yourbusiness.today';
 const decision = { messageId: '18c2f0a9b1d3e4f5', threadId: '18c2f0a9b1d3e4f0', outcome: 'set_aside' };
 const noOutcomes = { filed: 3, new_lead: 1, task: 0, todo: 0, set_aside: 2 };
 
-const { reading, recording } = vi.hoisted(() => ({ reading: vi.fn(), recording: vi.fn() }));
+const { reading, recording, keeping } = vi.hoisted(() => ({ reading: vi.fn(), recording: vi.fn(), keeping: vi.fn() }));
+vi.mock('$lib/server/organisationMailboxes/mailboxOrganisation', () => ({ mailboxKeeperFor: keeping }));
 vi.mock('$lib/server/emailTriage/readInboxTriage', () => ({ readInboxTriage: reading }));
 vi.mock('$lib/server/emailTriage/recordTriageDecisions', () => ({ recordTriageDecisions: recording }));
 
@@ -19,7 +20,10 @@ function run(actionName: string, input: Record<string, unknown>) {
 }
 
 describe('reading where triage of an inbox stands', () => {
-	beforeEach(() => vi.clearAllMocks());
+	beforeEach(() => {
+		vi.clearAllMocks();
+		keeping.mockResolvedValue({ organisation: null, organisationId: null });
+	});
 
 	it('says when the last decision was made, how to search Gmail and which ids to skip', async () => {
 		reading.mockResolvedValue({
@@ -48,12 +52,15 @@ describe('reading where triage of an inbox stands', () => {
 });
 
 describe('recording triage decisions', () => {
-	beforeEach(() => vi.clearAllMocks());
+	beforeEach(() => {
+		vi.clearAllMocks();
+		keeping.mockResolvedValue({ organisation: null, organisationId: null });
+	});
 
 	it('records the decisions as the caller and names the emails decided before', async () => {
 		recording.mockResolvedValue({ recordedMessageIds: ['18c2f0a9b1d3e4f5'], decidedBeforeMessageIds: ['ccc'] });
 		const answer = String(await run('record_triage_decision', { mailbox, decisions: [decision] }));
-		expect(recording).toHaveBeenCalledWith(staff.supabase, [{ mailbox, ...decision, filedEmailId: null, note: '' }], 'staff-1');
+		expect(recording).toHaveBeenCalledWith(staff.supabase, [{ mailbox, ...decision, filedEmailId: null, note: '' }], 'staff-1', null);
 		expect(answer).toContain('Decisions recorded: 1');
 		expect(answer).toContain('YBT/Triaged');
 		expect(answer).toContain('left as they were: ccc');

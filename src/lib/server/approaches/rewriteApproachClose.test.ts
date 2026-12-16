@@ -43,11 +43,20 @@ describe('rewriting only the close of an email waiting to go', () => {
 		expect(row).toMatchObject({ body: `${opening}\n\n${softClose}\n\n${signOff}`, lined_up_at: linedUpToday, lined_up_by: james });
 	});
 
-	it('refuses a close that still asks to come over, and changes nothing', async () => {
+	it('lets the close the person asked for offer a day to meet', async () => {
 		const body = `${opening}\n\nI would love to talk.\n\n${signOff}`;
 		const row: Row = { subject: 'Making Glenmore House AI-first', body, lined_up_at: linedUpToday, lined_up_by: james };
-		const said = await rewriteApproachClose(emailOf(row), { approachId: 'approach', close: 'Could I come over next week?', whatChanged }, speaker);
-		expect(said).toContain('visit or meet');
+		const close = 'Could I come over next Friday?';
+		const said = await rewriteApproachClose(emailOf(row), { approachId: 'approach', close, whatChanged }, speaker);
+		expect(said).not.toContain('visit or meet');
+		expect(row.body).toBe(`${opening}\n\n${close}\n\n${signOff}`);
+	});
+
+	it('refuses a close the style still forbids, and changes nothing', async () => {
+		const body = `${opening}\n\nI would love to talk.\n\n${signOff}`;
+		const row: Row = { subject: 'Making Glenmore House AI-first', body, lined_up_at: linedUpToday, lined_up_by: james };
+		const said = await rewriteApproachClose(emailOf(row), { approachId: 'approach', close: 'Congratulations on the award.', whatChanged }, speaker);
+		expect(said).toContain('congratulates');
 		expect(row.body).toBe(body);
 	});
 });
