@@ -40,6 +40,6 @@ export const madeUpTriagedEmails: MadeUpData['tables'] = {
 };
 
 /** Books in use, with the office mailbox's emails triaged onto a customer and a subcontractor. */
-export function booksInUseWithTriagedEmails(): MadeUpData {
+export function booksWithTriagedEmails(): MadeUpData {
 	return madeUpTogether(booksInUse(), { tables: madeUpTriagedEmails });
 }

@@ -22,11 +22,11 @@ export async function findOrganisationRecordsForEmail(
 	organisationId: string,
 	addresses: string[]
 ): Promise<AddressRecords[]> {
-	const records = await readOrganisationRecords(supabase, organisationId, addresses);
+	const records = await recordsKeptBy(supabase, organisationId, addresses);
 	return addresses.map((address) => recordsForAddress(address, records));
 }
 
-async function readOrganisationRecords(supabase: SupabaseClient, organisationId: string, addresses: string[]): Promise<OrganisationRecord[]> {
+async function recordsKeptBy(supabase: SupabaseClient, organisationId: string, addresses: string[]): Promise<OrganisationRecord[]> {
 	const [customers, suppliers, leads] = await Promise.all([
 		findCustomers(supabase, organisationId),
 		findSuppliers(supabase, organisationId),

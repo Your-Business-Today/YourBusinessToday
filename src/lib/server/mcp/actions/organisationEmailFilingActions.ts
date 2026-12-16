@@ -53,12 +53,13 @@ async function fileTheEmail(caller: McpCaller, input: Record<string, unknown>): 
 	if (organisation === null) return noSuchOrganisation;
 	const filing = readFiling(organisation, input);
 	if (typeof filing === 'string') return filing;
-	const mailboxRefusal = await refusalForMailbox(caller, organisation, filing.email.mailbox);
+	const { email } = filing;
+	const mailboxRefusal = await refusalForMailbox(caller, organisation, email.mailbox);
 	if (mailboxRefusal !== null) return mailboxRefusal;
 	const filed = await fileEmailToOrganisationRecord(caller.supabase, filing, caller.accountId);
 	if (filed === null) return organisationFilingRefusals.noSuchRecord;
-	const line = `"${filing.email.subject}" from ${filing.email.from} — filed email ${filed.outcome.id}`;
-	if (filed.outcome.isAlreadyFiled) return `Already filed under ${filed.recordName}, so nothing changed: ${line}`;
+	const line = `"${email.subject}" from ${email.from} — filed email ${filed.id}`;
+	if (filed.isAlreadyFiled) return `Already filed under ${filed.recordName}, so nothing changed: ${line}`;
 	return `Filed under ${filing.kind} ${filed.recordName}: ${line}. Now label the thread YBT/${filed.recordName} in Gmail.`;
 }
 
@@ -76,6 +77,6 @@ function readFiling(organisation: Organisation, input: Record<string, unknown>):
 async function refusalForMailbox(caller: McpCaller, organisation: Organisation, mailbox: string): Promise<string | null> {
 	const keeper = await mailboxKeeperFor(caller, mailbox);
 	if (typeof keeper === 'string') return keeper;
-	const isNamedByThisOrganisation = keeper.organisation?.id === organisation.id;
+	const isNamedByThisOrganisation = keeper.organisationId === organisation.id;
 	return isNamedByThisOrganisation ? null : organisationMailboxRefusals.notNamed;
 }

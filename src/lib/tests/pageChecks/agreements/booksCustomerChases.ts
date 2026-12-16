@@ -1,6 +1,6 @@
 import { madeUpBooksAddress } from '../madeUp/madeUpBooks';
 import { madeUpCustomerIds } from '../madeUp/madeUpBooksMoneyIn';
-import { booksInUseWithTriagedEmails } from '../madeUp/madeUpMailboxes';
+import { booksWithTriagedEmails } from '../madeUp/madeUpMailboxes';
 import type { PageAgreement } from './pageAgreement';
 
 export const booksCustomerChasesAgreement: PageAgreement = {
@@ -12,7 +12,7 @@ export const booksCustomerChasesAgreement: PageAgreement = {
 			address: `${madeUpBooksAddress}/aged-debts/${madeUpCustomerIds.elmRow}`,
 			isSignedIn: true,
 			isEmpty: false,
-			madeUp: booksInUseWithTriagedEmails,
+			madeUp: booksWithTriagedEmails,
 			mustShow: ['Elm Row Property Care', 'Unpaid invoices', 'Remittance for invoice 2', 'Emails'],
 			mustOffer: ['Open in Gmail', 'Unfile']
 		}

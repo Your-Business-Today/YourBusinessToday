@@ -36,23 +36,22 @@ describe("filing an email under an organisation's own record", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		reaching.mockResolvedValue(acme);
-		keeping.mockResolvedValue({ organisation: acme });
+		keeping.mockResolvedValue({ organisation: acme, organisationId: acme.id });
 	});
 
 	it('files it under the supplier, from the mailbox the organisation named', async () => {
-		filing.mockResolvedValue({ recordName: 'Pipe Supplies', outcome: { id: 'f1', isAlreadyFiled: false } });
+		filing.mockResolvedValue({ recordName: 'Pipe Supplies', id: 'f1', isAlreadyFiled: false });
 		const answer = String(await run(email));
 		expect(keeping).toHaveBeenCalledWith(caller, 'office@acmeplumbing.co.uk');
-		const [, given, filedBy] = filing.mock.calls[0];
-		expect(given).toMatchObject({ organisationId: acme.id, kind: 'supplier', recordId: supplierId, email: { subject: 'Price list' } });
-		expect(filedBy).toBe('person-1');
+		const filingGiven = expect.objectContaining({ organisationId: acme.id, kind: 'supplier', recordId: supplierId });
+		expect(filing).toHaveBeenCalledWith(caller.supabase, filingGiven, 'person-1');
 		expect(answer).toContain('Filed under supplier Pipe Supplies');
 	});
 
 	it('refuses a mailbox named by another organisation, an unknown kind and a record the organisation does not hold', async () => {
-		keeping.mockResolvedValue({ organisation: other });
+		keeping.mockResolvedValue({ organisation: other, organisationId: other.id });
 		expect(await run(email)).toBe(organisationMailboxRefusals.notNamed);
-		keeping.mockResolvedValue({ organisation: acme });
+		keeping.mockResolvedValue({ organisation: acme, organisationId: acme.id });
 		expect(await run({ ...email, recordKind: 'partner' })).toBe(organisationFilingRefusals.recordKind);
 		filing.mockResolvedValue(null);
 		expect(await run(email)).toBe(organisationFilingRefusals.noSuchRecord);

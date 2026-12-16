@@ -63,8 +63,7 @@ export const inboxTriageActions: McpAction[] = [
 			const [{ mailbox }] = decisions;
 			const keeper = await mailboxKeeperFor(caller, mailbox);
 			if (typeof keeper === 'string') return keeper;
-			const organisationId = keeper.organisation?.id ?? null;
-			return describeTriageRecording(await recordTriageDecisions(caller.supabase, decisions, caller.accountId, organisationId));
+			return describeTriageRecording(await recordTriageDecisions(caller.supabase, decisions, caller.accountId, keeper.organisationId));
 		}
 	}
 ];

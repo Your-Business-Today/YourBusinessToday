@@ -18,13 +18,13 @@ export async function fileEmailToOrganisationRecord(
 	supabase: SupabaseClient,
 	filing: OrganisationFiling,
 	filedByAccountId: string
-): Promise<{ recordName: string; outcome: FilingOutcome } | null> {
+): Promise<(FilingOutcome & { recordName: string }) | null> {
 	const recordName = await findRecordName(supabase, filing);
 	if (recordName === null) return null;
 	const target = { kind: recordHomes[filing.kind].target, id: filing.recordId };
 	const emailFiling = { ...filing.email, personId: null, target, organisationId: filing.organisationId };
 	const outcome = await fileEmailAgainst(supabase, emailFiling, filedByAccountId);
-	return { recordName, outcome };
+	return { ...outcome, recordName };
 }
 
 async function findRecordName(supabase: SupabaseClient, filing: OrganisationFiling): Promise<string | null> {
