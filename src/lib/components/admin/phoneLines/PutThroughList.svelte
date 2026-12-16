@@ -1,0 +1,28 @@
+<script lang="ts">
+	import EmptyState from '$lib/components/site/EmptyState.svelte';
+	import SubmitButton from '$lib/components/site/SubmitButton.svelte';
+	import { dangerButtonClasses } from '$lib/components/site/formStyles';
+	import type { PutThroughPerson } from '$lib/data/phoneLines/phoneLine';
+	import { phoneLineFields } from '$lib/data/phoneLines/phoneLineLimits';
+
+	let { people }: { people: PutThroughPerson[] } = $props();
+</script>
+
+{#if people.length === 0}
+	<EmptyState message="Nobody is put through on this line: every caller leaves a message. Add someone below." />
+{:else}
+	<ul class="flex flex-col divide-y divide-line">
+		{#each people as person (person.id)}
+			<li class="flex flex-wrap items-start justify-between gap-3 py-3">
+				<div class="flex min-w-0 flex-col gap-1">
+					<p class="font-semibold text-ink">{person.name}, {person.number}</p>
+					<p class="text-sm text-ink-muted">{person.whenToUse}</p>
+				</div>
+				<form method="POST" action="?/removePutThrough">
+					<input type="hidden" name={phoneLineFields.putThroughId} value={person.id} />
+					<SubmitButton class={dangerButtonClasses} savingLabel="Taking off…">Take {person.name} off</SubmitButton>
+				</form>
+			</li>
+		{/each}
+	</ul>
+{/if}
