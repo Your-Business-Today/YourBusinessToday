@@ -1,15 +1,15 @@
 <script lang="ts">
 	import FormField from '$lib/components/site/FormField.svelte';
 	import SubmitButton from '$lib/components/site/SubmitButton.svelte';
-	import { everyTrustFactKey, trustFactDescriptions } from '$lib/data/trustAndSecurity/trustFactKeys';
+	import { everyTrustFactKey, trustFactNames } from '$lib/data/trustAndSecurity/trustFactKeys';
 	import { trustFactFields, trustFactLimits } from '$lib/data/trustAndSecurity/trustFactRules';
 </script>
 
 <form method="POST" action="?/record" class="flex flex-col gap-4">
-	<FormField label="Fact">
+	<FormField label="Fact" hint="The page shows each one beside the day it was last checked.">
 		<select name={trustFactFields.key} required>
 			{#each everyTrustFactKey as key (key)}
-				<option value={key}>{trustFactDescriptions[key]}</option>
+				<option value={key}>{trustFactNames[key]}</option>
 			{/each}
 		</select>
 	</FormField>

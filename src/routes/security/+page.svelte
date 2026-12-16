@@ -1,12 +1,9 @@
 <script lang="ts">
 	import LegalArticle from '$lib/components/site/LegalArticle.svelte';
-	import { trustAndSecurityPageFor } from '$lib/data/trustAndSecurity/trustAndSecurityPage';
 
 	let { data } = $props();
 
-	const trustAndSecurityPage = $derived(
-		trustAndSecurityPageFor(new Map(data.factsInForce.map((fact) => [fact.key, fact])))
-	);
+	const trustAndSecurityPage = $derived(data.trustAndSecurityPage);
 </script>
 
 <svelte:head>

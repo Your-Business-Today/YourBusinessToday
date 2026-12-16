@@ -17,7 +17,8 @@ import { booksNewInvoiceAgreement, booksNewScheduleAgreement } from './booksNewI
 import { booksReportsAgreement } from './booksReports';
 import { clientsAgreement } from './clients';
 import { pickedFirmAgreement, pipelineAgreement } from './pipeline';
-import { companyPageAgreement, privacyPageAgreement, securityPageAgreement } from './hostingPages';
+import { companyPageAgreement, privacyPageAgreement } from './hostingPages';
+import { trustPageAgreements } from './trustPagesAgreed';
 import { organisationDocumentAgreement, projectDocumentAgreement } from './documentSigning';
 import { ideasAgreement } from './ideas';
 import { leadsAgreement } from './leads';
@@ -49,7 +50,7 @@ export const agreedPages: PageAgreement[] = [
 	pickedFirmAgreement,
 	companyPageAgreement,
 	privacyPageAgreement,
-	securityPageAgreement,
+	...trustPageAgreements,
 	projectDeploysAgreement,
 	projectBoardAgreement,
 	projectErrorsAgreement,

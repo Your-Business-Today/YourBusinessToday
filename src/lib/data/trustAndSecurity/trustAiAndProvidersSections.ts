@@ -1,6 +1,6 @@
 import type { LegalSection } from '$lib/data/legalDocument';
-import { trustFactKeys } from './trustFactKeys';
-import { trustFactLine, type FactsInForce } from './trustFactLine';
+import type { PortalWithProviders } from './portalProviders';
+import { portalProvidersLine } from './portalProvidersLine';
 
 const aiSection: LegalSection = {
 	heading: 'AI, in plain words',
@@ -13,11 +13,12 @@ const aiSection: LegalSection = {
 	]
 };
 
-function providersSection(facts: FactsInForce): LegalSection {
+function providersSection(portals: PortalWithProviders[]): LegalSection {
 	return {
 		heading: 'Who handles your data for us',
 		paragraphs: [
-			'These are the providers that handle your data, what each sees and where. The same list is Annex C of our data processing agreement.'
+			'These are the providers that handle your data, what each sees and where. The same list is Annex C of our data processing agreement.',
+			'Each portal also names its own, read from the systems that portal connects to, since no two portals connect to the same ones.'
 		],
 		listItems: [
 			'Microsoft Azure: hosting, database, file storage and backups for your portal, in Microsoft’s North Europe region (Ireland), with backups in a second region in the European Union.',
@@ -25,15 +26,11 @@ function providersSection(facts: FactsInForce): LegalSection {
 			'Vercel: runs yourbusiness.today, in London.',
 			'Anthropic: the Claude sessions our people work with, in the United States.',
 			'Resend: sends the emails your portal and yourbusiness.today send, in the United States.',
-			trustFactLine(
-				facts,
-				trustFactKeys.otherProviders,
-				'any other provider that touches portal data, such as Microsoft 365, Xero, Dwellant, OneTrace or GitHub'
-			)
+			...portals.map(portalProvidersLine)
 		]
 	};
 }
 
-export function trustAiAndProvidersSections(facts: FactsInForce): LegalSection[] {
-	return [aiSection, providersSection(facts)];
+export function trustAiAndProvidersSections(portals: PortalWithProviders[]): LegalSection[] {
+	return [aiSection, providersSection(portals)];
 }

@@ -43,3 +43,8 @@ function noteOf(variation: ArchivedVariation, isOnTheReport: boolean): string {
 	if (isOnTheReport) return `On the Valuation Report as ${variation.variationRef}`;
 	return 'Written to the Valuation Report on approval';
 }
+
+/** The cost centres the variation's own staged build-up names, line by line. */
+export function draftCostCodesOf(variation: ArchivedVariation): string[] {
+	return draftLinesOf(variation.draftLinesJson).map((line) => line.costCode);
+}
