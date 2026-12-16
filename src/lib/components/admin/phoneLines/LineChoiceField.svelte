@@ -7,9 +7,9 @@
 </script>
 
 <FormField label="Line">
-	<select name={phoneLineFields.lineCode} required>
+	<select name={phoneLineFields.lineCode} required class="w-full min-w-0">
 		{#each lines as line (line.id)}
-			<option value={line.lineCode}>{line.lineCode}, {line.name}</option>
+			<option value={line.lineCode}>{line.name}</option>
 		{/each}
 	</select>
 </FormField>

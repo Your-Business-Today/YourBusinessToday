@@ -17,7 +17,7 @@
 		<input name={phoneLineFields.name} required maxlength={phoneLineLimits.longestName} />
 	</FormField>
 	<FormField label="Company">
-		<select name={phoneLineFields.organisationId} required>
+		<select name={phoneLineFields.organisationId} required class="w-full min-w-0">
 			{#each companies as company (company.id)}
 				<option value={company.id}>{company.name}</option>
 			{/each}
