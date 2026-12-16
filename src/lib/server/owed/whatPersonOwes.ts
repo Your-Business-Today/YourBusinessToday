@@ -6,7 +6,7 @@ import { getTasksToFollowUp } from '$lib/server/projects/getTasksToFollowUp';
 import { getTasksAtTheirMove } from './tasksAtTheirMove';
 import { getTodosOwnedBy } from '$lib/server/todos/getTodos';
 import { isTodoOpen } from '$lib/data/todo';
-import { isOnScopeProjects, isTodoInScope, type CompanyScope } from './companyScope';
+import { isAskOnScopeProjects, isOnScopeProjects, isTodoInScope, type CompanyScope } from './companyScope';
 import type { GlobalTask } from '$lib/server/projects/getGlobalTaskPage';
 import type { OwingPerson } from './owingPerson';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -15,7 +15,7 @@ import type { WaitingQuestion } from '$lib/server/conversations/waitingQuestion'
 
 /**
  * Everything one person owes on a set of projects, bugs first in each part: the asks waiting on
- * them, the open tasks assigned to them whose next move is theirs, the tasks that came back to
+ * them (on a project on hold too, since an ask there is still theirs to answer), the open tasks assigned to them whose next move is theirs, the tasks that came back to
  * them (an answered ask of theirs, a job they raised that nobody took), the open tasks whose
  * title names them, and their open to-dos, each to-do following its project's organisation. Whose move a task is follows the next-action rule. The YBT summary, the list of what waits on someone and who to chase all read this one
  * answer, so they never disagree about what a person owes.
@@ -44,7 +44,7 @@ export async function getWhatPersonOwes(
 		getTasksNamedFor(supabase, projectIds, person),
 		readAcrossLogins(accountIds, (accountId) => getTodosOwnedBy(supabase, accountId))
 	]);
-	const questions = everyQuestion.filter(isOnTheseProjects);
+	const questions = everyQuestion.filter((question) => isAskOnScopeProjects(question, scope));
 	const everyAssignedHere = everyAssigned.filter(isOnTheseProjects);
 	const { assigned, followUps } = await getTasksAtTheirMove(supabase, person, everyAssignedHere, everyToFollowUp);
 	const listedIds = new Set([...everyAssignedHere, ...followUps].map((task) => task.id));

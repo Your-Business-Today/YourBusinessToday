@@ -1,6 +1,9 @@
+import { vi } from 'vitest';
 import { taskOn } from '$lib/server/projects/globalTask.fixture';
 import type { Todo } from '$lib/server/todos/todoRecord';
 import type { WaitingQuestion } from '$lib/server/conversations/waitingQuestion';
+
+vi.mock('$lib/server/notifications/getUnreadOnTasks', () => ({ getUnreadOnTasks: async () => new Map() }));
 
 export const mira = { id: 'mira', name: 'Mira Okafor', email: 'mira@example.com' };
 export const tomas = { id: 'tomas', name: 'Tomas Vell', email: 'tomas@example.com' };

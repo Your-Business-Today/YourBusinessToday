@@ -12,6 +12,7 @@ export const companyScopeFields = {
 		type: 'boolean',
 		description:
 			'True only when the person asks about projects that are on hold or closed. Left out, their work is ' +
-			'left out, as it is on the Tasks page, and only active projects are read'
+			'left out, as it is on the Tasks page, and only active projects are read, apart from the asks still ' +
+			'waiting on someone on a project on hold'
 	}
 };

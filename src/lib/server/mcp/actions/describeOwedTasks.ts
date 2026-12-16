@@ -1,5 +1,6 @@
 import { accountNameLookup } from '$lib/data/accountNames';
 import { formatBritishDate } from '$lib/data/britishDate';
+import { countOf } from '$lib/data/countOf';
 import { taskStatusLabels } from '$lib/data/taskStatus';
 import type { GlobalTask } from '$lib/server/projects/getGlobalTaskPage';
 import type { OwedTasks } from './owedTasks';
@@ -52,10 +53,22 @@ function countedHeading(heading: string, tasks: GlobalTask[]): string {
 function owedTaskLine(task: GlobalTask, owed: OwedTasks): string {
 	const status = taskStatusLabels[task.status];
 	const where = `"${task.title}" on ${task.projectName}, ${status} (task id: ${task.id})`;
-	return `- ${where}. ${latestMessageSentence(task, owed)}`;
+	return `- ${where}. ${whatsNewSentence(task, owed)}`;
 }
 
-export function latestMessageSentence(task: GlobalTask, owed: OwedTasks): string {
+/** What is new on a task since the person last looked, then the latest message said on it. */
+export function whatsNewSentence(task: GlobalTask, owed: OwedTasks): string {
+	return `${unreadSentence(task, owed)} ${latestMessageSentence(task, owed)}`;
+}
+
+function unreadSentence(task: GlobalTask, owed: OwedTasks): string {
+	const unread = owed.unreadByTask.get(task.id);
+	if (unread === undefined) return 'Nothing new since you last looked.';
+	const notices = countOf(unread.count, 'notice');
+	return `New since you last looked: ${notices} unread, the oldest ${formatBritishDate(unread.oldestAt)}.`;
+}
+
+function latestMessageSentence(task: GlobalTask, owed: OwedTasks): string {
 	const message = owed.latestByTask.get(task.id);
 	if (message === undefined) return 'Nothing said on it yet.';
 	const authorName = accountNameLookup(owed.accounts)(message.authorAccountId);

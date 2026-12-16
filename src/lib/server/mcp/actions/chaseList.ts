@@ -5,7 +5,7 @@ import { getOwingPerson } from '$lib/server/owed/owingPerson';
 import { getWhatPersonOwes } from '$lib/server/owed/whatPersonOwes';
 import type { Account } from '$lib/server/accounts/accountRecord';
 import type { AskKind } from '$lib/data/askKind';
-import type { CompanyScope } from '$lib/server/owed/companyScope';
+import { projectsAsksAreReadOn, type CompanyScope } from '$lib/server/owed/companyScope';
 import type { McpCaller } from '../resolveMcpCaller';
 import type { OpenSubject } from '$lib/server/conversations/getOpenSubjects';
 
@@ -37,7 +37,7 @@ export async function getChaseList(caller: McpCaller, isOnlyAskedByViewer: boole
 	const { supabase, accountId } = caller;
 	const { projectIds } = scope;
 	const viewer = await getOwingPerson(supabase, accountId, null);
-	const { people, accounts } = await getOtherPeopleOnProjects(supabase, projectIds, viewer.accountIds);
+	const { people, accounts } = await getOtherPeopleOnProjects(supabase, projectsAsksAreReadOn(scope), viewer.accountIds);
 	const owings = await Promise.all(people.map((person) => getWhatPersonOwes(supabase, person, scope)));
 	const everyItem = owings.flatMap((owes) => chaseItemsOwedBy(owes, projectIds));
 	const isAskedByViewer = (item: ChaseItem) => viewer.accountIds.includes(item.askedById ?? '');

@@ -1,5 +1,5 @@
 import { getOrganisationsOfProjects } from '$lib/server/organisations/getOrganisationsOfProjects';
-import type { CompanyScope, ScopedOrganisation } from './companyScope';
+import { projectsAsksAreReadOn, type CompanyScope, type ScopedOrganisation } from './companyScope';
 import type { NamedOrganisation } from '$lib/data/organisationNames';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Todo } from '$lib/server/todos/todoRecord';
@@ -19,8 +19,8 @@ export async function splitByCompany(
 	otherOrganisations: NamedOrganisation[] = []
 ): Promise<CompanyScope[]> {
 	if (scope.organisation !== null) return [scope];
-	const organisationByProject = await getOrganisationsOfProjects(supabase, scope.projectIds);
-	const groups = groupsOf(scope.projectIds, organisationByProject);
+	const organisationByProject = await getOrganisationsOfProjects(supabase, projectsAsksAreReadOn(scope));
+	const groups = groupsOf(scope, organisationByProject);
 	return withOrganisations(groups, otherOrganisations).sort(byName);
 }
 
@@ -32,12 +32,16 @@ export function companiesOfTodos(todos: Todo[]): NamedOrganisation[] {
 	});
 }
 
-function groupsOf(projectIds: string[], organisationByProject: Map<string, NamedOrganisation | null>): CompanyScope[] {
-	const organisations = projectIds.map((projectId) => organisationByProject.get(projectId) ?? noOrganisation);
+function groupsOf(scope: CompanyScope, organisationByProject: Map<string, NamedOrganisation | null>): CompanyScope[] {
+	const { projectIds, onHoldProjectIds = [] } = scope;
+	const organisationOf = (projectId: string) => organisationByProject.get(projectId) ?? noOrganisation;
+	const organisations = projectsAsksAreReadOn(scope).map(organisationOf);
 	const distinct = [...new Map(organisations.map((organisation) => [organisation.id, organisation])).values()];
+	const isUnder = (organisation: ScopedOrganisation) => (projectId: string) => organisationOf(projectId).id === organisation.id;
 	return distinct.map((organisation) => ({
 		organisation,
-		projectIds: projectIds.filter((_, index) => organisations[index].id === organisation.id)
+		projectIds: projectIds.filter(isUnder(organisation)),
+		onHoldProjectIds: onHoldProjectIds.filter(isUnder(organisation))
 	}));
 }
 
