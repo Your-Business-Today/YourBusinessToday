@@ -7,7 +7,8 @@ import { paragraphsOf } from './paragraphFindings';
  * of the case is prose (James, 5 Dec 2026), so no paragraph opens with a label of up to three words. Becoming AI-first is a whole-business partnership,
  * so the close never offers to automate one thing first, and the email never counts our clients (James, 5 Dec 2026).
  * It never says where its research was read, such as "from your website" (James, 6 Dec 2026). The close invites a
- * reply and never asks to come over or meet, since the meeting host takes it from the reply (James, 8 Dec 2026).
+ * reply and never asks to come over or meet, since the meeting host takes it from the reply (James, 8 Dec 2026); "next week" is
+ * refused only beside a word for meeting, so a tip about the firm's own week still reads (Nigel's query, 16 Dec 2026).
  * It never congratulates: news about the firm is the reason for what we would change, or is left out (James, 8 Dec 2026).
  */
 export const approachStyle = { longestSentenceWords: 25, longestLabelWords: 3 } as const;
@@ -23,7 +24,7 @@ const namedSource = /\b(web ?site|web ?pages?|your pages|linkedin|companies hous
 const guessing = /\b(my guess|I expect|I imagine|I suspect|I would guess|I'd guess)\b/i;
 const congratulation = /\b(congratulat\w*|congrats|well done (on|for))\b/i;
 const piecemealClose = /\b(automate first|automate one|what we would automate)\b/i;
-const visitAsk = /\b((could|can|may|might) (I|we) (come|visit|pop|drop|meet)|come (over|round|by|and see)|pop (in|over|round|by)|drop (in|by)|visit (you|your)|meet (you|in person|up)|in person|next week)\b/i;
+const visitAsk = /\b((could|can|may|might) (I|we) (come|visit|pop|drop|meet)|come (over|round|by|and see)|pop (in|over|round|by)|drop (in|by)|visit (you|your)|meet (you|in person|up)|in person|(meet|speak|talk|chat|call|visit|catch up)\b[^.!?\n]{0,40}\bnext week)\b/i;
 const fewClients = /\b(the )?(two|2) businesses\b/i;
 const fillerOpening = /^(then|also|next|plus|and|so|that is where)\b/i;
 const shortLabel = new RegExp(`^(\\S+\\s+){0,${approachStyle.longestLabelWords - 1}}\\S+:\\s+\\S`);
