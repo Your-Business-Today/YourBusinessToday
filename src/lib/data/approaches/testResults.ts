@@ -4,7 +4,7 @@ import { describeTestLabel, type ApproachTestLabel } from './approachTestLabel';
 export type TestedEmail = { label: ApproachTestLabel; hasReplied: boolean; hasMeeting: boolean };
 
 /** One round and version: how many of its emails went, how many were replied to, and how many booked a meeting. */
-export type TestResult = { label: ApproachTestLabel; sent: number; replied: number; meetingsBooked: number };
+export type TestResult = ApproachTestLabel & { sent: number; replied: number; meetingsBooked: number };
 
 const wholePercent = 100;
 const unnumberedLast = Number.MAX_SAFE_INTEGER;
@@ -14,9 +14,9 @@ function keyOf({ round, version }: ApproachTestLabel): string {
 }
 
 function inOrder(first: TestResult, second: TestResult): number {
-	const roundGap = (first.label.round ?? unnumberedLast) - (second.label.round ?? unnumberedLast);
+	const roundGap = (first.round ?? unnumberedLast) - (second.round ?? unnumberedLast);
 	if (roundGap !== 0) return roundGap;
-	return (first.label.version ?? '').localeCompare(second.label.version ?? '');
+	return (first.version ?? '').localeCompare(second.version ?? '');
 }
 
 function counted(result: TestResult, email: TestedEmail): TestResult {
@@ -30,7 +30,7 @@ export function tallyTestResults(emails: TestedEmail[]): TestResult[] {
 	const byLabel = new Map<string, TestResult>();
 	for (const email of emails) {
 		const key = keyOf(email.label);
-		const result = byLabel.get(key) ?? { label: email.label, sent: 0, replied: 0, meetingsBooked: 0 };
+		const result = byLabel.get(key) ?? { ...email.label, sent: 0, replied: 0, meetingsBooked: 0 };
 		byLabel.set(key, counted(result, email));
 	}
 	return [...byLabel.values()].sort(inOrder);
@@ -47,7 +47,7 @@ export function describeTestResults(results: TestResult[]): string {
 	if (results.length === 0) return 'No sent email carries a test round or version yet.';
 	const lines = results.map((result) => {
 		const { sent, replied, meetingsBooked } = result;
-		return `- ${describeTestLabel(result.label)}: ${sent} sent, ${replied} replied (${replyRateOf(result)}), ${meetingsBooked} meeting(s) booked`;
+		return `- ${describeTestLabel(result)}: ${sent} sent, ${replied} replied (${replyRateOf(result)}), ${meetingsBooked} meeting(s) booked`;
 	});
 	return ['Sent emails by test round and version. Replied counts the replies recorded on the Pipeline.', ...lines].join('\n');
 }

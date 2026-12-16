@@ -16,9 +16,9 @@
 	];
 </script>
 
-<RecordsTable label="Test rounds" {columns} rows={results} keyOf={(result) => describeTestLabel(result.label)} emptyMessage="No sent email carries a test round or version yet.">
+<RecordsTable label="Test rounds" {columns} rows={results} keyOf={(result) => describeTestLabel(result)} emptyMessage="No sent email carries a test round or version yet.">
 	{#snippet cells(result)}
-		<RecordsCell>{describeTestLabel(result.label)}</RecordsCell>
+		<RecordsCell>{describeTestLabel(result)}</RecordsCell>
 		<RecordsCell kind="figure" label="Sent">{result.sent}</RecordsCell>
 		<RecordsCell kind="figure" label="Replied">{result.replied}</RecordsCell>
 		<RecordsCell kind="figure" label="Reply rate">{replyRateOf(result)}</RecordsCell>

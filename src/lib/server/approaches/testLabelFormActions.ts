@@ -1,7 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import { labelApproachTest } from './labelApproachTest';
 import { normaliseCompanyNumber, validateCompanyNumber } from '$lib/data/prospectRules';
-import { readApproachTestLabel } from '$lib/data/approaches/approachTestLabel';
+import { validateApproachTestLabel } from '$lib/data/approaches/approachTestLabel';
 import { requireStaff } from '$lib/server/auth/requireStaff';
 import type { RequestEvent } from '@sveltejs/kit';
 
@@ -15,7 +15,7 @@ export const testLabelFormActions = {
 		const companyNumber = normaliseCompanyNumber(String(form.get('companyNumber') ?? ''));
 		const notANumber = validateCompanyNumber(companyNumber);
 		if (notANumber !== null) return fail(badRequest, { message: notANumber });
-		const label = readApproachTestLabel(String(form.get('round') ?? ''), String(form.get('version') ?? ''));
+		const label = validateApproachTestLabel(String(form.get('round') ?? ''), String(form.get('version') ?? ''));
 		if (typeof label === 'string') return fail(badRequest, { message: label });
 		const labelled = await labelApproachTest(locals.supabase, companyNumber, label);
 		if (typeof labelled === 'string') return fail(badRequest, { message: labelled });

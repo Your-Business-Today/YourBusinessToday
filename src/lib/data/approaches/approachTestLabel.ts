@@ -26,7 +26,7 @@ function readRound(typed: string): number | null | string {
 
 
 /** The round and version as typed on the card or sent by a Claude, checked against their columns; blank clears either. */
-export function readApproachTestLabel(roundTyped: string, versionTyped: string): ApproachTestLabel | string {
+export function validateApproachTestLabel(roundTyped: string, versionTyped: string): ApproachTestLabel | string {
 	const round = readRound(roundTyped);
 	if (typeof round === 'string') return round;
 	const version = versionTyped.trim();

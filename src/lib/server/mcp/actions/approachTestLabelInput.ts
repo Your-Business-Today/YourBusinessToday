@@ -1,4 +1,4 @@
-import { approachTestLimits, readApproachTestLabel, type ApproachTestLabel } from '$lib/data/approaches/approachTestLabel';
+import { approachTestLimits, validateApproachTestLabel, type ApproachTestLabel } from '$lib/data/approaches/approachTestLabel';
 import { readText, textField } from '../actionTypes';
 
 const { firstRound, lastRound, longestVersion } = approachTestLimits;
@@ -11,5 +11,5 @@ export const testLabelProperties = {
 
 /** The round and version a Claude sent, checked against their columns, or the refusal naming the one that does not fit. */
 export function readTestLabelSent(input: Record<string, unknown>): ApproachTestLabel | string {
-	return readApproachTestLabel(readText(input, 'testRound'), readText(input, 'testVersion'));
+	return validateApproachTestLabel(readText(input, 'testRound'), readText(input, 'testVersion'));
 }
