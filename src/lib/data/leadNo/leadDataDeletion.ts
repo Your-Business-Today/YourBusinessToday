@@ -12,4 +12,8 @@ export type LeadDataDeletion = {
 	cleared: LeadMaterialCounts;
 	certificate: string;
 	deletedAt: string;
+	certificateSent: CertificateSent | null;
 };
+
+/** Where the certificate of deletion was emailed, and when; null until it has gone. */
+export type CertificateSent = { to: string; at: string };

@@ -17,6 +17,7 @@ const repliesByEmail: Record<string, string[]> = {
 	'src/lib/server/books/sellersCopy.ts': whereRepliesGo.theSellersCompanyEmailInTheBooks,
 	'src/lib/server/documentSigning/completeSigning.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/documentSigning/sendSigningLink.ts': whereRepliesGo.theConsultingMailbox,
+	'src/lib/server/leadNo/sendDeletionCertificate.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/newsletter/newsletterEmail.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/preOnboarding/meetingInviteEmail.ts': [...whereRepliesGo.theConsultingMailbox, ...whereRepliesGo.theProspectWhoBookedTheMeeting],
 	'src/lib/server/preOnboarding/preOnboardingEmail.ts': whereRepliesGo.theConsultingMailbox,

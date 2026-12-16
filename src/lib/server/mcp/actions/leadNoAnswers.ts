@@ -1,7 +1,7 @@
 import { validateRecordId } from '$lib/data/isUuid';
 import { ukToday } from '$lib/data/ukClock';
 import { leadRefusalFields } from '$lib/data/leadNo/leadNoRules';
-import { describeLeadNoStanding } from '$lib/data/leadNo/leadNoWords';
+import { describeCertificateSent, describeLeadNoStanding } from '$lib/data/leadNo/leadNoWords';
 import { getClient } from '$lib/server/clients/getClient';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { deleteLeadData } from '$lib/server/leadNo/deleteLeadData';
@@ -50,6 +50,6 @@ export async function deleteData(caller: McpCaller, clientId: string): Promise<s
 	if (lead === null) return `No company ${clientId} is on the register.`;
 	const answer = await deleteLeadData(service, { lead, deletedBy: caller.accountId, today: ukToday() });
 	if ('refusal' in answer) return answer.refusal;
-	const { certificate } = answer.deletion;
-	return `Deleted. The certificate of deletion is on record:\n\n${certificate}`;
+	const { certificate, certificateSent } = answer.deletion;
+	return `Deleted. ${describeCertificateSent(certificateSent)}\n\n${certificate}`;
 }

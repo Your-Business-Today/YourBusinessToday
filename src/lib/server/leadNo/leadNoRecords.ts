@@ -1,13 +1,13 @@
 import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { parseLeadMaterialCounts } from '$lib/data/leadNo/leadMaterial';
-import type { LeadDataDeletion } from '$lib/data/leadNo/leadDataDeletion';
+import type { CertificateSent, LeadDataDeletion } from '$lib/data/leadNo/leadDataDeletion';
 import type { LeadNoRoute, LeadRefusal } from '$lib/data/leadNo/leadNoRules';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export const leadRefusalsTable = 'lead_refusals';
 export const leadDataDeletionsTable = 'lead_data_deletions';
 
-const deletionColumns = 'id, client_id, client_name, route, decided_on, delete_by, cleared, certificate, deleted_at';
+const deletionColumns = 'id, client_id, client_name, route, decided_on, delete_by, cleared, certificate, deleted_at, certificate_sent_to, certificate_sent_at';
 
 type DeletionRow = {
 	id: string;
@@ -19,12 +19,20 @@ type DeletionRow = {
 	cleared: unknown;
 	certificate: string;
 	deleted_at: string;
+	certificate_sent_to: string | null;
+	certificate_sent_at: string | null;
 };
 
 function parseDeletionRow(row: DeletionRow): LeadDataDeletion {
 	const { id, client_id: clientId, client_name: clientName, route, decided_on: decidedOn, delete_by: deleteBy } = row;
 	const { certificate, deleted_at: deletedAt } = row;
-	return { id, clientId, clientName, route, decidedOn, deleteBy, cleared: parseLeadMaterialCounts(row.cleared), certificate, deletedAt };
+	const cleared = parseLeadMaterialCounts(row.cleared);
+	return { id, clientId, clientName, route, decidedOn, deleteBy, cleared, certificate, deletedAt, certificateSent: certificateSentOf(row) };
+}
+
+function certificateSentOf({ certificate_sent_to: to, certificate_sent_at: at }: DeletionRow): CertificateSent | null {
+	if (to === null || at === null) return null;
+	return { to, at };
 }
 
 /** The No staff recorded for a lead, or null when none is, or while migration 0490 has not run. */

@@ -23,7 +23,9 @@ const deletion: MadeUpRow = {
 	delete_by: '2026-12-01',
 	cleared: { brainPages: 12 },
 	certificate: `${certificateHeading}\n\nAlder & Finch Joinery told us No on 1 Nov 2026.\n\nDeleted: 12 pages of its business brain.`,
-	deleted_at: '2026-11-20T09:00:00Z'
+	deleted_at: '2026-11-20T09:00:00Z',
+	certificate_sent_to: 'owner@alderandfinch.example',
+	certificate_sent_at: '2026-11-20T09:00:05Z'
 };
 
 const materialHeld = { brainPages: 12, workflowMaps: 2, preOnboardingAnswers: 1 };
@@ -61,7 +63,7 @@ export const leadNoVisits: AgreedVisit[] = [
 		isSignedIn: true,
 		isEmpty: false,
 		madeUp: () => leadWith({ lead_data_deletions: [deletion] }),
-		mustShow: [sectionHeading, 'was deleted on 20 Nov 2026', certificateHeading],
+		mustShow: [sectionHeading, 'was deleted on 20 Nov 2026', 'emailed to owner@alderandfinch.example', certificateHeading],
 		mustOffer: [],
 		rowsAreOnlyRead: 'Once deleted there is nothing left to do: the certificate is the record.'
 	}
