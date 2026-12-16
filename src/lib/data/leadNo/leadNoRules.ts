@@ -24,10 +24,11 @@ export type LeadRefusal = { toldOn: string; howTold: string };
 
 /** Why the No cannot be recorded as given, or null when it fits: a real day not after today, and how they told us. */
 export function validateLeadRefusal(refusal: LeadRefusal, today: string): string | null {
-	const dayRefusal = validateIsoDate('toldOn', refusal.toldOn);
+	const { toldOn, howTold } = refusal;
+	const dayRefusal = validateIsoDate('toldOn', toldOn);
 	if (dayRefusal !== null) return dayRefusal;
-	if (refusal.toldOn > today) return `toldOn is the day the lead told us, so it cannot be after today (${today}).`;
-	const length = refusal.howTold.length;
+	if (toldOn > today) return `toldOn is the day the lead told us, so it cannot be after today (${today}).`;
+	const { length } = howTold;
 	const isTooShort = length < howToldLength.minimum;
 	if (isTooShort) return 'howTold says how the lead told us No, such as "phoned Jeremy".';
 	const isTooLong = length > howToldLength.maximum;

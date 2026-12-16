@@ -1,5 +1,6 @@
 import { formatBritishDate } from '$lib/data/britishDate';
 import { leadNoDays, leadNoRoutes, type LeadNoRoute } from './leadNoRules';
+import type { LeadDataDeletion } from './leadDataDeletion';
 import { leadNoStandingKinds, type LeadNo, type LeadNoStanding } from './leadNoStanding';
 
 const kinds = leadNoStandingKinds;
@@ -21,7 +22,7 @@ export function describeHowNoCame(leadNo: LeadNo): string {
 /** The standing in one or two sentences, for the lead's page and read_lead_deletion. */
 export function describeLeadNoStanding(standing: LeadNoStanding): string {
 	if (standing.kind === kinds.wentAhead) return 'The company went ahead: it accepted its quote or signed as a client, so nothing is due for deletion.';
-	if (standing.kind === kinds.deleted) return describeDeleted(standing.deletion.deletedAt);
+	if (standing.kind === kinds.deleted) return describeDeleted(standing.deletion);
 	if (standing.kind === kinds.choosing) return describeChoosing(standing.countsAsNoOn);
 	return describeDue(standing.leadNo, standing.isOverdue);
 }
@@ -37,6 +38,6 @@ function describeDue(leadNo: LeadNo, isOverdue: boolean): string {
 	return `The lead ${describeHowNoCame(leadNo)}, so what we read and built is due for deletion.${lateness} Read the certificate, then press Delete.`;
 }
 
-function describeDeleted(deletedAt: string): string {
+function describeDeleted({ deletedAt }: LeadDataDeletion): string {
 	return `What the lead gave us and what we built from it was deleted on ${formatBritishDate(deletedAt)}. The certificate is on record.`;
 }

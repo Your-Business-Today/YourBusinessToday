@@ -50,5 +50,6 @@ export async function deleteData(caller: McpCaller, clientId: string): Promise<s
 	if (lead === null) return `No company ${clientId} is on the register.`;
 	const answer = await deleteLeadData(service, { lead, deletedBy: caller.accountId, today: ukToday() });
 	if ('refusal' in answer) return answer.refusal;
-	return `Deleted. The certificate of deletion is on record:\n\n${answer.deletion.certificate}`;
+	const { certificate } = answer.deletion;
+	return `Deleted. The certificate of deletion is on record:\n\n${certificate}`;
 }

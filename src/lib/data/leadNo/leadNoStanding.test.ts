@@ -37,7 +37,8 @@ describe('where a lead stands on not going ahead', () => {
 	it('counts the earliest No when there are two', () => {
 		const facts = factsWith({ quoteDeclinedOn: '2026-12-10', refusal: { toldOn: '2026-12-05', howTold: 'Email to Nigel' } });
 		const standing = leadNoStandingOf(facts, today);
-		expect(standing.kind === leadNoStandingKinds.due && standing.leadNo.route).toBe(leadNoRoutes.toldUsNo);
+		const leadNo = standing.kind === leadNoStandingKinds.due ? standing.leadNo : null;
+		expect(leadNo?.route).toBe(leadNoRoutes.toldUsNo);
 	});
 
 	it('is still choosing inside the 60 days, and says when it counts as a No', () => {

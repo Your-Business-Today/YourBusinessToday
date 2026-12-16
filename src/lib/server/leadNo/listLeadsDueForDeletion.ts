@@ -11,17 +11,19 @@ import type { SupabaseClient } from '@supabase/supabase-js';
  * A lead can only come to a No by telling us, by a quote or through its organisation, so only those are read.
  */
 export async function listLeadsDueForDeletion(service: SupabaseClient, today: string): Promise<LeadNoReading[]> {
-	const leads = await readLeadsThatCouldHaveSaidNo(service);
+	const leads = await findUndeletedLeads(service);
 	const readings = await Promise.all(leads.map((lead) => readLeadNo(service, lead, today)));
-	const due = readings.filter((reading) => reading.standing.kind === leadNoStandingKinds.due);
+	const due = readings.filter(({ standing }) => standing.kind === leadNoStandingKinds.due);
 	return due.sort((first, second) => deleteByOf(first).localeCompare(deleteByOf(second)));
 }
 
 function deleteByOf({ standing }: LeadNoReading): string {
-	return standing.kind === leadNoStandingKinds.due ? standing.leadNo.deleteBy : '';
+	if (standing.kind !== leadNoStandingKinds.due) return '';
+	const { leadNo } = standing;
+	return leadNo.deleteBy;
 }
 
-async function readLeadsThatCouldHaveSaidNo(service: SupabaseClient): Promise<LeadNamed[]> {
+async function findUndeletedLeads(service: SupabaseClient): Promise<LeadNamed[]> {
 	const [recorded, withOrganisations, withQuotes] = await Promise.all([
 		listClientsWithNoRecorded(service),
 		clientIdsIn(service, 'organisations'),

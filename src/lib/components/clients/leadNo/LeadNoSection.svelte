@@ -4,7 +4,7 @@
 	import DeleteLeadDataButton from './DeleteLeadDataButton.svelte';
 	import DeletionCertificate from './DeletionCertificate.svelte';
 	import { describeLeadNoStanding } from '$lib/data/leadNo/leadNoWords';
-	import { leadNoStandingKinds } from '$lib/data/leadNo/leadNoStanding';
+	import { certificateShownOf, leadNoStandingKinds } from '$lib/data/leadNo/leadNoStanding';
 	import { isOnLeadsRegister } from '$lib/data/salesRegisters';
 	import type { ClientStage } from '$lib/data/clientLifecycle';
 	import type { LeadNoReading } from '$lib/server/leadNo/readLeadNo';
@@ -13,7 +13,7 @@
 
 	const standing = $derived(reading.standing);
 	const isChoosing = $derived(standing.kind === leadNoStandingKinds.choosing);
-	const shownCertificate = $derived(standing.kind === leadNoStandingKinds.deleted ? standing.deletion.certificate : reading.certificate);
+	const shownCertificate = $derived(certificateShownOf(standing, reading.certificate));
 	const isShown = $derived(isOnLeadsRegister(stage) || standing.kind === leadNoStandingKinds.deleted);
 	const canDelete = $derived(standing.kind === leadNoStandingKinds.due && reading.certificate !== null);
 </script>

@@ -28,6 +28,13 @@ export function leadNoStandingOf(facts: LeadNoFacts, today: string): LeadNoStand
 	return { kind: kinds.due, leadNo: firstNo, isOverdue: firstNo.deleteBy < today };
 }
 
+/** The certificate a person reads: the one kept once deleted, else the one drafted while due, else none. */
+export function certificateShownOf(standing: LeadNoStanding, drafted: string | null): string | null {
+	if (standing.kind !== kinds.deleted) return drafted;
+	const { deletion } = standing;
+	return deletion.certificate;
+}
+
 function earliestNoOf(facts: LeadNoFacts): LeadNo | null {
 	const noes = [quoteDeclined(facts), toldUsNo(facts), noChoiceAfterRoadmap(facts), firstTermsNeverAccepted(facts)];
 	const known = noes.filter((leadNo) => leadNo !== null);

@@ -25,24 +25,25 @@ const raisedRefusals: Record<string, string> = {
  * pre-onboarding answers, once its No has made that due, and keeps the certificate they read. Nothing calls this by itself.
  */
 export async function deleteLeadData(service: SupabaseClient, order: LeadDeletionOrder): Promise<LeadDeletionAnswer> {
-	const reading = await readLeadNo(service, order.lead, order.today);
+	const { lead, deletedBy, today } = order;
+	const reading = await readLeadNo(service, lead, today);
 	const { standing, organisation, certificate } = reading;
 	const isDue = standing.kind === leadNoStandingKinds.due && certificate !== null;
 	if (!isDue) return { refusal: `Nothing was deleted. ${describeLeadNoStanding(standing)}` };
 	if (organisation !== null) await removeLeadFiles(service, organisation.id);
 	const { route, decidedOn, deleteBy } = standing.leadNo;
 	const { error } = await service.rpc('clear_lead_material', {
-		p_client_id: order.lead.id,
+		p_client_id: lead.id,
 		p_organisation_id: organisation?.id ?? null,
 		p_route: route,
 		p_decided_on: decidedOn,
 		p_delete_by: deleteBy,
 		p_certificate: certificate,
-		p_deleted_by: order.deletedBy
+		p_deleted_by: deletedBy
 	});
 	if (error !== null) return { refusal: refusalOf(error) };
-	const deletion = await readLeadDataDeletion(service, order.lead.id);
-	if (deletion === null) throw new Error(`The deletion of ${order.lead.name} ran but left no record.`);
+	const deletion = await readLeadDataDeletion(service, lead.id);
+	if (deletion === null) throw new Error(`The deletion of ${lead.name} ran but left no record.`);
 	return { deletion };
 }
 
