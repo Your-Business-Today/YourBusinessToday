@@ -32,6 +32,10 @@ import { filedEmailActions } from './filedEmailActions';
 import { broughtInByActions } from './broughtInByActions';
 import { leadOrganisationActions } from './leadOrganisationActions';
 import { leadFirstTermsActions } from './leadFirstTermsActions';
+import { leadNoActions } from './leadNoActions';
+import { readLeadNo } from '$lib/server/leadNo/readLeadNo';
+import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
+import { ukToday } from '$lib/data/ukClock';
 import { findOrganisationOfClient } from '$lib/server/onboarding/findOrganisationOfClient';
 import { describeApprovalsOf } from '$lib/server/clients/describeApprovalsOf';
 import { keepOnItsRegister } from '$lib/server/salesRegisters/keepOnItsRegister';
@@ -43,7 +47,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 	if (client === null) error(404, 'That company could not be found');
 	await requireSalesSwitchedOn(locals, client.keptByOrganisationId);
 	keepOnItsRegister(url, params.register, client.stage);
-	const [people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, registerCompany, jobAdverts, conversations, staffMembers, premises, emails, organisationId, beforeSigning, network] =
+	const [people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, registerCompany, jobAdverts, conversations, staffMembers, premises, emails, organisationId, beforeSigning, network, leadNo] =
 		await Promise.all([
 			getPeopleForClient(locals.supabase, client.id),
 			getProjectsForClient(locals.supabase, client.id),
@@ -62,10 +66,11 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 			getEmailsForClient(locals.supabase, client.id),
 			findOrganisationOfClient(locals.supabase, client.id),
 			readBeforeSigning(locals.supabase, client.id),
-			networkOfLead(locals.supabase, client.id)
+			networkOfLead(locals.supabase, client.id),
+			readLeadNo(supabaseServiceClient(), client, ukToday())
 		]);
 	const approval = (await describeApprovalsOf(locals.supabase, [client])).get(client.id) ?? '';
-	return { client, approval, people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, ...filedStandingOf(registerCompany), canImportOfficers: canImportOfficersOf(client), jobAdverts, conversations, emails, staffMembers, premises, organisationId, ...beforeSigning, ...network, viewerId: viewer.id };
+	return { client, approval, people, projects, supportTasks, unassignedProjects, events, children, parents, parent, observations, ...filedStandingOf(registerCompany), canImportOfficers: canImportOfficersOf(client), jobAdverts, conversations, emails, staffMembers, premises, organisationId, ...beforeSigning, ...network, leadNo, today: ukToday(), viewerId: viewer.id };
 };
 
 function canImportOfficersOf(client: NonNullable<Awaited<ReturnType<typeof getClient>>>): boolean {
@@ -88,5 +93,6 @@ export const actions: Actions = {
 	...filedEmailActions,
 	...broughtInByActions,
 	...leadOrganisationActions,
-	...leadFirstTermsActions
+	...leadFirstTermsActions,
+	...leadNoActions
 };

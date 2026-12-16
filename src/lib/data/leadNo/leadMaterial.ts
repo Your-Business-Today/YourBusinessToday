@@ -3,20 +3,22 @@ export type LeadMaterialCounts = Record<LeadMaterialKind, number>;
 
 export type LeadMaterialKind = keyof typeof leadMaterialWords;
 
-/** Each kind of material in the words the certificate of deletion uses. */
+/** Each kind of material in the words the certificate of deletion uses, for one and for more. */
 export const leadMaterialWords = {
-	brainPages: 'pages of its business brain',
-	brainSources: 'sources its brain was built from',
-	brainFiles: 'files it sent, its exports among them',
-	workflowMaps: 'versions of its workflow maps',
-	domainVersions: 'versions of its domain',
-	connectors: 'connectors it named',
-	documents: 'documents kept for it',
-	chatMessages: 'chat messages',
-	exports: 'exports made of its data',
-	members: "people's access to its organisation",
-	preOnboardingAnswers: 'sets of its pre-onboarding answers'
+	brainPages: ['page of its business brain', 'pages of its business brain'],
+	brainSources: ['source its brain was built from', 'sources its brain was built from'],
+	brainFiles: ['file it sent, such as an export', 'files it sent, its exports among them'],
+	workflowMaps: ['version of its workflow maps', 'versions of its workflow maps'],
+	domainVersions: ['version of its domain', 'versions of its domain'],
+	connectors: ['connector it named', 'connectors it named'],
+	documents: ['document kept for it', 'documents kept for it'],
+	chatMessages: ['chat message', 'chat messages'],
+	exports: ['export made of its data', 'exports made of its data'],
+	members: ["person's access to its organisation", "people's access to its organisation"],
+	preOnboardingAnswers: ['set of its pre-onboarding answers', 'sets of its pre-onboarding answers']
 } as const;
+
+const justOne = 1;
 
 const leadMaterialKinds = Object.keys(leadMaterialWords) as LeadMaterialKind[];
 
@@ -30,5 +32,8 @@ export function parseLeadMaterialCounts(answer: unknown): LeadMaterialCounts {
 /** One line for each kind it held: "12 pages of its business brain". */
 export function describeLeadMaterial(counts: LeadMaterialCounts): string[] {
 	const held = leadMaterialKinds.filter((kind) => counts[kind] > 0);
-	return held.map((kind) => `${counts[kind]} ${leadMaterialWords[kind]}`);
+	return held.map((kind) => {
+		const [one, more] = leadMaterialWords[kind];
+		return `${counts[kind]} ${counts[kind] === justOne ? one : more}`;
+	});
 }

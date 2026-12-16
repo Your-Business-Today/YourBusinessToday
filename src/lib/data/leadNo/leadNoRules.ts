@@ -16,6 +16,9 @@ export type LeadNoRoute = (typeof leadNoRoutes)[keyof typeof leadNoRoutes];
 /** How a lead told us No, as lead_refusals.how_told holds it. */
 export const howToldLength = { minimum: 1, maximum: 500 } as const;
 
+/** The names of the fields a No told to us is recorded by, on the lead's page and through the connector. */
+export const leadRefusalFields = { toldOn: 'toldOn', howTold: 'howTold' } as const;
+
 /** A lead's No told to us, as staff record it. */
 export type LeadRefusal = { toldOn: string; howTold: string };
 

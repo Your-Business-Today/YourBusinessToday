@@ -11,7 +11,7 @@ describe('the certificate of deletion', () => {
 		const certificate = draftDeletionCertificate({ clientName: 'Elm Row Ltd', leadNo, counts, deletedOn: '2026-12-16' });
 		expect(certificate).toContain('Certificate of deletion: Elm Row Ltd');
 		expect(certificate).toContain('declined its quote on 10 Dec 2026');
-		expect(certificate).toContain('Deleted: 12 pages of its business brain; 2 versions of its workflow maps; 1 sets of its pre-onboarding answers.');
+		expect(certificate).toContain('Deleted: 12 pages of its business brain; 2 versions of its workflow maps; 1 set of its pre-onboarding answers.');
 		expect(certificate).toContain('due by 9 Jan 2027');
 	});
 
