@@ -1,9 +1,10 @@
 <script lang="ts">
 	import ChangeAddressModal from './ChangeAddressModal.svelte';
+	import EmailFindingKey from './EmailFindingKey.svelte';
 	import AddAnythingBox from '$lib/components/addAnything/AddAnythingBox.svelte';
 	import { describeRegarding } from '$lib/data/prospectLinks/linkedFirm';
 	import { firmContextActions } from '$lib/data/prospectContext/firmContextActions';
-	import { findingNumberOf } from '$lib/data/pipeline/findingNumbers';
+	import { findingKeyOf, findingNumberOf } from '$lib/data/pipeline/findingNumbers';
 	import { paragraphsWithFindings } from '$lib/data/approaches/paragraphFindings';
 	import { approachFooterOf, stopLinkPlaceholder } from '$lib/data/approaches/approachFooter';
 	import type { ProspectApproach } from '$lib/data/approaches/approach';
@@ -12,6 +13,7 @@
 
 	const paragraphs = $derived(approach === null ? [] : paragraphsWithFindings(approach.body, approach.paragraphFindings));
 	const lines = $derived(paragraphs.map(({ paragraph, finding }) => ({ paragraph, number: findingNumberOf(finding) })));
+	const findingKey = $derived(findingKeyOf(paragraphs.map(({ finding }) => finding)));
 	const footer = $derived(approach === null ? '' : approachFooterOf(firmName, stopLinkPlaceholder));
 </script>
 
@@ -28,9 +30,10 @@
 		<p class="font-display text-sm font-semibold text-ink">{approach.subject}</p>
 		{#each lines as { paragraph, number }, index (index)}
 			<p class="text-sm whitespace-pre-line text-ink-muted">
-				{paragraph}{#if number !== null}<sup class="ml-0.5 font-display text-xs font-semibold text-positive">{number}</sup>{/if}
+				{paragraph}{#if number !== null}<sup class="ml-0.5 font-display text-xs font-semibold text-positive" title="Finding {number}, not sent">{number}</sup>{/if}
 			</p>
 		{/each}
+		<EmailFindingKey entries={findingKey} />
 		<p class="border-t border-line pt-3 text-xs whitespace-pre-line text-ink-subtle">{footer}</p>
 	{/if}
 </div>
