@@ -1,4 +1,5 @@
 import { portalHosting, siteHosting } from '$lib/data/legal/hostingStatement';
+import { themeCookieName } from '$lib/theme/themeChoice';
 import { madeUpStaffMember } from '../madeUp/madeUpStaffMember';
 import { nothingMadeUp } from '../standIn/madeUpData';
 import type { PageAgreement } from './pageAgreement';
@@ -13,8 +14,8 @@ export const companyPageAgreement: PageAgreement = {
 
 export const privacyPageAgreement: PageAgreement = {
 	route: '/privacy',
-	agreed: 'The privacy statement, public and with no sign-in, naming every provider that processes data for us, Microsoft Azure among them, and where the site and the portals run.',
-	visits: [{ name: 'as anyone sees it', address: '/privacy', isSignedIn: false, isEmpty: false, madeUp: () => nothingMadeUp, mustShow: ['Who processes it for us', 'Microsoft Azure', ...whereThingsRun], mustOffer: [] }]
+	agreed: 'The privacy statement, public and with no sign-in, naming every provider that processes data for us, Microsoft Azure among them, where the site and the portals run, and every cookie the site sets.',
+	visits: [{ name: 'as anyone sees it', address: '/privacy', isSignedIn: false, isEmpty: false, madeUp: () => nothingMadeUp, mustShow: ['Who processes it for us', 'Microsoft Azure', ...whereThingsRun, 'Cookies', themeCookieName], mustOffer: [] }]
 };
 
 export const securityPageAgreement: PageAgreement = {
