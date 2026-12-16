@@ -43,7 +43,7 @@ function lineOf(fields: KeptRow, kept: KeptBidPackages): BidPackageLine {
 
 function coverageOf(fields: KeptRow, costCode: string, kept: KeptBidPackages): string {
 	const coverage = fields.Coverage ?? '';
-	if (coverage === coverageCodes.variation) return variationCoverageOf(fields.VariationOrderId ?? '', kept);
+	if (coverage === coverageCodes.variation) return variationCoverageOf(fields.VariationOrderQuoteId ?? '', kept);
 	if (coverage !== coverageCodes.contractLine) return notLinked;
 	const boqLineId = fields.BoqLineItemId ?? '';
 	if (boqLineId === '') return costCode === '' ? noCostCentre : `CC · ${costCode}`;
@@ -52,7 +52,8 @@ function coverageOf(fields: KeptRow, costCode: string, kept: KeptBidPackages): s
 }
 
 function variationCoverageOf(variationId: string, kept: KeptBidPackages): string {
-	const variation = kept.variations.find((row) => sameId(row.VariationOrderId, variationId));
+	if (variationId === '') return noVariation;
+	const variation = kept.variations.find((row) => sameId(row.VariationOrderQuoteId, variationId));
 	if (variation === undefined) return noVariation;
 	const number = numberOf(variation.Number);
 	const displayNumber = number > 0 ? `V${number}` : '';

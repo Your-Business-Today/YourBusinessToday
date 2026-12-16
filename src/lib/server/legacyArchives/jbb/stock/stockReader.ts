@@ -4,7 +4,7 @@ import { costCodesOf } from '$lib/legacyArchives/jbb/stock/costCodes';
 import { inventoryOf } from '$lib/legacyArchives/jbb/stock/inventoryItems';
 import { ratesOf, staleCountOf } from '$lib/legacyArchives/jbb/stock/rateLibrary';
 import { archivedProjectOf } from '$lib/legacyArchives/jbb/projects/archivedProject';
-import { readRowsOfProject } from '../projects/archivedProjectsReader';
+import { readProjectFieldsOf, readRowsOfProject } from '../projects/archivedProjectsReader';
 import { readFieldsOf } from '../progress/progressTables';
 import { FinancialsTables } from '../financials/financialsTables';
 import type { LegacyArchive } from '../../legacyArchiveRecord';
@@ -41,8 +41,7 @@ export async function readRateLibraryIn(supabase: SupabaseClient, archive: Legac
 }
 
 async function readProjectOf(supabase: SupabaseClient, archive: LegacyArchive, projectId: string) {
-	const projects = await readFieldsOf(supabase, archive.id, FinancialsTables.projects);
-	const projectFields = projects.find((fields) => fields.ProjectId === projectId);
-	if (projectFields === undefined) return null;
+	const projectFields = await readProjectFieldsOf(supabase, archive, projectId);
+	if (projectFields === null) return null;
 	return archivedProjectOf(projectFields);
 }

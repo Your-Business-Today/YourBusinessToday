@@ -1,12 +1,7 @@
 import { jbbArchiveComplianceAgreement, jbbArchiveEmergencyContactsAgreement } from './jbbArchiveCompliance';
 import { jbbArchiveHomeAgreement, jbbArchiveNotYetAgreement } from './jbbArchive';
 import { jbbArchiveProjectSettingsAgreement, jbbArchiveProjectsAgreement } from './jbbArchiveProjects';
-import {
-	jbbArchiveGeneralRegisterAgreement,
-	jbbArchiveRequestAgreement,
-	jbbArchiveRfiRegisterAgreement,
-	jbbArchiveRfisAgreement
-} from './jbbArchiveRequests';
+import { jbbArchiveGeneralRegisterAgreement, jbbArchiveRequestAgreement, jbbArchiveRfiRegisterAgreement, jbbArchiveRfisAgreement } from './jbbArchiveRequests';
 import { jbbArchiveProgressAgreement, jbbArchiveSiteNotesAgreement, jbbArchiveSitePhotosAgreement } from './jbbArchiveProgress';
 import { jbbArchiveContractorsReportAgreement, jbbArchiveContractorsReportsAgreement } from './jbbArchiveContractorsReports';
 import { jbbArchiveProjectLabourAgreement, jbbArchiveWorkersAgreement } from './jbbArchiveLabour';
@@ -15,14 +10,21 @@ import { jbbArchivePaymentCertificatesAgreement, jbbArchiveValuationAgreement } 
 import { jbbArchiveFinancialsAgreement } from './jbbArchiveFinancials';
 import { jbbArchiveProfitSummaryAgreement } from './jbbArchiveProfitSummary';
 import { jbbArchiveProjectCashflowAgreement } from './jbbArchiveProjectCashflow';
+import { jbbArchiveVariationAgreement, jbbArchiveVariationsAgreement } from './jbbArchiveVariations';
+import { jbbArchiveArchitectInstructionsAgreement, jbbArchiveSiteInstructionsAgreement } from './jbbArchiveInstructions';
 import { jbbArchiveBidPackageAgreement, jbbArchiveBidPackagesAgreement } from './jbbArchiveBidPackages';
 import { jbbArchiveReconciliationAuditAgreement } from './jbbArchiveFinance';
 import { jbbArchiveWeeklyCashflowAsAtAgreement } from './jbbArchiveWeeklyCashflow';
 import { jbbArchivePurchaseOrderAgreement, jbbArchiveWorkOrdersAgreement } from './jbbArchiveWorkOrders';
 import { jbbArchiveBoqAgreement, jbbArchiveCostCodesAgreement, jbbArchiveInventoryAgreement, jbbArchiveRateLibraryAgreement } from './jbbArchiveStock';
+import { jbbArchiveCompanyCalendarAgreement, jbbArchiveProjectActivityAgreement, jbbArchiveProjectCalendarAgreement, jbbArchiveUsefulInformationAgreement } from './jbbArchiveActivity';
 import { legacyDataAgreement, legacyDataRowAgreement, legacyDataTableAgreement } from './legacyData';
 import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDataFiles';
+import { jbbArchiveOfficeAgreements } from './jbbArchiveOfficeAgreements';
 import type { PageAgreement } from './pageAgreement';
+import { jbbArchiveDefectAgreement, jbbArchiveDefectsAgreement } from './jbbArchiveDefects';
+import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } from './jbbArchiveBuildingControl';
+import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
 
 /** The pages that read an old system's archive: its raw tables and files, and the old portal rebuilt over them. */
 export const legacyArchiveAgreements: PageAgreement[] = [
@@ -64,5 +66,20 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveCostCodesAgreement,
 	jbbArchiveRateLibraryAgreement,
 	jbbArchiveBidPackagesAgreement,
-	jbbArchiveBidPackageAgreement
+	jbbArchiveVariationsAgreement,
+	jbbArchiveVariationAgreement,
+	jbbArchiveArchitectInstructionsAgreement,
+	jbbArchiveSiteInstructionsAgreement,
+	jbbArchiveBidPackageAgreement,
+	jbbArchiveProjectActivityAgreement,
+	jbbArchiveProjectCalendarAgreement,
+	jbbArchiveCompanyCalendarAgreement,
+	jbbArchiveUsefulInformationAgreement,
+	jbbArchiveDefectsAgreement,
+	jbbArchiveDefectAgreement,
+	jbbArchiveBuildingControlAgreement,
+	jbbArchiveInspectionAgreement,
+	jbbArchiveHsAgreement,
+	jbbArchiveHsAuditAgreement,
+	...jbbArchiveOfficeAgreements
 ];

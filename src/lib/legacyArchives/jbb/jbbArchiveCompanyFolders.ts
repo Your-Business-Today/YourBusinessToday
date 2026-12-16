@@ -6,6 +6,7 @@ export const jbbArchiveCompanyFolders: ArchiveFolder[] = [
 		label: 'Internal',
 		rows: [
 			row('Todo', '/todos'),
+			row('Messages', '/messages'),
 			row('Calendar', '/calendar'),
 			row('Directory', '/directory'),
 			row('Communications', '/internal/communications'),
@@ -13,6 +14,9 @@ export const jbbArchiveCompanyFolders: ArchiveFolder[] = [
 			row('Policies', '/policies'),
 			row('Site manual', '/manual'),
 			row('Forms', '/forms'),
+			row('Right to work', '/forms/right-to-work'),
+			row('Training', '/forms/training'),
+			row('Workstations', '/forms/workstations'),
 			row('Emergency contacts', '/emergency-contacts')
 		]
 	},

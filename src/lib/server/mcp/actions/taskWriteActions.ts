@@ -21,7 +21,7 @@ export const taskWriteActions: McpAction[] = [
 			'that is raised as one parent carrying the story with its chunks in subtasks, in the same call; ' +
 			'a piece found while building, of a bug or a feature, is built on the task it was found on, never raised as another. ' +
 			'A build never ends by raising a task, a subtask or a follow-on: when a session stops short, the rest stays on the same ' +
-			'open task with one message saying what is left, and anything noticed outside the task is told to the person in words. Put it under the goal it serves (goalId, from find_goals); rename a goal that has outgrown its title with update_goal. Give its department, which puts it on one of the project’s two sides: Development (development, ' +
+			'open task with one message saying what is left, a fault noticed outside the task is raised at once as its own FIX, and anything else noticed is left unsaid. Put it under the goal it serves (goalId, from find_goals); rename a goal that has outgrown its title with update_goal. Give its department, which puts it on one of the project’s two sides: Development (development, ' +
 			'infrastructure) or Internal work (administration, sales, marketing). A development task is built by ' +
 			'Claude and ends in a pull request; a job a person does to set the project up — a cloud setting or secret, ' +
 			'insurance, an account, a listing — is an infrastructure, administration, sales or marketing task, ' +
