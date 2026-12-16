@@ -17,6 +17,11 @@ export async function getEmailsForTask(supabase: SupabaseClient, taskId: string)
 	return getEmailsFiledAgainst(supabase, { kind: 'task', id: taskId });
 }
 
+/** The emails filed under an organisation's customer or supplier, the latest sent first. */
+export async function getEmailsForBooksRecord(supabase: SupabaseClient, target: FilingTarget): Promise<FiledEmail[]> {
+	return getEmailsFiledAgainst(supabase, target);
+}
+
 async function getEmailsFiledAgainst(supabase: SupabaseClient, target: FilingTarget, most?: number): Promise<FiledEmail[]> {
 	const query = supabase
 		.from('filed_emails')
