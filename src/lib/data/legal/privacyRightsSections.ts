@@ -1,4 +1,5 @@
-import { companyDetails } from '$lib/data/companyDetails';
+import { complaintTimescales, complaintsPath } from '$lib/data/complaintsHandling';
+import { privacyCookieSections } from './privacyCookieSections';
 import type { LegalSection } from '$lib/data/legalDocument';
 
 export const privacyRightsSections: LegalSection[] = [
@@ -16,16 +17,12 @@ export const privacyRightsSections: LegalSection[] = [
 		heading: 'Your rights',
 		paragraphs: [
 			'Under United Kingdom data protection law you can ask us for a copy of your information, ask us to correct it, delete it or restrict how we use it, object to our use of it, and receive it in a portable form. Write to us and we will answer within a month.',
-			`If you are unhappy with how we have handled your information, complain to us by email to ${companyDetails.consultingEmail}. We will acknowledge your complaint within 30 days, look into it, and tell you what we found and what we have done about it.`,
+			`If you are unhappy with how we have handled your information, complain to us as our complaints procedure sets out: we acknowledge it within ${complaintTimescales.acknowledgedWithinWorkingDays} working days and answer in writing within ${complaintTimescales.answeredWithinWorkingDays}.`,
 			'You can also complain to the Information Commissioner’s Office at ico.org.uk, though we would rather you told us first so that we can put it right.'
-		]
+		],
+		links: [{ label: 'Read our complaints procedure', href: complaintsPath }]
 	},
-	{
-		heading: 'Cookies',
-		paragraphs: [
-			'We use only the session cookies that keep you signed in and the portal working. They are strictly necessary, which is why no banner asks you to accept them, and there are no advertising or third-party tracking cookies on this site.'
-		]
-	},
+	...privacyCookieSections,
 	{
 		heading: 'Changes to this statement',
 		paragraphs: [

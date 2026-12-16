@@ -12,7 +12,7 @@ export function readPageAsSeen(): PageAsSeen {
 	return {
 		width: window.innerWidth,
 		widthOfContent: documentElement.scrollWidth,
-		texts: [...texts.map(({ words, lines, isCutOff, isPinned }) => ({ words, lines, isCutOff, isPinned })), ...wordsShownInFields()],
+		texts: [...texts.map(({ words, lines, isCutOff, isPinned, isShownAsCode }) => ({ words, lines, isCutOff, isPinned, isShownAsCode })), ...wordsShownInFields()],
 		figures: figuresAmong(texts),
 		rows: rowsOnPage(),
 		controls: controlsOnPage()
