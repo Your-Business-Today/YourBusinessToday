@@ -22,7 +22,7 @@ const lapsedRestoreTest: TrustFact = {
 };
 
 function pageText(facts: TrustFact[]): string {
-	const page = trustAndSecurityPageFor(factsInForce(facts, today));
+	const page = trustAndSecurityPageFor(factsInForce(facts, today), []);
 	return JSON.stringify(page.sections);
 }
 
