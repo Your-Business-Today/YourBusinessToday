@@ -1,5 +1,5 @@
 import { documentsHrefOf } from '$lib/projectDocuments/documentOwner';
-import { excerpt, latestMessageSentence } from '$lib/server/mcp/actions/describeOwedTasks';
+import { excerpt, whatsNewSentence } from '$lib/server/mcp/actions/describeOwedTasks';
 import { formatBritishDate } from '$lib/data/britishDate';
 import { goalPathOf, organisationPathOf, projectPathOf, taskPathOf } from '$lib/data/workPaths';
 import { taskStatusLabels } from '$lib/data/taskStatus';
@@ -37,7 +37,7 @@ export function todoRow(todo: Todo): WaitingRow {
 
 export function owedTaskRow(task: GlobalTask, owed: OwedTasks): WaitingRow {
 	const { id, title, projectId, projectName, status } = task;
-	const detail = `${taskStatusLabels[status]}. ${latestMessageSentence(task, owed)}`;
+	const detail = `${taskStatusLabels[status]}. ${whatsNewSentence(task, owed)}`;
 	return { key: id, title, href: taskPathOf(projectId, id), place: projectName, detail };
 }
 

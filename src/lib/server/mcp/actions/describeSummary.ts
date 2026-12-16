@@ -1,5 +1,5 @@
 import { askSections, asksOfKind } from './describeAskSections';
-import { latestMessageSentence, unnamedAccountNotice } from './describeOwedTasks';
+import { whatsNewSentence, unnamedAccountNotice } from './describeOwedTasks';
 import { todoLine } from './describeTodos';
 import { askKinds } from '$lib/data/askKind';
 import { departmentLabels, isDevelopment } from '$lib/data/department';
@@ -84,5 +84,5 @@ function inYourNameSection(owed: OwedTasks): string[] {
 function workLine(task: GlobalTask, owed: OwedTasks): string {
 	const status = taskStatusLabels[task.status];
 	const where = `${task.projectName}, ${departmentLabels[task.department]}, task id: ${task.id}`;
-	return `- "${task.title}", ${status} (${where}). ${latestMessageSentence(task, owed)}`;
+	return `- "${task.title}", ${status} (${where}). ${whatsNewSentence(task, owed)}`;
 }

@@ -73,6 +73,7 @@ export const jeremyOwes: SummarySources = {
 		named: [taskOn(passiveFire, 'xero', 'Jeremy: ask Xero for the bank statement scope')],
 		name: 'Jeremy',
 		latestByTask: new Map(),
+		unreadByTask: new Map(),
 		accounts: []
 	},
 	viewerId: jeremy

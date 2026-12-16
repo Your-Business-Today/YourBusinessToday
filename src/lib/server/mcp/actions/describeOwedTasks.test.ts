@@ -27,6 +27,7 @@ const jeremyOwes: OwedTasks = {
 	named: [xeroScope],
 	name: 'Jeremy',
 	latestByTask: new Map([['promise', promiseMessage]]),
+	unreadByTask: new Map([['promise', { count: 8, oldestAt: '2026-12-05T09:00:00Z' }]]),
 	accounts: [jeremy]
 };
 
@@ -43,6 +44,11 @@ describe('the tasks a person owes', () => {
 		expect(described).toContain('Tasks that name Jeremy, not assigned to you (1):');
 		expect(described).toContain('"Jeremy: ask Xero API support for the bank statement scope"');
 		expect(described).toContain('Nothing said on it yet.');
+	});
+
+	it('says on each task what is new since they last looked, before its latest message', () => {
+		expect(described).toContain('New since you last looked: 8 notices unread, the oldest 5 Dec 2026. Latest message, Jeremy');
+		expect(described).toContain('Nothing new since you last looked. Nothing said on it yet.');
 	});
 
 	it('says when the account has no name to look for', () => {
