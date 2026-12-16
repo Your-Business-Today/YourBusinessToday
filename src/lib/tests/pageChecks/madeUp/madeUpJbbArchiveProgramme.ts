@@ -1,5 +1,6 @@
 import { jbbArchiveHoldingOf, type MadeUpExport } from './madeUpJbbArchiveExport';
 import { alderRowId, projectTables } from './madeUpJbbArchiveProjects';
+import { programmeClaimTables } from './madeUpJbbArchiveProgrammeClaims';
 import type { MadeUpData } from '../standIn/madeUpData';
 
 const keptDay = (day: string) => `${day}T00:00:00.0000000+00:00`;
@@ -45,24 +46,10 @@ const programmeTables: MadeUpExport = {
 	],
 	VariationOrderQuotes: [
 		{ VariationOrderQuoteId: 'mu-prog-v3', ProjectId: alderRowId, Number: '3', Title: 'Made-up extra rooflight', Status: '1', CostCode: 'MU-ROOF', IssuedAt: keptDay('2026-10-01') }
-	],
-	Requests: [
-		{
-			RequestId: 'mu-prog-eot',
-			ProjectId: alderRowId,
-			Kind: '6',
-			Status: '1',
-			Number: '9',
-			Reference: 'EOT-01',
-			Title: 'Made-up roof delay',
-			RaisedAt: keptDay('2026-10-12'),
-			EotDaysClaimed: '14',
-			EotDaysGranted: ''
-		}
 	]
 };
 
-/** The archive keeping a made-up export with one project's programme: two tasks, a baseline it has slipped against, a variation's push and an Extension of Time. */
+/** The archive keeping a made-up export with one project's programme: two tasks, a baseline it has slipped against, a variation's push, and its claims and critical path RFIs. */
 export function jbbArchiveProgrammeHolding(): MadeUpData {
-	return jbbArchiveHoldingOf({ ...projectTables, ...programmeTables });
+	return jbbArchiveHoldingOf({ ...projectTables, ...programmeTables, ...programmeClaimTables });
 }

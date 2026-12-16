@@ -35,7 +35,8 @@ const rows: ProgrammeRows = {
 		{ VariationOrderQuoteId: 'v2', ProjectId: 'p', Number: '1', Title: 'Dropped', Status: '3', CostCode: 'RF-01' },
 		{ VariationOrderQuoteId: 'v3', ProjectId: 'p', Number: '2', Title: 'Unpriced', Status: '0', CreatedAt: '2026-02-05T10:00:00+00:00' }
 	],
-	requests: [{ RequestId: 'e1', ProjectId: 'p', Kind: '6', Status: '1', Title: 'More time', Reference: 'EOT-01', RaisedAt: '2026-03-01T09:00:00+00:00', EotDaysClaimed: '14', EotDaysGranted: '7' }]
+	requests: [{ RequestId: 'e1', ProjectId: 'p', Kind: '6', Status: '1', Title: 'More time', Reference: 'EOT-01', RaisedAt: '2026-03-01T09:00:00+00:00', EotDaysClaimed: '14', EotDaysGranted: '7' }],
+	lads: []
 };
 
 describe('the archived programme', () => {

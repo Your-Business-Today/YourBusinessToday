@@ -1,6 +1,8 @@
 import { archivedRequestOf } from '../requests/archivedRequest';
 import { archivedVariationOf } from '../variations/archivedVariation';
 import { bannerOf } from './programmeBanner';
+import { criticalRfisOf, programmeClaimsOf } from './programmeClaims';
+import { ladClaimOf } from './programmeLadClaims';
 import { extensionRowsOf } from './programmeExtensions';
 import { movementOf } from './programmeMovement';
 import { newestBaselinesFirst, programmeBaselineOf, programmeBaselineTaskOf } from './programmeBaselines';
@@ -20,6 +22,7 @@ export type ProgrammeRows = {
 	variationEffects: Record<string, string>[];
 	variations: Record<string, string>[];
 	requests: Record<string, string>[];
+	lads: Record<string, string>[];
 };
 
 /** A project's programme as the portal's Programme tab showed it, measured against its latest baseline as at the export. */
@@ -41,6 +44,8 @@ export function archivedProgrammeOf(rows: ProgrammeRows, asAt: string) {
 		banner: bannerOf(baseline, movement, tasks.length > 0, requests),
 		variationRows,
 		extensionRows,
+		claims: programmeClaimsOf(requests, rows.lads.map(ladClaimOf)),
+		criticalRfis: criticalRfisOf(requests),
 		ruler: rulerSpanning(drawnDaysOf(tasks, baselineTasks, variationRows, extensionRows), asAt)
 	};
 }
