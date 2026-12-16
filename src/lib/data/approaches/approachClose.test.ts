@@ -5,11 +5,21 @@ const signOff = 'Nigel Reilly\nYour Business Today';
 const opening = "Hi Faye,\n\nI'm Nigel from Your Business Today.\n\nAn AI-first business costs less to run.";
 const oldClose = 'I would like to meet you. Could I come to The Crescent next week?';
 const newClose = 'I would love to talk about it. If that interests you, just reply to this email.';
+const optOutLine = 'Not for you? Reply "no thanks" and I won\'t email again.';
 
 describe('rewriting the close of an approach alone', () => {
 	it('replaces the paragraph before the sign-off and keeps every other word', () => {
 		const body = `${opening}\n\n${oldClose}\n\n${signOff}`;
 		expect(bodyWithClose(body, newClose)).toEqual({ body: `${opening}\n\n${newClose}\n\n${signOff}` });
+	});
+
+	it('keeps a line after the sign-off word for word', () => {
+		const body = `${opening}\n\n${oldClose}\n\n${signOff}\n\n${optOutLine}`;
+		expect(bodyWithClose(body, newClose)).toEqual({ body: `${opening}\n\n${newClose}\n\n${signOff}\n\n${optOutLine}` });
+	});
+
+	it('refuses an email whose sign-off has no paragraph before its close', () => {
+		expect(bodyWithClose(`${oldClose}\n\n${signOff}\n\n${optOutLine}`, newClose)).toEqual({ refusal: noCloseToReplace });
 	});
 
 	it('refuses a close of more than one paragraph', () => {
