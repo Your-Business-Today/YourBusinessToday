@@ -37,7 +37,7 @@ import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } fro
 import { leadQuoteTabAgreement } from './leadQuoteTab';
 import { leadViewAgreements } from './leadViewPagesAgreed';
 import { accountAgreement, secondStepAgreement } from './secondStep';
-import { adminAgreement } from './admin';
+import { adminAgreement, adminPhoneLinesAgreement } from './admin';
 import { taxCalculatorAgreement } from './taxCalculator';
 import type { PageAgreement } from './pageAgreement';
 import { tradeReadyAgreements } from './tradeReadyAgreements';
@@ -90,6 +90,7 @@ export const agreedPages: PageAgreement[] = [
 	accountAgreement,
 	secondStepAgreement,
 	adminAgreement,
+	adminPhoneLinesAgreement,
 	...tradeReadyAgreements,
 	taxCalculatorAgreement,
 	...workflowMapAgreements,
