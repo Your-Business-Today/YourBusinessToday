@@ -20,10 +20,14 @@ import { amendWorkflowMapAction } from './amendWorkflowMapAction';
 import { onboardingRunActions } from './onboardingRunActions';
 import { workflowMapActions } from './workflowMapActions';
 import { workflowMapRunActions } from './workflowMapRunActions';
+import { organisationMailboxActions } from './organisationMailboxActions';
+import { organisationEmailFilingActions } from './organisationEmailFilingActions';
 import type { McpAction } from '../actionTypes';
 
 export const organisationActions: McpAction[] = [
 	...organisationReadActions,
+	...organisationMailboxActions,
+	...organisationEmailFilingActions,
 	...organisationWriteActions,
 	...organisationVatActions,
 	...organisationInviteActions,

@@ -4,13 +4,14 @@ import type { TriageDecisionGiven, TriageRecording } from '$lib/data/triageDecis
 const oneDecisionPerEmail = 'mailbox,gmail_message_id';
 const foreignKeyViolation = '23503';
 
-/** Keeps each decision once per email in its mailbox, an email decided before keeping its first; null when a filedEmailId names no filed email. */
+/** Keeps each decision once per email in its mailbox, with the organisation whose mailbox it is when one named it, an email decided before keeping its first; null when a filedEmailId names no filed email. */
 export async function recordTriageDecisions(
 	supabase: SupabaseClient,
 	decisions: TriageDecisionGiven[],
-	decidedByAccountId: string
+	decidedByAccountId: string,
+	organisationId: string | null = null
 ): Promise<TriageRecording | null> {
-	const rows = decisions.map((decision) => rowOf(decision, decidedByAccountId));
+	const rows = decisions.map((decision) => ({ ...rowOf(decision, decidedByAccountId), ...organisationColumnOf(organisationId) }));
 	const { data, error } = await supabase
 		.from('email_triage_decisions')
 		.upsert(rows, { onConflict: oneDecisionPerEmail, ignoreDuplicates: true })
@@ -32,4 +33,9 @@ function rowOf(decision: TriageDecisionGiven, decidedByAccountId: string): Recor
 		note: decision.note,
 		decided_by_account_id: decidedByAccountId
 	};
+}
+
+function organisationColumnOf(organisationId: string | null): Record<string, string> {
+	if (organisationId === null) return {};
+	return { organisation_id: organisationId };
 }

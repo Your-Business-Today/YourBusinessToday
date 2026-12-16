@@ -1,5 +1,5 @@
 import { approachesPerDay } from './approachRules';
-import type { DailyLimit } from './sendingWarmUp';
+import { roomLeftToday, type DailyLimit } from './sendingWarmUp';
 
 /** Today's limit in a sentence, saying why it is what it is while the sending address warms up. */
 export function describeDailyLimit({ limit, warmUpWeek }: DailyLimit, sentToday: number): string {
@@ -16,4 +16,10 @@ export function describeOverLimitRisk(readyCount: number, roomToday: number): st
 		'A new address that mails many strangers at once is marked as spam, and from then on what it sends lands in junk, ' +
 		`replies to prospects included. The other ${heldBack} stay ready for the days after.`
 	);
+}
+
+/** How many more can go today, with the limit behind it, so a batch is planned before anything is sent. */
+export function describeSendsLeft(sending: DailyLimit & { sentToday: number }): string {
+	const left = roomLeftToday(sending.limit, sending.sentToday);
+	return `Sends left today: ${left} of ${sending.limit}. ${describeDailyLimit(sending, sending.sentToday)}`;
 }

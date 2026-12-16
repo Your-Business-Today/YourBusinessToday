@@ -36,6 +36,11 @@ describe('a greeting that fits its address', () => {
 		expect(greetingRefusal(body('Hi Alex,'), 'sales@sheengate.co.uk')).toContain('not Alex\'s own mailbox');
 	});
 
+	it('lets a shared inbox be told whom the email is for, after a generic greeting', () => {
+		const forTheDecider = `Hello,\n\nThis is for Alex Smith, who runs Sheengate. I'm Nigel from Your Business Today.\n\nNigel Reilly`;
+		expect(greetingRefusal(forTheDecider, 'sales@sheengate.co.uk')).toBeNull();
+	});
+
 	it('keeps a name on the person’s own mailbox, and a generic greeting anywhere', () => {
 		expect(greetingRefusal(body('Hi Alex,'), 'alex@sheengate.co.uk')).toBeNull();
 		expect(greetingRefusal(body('Hello,'), 'sales@sheengate.co.uk')).toBeNull();
@@ -43,8 +48,9 @@ describe('a greeting that fits its address', () => {
 });
 
 describe('a greeting fitted to a new address', () => {
-	it('swaps a name the address does not carry for the generic greeting', () => {
-		expect(greetingFittedTo(body('Hi Alex,'), 'sales@sheengate.co.uk')).toBe(body('Hello,'));
+	it('greets nobody by name on a shared inbox, and opens by saying whom the email is for', () => {
+		const fitted = `Hello,\n\nThis is for Alex. I'm Nigel from Your Business Today.\n\nNigel Reilly`;
+		expect(greetingFittedTo(body('Hi Alex,'), 'sales@sheengate.co.uk')).toBe(fitted);
 	});
 
 	it('leaves a greeting that already fits', () => {
