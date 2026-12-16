@@ -10,7 +10,7 @@ export function parseTestLabel(row: Record<string, unknown>): ApproachTestLabel 
 	return { round: (row.test_round ?? null) as number | null, version: (row.test_version ?? null) as string | null };
 }
 
-/** The round and version an email carries; none when there is no email yet, or before 0481 has run. */
+/** The round and version an email carries; none when there is no email yet, or before 0482 has run. */
 export async function readTestLabel(supabase: SupabaseClient, approachId: string | null): Promise<ApproachTestLabel> {
 	if (approachId === null) return noTestLabel;
 	const label = supabase.from(approachTables.approaches).select(testLabelColumns).eq('id', approachId);
