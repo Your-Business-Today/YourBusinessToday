@@ -1,6 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import { ukToday } from '$lib/data/ukClock';
 import { leadRefusalFields } from '$lib/data/leadNo/leadNoRules';
+import { describeCertificateSent } from '$lib/data/leadNo/leadNoWords';
 import { requireStaff } from '$lib/server/auth/requireStaff';
 import { getClient } from '$lib/server/clients/getClient';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
@@ -29,6 +30,7 @@ export const leadNoActions: Actions = {
 		if (lead === null) return fail(notFound, { message: 'That company could not be found.' });
 		const answer = await deleteLeadData(supabaseServiceClient(), { lead, deletedBy: user.id, today: ukToday() });
 		if ('refusal' in answer) return fail(conflict, { message: answer.refusal });
-		return { message: `Deleted. The certificate of deletion for ${lead.name} is on record.` };
+		const { certificateSent } = answer.deletion;
+		return { message: `Deleted. ${describeCertificateSent(certificateSent)}` };
 	}
 };

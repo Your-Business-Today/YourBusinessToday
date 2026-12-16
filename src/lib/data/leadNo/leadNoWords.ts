@@ -1,6 +1,6 @@
 import { formatBritishDate } from '$lib/data/britishDate';
 import { leadNoDays, leadNoRoutes, type LeadNoRoute } from './leadNoRules';
-import type { LeadDataDeletion } from './leadDataDeletion';
+import type { CertificateSent, LeadDataDeletion } from './leadDataDeletion';
 import { leadNoStandingKinds, type LeadNo, type LeadNoStanding } from './leadNoStanding';
 
 const kinds = leadNoStandingKinds;
@@ -38,6 +38,13 @@ function describeDue(leadNo: LeadNo, isOverdue: boolean): string {
 	return `The lead ${describeHowNoCame(leadNo)}, so what we read and built is due for deletion.${lateness} Read the certificate, then press Delete.`;
 }
 
-function describeDeleted({ deletedAt }: LeadDataDeletion): string {
-	return `What the lead gave us and what we built from it was deleted on ${formatBritishDate(deletedAt)}. The certificate is on record.`;
+function describeDeleted({ deletedAt, certificateSent }: LeadDataDeletion): string {
+	const deleted = `What the lead gave us and what we built from it was deleted on ${formatBritishDate(deletedAt)}.`;
+	return `${deleted} ${describeCertificateSent(certificateSent)}`;
+}
+
+/** Where the certificate went, as the first terms promise it is sent, or that a person must still send it. */
+export function describeCertificateSent(certificateSent: CertificateSent | null): string {
+	if (certificateSent === null) return 'The certificate is on record but was not emailed: no contact of the lead had an email, or the email failed, so send it to them by hand.';
+	return `The certificate is on record and was emailed to ${certificateSent.to} on ${formatBritishDate(certificateSent.at)}.`;
 }

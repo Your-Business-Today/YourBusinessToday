@@ -4,6 +4,7 @@ import { keptRecordRefusal } from '$lib/server/organisations/keptRecordRefusal';
 import { readLeadDataDeletion } from './leadNoRecords';
 import { readLeadNo, type LeadNamed } from './readLeadNo';
 import { removeLeadFiles } from './removeLeadFiles';
+import { sendDeletionCertificate } from './sendDeletionCertificate';
 import type { LeadDataDeletion } from '$lib/data/leadNo/leadDataDeletion';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -22,7 +23,8 @@ const raisedRefusals: Record<string, string> = {
 
 /**
  * A person's press of Delete: deletes everything the lead gave us and we built from it, its organisation and its
- * pre-onboarding answers, once its No has made that due, and keeps the certificate they read. Nothing calls this by itself.
+ * pre-onboarding answers, once its No has made that due, keeps the certificate they read and emails it to the lead.
+ * Nothing calls this by itself.
  */
 export async function deleteLeadData(service: SupabaseClient, order: LeadDeletionOrder): Promise<LeadDeletionAnswer> {
 	const { lead, deletedBy, today } = order;
@@ -44,7 +46,8 @@ export async function deleteLeadData(service: SupabaseClient, order: LeadDeletio
 	if (error !== null) return { refusal: refusalOf(error) };
 	const deletion = await readLeadDataDeletion(service, lead.id);
 	if (deletion === null) throw new Error(`The deletion of ${lead.name} ran but left no record.`);
-	return { deletion };
+	const certificateSent = await sendDeletionCertificate(service, deletion);
+	return { deletion: { ...deletion, certificateSent } };
 }
 
 function refusalOf(error: { code?: string; message: string; details?: string | null }): string {
