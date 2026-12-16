@@ -2,6 +2,7 @@ import { currentFirstTermsVersion } from '$lib/data/leadFirstTerms/firstTermsVer
 import { companyRow, madeUpClients, madeUpLeads } from '../madeUp/madeUpCompanies';
 import { quotesKept, unquotedCompanyId } from '../madeUp/madeUpQuotes';
 import { madeUpTogether, type MadeUpData, type MadeUpRow } from '../standIn/madeUpData';
+import { leadNoVisits } from './leadNoVisits';
 import type { PageAgreement } from './pageAgreement';
 
 const [alderAndFinch] = madeUpLeads;
@@ -65,7 +66,7 @@ const firstTermsAgreement: PageAgreement = {
 const companyPageAgreement: PageAgreement = {
 	route: '/[register=salesRegister]/[clientId]',
 	agreed:
-		"One company on YBT's register: who it is, its people, its conversations and what is kept about it, and for a lead where its first terms stand, and who accepted them once someone has.",
+		"One company on YBT's register: who it is, its people, its conversations and what is kept about it, and for a lead where its first terms stand, who accepted them once someone has, and if it does not go ahead, its No, the certificate of deletion to read and the Delete a person presses.",
 	visits: [
 		{
 			name: 'a lead under a group that has accepted the first terms in force',
@@ -76,7 +77,8 @@ const companyPageAgreement: PageAgreement = {
 			mustShow: ['Alder & Finch Joinery', 'First terms', `Version ${currentFirstTermsVersion} of the first terms accepted by Morgan Alder, Director`, 'One of the companies under'],
 			mustOffer: [],
 			rowsAreOnlyRead: 'The first terms section states where the terms stand; the lead accepts on its own link.'
-		}
+		},
+		...leadNoVisits
 	]
 };
 
