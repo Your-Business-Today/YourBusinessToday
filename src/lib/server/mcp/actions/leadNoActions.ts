@@ -1,6 +1,7 @@
 import { leadNoDays, leadRefusalFields } from '$lib/data/leadNo/leadNoRules';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { deleteData, listDue, readOne, recordNo } from './leadNoAnswers';
+import { emailSenders, sendsEmailFrom } from '../sendsEmail';
 import type { McpAction } from '../actionTypes';
 
 const leadNoGuidance =
@@ -8,7 +9,7 @@ const leadNoGuidance =
 	`with a certificate of deletion. A lead says No by declining its quote, or by telling us (record_lead_no). ${leadNoDays.toChooseAfterRoadmap} ` +
 	`days after it first sees its roadmap with no choice counts as a No, and an organisation whose first terms were never accepted is cleared ` +
 	`${leadNoDays.toAcceptFirstTerms} days after it opened. Nothing deletes by itself: show the person the certificate, and call delete_lead_data ` +
-	'only on their yes. It deletes the organisation, its brain, maps, files and pre-onboarding answers, keeps the company on the register, and keeps the certificate.';
+	'only on their yes. It deletes the organisation, its brain, maps, files and pre-onboarding answers, keeps the company on the register, keeps the certificate and emails it to the lead.';
 
 const clientIdField = textField('The lead, as list_clients gives its id');
 
@@ -55,7 +56,10 @@ export const leadNoActions: McpAction[] = [
 		area: 'clients',
 		audience: 'staff',
 		isWrite: true,
-		summary: "delete everything a lead that said No gave us and we built from it, once due, and keep its certificate of deletion: only on a person's yes",
+		summary: sendsEmailFrom(
+			emailSenders.yourBusinessToday,
+			"delete everything a lead that said No gave us and we built from it, once due, keep its certificate of deletion and email it to the lead: only on a person's yes"
+		),
 		guidance: leadNoGuidance,
 		inputSchema: objectSchema({ clientId: clientIdField }, ['clientId']),
 		run: async (caller, input) => deleteData(caller, readText(input, 'clientId'))
