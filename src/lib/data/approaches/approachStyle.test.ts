@@ -68,4 +68,10 @@ describe('how an approach must read', () => {
 		expect(approachStyleRefusal(subject, 'Could I come to The Crescent?')).toContain('visit or meet');
 		expect(approachStyleRefusal(subject, 'If that interests you, just reply to this email.')).toBeNull();
 	});
+
+	it('refuses "next week" only where it asks to meet, never in a tip about the firm\'s own week', () => {
+		expect(approachStyleRefusal(subject, 'Could we speak next week?')).toContain('visit or meet');
+		expect(approachStyleRefusal(subject, 'I am free for a call next week.')).toContain('visit or meet');
+		expect(approachStyleRefusal(subject, 'A quote sent today is chased by itself next week.')).toBeNull();
+	});
 });

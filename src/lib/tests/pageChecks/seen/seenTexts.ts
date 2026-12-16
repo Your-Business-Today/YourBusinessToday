@@ -28,7 +28,7 @@ function textSeenIn(node: Text): TextOnPage | null {
 	const linesSeen = clippedLines.filter(({ box }) => isBigEnoughToSee(box) && box.right > 0 && box.bottom > 0);
 	if (linesSeen.length === 0) return null;
 	const isCutOff = linesSeen.some((line) => line.isCutOff);
-	return { words, lines: linesSeen.map(({ box }) => box), isCutOff, isPinned: isPinned(holder), holder };
+	return { words, lines: linesSeen.map(({ box }) => box), isCutOff, isPinned: isPinned(holder), isShownAsCode: holder.closest('code') !== null, holder };
 }
 
 function isDrawn(holder: Element): boolean {

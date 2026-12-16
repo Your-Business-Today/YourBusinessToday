@@ -29,7 +29,7 @@ const filingSchema = objectSchema(
 	['clientId', 'mailbox', 'messageId', 'threadId', 'direction', 'from', 'sentAt', 'summary']
 );
 
-const takenOffTaskOrTodo = 'Taken off the task or to-do it was filed against. The email itself stays in Gmail.';
+const takenOffItsFiling = 'Taken off the task, to-do, customer or supplier it was filed against. The email itself stays in Gmail. Take its YBT/ label off the thread too.';
 
 export const noSuchFiledEmail = 'No filed email has that id. read_client lists the emails filed under a client, each with its id.';
 
@@ -47,9 +47,9 @@ export const filedEmailActions: McpAction[] = [
 	{
 		name: 'unfile_email',
 		area: 'clients',
-		audience: 'staff',
+		audience: 'everyone',
 		isWrite: true,
-		summary: 'take an email filed under the wrong client off it; the email itself stays in Gmail',
+		summary: "take an email filed under the wrong client, customer or supplier off it; the email itself stays in Gmail",
 		guidance: 'Take the label YBT/<client name> off the thread in Gmail as well.',
 		inputSchema: objectSchema({ filedEmailId: textField('The filed email, as read_client gives its id') }, ['filedEmailId']),
 		run: async (caller, input) => unfileTheEmail(caller, readText(input, 'filedEmailId'))
@@ -76,7 +76,7 @@ async function unfileTheEmail(caller: McpCaller, filedEmailId: string): Promise<
 	if (idRefusal !== null) return idRefusal;
 	const unfiled = await unfileEmail(caller.supabase, filedEmailId);
 	if (unfiled === null) return noSuchFiledEmail;
-	if (unfiled.clientId === null) return takenOffTaskOrTodo;
+	if (unfiled.clientId === null) return takenOffItsFiling;
 	const client = await getClient(caller.supabase, unfiled.clientId);
 	const clientName = client?.name ?? 'its client';
 	return `Taken off ${clientName}. Take the label YBT/${clientName} off the thread in Gmail too.`;
