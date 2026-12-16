@@ -3,8 +3,7 @@
 	import BriefMoneyPanel from '$lib/components/morningBrief/BriefMoneyPanel.svelte';
 	import BriefPeopleOffPanel from '$lib/components/morningBrief/BriefPeopleOffPanel.svelte';
 	import BriefUnreadPanel from '$lib/components/morningBrief/BriefUnreadPanel.svelte';
-	import DueSoonPanel from '$lib/components/deadlines/DueSoonPanel.svelte';
-	import ExpiringSoonPanel from '$lib/components/deadlines/ExpiringSoonPanel.svelte';
+	import BriefDeadlinesPanels from '$lib/components/morningBrief/BriefDeadlinesPanels.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { briefIntroduction } from '$lib/components/morningBrief/morningBriefWords';
 	import { briefHeadings } from '$lib/data/morningBrief/briefHeadings';
@@ -32,8 +31,7 @@
 		<BriefApprovalsPanel approvals={brief.approvals} />
 	{/if}
 	{#if brief.deadlines !== null}
-		<DueSoonPanel deadlines={brief.deadlines.deadlines} />
-		<ExpiringSoonPanel rows={brief.deadlines.renewals} organisationId={organisation.id} />
+		<BriefDeadlinesPanels coming={brief.deadlines} organisationId={organisation.id} />
 	{/if}
 	{#if brief.peopleOff !== null}
 		<BriefPeopleOffPanel people={brief.peopleOff} />
