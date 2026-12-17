@@ -11,6 +11,7 @@ export const tablesKeptByOrganisation = [
 	'organisation_mailboxes',
 	'self_declared_businesses',
 	'business_profiles',
+	'business_profile_reviews',
 	...booksTablesKeptByOrganisation,
 	'business_brains',
 	'business_brain_sources',

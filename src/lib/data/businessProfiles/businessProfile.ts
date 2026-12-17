@@ -1,4 +1,5 @@
 import type { Coordinates } from '$lib/data/distance';
+import type { ReviewSummary } from './businessProfileReview';
 
 /** What a manager says about their business: everything on the profile but where it was found on the map. */
 export type BusinessProfileGiven = {
@@ -20,5 +21,5 @@ export type BusinessProfile = BusinessProfileGiven &
 		updatedAt: string;
 	};
 
-/** A published profile that offers the skill asked for and travels to the place asked about. */
-export type RecommendedBusiness = { profile: BusinessProfile; milesAway: number };
+/** A published profile that offers the skill asked for and travels to the place asked about, with how its reviews add up. */
+export type RecommendedBusiness = { profile: BusinessProfile; milesAway: number; reviews: ReviewSummary };
