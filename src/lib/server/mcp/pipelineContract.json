@@ -22,6 +22,7 @@
 		"find_goals": {"isWrite": false, "inputs": {"projectId": "string", "words": "string"}, "required": ["projectId"]},
 		"find_tasks": {"isWrite": false, "inputs": {"goalId": "string", "projectId": "string", "words": "string"}, "required": ["projectId"]},
 		"list_project_people": {"isWrite": false, "inputs": {"projectId": "string"}, "required": ["projectId"]},
+		"list_project_types": {"isWrite": false, "inputs": {}, "required": []},
 		"list_projects": {"isWrite": false, "inputs": {"organisationId": "string"}, "required": []},
 		"list_waiting_on_me": {"isWrite": false, "inputs": {"name": "string"}, "required": []},
 		"next_buildable_task": {"isWrite": true, "inputs": {"agent": "string", "modelId": "string", "runUrl": "string"}, "required": ["agent", "modelId"]},
@@ -76,6 +77,7 @@
 		"set_agent_skill_cadence": {"isWrite": true, "inputs": {"cadence": "string", "key": "string", "projectId": "string"}, "required": ["projectId", "key", "cadence"]}
 	},
 	"namesFromElsewhere": {
+		"create_customer_portal": "the key of Your Business Today's Create a customer portal skill, read with read_agent_skill",
 		"mergeable_state": "a field of GitHub's pull request, read when a workflow never starts",
 		"service_role": "Supabase's older secret key name, which the project-setup skill says not to use",
 		"billing_schedules": "the watch source that raises each billing schedule's invoice on its day",
