@@ -5,6 +5,7 @@
 	import SupplierBillsTable from '$lib/components/books/SupplierBillsTable.svelte';
 	import SupplierSettingsForm from '$lib/components/books/SupplierSettingsForm.svelte';
 	import CisSubcontractorForm from '$lib/components/books/CisSubcontractorForm.svelte';
+	import CisVerificationPanel from '$lib/components/books/CisVerificationPanel.svelte';
 	import CisStatementMonthsTable from '$lib/components/books/CisStatementMonthsTable.svelte';
 	import StatementsTable from '$lib/components/books/StatementsTable.svelte';
 	import FileStatementForm from '$lib/components/books/FileStatementForm.svelte';
@@ -19,7 +20,7 @@
 
 	let { data, form } = $props();
 
-	const { supplier, statements, cisMonths, emails, suppliersHref, booksOrganisation, today } = $derived(data);
+	const { supplier, statements, cisMonths, emails, hmrcVerification, suppliersHref, booksOrganisation, today } = $derived(data);
 	const cisStatementHrefOf = (taxMonth: string) => booksCisStatementPathOf(booksOrganisation.id, supplier.id, taxMonth);
 	const isUnderCis = $derived(supplier.cis !== null || cisMonths.length > 0);
 	const statementHrefOf = (statementId: string) => booksStatementPathOf(booksOrganisation.id, supplier.id, statementId);
@@ -55,6 +56,7 @@
 	<DashboardPanel title="CIS status">
 		<CisSubcontractorForm registration={supplier.cis} {today} />
 	</DashboardPanel>
+	<CisVerificationPanel standing={hmrcVerification} registration={supplier.cis} />
 	<DashboardPanel title="Group and email">
 		<SupplierSettingsForm {supplier} />
 	</DashboardPanel>

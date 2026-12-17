@@ -10,6 +10,7 @@ import { refuseWhen } from '$lib/server/books/booksRefusal';
 import { moduleAction } from '../organisationModuleGate';
 import { objectSchema, textField, type McpAction } from '../actionTypes';
 import { answerOrRefusal, booksRefusalOpenings } from './booksAnswer';
+import { booksCisVerificationActions } from './booksCisVerificationActions';
 import { booksOrganisationField } from './booksFields';
 
 const registrationFields = {
@@ -21,7 +22,7 @@ const registrationFields = {
 
 const keepWhatHmrcGave =
 	'Keep the CIS standing exactly as HMRC gave it on verification, from what the person tells you or the verification they show you; ' +
-	'never guess a status. It replaces any kept before, so give every value.';
+	'never guess a status. It replaces any kept before, so give every value. To ask HMRC itself, use verify_subcontractor_with_hmrc instead.';
 
 export const booksCisRegistrationActions: McpAction[] = [
 	moduleAction('books', {
@@ -46,5 +47,6 @@ export const booksCisRegistrationActions: McpAction[] = [
 				await keepCisRegistration(caller.supabase, organisation.id, supplier.id, registration as CisRegistration);
 				return `Kept ${supplier.name}'s ${describeCisRegistration(registration as CisRegistration)}.`;
 			})
-	})
+	}),
+	...booksCisVerificationActions
 ];
