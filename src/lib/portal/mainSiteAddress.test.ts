@@ -31,6 +31,7 @@ const sectionsKeptOnTheMainSite = new Set([
 	'oauth',
 	'newsletter',
 	'offer',
+	'open-your-business',
 	'privacy',
 	'promo',
 	'sign',

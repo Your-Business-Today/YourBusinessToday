@@ -36,6 +36,7 @@ import { taskActions } from './actions/taskActions';
 import { todoActions } from './actions/todoActions';
 import { waitingActions } from './actions/waitingActions';
 import { actionAudiences, type ActionArea, type McpAction } from './actionTypes';
+import { actionsOpenToHeldAccounts } from './heldAccountActions';
 import type { AccountStanding } from './resolveAccountStanding';
 
 const everyAction: McpAction[] = [
@@ -94,6 +95,8 @@ export function areasFor(standing: AccountStanding): ActionArea[] {
 }
 
 function isForAudience(action: McpAction, standing: AccountStanding): boolean {
+	const isHeldToOwnBusiness = (standing.heldOrganisationId ?? null) !== null;
+	if (isHeldToOwnBusiness && !actionsOpenToHeldAccounts.has(action.name)) return false;
 	if (action.audience === actionAudiences.everyone) return true;
 	if (action.audience === actionAudiences.admin) return standing.isAdmin;
 	return standing.isStaff;
