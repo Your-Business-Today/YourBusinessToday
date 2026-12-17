@@ -1,4 +1,4 @@
--- 0497: an organisation's books are signed in to HMRC for VAT, and keep the VAT obligations HMRC last gave them.
+-- 0499: an organisation's books are signed in to HMRC for VAT, and keep the VAT obligations HMRC last gave them.
 --
 -- Story 015f73e3: "as a VAT-registered company keeping its books in YBT, I want to send my VAT return to HMRC from
 -- YBT, so that I can file under Making Tax Digital without Xero" (James, 17 Dec 2026: "why cant YBT file VAT and CIS,

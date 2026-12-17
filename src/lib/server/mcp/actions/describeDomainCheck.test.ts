@@ -1,3 +1,4 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import { describe, expect, it, vi } from 'vitest';
 import { businessBrainDomainActions } from './businessBrainDomainActions';
 import { checkHeldOf, healthyJoineryPages } from '$lib/server/businessBrain/domainCheck/tests/healthyJoinery';

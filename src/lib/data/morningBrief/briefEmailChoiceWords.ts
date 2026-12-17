@@ -4,7 +4,8 @@ export const briefEmailChoiceWords = {
 	stop: 'Stop the morning email',
 	chosen: 'This brief is emailed to you each morning from 7am, UK time.',
 	notChosen: 'This brief is not emailed to you.',
-	refusal: 'isChosen must be true or false.'
+	refusal: 'isChosen must be true or false.',
+	notADirector: "Only a sitting director of the organisation's board can have its morning brief emailed."
 } as const;
 
 const formAnswers = { yes: 'true', no: 'false' } as const;

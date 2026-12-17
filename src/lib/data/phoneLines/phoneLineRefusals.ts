@@ -12,8 +12,16 @@ export const phoneLineRefusals = {
 	greetingTooLong: `The greeting can be at most ${phoneLineLimits.longestGreeting} characters.`,
 	whenToUseMissing: 'Say when callers are put through to them.',
 	whenToUseTooLong: `When to put callers through can be at most ${phoneLineLimits.longestWhenToUse} characters.`,
+	isRungFirstNotYesOrNo: 'Whether their phone rings first must be true or false.',
 	putThroughNotKnown: 'The put-through person must be one read from the line.',
 	teamNotAWord: `The team must be a lower-case word such as accounts, at most ${phoneLineLimits.longestTeam} characters.`,
 	numberOnAnotherLine: 'That number is already held on another line.',
-	lineNotHeld: 'No phone line is held with that line code.'
+	lineNotHeld: 'No phone line is held with that line code.',
+	ringSecondsOutOfRange: `The ring time must be a whole number of seconds from ${phoneLineLimits.shortestRingSeconds} to ${phoneLineLimits.longestRingSeconds}, or left empty for the agent to answer straight away.`,
+	timeNotATime: 'Opening and closing times must be times of day such as 08:00.',
+	closesBeforeOpening: 'The office must close after it opens.',
+	missedCallGreetingMissing: 'Say how the agent opens a call the team missed.',
+	missedCallGreetingTooLong: `The missed-call greeting can be at most ${phoneLineLimits.longestMissedCallGreeting} characters.`,
+	voiceAgentIdNotAnId: `The voice agent's ids must be letters, digits, hyphens or underscores, at most ${phoneLineLimits.longestVoiceAgentId} characters.`,
+	ringingNeedsTheAgent: "A line can only ring the team first once the voice agent's number and assistant ids are held, so a missed call has somewhere to go."
 } as const;

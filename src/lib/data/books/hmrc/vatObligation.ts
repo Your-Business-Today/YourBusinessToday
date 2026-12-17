@@ -1,4 +1,4 @@
-/** Whether HMRC still expects a return for the period, as books_vat_obligations keeps it (migration 0497). */
+/** Whether HMRC still expects a return for the period, as books_vat_obligations keeps it (migration 0499). */
 export const VatObligationStatus = { open: 'open', fulfilled: 'fulfilled' } as const;
 export type VatObligationStatus = (typeof VatObligationStatus)[keyof typeof VatObligationStatus];
 

@@ -223,11 +223,20 @@ mail). `src/lib/data/sourceKind.ts` states the kinds once. A brain source carrie
 systems. Every brain page and every map shows it, on the site and through the connector, and a told source reads
 as not verified.
 
-The first terms hold back only own systems. For a lead that has not accepted them, the runs that read its systems
-and the file uploads are refused as before, and a filing is refused only when a source it names, new or filed
+The first terms hold back only own systems. For a lead that has not accepted them, the domain check and the file
+uploads are refused as before, and a filing is refused only when a source it names, new or filed
 before, is of its own systems or it names none (`src/lib/server/leadFirstTerms/sourceKindsFiled.ts`, asked by
 `src/lib/server/mcp/leadFirstTermsGate.ts`). A page from its website, or a map drawn from what its owner said on a
 call, is kept before it accepts. The brain check reads "told and never verified" from the kind.
+
+**The Before map starts from the answers.** For such a lead, `start_workflow_map_run` and
+`start_business_brain_domain_run` are not refused: they answer with a walk drawn from what the lead told us and what
+is public instead (`src/lib/server/mcp/actions/walkBeforeFirstTerms.ts`). It lists the lead's latest
+pre-onboarding answers in the questions' own words (`src/lib/data/preOnboarding/answersAsTold.ts`), points at the
+research already in its brain and its own website and Companies House record, and has the account lead's Claude
+file the Before map, or the domain, as told or public. What `file_workflow_map` and `read_business_brain_domain` say
+is still open is the gap list: the questions for the first call. `start_onboarding_run` points a held lead there.
+Once the lead accepts, the same runs read its systems as usual.
 
 Everything kept before the migration reads as own systems, except a brain source that says nowhere it can be
 read, which the migration marks told once.

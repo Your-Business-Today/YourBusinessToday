@@ -1,11 +1,12 @@
-/** The organisation's own pages: what it is, the team's jobs across its products, its own documents, the mailboxes its Claude triages, its domain and its workflow map. */
-export type OrganisationPage = 'overview' | 'task-management' | 'documents' | 'mailboxes' | 'domain' | 'workflow-map';
+/** The organisation's own pages: what it is, the team's jobs across its products, its own documents, the mailboxes its Claude triages, its business profile, its domain and its workflow map. */
+export type OrganisationPage = 'overview' | 'task-management' | 'documents' | 'mailboxes' | 'profile' | 'domain' | 'workflow-map';
 
 export const organisationPages = {
 	overview: 'overview',
 	taskManagement: 'task-management',
 	documents: 'documents',
 	mailboxes: 'mailboxes',
+	profile: 'profile',
 	domain: 'domain',
 	workflowMap: 'workflow-map'
 } as const;

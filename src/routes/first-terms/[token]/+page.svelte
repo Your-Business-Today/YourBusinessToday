@@ -5,7 +5,7 @@
 	import PageTitle from '$lib/components/site/PageTitle.svelte';
 	import { companyDetails } from '$lib/data/companyDetails';
 	import { formatUkDayAndTime } from '$lib/data/britishDate';
-	import { firstTermsAcceptedBy, firstTermsParties } from '$lib/data/leadFirstTerms/firstTermsSections';
+	import { firstTermsAcceptedBy, firstTermsParties, firstTermsSections } from '$lib/data/leadFirstTerms/firstTermsSections';
 	import { firstTermsTitle, firstTermsVersionChanged } from '$lib/data/leadFirstTerms/firstTermsVersion';
 
 	let { data, form } = $props();
@@ -34,7 +34,7 @@
 		<p class="text-ink-muted">Thank you. Nothing more is needed from you on these terms.</p>
 	{/if}
 	{#if data.isVersionInForce}
-		<FirstTermsWording />
+		<FirstTermsWording sections={firstTermsSections} />
 	{/if}
 	{#if acceptance === null && data.isVersionInForce}
 		<FormOutcomeNote message={form?.message} />

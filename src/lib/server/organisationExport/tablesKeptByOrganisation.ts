@@ -9,6 +9,8 @@ export const tablesKeptByOrganisation = [
 	'organisation_copy_downs',
 	'organisation_data_exports',
 	'organisation_mailboxes',
+	'self_declared_businesses',
+	'business_profiles',
 	...booksTablesKeptByOrganisation,
 	'business_brains',
 	'business_brain_sources',

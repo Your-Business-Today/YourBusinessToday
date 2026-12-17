@@ -1,6 +1,7 @@
 import { phoneLineFields, phoneLineLimits } from '$lib/data/phoneLines/phoneLineLimits';
 import { objectSchema, textField } from '../actionTypes';
 import type { McpAction } from '../actionTypes';
+import { phoneLineRingingActions } from './phoneLineRingingActions';
 import { phoneLineGuidance, readLines, removePerson, saveLine, savePerson, setMailbox } from './phoneLineRuns';
 import { phoneLineSchemas } from './phoneLineSchemas';
 
@@ -64,5 +65,6 @@ export const phoneLineActions: McpAction[] = [
 			[phoneLineFields.lineCode, phoneLineFields.team]
 		),
 		run: setMailbox
-	}
+	},
+	...phoneLineRingingActions
 ];

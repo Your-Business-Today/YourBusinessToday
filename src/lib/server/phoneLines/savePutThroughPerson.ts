@@ -4,7 +4,13 @@ import { validatePutThroughPerson, type PutThroughGiven } from '$lib/data/phoneL
 import { findPhoneLineId } from './findPhoneLineId';
 
 async function writePutThrough(supabase: SupabaseClient, phoneLineId: string, person: PutThroughGiven): Promise<boolean> {
-	const row = { phone_line_id: phoneLineId, name: person.name, number: person.number, when_to_use: person.whenToUse };
+	const row = {
+		phone_line_id: phoneLineId,
+		name: person.name,
+		number: person.number,
+		when_to_use: person.whenToUse,
+		is_rung_first: person.isRungFirst
+	};
 	if (person.putThroughId === null) {
 		const { error } = await supabase.from('phone_line_put_throughs').upsert(row, { onConflict: 'phone_line_id,name' });
 		if (error) throw error;

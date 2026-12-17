@@ -1,56 +1,53 @@
-import { isMeetingPlace, type MeetingPlace } from './preOnboardingRules';
-import { answerKinds, preOnboardingQuestions, type AnswerField } from './preOnboardingQuestions';
+import { notSure } from './tapCardChoices';
+import { tapCards, typedBoxes, type TapCard, type TypedBox } from './preOnboardingQuestions';
 
-/** What the answers page keeps: each answer given by its field's key, typed; a skipped field is left out. */
-export type PreOnboardingAnswers = Record<string, string | number>;
+/** What the answers page keeps: a card's pick, or its ticks, and each typed box, by key; a skipped one is left out. */
+export type PreOnboardingAnswers = Record<string, string | string[]>;
 
-/** The answers and the meeting the prospect chose, checked and ready to keep. */
-export type PreOnboardingBooking = { answers: PreOnboardingAnswers; meetingAt: string; meetingPlace: MeetingPlace };
+/** Every value the form sent under each name, as a form sends a ticked card's boxes under one name. */
+export type GivenAnswers = Record<string, string[]>;
 
-const wholeNumber = /^\d+$/;
+type Reading = { value: string | string[] | null } | { refusal: string };
+
 const noAnswer = '';
-const fields = preOnboardingQuestions.flatMap((question) => question.fields);
 
-export const bookingRefusals = {
-	noTime: 'Choose a meeting time.',
-	timeGone: 'That meeting time is no longer free. Choose another.',
-	noPlace: 'Choose how you would like to meet.'
-} as const;
-
-type FieldReading = { value: string | number | null } | { refusal: string };
-
-function readField(field: AnswerField, given: string): FieldReading {
-	if (given === noAnswer) return { value: null };
-	if (field.kind === answerKinds.text) return readWords(field.label, given, field.longest);
-	if (field.kind === answerKinds.choice) return field.choices.includes(given) ? { value: given } : { refusal: `${field.label}: choose one of the answers listed.` };
-	return readNumber(field.label, given, field.most);
+function isOffered(card: TapCard, picked: string): boolean {
+	return picked === notSure || card.choices.includes(picked);
 }
 
-function readWords(label: string, given: string, longest: number): FieldReading {
-	if (given.length > longest) return { refusal: `${label}: at most ${longest} characters.` };
-	return { value: given };
+function readCard(card: TapCard, given: string[]): Reading {
+	const picked = given.filter((value) => value !== noAnswer);
+	if (picked.length === 0) return { value: null };
+	const isEveryPickOffered = picked.every((value) => isOffered(card, value));
+	if (!isEveryPickOffered) return { refusal: `${card.question} Choose from the answers listed.` };
+	if (card.isMultiple) return { value: picked };
+	if (picked.length > 1) return { refusal: `${card.question} Choose one answer.` };
+	return { value: picked[0] };
 }
 
-function readNumber(label: string, given: string, most: number): FieldReading {
-	const isWhole = wholeNumber.test(given);
-	if (!isWhole) return { refusal: `${label}: a whole number, or leave it blank.` };
-	const value = Number(given);
-	if (value > most) return { refusal: `${label}: at most ${most}.` };
-	return { value };
+function readTypedBox(box: TypedBox, given: string[]): Reading {
+	const words = (given[0] ?? noAnswer).trim();
+	if (words === noAnswer) return { value: null };
+	if (words.length > box.longest) return { refusal: `${box.label}: at most ${box.longest} characters.` };
+	return { value: words };
 }
 
-/** Checks every answer against its field and the meeting against the times still free; refuses, never repairs. */
-export function validatePreOnboardingAnswers(given: Record<string, string>, openSlots: string[]): PreOnboardingBooking | string {
+function keepReading(answers: PreOnboardingAnswers, key: string, reading: Reading): string | null {
+	if ('refusal' in reading) return reading.refusal;
+	if (reading.value !== null) answers[key] = reading.value;
+	return null;
+}
+
+/** Checks every card against its choices and every typed box against its limit; refuses, never repairs. */
+export function validatePreOnboardingAnswers(given: GivenAnswers): PreOnboardingAnswers | string {
 	const answers: PreOnboardingAnswers = {};
-	for (const field of fields) {
-		const reading = readField(field, (given[field.key] ?? noAnswer).trim());
-		if ('refusal' in reading) return reading.refusal;
-		if (reading.value !== null) answers[field.key] = reading.value;
+	for (const card of tapCards) {
+		const refusal = keepReading(answers, card.key, readCard(card, given[card.key] ?? []));
+		if (refusal !== null) return refusal;
 	}
-	const meetingAt = given.meetingAt ?? noAnswer;
-	if (meetingAt === noAnswer) return bookingRefusals.noTime;
-	if (!openSlots.includes(meetingAt)) return bookingRefusals.timeGone;
-	const meetingPlace = given.meetingPlace ?? noAnswer;
-	if (!isMeetingPlace(meetingPlace)) return bookingRefusals.noPlace;
-	return { answers, meetingAt, meetingPlace };
+	for (const box of typedBoxes) {
+		const refusal = keepReading(answers, box.key, readTypedBox(box, given[box.key] ?? []));
+		if (refusal !== null) return refusal;
+	}
+	return answers;
 }

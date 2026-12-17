@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { isOpenWhileAwaitingAccess } from './pathsOpenWhileAwaiting';
 
 describe('isOpenWhileAwaitingAccess', () => {
-	it('opens the contact page, signing in and out and the legal pages', () => {
+	it('opens opening a business, the contact and connect pages, signing in and out and the legal pages', () => {
 		for (const path of [
+			'/open-your-business',
+			'/connect',
 			'/contact',
 			'/account',
 			'/account/sign-in',

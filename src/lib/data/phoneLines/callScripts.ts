@@ -1,0 +1,51 @@
+/** What YBT tells the phone network to do with a call, in the network's own markup (TwiML). */
+
+const xmlEntities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
+const speakingVoice = 'Polly.Amy';
+const secondsToPressToAnswer = 6;
+const answeringKey = '1';
+
+function escapedForXml(text: string): string {
+	return text.replace(/[&<>"']/g, (character) => xmlEntities[character]);
+}
+
+function response(body: string): string {
+	return `<?xml version="1.0" encoding="UTF-8"?><Response>${body}</Response>`;
+}
+
+function spoken(words: string): string {
+	return `<Say voice="${speakingVoice}">${escapedForXml(words)}</Say>`;
+}
+
+export type RingingPlan = { numbers: string[]; ringSeconds: number; afterRingingAddress: string; screeningAddress: string };
+
+/** Rings every phone in the group at once; the first to press to answer takes the call, and nobody answering moves on. */
+export function ringTheTeamScript(plan: RingingPlan): string {
+	const screening = escapedForXml(plan.screeningAddress);
+	const numbers = plan.numbers.map((number) => `<Number url="${screening}" method="POST">${escapedForXml(number)}</Number>`);
+	const dial = `<Dial timeout="${plan.ringSeconds}" answerOnBridge="true" action="${escapedForXml(plan.afterRingingAddress)}" method="POST">`;
+	return response(`${dial}${numbers.join('')}</Dial>`);
+}
+
+/** What a team member hears on picking up: a press to take the call, so a voicemail that answers never takes it. */
+export function screeningScript(lineName: string, answeredAddress: string): string {
+	const gather = `<Gather numDigits="1" timeout="${secondsToPressToAnswer}" action="${escapedForXml(answeredAddress)}" method="POST">`;
+	const prompt = spoken(`A call for ${lineName}. Press ${answeringKey} to take it.`);
+	return response(`${gather}${prompt}</Gather><Hangup/>`);
+}
+
+/** Whether a team member pressed the key that takes the call. */
+export function isPressToAnswer(digits: string): boolean {
+	return digits === answeringKey;
+}
+
+/** Puts the team member through to the caller. */
+export const connectScript = response('');
+
+/** Ends this leg of the call. */
+export const hangUpScript = response('<Hangup/>');
+
+/** Said to a caller when the voice agent cannot be reached, so the call never falls silent. */
+export const agentUnreachableScript = response(
+	`${spoken('Sorry, nobody can take your call just now. Please call again in a few minutes.')}<Hangup/>`
+);

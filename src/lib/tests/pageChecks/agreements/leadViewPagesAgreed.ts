@@ -4,6 +4,7 @@ import { firstTermsAgreements } from './firstTermsPagesAgreed';
 import { leadViewHolding } from './leadViewHolding';
 import { leadExportAgreements } from './leadExportPagesAgreed';
 import { meetingSavingsAgreement } from './meetingSavings';
+import { preOnboardingAnswersPageAgreement } from './preOnboardingAnswersPage';
 import type { PageAgreement } from './pageAgreement';
 
 const headerIsRead = 'The header says where the person is and links to each part of their portal; it holds nothing to change.';
@@ -66,12 +67,13 @@ const portalBrainPageAgreement: PageAgreement = {
 	]
 };
 
-/** What a lead's contact sees from their own login before any portal is built, and the meeting screen whose savings it repeats. */
+/** What a lead's contact sees before any portal is built: the questions page, their own login, and the meeting screen whose savings it repeats. */
 export const leadViewAgreements: PageAgreement[] = [
 	portalHomeAgreement,
 	portalBrainAgreement,
 	portalBrainPageAgreement,
 	...leadExportAgreements,
 	meetingSavingsAgreement,
+	preOnboardingAnswersPageAgreement,
 	...firstTermsAgreements
 ];

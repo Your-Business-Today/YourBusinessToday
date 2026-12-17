@@ -8,12 +8,14 @@ const replyToSetting = /\breplyTo: ([\w.]+)/g;
 const whereRepliesGo = {
 	theConsultingMailbox: ['companyDetails.consultingEmail', 'consultingMailbox'],
 	theSellersCompanyEmailInTheBooks: ['seller.email'],
-	theProspectWhoBookedTheMeeting: ['meeting.toEmail']
+	theProspectWhoBookedTheMeeting: ['meeting.toEmail'],
+	theReplyAddressTheSiteReceives: ['replyAddress'],
+	theProspectWhoReplied: ['reply.fromEmail']
 };
 
 const repliesByEmail: Record<string, string[]> = {
 	'src/lib/server/accountClosure/confirmAccountClosed.ts': whereRepliesGo.theConsultingMailbox,
-	'src/lib/server/approaches/approachEmail.ts': whereRepliesGo.theConsultingMailbox,
+	'src/lib/server/approaches/approachEmail.ts': whereRepliesGo.theReplyAddressTheSiteReceives,
 	'src/lib/server/books/sellersCopy.ts': whereRepliesGo.theSellersCompanyEmailInTheBooks,
 	'src/lib/server/documentSigning/completeSigning.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/documentSigning/sendSigningLink.ts': whereRepliesGo.theConsultingMailbox,
@@ -21,6 +23,7 @@ const repliesByEmail: Record<string, string[]> = {
 	'src/lib/server/newsletter/newsletterEmail.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/preOnboarding/meetingInviteEmail.ts': [...whereRepliesGo.theConsultingMailbox, ...whereRepliesGo.theProspectWhoBookedTheMeeting],
 	'src/lib/server/preOnboarding/preOnboardingEmail.ts': whereRepliesGo.theConsultingMailbox,
+	'src/lib/server/receivedReplies/forwardToConsulting.ts': whereRepliesGo.theProspectWhoReplied,
 	'src/lib/server/serviceEnding/exitSteps/claimExitStep.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/serviceEnding/sendServiceEndConfirmation.ts': whereRepliesGo.theConsultingMailbox
 };
@@ -49,7 +52,7 @@ const emailSources = sourceFilesUnder(sourceFolder).filter((path) => path.endsWi
 
 describe('replies to an email reach a business mailbox, never a person’s login', () => {
 	it('finds the Reply-To settings it knows of, so a broken reading cannot pass by finding none', () => {
-		expect(replyToSettingsIn('src/lib/server/approaches/approachEmail.ts')).toEqual(['companyDetails.consultingEmail']);
+		expect(replyToSettingsIn('src/lib/server/approaches/approachEmail.ts')).toEqual(['replyAddress']);
 	});
 
 	it('sets a Reply-To only where the table of cases names the mailbox it is', () => {

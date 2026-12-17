@@ -1,0 +1,23 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { phoneLineRefusals } from '$lib/data/phoneLines/phoneLineRefusals';
+import { validatePhoneLineRinging, type PhoneLineRingingGiven } from '$lib/data/phoneLines/ringingRules';
+
+/** Sets how a line rings the team before the voice agent answers, or answers the sentence saying what does not fit. */
+export async function savePhoneLineRinging(
+	supabase: SupabaseClient,
+	given: Record<string, string>
+): Promise<PhoneLineRingingGiven | string> {
+	const ringing = validatePhoneLineRinging(given);
+	if (typeof ringing === 'string') return ringing;
+	const row = {
+		ring_seconds: ringing.ringSeconds,
+		opens_at: ringing.opensAt,
+		closes_at: ringing.closesAt,
+		missed_call_greeting: ringing.missedCallGreeting,
+		voice_agent_number_id: ringing.voiceAgentNumberId,
+		voice_agent_assistant_id: ringing.voiceAgentAssistantId
+	};
+	const { data, error } = await supabase.from('phone_lines').update(row).eq('line_code', ringing.lineCode).select('id');
+	if (error) throw error;
+	return (data ?? []).length > 0 ? ringing : phoneLineRefusals.lineNotHeld;
+}

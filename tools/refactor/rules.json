@@ -224,6 +224,7 @@
       "src/routes/about/+page.server.ts",
       "src/routes/case-study/+page.server.ts",
       "src/routes/company/+page.server.ts",
+      "src/routes/connect/+page.server.ts",
       "src/routes/links/+page.server.ts",
       "src/routes/what-we-do/+page.server.ts",
       "src/routes/privacy/+page.server.ts",
@@ -446,9 +447,11 @@
     "exemptGlobs": [
       "src/routes/api/stripe-webhook/+server.ts",
       "src/routes/api/github-webhook/+server.ts",
+      "src/routes/api/inbound-email/+server.ts",
+      "src/routes/api/phone-lines/calls/**/+server.ts",
       "src/routes/oauth/**/*.ts",
       "src/routes/organisations/hmrc-signed-in/**/*.ts",
-      "src/routes/sign/**/*.ts", "src/routes/account/second-step/**/*.ts",
+      "src/routes/sign/**/*.ts", "src/routes/account/second-step/**/*.ts", "src/routes/open-your-business/**/*.ts",
       "src/routes/api/watch/*/+server.ts",
       "**/*.test.ts"
     ],

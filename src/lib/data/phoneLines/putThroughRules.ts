@@ -9,6 +9,7 @@ export type PutThroughGiven = {
 	name: string;
 	number: string;
 	whenToUse: string;
+	isRungFirst: boolean;
 };
 
 export type TeamMailboxGiven = {
@@ -27,6 +28,14 @@ function putThroughIdRefusal(putThroughId: string): string | null {
 	return phoneLinePatterns.uuid.test(putThroughId) ? null : phoneLineRefusals.putThroughNotKnown;
 }
 
+const answersMeaningYes = ['on', 'true'];
+const answersMeaningNo = ['', 'false'];
+
+function isRungFirstOf(answer: string): boolean | null {
+	if (answersMeaningYes.includes(answer)) return true;
+	return answersMeaningNo.includes(answer) ? false : null;
+}
+
 function teamRefusal(team: string): string | null {
 	const fits = team.length <= phoneLineLimits.longestTeam && phoneLinePatterns.team.test(team);
 	return fits ? null : phoneLineRefusals.teamNotAWord;
@@ -35,6 +44,8 @@ function teamRefusal(team: string): string | null {
 /** The put-through person checked against their columns, or the sentence saying what does not fit. */
 export function validatePutThroughPerson(given: Record<string, string>): PutThroughGiven | string {
 	const putThroughId = givenText(given, phoneLineFields.putThroughId);
+	const isRungFirst = isRungFirstOf(givenText(given, phoneLineFields.isRungFirst));
+	if (isRungFirst === null) return phoneLineRefusals.isRungFirstNotYesOrNo;
 	const person = {
 		lineCode: givenText(given, phoneLineFields.lineCode),
 		name: givenText(given, phoneLineFields.name),
@@ -50,7 +61,7 @@ export function validatePutThroughPerson(given: Record<string, string>): PutThro
 	];
 	const refusal = refusals.find((sentence) => sentence !== null);
 	if (refusal) return refusal;
-	return { ...person, putThroughId: putThroughId === '' ? null : putThroughId };
+	return { ...person, isRungFirst, putThroughId: putThroughId === '' ? null : putThroughId };
 }
 
 /** A team mailbox checked against its columns; a mailbox left out takes the team's own mailbox off the line. */
