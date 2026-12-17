@@ -17,7 +17,7 @@ export const meetingSavingsAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => madeUpTogether(quotesKept(), { tables: meetingTables }),
-			mustShow: ['Elm Row Property Care', 'by video call', 'Their business today and automated', 'Booking work and appointments', 'What it gives back', 'Net a year, after the fee'],
+			mustShow: ['Elm Row Property Care', 'by video call', 'Their business today and automated', 'Quotes', 'What it gives back', 'Net a year, after the fee'],
 			mustOffer: ['The lead'],
 			rowsAreOnlyRead: 'The tasks are worked out from the answers the firm typed; they are read in the meeting and changed by nobody.'
 		}

@@ -3,7 +3,7 @@ import { readSavingsOfClient } from './readSavingsOfClient';
 import { savingsScreenOf } from '$lib/data/savings/savingsScreen';
 
 const acmeId = '11111111-1111-4111-8111-111111111111';
-const typedAnswers = { bookingHours: 6, quotingHours: 4, busiestRoleBand: '£25,000 to £35,000', jobManagementSpend: 120 };
+const typedAnswers = { adminHours: '5-10', adminDoneBy: 'Office manager', timeBackAreas: ['Quotes', 'Invoicing'] };
 
 const { replies } = vi.hoisted(() => ({ replies: { invitations: [] as unknown[], readFor: [] as string[] } }));
 

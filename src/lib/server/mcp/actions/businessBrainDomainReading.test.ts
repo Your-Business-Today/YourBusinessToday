@@ -1,3 +1,4 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import './businessBrainJewelMocks';
 import { describe, expect, it, vi } from 'vitest';
 import { businessBrainDomainActions } from './businessBrainDomainActions';

@@ -4,6 +4,7 @@ import { emailDeliveries } from '$lib/data/emailDelivery';
 import { reachesOrganisation } from '$lib/data/organisationAccess';
 import { whyNoBriefAt } from '$lib/data/morningBrief/briefSendingTime';
 import { ukClockAt } from '$lib/data/ukClock';
+import { isSittingDirector } from '$lib/server/boardroom/isSittingDirector';
 import { resolveAccountStanding } from '$lib/server/mcp/resolveAccountStanding';
 import { sendTransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
 import { getOrganisation } from '$lib/server/organisations/getOrganisation';
@@ -18,12 +19,14 @@ const briefOutcomes = { sent: 'sent', notReached: 'not reached', notDelivered: '
 
 type BriefOutcome = (typeof briefOutcomes)[keyof typeof briefOutcomes];
 
-/** Reads and emails one reader's brief as they may see it today; a reader who no longer reaches the organisation gets nothing. */
+/** Reads and emails one director's brief as they may see it today; one who stood down or no longer reaches the organisation gets nothing. */
 async function sendBriefTo(supabase: SupabaseClient, reader: BriefEmailReader, today: string): Promise<BriefOutcome> {
 	const standing = await resolveAccountStanding(supabase, reader.accountId);
 	const organisation = await getOrganisation(supabase, reader.organisationId);
 	if (standing === null || organisation === null) return briefOutcomes.notReached;
 	if (!reachesOrganisation(standing, organisation)) return briefOutcomes.notReached;
+	const isDirector = await isSittingDirector(supabase, reader);
+	if (!isDirector) return briefOutcomes.notReached;
 	const brief = await readMorningBrief(supabase, { visitor: standing, organisation, today });
 	const delivery = await sendTransactionalEmail(briefEmailOf(brief, { to: standing.email, siteOrigin: companyDetails.websiteUrl }));
 	if (delivery !== emailDeliveries.sent) return briefOutcomes.notDelivered;
@@ -48,10 +51,10 @@ function noteOf(outcomes: BriefOutcome[], today: string): string {
 	const sent = countOf(outcomes, briefOutcomes.sent);
 	const notReached = countOf(outcomes, briefOutcomes.notReached);
 	const notDelivered = countOf(outcomes, briefOutcomes.notDelivered);
-	return `${sent} morning briefs went for ${today}; ${notReached} readers no longer reach their organisation; ${notDelivered} did not go, so the next knock tries again.`;
+	return `${sent} morning briefs went for ${today}; ${notReached} readers no longer sit on its board or reach their organisation; ${notDelivered} did not go, so the next knock tries again.`;
 }
 
-/** From seven each morning, emails each reader who chose it their brief, once a day; any other knock says why it sent nothing. */
+/** From seven each morning, emails each sitting director who chose it their brief, once a day; any other knock says why it sent nothing. */
 export async function sendDueMorningBriefs(supabase: SupabaseClient, now: Date): Promise<BriefSending> {
 	const reason = whyNoBriefAt(now);
 	if (reason !== null) return { sentCount: 0, note: reason };

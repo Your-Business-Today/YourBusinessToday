@@ -4,6 +4,8 @@ import { domainQuestionsReading, openDomainQuestions } from './domainQuestionsSe
 import { readDomainQuestions } from '$lib/server/businessBrain/readDomainQuestions';
 import { describeDomainCheck } from './describeDomainCheck';
 import { describeDomainRun } from './describeDomainRun';
+import { runsBeforeFirstTerms } from './describeRunBeforeFirstTerms';
+import { walkBeforeFirstTerms } from './walkBeforeFirstTerms';
 import { domainCheckCandidates } from '$lib/server/businessBrain/domainCheckCandidates';
 import { describeDomain } from './describeDomain';
 import { fileDomainFromSource } from '$lib/server/businessBrain/fileDomainFromSource';
@@ -62,6 +64,8 @@ export async function readDomain(caller: McpCaller, _input: Record<string, unkno
  * client is the service client and the module gate has checked access, so today's map is read past its row level security.
  */
 export async function startDomainRun(caller: McpCaller, _input: Record<string, unknown>, organisation: Organisation): Promise<string> {
+	const walkFromWhatWasTold = await walkBeforeFirstTerms(organisation, runsBeforeFirstTerms.domain);
+	if (walkFromWhatWasTold !== null) return walkFromWhatWasTold;
 	const { supabase, accountId } = caller;
 	const { scope } = organisationDomainHolder(organisation);
 	const [map, pages, sources, projects, switchedOn] = await Promise.all([

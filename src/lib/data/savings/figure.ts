@@ -22,20 +22,6 @@ function assumed(label: string, said: string, reason: string): FigureBasis {
 	return { label, statement: `Not answered, so taken as ${said}: ${reason}`, isAssumption: true };
 }
 
-function assumedNumber(label: string, assumption: Assumption<number>): Figure {
-	const said = String(assumption.value);
-	return { amount: assumption.value, basis: [assumed(label, said, assumption.reason)] };
-}
-
-/** A number the prospect gave, or the stated assumption when they left it blank. */
-export function numberAnswer(answers: PreOnboardingAnswers, key: string, label: string, assumption: Assumption<number>): Figure {
-	const given = answers[key];
-	const isSkipped = typeof given !== 'number';
-	if (isSkipped) return assumedNumber(label, assumption);
-	const said = String(given);
-	return { amount: given, basis: [answered(label, said)] };
-}
-
 /** One of a list of choices the prospect picked, turned into a number, or the stated choice when they left it blank. */
 export function choiceAnswer(answers: PreOnboardingAnswers, key: string, label: string, amounts: Record<string, number>, assumption: Assumption<string>): Figure {
 	const given = answers[key];

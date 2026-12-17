@@ -1,6 +1,7 @@
 import { ukToday } from '$lib/data/ukClock';
 import { briefEmailChoiceSentence, briefEmailChoiceWords, validateBriefEmailChoice } from '$lib/data/morningBrief/briefEmailChoiceWords';
 import { readBriefEmailChoice, saveBriefEmailChoice } from '$lib/server/morningBrief/briefEmailChoice';
+import { isSittingDirector } from '$lib/server/boardroom/isSittingDirector';
 import { readMorningBrief } from '$lib/server/morningBrief/readMorningBrief';
 import { noSuchOrganisation, reachableOrganisation } from '../organisationAccess';
 import { objectSchema, readText, type McpAction } from '../actionTypes';
@@ -39,7 +40,7 @@ export const morningBriefActions: McpAction[] = [
 		audience: 'everyone',
 		isWrite: true,
 		summary:
-			"choose whether one organisation's morning brief is emailed to you each morning from 7am UK time, as plain figures " +
+			"for a sitting director of the organisation's board: choose whether its morning brief is emailed to you each morning from 7am UK time, as plain figures " +
 			'with a link to each, read as you may see it; the same choice as the press on the brief\'s page',
 		inputSchema: objectSchema({ organisationId: organisationIdField, isChosen: isChosenField }, ['organisationId', 'isChosen']),
 		run: async (caller, input) => {
@@ -47,7 +48,10 @@ export const morningBriefActions: McpAction[] = [
 			if (isChosen === null) return briefEmailChoiceWords.refusal;
 			const organisation = await reachableOrganisation(caller, readText(input, 'organisationId'));
 			if (organisation === null) return noSuchOrganisation;
-			await saveBriefEmailChoice(caller.supabase, { organisationId: organisation.id, accountId: caller.accountId }, isChosen);
+			const reader = { organisationId: organisation.id, accountId: caller.accountId };
+			const isDirector = await isSittingDirector(caller.supabase, reader);
+			if (!isDirector) return briefEmailChoiceWords.notADirector;
+			await saveBriefEmailChoice(caller.supabase, reader, isChosen);
 			return briefEmailChoiceSentence(isChosen, organisation.name);
 		}
 	}

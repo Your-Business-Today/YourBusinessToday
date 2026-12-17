@@ -1,37 +1,29 @@
 import { describe, expect, it } from 'vitest';
-import { bookingRefusals, validatePreOnboardingAnswers } from './validatePreOnboardingAnswers';
-
-const freeTime = '2026-12-08T10:00:00.000Z';
-const booking = { meetingAt: freeTime, meetingPlace: 'video_call' };
+import { validatePreOnboardingAnswers } from './validatePreOnboardingAnswers';
 
 describe('validatePreOnboardingAnswers', () => {
-	it('keeps typed answers and leaves out the ones skipped', () => {
-		const kept = validatePreOnboardingAnswers({ ...booking, officeCount: '4', fieldCount: '', jobsPerMonth: '10 to 50', fixFirst: ' Invoices go late ' }, [freeTime]);
-		expect(kept).toEqual({ answers: { officeCount: 4, jobsPerMonth: '10 to 50', fixFirst: 'Invoices go late' }, meetingAt: freeTime, meetingPlace: 'video_call' });
+	it('keeps a pick, a set of ticks and typed words, and leaves out what was skipped', () => {
+		const given = { reasonForContact: ['Chasing money'], systems: ['Spreadsheets', 'Paper'], trade: [''], filledInBy: [' Sam, office manager '] };
+		expect(validatePreOnboardingAnswers(given)).toEqual({ reasonForContact: 'Chasing money', systems: ['Spreadsheets', 'Paper'], filledInBy: 'Sam, office manager' });
 	});
 
-	it('refuses a number that is not whole, naming the field', () => {
-		expect(validatePreOnboardingAnswers({ ...booking, daysToInvoice: '2.5' }, [freeTime])).toBe('Days: a whole number, or leave it blank.');
+	it('takes "Not sure" on any card', () => {
+		expect(validatePreOnboardingAnswers({ adminHours: ['Not sure'], systems: ['Not sure'] })).toEqual({ adminHours: 'Not sure', systems: ['Not sure'] });
 	});
 
-	it('refuses a number over its most rather than cutting it down', () => {
-		expect(validatePreOnboardingAnswers({ ...booking, quotingHours: '200' }, [freeTime])).toBe('Quoting and estimating: at most 168.');
+	it('refuses a choice the card did not offer, naming the question', () => {
+		expect(validatePreOnboardingAnswers({ adminHours: ['About 12'] })).toContain('Choose from the answers listed');
 	});
 
-	it('refuses a choice the page did not offer', () => {
-		expect(validatePreOnboardingAnswers({ ...booking, isHiring: 'Maybe' }, [freeTime])).toContain('choose one of the answers listed');
+	it('refuses two picks on a pick-one card', () => {
+		expect(validatePreOnboardingAnswers({ trade: ['Cleaning and facilities', 'Property management'] })).toContain('Choose one answer');
 	});
 
-	it('refuses words over their limit rather than cutting them', () => {
-		expect(validatePreOnboardingAnswers({ ...booking, fixFirst: 'x'.repeat(501) }, [freeTime])).toBe('In a sentence: at most 500 characters.');
+	it('refuses typed words over their limit rather than cutting them', () => {
+		expect(validatePreOnboardingAnswers({ timeBackExample: ['x'.repeat(501)] })).toBe('One quick example, if you like: at most 500 characters.');
 	});
 
-	it('asks for a meeting time, and refuses one no longer free', () => {
-		expect(validatePreOnboardingAnswers({ meetingPlace: 'video_call' }, [freeTime])).toBe(bookingRefusals.noTime);
-		expect(validatePreOnboardingAnswers(booking, [])).toBe(bookingRefusals.timeGone);
-	});
-
-	it('asks how they would like to meet', () => {
-		expect(validatePreOnboardingAnswers({ meetingAt: freeTime }, [freeTime])).toBe(bookingRefusals.noPlace);
+	it('asks nothing about turnover, profit or salaries', () => {
+		expect(validatePreOnboardingAnswers({ salary: ['40000'], turnover: ['1000000'] })).toEqual({});
 	});
 });
