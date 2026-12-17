@@ -36,7 +36,7 @@ const phoneLinesAddress = '/admin/phone-lines';
 export const adminPhoneLinesAgreement: PageAgreement = {
 	route: '/admin/phone-lines',
 	agreed:
-		'Each client phone line YBT runs, with its number, company, the mailbox its calls go to, any team mailboxes, its greeting and who callers may be put through to and when, each one able to be taken off; and the forms to set up a line, add someone to put callers through to and give a team its own mailbox.',
+		'Each client phone line YBT runs, with its number, company, the mailbox its calls go to, any team mailboxes, its greeting, how it rings the team before Ellie answers and who callers may be put through to and when, each one able to be taken off, with who rings first; the latest calls, the way each went and who answered; and the forms to change how a line rings, set up a line, add someone to put callers through to and give a team its own mailbox.',
 	visits: [
 		{
 			name: 'with one line and two people to put callers through to',
@@ -52,9 +52,13 @@ export const adminPhoneLinesAgreement: PageAgreement = {
 				'hello@harbourlane.example',
 				'Messages for accounts',
 				'Office phone, +447700900150',
-				'At any time, for an urgent call where the caller says what the problem is.'
+				'At any time, for an urgent call where the caller says what the problem is.',
+				'Rings the team for 20 seconds, Monday to Friday 08:00 to 16:00',
+				'Latest calls',
+				'Missed, to Ellie'
 			],
-			mustOffer: ['Take Duty mobile off', 'Set up the line', 'Add them to the line', "Set the team's mailbox", 'Admin']
+			mustOffer: ['Take Duty mobile off', 'Change how it rings the team', 'Set up the line', 'Add them to the line', "Set the team's mailbox", 'Admin'],
+			rowsAreOnlyRead: 'The latest calls are the log of what happened to each call, kept to be read and never changed.'
 		},
 		{
 			name: 'with no line held yet',

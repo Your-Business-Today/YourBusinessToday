@@ -1,7 +1,9 @@
-import type { PhoneLine, PutThroughPerson, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
+import { ringingWords } from '$lib/data/phoneLines/callWords';
+import type { PhoneLine, PhoneLineRinging, PutThroughPerson, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
 
 function describePutThrough(person: PutThroughPerson): string {
-	return `  - ${person.name}, ${person.number} (putThroughId ${person.id}): ${person.whenToUse}`;
+	const ringsFirst = person.isRungFirst ? ', rings first' : '';
+	return `  - ${person.name}, ${person.number}${ringsFirst} (putThroughId ${person.id}): ${person.whenToUse}`;
 }
 
 function describeTeamMailbox(teamMailbox: TeamMailbox): string {
@@ -11,6 +13,16 @@ function describeTeamMailbox(teamMailbox: TeamMailbox): string {
 function putThroughLines(people: PutThroughPerson[]): string[] {
 	if (people.length === 0) return ['- Puts nobody through: every caller leaves a message.'];
 	return ['- Callers may be put through to:', ...people.map(describePutThrough)];
+}
+
+function ringingLines(ringing: PhoneLineRinging): string[] {
+	const numberId = ringing.voiceAgentNumberId ?? 'not held';
+	const assistantId = ringing.voiceAgentAssistantId ?? 'not held';
+	return [
+		`- Answering: ${ringingWords(ringing)}`,
+		`- Missed-call greeting: ${ringing.missedCallGreeting}`,
+		`- Voice agent ids: number ${numberId}, assistant ${assistantId}`
+	];
 }
 
 function teamMailboxLines(teamMailboxes: TeamMailbox[]): string[] {
@@ -25,6 +37,7 @@ export function describePhoneLine(line: PhoneLine): string {
 		`- Company: ${line.companyName} (organisationId ${line.organisationId})`,
 		`- Mailbox: ${line.mailbox}`,
 		`- Greeting: ${line.greeting}`,
+		...ringingLines(line.ringing),
 		...teamMailboxLines(line.teamMailboxes),
 		...putThroughLines(line.putThroughPeople)
 	].join('\n');

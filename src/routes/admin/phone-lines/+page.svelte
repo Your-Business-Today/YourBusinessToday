@@ -2,6 +2,8 @@
 	import PhoneLineDetails from '$lib/components/admin/phoneLines/PhoneLineDetails.svelte';
 	import PhoneLineForm from '$lib/components/admin/phoneLines/PhoneLineForm.svelte';
 	import PutThroughForm from '$lib/components/admin/phoneLines/PutThroughForm.svelte';
+	import RecentCallsTable from '$lib/components/admin/phoneLines/RecentCallsTable.svelte';
+	import RingingForm from '$lib/components/admin/phoneLines/RingingForm.svelte';
 	import TeamMailboxForm from '$lib/components/admin/phoneLines/TeamMailboxForm.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
 	import FormOutcomeNote from '$lib/components/site/FormOutcomeNote.svelte';
@@ -23,14 +25,19 @@
 		<a href="/admin" class="font-display text-xs text-ink-subtle underline transition hover:text-ink">Admin</a>
 		<PageTitle>Phone lines</PageTitle>
 		<p class="text-ink-muted">
-			Each client line YBT runs: the company it answers for, the mailbox its calls go to, how it is answered and who
-			callers may be put through to. Holding a line here changes nothing on the live line.
+			Each client line YBT runs: the company it answers for, the mailbox its calls go to, how it is answered, who
+			rings first and who callers may be put through to. A line rings the team first only once its number sends its calls to
+			YBT; until then the live line runs as it did.
 		</p>
 	</div>
 	<FormOutcomeNote message={form?.message} />
 	{#each lines as line (line.id)}
 		<DashboardPanel title={`${line.lineCode}, ${line.name}`} isPadded>
 			<PhoneLineDetails {line} />
+			<details class="mt-4">
+				<summary class="cursor-pointer font-display text-sm font-semibold text-ink-subtle">Change how it rings the team</summary>
+				<div class="pt-4"><RingingForm {line} /></div>
+			</details>
 		</DashboardPanel>
 	{:else}
 		<DashboardPanel title="Lines" isPadded>
@@ -41,6 +48,9 @@
 		<PhoneLineForm companies={data.companies} />
 	</DashboardPanel>
 	{#if hasLines}
+		<DashboardPanel title="Latest calls" isPadded>
+			<RecentCallsTable calls={data.calls} />
+		</DashboardPanel>
 		<DashboardPanel title="Add someone callers may be put through to" isPadded>
 			<PutThroughForm {lines} />
 		</DashboardPanel>

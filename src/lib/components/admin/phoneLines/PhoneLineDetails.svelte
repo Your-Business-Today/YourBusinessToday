@@ -1,8 +1,11 @@
 <script lang="ts">
 	import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
+	import { ringingWords } from '$lib/data/phoneLines/callWords';
 	import PutThroughList from './PutThroughList.svelte';
 
 	let { line }: { line: PhoneLine } = $props();
+
+	const ringing = $derived(line.ringing);
 </script>
 
 <div class="flex flex-col gap-4">
@@ -19,6 +22,10 @@
 		{/each}
 		<dt class="text-ink-subtle">Greeting</dt>
 		<dd class="text-ink">{line.greeting}</dd>
+		<dt class="text-ink-subtle">Answering</dt>
+		<dd class="text-ink">{ringingWords(ringing)}</dd>
+		<dt class="text-ink-subtle">Missed-call greeting</dt>
+		<dd class="text-ink">{ringing.missedCallGreeting}</dd>
 	</dl>
 	<div class="flex flex-col gap-1">
 		<h3 class="font-display text-sm font-semibold text-ink-subtle">Callers may be put through to</h3>

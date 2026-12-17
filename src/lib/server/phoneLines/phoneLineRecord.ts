@@ -1,10 +1,11 @@
-import type { PhoneLine, PutThroughPerson, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
+import type { PhoneLine, PhoneLineRinging, PutThroughPerson, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
 
 type Row = Record<string, unknown>;
 
 export const phoneLineColumns =
 	'id, line_code, number, name, organisation_id, mailbox, greeting, organisation:organisations(name), ' +
-	'put_throughs:phone_line_put_throughs(id, name, number, when_to_use, added_at), ' +
+	'ring_seconds, opens_at, closes_at, missed_call_greeting, voice_agent_number_id, voice_agent_assistant_id, ' +
+	'put_throughs:phone_line_put_throughs(id, name, number, when_to_use, is_rung_first, added_at), ' +
 	'team_mailboxes:phone_line_team_mailboxes(team, mailbox)';
 
 function rowsIn(value: unknown): Row[] {
@@ -17,7 +18,29 @@ function companyNameOf(organisation: unknown): string {
 }
 
 function parsePutThrough(row: Row): PutThroughPerson {
-	return { id: String(row.id), name: String(row.name), number: String(row.number), whenToUse: String(row.when_to_use) };
+	const isRungFirst = row.is_rung_first === true;
+	return { id: String(row.id), name: String(row.name), number: String(row.number), whenToUse: String(row.when_to_use), isRungFirst };
+}
+
+const hoursAndMinutes = 5;
+
+function timeOfDayOf(value: unknown): string {
+	return String(value).slice(0, hoursAndMinutes);
+}
+
+function textOrNothing(value: unknown): string | null {
+	return typeof value === 'string' ? value : null;
+}
+
+function parseRinging(row: Row): PhoneLineRinging {
+	return {
+		ringSeconds: typeof row.ring_seconds === 'number' ? row.ring_seconds : null,
+		opensAt: timeOfDayOf(row.opens_at),
+		closesAt: timeOfDayOf(row.closes_at),
+		missedCallGreeting: String(row.missed_call_greeting),
+		voiceAgentNumberId: textOrNothing(row.voice_agent_number_id),
+		voiceAgentAssistantId: textOrNothing(row.voice_agent_assistant_id)
+	};
 }
 
 function parseTeamMailbox(row: Row): TeamMailbox {
@@ -40,6 +63,7 @@ export function parsePhoneLineRecord(row: Row): PhoneLine {
 		companyName: companyNameOf(row.organisation),
 		mailbox: String(row.mailbox),
 		greeting: String(row.greeting),
+		ringing: parseRinging(row),
 		putThroughPeople: inOrderAdded(rowsIn(row.put_throughs)).map(parsePutThrough),
 		teamMailboxes: teamMailboxes.sort((first, second) => first.team.localeCompare(second.team))
 	};

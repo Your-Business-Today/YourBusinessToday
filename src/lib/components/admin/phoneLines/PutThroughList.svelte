@@ -16,6 +16,7 @@
 			<li class="flex flex-wrap items-start justify-between gap-3 py-3">
 				<div class="flex min-w-0 flex-col gap-1">
 					<p class="font-semibold text-ink">{person.name}, {person.number}</p>
+					{#if person.isRungFirst}<p class="text-sm text-ink">Rings first, before Ellie answers</p>{/if}
 					<p class="text-sm text-ink-muted">{person.whenToUse}</p>
 				</div>
 				<form method="POST" action="?/removePutThrough">

@@ -30,7 +30,11 @@ export const phoneLineSchemas = {
 			[phoneLineFields.putThroughId]: textField('To change someone already on the line, the putThroughId read_phone_lines gives; left out, they are added'),
 			[phoneLineFields.name]: textField(`Who they are, such as a name or "Office phone", at most ${phoneLineLimits.longestName} characters`),
 			[phoneLineFields.number]: textField(`The number they are rung on, ${internationalNumber}`),
-			[phoneLineFields.whenToUse]: textField(`When callers are put through to them, at most ${phoneLineLimits.longestWhenToUse} characters`)
+			[phoneLineFields.whenToUse]: textField(`When callers are put through to them, at most ${phoneLineLimits.longestWhenToUse} characters`),
+			[phoneLineFields.isRungFirst]: {
+				type: 'boolean',
+				description: 'Whether their phone rings first, before the voice agent answers, in office hours; left out, it does not'
+			}
 		},
 		[phoneLineFields.lineCode, phoneLineFields.name, phoneLineFields.number, phoneLineFields.whenToUse]
 	)

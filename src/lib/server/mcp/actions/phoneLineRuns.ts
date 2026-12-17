@@ -13,10 +13,10 @@ const nothingChanged = 'Nothing was changed.';
 export const phoneLineGuidance =
 	'YBT runs phone lines for its clients as a service. Each line is held here with its company, the mailbox its calls go to, ' +
 	'how it is answered and who the voice agent may put a caller through to; /admin/phone-lines shows the same. ' +
-	'Holding a line here changes nothing on the live line: the voice agent is still set up where it runs. ' +
+	'A line rings the team first only once its number sends its calls to YBT; until then the voice agent answers as it is set up where it runs. ' +
 	'A line is named by its line code; the company is an organisationId from list_organisations.';
 
-function givenFrom(input: Record<string, unknown>): Record<string, string> {
+export function givenFrom(input: Record<string, unknown>): Record<string, string> {
 	return Object.fromEntries(Object.values(phoneLineFields).map((field) => [field, readText(input, field)]));
 }
 
