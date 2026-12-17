@@ -9,7 +9,8 @@ const buildModelName = 'modelId';
 const gmailIdFields = ['messageId', 'threadId'];
 const companiesHouseOfficerId = 'officerId';
 const stripeEventId = 'stripeEventId';
-const idFieldsThatNameNoRecord = new Set([buildModelName, ...gmailIdFields, companiesHouseOfficerId, stripeEventId]);
+const youtubeVideoId = 'videoId';
+const idFieldsThatNameNoRecord = new Set([buildModelName, ...gmailIdFields, companiesHouseOfficerId, stripeEventId, youtubeVideoId]);
 const objectType = 'object';
 const listType = 'array';
 

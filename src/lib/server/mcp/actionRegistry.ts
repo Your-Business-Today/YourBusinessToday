@@ -6,6 +6,7 @@ import { clientActions } from './actions/clientActions';
 import { companyReadingActions } from './actions/companyReadingActions';
 import { conversationActions } from './actions/conversationActions';
 import { dataInventoryActions } from './actions/dataInventoryActions';
+import { ddbTranscriptActions } from './actions/ddbTranscriptActions';
 import { filingActions } from './actions/filingActions';
 import { goalActions } from './actions/goalActions';
 import { jobAdvertActions } from './actions/jobAdvertActions';
@@ -67,6 +68,7 @@ const everyAction: McpAction[] = [
 	...supportTaskActions,
 	...portalActions,
 	...serverErrorActions,
+	...ddbTranscriptActions,
 	...dataInventoryActions,
 	...conversationActions,
 	...waitingActions,
