@@ -20,7 +20,7 @@ function heldReplyOf(row: Record<string, unknown>): HeldReply {
 }
 
 /** The replies the site received that moved no firm, the newest first, for the Pipeline and list_held_replies alike. */
-export async function readHeldReplies(supabase: SupabaseClient): Promise<HeldReply[]> {
+export async function findHeldReplies(supabase: SupabaseClient): Promise<HeldReply[]> {
 	const held = supabase.from(receivedRepliesTable).select('id, from_email, subject, text_body, received_at, held_because').not('held_because', 'is', null);
 	const { data, error } = await held.order('received_at', { ascending: false }).limit(mostHeldShown);
 	if (error) throw error;
