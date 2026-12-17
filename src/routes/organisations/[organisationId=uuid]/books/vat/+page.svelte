@@ -7,6 +7,8 @@
 	import MarkVatReturnFiledForm from '$lib/components/books/MarkVatReturnFiledForm.svelte';
 	import HmrcVatStanding from '$lib/components/books/HmrcVatStanding.svelte';
 	import VatObligationsTable from '$lib/components/books/VatObligationsTable.svelte';
+	import SendVatReturnForm from '$lib/components/books/SendVatReturnForm.svelte';
+	import HmrcVatBalances from '$lib/components/books/HmrcVatBalances.svelte';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import { formatBritishDate } from '$lib/data/britishDate';
@@ -15,7 +17,8 @@
 
 	const title = framePageLabels.vatReturns;
 	const { booksOrganisation, period, boxLines, filedAt, canMarkFiled, refusal, filedReturns, hmrc } = $derived(data);
-	const { notSetUp, connection, obligations } = $derived(hmrc);
+	const { notSetUp, connection, obligations, balances, isPeriodExpected } = $derived(hmrc);
+	const canSend = $derived(canMarkFiled && connection !== null && isPeriodExpected);
 	const standing = $derived(filedAt === null ? 'Not marked filed.' : `Marked filed at ${filedAt}; nothing dated in the period can change.`);
 </script>
 
@@ -34,6 +37,9 @@
 	<BooksPeriodForm start={period.start} end={period.end} />
 	<DashboardPanel title="The nine boxes" errorMessage={refusal ?? ''}>
 		<VatBoxesTable {boxLines} />
+		{#if canSend}
+			<SendVatReturnForm {period} />
+		{/if}
 		{#if canMarkFiled}
 			<MarkVatReturnFiledForm {period} />
 		{/if}
@@ -42,6 +48,9 @@
 		<HmrcVatStanding organisationId={booksOrganisation.id} {notSetUp} {connection} />
 		<VatObligationsTable {obligations} />
 	</DashboardPanel>
+	{#if connection !== null}
+		<HmrcVatBalances {balances} />
+	{/if}
 	<DashboardPanel title="Filed VAT returns" count={filedReturns.length}>
 		<FiledVatReturnsTable {filedReturns} />
 	</DashboardPanel>
