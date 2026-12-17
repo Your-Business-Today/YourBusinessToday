@@ -1,0 +1,16 @@
+import { env } from '$env/dynamic/private';
+
+function secretOrNothing(value: string | undefined): string | null {
+	const secret = value ?? '';
+	return secret.length === 0 ? null : secret;
+}
+
+/** The Twilio account's auth token (TWILIO_AUTH_TOKEN); null until set, so every call to the phone line doors is refused. */
+export function twilioAuthToken(): string | null {
+	return secretOrNothing(env.TWILIO_AUTH_TOKEN);
+}
+
+/** The voice agent's private API key (VAPI_PRIVATE_KEY); null until set, so no call can be handed to the agent. */
+export function voiceAgentKey(): string | null {
+	return secretOrNothing(env.VAPI_PRIVATE_KEY);
+}
