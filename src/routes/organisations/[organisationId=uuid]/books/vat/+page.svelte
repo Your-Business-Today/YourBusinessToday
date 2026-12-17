@@ -15,6 +15,7 @@
 
 	const title = framePageLabels.vatReturns;
 	const { booksOrganisation, period, boxLines, filedAt, canMarkFiled, refusal, filedReturns, hmrc } = $derived(data);
+	const { notSetUp, connection, obligations } = $derived(hmrc);
 	const standing = $derived(filedAt === null ? 'Not marked filed.' : `Marked filed at ${filedAt}; nothing dated in the period can change.`);
 </script>
 
@@ -37,9 +38,9 @@
 			<MarkVatReturnFiledForm {period} />
 		{/if}
 	</DashboardPanel>
-	<DashboardPanel title="HMRC" count={hmrc.obligations.length}>
-		<HmrcVatStanding organisationId={booksOrganisation.id} notSetUp={hmrc.notSetUp} connection={hmrc.connection} />
-		<VatObligationsTable obligations={hmrc.obligations} />
+	<DashboardPanel title="HMRC" count={obligations.length}>
+		<HmrcVatStanding organisationId={booksOrganisation.id} {notSetUp} {connection} />
+		<VatObligationsTable {obligations} />
 	</DashboardPanel>
 	<DashboardPanel title="Filed VAT returns" count={filedReturns.length}>
 		<FiledVatReturnsTable {filedReturns} />

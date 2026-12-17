@@ -42,7 +42,8 @@ describe("reading a company's VAT obligations from HMRC", () => {
 
 	it("asks HMRC's sandbox for the year to today under the company's nine-digit number, with the fraud prevention headers", async () => {
 		await readVatObligationsFromHmrc(supabase, organisationId, madeUpFacts, '2026-12-17');
-		const [address, { headers }] = fetched.mock.calls[0];
+		const { calls } = fetched.mock;
+		const [address, { headers }] = calls[0];
 		expect(address).toBe('https://test-api.service.hmrc.gov.uk/organisations/vat/123456789/obligations?from=2025-12-17&to=2026-12-17');
 		expect(headers).toMatchObject({ Authorization: 'Bearer made-up-access', 'Gov-Client-Connection-Method': 'WEB_APP_VIA_SERVER' });
 	});

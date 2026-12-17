@@ -14,7 +14,8 @@ export type ObligationWindow = { from: string; to: string };
 /** Every obligation HMRC holds for the company in the window, open and fulfilled, as HMRC gives them. */
 export async function readHmrcVatObligations(call: HmrcVatCall, window: ObligationWindow): Promise<HmrcObligation[]> {
 	const query = new URLSearchParams({ from: window.from, to: window.to });
-	const address = `${call.access.apiBase}/organisations/vat/${call.vrn}/obligations?${query}`;
+	const { access, vrn } = call;
+	const address = `${access.apiBase}/organisations/vat/${vrn}/obligations?${query}`;
 	const headers = { ...call.fraudPreventionHeaders, Accept: vatApiVersion, Authorization: `Bearer ${call.accessToken}` };
 	const response = await fetch(address, { headers });
 	if (!response.ok) throw await hmrcRefusalOf(response, 'the reading of the VAT obligations');

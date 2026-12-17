@@ -18,7 +18,8 @@ export async function pressReadVatObligations(event: VatObligationsEvent) {
 	const fieldsOf = (form: FormData) => ({ browser: browserFactsOf(form) });
 	const press = await readBooksPress(event, { actionName: 'read_vat_obligations_from_hmrc', fieldsOf });
 	if (typeof press === 'string') return fail(httpBadRequest, { message: press });
-	const vendorPublicIp = await vendorPublicIpOf(event.url.hostname);
+	const { url } = event;
+	const vendorPublicIp = await vendorPublicIpOf(url.hostname);
 	const connection = { clientPublicIp: event.getClientAddress(), ...(vendorPublicIp === null ? {} : { vendorPublicIp }) };
 	return pressConnectorAction({ ...press, fields: { ...press.fields, ...connection } });
 }
