@@ -2,6 +2,7 @@ import { accountAdminActions } from './accountAdminActions';
 import { getDisplayNameOf } from '$lib/server/auth/getDisplayNameOf';
 import { displayNameMaxLength, validateDisplayName } from '$lib/data/displayNameRules';
 import { notificationActions } from './notificationActions';
+import { portalProvidersActions } from './portalProvidersActions';
 import { trustFactActions } from './trustFactActions';
 import { tradeReadyActions } from './tradeReadyActions';
 import { secondStepRecoveryActions } from './secondStepRecoveryActions';
@@ -40,6 +41,7 @@ export const accountActions: McpAction[] = [
 	...accountAdminActions,
 	...secondStepRecoveryActions,
 	...trustFactActions,
+	...portalProvidersActions,
 	...tradeReadyActions
 ];
 

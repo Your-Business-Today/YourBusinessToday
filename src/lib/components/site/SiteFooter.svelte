@@ -3,6 +3,7 @@
 	import NewsletterFooterSignUp from '$lib/components/newsletter/NewsletterFooterSignUp.svelte';
 	import { caseStudyPath } from '$lib/data/caseStudies';
 	import { companyDetails } from '$lib/data/companyDetails';
+	import { complaintsLabel, complaintsPath } from '$lib/data/complaintsHandling';
 	import { whatWeDoLabel, whatWeDoPath } from '$lib/data/consultancyOffer';
 	import { heroHeadline } from '$lib/data/home/heroCopy';
 	import { discoveryCallPath, discoveryCallShortLabel } from '$lib/data/discoveryCall';
@@ -52,6 +53,9 @@
 			</a>
 			<a href="/company" class="text-sm text-ink-subtle transition hover:text-ink">
 				Company information
+			</a>
+			<a href={complaintsPath} class="text-sm text-ink-subtle transition hover:text-ink">
+				{complaintsLabel}
 			</a>
 		</div>
 		<p class="w-full text-xs text-ink-faint">

@@ -25,6 +25,7 @@ export type ArchivedRequest = {
 	responseDue: string;
 	value: string;
 	closedAt: string;
+	raisedAt: string;
 	description: string;
 	fields: Record<string, string>;
 };
@@ -75,6 +76,7 @@ function keptTextsOf(fields: Record<string, string>) {
 		responseDue: fields.ResponseDue ?? '',
 		value: fields.Value ?? '',
 		closedAt: fields.ClosedAt ?? '',
+		raisedAt: fields.RaisedAt ?? '',
 		description: fields.Description ?? ''
 	};
 }

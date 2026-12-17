@@ -4,6 +4,7 @@ import { chooseHandOff, handOffFields } from './handOffFields';
 import { longestMessageBody, postMessage } from '$lib/server/conversations/postMessage';
 import { objectSchema, proseField, readOptionalText, textField } from '../actionTypes';
 import { settleOpenQuestions } from '$lib/server/conversations/settleOpenQuestions';
+import { unmarkedAskNote } from '$lib/server/conversations/unmarkedAskWarningFor';
 import { applyProgress, progressField, progressRefusal, readProgress } from './progressField';
 import { promiseField, promiseOnGoalRefusal, promiseRefusal, raisePromise, readPromise } from './promiseField';
 import { resolveSubject, noSuchSubject } from './resolveSubject';
@@ -87,6 +88,9 @@ export const postMessageAction: McpAction = {
 		const promised = promise === null ? '' : await raisePromise(caller, resolved, promise);
 		const moved = progress === null ? '' : await applyProgress(caller, resolved, progress);
 		const addressed = choice.isAddressed === true ? addressedNote : '';
-		return `Posted on "${resolved.title}". ${addressed}${baton}${promised}${moved}`;
+		const { handOff } = choice;
+		const posted = { projectId: resolved.projectId, body, writerId: caller.accountId, waitingOnId: handOff?.accountId ?? null };
+		const unmarked = await unmarkedAskNote(caller.supabase, posted);
+		return `Posted on "${resolved.title}". ${addressed}${baton}${promised}${moved}${unmarked}`;
 	}
 };

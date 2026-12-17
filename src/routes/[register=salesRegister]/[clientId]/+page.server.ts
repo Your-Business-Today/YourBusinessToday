@@ -32,6 +32,7 @@ import { filedEmailActions } from './filedEmailActions';
 import { broughtInByActions } from './broughtInByActions';
 import { leadOrganisationActions } from './leadOrganisationActions';
 import { leadFirstTermsActions } from './leadFirstTermsActions';
+import { leadNoActions } from './leadNoActions';
 import { findOrganisationOfClient } from '$lib/server/onboarding/findOrganisationOfClient';
 import { describeApprovalsOf } from '$lib/server/clients/describeApprovalsOf';
 import { keepOnItsRegister } from '$lib/server/salesRegisters/keepOnItsRegister';
@@ -61,7 +62,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 			getPremisesForClient(locals.supabase, client.id),
 			getEmailsForClient(locals.supabase, client.id),
 			findOrganisationOfClient(locals.supabase, client.id),
-			readBeforeSigning(locals.supabase, client.id),
+			readBeforeSigning(locals.supabase, client),
 			networkOfLead(locals.supabase, client.id)
 		]);
 	const approval = (await describeApprovalsOf(locals.supabase, [client])).get(client.id) ?? '';
@@ -88,5 +89,6 @@ export const actions: Actions = {
 	...filedEmailActions,
 	...broughtInByActions,
 	...leadOrganisationActions,
-	...leadFirstTermsActions
+	...leadFirstTermsActions,
+	...leadNoActions
 };

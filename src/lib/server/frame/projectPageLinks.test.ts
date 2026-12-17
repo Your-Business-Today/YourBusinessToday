@@ -11,7 +11,8 @@ describe('organisationPageLinksFor', () => {
 			{ href: '/organisations/harbour', label: 'Overview', icon: 'layoutDashboard' },
 			{ href: '/projects', label: 'Projects', icon: 'folderKanban', group: 'work' },
 			{ href: '/organisations/harbour/task-management', label: 'Tasks', icon: 'listChecks', group: 'work' },
-			{ href: '/organisations/harbour/documents', label: 'Documents', icon: 'fileText', group: 'work' }
+			{ href: '/organisations/harbour/documents', label: 'Documents', icon: 'fileText', group: 'work' },
+			{ href: '/organisations/harbour/mailboxes', label: 'Mailboxes', icon: 'mail', group: 'work' }
 		]);
 	});
 

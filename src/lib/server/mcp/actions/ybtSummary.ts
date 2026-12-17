@@ -1,7 +1,7 @@
 import { getChaseList, type ChaseList } from './chaseList';
 import { getOwedTasks, type OwedTasks } from './owedTasks';
 import { getWhatCallerOwes } from '$lib/server/owed/callerOwes';
-import { isOnScopeProjects, isTodoInScope, type CompanyScope } from '$lib/server/owed/companyScope';
+import { isAskOnScopeProjects, isTodoInScope, type CompanyScope } from '$lib/server/owed/companyScope';
 import { countOwedTasks, owedTasksWithin } from '$lib/server/owed/owesWithin';
 import { withAskers, type WaitingQuestions } from './waitingQuestionsFor';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -26,7 +26,7 @@ export async function readYbtSummary(caller: McpCaller, request: SummaryRequest)
 
 /** The part of the summary that is one scope's work. */
 export function ybtSummaryWithin(whole: YbtSummary, scope: CompanyScope): YbtSummary {
-	const isHere = (record: { projectId: string | null }) => isOnScopeProjects(record, scope);
+	const isHere = (record: { projectId: string | null }) => isAskOnScopeProjects(record, scope);
 	const { waiting, chase } = whole;
 	return {
 		waiting: { ...waiting, questions: waiting.questions.filter(isHere) },

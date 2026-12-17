@@ -10,9 +10,10 @@ export function companyParts<Share>(
 	within: (whole: Share, scope: CompanyScope) => Share,
 	countIn: (share: Share) => number
 ): CompanyPart<Share>[] {
-	return groups.flatMap(({ organisation, projectIds }) => {
+	return groups.flatMap((group) => {
+		const { organisation } = group;
 		if (organisation === null) return [];
-		const share = within(whole, { organisation, projectIds });
+		const share = within(whole, group);
 		return countIn(share) === 0 ? [] : [{ organisation, share }];
 	});
 }

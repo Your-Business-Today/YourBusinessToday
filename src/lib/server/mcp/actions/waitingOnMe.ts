@@ -2,7 +2,7 @@ import { getOwedTasks, type OwedTasks } from './owedTasks';
 import { getTasklessGoalsRaisedBy, type TasklessGoal } from '$lib/server/goals/getTasklessGoalsRaisedBy';
 import { getWhatCallerOwes } from '$lib/server/owed/callerOwes';
 import { inputWaitingWithin, readInputWaiting, type InputWaiting } from './describeInputWaiting';
-import { isOnScopeProjects, isTodoInScope, type CompanyScope } from '$lib/server/owed/companyScope';
+import { isAskOnScopeProjects, isOnScopeProjects, isTodoInScope, type CompanyScope } from '$lib/server/owed/companyScope';
 import { countOwedTasks, owedTasksWithin } from '$lib/server/owed/owesWithin';
 import { withAskers, type WaitingQuestions } from './waitingQuestionsFor';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -33,7 +33,7 @@ export function waitingOnMeWithin(whole: WaitingOnMe, scope: CompanyScope): Wait
 	const isHere = (record: { projectId: string | null }) => isOnScopeProjects(record, scope);
 	const { waiting } = whole;
 	return {
-		waiting: { ...waiting, questions: waiting.questions.filter(isHere) },
+		waiting: { ...waiting, questions: waiting.questions.filter((question) => isAskOnScopeProjects(question, scope)) },
 		todos: whole.todos.filter((todo) => isTodoInScope(todo, scope)),
 		owed: owedTasksWithin(whole.owed, scope),
 		goals: whole.goals.filter(isHere),

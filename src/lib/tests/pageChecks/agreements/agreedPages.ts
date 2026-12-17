@@ -17,14 +17,14 @@ import { booksNewInvoiceAgreement, booksNewScheduleAgreement } from './booksNewI
 import { booksReportsAgreement } from './booksReports';
 import { clientsAgreement } from './clients';
 import { pickedFirmAgreement, pipelineAgreement } from './pipeline';
-import { companyPageAgreement, privacyPageAgreement, securityPageAgreement } from './hostingPages';
+import { legalPageAgreements } from './hostingPages';
+import { trustPageAgreements } from './trustPagesAgreed';
 import { organisationDocumentAgreement, projectDocumentAgreement } from './documentSigning';
 import { ideasAgreement } from './ideas';
 import { leadsAgreement } from './leads';
 import { notificationsAgreement } from './notifications';
 import { legacyArchiveAgreements } from './legacyArchiveAgreements';
-import { organisationAgreement } from './organisation';
-import { privacyNoticeAgreement } from './privacyNotice';
+import { organisationAgreements } from './organisationPagesAgreed';
 import { projectDeploysAgreement } from './projectDeploys';
 import { projectBoardAgreement } from './projectBoard';
 import { projectErrorsAgreement } from './projectErrors';
@@ -36,7 +36,7 @@ import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } fro
 import { leadQuoteTabAgreement } from './leadQuoteTab';
 import { leadViewAgreements } from './leadViewPagesAgreed';
 import { accountAgreement, secondStepAgreement } from './secondStep';
-import { adminAgreement } from './admin';
+import { adminAgreement, adminPhoneLinesAgreement } from './admin';
 import { taxCalculatorAgreement } from './taxCalculator';
 import type { PageAgreement } from './pageAgreement';
 import { tradeReadyAgreements } from './tradeReadyAgreements';
@@ -47,16 +47,14 @@ export const agreedPages: PageAgreement[] = [
 	clientsAgreement,
 	pipelineAgreement,
 	pickedFirmAgreement,
-	companyPageAgreement,
-	privacyPageAgreement,
-	securityPageAgreement,
+	...legalPageAgreements,
+	...trustPageAgreements,
 	projectDeploysAgreement,
 	projectBoardAgreement,
 	projectErrorsAgreement,
 	projectStagedAgreement,
 	notificationsAgreement,
-	organisationAgreement,
-	privacyNoticeAgreement,
+	...organisationAgreements,
 	organisationDocumentAgreement,
 	projectDocumentAgreement,
 	signerPageAgreement,
@@ -89,6 +87,7 @@ export const agreedPages: PageAgreement[] = [
 	accountAgreement,
 	secondStepAgreement,
 	adminAgreement,
+	adminPhoneLinesAgreement,
 	...tradeReadyAgreements,
 	taxCalculatorAgreement,
 	...workflowMapAgreements,

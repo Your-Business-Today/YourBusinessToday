@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachStates } from '$lib/data/approaches/approachRules';
 import { approachTables } from './approachRecord';
 import { bodyWithClose } from '$lib/data/approaches/approachClose';
-import { approachStyleRefusal } from '$lib/data/approaches/approachStyle';
+import { redraftStyleRefusal } from '$lib/data/approaches/approachStyle';
 import { discussionKinds, messageRefusal } from '$lib/data/approachDiscussion/discussionRules';
 import { findWordingBefore, insertMessage, type Speaker } from '$lib/server/approachDiscussion/discussionWriter';
 import { keepingLinedUp } from '$lib/server/approachLineUp/keepLinedUp';
@@ -28,7 +28,7 @@ export async function rewriteApproachClose(supabase: SupabaseClient, rewrite: Cl
 	const rewritten = bodyWithClose(replaced.body, rewrite.close);
 	if ('refusal' in rewritten) return rewritten.refusal;
 	const { body } = rewritten;
-	const styleRefusal = approachStyleRefusal(replaced.subject, body);
+	const styleRefusal = redraftStyleRefusal(replaced.subject, body);
 	if (styleRefusal !== null) return styleRefusal;
 	if (body === replaced.body) return closeUnchanged;
 	await keepingLinedUp(supabase, rewrite.approachId, () => writeBody(supabase, rewrite.approachId, body));

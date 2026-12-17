@@ -8,5 +8,5 @@ export function setAsideNote(scope: CompanyScope): string {
 	const setAsideCount = setAsideProjectIds.length;
 	if (setAsideCount === 0) return '';
 	const projects = countOf(setAsideCount, 'project');
-	return `\n\nLeft out: ${projects} on hold or closed. Give ${includeOnHoldFieldName} true to read their work too.`;
+	return `\n\nLeft out: the work of ${projects} on hold or closed, apart from the asks on those on hold, which still wait on someone. Give ${includeOnHoldFieldName} true to read their work too.`;
 }

@@ -1,8 +1,10 @@
 import { jbbArchiveComplianceAgreement, jbbArchiveEmergencyContactsAgreement } from './jbbArchiveCompliance';
+import { jbbArchiveArchitectsAgreement, jbbArchiveClientsAgreement, jbbArchiveDirectoryAgreement, jbbArchiveFirmAgreement } from './jbbArchiveDirectory';
 import { jbbArchiveHomeAgreement, jbbArchiveNotYetAgreement } from './jbbArchive';
 import { jbbArchiveProjectSettingsAgreement, jbbArchiveProjectsAgreement } from './jbbArchiveProjects';
 import { jbbArchiveGeneralRegisterAgreement, jbbArchiveRequestAgreement, jbbArchiveRfiRegisterAgreement, jbbArchiveRfisAgreement } from './jbbArchiveRequests';
 import { jbbArchiveProgressAgreement, jbbArchiveSiteNotesAgreement, jbbArchiveSitePhotosAgreement } from './jbbArchiveProgress';
+import { jbbArchiveProgrammeAgreement } from './jbbArchiveProgramme';
 import { jbbArchiveContractorsReportAgreement, jbbArchiveContractorsReportsAgreement } from './jbbArchiveContractorsReports';
 import { jbbArchiveProjectLabourAgreement, jbbArchiveWorkersAgreement } from './jbbArchiveLabour';
 import { jbbArchiveLabourOverviewAgreement, jbbArchiveWeekPlannerAgreement } from './jbbArchiveLabourCompany';
@@ -23,6 +25,7 @@ import { legacyDataFilesAgreement, legacyDataSqlFileAgreement } from './legacyDa
 import { jbbArchiveOfficeAgreements } from './jbbArchiveOfficeAgreements';
 import type { PageAgreement } from './pageAgreement';
 import { jbbArchiveDefectAgreement, jbbArchiveDefectsAgreement } from './jbbArchiveDefects';
+import { jbbArchiveDocumentAgreement, jbbArchiveDocumentsAgreement } from './jbbArchiveDocuments';
 import { jbbArchiveBuildingControlAgreement, jbbArchiveInspectionAgreement } from './jbbArchiveBuildingControl';
 import { jbbArchiveHsAgreement, jbbArchiveHsAuditAgreement } from './jbbArchiveHs';
 
@@ -43,6 +46,7 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveRfisAgreement,
 	jbbArchiveProgressAgreement,
 	jbbArchiveContractorsReportsAgreement,
+	jbbArchiveProgrammeAgreement,
 	jbbArchiveContractorsReportAgreement,
 	jbbArchiveSiteNotesAgreement,
 	jbbArchiveSitePhotosAgreement,
@@ -52,6 +56,10 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveWeekPlannerAgreement,
 	jbbArchiveComplianceAgreement,
 	jbbArchiveEmergencyContactsAgreement,
+	jbbArchiveDirectoryAgreement,
+	jbbArchiveFirmAgreement,
+	jbbArchiveClientsAgreement,
+	jbbArchiveArchitectsAgreement,
 	jbbArchiveValuationAgreement,
 	jbbArchivePaymentCertificatesAgreement,
 	jbbArchiveReconciliationAuditAgreement,
@@ -76,6 +84,8 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveCompanyCalendarAgreement,
 	jbbArchiveUsefulInformationAgreement,
 	jbbArchiveDefectsAgreement,
+	jbbArchiveDocumentsAgreement,
+	jbbArchiveDocumentAgreement,
 	jbbArchiveDefectAgreement,
 	jbbArchiveBuildingControlAgreement,
 	jbbArchiveInspectionAgreement,

@@ -7,9 +7,15 @@ export type NamedCompany = { id: string; name: string };
 /**
  * Whose work a list shows: the projects it reads over, and the one organisation they belong to, or
  * null when the list runs across every organisation the person works for. The projects on hold or
- * closed that were left out of it, when any were, are named so nothing on them slips back in.
+ * closed that were left out of it, when any were, are named so nothing on them slips back in, and
+ * those on hold are named again, since an ask still waiting on someone there stays in the list.
  */
-export type CompanyScope = { projectIds: string[]; organisation: ScopedOrganisation | null; setAsideProjectIds?: string[] };
+export type CompanyScope = {
+	projectIds: string[];
+	organisation: ScopedOrganisation | null;
+	setAsideProjectIds?: string[];
+	onHoldProjectIds?: string[];
+};
 
 type OnAProject = { projectId: string | null };
 
@@ -19,6 +25,17 @@ export type TodoCompanyPlace = OnAProject & { organisationId: string | null };
 /** Whether something sits on one of the projects the list reads over. */
 export function isOnScopeProjects(record: OnAProject, scope: CompanyScope): boolean {
 	return scope.projectIds.includes(record.projectId ?? '');
+}
+
+/** The projects whose asks the list reads: its own, and those on hold, where an ask still waits on someone. */
+export function projectsAsksAreReadOn(scope: CompanyScope): string[] {
+	const { projectIds, onHoldProjectIds = [] } = scope;
+	return [...projectIds, ...onHoldProjectIds];
+}
+
+/** Whether an ask belongs in the list: one on its projects, or on one of its projects on hold. */
+export function isAskOnScopeProjects(record: OnAProject, scope: CompanyScope): boolean {
+	return projectsAsksAreReadOn(scope).includes(record.projectId ?? '');
 }
 
 /**

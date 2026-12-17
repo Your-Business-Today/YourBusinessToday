@@ -23,13 +23,16 @@ export function readApproachWording(companyNumber: string, fields: ApproachTextF
 	return { companyNumber: number, ...text };
 }
 
+/** The check of how the email reads: a first draft's, or a rewrite's, which may offer a day or a meeting. */
+export type StyleCheck = (subject: string, body: string) => string | null;
+
 /** The subject, the body and the finding behind each paragraph, each within its limit; or the refusal. */
-export function readApproachText(fields: ApproachTextFields): ApproachText | string {
+export function readApproachText(fields: ApproachTextFields, styleCheck: StyleCheck = approachStyleRefusal): ApproachText | string {
 	const subjectRefusal = lengthRefusal('subject', fields.subject, approachLimits.longestSubject);
 	if (subjectRefusal !== null) return subjectRefusal;
 	const bodyRefusal = lengthRefusal('body', fields.body, approachLimits.longestBody);
 	if (bodyRefusal !== null) return bodyRefusal;
-	const styleRefusal = approachStyleRefusal(fields.subject, fields.body);
+	const styleRefusal = styleCheck(fields.subject, fields.body);
 	if (styleRefusal !== null) return styleRefusal;
 	const paragraphFindings = readParagraphFindings(fields.body, fields.paragraphFindings);
 	if (typeof paragraphFindings === 'string') return paragraphFindings;

@@ -37,7 +37,7 @@
 	</div>
 	<div class="min-h-0 flex-1 overflow-y-auto">
 		{#if selectedKey === cardTabKeys.email}
-			<CardEmail {approach} companyNumber={card.companyNumber} firmName={card.name} {regarding} />
+			<CardEmail {approach} companyNumber={card.companyNumber} firmName={card.name} {regarding} testLabel={card.testLabel} />
 		{:else if selectedKey === cardTabKeys.discussion}
 			<CardDiscussion companyNumber={card.companyNumber} discussion={card.discussion} canPost={isEmailWaiting} />
 		{:else if selectedKey === cardTabKeys.financials}
