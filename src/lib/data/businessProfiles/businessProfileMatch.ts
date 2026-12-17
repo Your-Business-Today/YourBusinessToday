@@ -26,11 +26,15 @@ export function offersSkill(profile: BusinessProfile, skillAsked: string): boole
 
 const unratedStars = 0;
 
+function starsOf({ reviews }: RecommendedBusiness): number {
+	return reviews.averageRating ?? unratedStars;
+}
+
 /** Nearest first, counted in whole miles; at the same distance the better reviewed first. */
 function inRecommendedOrder(first: RecommendedBusiness, second: RecommendedBusiness): number {
 	const mileDifference = Math.round(first.milesAway) - Math.round(second.milesAway);
 	if (mileDifference !== 0) return mileDifference;
-	return (second.reviews.averageRating ?? unratedStars) - (first.reviews.averageRating ?? unratedStars);
+	return starsOf(second) - starsOf(first);
 }
 
 /** The published profiles that offer the skill and travel as far as the place, nearest first, each with its reviews. */

@@ -11,6 +11,7 @@
 	let { data } = $props();
 
 	const { search, found, refusal } = $derived(data);
+	const recommended = $derived(found === null ? [] : found.recommended);
 </script>
 
 <svelte:head>
@@ -28,8 +29,8 @@
 	{:else if found === null}
 		<p class="text-sm text-ink-subtle">{businessesWords.searchPrompt}</p>
 	{:else}
-		<DashboardPanel count={found.recommended.length}>
-			<BusinessesFoundTable recommended={found.recommended} />
+		<DashboardPanel count={recommended.length}>
+			<BusinessesFoundTable {recommended} />
 		</DashboardPanel>
 	{/if}
 </div>
