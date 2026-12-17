@@ -6,7 +6,7 @@ import { irHeaderOf, type IrHeaderFacts } from './irHeader';
 
 const cisReturnNamespace = 'http://www.govtalk.gov.uk/taxation/CISreturn';
 const yes = 'yes';
-const unmatchedRate: CisDeductionStatus = 'unmatched';
+export const unmatchedRate: CisDeductionStatus = 'unmatched';
 const no = 'no';
 
 /** What the person declares on sending the return, as HMRC's CIS300 asks each. */
