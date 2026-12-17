@@ -8,7 +8,7 @@ import { readSelfDeclaredBusiness, selfDeclaredBusinessesTable, type OpeningRefu
 import type { OpeningGiven } from '$lib/data/selfDeclaredBusiness/openingRules';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-export type Opened = { organisationId: string };
+export type OpenedBusiness = { organisationId: string };
 
 type Opener = { service: SupabaseClient; accountId: string; given: OpeningGiven };
 
@@ -18,7 +18,7 @@ type Opener = { service: SupabaseClient; accountId: string; given: OpeningGiven 
  * an account opens one business only: asked again, it answers the one it has. Writes as the service, since the
  * account is not on anything yet.
  */
-export async function openSelfDeclaredBusiness(accountId: string, given: OpeningGiven): Promise<Opened | OpeningRefused> {
+export async function openSelfDeclaredBusiness(accountId: string, given: OpeningGiven): Promise<OpenedBusiness | OpeningRefused> {
 	const service = supabaseServiceClient();
 	const existing = await readSelfDeclaredBusiness(service, accountId);
 	if (existing !== null) return { organisationId: existing.organisationId };
@@ -27,7 +27,7 @@ export async function openSelfDeclaredBusiness(accountId: string, given: Opening
 	return openFor({ service, accountId, given }, company);
 }
 
-async function openFor(opener: Opener, company: CompanyOnRegister): Promise<Opened | OpeningRefused> {
+async function openFor(opener: Opener, company: CompanyOnRegister): Promise<OpenedBusiness | OpeningRefused> {
 	const { service, accountId } = opener;
 	const organisation = await createSelfDeclaredOrganisation(service, company, accountId);
 	if ('refusal' in organisation) return organisation;

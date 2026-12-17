@@ -18,11 +18,16 @@ function givenValues(formData: FormData): Record<string, string> {
 	return Object.fromEntries([...formData.entries()].map(([key, value]) => [key, String(value)]));
 }
 
+function sendHeldAccountHome(heldOrganisationId: string | null): void {
+	if (heldOrganisationId === null) return;
+	const businessHome = heldAccountHomeOf(heldOrganisationId);
+	redirect(seeOther, businessHome);
+}
+
 export const load: PageServerLoad = async ({ locals, url }) => {
 	const { user } = await locals.safeGetSession();
 	if (user === null) redirect(seeOther, signInThenOpening);
-	const heldOrganisationId = locals.heldOrganisationId ?? null;
-	if (heldOrganisationId !== null) redirect(seeOther, heldAccountHomeOf(heldOrganisationId));
+	sendHeldAccountHome(locals.heldOrganisationId ?? null);
 	const companyQuery = url.searchParams.get(openingFields.companyQuery) ?? '';
 	return {
 		companyQuery,
