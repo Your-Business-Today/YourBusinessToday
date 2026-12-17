@@ -32,10 +32,11 @@ describe('the onboarding run', () => {
 		expect(run).toContain('record_organisation_connectors');
 	});
 
-	it('holds a lead that has not accepted the first terms to talk alone', () => {
+	it('holds a lead that has not accepted the first terms to a Before drafted from what it told us', () => {
 		const run = runOf({ ...emptyLead, firstTermsRefusal: 'Elm Row Property Care has not accepted the first terms.' });
 		expect(run).toContain('has not accepted the first terms');
-		expect(run).toContain('file nothing');
+		expect(run).toContain('read nothing of its systems');
+		expect(run).toContain('what the lead told us and what is public: call start_workflow_map_run');
 	});
 
 	it('asks only for what is missing where the rest is filed, handing out the run and not restating it', () => {

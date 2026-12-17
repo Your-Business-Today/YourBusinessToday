@@ -1,6 +1,6 @@
 # Phone lines: ringing the team before Ellie answers
 
-YBT holds each client phone line on `/admin/phone-lines` (tables from 0481 and 0497). A line can ring the team first:
+YBT holds each client phone line on `/admin/phone-lines` (tables from 0481 and 0498). A line can ring the team first:
 in office hours (Monday to Friday between the line's opening and closing times, UK time, bank holidays in England
 and Wales closed) the phones of everyone marked *rings first* ring at once for the line's ring time. The first person
 to press 1 takes the call; a voicemail that picks up never presses, so it never takes a call. When nobody takes it,

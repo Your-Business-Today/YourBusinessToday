@@ -446,6 +446,7 @@
     "exemptGlobs": [
       "src/routes/api/stripe-webhook/+server.ts",
       "src/routes/api/github-webhook/+server.ts",
+      "src/routes/api/inbound-email/+server.ts",
       "src/routes/api/phone-lines/calls/**/+server.ts",
       "src/routes/oauth/**/*.ts",
       "src/routes/sign/**/*.ts", "src/routes/account/second-step/**/*.ts",

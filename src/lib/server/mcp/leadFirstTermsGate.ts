@@ -1,16 +1,16 @@
 import { amendWorkflowMapActionName } from './actions/amendWorkflowMapActionName';
 import { domainCheckActionName } from './actions/domainCheckActionName';
-import { domainRunActionName } from './actions/domainRunActionName';
-import { workflowMapRunActionName } from './actions/workflowMapRunActionName';
 import { moduleOrganisationField } from './organisationModuleGate';
 import { readText } from './actionTypes';
 import { refusalUntilFirstTermsAccepted } from '$lib/server/leadFirstTerms/firstTermsHold';
 import { filesOwnSystemsMaterial, whatALeadCanHaveKept } from '$lib/server/leadFirstTerms/sourceKindsFiled';
 
-/** The runs that tell a Claude to read the person's systems, and the file uploads: held whatever they say of themselves. */
+/**
+ * The check that reads a domain against the person's systems, and the file uploads: held whatever they say of
+ * themselves. The workflow map run and the domain run are not held: for a held lead they walk from what it told us
+ * and what is public instead (walkBeforeFirstTerms).
+ */
 const runsAndUploadsHeld = [
-	workflowMapRunActionName,
-	domainRunActionName,
 	domainCheckActionName,
 	'grant_business_brain_file_upload',
 	'record_business_brain_file_upload'

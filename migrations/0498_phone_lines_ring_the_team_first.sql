@@ -1,4 +1,4 @@
--- 0497: a phone line can ring the team first, and hand the call to the voice agent only when nobody answers or the
+-- 0498: a phone line can ring the team first, and hand the call to the voice agent only when nobody answers or the
 -- office is closed; every call that comes in this way is logged, answered or not.
 --
 -- Story of task 022ac31a and its chunks 1b3411c7, 92f056fe, 29d27d03 and 5d2040d3: "as client or supplier ringing a

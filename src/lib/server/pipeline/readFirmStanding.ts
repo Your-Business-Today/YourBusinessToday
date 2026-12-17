@@ -5,6 +5,7 @@ import { countFindings } from '$lib/server/prospectResearch/findingWriter';
 import { groupsOf } from '$lib/data/prospectLinks/linkGroups';
 import { nothingYet, type PipelineFacts } from '$lib/data/pipeline/pipelineFacts';
 import { readFirmAfterTheEmail, type AfterTheEmail } from './readFirmAfterTheEmail';
+import { readReceivedReplyFactsOf, type ReceivedReplyFacts } from './readReceivedReplyFacts';
 import { shareGroupFacts } from '$lib/data/prospectLinks/groupFacts';
 import type { LinkedFirm } from '$lib/data/prospectLinks/linkedFirm';
 import type { PickedProspect } from '$lib/data/pickedProspects/pickedProspect';
@@ -20,13 +21,18 @@ export async function readFirmStanding(supabase: SupabaseClient, prospect: Picke
 	const { companyNumber } = prospect;
 	const linkedNumbers = linked.map((firm) => firm.companyNumber);
 	const members = [companyNumber, ...linkedNumbers];
-	const [approaches, after, findingCounts] = await Promise.all([readLatestApproaches(supabase, members), readFirmAfterTheEmail(supabase, companyNumber, linkedNumbers), countFindings(supabase, members)]);
+	const [approaches, after, findingCounts, received] = await Promise.all([
+		readLatestApproaches(supabase, members),
+		readFirmAfterTheEmail(supabase, companyNumber, linkedNumbers),
+		countFindings(supabase, members),
+		readReceivedReplyFactsOf(supabase, members)
+	]);
 	const skippedLinked = linked.filter((firm) => firm.isSkipped).map((firm) => firm.companyNumber);
 	const skipped = new Set(after.suppression === null ? skippedLinked : [companyNumber, ...skippedLinked]);
 	const memberFacts = members.map((member) => factsOfMember(member, { approaches, findingCounts, skipped }));
 	const oneGroup = groupsOf(members.map((member) => ({ companyNumber: member, groupKey: companyNumber })));
 	const [shared] = shareGroupFacts(memberFacts, oneGroup);
-	const facts = { ...shared, pickedAt: prospect.pickedAt, hasEmail: prospect.email !== '', ...replyFactsOf(after) };
+	const facts = { ...shared, pickedAt: prospect.pickedAt, hasEmail: prospect.email !== '', ...receivedUnlessSuppressed(received, after), ...replyFactsOf(after) };
 	const approach = approaches.get(facts.emailedCompanyNumber ?? companyNumber) ?? null;
 	return { facts, approach, after };
 }
@@ -42,6 +48,11 @@ function approachFactsOf(approach: ProspectApproach) {
 	const { state, subject, sentAt, draftedAt, companyNumber, coveredCompanyNumbers } = approach;
 	const isWrittenFromResearch = approach.paragraphFindings !== null;
 	return { approachState: state, isWrittenFromResearch, subject, sentAt, draftedAt, emailedCompanyNumber: companyNumber, coveredCompanyNumbers };
+}
+
+function receivedUnlessSuppressed(received: ReceivedReplyFacts | null, { suppression }: AfterTheEmail): Partial<ReceivedReplyFacts> {
+	if (received === null || suppression !== null) return {};
+	return received;
 }
 
 function replyFactsOf({ invitation }: AfterTheEmail) {
