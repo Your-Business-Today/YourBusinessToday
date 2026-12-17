@@ -8,6 +8,7 @@ import { answerOrRefusal, booksRefusalOpenings } from './booksAnswer';
 import { booksOrganisationField, periodEndField, periodStartField } from './booksFields';
 import { describeFiledVatReturns, describeVatReturn } from './describeVatReturn';
 import type { McpAction } from '../actionTypes';
+import { booksHmrcVatActions } from './booksHmrcVatActions';
 
 const todayOnUkClock = (): string => ukClockAt(new Date()).date;
 
@@ -67,5 +68,6 @@ export const booksVatReturnActions: McpAction[] = [
 				const reading = await markVatReturnFiled(caller.supabase, organisation.id, period, { accountId: caller.accountId }, todayOnUkClock());
 				return describeVatReturn(organisation.name, reading);
 			})
-	})
+	}),
+	...booksHmrcVatActions
 ];
