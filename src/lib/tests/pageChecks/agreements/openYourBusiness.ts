@@ -1,6 +1,6 @@
 import { firstTermsTitle } from '$lib/data/leadFirstTerms/firstTermsVersion';
 import { openYourBusinessPath } from '$lib/data/selfDeclaredBusiness/openingRules';
-import { nothingMadeUp } from '../standIn/madeUpData';
+import { withAccountHolderSignedIn } from '../madeUp/madeUpSecondSteps';
 import type { PageAgreement } from './pageAgreement';
 
 export const openYourBusinessAgreement: PageAgreement = {
@@ -13,7 +13,7 @@ export const openYourBusinessAgreement: PageAgreement = {
 			address: openYourBusinessPath,
 			isSignedIn: true,
 			isEmpty: false,
-			madeUp: () => nothingMadeUp,
+			madeUp: withAccountHolderSignedIn,
 			mustShow: ['Open your business', firstTermsTitle, 'What this is for', 'If you stop'],
 			mustOffer: ['Search Companies House', 'Book your free discovery call']
 		}
