@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Button from '$lib/components/site/Button.svelte';
-	import ReadVatObligationsForm from './ReadVatObligationsForm.svelte';
+	import HmrcPressForm from './HmrcPressForm.svelte';
 	import { formatBritishDate } from '$lib/data/britishDate';
 	import type { HmrcConnection } from '$lib/data/books/hmrc/hmrcConnection';
 
@@ -19,5 +19,10 @@
 	</div>
 {:else}
 	<p class="px-6 pt-6 text-sm text-ink-subtle">Signed in to {environmentWords[connection.environment]} on {formatBritishDate(connection.connectedOn)}.</p>
-	<ReadVatObligationsForm />
+	<HmrcPressForm action="?/readObligations" label="Read from HMRC" savingLabel="Reading…" doneNotice="VAT obligations read from HMRC">
+		<p class="text-sm text-ink-subtle">
+			Reads the periods HMRC expects a return for over the last year. HMRC's fraud prevention rules have YBT send facts about this browser with every
+			call: its screen and window size, time zone, user agent and an id kept in it for HMRC.
+		</p>
+	</HmrcPressForm>
 {/if}
