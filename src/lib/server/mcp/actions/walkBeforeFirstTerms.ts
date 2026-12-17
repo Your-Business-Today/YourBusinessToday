@@ -9,6 +9,7 @@ import { describeRunBeforeFirstTerms, type RunBeforeFirstTerms } from './describ
 export async function walkBeforeFirstTerms(organisation: { id: string; name: string }, run: RunBeforeFirstTerms): Promise<string | null> {
 	const hold = await firstTermsHoldOf(organisation.id);
 	if (hold === null) return null;
-	const toldAnswers = await readToldAnswers(hold.company.id);
+	const { company } = hold;
+	const toldAnswers = await readToldAnswers(company.id);
 	return describeRunBeforeFirstTerms({ organisation, hold, toldAnswers, run });
 }

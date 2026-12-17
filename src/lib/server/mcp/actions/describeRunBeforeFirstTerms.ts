@@ -27,13 +27,14 @@ const silenceLeftOut = 'Draw only what the answers and the pages say. Where they
 
 /** The walk a lead's account lead follows before the first terms: draft, file as told and public, and give the gaps. */
 export function describeRunBeforeFirstTerms(standing: BeforeFirstTermsStanding): string {
-	const { organisation, hold, run } = standing;
+	const { organisation, run } = standing;
+	const { company } = standing.hold;
 	return [
-		`**${runTitles[run]} for ${organisation.name}, before the first terms.** ${hold.company.name} has not accepted Your Business Today's first terms, ${nothingOfTheirs}`,
+		`**${runTitles[run]} for ${organisation.name}, before the first terms.** ${company.name} has not accepted Your Business Today's first terms, ${nothingOfTheirs}`,
 		toldStep(standing),
 		publicStep(organisation.id),
 		...draftingSteps[run](organisation.id),
-		`Once ${hold.company.name} accepts the first terms, start this run again: it then reads their systems and puts the draft right.`
+		`Once ${company.name} accepts the first terms, start this run again: it then reads their systems and puts the draft right.`
 	].join('\n\n');
 }
 
