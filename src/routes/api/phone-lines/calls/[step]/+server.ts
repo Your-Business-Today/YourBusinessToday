@@ -22,7 +22,8 @@ async function scriptFor(step: string, parameters: Record<string, string>, addre
 	}
 	const call = validateArrivingCall(parameters);
 	if (call === null) error(HttpStatus.badRequest, 'not_a_call');
-	if (step === CallSteps.incoming) return answerIncomingCall(service, call, address.origin, new Date());
+	const moment = new Date();
+	if (step === CallSteps.incoming) return answerIncomingCall(service, call, address.origin, moment);
 	const ringingEnd = { dialStatus: parameters.DialCallStatus ?? '', answeredSeconds: answeredSecondsOf(parameters) };
 	return answerAfterRinging(service, call, ringingEnd);
 }

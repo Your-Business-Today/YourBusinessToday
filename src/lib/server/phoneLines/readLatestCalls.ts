@@ -29,7 +29,7 @@ export function parsePhoneLineCall(row: Row): PhoneLineCall {
 }
 
 /** The latest calls that reached the lines through YBT, newest first; none before 0497 has run. */
-export async function readPhoneLineCalls(supabase: SupabaseClient): Promise<PhoneLineCall[]> {
+export async function readLatestCalls(supabase: SupabaseClient): Promise<PhoneLineCall[]> {
 	const { data, error } = await supabase
 		.from('phone_line_calls')
 		.select(callColumns)

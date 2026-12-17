@@ -6,12 +6,13 @@ import type { ArrivingCall } from '$lib/data/phoneLines/phoneLineCall';
 import { logCallReached } from '../phoneLineCallLog';
 import { CallSteps, callStepAddress } from './callAddresses';
 import { findPhoneLineByNumber } from './findPhoneLineByNumber';
-import { voiceAgentScript } from './voiceAgentHandover';
+import { AgentOpenings, voiceAgentScript } from './voiceAgentHandover';
 
 function ringingScript(line: PhoneLine, origin: string): string {
+	const { ringing } = line;
 	return ringTheTeamScript({
 		numbers: ringGroupOf(line),
-		ringSeconds: line.ringing.ringSeconds ?? 0,
+		ringSeconds: ringing.ringSeconds ?? 0,
 		afterRingingAddress: callStepAddress(origin, CallSteps.afterRinging),
 		screeningAddress: callStepAddress(origin, CallSteps.screening, line.lineCode)
 	});
@@ -27,6 +28,6 @@ export async function answerIncomingCall(service: SupabaseClient, call: Arriving
 	const way = wayForCall(line, moment);
 	await logCallReached(service, line.id, call, way);
 	if (way === CallWays.rangTheTeam) return ringingScript(line, origin);
-	const agentScript = await voiceAgentScript(line, call.caller, 'own_greeting');
+	const agentScript = await voiceAgentScript(line, call.caller, AgentOpenings.ownGreeting);
 	return agentScript ?? agentUnreachableScript;
 }

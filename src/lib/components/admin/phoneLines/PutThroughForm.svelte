@@ -19,6 +19,10 @@
 	<FormField label="When to put callers through">
 		<textarea name={phoneLineFields.whenToUse} required maxlength={phoneLineLimits.longestWhenToUse} rows="3"></textarea>
 	</FormField>
+	<label class="flex items-start gap-2 text-sm text-ink-muted">
+		<input type="checkbox" name={phoneLineFields.isRungFirst} />
+		<span>Their phone rings first, before Ellie answers, in office hours</span>
+	</label>
 	<div>
 		<SubmitButton>Add them to the line</SubmitButton>
 	</div>

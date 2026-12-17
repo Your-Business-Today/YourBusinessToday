@@ -6,18 +6,21 @@ const handoverDeadlineMilliseconds = 8000;
 const unknownCaller = 'unknown';
 
 /** Whether the agent opens with the line's missed-call greeting, or with its own greeting as it does out of hours. */
-export type AgentOpening = 'missed_call' | 'own_greeting';
+export const AgentOpenings = { missedCall: 'missed_call', ownGreeting: 'own_greeting' } as const;
+
+export type AgentOpening = (typeof AgentOpenings)[keyof typeof AgentOpenings];
 
 type HandoverAnswer = { phoneCallProviderDetails?: { twiml?: unknown } };
 
 function handoverRequest(line: PhoneLine, caller: string, opening: AgentOpening): Record<string, unknown> {
+	const { ringing } = line;
 	const request: Record<string, unknown> = {
-		phoneNumberId: line.ringing.voiceAgentNumberId,
-		assistantId: line.ringing.voiceAgentAssistantId,
+		phoneNumberId: ringing.voiceAgentNumberId,
+		assistantId: ringing.voiceAgentAssistantId,
 		phoneCallProviderBypassEnabled: true
 	};
 	if (caller !== unknownCaller) request.customer = { number: caller };
-	if (opening === 'missed_call') request.assistantOverrides = { firstMessage: line.ringing.missedCallGreeting };
+	if (opening === AgentOpenings.missedCall) request.assistantOverrides = { firstMessage: ringing.missedCallGreeting };
 	return request;
 }
 
@@ -27,7 +30,8 @@ function handoverRequest(line: PhoneLine, caller: string, opening: AgentOpening)
  */
 export async function voiceAgentScript(line: PhoneLine, caller: string, opening: AgentOpening): Promise<string | null> {
 	const key = voiceAgentKey();
-	const isAgentHeld = line.ringing.voiceAgentNumberId !== null && line.ringing.voiceAgentAssistantId !== null;
+	const { ringing } = line;
+	const isAgentHeld = ringing.voiceAgentNumberId !== null && ringing.voiceAgentAssistantId !== null;
 	if (key === null || !isAgentHeld) return null;
 	const response = await fetch(voiceAgentCallAddress, {
 		method: 'POST',

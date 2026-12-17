@@ -3,7 +3,7 @@ import { agentUnreachableScript, hangUpScript } from '$lib/data/phoneLines/callS
 import { CallOutcomes, type ArrivingCall } from '$lib/data/phoneLines/phoneLineCall';
 import { logCallOutcome, readCallAnsweredBy } from '../phoneLineCallLog';
 import { findPhoneLineByNumber } from './findPhoneLineByNumber';
-import { voiceAgentScript } from './voiceAgentHandover';
+import { AgentOpenings, voiceAgentScript } from './voiceAgentHandover';
 
 const callerRangOff = 'canceled';
 
@@ -27,6 +27,6 @@ export async function answerAfterRinging(service: SupabaseClient, call: Arriving
 	await logCallOutcome(service, call.callSid, CallOutcomes.missed, null);
 	const line = await findPhoneLineByNumber(service, call.lineNumber);
 	if (line === null) return agentUnreachableScript;
-	const agentScript = await voiceAgentScript(line, call.caller, 'missed_call');
+	const agentScript = await voiceAgentScript(line, call.caller, AgentOpenings.missedCall);
 	return agentScript ?? agentUnreachableScript;
 }

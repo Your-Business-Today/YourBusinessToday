@@ -11,7 +11,10 @@ vi.mock('../phoneLineCallLog', () => ({
 	logCallOutcome: log.outcome,
 	readCallAnsweredBy: log.answeredBy
 }));
-vi.mock('./voiceAgentHandover', () => ({ voiceAgentScript: agent.script }));
+vi.mock('./voiceAgentHandover', () => ({
+	voiceAgentScript: agent.script,
+	AgentOpenings: { missedCall: 'missed_call', ownGreeting: 'own_greeting' }
+}));
 vi.mock('./findPhoneLineByNumber', () => ({ findPhoneLineByNumber: async () => madeUpLine.current }));
 
 const { answerIncomingCall } = await import('./answerIncomingCall');
