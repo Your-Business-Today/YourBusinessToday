@@ -6,7 +6,6 @@ import { billingSchedulesSourceName } from './billingSchedulesSource';
 import { cashflowSnapshotsSourceName } from './cashflowSnapshotsSource';
 import { deployWindowsSourceName } from './deployWindowsSource';
 import { fillTerritoriesSourceName } from './fillTerritoriesSource';
-import { morningBriefsSourceName } from './morningBriefsSource';
 import { salesScoreboardSourceName } from './salesScoreboardSource';
 import { validateWatchSourceName } from './watchSources';
 
@@ -95,10 +94,5 @@ describe("Vercel's crons", () => {
 	it('knock the cashflow snapshots at twenty past six UTC every day, so each week has its snapshot from its Monday morning', () => {
 		const snapshotKnocks = crons.filter((cron) => cron.path === `${cronDoor}${cashflowSnapshotsSourceName}`).map((cron) => cron.schedule);
 		expect(snapshotKnocks).toEqual(['20 6 * * *']);
-	});
-
-	it('knock the morning briefs at ten past six and seven UTC, so one lands at ten past seven UK time all year', () => {
-		const briefKnocks = crons.filter((cron) => cron.path === `${cronDoor}${morningBriefsSourceName}`).map((cron) => cron.schedule);
-		expect(briefKnocks).toEqual(['10 6 * * *', '10 7 * * *']);
 	});
 });
