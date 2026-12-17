@@ -16,7 +16,7 @@ const viewerOnTheBoard = {
 	stood_down_at: null
 };
 
-const booksInUseWithTheViewerOnTheBoard = () => madeUpTogether(booksInUse(), { tables: { boardroom_directors: [viewerOnTheBoard] } });
+const booksWithDirector = () => madeUpTogether(booksInUse(), { tables: { boardroom_directors: [viewerOnTheBoard] } });
 
 export const morningBriefAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/brief',
@@ -27,7 +27,7 @@ export const morningBriefAgreement: PageAgreement = {
 			address: briefAddress,
 			isSignedIn: true,
 			isEmpty: false,
-			madeUp: booksInUseWithTheViewerOnTheBoard,
+			madeUp: booksWithDirector,
 			mustShow: ['Morning brief', 'Cash at bank', 'Due in this week', 'Due out this week', 'Approvals waiting'],
 			mustOffer: ['Email me this each morning'],
 			rowsAreOnlyRead: onlyRead
