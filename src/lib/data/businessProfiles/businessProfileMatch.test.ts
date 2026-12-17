@@ -31,7 +31,7 @@ describe('recommending a business for a skill in a place', () => {
 	const profiles = [furtherBuilder, northernBuilder, unpublishedBuilder, painter, nearBuilder];
 
 	it('finds every published builder that travels that far, nearest first, whatever the word ending or case', () => {
-		const found = recommendBusinesses(profiles, 'Builder', london).map((recommended) => recommended.profile.tradingName);
+		const found = recommendBusinesses(profiles, 'Builder', london).map(({ profile }) => profile.tradingName);
 		expect(found).toEqual(['Thames Building Co', 'Croydon Works']);
 	});
 

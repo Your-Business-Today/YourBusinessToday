@@ -27,6 +27,6 @@ export function recommendBusinesses(profiles: BusinessProfile[], skillAsked: str
 	return profiles
 		.filter((profile) => profile.isPublished && offersSkill(profile, skillAsked))
 		.map((profile) => ({ profile, milesAway: distanceInMiles(profile, place) }))
-		.filter((recommended) => recommended.milesAway <= recommended.profile.travelsMiles)
+		.filter(({ profile, milesAway }) => milesAway <= profile.travelsMiles)
 		.sort((nearer, further) => nearer.milesAway - further.milesAway);
 }

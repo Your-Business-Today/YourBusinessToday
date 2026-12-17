@@ -21,6 +21,10 @@ function optionalTextRefusal(text: string, longest: number, pattern: RegExp, ref
 	return fits ? null : refusal;
 }
 
+function descriptionRefusal(description: string): string | null {
+	return description.length > limits.longestDescription ? refusals.descriptionTooLong : null;
+}
+
 /** The miles as a whole number within the limits, or null when what was given is not one. */
 export function readTravelsMiles(given: unknown): number | null {
 	const isNumberOrWords = typeof given === 'number' || (typeof given === 'string' && given.trim() !== '');
@@ -46,7 +50,7 @@ export function validateBusinessProfile(given: Record<string, unknown>): Busines
 	};
 	const refusalsInOrder = [
 		requiredTextRefusal(profile.tradingName, limits.longestTradingName, refusals.tradingNameMissing, refusals.tradingNameTooLong),
-		profile.description.length > limits.longestDescription ? refusals.descriptionTooLong : null,
+		descriptionRefusal(profile.description),
 		skillsRefusal(skills),
 		requiredTextRefusal(profile.areaServed, limits.longestAreaServed, refusals.areaServedMissing, refusals.areaServedTooLong),
 		travelsMiles === null ? refusals.travelsMilesOutOfRange : null,

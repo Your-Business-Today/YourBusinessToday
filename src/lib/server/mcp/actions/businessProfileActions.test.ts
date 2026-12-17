@@ -47,8 +47,8 @@ describe("saving an organisation's business profile", () => {
 
 	it('keeps it placed where its area was found, by the manager saving it', async () => {
 		const answer = String(await run('save_business_profile', given));
-		const [row] = upserting.mock.calls[0];
-		expect(row).toMatchObject({ organisation_id: harbour.id, latitude: london.latitude, updated_by: 'person-1', skills: ['builder'] });
+		const keptRow = expect.objectContaining({ organisation_id: harbour.id, latitude: london.latitude, updated_by: 'person-1', skills: ['builder'] });
+		expect(upserting).toHaveBeenCalledWith(keptRow, expect.anything());
 		expect(answer).toContain('Harbour Lane Builders');
 		expect(answer).toContain('not published');
 	});

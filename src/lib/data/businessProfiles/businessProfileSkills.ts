@@ -1,9 +1,14 @@
 import { businessProfileLimits as limits, businessProfilePatterns as patterns } from './businessProfileLimits';
 import { businessProfileRefusals as refusals } from './businessProfileRefusals';
 
+function skillsInWords(words: string): string[] {
+	const skills = words.split(patterns.skillSeparator).map((skill) => skill.trim());
+	return skills.filter((skill) => skill !== '');
+}
+
 /** The skills as given: a list from the connector, or one line of words split at commas from the page. Null when neither. */
 export function readSkillsGiven(given: unknown): string[] | null {
-	if (typeof given === 'string') return given.split(patterns.skillSeparator).map((skill) => skill.trim()).filter((skill) => skill !== '');
+	if (typeof given === 'string') return skillsInWords(given);
 	const isListOfWords = Array.isArray(given) && given.every((skill) => typeof skill === 'string');
 	if (!isListOfWords) return null;
 	return given.map((skill: string) => skill.trim());
