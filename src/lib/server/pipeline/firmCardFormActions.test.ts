@@ -12,13 +12,17 @@ const importedComponent = /import\s+\w+\s+from\s+'([^']+\.svelte)'/g;
 const libraryAlias = '$lib/';
 
 function componentPath(specifier: string, importer: string): string {
-	if (specifier.startsWith(libraryAlias)) return join('src/lib', specifier.slice(libraryAlias.length));
-	return join(dirname(importer), specifier);
+	const isInTheLibrary = specifier.startsWith(libraryAlias);
+	const libraryPath = specifier.slice(libraryAlias.length);
+	const importerFolder = dirname(importer);
+	return isInTheLibrary ? join('src/lib', libraryPath) : join(importerFolder, specifier);
 }
 
 function actionsPostedBy(component: string, visited = new Set<string>()): Set<string> {
 	const posted = new Set<string>();
-	if (visited.has(component) || !existsSync(component)) return posted;
+	const isAlreadyRead = visited.has(component);
+	const isMissing = !existsSync(component);
+	if (isAlreadyRead || isMissing) return posted;
 	visited.add(component);
 	const markup = readFileSync(component, 'utf8');
 	for (const match of markup.matchAll(postedAction)) posted.add(match[1]);
