@@ -8,7 +8,7 @@ Accepting opens a **new** organisation for the company, named as Companies House
 
 While its row has no `linked_at`, the account is **held** to that organisation:
 
-- On the site (`keepHeldAccountsToTheirBusiness`, in `hooks.server.ts`) it reaches the public site, its account, the terms, the connector's doors and its business's brain, domain and workflow map; any other page sends it to its brain.
+- On the site (`holdAccountsToOwnBusiness`, in `hooks.server.ts`) it reaches the public site, its account, the terms, the connector's doors and its business's brain, domain and workflow map; any other page sends it to its brain.
 - On the connector (`heldAccountActions.ts`) it is offered only the onboarding run, the brain, domain and workflow map actions and `list_organisations`, and `heldAccountGate.ts` refuses any action naming another organisation.
 - Its brain keeps at most the pages, files and file size in `selfDeclaredLimits.ts`.
 

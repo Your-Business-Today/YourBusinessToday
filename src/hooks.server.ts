@@ -10,7 +10,7 @@ import { onceForThisRequest } from '$lib/server/http/onceForThisRequest';
 import { readRememberedPicks } from '$lib/server/frame/rememberedPicks';
 import { fetchWithDeadline } from '$lib/server/supabase/fetchWithDeadline';
 import { sendAwaitingAccountsToOpening } from '$lib/server/admission/sendAwaitingAccountsToOpening';
-import { keepHeldAccountsToTheirBusiness } from '$lib/server/selfDeclaredBusiness/keepHeldAccountsToTheirBusiness';
+import { holdAccountsToOwnBusiness } from '$lib/server/selfDeclaredBusiness/holdAccountsToOwnBusiness';
 import { readSecondStepStanding } from '$lib/server/auth/secondStep/secondStepStanding';
 import { sendUnprovenToSecondStep } from '$lib/server/auth/secondStep/sendUnprovenToSecondStep';
 import { sendUnacceptedAccountsToTerms } from '$lib/server/termsAcceptance/sendUnacceptedAccountsToTerms';
@@ -39,7 +39,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	locals.readSecondStep = onceForThisRequest(() => readSecondStepStanding(locals));
 	await sendUnprovenToSecondStep(locals, event.url);
 	await sendAwaitingAccountsToOpening(locals, event.url);
-	await keepHeldAccountsToTheirBusiness(locals, event.url);
+	await holdAccountsToOwnBusiness(locals, event.url);
 	await sendUnacceptedAccountsToTerms(locals, event.url);
 	const themeAttribute = themeAttributeFor(themeChoiceFrom(event.cookies.get(themeCookieName)));
 	return resolve(event, {

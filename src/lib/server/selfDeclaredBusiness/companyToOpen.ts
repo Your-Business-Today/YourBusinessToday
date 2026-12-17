@@ -17,10 +17,12 @@ export const companyRefusals = {
 /** The company as Companies House names it for the number given, or why it cannot be opened. */
 export async function companyToOpen(companyNumber: string): Promise<CompanyOnRegister | OpeningRefused> {
 	const profile = await profileOrNull(companyNumber);
-	if (profile === null || profile.name === '') return { refusal: companyRefusals.notOnRegister };
-	if (profile.status === dissolvedStatus) return { refusal: companyRefusals.dissolved };
-	if (profile.name.length > openingLimits.longestCompanyName) return { refusal: companyRefusals.nameTooLong };
-	return { companyNumber, name: profile.name };
+	if (profile === null) return { refusal: companyRefusals.notOnRegister };
+	const { name, status } = profile;
+	if (name === '') return { refusal: companyRefusals.notOnRegister };
+	if (status === dissolvedStatus) return { refusal: companyRefusals.dissolved };
+	if (name.length > openingLimits.longestCompanyName) return { refusal: companyRefusals.nameTooLong };
+	return { companyNumber, name };
 }
 
 async function profileOrNull(companyNumber: string) {

@@ -15,8 +15,10 @@ export function heldAccountHomeOf(organisationId: string): string {
 
 /** Whether an account held to its own business may open this page: the public site, its account, the connector's doors, and its business's brain, domain and workflow map. */
 export function isOpenToHeldAccount(pathname: string, organisationId: string): boolean {
-	if (isPublicPage(pathname) || openPaths.has(pathname)) return true;
-	if (openPrefixes.some((prefix) => pathname.startsWith(prefix))) return true;
+	const isPublic = isPublicPage(pathname);
+	if (isPublic || openPaths.has(pathname)) return true;
+	const isUnderOpenPrefix = openPrefixes.some((prefix) => pathname.startsWith(prefix));
+	if (isUnderOpenPrefix) return true;
 	const businessPrefix = `/organisations/${organisationId}/`;
 	return ownBusinessSections.some((section) => pathname.startsWith(`${businessPrefix}${section}`));
 }

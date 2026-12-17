@@ -9,8 +9,13 @@ type Held = { organisationId: string; input: ActionInput };
 
 const pageFilings: Record<string, (input: ActionInput) => number> = {
 	file_business_brain_page: () => 1,
-	file_business_brain_pages: (input) => (Array.isArray(input.pages) ? input.pages.length : 0)
+	file_business_brain_pages: (input) => countOfPages(input.pages)
 };
+
+function countOfPages(pages: unknown): number {
+	if (!Array.isArray(pages)) return 0;
+	return pages.length;
+}
 
 const fileGrant = 'grant_business_brain_file_upload';
 

@@ -11,6 +11,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 const seeOther = 303;
 const badRequest = 400;
+const signInThenOpening = `/account/sign-in?next=${encodeURIComponent(openYourBusinessPath)}`;
 const alreadyLetIn = 'Your login is already let in to Your Business Today, so it opens no business of its own here.';
 
 function givenValues(formData: FormData): Record<string, string> {
@@ -19,8 +20,9 @@ function givenValues(formData: FormData): Record<string, string> {
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	const { user } = await locals.safeGetSession();
-	if (user === null) redirect(seeOther, `/account/sign-in?next=${encodeURIComponent(openYourBusinessPath)}`);
-	if (locals.heldOrganisationId) redirect(seeOther, heldAccountHomeOf(locals.heldOrganisationId));
+	if (user === null) redirect(seeOther, signInThenOpening);
+	const heldOrganisationId = locals.heldOrganisationId ?? null;
+	if (heldOrganisationId !== null) redirect(seeOther, heldAccountHomeOf(heldOrganisationId));
 	const companyQuery = url.searchParams.get(openingFields.companyQuery) ?? '';
 	return {
 		companyQuery,

@@ -4,21 +4,18 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 const company = { companyNumber: '01234567', name: 'ACME LTD' };
 
+const nameTaken = { data: null, error: { code: '23505' } };
+const created = { data: { id: 'new-organisation' }, error: null };
+
 function serviceWithNamesTaken(takenNames: string[]) {
 	const inserted: string[] = [];
-	const service = {
-		from: () => ({
-			insert: (row: { name: string }) => ({
-				select: () => ({
-					single: async () => {
-						if (takenNames.includes(row.name)) return { data: null, error: { code: '23505' } };
-						inserted.push(row.name);
-						return { data: { id: 'new-organisation' }, error: null };
-					}
-				})
-			})
-		})
+	const insertNamed = (row: { name: string }) => {
+		const isTaken = takenNames.includes(row.name);
+		if (!isTaken) inserted.push(row.name);
+		const answer = isTaken ? nameTaken : created;
+		return { select: () => ({ single: async () => answer }) };
 	};
+	const service = { from: () => ({ insert: insertNamed }) };
 	return { service: service as unknown as SupabaseClient, inserted };
 }
 

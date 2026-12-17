@@ -12,7 +12,9 @@
 	let { data, form } = $props();
 
 	const given = $derived(form?.given ?? {});
+	const companies = $derived(data.companies);
 	const hasSearched = $derived(data.companyQuery !== '');
+	const hasFoundCompanies = $derived(companies.length > 0);
 </script>
 
 <svelte:head>
@@ -24,15 +26,15 @@
 	<PageTitle>Open your business</PageTitle>
 	<p class="text-ink-muted">{openingIntroduction}</p>
 	<CompanySearchForm companyQuery={data.companyQuery} returnPath={data.returnPath} />
-	{#if hasSearched && data.companies.length === 0}
+	{#if hasSearched && !hasFoundCompanies}
 		<p class="text-ink-muted">{noCompanyFound}</p>
 	{/if}
 	<h2 class="font-display text-xl text-ink">{firstTermsTitle}</h2>
 	<p class="text-sm text-ink-faint">Version {data.termsVersion}</p>
 	<FirstTermsWording sections={selfConnectedFirstTermsSections} />
 	<FormOutcomeNote message={form?.message} />
-	{#if data.companies.length > 0}
-		<OpeningForm companies={data.companies} {given} returnPath={data.returnPath} />
+	{#if hasFoundCompanies}
+		<OpeningForm {companies} {given} returnPath={data.returnPath} />
 	{/if}
 	<p class="text-sm text-ink-muted">
 		Rather talk to a person first?
