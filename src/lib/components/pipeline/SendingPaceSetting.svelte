@@ -4,7 +4,7 @@
 	import SendingOptionRow from './SendingOptionRow.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { dailyPaceField, dailyPaceLimits, describeDailyPace } from '$lib/data/approaches/sendingPace';
-	import { inputClasses } from '$lib/components/site/formStyles';
+	import FormField from '$lib/components/site/FormField.svelte';
 
 	let { dailyPace }: { dailyPace: number | null } = $props();
 
@@ -14,11 +14,10 @@
 </script>
 
 <SendingOptionRow {title} {description}>
-	<form method="POST" action="?/pace" use:enhance={tracker.submit()} class="flex items-center gap-2">
-		<label class="flex items-center gap-1 text-xs text-ink-subtle">
-			A day
-			<input type="number" name={dailyPaceField} min={dailyPaceLimits.fewest} max={dailyPaceLimits.most} step="1" value={dailyPace ?? ''} class={['w-20', inputClasses]} />
-		</label>
+	<form method="POST" action="?/pace" use:enhance={tracker.submit()} class="flex items-end gap-2">
+		<FormField label="Emails a day">
+			<input type="number" name={dailyPaceField} min={dailyPaceLimits.fewest} max={dailyPaceLimits.most} step="1" value={dailyPace ?? ''} />
+		</FormField>
 		<Button type="submit" look="secondary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Setting…">Set the pace</Button>
 	</form>
 </SendingOptionRow>

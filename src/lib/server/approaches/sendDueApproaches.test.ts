@@ -3,16 +3,7 @@ import { noneSent } from '$lib/data/approaches/describeSending';
 import { sendDueApproaches } from './sendDueApproaches';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-const fake = vi.hoisted(() => ({
-	ready: [] as string[],
-	linedUp: new Map<string, string | null>(),
-	sendOnByFirm: new Map<string, string>(),
-	dailyPace: null as number | null,
-	isAutomatic: false,
-	sentToday: 0,
-	sentTo: [] as string[],
-	senders: [] as string[]
-}));
+const fake = vi.hoisted(() => ({ ready: [] as string[], linedUp: new Map<string, string | null>(), sendOnByFirm: new Map<string, string>(), dailyPace: null as number | null, isAutomatic: false, sentToday: 0, sentTo: [] as string[], senders: [] as string[] }));
 
 const todaysLimit = 25;
 const james = 'james';

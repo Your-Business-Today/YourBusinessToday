@@ -20,7 +20,7 @@
 	const { isAutomatic } = $derived(sending.sending);
 	const roomToday = $derived(roomLeftToday(sending.limit, sending.sentToday));
 	const draftedCount = $derived(readyCount - linedUpCount);
-	const roomAtPace = $derived(roomLeftToday(limitAtPace(sending.limit, sending.sending.dailyPace), sending.sentToday));
+	const roomAtPace = $derived(roomLeftToday(limitAtPace(sending.limit, sending.dailyPace), sending.sentToday));
 	const roomToLineUp = $derived(Math.max(0, Math.min(roomAtPace - linedUpCount, draftedCount)));
 	const linedUpStanding = $derived({ linedUpCount, isAutomatic, nextSending });
 	const standing = $derived(describeLinedUpStanding(linedUpStanding));

@@ -39,10 +39,11 @@ export async function sendDueApproaches(supabase: SupabaseClient, now: Date = ne
 	const roomToday = roomLeftToday(limitAtPace(today.limit, sending.dailyPace), today.sentToday);
 	const share = shareOfDue(due, roomToday, sendingsLeft);
 	if (share === 0) return quiet(nothingDue);
-	const [firstDue] = due.inOrder;
+	const { inOrder } = due;
+	const [firstDue] = inOrder;
 	const sender = linedUpBy.get(firstDue) ?? sending.switchedBy;
 	if (sender === null) return quiet(nobodyToSendAs);
-	const tally = await sendApproaches(supabase, await readSendableDrafts(supabase, due.inOrder.slice(0, share)), sender);
-	const stillDue = due.inOrder.length - tally.sent;
+	const tally = await sendApproaches(supabase, await readSendableDrafts(supabase, inOrder.slice(0, share)), sender);
+	const stillDue = inOrder.length - tally.sent;
 	return { rowsWritten: tally.sent, resumeMarker: noMarker, note: `${describeSending(tally)} ${stillDue} still due in the sendings to come.`, isFinished: true };
 }

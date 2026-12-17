@@ -14,7 +14,7 @@
 	const isAllTicked = $derived(tickedCount === shown.length);
 </script>
 
-<form method="POST" action="?/lineUpTicked" use:enhance={tracker.submit(() => ticked.clear())} class="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2">
+<form method="POST" action="?/lineUpTicked" use:enhance={tracker.submit(() => ticked.clear())} class="flex flex-wrap items-end gap-2 border-b border-line px-4 py-2">
 	{#each tickedShown as companyNumber (companyNumber)}
 		<input type="hidden" name="companyNumber" value={companyNumber} />
 	{/each}

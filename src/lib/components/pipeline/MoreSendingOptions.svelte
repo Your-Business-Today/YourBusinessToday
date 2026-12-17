@@ -22,6 +22,6 @@
 	{#if readyCount > roomToday}
 		<SendOverLimit {readyCount} {roomToday} />
 	{/if}
-	<SendingPaceSetting dailyPace={sending.sending.dailyPace} />
+	<SendingPaceSetting dailyPace={sending.dailyPace} />
 	<AutomaticSendingSwitch sending={sending.sending} {readyCount} {isAdmin} />
 </div>
