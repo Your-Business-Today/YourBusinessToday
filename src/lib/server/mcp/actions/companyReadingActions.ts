@@ -20,7 +20,8 @@ import { approachTestActions } from './approachTestActions';
 import { approachCloseActions } from './approachCloseActions';
 import { prospectLinkActions } from './prospectLinkActions';
 import { approachReplyActions } from './approachReplyActions';
+import { heldReplyActions } from './heldReplyActions';
 import type { McpAction } from '../actionTypes';
 
 /** What staff read about any company before an approach: its cash from the accounts, who is behind it, a whole territory screened for cash, and the firms YBT picked by itself. */
-export const companyReadingActions: McpAction[] = [...accountsReadingActions, ...companyConnectionActions, ...cashScreenActions, ...cashScreenReadingActions, ...pickedProspectActions, ...prospectResearchActions, ...prospectSummaryActions, ...approachRankingActions, ...approachDiscussionActions, ...pipelineActions, ...pipelinePromptActions, ...pipelineSendingActions, ...approachLineUpActions, ...prospectContextActions, pickMoreProspectsAction, ...approachActions, ...approachRedraftActions, ...approachAddressActions, ...approachTestActions, ...approachCloseActions, ...approachReplyActions, ...prospectLinkActions];
+export const companyReadingActions: McpAction[] = [...accountsReadingActions, ...companyConnectionActions, ...cashScreenActions, ...cashScreenReadingActions, ...pickedProspectActions, ...prospectResearchActions, ...prospectSummaryActions, ...approachRankingActions, ...approachDiscussionActions, ...pipelineActions, ...pipelinePromptActions, ...pipelineSendingActions, ...approachLineUpActions, ...prospectContextActions, pickMoreProspectsAction, ...approachActions, ...approachRedraftActions, ...approachAddressActions, ...approachTestActions, ...approachCloseActions, ...approachReplyActions, ...heldReplyActions, ...prospectLinkActions];

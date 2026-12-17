@@ -28,14 +28,14 @@ export async function markReplyForwarded(supabase: SupabaseClient, replyId: stri
 	if (error) throw error;
 }
 
+function heldRow(heldBecause: HeldReason) {
+	return { held_because: heldBecause, approach_id: null, company_number: null };
+}
+
+/** Puts the reply on its approach and firm, or holds it with the reason, and says when it was placed. */
 export async function markReplyPlaced(supabase: SupabaseClient, replyId: string, placing: ReplyPlacing): Promise<void> {
-	const placed =
-		'heldBecause' in placing
-			? { held_because: placing.heldBecause }
-			: {
-					approach_id: placing.approachId,
-					company_number: placing.companyNumber
-				};
+	const isHeld = 'heldBecause' in placing;
+	const placed = isHeld ? heldRow(placing.heldBecause) : { approach_id: placing.approachId, company_number: placing.companyNumber, held_because: null };
 	const { error } = await supabase
 		.from(receivedRepliesTable)
 		.update({ ...placed, placed_at: new Date().toISOString() })
