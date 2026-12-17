@@ -57,7 +57,8 @@ function partnershipRefusal(identity: SubcontractorIdentity): string | null {
 /** The subcontractor to verify as given, under the supplier's name, each value checked against what HMRC takes, or the first refusal. */
 export function readSubcontractorIdentity(fields: IdentityFields, tradingName: string): SubcontractorIdentity | string {
 	const kind = String(fields.subcontractorKind ?? '');
-	if (!(subcontractorKinds as string[]).includes(kind)) return identityRefusals.kindNotKnown;
+	const isKnownKind = (subcontractorKinds as string[]).includes(kind);
+	if (!isKnownKind) return identityRefusals.kindNotKnown;
 	const identity: SubcontractorIdentity = {
 		kind: kind as SubcontractorKind,
 		tradingName: tradingName.trim(),
@@ -67,10 +68,10 @@ export function readSubcontractorIdentity(fields: IdentityFields, tradingName: s
 		partnershipName: String(fields.partnershipName ?? '').trim(),
 		partnershipUniqueTaxpayerReference: upperTextOf(fields, 'partnershipUniqueTaxpayerReference')
 	};
-	const { nationalInsuranceNumber, companyRegistrationNumber } = identity;
+	const { tradingName: name, uniqueTaxpayerReference, nationalInsuranceNumber, companyRegistrationNumber } = identity;
 	const refusals = [
-		cisPatterns.uniqueTaxpayerReference.test(identity.uniqueTaxpayerReference) ? null : identityRefusals.referenceNotTenDigits,
-		identity.tradingName.length <= longestSubcontractorName ? null : identityRefusals.nameTooLong,
+		cisPatterns.uniqueTaxpayerReference.test(uniqueTaxpayerReference) ? null : identityRefusals.referenceNotTenDigits,
+		name.length <= longestSubcontractorName ? null : identityRefusals.nameTooLong,
 		shapeRefusal(nationalInsuranceNumber, identityPatternSources.nationalInsuranceNumber, identityRefusals.insuranceNumberMisshapen),
 		shapeRefusal(companyRegistrationNumber, identityPatternSources.companyRegistrationNumber, identityRefusals.companyNumberMisshapen),
 		partnershipRefusal(identity)
