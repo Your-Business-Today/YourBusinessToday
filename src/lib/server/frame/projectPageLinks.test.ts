@@ -14,7 +14,8 @@ describe('organisationPageLinksFor', () => {
 			{ href: '/organisations/harbour/documents', label: 'Documents', icon: 'fileText', group: 'work' },
 			{ href: '/organisations/harbour/mailboxes', label: 'Mailboxes', icon: 'mail', group: 'work' },
 			{ href: '/organisations/harbour/profile', label: 'Business profile', icon: 'briefcase', group: 'work' },
-			{ href: '/businesses', label: 'Find a business', icon: 'handshake', group: 'work' }
+			{ href: '/businesses', label: 'Find a business', icon: 'handshake', group: 'work' },
+			{ href: '/businesses/swaps', label: 'Skill swap', icon: 'refresh', group: 'work' }
 		]);
 	});
 
