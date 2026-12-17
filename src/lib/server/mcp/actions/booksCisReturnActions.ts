@@ -4,11 +4,14 @@ import { describeCisContractor, describeCisReturnMonths } from '$lib/data/books/
 import { keepCisContractor, findCisContractor } from '$lib/server/books/cis/cisContractors';
 import { markCisReturnFiled, readCisReturn, readReturnMonthsToToday } from '$lib/server/books/cis/cisReturns';
 import { refuseWhen } from '$lib/server/books/booksRefusal';
+import { cisSubmissionWordsOf } from '$lib/data/books/cis/govTalk/cisReturnSubmission';
+import { findCisReturnSubmissions } from '$lib/server/books/cis/transactionEngine/cisReturnSubmissions';
 import { moduleAction } from '../organisationModuleGate';
 import { objectSchema, textField, type McpAction } from '../actionTypes';
 import { answerOrRefusal, booksRefusalOpenings } from './booksAnswer';
 import { booksOrganisationField } from './booksFields';
 import { taxMonthField } from './booksCisDeductionActions';
+import { booksCisHmrcActions } from './booksCisHmrcActions';
 
 const contractorFields = {
 	employerReference: textField('Leave out, or the employer’s PAYE reference as HMRC gave it, such as 123/AB45678'),
@@ -17,7 +20,8 @@ const contractorFields = {
 };
 
 const markOnlyOnTheirWord =
-	'Mark a return filed only when the person says it has been filed with HMRC, by them or their accountant; this does not file it. ' +
+	'Mark a return filed only when the person says it has been filed with HMRC, by them or their accountant; this does not file it ' +
+	'(send_cis_return_to_hmrc does). ' +
 	'Once marked, the month is locked: no bill with CIS taken can be paid into it.';
 
 export const booksCisReturnActions: McpAction[] = [
@@ -43,7 +47,11 @@ export const booksCisReturnActions: McpAction[] = [
 		guidance: 'Give the person the return as the answer says; a month with nobody paid is a nil return, which is still filed.',
 		inputSchema: objectSchema({ organisationId: booksOrganisationField, taxMonth: taxMonthField }, ['organisationId', 'taxMonth']),
 		run: async (caller, input, organisation) =>
-			answerOrRefusal(booksRefusalOpenings.reading, async () => describeCisReturn(organisation.name, await readCisReturn(caller.supabase, organisation.id, input.taxMonth)))
+			answerOrRefusal(booksRefusalOpenings.reading, async () => {
+				const cisReturn = await readCisReturn(caller.supabase, organisation.id, input.taxMonth);
+				const submissions = await findCisReturnSubmissions(caller.supabase, organisation.id);
+				return `${describeCisReturn(organisation.name, cisReturn)}\n${cisSubmissionWordsOf(submissions.get(cisReturn.taxMonth) ?? null)}`;
+			})
 	}),
 	moduleAction('books', {
 		name: 'mark_cis_return_filed',
@@ -74,5 +82,6 @@ export const booksCisReturnActions: McpAction[] = [
 				await keepCisContractor(caller.supabase, organisation.id, contractor as CisContractor);
 				return `Kept ${organisation.name}'s CIS references. ${describeCisContractor(contractor as CisContractor)}`;
 			})
-	})
+	}),
+	...booksCisHmrcActions
 ];

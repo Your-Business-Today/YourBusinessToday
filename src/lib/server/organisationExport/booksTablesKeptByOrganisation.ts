@@ -57,6 +57,7 @@ export const booksTablesKeptByOrganisation = [
 	'books_cis_deductions',
 	'books_cis_contractors',
 	'books_cis_returns',
+	'books_cis_return_submissions',
 	'books_service_costs',
 	'books_service_payers'
 ];
