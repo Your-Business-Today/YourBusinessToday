@@ -4,6 +4,7 @@
 	import FlashMessage from '$lib/components/workspace/FlashMessage.svelte';
 	import BooksPressButton from '$lib/components/books/BooksPressButton.svelte';
 	import CisReturnLinesTable from '$lib/components/books/CisReturnLinesTable.svelte';
+	import CisHmrcPanel from '$lib/components/books/CisHmrcPanel.svelte';
 	import { framePageLabels } from '$lib/components/frame/moduleFolders';
 	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import { formatBritishDate, formatUkDateTime } from '$lib/data/britishDate';
@@ -15,7 +16,7 @@
 
 	let { data, form } = $props();
 
-	const { booksOrganisation, cisReturn, canMarkFiled } = $derived(data);
+	const { booksOrganisation, cisReturn, canMarkFiled, submission, canSendToHmrc, isWaitingForHmrc, transactionEngineNotSetUp } = $derived(data);
 	const { taxMonth, contractor, lines, totals, isNil, returnDueOn, paymentDueOn, filed } = $derived(cisReturn);
 	const title = $derived(`CIS300 for ${describeTaxMonth(taxMonth)}`);
 	const crumbs = $derived([{ label: framePageLabels.cisReturns, href: booksCisReturnsPathOf(booksOrganisation.id) }]);
@@ -47,6 +48,7 @@
 	<DashboardPanel title="Subcontractors paid" count={lines.length}>
 		<CisReturnLinesTable {lines} hrefOf={supplierHrefOf} />
 	</DashboardPanel>
+	<CisHmrcPanel {submission} {canSendToHmrc} {isWaitingForHmrc} notSetUp={transactionEngineNotSetUp} {isNil} />
 	{#if canMarkFiled}
 		<DashboardPanel title="Filed with HMRC?">
 			<div class="grid gap-3 p-6 text-sm">
