@@ -13,6 +13,7 @@ export type GovTalkAnswer = {
 	pollIntervalSeconds: number;
 	errors: GovTalkError[];
 	body: string;
+	bodyXml: string;
 };
 
 const standings: string[] = Object.values(GovTalkStanding);
@@ -28,6 +29,7 @@ export function govTalkAnswerOf(xml: string): GovTalkAnswer | string {
 	if (!standings.includes(standing)) return `The Transaction Engine's answer has no Qualifier YBT knows: "${standing}".`;
 	const pollTag = /<(?:\w+:)?ResponseEndPoint\b([^>]*)>([^<]*)</.exec(xml);
 	const interval = Number(/PollInterval=["“”]?(\d+)/.exec(pollTag?.[1] ?? '')?.[1] ?? smallestPollIntervalSeconds);
+	const bodyXml = firstOf(xml, 'Body');
 	const errors = allOf(xml, 'Error').map((error) => ({ number: textOf(firstOf(error, 'Number')), text: textOf(firstOf(error, 'Text')) }));
 	return {
 		standing: standing as GovTalkStanding,
@@ -35,7 +37,8 @@ export function govTalkAnswerOf(xml: string): GovTalkAnswer | string {
 		pollAddress: pollTag?.[2]?.trim() || null,
 		pollIntervalSeconds: Math.max(interval, smallestPollIntervalSeconds),
 		errors,
-		body: textOf(firstOf(xml, 'Body'))
+		body: textOf(bodyXml),
+		bodyXml
 	};
 }
 

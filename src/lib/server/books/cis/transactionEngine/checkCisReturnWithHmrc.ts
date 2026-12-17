@@ -1,14 +1,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { CisSubmissionStanding, type CisReturnSubmission } from '$lib/data/books/cis/govTalk/cisReturnSubmission';
 import { GovTalkClass } from '$lib/data/books/cis/govTalk/govTalkMessage';
-import { govTalkDeleteXmlOf, govTalkPollXmlOf } from '$lib/data/books/cis/govTalk/govTalkFollowUps';
-import { GovTalkStanding, govTalkErrorWordsOf, type GovTalkAnswer } from '$lib/data/books/cis/govTalk/govTalkAnswer';
+import { GovTalkStanding } from '$lib/data/books/cis/govTalk/govTalkAnswer';
 import { taxMonthRefusal, type TaxMonth } from '$lib/data/books/cis/taxMonths';
 import { BooksRefusal, refuseWhen } from '$lib/server/books/booksRefusal';
 import { markCisReturnFiled } from '../cisReturns';
 import { findCisReturnSubmissions, keepCisReturnAnswer } from './cisReturnSubmissions';
-import { postToTransactionEngine } from './transactionEngine';
-import { testTransactionEngine } from './transactionEngineAccess';
+import { clearFromTransactionEngine, keptAnswerOf, pollTransactionEngine } from './transactionEngineAnswers';
 
 /** Whose return HMRC is asked about: the organisation's books, the tax month and who asks. */
 export type CisReturnCheck = { organisationId: string; taxMonth: unknown; accountId: string };
@@ -29,17 +27,12 @@ export async function checkCisReturnWithHmrc(supabase: SupabaseClient, check: Ci
 	if (submission === null || submission.standing !== CisSubmissionStanding.waiting) throw new BooksRefusal(nothingWaiting);
 	const { correlationId, pollAddress } = submission;
 	const held = { messageClass: GovTalkClass.monthlyReturn, correlationId };
-	const answer = await postToTransactionEngine(pollAddress ?? testTransactionEngine.pollAddress, govTalkPollXmlOf(held));
+	const answer = await pollTransactionEngine(held, pollAddress);
 	if (answer.standing === GovTalkStanding.acknowledged) return submission;
-	await keepAnswer(supabase, submission, answer);
-	if (answer.standing === GovTalkStanding.answered) await markCisReturnFiled(supabase, { organisationId, taxMonth, accountId });
-	await postToTransactionEngine(testTransactionEngine.submitAddress, govTalkDeleteXmlOf(held)).catch(() => null);
+	const kept = keptAnswerOf(answer);
+	await keepCisReturnAnswer(supabase, submission.id, kept);
+	if (kept.standing === CisSubmissionStanding.accepted) await markCisReturnFiled(supabase, { organisationId, taxMonth, accountId });
+	await clearFromTransactionEngine(held);
 	return (await findCisReturnSubmissions(supabase, organisationId)).get(taxMonth) as CisReturnSubmission;
 }
 
-async function keepAnswer(supabase: SupabaseClient, submission: CisReturnSubmission, answer: GovTalkAnswer): Promise<void> {
-	const isAccepted = answer.standing === GovTalkStanding.answered;
-	const standing = isAccepted ? CisSubmissionStanding.accepted : CisSubmissionStanding.refused;
-	const hmrcAnswer = isAccepted ? answer.body : govTalkErrorWordsOf(answer.errors) || answer.body;
-	await keepCisReturnAnswer(supabase, submission.id, { standing, hmrcAnswer });
-}
