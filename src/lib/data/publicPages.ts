@@ -1,4 +1,5 @@
 import { caseStudyPath } from '$lib/data/caseStudies';
+import { connectYourClaudePath } from '$lib/data/connectYourClaude';
 import { complaintsPath } from '$lib/data/complaintsHandling';
 import { whatWeDoPath } from '$lib/data/consultancyOffer';
 import { newsletterPath } from '$lib/data/newsletterSignUp';
@@ -26,6 +27,7 @@ export const indexedPublicPagePaths = [
 	tradeReadyPaths.account,
 	'/demo',
 	'/contact',
+	connectYourClaudePath,
 	newsletterPath,
 	'/terms',
 	'/privacy',
