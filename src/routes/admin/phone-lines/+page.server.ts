@@ -4,12 +4,14 @@ import { requireUser } from '$lib/server/auth/requireUser';
 import { getOrganisations } from '$lib/server/organisations/getOrganisations';
 import { readLatestCalls } from '$lib/server/phoneLines/readLatestCalls';
 import { readPhoneLines } from '$lib/server/phoneLines/readPhoneLines';
+import { removePhoneLineClosure } from '$lib/server/phoneLines/removePhoneLineClosure';
 import { removePutThroughPerson } from '$lib/server/phoneLines/removePutThroughPerson';
 import { savePhoneLine } from '$lib/server/phoneLines/savePhoneLine';
+import { savePhoneLineClosure } from '$lib/server/phoneLines/savePhoneLineClosure';
 import { savePhoneLineRinging } from '$lib/server/phoneLines/savePhoneLineRinging';
 import { savePutThroughPerson } from '$lib/server/phoneLines/savePutThroughPerson';
 import { setTeamMailbox } from '$lib/server/phoneLines/setTeamMailbox';
-import { ringingWords } from '$lib/data/phoneLines/callWords';
+import { closureWords, ringingWords } from '$lib/data/phoneLines/callWords';
 import type { Actions, PageServerLoad } from './$types';
 
 const badRequest = 400;
@@ -40,6 +42,18 @@ export const actions = {
 		const saved = await savePhoneLineRinging(locals.supabase, await givenIn(request));
 		if (typeof saved === 'string') return fail(badRequest, { message: saved });
 		return { message: `Line ${saved.lineCode}: ${ringingWords(saved)}` };
+	},
+	addClosure: async ({ locals, request }) => {
+		await requireAdmin(locals);
+		const saved = await savePhoneLineClosure(locals.supabase, await givenIn(request));
+		if (typeof saved === 'string') return fail(badRequest, { message: saved });
+		return { message: `Line ${saved.lineCode} is closed ${closureWords(saved)}.` };
+	},
+	removeClosure: async ({ locals, request }) => {
+		await requireAdmin(locals);
+		const removed = await removePhoneLineClosure(locals.supabase, await givenIn(request));
+		if (typeof removed === 'string') return fail(badRequest, { message: removed });
+		return { message: `The closure for ${removed.reason} is taken off.` };
 	},
 	savePutThrough: async ({ locals, request }) => {
 		await requireAdmin(locals);

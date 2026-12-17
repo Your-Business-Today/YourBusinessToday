@@ -1,4 +1,5 @@
-import type { PhoneLineRinging } from './phoneLine';
+import { formatBritishDate } from '$lib/data/britishDate';
+import type { PhoneLineClosure, PhoneLineRinging } from './phoneLine';
 import { CallWays, type CallWay } from './callWay';
 import { CallOutcomes, type CallOutcome } from './phoneLineCall';
 
@@ -28,6 +29,14 @@ export function ringingWords(ringing: PhoneLineRinging): string {
 	if (ringing.ringSeconds === null) return 'Ellie answers every call straight away.';
 	return (
 		`Rings the team for ${ringing.ringSeconds} seconds, Monday to Friday ${ringing.opensAt} to ${ringing.closesAt}, ` +
-		'then Ellie takes the call. Out of hours and on bank holidays Ellie answers straight away.'
+		'then Ellie takes the call. Out of hours, on bank holidays and on days the line is closed Ellie answers straight away.'
 	);
+}
+
+/** The days a line is closed and why: "24 Dec 2026 to 1 Jan 2027, Christmas shutdown". */
+export function closureWords(closure: Omit<PhoneLineClosure, 'id'>): string {
+	const firstDay = formatBritishDate(closure.firstDay);
+	const isOneDay = closure.firstDay === closure.lastDay;
+	const days = isOneDay ? firstDay : `${firstDay} to ${formatBritishDate(closure.lastDay)}`;
+	return `${days}, ${closure.reason}`;
 }

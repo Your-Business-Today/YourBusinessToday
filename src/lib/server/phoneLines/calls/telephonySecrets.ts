@@ -14,3 +14,8 @@ export function twilioAuthToken(): string | null {
 export function voiceAgentKey(): string | null {
 	return secretOrNothing(env.VAPI_PRIVATE_KEY);
 }
+
+/** The Twilio account's id (TWILIO_ACCOUNT_SID); null until set, so no text is sent after a call. */
+export function twilioAccountSid(): string | null {
+	return secretOrNothing(env.TWILIO_ACCOUNT_SID);
+}

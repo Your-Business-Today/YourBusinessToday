@@ -36,7 +36,8 @@ const madeUpLine: MadeUpRow = {
 			added_at: '2026-12-01T09:01:00Z'
 		}
 	],
-	team_mailboxes: [{ team: 'accounts', mailbox: 'accounts@harbourlane.example' }]
+	team_mailboxes: [{ team: 'accounts', mailbox: 'accounts@harbourlane.example' }],
+	closures: [{ id: '58585858-5858-4858-8858-000000000031', first_day: '2026-12-24', last_day: '2027-01-01', reason: 'Christmas shutdown' }]
 };
 
 const madeUpCalls: MadeUpRow[] = [

@@ -1,4 +1,4 @@
-/** The limits of phone_lines, phone_line_put_throughs and phone_line_team_mailboxes (0481), stated once for the form, the connector and the migration. */
+/** The limits of phone_lines, its put-throughs and team mailboxes (0481), ringing (0498) and closures (0503), stated once for the form, the connector and the migration. */
 export const phoneLineLimits = {
 	longestLineCode: 20,
 	longestName: 120,
@@ -9,7 +9,8 @@ export const phoneLineLimits = {
 	shortestRingSeconds: 5,
 	longestRingSeconds: 60,
 	longestMissedCallGreeting: 1000,
-	longestVoiceAgentId: 64
+	longestVoiceAgentId: 64,
+	longestClosureReason: 120
 } as const;
 
 export const phoneLinePatterns = {
@@ -19,6 +20,7 @@ export const phoneLinePatterns = {
 	team: /^[a-z]+(_[a-z]+)*$/,
 	timeOfDay: /^([01][0-9]|2[0-3]):[0-5][0-9]$/,
 	voiceAgentId: /^[A-Za-z0-9_-]+$/,
+	day: /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/,
 	uuid: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 } as const;
 
@@ -38,7 +40,11 @@ export const phoneLineFields = {
 	closesAt: 'closesAt',
 	missedCallGreeting: 'missedCallGreeting',
 	voiceAgentNumberId: 'voiceAgentNumberId',
-	voiceAgentAssistantId: 'voiceAgentAssistantId'
+	voiceAgentAssistantId: 'voiceAgentAssistantId',
+	closureId: 'closureId',
+	firstDay: 'firstDay',
+	lastDay: 'lastDay',
+	reason: 'reason'
 } as const;
 
 /** The same shapes for a form's pattern attribute, which anchors them itself. */

@@ -17,9 +17,9 @@ export function ringGroupOf(line: PhoneLine): string[] {
 
 /** How a call to the line goes at a moment: the agent alone when the line rings nobody first, else by the office's hours. */
 export function wayForCall(line: PhoneLine, moment: Date): CallWay {
-	const { ringing } = line;
+	const { ringing, closures } = line;
 	const ringGroup = ringGroupOf(line);
 	const isRingingSetUp = ringing.ringSeconds !== null && ringGroup.length > 0;
 	if (!isRingingSetUp) return CallWays.agentOnly;
-	return isOfficeOpen(ringing, moment) ? CallWays.rangTheTeam : CallWays.outOfHours;
+	return isOfficeOpen(ringing, closures, moment) ? CallWays.rangTheTeam : CallWays.outOfHours;
 }
