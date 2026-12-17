@@ -4,7 +4,7 @@ import type { PageAgreement } from './pageAgreement';
 const listAddress = '/admin/ddb';
 const keptStreamId = 'EBQS13cR9q4';
 const keptStreamTitle = 'Add Google Sign-In to Your Juno App';
-const keptStreamDate = 'Streamed live on 22 Sept 2025';
+const keptStreamDate = 'Streamed live on 17 Nov 2025';
 const keptInTheRepository = 'Each transcript is a file kept in the repository, read here and never changed on the site.';
 
 export const adminDdbAgreement: PageAgreement = {
