@@ -61,7 +61,12 @@ describe('the connector holds back every door that keeps a lead’s own material
 		expect(await firstTermsRefusalOf('file_business_brain_page', fromAWebsite)).toBeNull();
 		expect(await firstTermsRefusalOf('file_workflow_map', { ...anOrganisation, sourceKind: sourceKind.told })).toBeNull();
 		expect(await firstTermsRefusalOf('grant_business_brain_file_upload', fromAWebsite)).toBe(heldBack);
-		expect(await firstTermsRefusalOf('start_workflow_map_run', fromAWebsite)).toBe(heldBack);
+		expect(await firstTermsRefusalOf('start_business_brain_domain_check', fromAWebsite)).toBe(heldBack);
+	});
+
+	it('lets the workflow map run and the domain run start, since they draft from what was told and what is public', async () => {
+		expect(await firstTermsRefusalOf('start_workflow_map_run', anOrganisation)).toBeNull();
+		expect(await firstTermsRefusalOf('start_business_brain_domain_run', anOrganisation)).toBeNull();
 	});
 
 	it('says what can be kept now when it refuses a filing of their own systems', async () => {
@@ -71,6 +76,6 @@ describe('the connector holds back every door that keeps a lead’s own material
 
 	it('refuses a held action at the dispatcher, before it runs', async () => {
 		const caller = { ...anAdministrator, accountId: '', supabase: {} } as unknown as McpCaller;
-		expect(await runAction(caller, 'start_workflow_map_run', anOrganisation)).toBe(heldBack);
+		expect(await runAction(caller, 'grant_business_brain_file_upload', anOrganisation)).toBe(heldBack);
 	});
 });

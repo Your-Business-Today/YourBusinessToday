@@ -19,7 +19,8 @@ type RunPlace = { organisation: Organisation; standing: OnboardingStanding };
 
 /** What each step asks of the person's Claude: the run it hands out, never the run restated. */
 const nextStepWords: Record<OnboardingStep, (place: RunPlace) => string> = {
-	firstTerms: ({ standing }) => `${standing.firstTermsRefusal} Until then, talk with the person about what the business does and who does it, read nothing of its systems and file nothing.`,
+	firstTerms: ({ organisation, standing }) =>
+		`${standing.firstTermsRefusal} Until then, read nothing of its systems. A Before map can still be drafted from what the lead told us and what is public: call ${workflowMapRunActionName} with organisationId ${organisation.id} and follow what it answers.`,
 	connectors: ({ organisation }) =>
 		`Start a broad first conversation: ask what ${organisation.name} does, who does it and where its work is kept. List every connector switched on in this chat, read each read only, and say what it holds of the business in one sentence each, and which place the business names has no connector here. On the person's yes, record them with ${recordConnectorsActionName} (organisationId ${organisation.id}), then run this again.`,
 	domain: ({ organisation }) => `Call ${domainRunActionName} with organisationId ${organisation.id} and follow what it answers, then run this again.`,

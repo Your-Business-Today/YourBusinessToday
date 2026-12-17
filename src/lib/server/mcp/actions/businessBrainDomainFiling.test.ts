@@ -1,3 +1,4 @@
+import '$lib/server/testing/supabaseEnvironmentMocks';
 import './businessBrainJewelMocks';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { clientWork, clientWorkGlossary, contextMap, contractStack, fileDomain, invoicesPassed, job, linksKept, money, signedWord } from './businessBrainDomainFixtures';
