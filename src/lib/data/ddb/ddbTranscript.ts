@@ -27,7 +27,8 @@ export function parseDdbTranscript(markdown: string, fileName: string): DdbTrans
 	const [, frontMatter, body] = parts;
 	const fields = frontMatterFieldsOf(frontMatter);
 	const missingFields = requiredFields.filter((field) => (fields[field] ?? '') === '');
-	if (missingFields.length > 0) throw new Error(`${fileName} gives no ${missingFields.join(', ')} in its front matter.`);
+	const missingNames = missingFields.join(', ');
+	if (missingFields.length > 0) throw new Error(`${fileName} gives no ${missingNames} in its front matter.`);
 	const { videoId, title, streamed, url } = fields;
 	const expectedFileName = `${videoId}${markdownExtension}`;
 	if (fileName !== expectedFileName) throw new Error(`${fileName} holds video ${videoId}, so it is named ${expectedFileName}.`);

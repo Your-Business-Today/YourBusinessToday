@@ -1,12 +1,33 @@
 import { ddbVideoIdPattern } from '$lib/data/ddb/ddbTranscript';
-import { isPastTheEnd, mostCharactersPerPart, partOf, partRefusals, readCharacterCount, firstCharacter } from '$lib/data/ddb/transcriptPart';
+import { firstCharacter, isPastTheEnd, mostCharactersPerPart, partOf, partRefusals, readCharacterCount } from '$lib/data/ddb/transcriptPart';
 import { findDdbTranscript, listDdbTranscripts } from '$lib/server/ddb/ddbTranscripts';
 import { objectSchema, readText, textField } from '../actionTypes';
 import type { McpAction } from '../actionTypes';
 
+type TranscriptRequest = { videoId: string; offset: number; length: number };
+
 const leastLength = 1;
 const characterCountField = (description: string, minimum: number) => ({ type: 'integer', minimum, description });
 const videoIdRefusal = 'videoId is the eleven-character YouTube video id list_ddb_transcripts gives, such as EBQS13cR9q4. Nothing was read.';
+
+/** The stream and the part of its transcript asked for, or the refusal naming the input that does not fit. */
+function validateTranscriptRequest(input: Record<string, unknown>): TranscriptRequest | string {
+	const videoId = readText(input, 'videoId');
+	if (!ddbVideoIdPattern.test(videoId)) return videoIdRefusal;
+	const offset = readCharacterCount(input.offset, firstCharacter, firstCharacter);
+	if (offset === null) return partRefusals.offset;
+	const length = readCharacterCount(input.length, leastLength, mostCharactersPerPart);
+	if (length === null || length > mostCharactersPerPart) return partRefusals.length;
+	return { videoId, offset, length };
+}
+
+function readTranscriptPart({ videoId, offset, length }: TranscriptRequest) {
+	const transcript = findDdbTranscript(videoId);
+	if (transcript === null) return `DDB holds no transcript of video ${videoId}. list_ddb_transcripts names every one it holds.`;
+	const { text, ...summary } = transcript;
+	if (isPastTheEnd(text, offset)) return `The transcript of ${videoId} is ${text.length} characters long; offset ${offset} is past its end.`;
+	return { data: { ...summary, ...partOf(text, offset, length) } };
+}
 
 export const ddbTranscriptActions: McpAction[] = [
 	{
@@ -35,17 +56,9 @@ export const ddbTranscriptActions: McpAction[] = [
 			['videoId']
 		),
 		run: async (_caller, input) => {
-			const videoId = readText(input, 'videoId');
-			if (!ddbVideoIdPattern.test(videoId)) return videoIdRefusal;
-			const offset = readCharacterCount(input.offset, firstCharacter, firstCharacter);
-			if (offset === null) return partRefusals.offset;
-			const length = readCharacterCount(input.length, leastLength, mostCharactersPerPart);
-			if (length === null || length > mostCharactersPerPart) return partRefusals.length;
-			const transcript = findDdbTranscript(videoId);
-			if (transcript === null) return `DDB holds no transcript of video ${videoId}. list_ddb_transcripts names every one it holds.`;
-			const { text, ...summary } = transcript;
-			if (isPastTheEnd(text, offset)) return `The transcript of ${videoId} is ${text.length} characters long; offset ${offset} is past its end.`;
-			return { data: { ...summary, ...partOf(text, offset, length) } };
+			const request = validateTranscriptRequest(input);
+			if (typeof request === 'string') return request;
+			return readTranscriptPart(request);
 		}
 	}
 ];
