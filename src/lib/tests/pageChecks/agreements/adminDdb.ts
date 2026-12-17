@@ -2,9 +2,9 @@ import { madeUpStaffMember } from '../madeUp/madeUpStaffMember';
 import type { PageAgreement } from './pageAgreement';
 
 const listAddress = '/admin/ddb';
-const keptStreamId = 'EBQS13cR9q4';
-const keptStreamTitle = 'Add Google Sign-In to Your Juno App';
-const keptStreamDate = 'Streamed live on 17 Nov 2025';
+const keptStreamId = 'lvGM0jPmxEA';
+const keptStreamTitle = 'Passkeys Authentication Is Here';
+const keptStreamDate = 'Streamed live on 8 Sept 2025';
 const keptInTheRepository = 'Each transcript is a file kept in the repository, read here and never changed on the site.';
 
 export const adminDdbAgreement: PageAgreement = {
@@ -34,7 +34,7 @@ export const adminDdbTranscriptAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => madeUpStaffMember,
-			mustShow: [keptStreamTitle, keptStreamDate, '[0:00]'],
+			mustShow: [keptStreamTitle, keptStreamDate, '[0:02]'],
 			mustOffer: ['Watch on YouTube', 'DDB transcripts'],
 			rowsAreOnlyRead: keptInTheRepository
 		}

@@ -10,7 +10,7 @@ One markdown file per stream in `src/lib/server/ddb/transcripts/`, named for its
 ---
 videoId: EBQS13cR9q4
 title: Add Google Sign-In to Your Juno App
-streamed: Streamed live on 22 Sept 2025
+streamed: Streamed live on 17 Nov 2025
 url: https://www.youtube.com/watch?v=EBQS13cR9q4
 ---
 [0:00] Everybody welcome in this new episode of Juno Live. ...
@@ -21,7 +21,7 @@ url: https://www.youtube.com/watch?v=EBQS13cR9q4
 
 ## Adding a transcript
 
-Drop the file into the folder, named and laid out as above, and open a pull request. `ddbTranscripts.test.ts` reads every file there. The page check opens `/admin/ddb/EBQS13cR9q4`, so that stream stays in the folder or the agreement in `src/lib/tests/pageChecks/agreements/adminDdb.ts` moves to another.
+Drop the file into the folder, named and laid out as above, and open a pull request. `ddbTranscripts.test.ts` reads every file there. The page check opens `/admin/ddb/lvGM0jPmxEA`, a stream in which nobody says a word the check takes for code (`undefined`, `null`, a snake_case name), so that stream stays in the folder or the agreement in `src/lib/tests/pageChecks/agreements/adminDdb.ts` moves to another such stream.
 
 ## Reading them
 
