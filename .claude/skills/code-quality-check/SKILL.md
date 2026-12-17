@@ -38,6 +38,7 @@ Open `tools/refactor/audit-output/audit-report.md`. The score is only as good as
 
 ```
 git add README.md tools/refactor/refactor-plan.md tools/refactor/site-definition.md tools/refactor/rules.json
+git add tools/refactor/readability.md tools/refactor/readability.json 2>/dev/null || true
 git commit -m "Code quality <score>%: the score box and the refactoring plan"
 git push -u origin quality/check-<YYYY-MM-DD>
 gh pr create --base <base> --title "QUALITY: <score>% on <YYYY-MM-DD>" --body "<the three group scores, the five lowest elements, the first five steps of the plan>"

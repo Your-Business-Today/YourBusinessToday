@@ -16,7 +16,7 @@ from . import carried_duplication, report
 from .check_names import CheckName
 from .checks import (
     accessor_names, comments, conditions, connector_coverage, design_patterns, file_length,
-    function_names, function_shape, input_validation, magic_values, naming, orphans, prose, site_coverage,
+    function_names, function_shape, input_validation, magic_values, naming, orphans, prose, site_coverage, story,
 )
 from .inventory import file_areas, pages_and_widgets
 from .site import site_definition
@@ -48,6 +48,7 @@ def runChecks(repositoryRoot: Path, rules: dict, baselinePath: Path, isFast: boo
         results[result["name"]] = result
     results["fileAreas"] = file_areas.check(repositoryRoot, sourceFiles, rules)
     results["inputValidation"] = input_validation.check(repositoryRoot, sourceFiles, rules)
+    results[CheckName.story] = story.check(repositoryRoot)
     results[CheckName.duplication] = carried_duplication.reading(repositoryRoot, rules, baselinePath, isFast)
     return results
 

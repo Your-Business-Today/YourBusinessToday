@@ -16,6 +16,7 @@ from .worklist.function_usage import FunctionUsage
 from .worklist.pattern_steps import patternSteps
 from .worklist.render import renderPlan
 from .worklist.steps import breakoutSteps, utilitySteps
+from .worklist.story_steps import storySteps
 from .worklist.sweep_steps import sweepSteps
 from .worklist.unboxing_steps import unboxingSteps
 from .worklist.targets import describeTarget, worstFiles
@@ -32,6 +33,7 @@ def buildPlan(repositoryRoot: Path, audit: dict) -> dict:
     others = [target for target in targets if not target["isView"]]
     designPatterns = design_patterns.check(sourceFiles, rules)
     steps = [
+        *storySteps(audit),
         *unboxingSteps(audit),
         *adoptionSteps(audit),
         *breakoutSteps(views),
