@@ -449,7 +449,7 @@
       "src/routes/api/github-webhook/+server.ts",
       "src/routes/api/inbound-email/+server.ts",
       "src/routes/oauth/**/*.ts",
-      "src/routes/sign/**/*.ts", "src/routes/account/second-step/**/*.ts",
+      "src/routes/sign/**/*.ts", "src/routes/account/second-step/**/*.ts", "src/routes/open-your-business/**/*.ts",
       "src/routes/api/watch/*/+server.ts",
       "**/*.test.ts"
     ],

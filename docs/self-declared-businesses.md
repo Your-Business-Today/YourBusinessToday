@@ -4,6 +4,8 @@ Anyone can connect their own Claude from `/connect` without writing to us first.
 
 Accepting opens a **new** organisation for the company, named as Companies House names it (with the company number after it where the name is taken), puts the account on it as manager, switches its Business Brain on and keeps the acceptance in `self_declared_businesses` (0498). It never joins an organisation that already exists: staff link the two.
 
+Opening has no connector action, and `rules.json` records the page as exempt from the connector count: only an account still awaiting access can open a business, and the connector lets no such account in, so the connector can never be this door. It is the person's own acceptance of terms, as signing is.
+
 ## Held to its own business until staff link it
 
 While its row has no `linked_at`, the account is **held** to that organisation:
