@@ -8,16 +8,22 @@ import { readEveryRow } from './readEveryRow';
 import { readReadyRanks } from '$lib/server/approachRanking/rankWriter';
 import { readLinkGroups } from '$lib/server/prospectLinks/readLinkGroups';
 import { readSuppressedCompanies } from '$lib/server/register/registerWriter';
+import { readReceivedReplyFacts } from './readReceivedReplyFacts';
 
 type ApproachFacts = Pick<PipelineFacts, 'approachState' | 'isWrittenFromResearch' | 'subject' | 'sentAt' | 'draftedAt' | 'emailedCompanyNumber' | 'coveredCompanyNumbers'>;
 type ReplyFacts = Pick<PipelineFacts, 'hasReplied' | 'replySummary' | 'meetingAt'>;
 
-/** Every picked firm with what is known of its way through the pipeline, linked firms sharing one email and one reply, the newest picked first. */
+/**
+ * Every picked firm with what is known of its way through the pipeline, linked firms sharing one email and one reply,
+ * the newest picked first. A reply the site received moves a firm to Replied until someone records whether it wants
+ * to hear more; one that said no leaves it on the suppressed list.
+ */
 export async function readPipelineFacts(supabase: SupabaseClient): Promise<PipelineFacts[]> {
-	const [picked, approaches, replies, findingCounts, fits, suppressed, groups, ranks] = await Promise.all([
+	const [picked, approaches, replies, received, findingCounts, fits, suppressed, groups, ranks] = await Promise.all([
 		readEveryRow((first, last) => supabase.from('picked_prospects').select('company_number, picked_at, email').order('picked_at', { ascending: false }).range(first, last)),
 		readLatestApproaches(supabase),
 		readReplies(supabase),
+		readReceivedReplyFacts(supabase),
 		readFindingCounts(supabase),
 		readFits(supabase),
 		readSuppressedCompanies(supabase),
@@ -27,8 +33,11 @@ export async function readPipelineFacts(supabase: SupabaseClient): Promise<Pipel
 	const firms = picked.map((row) => {
 		const companyNumber = row.company_number as string;
 		const firm = { companyNumber, pickedAt: row.picked_at as string, hasEmail: (row.email ?? '') !== '' };
-		const kept = { findingCount: findingCounts.get(companyNumber) ?? 0, fit: fits.get(companyNumber) ?? null, isSuppressed: suppressed.has(companyNumber) };
-		return { ...firm, ...nothingYet, ...kept, ...approaches.get(companyNumber), readyRank: ranks.get(companyNumber) ?? null, ...replies.get(companyNumber) };
+		const isSuppressed = suppressed.has(companyNumber);
+		const kept = { findingCount: findingCounts.get(companyNumber) ?? 0, fit: fits.get(companyNumber) ?? null, isSuppressed };
+		const receivedReply = isSuppressed ? undefined : received.get(companyNumber);
+		const replied = { ...receivedReply, ...replies.get(companyNumber) };
+		return { ...firm, ...nothingYet, ...kept, ...approaches.get(companyNumber), readyRank: ranks.get(companyNumber) ?? null, ...replied };
 	});
 	return shareGroupFacts(firms, groups);
 }
