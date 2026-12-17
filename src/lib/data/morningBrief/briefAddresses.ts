@@ -4,6 +4,7 @@ export const briefPages = {
 	approvals: 'books/approvals',
 	payables: 'books/payables',
 	cashflow: 'books/cashflow',
+	deadlines: 'deadlines',
 	staff: 'staff',
 	chat: 'chat'
 } as const;
