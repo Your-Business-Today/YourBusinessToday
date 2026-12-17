@@ -57,7 +57,8 @@ export const adminPhoneLinesAgreement: PageAgreement = {
 				'Latest calls',
 				'Missed, to Ellie'
 			],
-			mustOffer: ['Take Duty mobile off', 'Change how it rings the team', 'Set up the line', 'Add them to the line', "Set the team's mailbox", 'Admin']
+			mustOffer: ['Take Duty mobile off', 'Change how it rings the team', 'Set up the line', 'Add them to the line', "Set the team's mailbox", 'Admin'],
+			rowsAreOnlyRead: 'The latest calls are the log of what happened to each call, kept to be read and never changed.'
 		},
 		{
 			name: 'with no line held yet',

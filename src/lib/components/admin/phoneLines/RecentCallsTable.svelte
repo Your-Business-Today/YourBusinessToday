@@ -10,9 +10,9 @@
 
 	const columns: RecordsColumn<PhoneLineCall>[] = [
 		{ key: 'startedAt', label: 'When', sortValue: (call) => call.startedAt },
-		{ key: 'lineCode', label: 'Line' },
+		{ key: 'lineCode', label: 'Line', isWideOnly: true },
 		{ key: 'caller', label: 'Caller', isWideOnly: true },
-		{ key: 'way', label: 'Way' },
+		{ key: 'way', label: 'Way', isWideOnly: true },
 		{ key: 'outcome', label: 'Outcome' },
 		{ key: 'answeredBy', label: 'Answered by' }
 	];
@@ -27,9 +27,9 @@
 >
 	{#snippet cells(call)}
 		<RecordsCell>{formatUkDateTime(call.startedAt)}</RecordsCell>
-		<RecordsCell>{call.lineCode}</RecordsCell>
+		<RecordsCell isWideOnly>{call.lineCode}</RecordsCell>
 		<RecordsCell isWideOnly>{call.caller}</RecordsCell>
-		<RecordsCell>{callWayWords(call.way)}</RecordsCell>
+		<RecordsCell isWideOnly>{callWayWords(call.way)}</RecordsCell>
 		<RecordsCell>{callOutcomeWords(call.outcome)}</RecordsCell>
 		<RecordsCell>{call.answeredBy ?? ''}</RecordsCell>
 	{/snippet}
