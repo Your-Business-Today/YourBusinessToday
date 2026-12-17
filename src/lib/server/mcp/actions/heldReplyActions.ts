@@ -1,7 +1,7 @@
 import { describeHeldReplies } from '$lib/data/receivedReplies/heldReply';
 import { objectSchema, readText, textField } from '../actionTypes';
 import { placeHeldReply } from '$lib/server/receivedReplies/placeHeldReply';
-import { readHeldReplies } from '$lib/server/receivedReplies/readHeldReplies';
+import { findHeldReplies } from '$lib/server/receivedReplies/findHeldReplies';
 import type { McpAction } from '../actionTypes';
 
 const placeGuidance =
@@ -20,7 +20,7 @@ export const heldReplyActions: McpAction[] = [
 			'the replies the site received that moved no firm, each with its id, who sent it, when, its first line and why it is held: no approach matched, several firms matched, or an automatic reply',
 		guidance: 'The same reading is behind Held replies on the Pipeline at /clients/pipeline.',
 		inputSchema: objectSchema({}),
-		run: async (caller) => describeHeldReplies(await readHeldReplies(caller.supabase))
+		run: async (caller) => describeHeldReplies(await findHeldReplies(caller.supabase))
 	},
 	{
 		name: 'place_held_reply',
