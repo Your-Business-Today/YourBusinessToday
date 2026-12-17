@@ -48,7 +48,8 @@ describe("sending a month's CIS300 to HMRC's Transaction Engine", () => {
 		expect(body).toContain('<Class>IR-CIS-CIS300MR</Class>');
 		expect(body).toMatch(/<IRmark Type="generic">[A-Za-z0-9+/]{27}=<\/IRmark>/);
 		expect(body).toContain('<GatewayTest>1</GatewayTest>');
-		const [, , sent] = kept.mock.calls[0];
+		const { lastCall = [] } = kept.mock;
+		const [, , sent] = lastCall;
 		expect(sent).toMatchObject({ taxMonth: '2026-11', correlationId: '46DCD4CC7E194088B99857931C185829', standing: 'waiting', isTest: true });
 	});
 
