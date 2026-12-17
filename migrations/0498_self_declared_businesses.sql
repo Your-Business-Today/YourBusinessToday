@@ -1,4 +1,4 @@
--- 0497: an account nobody invited opens one organisation for its own business, marked self-declared.
+-- 0498: an account nobody invited opens one organisation for its own business, marked self-declared.
 --
 -- Task "An uninvited account opens its own business" (808e79fb, story F1, 17 Dec 2026): "Done when a new account
 -- connects, accepts, and its Claude starts the onboarding run, and it can read no other business." One row is one

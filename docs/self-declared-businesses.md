@@ -2,7 +2,7 @@
 
 Anyone can connect their own Claude from `/connect` without writing to us first. An account nobody invited is no longer held at the contact page: it is sent to `/open-your-business`, carrying the page it asked for (the connector's sign-in, for one), where it finds its company on Companies House, reads the first terms for a business that connects by itself (`src/lib/data/selfDeclaredBusiness/selfConnectedFirstTerms.ts`) and accepts them.
 
-Accepting opens a **new** organisation for the company, named as Companies House names it (with the company number after it where the name is taken), puts the account on it as manager, switches its Business Brain on and keeps the acceptance in `self_declared_businesses` (0497). It never joins an organisation that already exists: staff link the two.
+Accepting opens a **new** organisation for the company, named as Companies House names it (with the company number after it where the name is taken), puts the account on it as manager, switches its Business Brain on and keeps the acceptance in `self_declared_businesses` (0498). It never joins an organisation that already exists: staff link the two.
 
 ## Held to its own business until staff link it
 

@@ -3,7 +3,7 @@ import { firstTermsFields, validateFirstTermsAcceptance, type FirstTermsAcceptan
 /** Where an account nobody invited names its company and accepts the first terms for a business that connects by itself. */
 export const openYourBusinessPath = '/open-your-business';
 
-/** The limits of self_declared_businesses (0497), stated once for the page, its form and the migration. */
+/** The limits of self_declared_businesses (0498), stated once for the page, its form and the migration. */
 export const openingLimits = { companyNumberLength: 8, longestCompanyName: 160 } as const;
 
 export const openingFields = { companyNumber: 'companyNumber', companyQuery: 'companyQuery', ...firstTermsFields } as const;
