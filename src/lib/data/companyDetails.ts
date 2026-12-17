@@ -8,6 +8,7 @@ export const companyDetails = {
 	websiteUrl: 'https://yourbusiness.today',
 	websiteHost: 'yourbusiness.today',
 	consultingEmail: 'consulting@yourbusiness.today',
+	repliesReceivedEmail: 'consulting@reply.yourbusiness.today',
 	vatNumber: null as string | null,
 	icoRegistrationNumber: 'ZC253740' as string | null
 };

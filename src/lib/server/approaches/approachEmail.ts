@@ -11,16 +11,17 @@ const oneClickPost = 'List-Unsubscribe=One-Click';
 
 /**
  * The approach as it leaves: the drafted words, then why we are writing, who we are and the line to stop any more, as
- * plain text alone, so there is no HTML for a tracking pixel or a rewritten link to sit in; replies come to consulting.
+ * plain text alone, so there is no HTML for a tracking pixel or a rewritten link to sit in; replies go to the reply
+ * address, the one the site receives once the inbound route is set up and consulting until then.
  */
-export function approachEmailOf(approach: ProspectApproach): TransactionalEmail {
+export function approachEmailOf(approach: ProspectApproach, replyAddress = companyDetails.consultingEmail): TransactionalEmail {
 	const footer = approachFooterOf(approach.firmName, optOutAddress(approach.optOutToken));
 	return {
 		from: approachSender,
 		to: approach.toEmail,
 		subject: approach.subject,
 		text: [paragraphsOf(approach.body), signatureDivider, footer].join(blankLine),
-		replyTo: companyDetails.consultingEmail,
+		replyTo: replyAddress,
 		headers: { 'List-Unsubscribe': `<${oneClickOptOutAddress(approach.optOutToken)}>`, 'List-Unsubscribe-Post': oneClickPost }
 	};
 }
