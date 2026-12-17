@@ -1,0 +1,19 @@
+import { projectDocumentAgreement } from './documentSigning';
+import { ideasAgreement } from './ideas';
+import { projectBoardAgreement } from './projectBoard';
+import { projectDeploysAgreement } from './projectDeploys';
+import { projectErrorsAgreement } from './projectErrors';
+import { projectStagedAgreement } from './projectStaged';
+import { projectsAgreement } from './projects';
+import type { PageAgreement } from './pageAgreement';
+
+/** The projects list, a project's board, deploys, errors, staged work and documents, and ideas. */
+export const projectAgreements: PageAgreement[] = [
+	projectsAgreement,
+	projectBoardAgreement,
+	projectDeploysAgreement,
+	projectErrorsAgreement,
+	projectStagedAgreement,
+	projectDocumentAgreement,
+	ideasAgreement
+];
