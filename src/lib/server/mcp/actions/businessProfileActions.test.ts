@@ -29,6 +29,7 @@ const { managing, placing, upserting, published } = vi.hoisted(() => ({ managing
 vi.mock('../organisationAccess', async (original) => ({ ...(await original<typeof import('../organisationAccess')>()), manageableOrganisation: managing }));
 vi.mock('$lib/server/postcodes/lookupPlace', () => ({ lookupPlace: placing }));
 vi.mock('$lib/server/businessProfiles/readBusinessProfiles', () => ({ readPublishedBusinessProfiles: published, readBusinessProfile: vi.fn() }));
+vi.mock('$lib/server/businessProfiles/readProfileReviews', () => ({ readReviewSummaries: async () => new Map([[harbour.id, { averageRating: 4.5, reviewCount: 2 }]]), readProfileReviews: vi.fn() }));
 caller.supabase = { from: () => ({ upsert: upserting }) } as unknown as McpCaller['supabase'];
 
 function run(actionName: string, input: Record<string, unknown>) {
@@ -74,6 +75,7 @@ describe('recommending businesses for a skill in a place', () => {
 		const answer = String(await run('find_business_profiles', { skill: 'builder', place: 'London' }));
 		expect(answer).toContain(`Harbour Lane Builders (organisationId ${harbour.id})`);
 		expect(answer).toContain('hello@harbourlane.example');
+		expect(answer).toContain('4.5 stars from 2 reviews');
 	});
 
 	it('says when nobody offers it there, and refuses a search with no skill or an unknown place', async () => {

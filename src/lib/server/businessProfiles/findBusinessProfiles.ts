@@ -4,6 +4,7 @@ import { businessProfileRefusals } from '$lib/data/businessProfiles/businessProf
 import { recommendBusinesses } from '$lib/data/businessProfiles/businessProfileMatch';
 import { lookupPlace, type NamedPlace } from '$lib/server/postcodes/lookupPlace';
 import { readPublishedBusinessProfiles } from './readBusinessProfiles';
+import { readReviewSummaries } from './readProfileReviews';
 
 /** What was asked for: a skill, and the town or postcode the work is in. */
 export type BusinessSearch = { skill: string; place: string };
@@ -17,5 +18,6 @@ export async function findBusinessProfiles(supabase: SupabaseClient, search: Bus
 	const place = await lookupPlace(search.place);
 	if (place === null) return { refusal: businessProfileRefusals.placeNotFound };
 	const profiles = await readPublishedBusinessProfiles(supabase);
-	return { place, recommended: recommendBusinesses(profiles, search.skill, place) };
+	const reviews = await readReviewSummaries(supabase, profiles.map(({ organisationId }) => organisationId));
+	return { place, recommended: recommendBusinesses(profiles, search.skill, place, reviews) };
 }
