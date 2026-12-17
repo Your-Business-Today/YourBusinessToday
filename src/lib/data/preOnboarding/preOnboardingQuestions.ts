@@ -1,96 +1,66 @@
 import { preOnboardingLimits } from './preOnboardingRules';
+import * as choices from './tapCardChoices';
 
-/** The kinds of typed box an answer is given in. */
-export const answerKinds = { number: 'number', choice: 'choice', text: 'text' } as const;
+/** A few typed words beside a card, for what its list does not hold; never required. */
+export type TypedBox = { key: string; label: string; longest: number };
 
-/** One typed box on the answers page: a number with its most, one of a list of choices, or a few words. */
-export type AnswerField =
-	| { key: string; label: string; kind: 'number'; most: number }
-	| { key: string; label: string; kind: 'choice'; choices: readonly string[] }
-	| { key: string; label: string; kind: 'text'; longest: number };
+/** One question on one screen: pick one, or tick several, of its choices, with "Not sure" always offered. */
+export type TapCard = { key: string; number: number; question: string; choices: readonly string[]; isMultiple: boolean; typedBox: TypedBox | null };
 
-/** One of the questions, about the business and its roles, never a named person; every one can be skipped. */
-export type PreOnboardingQuestion = { number: number; question: string; fields: AnswerField[] };
+const typedChoice = (key: string, label: string): TypedBox => ({ key, label, longest: preOnboardingLimits.longestTypedChoice });
 
-const mostPeople = 10000;
-const hoursInAWeek = 168;
-const mostMonthlySpend = 100000;
-const daysInAYear = 365;
+const pickOne = (number: number, key: string, question: string, options: readonly string[], typedBox: TypedBox | null = null): TapCard => ({
+	key,
+	number,
+	question,
+	choices: options,
+	isMultiple: false,
+	typedBox
+});
 
-const hours = (key: string, label: string): AnswerField => ({ key, label, kind: 'number', most: hoursInAWeek });
-const pounds = (key: string, label: string): AnswerField => ({ key, label, kind: 'number', most: mostMonthlySpend });
+const tickAll = (number: number, key: string, question: string, options: readonly string[], typedBox: TypedBox): TapCard => ({
+	...pickOne(number, key, question, options, typedBox),
+	isMultiple: true
+});
 
-export const salaryBands = ['Under £25,000', '£25,000 to £35,000', '£35,000 to £45,000', '£45,000 to £60,000', 'Over £60,000'] as const;
-export const jobsPerMonthBands = ['Fewer than 10', '10 to 50', '50 to 200', 'More than 200'] as const;
-export const jobValueBands = ['Under £500', '£500 to £5,000', '£5,000 to £50,000', 'Over £50,000'] as const;
-export const yesOrNo = ['Yes', 'No'] as const;
+const areaCard = (key: string, area: string): TapCard => pickOne(2, key, `How is ${area} going?`, choices.areaScores);
 
-/** The eight questions of the proposal of 1 Dec 2026, in any trade's words, each feeding a figure on the savings screen. */
-export const preOnboardingQuestions: PreOnboardingQuestion[] = [
-	{
-		number: 1,
-		question: 'How many people work in the business?',
-		fields: [
-			{ key: 'officeCount', label: 'In the office', kind: 'number', most: mostPeople },
-			{ key: 'fieldCount', label: 'Out on jobs or with customers', kind: 'number', most: mostPeople }
-		]
-	},
-	{
-		number: 2,
-		question: 'Roughly how many hours a week go on each of these?',
-		fields: [
-			hours('bookingHours', 'Booking work and appointments'),
-			hours('quotingHours', 'Quoting and estimating'),
-			hours('invoicingHours', 'Invoicing and chasing payment'),
-			hours('paperworkHours', 'Paperwork, reports and certificates'),
-			hours('customerUpdateHours', 'Answering customers asking where things stand'),
-			hours('copyingHours', 'Copying information from one system to another')
-		]
-	},
-	{
-		number: 3,
-		question: 'Which role does most of that, and what salary band is the role in?',
-		fields: [
-			{ key: 'busiestRole', label: 'The role, such as office manager', kind: 'text', longest: preOnboardingLimits.longestRole },
-			{ key: 'busiestRoleBand', label: 'Salary band', kind: 'choice', choices: salaryBands }
-		]
-	},
-	{
-		number: 4,
-		question: 'Which software do you pay for, and roughly how much a month? Leave blank what you do not have.',
-		fields: [
-			pounds('accountsSpend', 'Accounts (£ a month)'),
-			pounds('jobManagementSpend', 'Job or practice management (£ a month)'),
-			pounds('customerRecordsSpend', 'Customer records or CRM (£ a month)'),
-			pounds('schedulingSpend', 'Scheduling or bookings (£ a month)'),
-			pounds('formsSpend', 'Forms, documents or e-signing (£ a month)'),
-			pounds('otherSoftwareSpend', 'Anything else (£ a month)')
-		]
-	},
-	{
-		number: 5,
-		question: 'How many jobs a month, and what is a typical job worth?',
-		fields: [
-			{ key: 'jobsPerMonth', label: 'Jobs a month', kind: 'choice', choices: jobsPerMonthBands },
-			{ key: 'typicalJobValue', label: 'A typical job', kind: 'choice', choices: jobValueBands }
-		]
-	},
-	{
-		number: 6,
-		question: 'How many days from finishing a job to sending the invoice?',
-		fields: [{ key: 'daysToInvoice', label: 'Days', kind: 'number', most: daysInAYear }]
-	},
-	{
-		number: 7,
-		question: 'Are you planning to hire in the office in the next 12 months?',
-		fields: [
-			{ key: 'isHiring', label: 'Hiring', kind: 'choice', choices: yesOrNo },
-			{ key: 'hiringRole', label: 'For which role', kind: 'text', longest: preOnboardingLimits.longestRole }
-		]
-	},
-	{
-		number: 8,
-		question: 'What went wrong most recently, and what would you fix first?',
-		fields: [{ key: 'fixFirst', label: 'In a sentence', kind: 'text', longest: preOnboardingLimits.longestSentence }]
-	}
+/** The five areas of question 2, each scored on its own card; the highest score is the one to fix first. */
+export const scoredAreas = [
+	{ key: 'financeScore', area: 'Finance' },
+	{ key: 'operationsScore', area: 'Operations' },
+	{ key: 'salesScore', area: 'Sales' },
+	{ key: 'teamScore', area: 'Team' },
+	{ key: 'complianceScore', area: 'Compliance and deadlines' }
+] as const;
+
+/** Nigel's twelve questions of 16 Dec 2026, one card a screen, in bands and never about turnover, profit or salaries. */
+export const tapCards: TapCard[] = [
+	pickOne(1, 'reasonForContact', 'What made you get in touch?', choices.reasonsForContact, typedChoice('reasonForContactOther', 'What made you get in touch')),
+	...scoredAreas.map(({ key, area }) => areaCard(key, area.toLowerCase())),
+	pickOne(3, 'trade', 'What does your business do?', choices.trades, typedChoice('tradeOther', 'What the business does')),
+	pickOne(4, 'companyCount', 'How many companies do you trade through?', choices.companyCounts, typedChoice('companyNames', 'Their names, if you like')),
+	pickOne(5, 'officePeople', 'How many people work in the office?', choices.officePeopleBands),
+	pickOne(5, 'fieldPeople', 'How many work on site or on the road?', choices.fieldPeopleBands),
+	pickOne(6, 'jobsPerMonth', 'How many jobs or orders a month?', choices.jobsPerMonthBands),
+	pickOne(6, 'typicalJobValue', 'What is a typical job worth?', choices.jobValueBands),
+	pickOne(7, 'adminHours', "How many hours a week go on admin you'd rather not do: booking, quoting, invoicing, chasing, paperwork?", choices.adminHoursBands),
+	pickOne(8, 'adminDoneBy', 'Who does most of it?', choices.adminRoles),
+	tickAll(9, 'systems', 'Which systems do you use?', choices.systemsInUse, typedChoice('systemsNamed', "What's it called, and what does it do?")),
+	pickOne(10, 'daysToInvoice', 'How long from finishing a job to sending the invoice?', choices.daysToInvoiceBands),
+	tickAll(11, 'timeBackAreas', 'Where would you most like to gain time back?', choices.timeBackAreas, {
+		key: 'timeBackExample',
+		label: 'One quick example, if you like',
+		longest: preOnboardingLimits.longestSentence
+	}),
+	pickOne(12, 'decidedBy', 'Who decides on going ahead?', choices.deciders, typedChoice('decidedByOther', 'Who decides')),
+	pickOne(12, 'decisionTiming', 'Is a date driving it?', choices.decisionTimings, typedChoice('decisionDate', 'The date'))
 ];
+
+/** Who filled the cards in, asked on the last screen, so the lead's answers say whose they are. */
+export const filledInBy: TypedBox = { key: 'filledInBy', label: 'Your name and role', longest: preOnboardingLimits.longestRole };
+
+/** Every typed box on the page, the cards' and the last screen's. */
+export const typedBoxes: TypedBox[] = [...tapCards.flatMap((card) => (card.typedBox === null ? [] : [card.typedBox])), filledInBy];
+
+export const questionCount = tapCards.at(-1)?.number ?? 0;

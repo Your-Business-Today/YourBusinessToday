@@ -22,7 +22,7 @@ const signingRequest: MadeUpRow = {
 	sent_by: null, sent_at: sentAt, withdrawn_at: null, completed_at: null, signed_version_number: null, document_signers: [signerAwaited]
 };
 
-const answersTyped = { bookingHours: 6, quotingHours: 4, invoicingHours: 3, busiestRoleBand: '£25,000 to £35,000', jobManagementSpend: 120 };
+const answersTyped = { reasonForContact: 'Chasing money', adminHours: '11-20', adminDoneBy: 'Office manager', timeBackAreas: ['Quotes', 'Invoicing'] };
 
 export const madeUpMeetingId = '79797979-7979-4979-8979-000000000006';
 
