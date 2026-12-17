@@ -34,6 +34,16 @@
       "commands": [["python3", "-m", "tools.refactor.audit.run_audit", ".", "--output", "tools/refactor/audit-output", "--fast"]]
     },
     {
+      "tool": "run_readability_test",
+      "skill": "readability-test",
+      "title": "Run the readability test",
+      "sentences": ["Run the readability test", "read the code as prose", "does the code read as a story", "where does the story have a gap"],
+      "summary": "Read the code as prose, story by story, file by file and across files: every line that does not read as a sentence, every step a file's story skips, every place two parts contradict each other, every story a user would expect and nothing delivers. Read-only - no branch, no commit, no pull request, no score box. It finds the gaps; the person or a refactor round works them.",
+      "branch": null,
+      "writes": ["tools/refactor/readability.md", "tools/refactor/audit-output/"],
+      "commands": [["python3", "-m", "tools.refactor.audit.run_audit", ".", "--output", "tools/refactor/audit-output", "--fast"]]
+    },
+    {
       "tool": "run_refactor_round",
       "skill": "refactor-round",
       "title": "Refactor the repo",
@@ -78,7 +88,7 @@
       "skill": "project-setup",
       "title": "Set up the project",
       "sentences": ["Set up the project", "set up a new project", "add the project process", "set up Supabase and Vercel"],
-      "summary": "Set up a new project by its type, decided first: a business portal goes to the portal template (Blazor on Azure), a high volume SaaS to SvelteKit, Tailwind and TypeScript on Vercel with one Supabase project. Claude does the setup itself, through the CLIs signed in beside Claude Desktop or the Vercel and Supabase connectors, and follows the kit's steps rather than inventing any.",
+      "summary": "Set up a new project by its type, decided first: a business portal is stamped from the reference customer portal (Blazor on Azure), a high volume SaaS to SvelteKit, Tailwind and TypeScript on Vercel with one Supabase project. Claude does the setup itself, through the CLIs signed in beside Claude Desktop or the Vercel and Supabase connectors, and follows the kit's steps rather than inventing any.",
       "branch": "the task's feature/<slug> branch",
       "writes": ["the site's skeleton", "PROJECT.md", "supabase/migrations/", "the Supabase project", "Vercel variables", "GitHub settings and the SUPABASE_DB_URL secret"],
       "commands": []

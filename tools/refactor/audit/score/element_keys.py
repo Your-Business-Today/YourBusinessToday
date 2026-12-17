@@ -23,3 +23,4 @@ class ElementKey:
     unvalidatedWrites = "unvalidatedWrites"
     commandsWithoutConnector = "commandsWithoutConnector"
     commandsWithoutSite = "commandsWithoutSite"
+    storyFindings = "storyFindings"

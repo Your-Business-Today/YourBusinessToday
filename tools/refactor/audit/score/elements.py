@@ -9,8 +9,9 @@ from .. import figures
 from .element_keys import ElementKey
 
 BASELINE, PATTERNS, PROSE, WIDGETS = "Standard baseline checks", "Design pattern file count", "Prose", "Widget adoption"
-INPUTS, CONNECTOR = "Input validation", "Connector coverage"
+INPUTS, CONNECTOR, STORY = "Input validation", "Connector coverage", "Story"
 FILES_UNIT, FUNCTIONS_UNIT, BRANCHES_UNIT, THOUSAND_LINES_UNIT = "files", "functions", "branches", "thousand lines"
+STORY_UNIT = "thousand lines read"
 ONE = [figures.ONE]
 FILES = [figures.TOTAL_FILES]
 FUNCTIONS = [figures.TOTAL_FUNCTIONS]
@@ -53,6 +54,8 @@ ELEMENTS = [
             [figures.COMMANDS_WITHOUT_CONNECTOR], [figures.SITE_COMMANDS], "site commands", 0.5, 8),
     element(ElementKey.commandsWithoutSite, "Commands the connector offers that the site does not", CONNECTOR,
             [figures.COMMANDS_WITHOUT_SITE], [figures.CONNECTOR_COMMANDS], "connector commands", 0.5, 8),
+    element(ElementKey.storyFindings, "Places the code does not read as its story", STORY,
+            [figures.STORY_FINDINGS], [figures.STORY_THOUSAND_LINES_READ], STORY_UNIT, 5, 40),
 ]
 
 
