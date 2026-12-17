@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import Button from '$lib/components/site/Button.svelte';
+	import SendOnFields from './SendOnFields.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import type { TickedFirms } from '$lib/client/tickedFirms.svelte';
 
@@ -18,6 +19,7 @@
 		<input type="hidden" name="companyNumber" value={companyNumber} />
 	{/each}
 	{#if hasTicked}
+		<SendOnFields />
 		<Button type="submit" look="primary" isSaving={tracker.isSaving} isSaved={tracker.isSaved} savingLabel="Lining up…">Line up the {tickedCount} ticked</Button>
 		<Button look="ghost" onclick={() => ticked.clear()}>Clear</Button>
 	{/if}

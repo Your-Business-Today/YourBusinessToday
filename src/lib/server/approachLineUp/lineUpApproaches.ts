@@ -7,6 +7,9 @@ import { mostRowsShown } from '$lib/data/pipeline/pipelineView';
 import { readReadyOrder } from '$lib/server/approachRanking/readReadyOrder';
 import { readTodaysSending } from '$lib/server/approaches/readTodaysSending';
 import { roomLeftToday } from '$lib/data/approaches/sendingWarmUp';
+import { limitAtPace } from '$lib/data/approaches/sendingPace';
+import { noDayAsked, validateSendOn, type SendOnAsked } from '$lib/data/approaches/sendOnDay';
+import { readApproachSending } from '$lib/server/approaches/approachSending';
 
 /** The firm the email ready for the firm asked for is addressed to; or why there is none to line up. */
 async function findEmailedFirm(supabase: SupabaseClient, companyNumberAsked: string): Promise<{ emailedFirm: string } | string> {
@@ -39,11 +42,13 @@ async function findTickedEmails(supabase: SupabaseClient, companyNumbersAsked: s
 	return { emailedFirms: [...new Set(companyNumbers.map((companyNumber) => emailedFirmByCompany.get(companyNumber) ?? companyNumber))] };
 }
 
-/** Lines up the emails ready for every firm a person ticked on the Pipeline, all or none. */
-export async function lineUpTickedFirms(supabase: SupabaseClient, companyNumbersAsked: string[], staffId: string): Promise<LineUpOutcome | string> {
+/** Lines up the emails ready for every firm a person ticked on the Pipeline, or their Claude named on their word, all or none: to go at the next sending, or held until the UK day and time asked. */
+export async function lineUpTickedFirms(supabase: SupabaseClient, companyNumbersAsked: string[], staffId: string, sendOnAsked: SendOnAsked = noDayAsked): Promise<LineUpOutcome | string> {
+	const day = validateSendOn(sendOnAsked, new Date());
+	if (typeof day === 'string') return day;
 	const found = await findTickedEmails(supabase, companyNumbersAsked);
 	if (typeof found === 'string') return found;
-	return { linedUp: await writeLinedUp(supabase, found.emailedFirms, staffId), stoodDown: 0 };
+	return { linedUp: await writeLinedUp(supabase, found.emailedFirms, staffId, day.sendOn), stoodDown: 0, sendOn: day.sendOn };
 }
 
 /** Takes the email ready for a firm back out of the hourly sendings; it stays at Ready to send. */
@@ -53,10 +58,10 @@ export async function standDownFirm(supabase: SupabaseClient, companyNumberAsked
 	return { linedUp: 0, stoodDown: await clearLinedUp(supabase, [found.emailedFirm]) };
 }
 
-/** Lines up the emails at the top of the ranking, as many as can still go today, counting those lined up already. */
+/** Lines up the emails at the top of the ranking, as many as can still go today at the pace set, counting those lined up already. */
 export async function lineUpTodays(supabase: SupabaseClient, staffId: string): Promise<LineUpOutcome> {
-	const [ready, today, alreadyLinedUp] = await Promise.all([readReadyOrder(supabase), readTodaysSending(supabase), readLinedUp(supabase)]);
-	const roomToday = roomLeftToday(today.limit, today.sentToday);
+	const [ready, today, alreadyLinedUp, sending] = await Promise.all([readReadyOrder(supabase), readTodaysSending(supabase), readLinedUp(supabase), readApproachSending(supabase)]);
+	const roomToday = roomLeftToday(limitAtPace(today.limit, sending.dailyPace), today.sentToday);
 	const roomToLineUp = Math.max(0, roomToday - alreadyLinedUp.size);
 	const notYetLinedUp = emailOrderOf(ready).filter((emailedFirm) => !alreadyLinedUp.has(emailedFirm));
 	return { linedUp: await writeLinedUp(supabase, notYetLinedUp.slice(0, roomToLineUp), staffId), stoodDown: 0 };

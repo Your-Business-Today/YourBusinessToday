@@ -6,6 +6,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 const fake = vi.hoisted(() => ({
 	ready: [] as string[],
 	linedUp: new Map<string, string | null>(),
+	sendOnByFirm: new Map<string, string>(),
+	dailyPace: null as number | null,
 	isAutomatic: false,
 	sentToday: 0,
 	sentTo: [] as string[],
@@ -20,10 +22,13 @@ const fridayAtNine = new Date('2026-12-04T09:25:00Z');
 const fridayAtFive = new Date('2026-12-04T17:25:00Z');
 const fridayEvening = new Date('2026-12-04T19:25:00Z');
 const saturdayMorning = new Date('2026-12-05T10:25:00Z');
+const fridayAtTwo = new Date('2026-12-04T14:25:00Z');
+const mondayAtNine = '2026-12-07T09:00:00Z';
+const fridayAtNineSharp = '2026-12-04T09:00:00Z';
 
-vi.mock('./approachSending', () => ({ readApproachSending: async () => ({ isAutomatic: fake.isAutomatic, switchedBy: administrator, switchedAt: null }) }));
+vi.mock('./approachSending', () => ({ readApproachSending: async () => ({ isAutomatic: fake.isAutomatic, switchedBy: administrator, switchedAt: null, dailyPace: fake.dailyPace }) }));
 vi.mock('./readTodaysSending', () => ({ readTodaysSending: async () => ({ limit: todaysLimit, warmUpWeek: null, sentToday: fake.sentToday }) }));
-vi.mock('$lib/server/approachLineUp/lineUpWriter', () => ({ readLinedUp: async () => fake.linedUp }));
+vi.mock('$lib/server/approachLineUp/lineUpWriter', () => ({ readLinedUp: async () => fake.linedUp, readSendOnDays: async () => fake.sendOnByFirm }));
 vi.mock('$lib/server/approachRanking/readReadyOrder', () => ({ readReadyOrder: async () => fake.ready.map((companyNumber) => ({ companyNumber, emailedCompanyNumber: companyNumber, readyRank: null })) }));
 vi.mock('./approachWriter', () => ({ readSendableDrafts: async (_supabase: unknown, companyNumbers: string[]) => companyNumbers }));
 vi.mock('./sendApproaches', () => ({
@@ -37,7 +42,7 @@ vi.mock('./sendApproaches', () => ({
 const firms = (count: number) => Array.from({ length: count }, (_, index) => `F${index + 1}`);
 
 beforeEach(() => {
-	Object.assign(fake, { ready: firms(30), linedUp: new Map(), isAutomatic: false, sentToday: 0, sentTo: [], senders: [] });
+	Object.assign(fake, { ready: firms(30), linedUp: new Map(), sendOnByFirm: new Map(), dailyPace: null, isAutomatic: false, sentToday: 0, sentTo: [], senders: [] });
 });
 
 describe('the hourly sending of approach emails', () => {
@@ -73,5 +78,28 @@ describe('the hourly sending of approach emails', () => {
 		await sendDueApproaches(supabase, fridayEvening);
 		await sendDueApproaches(supabase, saturdayMorning);
 		expect(fake.sentTo).toEqual([]);
+	});
+
+	it('holds an email lined up for a later day, and sends the others lined up', async () => {
+		fake.linedUp = new Map(firms(3).map((firm) => [firm, james]));
+		fake.sendOnByFirm = new Map([['F1', mondayAtNine]]);
+		await sendDueApproaches(supabase, fridayAtFive);
+		expect(fake.sentTo).toEqual(['F2', 'F3']);
+	});
+
+	it('sends together, in the first sending after it, every email whose day and time have come', async () => {
+		fake.linedUp = new Map(firms(5).map((firm) => [firm, james]));
+		fake.sendOnByFirm = new Map(firms(5).map((firm) => [firm, fridayAtNineSharp]));
+		await sendDueApproaches(supabase, fridayAtNine);
+		expect(fake.sentTo).toEqual(firms(5));
+	});
+
+	it('keeps to the pace a person set, below the day’s limit', async () => {
+		fake.linedUp = new Map(firms(30).map((firm) => [firm, james]));
+		fake.sendOnByFirm = new Map(firms(30).map((firm) => [firm, fridayAtNineSharp]));
+		fake.dailyPace = 5;
+		fake.sentToday = 3;
+		await sendDueApproaches(supabase, fridayAtTwo);
+		expect(fake.sentTo).toEqual(firms(2));
 	});
 });

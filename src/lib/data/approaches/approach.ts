@@ -38,5 +38,5 @@ export type ApproachBatch = {
 	isSentAutomatically: boolean;
 };
 
-/** The one switch: whether the daily run sends the open batch without anyone reviewing it, and who last moved it. */
-export type ApproachSending = { isAutomatic: boolean; switchedBy: string | null; switchedAt: string | null };
+/** The one switch: whether the daily run sends the open batch without anyone reviewing it, and who last moved it; and the most a day the hourly sending keeps to, when a person set a pace. */
+export type ApproachSending = { isAutomatic: boolean; switchedBy: string | null; switchedAt: string | null; dailyPace: number | null };

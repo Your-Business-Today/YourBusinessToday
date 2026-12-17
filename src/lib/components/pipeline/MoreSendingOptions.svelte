@@ -1,5 +1,6 @@
 <script lang="ts">
 	import AutomaticSendingSwitch from './AutomaticSendingSwitch.svelte';
+	import SendingPaceSetting from './SendingPaceSetting.svelte';
 	import SendOverLimit from './SendOverLimit.svelte';
 	import SendTopNow from './SendTopNow.svelte';
 	import { describeDailyLimit } from '$lib/data/approaches/describeDailyLimit';
@@ -21,5 +22,6 @@
 	{#if readyCount > roomToday}
 		<SendOverLimit {readyCount} {roomToday} />
 	{/if}
+	<SendingPaceSetting dailyPace={sending.sending.dailyPace} />
 	<AutomaticSendingSwitch sending={sending.sending} {readyCount} {isAdmin} />
 </div>
