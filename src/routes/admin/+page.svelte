@@ -41,6 +41,12 @@
 				>
 					Phone lines
 				</a>
+				<a
+					href="/admin/ddb"
+					class="font-display text-xs text-ink-subtle underline transition hover:text-ink"
+				>
+					DDB transcripts
+				</a>
 			</div>
 		</div>
 		<p class="text-ink-muted">
