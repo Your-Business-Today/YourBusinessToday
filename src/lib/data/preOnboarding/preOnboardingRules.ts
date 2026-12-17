@@ -2,7 +2,7 @@
  * The limits of pre_onboarding_invitations (0303) and of the answers page, stated once for the doors, the form and the
  * migration.
  */
-export const preOnboardingLimits = { longestReplySummary: 500, longestRole: 100, longestSentence: 500 } as const;
+export const preOnboardingLimits = { longestReplySummary: 500, longestRole: 100, longestTypedChoice: 100, longestSentence: 500 } as const;
 
 /** Days after the invitation with nothing back before the one reminder goes. */
 export const daysBeforeReminder = 3;
@@ -34,7 +34,8 @@ export const invitationStages = {
 	waitingToSend: 'Questions not sent yet',
 	invited: 'Questions sent',
 	reminded: 'Reminder sent',
-	booked: 'Answered and booked'
+	answered: 'Answered, no meeting yet',
+	booked: 'Meeting booked'
 } as const;
 
 export type InvitationStage = (typeof invitationStages)[keyof typeof invitationStages];

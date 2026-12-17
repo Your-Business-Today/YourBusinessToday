@@ -1,8 +1,7 @@
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { isAccountOnOrganisation } from '$lib/server/organisations/isAccountOnOrganisation';
-import { getDirectorsOfOrganisation } from '$lib/server/boardroom/getDirectorsOfOrganisation';
+import { isSittingDirector } from '$lib/server/boardroom/isSittingDirector';
 import { isPortalContactOf } from '$lib/server/portal/isPortalContactOf';
-import { sittingSeatOf } from '$lib/data/boardroomDirector';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /**
@@ -14,7 +13,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 export async function canHoldCompanyTodo(accountId: string, organisationId: string): Promise<boolean> {
 	const service = supabaseServiceClient();
 	if (await isAccountOnOrganisation(service, accountId, organisationId)) return true;
-	if (await isSittingDirectorOf(service, accountId, organisationId)) return true;
+	if (await isSittingDirector(service, { organisationId, accountId })) return true;
 	return isPortalContactOf(service, accountId, organisationId);
 }
 
@@ -23,9 +22,4 @@ export async function companyHeldBy(ownerAccountId: string, organisationId: stri
 	const isHeld = await canHoldCompanyTodo(ownerAccountId, organisationId);
 	if (!isHeld) return null;
 	return organisationId;
-}
-
-async function isSittingDirectorOf(service: SupabaseClient, accountId: string, organisationId: string): Promise<boolean> {
-	const directors = await getDirectorsOfOrganisation(service, organisationId);
-	return sittingSeatOf(directors, accountId) !== null;
 }

@@ -13,7 +13,7 @@
 
 	let { data } = $props();
 
-	const { brief, isEmailChosen, briefOrganisation: organisation } = $derived(data);
+	const { brief, isEmailChosen, canChooseEmail, briefOrganisation: organisation } = $derived(data);
 </script>
 
 <svelte:head>
@@ -22,7 +22,9 @@
 
 <WorkspaceHeader crumbs={organisationCrumbsFor(organisation)} title={briefHeadings.title}>
 	<p class="text-sm text-ink-subtle">{briefIntroduction(organisation.name, brief.today)}</p>
-	<BriefEmailChoice isChosen={isEmailChosen} />
+	{#if canChooseEmail}
+		<BriefEmailChoice isChosen={isEmailChosen} />
+	{/if}
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
