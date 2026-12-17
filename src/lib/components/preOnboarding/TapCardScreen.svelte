@@ -1,6 +1,6 @@
 <script lang="ts">
-	import FormField from '$lib/components/site/FormField.svelte';
 	import TapChoiceRow from './TapChoiceRow.svelte';
+	import TypedBoxField from './TypedBoxField.svelte';
 	import { notSure } from '$lib/data/preOnboarding/tapCardChoices';
 	import type { TapCard } from '$lib/data/preOnboarding/preOnboardingQuestions';
 
@@ -8,6 +8,7 @@
 
 	const picked = $derived(given[card.key] ?? []);
 	const choices = $derived([...card.choices, notSure]);
+	const typedBox = $derived(card.typedBox);
 	const howToAnswer = $derived(card.isMultiple ? 'Tick all that apply.' : 'Pick one.');
 </script>
 
@@ -17,9 +18,5 @@
 	{#each choices as choice (choice)}
 		<TapChoiceRow name={card.key} {choice} isMultiple={card.isMultiple} isChecked={picked.includes(choice)} />
 	{/each}
-	{#if card.typedBox !== null}
-		<FormField label={card.typedBox.label} hint="Optional">
-			<input type="text" name={card.typedBox.key} maxlength={card.typedBox.longest} value={given[card.typedBox.key]?.[0] ?? ''} />
-		</FormField>
-	{/if}
+	{#if typedBox !== null}<TypedBoxField box={typedBox} {given} hint="Optional" />{/if}
 </fieldset>

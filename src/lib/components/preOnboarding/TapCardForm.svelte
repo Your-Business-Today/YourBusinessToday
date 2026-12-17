@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Button from '$lib/components/site/Button.svelte';
-	import FormField from '$lib/components/site/FormField.svelte';
 	import MeetingTimeChoice from './MeetingTimeChoice.svelte';
 	import TapCardScreen from './TapCardScreen.svelte';
 	import TapCardSteps from './TapCardSteps.svelte';
+	import TypedBoxField from './TypedBoxField.svelte';
 	import { answerPresses, pressName } from '$lib/data/preOnboarding/givenAnswers';
 	import { filledInBy, tapCards } from '$lib/data/preOnboarding/preOnboardingQuestions';
 
@@ -27,9 +27,7 @@
 		<TapCardScreen {card} {given} isShown={!isStepping || screenShown === index} />
 	{/each}
 	<div class={['flex flex-col gap-6', !isLastScreenShown && 'hidden']}>
-		<FormField label={filledInBy.label} hint="So we know whose answers these are">
-			<input type="text" name={filledInBy.key} maxlength={filledInBy.longest} value={given[filledInBy.key]?.[0] ?? ''} />
-		</FormField>
+		<TypedBoxField box={filledInBy} {given} hint="So we know whose answers these are" />
 		{#if !hasMeeting}<MeetingTimeChoice {openSlots} {given} isRequired={false} />{/if}
 		<Button type="submit" look="primary" size="large" name={pressName} value={answerPresses.send}>Send my answers</Button>
 	</div>

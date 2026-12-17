@@ -40,11 +40,13 @@ describe('the savings screen', () => {
 	});
 
 	it('takes every area and the middle band, as stated assumptions, when they were skipped or "Not sure"', () => {
-		const { tasks } = savingsScreenOf({ adminHours: 'Not sure' });
-		const enquiries = tasks.find((task) => task.label === 'Enquiries');
-		const [hoursBasis] = enquiries?.hoursAWeek?.basis ?? [];
+		const notSureAnswers = { adminHours: 'Not sure' };
+		const { tasks } = savingsScreenOf(notSureAnswers);
+		const enquiries = taskOf(notSureAnswers, 'Enquiries');
+		const enquiryHours = enquiries?.hoursAWeek;
+		const [hoursBasis] = enquiryHours?.basis ?? [];
 		expect(tasks).toHaveLength(9);
-		expect(amountOf(enquiries?.hoursAWeek)).toBeCloseTo(15 / 8);
+		expect(amountOf(enquiryHours)).toBeCloseTo(15 / 8);
 		expect(hoursBasis.statement).toContain('Not answered, so taken as 11-20');
 	});
 
