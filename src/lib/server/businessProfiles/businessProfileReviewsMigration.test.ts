@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { reviewLimits } from '$lib/data/businessProfiles/businessProfileReview';
 
-const migration = readFileSync('migrations/0499_business_profile_reviews.sql', 'utf8');
+const migration = readFileSync('migrations/0500_business_profile_reviews.sql', 'utf8');
 const statements = migration.replace(/--.*$/gm, '');
 
 describe('the reviews migration holds the same limits as the service', () => {
