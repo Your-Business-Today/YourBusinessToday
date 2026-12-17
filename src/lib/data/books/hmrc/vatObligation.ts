@@ -35,3 +35,9 @@ export function vatObligationFromHmrc(given: HmrcObligation): VatObligation | st
 	const [periodStart, periodEnd, dueOn] = dates as string[];
 	return { periodKey, periodStart, periodEnd, dueOn, status, receivedOn };
 }
+
+/** The open obligation for exactly the period, which a return for it is sent under, or null when HMRC expects none. */
+export function openObligationFor(obligations: VatObligation[], period: { start: string; end: string }): VatObligation | null {
+	const isThisPeriod = (obligation: VatObligation) => obligation.periodStart === period.start && obligation.periodEnd === period.end;
+	return obligations.find((obligation) => isThisPeriod(obligation) && obligation.status === VatObligationStatus.open) ?? null;
+}

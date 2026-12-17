@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { VatObligation, VatObligationStatus } from '$lib/data/books/hmrc/vatObligation';
+import { VatObligationStatus, type VatObligation } from '$lib/data/books/hmrc/vatObligation';
 import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 const obligationsTable = 'books_vat_obligations';
@@ -27,6 +27,13 @@ export async function keepVatObligations(supabase: SupabaseClient, organisationI
 	const readAt = new Date().toISOString();
 	const rows = obligations.map((obligation) => ({ organisation_id: organisationId, read_at: readAt, ...toObligationRow(obligation) }));
 	const { error } = await supabase.from(obligationsTable).upsert(rows, { onConflict: 'organisation_id,period_key' });
+	if (error !== null) throw error;
+}
+
+/** Marks the obligation fulfilled on the day HMRC accepted its return, as HMRC's next reading will show it. */
+export async function markVatObligationFulfilled(supabase: SupabaseClient, organisationId: string, periodKey: string, receivedOn: string): Promise<void> {
+	const fulfilled = { status: VatObligationStatus.fulfilled, received_on: receivedOn };
+	const { error } = await supabase.from(obligationsTable).update(fulfilled).eq('organisation_id', organisationId).eq('period_key', periodKey);
 	if (error !== null) throw error;
 }
 
