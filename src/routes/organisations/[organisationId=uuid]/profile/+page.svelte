@@ -2,6 +2,8 @@
 	import BusinessProfileForm from '$lib/components/organisations/businessProfile/BusinessProfileForm.svelte';
 	import BusinessProfilePanel from '$lib/components/organisations/businessProfile/BusinessProfilePanel.svelte';
 	import BusinessProfilePublishing from '$lib/components/organisations/businessProfile/BusinessProfilePublishing.svelte';
+	import ProfileReviewsTable from '$lib/components/businesses/ProfileReviewsTable.svelte';
+	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { businessProfileWords } from '$lib/components/organisations/businessProfile/businessProfileWords';
 	import { organisationCrumbsFor } from '$lib/components/organisations/organisationCrumbs';
@@ -9,7 +11,7 @@
 
 	let { data } = $props();
 
-	const { profileOrganisation: organisation, profile, canManage } = $derived(data);
+	const { profileOrganisation: organisation, profile, reviews, canManage } = $derived(data);
 </script>
 
 <svelte:head>
@@ -30,4 +32,7 @@
 			<BusinessProfileForm {profile} />
 		{/if}
 	</div>
+	<DashboardPanel title="Reviews" count={reviews.length}>
+		<ProfileReviewsTable {reviews} />
+	</DashboardPanel>
 </div>

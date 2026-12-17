@@ -1,6 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import { requireOrganisationAccess } from '$lib/server/auth/requireOrganisationAccess';
 import { readBusinessProfile } from '$lib/server/businessProfiles/readBusinessProfiles';
+import { readProfileReviews } from '$lib/server/businessProfiles/readProfileReviews';
 import { saveBusinessProfile } from '$lib/server/businessProfiles/saveBusinessProfile';
 import { setBusinessProfilePublished } from '$lib/server/businessProfiles/publishBusinessProfile';
 import { notAnOrganisationManager } from '$lib/server/mcp/organisationAccess';
@@ -8,8 +9,8 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const { organisation, canManage } = await requireOrganisationAccess(locals, params.organisationId);
-	const profile = await readBusinessProfile(locals.supabase, organisation.id);
-	return { profileOrganisation: { id: organisation.id, name: organisation.name }, profile, canManage };
+	const [profile, reviews] = await Promise.all([readBusinessProfile(locals.supabase, organisation.id), readProfileReviews(locals.supabase, organisation.id)]);
+	return { profileOrganisation: { id: organisation.id, name: organisation.name }, profile, reviews, canManage };
 };
 
 export const actions = {

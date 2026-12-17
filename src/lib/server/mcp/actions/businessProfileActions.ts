@@ -2,7 +2,10 @@ import { readBusinessProfile } from '$lib/server/businessProfiles/readBusinessPr
 import { saveBusinessProfile } from '$lib/server/businessProfiles/saveBusinessProfile';
 import { setBusinessProfilePublished } from '$lib/server/businessProfiles/publishBusinessProfile';
 import { findBusinessProfiles } from '$lib/server/businessProfiles/findBusinessProfiles';
-import { manageableOrganisation, notAnOrganisationManager } from '../organisationAccess';
+import { manageableOrganisation, notAnOrganisationManager, reachableOrganisation } from '../organisationAccess';
+import { readProfileReviews } from '$lib/server/businessProfiles/readProfileReviews';
+import { describeProfileWithReviews } from './describeProfileReviews';
+import { businessProfileReviewActions } from './businessProfileReviewActions';
 import { objectSchema, readText, type McpAction } from '../actionTypes';
 import { describeBusinessesFound, describeBusinessProfile } from './describeBusinessProfiles';
 import { businessProfileInputFields, businessSearchFields, isPublishedField } from './businessProfileFields';
@@ -33,13 +36,13 @@ export const businessProfileActions: McpAction[] = [
 		area: 'organisations',
 		audience: 'everyone',
 		isWrite: false,
-		summary: "one organisation's business profile: its trading name, skills, where it works and how far it travels, and its contact details; your own organisation's or any published one",
+		summary:
+			"one organisation's business profile: its trading name, skills, where it works and how far it travels, its contact details " +
+			"and its reviews; your own organisation's or any published one",
 		inputSchema: objectSchema({ organisationId: organisationIdField }, ['organisationId']),
-		run: async (caller, input) => {
-			const profile = await readBusinessProfile(caller.supabase, readText(input, 'organisationId'));
-			return profile === null ? noProfileToRead : describeBusinessProfile(profile);
-		}
+		run: async (caller, input) => readTheProfile(caller, readText(input, 'organisationId'))
 	},
+	...businessProfileReviewActions,
 	{
 		name: 'save_business_profile',
 		area: 'organisations',
@@ -66,6 +69,14 @@ export const businessProfileActions: McpAction[] = [
 		}
 	}
 ];
+
+async function readTheProfile(caller: McpCaller, organisationId: string): Promise<string> {
+	const profile = await readBusinessProfile(caller.supabase, organisationId);
+	if (profile === null) return noProfileToRead;
+	const isOwnOrganisation = (await reachableOrganisation(caller, organisationId)) !== null;
+	if (!profile.isPublished && !isOwnOrganisation) return noProfileToRead;
+	return describeProfileWithReviews(profile, await readProfileReviews(caller.supabase, organisationId));
+}
 
 async function saveTheProfile(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
 	const organisation = await manageableOrganisation(caller, readText(input, 'organisationId'));

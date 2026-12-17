@@ -2,6 +2,7 @@ const pathSeparator = '/';
 
 const framedSections = [
 	'/admin',
+	'/businesses',
 	'/clients',
 	'/ideas',
 	'/leads',

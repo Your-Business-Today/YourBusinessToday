@@ -1,6 +1,7 @@
 import type { BusinessProfile } from '$lib/data/businessProfiles/businessProfile';
 import type { BusinessesFound } from '$lib/server/businessProfiles/findBusinessProfiles';
 import { describeDistance } from '$lib/data/distance';
+import { describeReviewSummary } from '$lib/data/businessProfiles/reviewSummary';
 
 const publishedWords = { published: 'published, so anyone signed in can find it', notPublished: 'not published, so only the organisation sees it' };
 
@@ -22,6 +23,9 @@ export function describeBusinessProfile(profile: BusinessProfile): string {
 export function describeBusinessesFound(skill: string, found: BusinessesFound): string {
 	const { place, recommended } = found;
 	if (recommended.length === 0) return `No published business offers ${skill} and travels to ${place.name} yet.`;
-	const entries = recommended.map(({ profile, milesAway }) => `- ${describeBusinessProfile(profile).split('\n').join('\n  ')}\n  ${describeDistance(milesAway)} from ${place.name}`);
+	const entries = recommended.map(({ profile, milesAway, reviews }) => {
+		const indentedProfile = describeBusinessProfile(profile).split('\n').join('\n  ');
+		return `- ${indentedProfile}\n  ${describeReviewSummary(reviews)}\n  ${describeDistance(milesAway)} from ${place.name}`;
+	});
 	return [`Businesses offering ${skill} that travel to ${place.name}, nearest first:`, ...entries].join('\n');
 }
