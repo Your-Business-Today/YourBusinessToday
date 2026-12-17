@@ -2,21 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { savingsScreenOf } from './savingsScreen';
 import type { Figure } from './figure';
 
-const fullAnswers = {
-	bookingHours: 10,
-	quotingHours: 5,
-	invoicingHours: 5,
-	paperworkHours: 0,
-	customerUpdateHours: 0,
-	copyingHours: 0,
-	busiestRoleBand: '£25,000 to £35,000',
-	jobManagementSpend: 100,
-	accountsSpend: 50
-};
+const fullAnswers = { adminHours: '11-20', adminDoneBy: 'Office manager', timeBackAreas: ['Enquiries', 'Quotes', 'Invoicing'] };
 
-const hourlyCostOfTheBand = 30000 / 1725;
+const hourlyCostOfAnOfficeManager = 32500 / 1725;
 
-function taskOf(answers: Record<string, string | number>, label: string) {
+function taskOf(answers: Record<string, string | string[]>, label: string) {
 	return savingsScreenOf(answers).tasks.find((task) => task.label === label);
 }
 
@@ -25,24 +15,23 @@ function amountOf(figure: Figure | null | undefined): number | undefined {
 }
 
 describe('the savings screen', () => {
-	it('gives back 90% of a task the system does and 60% of one a person approves', () => {
-		const booking = taskOf(fullAnswers, 'Booking work and appointments');
-		const quoting = taskOf(fullAnswers, 'Quoting and estimating');
-		expect(amountOf(booking?.hoursBackAWeek)).toBe(9);
-		expect(amountOf(quoting?.hoursBackAWeek)).toBe(3);
+	it('spreads the admin hours band over the areas ticked, giving back 90% the system does and 60% a person approves', () => {
+		expect(amountOf(taskOf(fullAnswers, 'Enquiries')?.hoursAWeek)).toBe(5);
+		expect(amountOf(taskOf(fullAnswers, 'Enquiries')?.hoursBackAWeek)).toBe(4.5);
+		expect(amountOf(taskOf(fullAnswers, 'Quotes')?.hoursBackAWeek)).toBe(3);
 	});
 
-	it('works the yearly value from the hours back and the band’s middle salary over a working year', () => {
+	it('works the yearly value from the hours back and the role’s standard cost over a working year', () => {
 		const { hoursBackAYear, hourlyCost, yearlyValue } = savingsScreenOf(fullAnswers);
-		expect(amountOf(hoursBackAYear)).toBe(15 * 46);
-		expect(amountOf(hourlyCost)).toBeCloseTo(hourlyCostOfTheBand);
-		expect(amountOf(yearlyValue)).toBeCloseTo(690 * hourlyCostOfTheBand);
+		expect(amountOf(hoursBackAYear)).toBeCloseTo(10.5 * 46);
+		expect(amountOf(hourlyCost)).toBeCloseTo(hourlyCostOfAnOfficeManager);
+		expect(amountOf(yearlyValue)).toBeCloseTo(10.5 * 46 * hourlyCostOfAnOfficeManager);
 	});
 
-	it('counts only the software YBT replaces, and takes the fee away for the net', () => {
+	it('counts no software as replaced, since spend is asked after the first terms, and takes the fee away for the net', () => {
 		const { subscriptionsReplaced, yearlyValue, net } = savingsScreenOf(fullAnswers);
-		expect(amountOf(subscriptionsReplaced)).toBe(1200);
-		expect(amountOf(net)).toBeCloseTo(yearlyValue.amount + 1200 - 12000);
+		expect(amountOf(subscriptionsReplaced)).toBe(0);
+		expect(amountOf(net)).toBeCloseTo(yearlyValue.amount - 12000);
 	});
 
 	it('ends the tasks with the work no system takes on, still done by a person', () => {
@@ -50,20 +39,22 @@ describe('the savings screen', () => {
 		expect(lastTask).toMatchObject({ level: 'doneByPerson', hoursAWeek: null });
 	});
 
-	it('shows a skipped answer as a stated assumption, not a blank', () => {
-		const copying = taskOf({}, 'Copying information from one system to another');
-		const hours = copying?.hoursAWeek;
-		const [basis] = hours?.basis ?? [];
-		expect(amountOf(hours)).toBe(3);
-		expect(basis).toMatchObject({ isAssumption: true });
-		expect(basis.statement).toContain('Not answered, so taken as 3');
+	it('takes every area and the middle band, as stated assumptions, when they were skipped or "Not sure"', () => {
+		const notSureAnswers = { adminHours: 'Not sure' };
+		const { tasks } = savingsScreenOf(notSureAnswers);
+		const enquiries = taskOf(notSureAnswers, 'Enquiries');
+		const enquiryHours = enquiries?.hoursAWeek;
+		const [hoursBasis] = enquiryHours?.basis ?? [];
+		expect(tasks).toHaveLength(9);
+		expect(amountOf(enquiryHours)).toBeCloseTo(15 / 8);
+		expect(hoursBasis.statement).toContain('Not answered, so taken as 11-20');
 	});
 
 	it('opens every figure to the answers it came from', () => {
 		const { net, hourlyCost } = savingsScreenOf(fullAnswers);
 		const labels = net.basis.map((basis) => basis.label);
-		expect(labels).toContain('Booking work and appointments (hours a week)');
+		expect(labels).toContain('Hours a week on admin');
 		expect(labels).toContain("Your Business Today's fee");
-		expect(hourlyCost.basis[0]).toMatchObject({ isAssumption: false, statement: 'They answered £25,000 to £35,000.' });
+		expect(hourlyCost.basis[0]).toMatchObject({ isAssumption: false, statement: 'They answered Office manager.' });
 	});
 });

@@ -2,7 +2,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { invitationColumns, invitationsTable, parseInvitationRow } from './preOnboardingRecord';
 import { openMeetingSlots } from '$lib/data/preOnboarding/meetingSlots';
 import { readRegisterCompaniesByNumber } from '$lib/server/register/readRegisterCompaniesByNumber';
-import type { PreOnboardingBooking } from '$lib/data/preOnboarding/validatePreOnboardingAnswers';
+import type { MeetingChoice } from '$lib/data/preOnboarding/validateMeetingChoice';
+import type { PreOnboardingAnswers } from '$lib/data/preOnboarding/validatePreOnboardingAnswers';
 import type { PreOnboardingInvitation } from '$lib/data/preOnboarding/preOnboardingInvitation';
 
 const uuidShape = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -28,13 +29,24 @@ export async function readOpenMeetingSlots(serviceSupabase: SupabaseClient): Pro
 }
 
 /**
- * Keeps the answers and the meeting on the invitation; answers false when another prospect booked the same time a
- * moment before, which the database's one-booking-a-time index refuses.
+ * Keeps the answers on the invitation while the lead has not yet sent them; once sent, with isSent, they are marked
+ * answered and no longer change. Answers false when they were already sent.
  */
-export async function saveBooking(serviceSupabase: SupabaseClient, invitationId: string, booking: PreOnboardingBooking): Promise<boolean> {
-	const row = { answers: booking.answers, meeting_at: booking.meetingAt, meeting_place: booking.meetingPlace, answered_at: new Date().toISOString() };
-	const { error } = await serviceSupabase.from(invitationsTable).update(row).eq('id', invitationId).is('answered_at', null);
+export async function saveAnswers(serviceSupabase: SupabaseClient, invitationId: string, answers: PreOnboardingAnswers, isSent: boolean): Promise<boolean> {
+	const answeredAt = isSent ? new Date().toISOString() : null;
+	const { data, error } = await serviceSupabase.from(invitationsTable).update({ answers, answered_at: answeredAt }).eq('id', invitationId).is('answered_at', null).select('id');
+	if (error) throw error;
+	return data.length > 0;
+}
+
+/**
+ * Keeps the meeting the lead chose; answers false when another lead booked the same time a moment before, which the
+ * database's one-booking-a-time index refuses, or when this invitation already holds a meeting.
+ */
+export async function bookMeeting(serviceSupabase: SupabaseClient, invitationId: string, meeting: MeetingChoice): Promise<boolean> {
+	const row = { meeting_at: meeting.meetingAt, meeting_place: meeting.meetingPlace };
+	const { data, error } = await serviceSupabase.from(invitationsTable).update(row).eq('id', invitationId).is('meeting_at', null).select('id');
 	if (error?.code === uniqueViolation) return false;
 	if (error) throw error;
-	return true;
+	return data.length > 0;
 }

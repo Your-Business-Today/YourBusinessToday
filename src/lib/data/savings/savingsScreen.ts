@@ -1,7 +1,7 @@
-import { preOnboardingQuestions } from '$lib/data/preOnboarding/preOnboardingQuestions';
-import { choiceAnswer, derivedFigure, numberAnswer, statedAssumption, type Figure } from './figure';
-import { automationLevels, officeTasks, replacedSubscriptionKeys, workKeptByPeople, type AutomationLevel } from './officeTasks';
-import { monthsAYear, salaryBandMiddles, shareGivenBack, skippedSalaryBand, skippedSpend, skippedTaskHours, workingYear, ybtMonthlyFee } from './savingsAssumptions';
+import { otherArea, timeBackAreas } from '$lib/data/preOnboarding/tapCardChoices';
+import { choiceAnswer, derivedFigure, statedAssumption, type Figure } from './figure';
+import { automationLevels, officeTaskLevels, workKeptByPeople, type AutomationLevel, type TimeBackArea } from './officeTasks';
+import { adminHoursMiddles, monthsAYear, shareGivenBack, skippedAdminHours, skippedRole, softwareAskedLater, standardRoleCosts, workingYear, ybtMonthlyFee } from './savingsAssumptions';
 import type { PreOnboardingAnswers } from '$lib/data/preOnboarding/validatePreOnboardingAnswers';
 
 /** One task on the screen: what it takes today, how YBT runs it, and the hours that gives back; none for work kept by people. */
@@ -22,19 +22,36 @@ export type SavingsScreen = {
 
 const percent = 100;
 
-const fieldLabels = new Map(preOnboardingQuestions.flatMap((question) => question.fields).map((field) => [field.key, field.label]));
+const everyAreaButOther = timeBackAreas.filter((area) => area !== otherArea);
 
-function labelOf(key: string): string {
-	return fieldLabels.get(key) ?? key;
+function isTimeBackArea(candidate: string): candidate is TimeBackArea {
+	return candidate in officeTaskLevels;
 }
 
-function taskRowOf(answers: PreOnboardingAnswers, hoursKey: string, level: AutomationLevel): OfficeTaskRow {
-	const label = labelOf(hoursKey);
-	const hoursAWeek = numberAnswer(answers, hoursKey, `${label} (hours a week)`, skippedTaskHours[hoursKey]);
+function areasTicked(answers: PreOnboardingAnswers): TimeBackArea[] {
+	const ticked = answers.timeBackAreas;
+	const areas = Array.isArray(ticked) ? ticked.filter(isTimeBackArea) : [];
+	return areas.length === 0 ? everyAreaButOther : areas;
+}
+
+function adminHoursOf(answers: PreOnboardingAnswers): Figure {
+	return choiceAnswer(answers, 'adminHours', 'Hours a week on admin', adminHoursMiddles, skippedAdminHours);
+}
+
+function taskRowOf(area: TimeBackArea, hoursEach: Figure): OfficeTaskRow {
+	const level = officeTaskLevels[area];
 	const levelWords = automationLevels[level].toLowerCase();
 	const sharePercent = shareGivenBack[level] * percent;
 	const share = statedAssumption(`Hours given back when ${levelWords}`, shareGivenBack[level], `Taken as ${sharePercent}% of the hours.`);
-	return { label, level, hoursAWeek, hoursBackAWeek: derivedFigure(hoursAWeek.amount * share.amount, [hoursAWeek, share]) };
+	return { label: area, level, hoursAWeek: hoursEach, hoursBackAWeek: derivedFigure(hoursEach.amount * share.amount, [hoursEach, share]) };
+}
+
+function taskRowsOf(answers: PreOnboardingAnswers): OfficeTaskRow[] {
+	const areas = areasTicked(answers);
+	const adminHours = adminHoursOf(answers);
+	const spread = statedAssumption('Hours in each area', 1 / areas.length, `Their admin hours spread evenly over the ${areas.length} areas they want time back from.`);
+	const hoursEach = derivedFigure(adminHours.amount * spread.amount, [adminHours, spread]);
+	return areas.map((area) => taskRowOf(area, hoursEach));
 }
 
 function hoursBackAYearOf(tasks: OfficeTaskRow[]): Figure {
@@ -45,25 +62,19 @@ function hoursBackAYearOf(tasks: OfficeTaskRow[]): Figure {
 }
 
 function hourlyCostOf(answers: PreOnboardingAnswers): Figure {
-	const salary = choiceAnswer(answers, 'busiestRoleBand', `${labelOf('busiestRoleBand')} of the role doing the work`, salaryBandMiddles, skippedSalaryBand);
+	const yearlyCost = choiceAnswer(answers, 'adminDoneBy', 'Standard yearly cost of the role doing the admin', standardRoleCosts, skippedRole);
 	const hours = workingYear.weeks * workingYear.hoursAWeek;
-	const year = statedAssumption('Hours in a working year', hours, `Taken as ${workingYear.weeks} weeks of ${workingYear.hoursAWeek} hours, with the band's middle salary spread over them.`);
-	return derivedFigure(salary.amount / year.amount, [salary, year]);
-}
-
-function subscriptionsReplacedOf(answers: PreOnboardingAnswers): Figure {
-	const spends = replacedSubscriptionKeys.map((key) => numberAnswer(answers, key, labelOf(key), skippedSpend));
-	const monthly = spends.reduce((total, spend) => total + spend.amount, 0);
-	return derivedFigure(monthly * monthsAYear, spends);
+	const year = statedAssumption('Hours in a working year', hours, `Taken as ${workingYear.weeks} weeks of ${workingYear.hoursAWeek} hours, with the role's standard cost spread over them.`);
+	return derivedFigure(yearlyCost.amount / year.amount, [yearlyCost, year]);
 }
 
 /** Works the savings out from the answers alone; a skipped answer becomes a stated assumption, never a blank. */
 export function savingsScreenOf(answers: PreOnboardingAnswers): SavingsScreen {
-	const tasks = [...officeTasks.map((task) => taskRowOf(answers, task.hoursKey, task.level)), keptByPeopleRow];
+	const tasks = [...taskRowsOf(answers), keptByPeopleRow];
 	const hoursBackAYear = hoursBackAYearOf(tasks);
 	const hourlyCost = hourlyCostOf(answers);
 	const yearlyValue = derivedFigure(hoursBackAYear.amount * hourlyCost.amount, [hoursBackAYear, hourlyCost]);
-	const subscriptionsReplaced = subscriptionsReplacedOf(answers);
+	const subscriptionsReplaced = statedAssumption('Subscriptions replaced', 0, softwareAskedLater);
 	const ybtFee = statedAssumption("Your Business Today's fee", ybtMonthlyFee * monthsAYear, `Taken as £${ybtMonthlyFee.toLocaleString('en-GB')} a month, the lowest fee on record, until the meeting settles it.`);
 	const net = derivedFigure(yearlyValue.amount + subscriptionsReplaced.amount - ybtFee.amount, [yearlyValue, subscriptionsReplaced, ybtFee]);
 	return { tasks, hoursBackAYear, hourlyCost, yearlyValue, subscriptionsReplaced, ybtFee, net };

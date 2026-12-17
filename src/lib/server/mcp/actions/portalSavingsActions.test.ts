@@ -8,7 +8,7 @@ import type { McpCaller } from '../resolveMcpCaller';
 const acmeId = '11111111-1111-4111-8111-111111111111';
 const contact = { accountId: 'contact-1', supabase: {} } as unknown as McpCaller;
 const standing = `For Acme Ltd (clientId ${acmeId}).`;
-const meetingScreen = savingsScreenOf({ bookingHours: 6, quotingHours: 4, jobManagementSpend: 120 });
+const meetingScreen = savingsScreenOf({ adminHours: '21-40', timeBackAreas: ['Enquiries', 'Quotes', 'Invoicing', 'Chasing payment', 'Booking and scheduling'] });
 
 const { portal, savings } = vi.hoisted(() => ({
 	portal: { visitor: null as Record<string, unknown> | null },
@@ -37,7 +37,7 @@ describe("a client contact's savings through the connector", () => {
 
 	it('lists every task with how it is automated, and marks what rests on an assumption', async () => {
 		const answer = await readMySavings.run(contact, {});
-		expect(answer).toMatch(/Done by the system\. Today 6 hours a week, given back/);
+		expect(answer).toMatch(/Done by the system\. Today 6 hours \* a week, given back/);
 		expect(answer).toContain('- The work itself, out on jobs or with customers: Still done by a person.');
 		expect(answer).toContain(' *');
 	});

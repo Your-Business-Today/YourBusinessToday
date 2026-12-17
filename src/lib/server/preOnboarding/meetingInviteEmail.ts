@@ -43,7 +43,7 @@ function withInvite(meeting: BookedMeeting, email: Omit<TransactionalEmail, 'att
 /** The prospect's copy: the time and place they chose, as an invite their calendar can accept. */
 export function guestInviteEmailOf(meeting: BookedMeeting): TransactionalEmail {
 	const when = describeMeetingTime(meeting.meetingAt);
-	const lines = [`Thank you for your answers. Your meeting with ${salesMeetingHost.name} is booked for ${when}.`, `Where: ${placeOf(meeting)}.`, 'The invite is attached, so it can go straight into your calendar.', `Thank you, ${companyDetails.tradingName}.`];
+	const lines = [`Thank you. Your meeting with ${salesMeetingHost.name} is booked for ${when}.`, `Where: ${placeOf(meeting)}.`, 'The invite is attached, so it can go straight into your calendar.', `Thank you, ${companyDetails.tradingName}.`];
 	return withInvite(meeting, { to: meeting.toEmail, subject: `Booked: ${when} with ${companyDetails.tradingName}`, html: paragraphs(lines), replyTo: companyDetails.consultingEmail });
 }
 

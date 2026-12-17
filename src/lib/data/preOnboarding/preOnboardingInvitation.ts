@@ -22,7 +22,8 @@ export type PreOnboardingInvitation = {
 
 /** Where the invitation has got to, read from its dates, the furthest first. */
 export function stageOf(invitation: PreOnboardingInvitation): InvitationStage {
-	if (invitation.answeredAt !== null) return invitationStages.booked;
+	if (invitation.meetingAt !== null) return invitationStages.booked;
+	if (invitation.answeredAt !== null) return invitationStages.answered;
 	if (invitation.remindedAt !== null) return invitationStages.reminded;
 	if (invitation.invitedAt !== null) return invitationStages.invited;
 	return invitationStages.waitingToSend;
