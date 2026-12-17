@@ -2,14 +2,14 @@ import { error, fail } from '@sveltejs/kit';
 import { isOnOrganisation } from '$lib/data/organisationAccess';
 import { readBusinessProfile } from '$lib/server/businessProfiles/readBusinessProfiles';
 import { readProfileReviews } from '$lib/server/businessProfiles/readProfileReviews';
-import { readReviewer } from '$lib/server/businessProfiles/readReviewer';
+import { readSignedInVisitor } from '$lib/server/businessProfiles/readSignedInVisitor';
 import { reviewBusinessProfile } from '$lib/server/businessProfiles/reviewBusinessProfile';
 import type { Actions, PageServerLoad } from './$types';
 
 const notFound = 404;
 
 export const load: PageServerLoad = async ({ locals, params }) => {
-	const reviewer = await readReviewer(locals);
+	const reviewer = await readSignedInVisitor(locals);
 	const profile = await readBusinessProfile(locals.supabase, params.organisationId);
 	if (profile === null) error(notFound, 'Business not found');
 	const reviews = await readProfileReviews(locals.supabase, profile.organisationId);
@@ -20,7 +20,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 
 export const actions = {
 	review: async ({ locals, params, request }) => {
-		const reviewer = await readReviewer(locals);
+		const reviewer = await readSignedInVisitor(locals);
 		const given = Object.fromEntries(await request.formData());
 		const reviewed = await reviewBusinessProfile(locals.supabase, reviewer, params.organisationId, given);
 		if ('refusal' in reviewed) return fail(400, { message: reviewed.refusal });

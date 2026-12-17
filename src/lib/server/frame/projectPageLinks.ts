@@ -1,6 +1,7 @@
 import { organisationHref, organisationPages } from '$lib/components/organisations/organisationPages';
 import { portalProjectPath } from '$lib/portal/portalPaths';
 import { businessesLabel, businessesPath } from '$lib/data/businessProfiles/businessesPages';
+import { skillSwapsLabel, skillSwapsPath } from '$lib/data/skillSwaps/skillSwapPages';
 import type { FrameLink } from '$lib/components/frame/frameGroups';
 import type { PickOrganisation } from './pickOrganisations';
 
@@ -28,7 +29,8 @@ export function organisationPageLinksFor(organisation: PickOrganisation, pickedP
 		{ href: organisationHref(organisationId, organisationPages.documents), label: documentsLabel, icon: 'fileText', group: 'work' },
 		{ href: organisationHref(organisationId, organisationPages.mailboxes), label: mailboxesLabel, icon: 'mail', group: 'work' },
 		{ href: organisationHref(organisationId, organisationPages.profile), label: profileLabel, icon: 'briefcase', group: 'work' },
-		{ href: businessesPath, label: businessesLabel, icon: 'handshake', group: 'work' }
+		{ href: businessesPath, label: businessesLabel, icon: 'handshake', group: 'work' },
+		{ href: skillSwapsPath, label: skillSwapsLabel, icon: 'refresh', group: 'work' }
 	];
 }
 
