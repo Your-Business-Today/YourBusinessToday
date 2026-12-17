@@ -60,7 +60,9 @@ for: a login is often a personal Gmail, and Gmail then warns the reader that the
 | Email | Replies go to |
 | --- | --- |
 | Signing requests, reminders and the signed copy | `consulting@yourbusiness.today` |
-| Approaches, pre-onboarding questions, the meeting booked, YBT Weekly | `consulting@yourbusiness.today` |
+| Approaches | `consulting@reply.yourbusiness.today` once the inbound route below is set up, `consulting@yourbusiness.today` until then |
+| Pre-onboarding questions, the meeting booked, YBT Weekly | `consulting@yourbusiness.today` |
+| A received reply, sent on to consulting | The person who wrote it |
 | Service ending, exit steps, account closed | `consulting@yourbusiness.today` |
 | Invoices and chasers | The seller's company email in the books, when they keep one |
 | The meeting notice to the host | The prospect who booked |
@@ -68,6 +70,25 @@ for: a login is often a personal Gmail, and Gmail then warns the reader that the
 `replyToAddresses.test.ts` holds the same table and fails on a Reply-To set anywhere it
 does not name.
 The live domain is `yourbusiness.today`; no other domain is ever used as a sender.
+
+### Receiving replies to approaches
+
+Replies to approach emails reach the site by themselves: Resend receives mail for
+`reply.yourbusiness.today` and posts each email to `/api/inbound-email` (event
+`email.received`). The site checks Resend's signature, reads the email from Resend, keeps
+it once in `received_approach_replies`, moves the firm it answers to Replied on the Pipeline,
+and sends a copy with its files to `consulting@yourbusiness.today`. An out of office, or a
+reply that matches no approach, is kept and held, and moves no firm.
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_WEBHOOK_SECRET` | The webhook's signing secret (`whsec_…`) |
+| `RESEND_RECEIVING_API_KEY` | A full access Resend key: a sending key cannot read a received email |
+
+Until both are set the webhook answers 503 and approaches keep `consulting@yourbusiness.today`
+as their Reply-To, so nothing bounces. The setup batch (receiving domain, the `reply` MX record,
+the webhook and the two settings) is on the YBT infrastructure task *Set up the inbound mail
+route for approach replies*.
 
 Redeploy after changing them. The app reads these through `$env/dynamic/private`, so a
 running Vercel function picks them up on its next cold start, not before.

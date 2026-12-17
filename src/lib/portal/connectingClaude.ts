@@ -5,29 +5,26 @@ const addTheConnector =
 const pasteTheAddress = 'Name it Your Business Today and paste the connector address above.';
 const signInAsYourself = 'Choose Connect and sign in with the account you use for this portal.';
 
-export const claudePlanSteps: ClaudePlanSteps[] = [
-	{
-		plans: 'Pro and Max',
-		steps: [addTheConnector, pasteTheAddress, signInAsYourself]
-	},
-	{
-		plans: 'Team and Enterprise',
-		steps: [
-			'An Owner or Primary Owner adds the connector for your organisation first, with the address above. On Enterprise, anyone whose role manages access to Libraries can add it too.',
-			'Each person then finds Your Business Today under Customize › Connectors and connects it.',
-			signInAsYourself
-		]
-	},
-	{
-		plans: 'Free',
-		steps: [
-			'A Free plan allows one custom connector, so remove any other first.',
-			addTheConnector,
-			pasteTheAddress,
-			signInAsYourself
-		]
-	}
-];
+/** The steps for each Claude plan, ending with how the person signs in once the connector is added. */
+export function claudePlanStepsSigningIn(signIn: string): ClaudePlanSteps[] {
+	return [
+		{ plans: 'Pro and Max', steps: [addTheConnector, pasteTheAddress, signIn] },
+		{
+			plans: 'Team and Enterprise',
+			steps: [
+				'An Owner or Primary Owner adds the connector for your organisation first, with the address above. On Enterprise, anyone whose role manages access to Libraries can add it too.',
+				'Each person then finds Your Business Today under Customize › Connectors and connects it.',
+				signIn
+			]
+		},
+		{
+			plans: 'Free',
+			steps: ['A Free plan allows one custom connector, so remove any other first.', addTheConnector, pasteTheAddress, signIn]
+		}
+	];
+}
+
+export const claudePlanSteps = claudePlanStepsSigningIn(signInAsYourself);
 
 export const claudeAbilities = [
 	'Raise a request on one of your projects, in your own words.',

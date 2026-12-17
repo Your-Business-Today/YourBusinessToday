@@ -6,6 +6,7 @@
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { describeLinedUpStanding, describeStandingBriefly } from '$lib/data/approaches/describeLineUp';
 	import { roomLeftToday } from '$lib/data/approaches/sendingWarmUp';
+	import { limitAtPace } from '$lib/data/approaches/sendingPace';
 	import type { Snippet } from 'svelte';
 	import type { SendingStanding } from '$lib/server/approaches/readSendingStanding';
 
@@ -19,7 +20,8 @@
 	const { isAutomatic } = $derived(sending.sending);
 	const roomToday = $derived(roomLeftToday(sending.limit, sending.sentToday));
 	const draftedCount = $derived(readyCount - linedUpCount);
-	const roomToLineUp = $derived(Math.max(0, Math.min(roomToday - linedUpCount, draftedCount)));
+	const roomAtPace = $derived(roomLeftToday(limitAtPace(sending.limit, sending.dailyPace), sending.sentToday));
+	const roomToLineUp = $derived(Math.max(0, Math.min(roomAtPace - linedUpCount, draftedCount)));
 	const linedUpStanding = $derived({ linedUpCount, isAutomatic, nextSending });
 	const standing = $derived(describeLinedUpStanding(linedUpStanding));
 	const briefStanding = $derived(describeStandingBriefly(linedUpStanding));

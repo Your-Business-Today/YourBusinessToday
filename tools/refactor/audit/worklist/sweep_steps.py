@@ -10,7 +10,7 @@ from .site_steps import siteSteps
 SWEEP = "Pass 5 — The sweep to zero"
 HANDLED_BY_EARLIER_PASSES = {
     ElementKey.filesOverLimit, ElementKey.worstFile, ElementKey.orphans,
-    ElementKey.predictedFiles, ElementKey.entityFileCounts, ElementKey.handRolledWidgets,
+    ElementKey.predictedFiles, ElementKey.entityFileCounts, ElementKey.handRolledWidgets, ElementKey.storyFindings,
 }
 STEPS_OF_THEIR_OWN = {
     ElementKey.unvalidatedWrites: doorSteps,

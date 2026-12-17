@@ -1,12 +1,11 @@
 import { companyDetails } from '$lib/data/companyDetails';
 import { escapeHtml } from '$lib/data/escapeHtml';
-import { preOnboardingQuestions } from '$lib/data/preOnboarding/preOnboardingQuestions';
+import { questionCount } from '$lib/data/preOnboarding/preOnboardingQuestions';
 import { emailButtonHtml } from '$lib/server/email/emailFrame';
 import { emailFonts, emailColours } from '$lib/server/email/emailLook';
 import type { TransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
 
 const paragraphStyle = `margin:0 0 14px;font-family:${emailFonts.text};font-size:15px;line-height:1.6;color:${emailColours.ink};`;
-const questionCount = preOnboardingQuestions.length;
 
 /** The page the prospect answers on, named by the invitation's own token, so it opens with no sign-in and for no one else. */
 export function answersPageAddress(token: string): string {
@@ -19,7 +18,7 @@ function paragraph(words: string): string {
 
 function emailOf(toEmail: string, subject: string, opening: string[], token: string): TransactionalEmail {
 	const link = answersPageAddress(token);
-	const button = `<p style="${paragraphStyle}">${emailButtonHtml(link, 'Answer and choose a time')}</p>`;
+	const button = `<p style="${paragraphStyle}">${emailButtonHtml(link, 'Answer the questions')}</p>`;
 	const closing = paragraph(`Thank you, ${companyDetails.tradingName}.`);
 	return { to: toEmail, subject, html: `${opening.map(paragraph).join('')}${button}${closing}`, replyTo: companyDetails.consultingEmail };
 }
@@ -28,17 +27,17 @@ function emailOf(toEmail: string, subject: string, opening: string[], token: str
 export function invitationEmailOf(toEmail: string, token: string): TransactionalEmail {
 	const opening = [
 		'Thank you for your reply.',
-		`Before we meet, there are ${questionCount} short questions about how the business runs today: the hours that go on the office work, the software you pay for and what you would fix first. They take about five minutes on a phone, and any you would rather not answer can be left blank.`,
-		'Your answers let us come to the meeting with what it could mean for your business in hours and pounds, rather than a pitch. On the same page you choose a time to meet that suits you.'
+		`There are ${questionCount} short questions about how the business runs today, one tap each and no typing needed. They take about five minutes on a phone, "Not sure" is always a fine answer, and you can save them and come back.`,
+		'Your answers let us show you what more time back could mean for your business, rather than a pitch. On the same page you can choose a time to meet, if you would like one.'
 	];
-	return emailOf(toEmail, 'A few questions before we meet, and a time that suits you', opening, token);
+	return emailOf(toEmail, 'A few quick questions about your business', opening, token);
 }
 
 /** The one reminder, sent when nothing has come back a few days after the invitation. */
 export function reminderEmailOf(toEmail: string, token: string): TransactionalEmail {
 	const opening = [
-		'A short reminder of the questions we sent after your reply, and the page where you can choose a time to meet.',
+		'A short reminder of the questions we sent after your reply. You can pick up where you left off, and choose a time to meet if you would like one.',
 		'It takes about five minutes, and we will not remind you again.'
 	];
-	return emailOf(toEmail, 'Reminder: a time to meet, and a few questions first', opening, token);
+	return emailOf(toEmail, 'Reminder: a few quick questions about your business', opening, token);
 }

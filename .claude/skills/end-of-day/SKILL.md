@@ -5,7 +5,15 @@ description: The end-of-day script for a repository on the project process — r
 
 # End of day
 
-Four things close a day's work on a repository, in this order. All of it happens on the day's `fix/` or `feature/` branch, never on the default branch — if the working tree is on the default branch with changes in it, stop and move them to a branch named for the task first (`git switch -c fix/<slug>` carries uncommitted changes with it).
+Five things close a day's work on a repository, in this order. All of it happens on the day's `fix/` or `feature/` branch, never on the default branch — if the working tree is on the default branch with changes in it, stop and move them to a branch named for the task first (`git switch -c fix/<slug>` carries uncommitted changes with it).
+
+## 0. Bring the repository up to the latest kit
+
+```
+tools/refactor/bring_kit_up_to_date.sh
+```
+
+Before any other step, on the day's branch: the script compares the version the repository carries (`tools/refactor/kit-version`) with `VERSION` on the kit's `main`, never its staging. Level, it says so in one line, which goes in the day's summary. Behind, it runs the bootstrap from that `main` here; commit what it wrote on its own, `Carry kit <version>`, before anything else, and the audit and the gate in step 1 then run on the carried kit, retaking the baseline where the bootstrap says the reading changed. Where it cannot read the kit's `main` (exit 69), say so in the summary and go on.
 
 ## 1. The refactor round, if it is due
 

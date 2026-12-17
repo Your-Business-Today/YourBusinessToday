@@ -5,7 +5,7 @@ import { booksNewCostAgreement } from './booksNewCost';
 
 export const booksVatReturnsAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/books/vat',
-	agreed: "A period's nine VAT return boxes worked from the books, the press that marks it filed once it has ended, and every return marked filed.",
+	agreed: "A period's nine VAT return boxes worked from the books, the press that marks it filed once it has ended, the company's HMRC sign-in with the VAT obligations HMRC last gave, the press that sends the return to HMRC when HMRC expects the period, what HMRC says is owed and paid, and every return marked filed with where it stands with HMRC.",
 	visits: [
 		{
 			name: 'the last quarter that has ended, not yet filed',

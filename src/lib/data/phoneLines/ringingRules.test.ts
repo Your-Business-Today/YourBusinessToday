@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest';
+import { phoneLineRefusals } from './phoneLineRefusals';
+import { validatePhoneLineRinging } from './ringingRules';
+
+const wellFormedRinging = {
+	lineCode: '2041',
+	ringSeconds: '20',
+	opensAt: '08:00',
+	closesAt: '16:00',
+	missedCallGreeting: 'Sorry the team could not get to the phone. How can I help?',
+	voiceAgentNumberId: 'number-2041',
+	voiceAgentAssistantId: 'assistant-2041'
+};
+
+describe("how a line rings the team, checked against its columns", () => {
+	it('takes a ring time in whole seconds and the office hours', () => {
+		expect(validatePhoneLineRinging(wellFormedRinging)).toEqual({ ...wellFormedRinging, ringSeconds: 20 });
+	});
+
+	it('keeps the agent answering straight away when no ring time is given', () => {
+		const given = { ...wellFormedRinging, ringSeconds: '', voiceAgentNumberId: '', voiceAgentAssistantId: '' };
+		expect(validatePhoneLineRinging(given)).toEqual({
+			...wellFormedRinging,
+			ringSeconds: null,
+			voiceAgentNumberId: null,
+			voiceAgentAssistantId: null
+		});
+	});
+
+	it.each([
+		['a ring time too short', { ringSeconds: '4' }, phoneLineRefusals.ringSecondsOutOfRange],
+		['a ring time too long', { ringSeconds: '61' }, phoneLineRefusals.ringSecondsOutOfRange],
+		['a ring time in part seconds', { ringSeconds: '12.5' }, phoneLineRefusals.ringSecondsOutOfRange],
+		['an opening time that is not a time', { opensAt: '8am' }, phoneLineRefusals.timeNotATime],
+		['a closing time before the opening', { opensAt: '16:00', closesAt: '08:00' }, phoneLineRefusals.closesBeforeOpening],
+		['no missed-call greeting', { missedCallGreeting: ' ' }, phoneLineRefusals.missedCallGreetingMissing],
+		['a missed-call greeting too long', { missedCallGreeting: 'g'.repeat(1001) }, phoneLineRefusals.missedCallGreetingTooLong],
+		['an agent id with a space', { voiceAgentNumberId: 'number 2041' }, phoneLineRefusals.voiceAgentIdNotAnId],
+		['ringing with no agent to hand a missed call to', { voiceAgentAssistantId: '' }, phoneLineRefusals.ringingNeedsTheAgent]
+	])('refuses %s, naming it', (_, change, refusal) => {
+		expect(validatePhoneLineRinging({ ...wellFormedRinging, ...change })).toBe(refusal);
+	});
+});

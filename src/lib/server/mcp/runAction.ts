@@ -1,5 +1,6 @@
 import { findAction } from './actionRegistry';
 import { firstTermsRefusalOf } from './leadFirstTermsGate';
+import { heldAccountRefusalOf } from './heldAccountGate';
 import { withLeadsOrganisation } from './leadOrganisationOpening';
 import { readActionToolName, writeActionToolName } from './actionToolNames';
 import { recordIdRefusal } from './recordIdRefusal';
@@ -63,6 +64,8 @@ async function runGatedAction(
 	if (idRefusal !== null) return idRefusal;
 	const filed = await withLeadsOrganisation(caller, action.name, input);
 	if (typeof filed === 'string') return filed;
+	const heldRefusal = await heldAccountRefusalOf(caller, action.name, filed);
+	if (heldRefusal !== null) return heldRefusal;
 	const firstTermsRefusal = await firstTermsRefusalOf(action.name, filed);
 	if (firstTermsRefusal !== null) return firstTermsRefusal;
 	return action.run(caller, filed);

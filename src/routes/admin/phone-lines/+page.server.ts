@@ -2,11 +2,14 @@ import { fail } from '@sveltejs/kit';
 import { requireAdmin } from '$lib/server/admin/requireAdmin';
 import { requireUser } from '$lib/server/auth/requireUser';
 import { getOrganisations } from '$lib/server/organisations/getOrganisations';
+import { readLatestCalls } from '$lib/server/phoneLines/readLatestCalls';
 import { readPhoneLines } from '$lib/server/phoneLines/readPhoneLines';
 import { removePutThroughPerson } from '$lib/server/phoneLines/removePutThroughPerson';
 import { savePhoneLine } from '$lib/server/phoneLines/savePhoneLine';
+import { savePhoneLineRinging } from '$lib/server/phoneLines/savePhoneLineRinging';
 import { savePutThroughPerson } from '$lib/server/phoneLines/savePutThroughPerson';
 import { setTeamMailbox } from '$lib/server/phoneLines/setTeamMailbox';
+import { ringingWords } from '$lib/data/phoneLines/callWords';
 import type { Actions, PageServerLoad } from './$types';
 
 const badRequest = 400;
@@ -20,7 +23,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 	await requireAdmin(locals);
 	const organisations = await getOrganisations(locals.supabase);
 	const companies = organisations.map((organisation) => ({ id: organisation.id, name: organisation.name }));
-	return { lines: await readPhoneLines(locals.supabase), companies };
+	const [lines, calls] = await Promise.all([readPhoneLines(locals.supabase), readLatestCalls(locals.supabase)]);
+	return { lines, calls, companies };
 };
 
 export const actions = {
@@ -30,6 +34,12 @@ export const actions = {
 		const saved = await savePhoneLine(locals.supabase, await givenIn(request), administrator.id);
 		if (typeof saved === 'string') return fail(badRequest, { message: saved });
 		return { message: `Line ${saved.lineCode} is set up.` };
+	},
+	saveRinging: async ({ locals, request }) => {
+		await requireAdmin(locals);
+		const saved = await savePhoneLineRinging(locals.supabase, await givenIn(request));
+		if (typeof saved === 'string') return fail(badRequest, { message: saved });
+		return { message: `Line ${saved.lineCode}: ${ringingWords(saved)}` };
 	},
 	savePutThrough: async ({ locals, request }) => {
 		await requireAdmin(locals);

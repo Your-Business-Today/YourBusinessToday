@@ -12,12 +12,19 @@ const madeUpLine: MadeUpRow = {
 	mailbox: 'hello@harbourlane.example',
 	greeting: "Hello, you're through to Harbour Lane Consulting, Ellie speaking. Calls are recorded. How can I help?",
 	organisation: { name: 'Harbour Lane Consulting' },
+	ring_seconds: 20,
+	opens_at: '08:00:00',
+	closes_at: '16:00:00',
+	missed_call_greeting: "Sorry the team couldn't get to the phone. This is Ellie, I can take a message for them.",
+	voice_agent_number_id: 'made-up-number-2041',
+	voice_agent_assistant_id: 'made-up-assistant-2041',
 	put_throughs: [
 		{
 			id: '58585858-5858-4858-8858-000000000011',
 			name: 'Office phone',
 			number: '+447700900150',
 			when_to_use: 'In office hours, when a caller asks for anyone by name or for the office.',
+			is_rung_first: true,
 			added_at: '2026-12-01T09:00:00Z'
 		},
 		{
@@ -25,15 +32,40 @@ const madeUpLine: MadeUpRow = {
 			name: 'Duty mobile',
 			number: '+447700900151',
 			when_to_use: 'At any time, for an urgent call where the caller says what the problem is.',
+			is_rung_first: false,
 			added_at: '2026-12-01T09:01:00Z'
 		}
 	],
 	team_mailboxes: [{ team: 'accounts', mailbox: 'accounts@harbourlane.example' }]
 };
 
-/** What the phone lines page reads: the lines held, with the made-up company they answer for. */
+const madeUpCalls: MadeUpRow[] = [
+	{
+		id: '58585858-5858-4858-8858-000000000021',
+		caller: '+447700900901',
+		way: 'rang_the_team',
+		outcome: 'answered',
+		answered_by: 'Office phone',
+		answered_seconds: 184,
+		started_at: '2026-12-15T09:42:00Z',
+		line: { line_code: '2041' }
+	},
+	{
+		id: '58585858-5858-4858-8858-000000000022',
+		caller: '+447700900902',
+		way: 'rang_the_team',
+		outcome: 'missed',
+		answered_by: null,
+		answered_seconds: null,
+		started_at: '2026-12-15T11:05:00Z',
+		line: { line_code: '2041' }
+	}
+];
+
+/** What the phone lines page reads: the lines held, with the made-up company they answer for, and their latest calls. */
 export function phoneLinesHolding(lines: MadeUpRow[]): MadeUpData {
-	return madeUpTogether(madeUpStaffMember, { tables: { ...madeUpStaffMember.tables, phone_lines: lines } });
+	const calls = lines.length === 0 ? [] : madeUpCalls;
+	return madeUpTogether(madeUpStaffMember, { tables: { ...madeUpStaffMember.tables, phone_lines: lines, phone_line_calls: calls } });
 }
 
 export const madeUpPhoneLines: MadeUpRow[] = [madeUpLine];

@@ -22,6 +22,8 @@ import { onboardingRunActions } from './onboardingRunActions';
 import { workflowMapActions } from './workflowMapActions';
 import { workflowMapRunActions } from './workflowMapRunActions';
 import { organisationMailboxActions } from './organisationMailboxActions';
+import { businessProfileActions } from './businessProfileActions';
+import { skillSwapActions } from './skillSwapActions';
 import { organisationEmailFilingActions } from './organisationEmailFilingActions';
 import type { McpAction } from '../actionTypes';
 
@@ -29,6 +31,8 @@ export const organisationActions: McpAction[] = [
 	...organisationReadActions,
 	...morningBriefActions,
 	...organisationMailboxActions,
+	...businessProfileActions,
+	...skillSwapActions,
 	...organisationEmailFilingActions,
 	...organisationWriteActions,
 	...organisationVatActions,

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BriefEmailChoice from '$lib/components/morningBrief/BriefEmailChoice.svelte';
 	import BriefApprovalsPanel from '$lib/components/morningBrief/BriefApprovalsPanel.svelte';
 	import BriefMoneyPanel from '$lib/components/morningBrief/BriefMoneyPanel.svelte';
 	import BriefPeopleOffPanel from '$lib/components/morningBrief/BriefPeopleOffPanel.svelte';
@@ -12,7 +13,7 @@
 
 	let { data } = $props();
 
-	const { brief, briefOrganisation: organisation } = $derived(data);
+	const { brief, isEmailChosen, canChooseEmail, briefOrganisation: organisation } = $derived(data);
 </script>
 
 <svelte:head>
@@ -21,6 +22,9 @@
 
 <WorkspaceHeader crumbs={organisationCrumbsFor(organisation)} title={briefHeadings.title}>
 	<p class="text-sm text-ink-subtle">{briefIntroduction(organisation.name, brief.today)}</p>
+	{#if canChooseEmail}
+		<BriefEmailChoice isChosen={isEmailChosen} />
+	{/if}
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>

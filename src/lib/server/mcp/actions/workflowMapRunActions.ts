@@ -9,6 +9,8 @@ import { contextOrganisation } from './contextOrganisation';
 import { describeWorkflowMapRun } from './describeWorkflowMapRun';
 import { organisationIdField } from './organisationDetailsFields';
 import { workflowMapRunActionName } from './workflowMapRunActionName';
+import { runsBeforeFirstTerms } from './describeRunBeforeFirstTerms';
+import { walkBeforeFirstTerms } from './walkBeforeFirstTerms';
 import type { McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 
@@ -34,6 +36,8 @@ export const workflowMapRunActions: McpAction[] = [
 async function startWorkflowMapRun(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
 	const organisation = await contextOrganisation(caller, input);
 	if (typeof organisation === 'string') return organisation;
+	const walkFromWhatWasTold = await walkBeforeFirstTerms(organisation, runsBeforeFirstTerms.workflowMap);
+	if (walkFromWhatWasTold !== null) return walkFromWhatWasTold;
 	const [before, after, projects, vocabulary] = await Promise.all([
 		readLatestWorkflowMap(caller.supabase, organisation.id, mapStage.before),
 		readLatestWorkflowMap(caller.supabase, organisation.id, mapStage.after),

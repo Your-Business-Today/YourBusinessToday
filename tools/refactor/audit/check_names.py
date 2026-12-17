@@ -21,11 +21,12 @@ class CheckName:
     connectorCoverage = "connectorCoverage"
     siteCoverage = "siteCoverage"
     fileAreas = "fileAreas"
+    story = "story"
 
 
 CHECKS_IN_REPORT_ORDER = [
     CheckName.fileLength, CheckName.functionShape, CheckName.functionNames, CheckName.accessorNames, CheckName.duplication,
     CheckName.naming, CheckName.comments, CheckName.magicValues, CheckName.prose, CheckName.conditions, CheckName.orphans,
     CheckName.designPatterns, CheckName.inventory, CheckName.siteDefinition, CheckName.inputValidation,
-    CheckName.connectorCoverage, CheckName.siteCoverage, CheckName.fileAreas,
+    CheckName.connectorCoverage, CheckName.siteCoverage, CheckName.story, CheckName.fileAreas,
 ]

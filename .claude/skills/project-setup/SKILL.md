@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Set up a new project by its type — decide first whether it is a business portal (the portal template, Blazor on Azure) or a high volume SaaS (SvelteKit, Tailwind and TypeScript on Vercel and Supabase), then carry out that type's setup rather than inventing one. For a SaaS, Claude does the setup itself, with the kit's setup-saas.sh, which carries out every stage in the order that works (Vercel, Supabase, keys, the migration secret, email, one list of DNS records, sign-in and Google, the custom sign-in domain) through the CLIs on the person's Mac, and asks the person only for what needs their own sign-in. Use when the person says "Set up the project", "set up a new project", "add the project process" to a repository with no site in it yet, "set up Supabase and Vercel", or names a domain and asks for a new site to be made ready. Not for a repository that already runs: the bootstrap alone refreshes the kit there.
+description: Set up a new project by its type — decide first whether it is a business portal (a customer portal, Blazor on Azure, made from the live portals of the type) or a high volume SaaS (SvelteKit, Tailwind and TypeScript on Vercel and Supabase), then carry out that type's setup rather than inventing one. For a SaaS, Claude does the setup itself, with the kit's setup-saas.sh, which carries out every stage in the order that works (Vercel, Supabase, keys, the migration secret, email, one list of DNS records, sign-in and Google, the custom sign-in domain) through the CLIs on the person's Mac, and asks the person only for what needs their own sign-in. Use when the person says "Set up the project", "set up a new project", "add the project process" to a repository with no site in it yet, "set up Supabase and Vercel", or names a domain and asks for a new site to be made ready. Not for a repository that already runs: the bootstrap alone refreshes the kit there.
 ---
 
 # Setting up a new project
@@ -23,7 +23,7 @@ Every project is one of two types, and the type decides the stack, the hosting a
 | | Business portal | High volume SaaS |
 | --- | --- | --- |
 | What it is | A company's own back office: its staff, its jobs, its registers | A product anyone can sign up to, built for many users |
-| Stack | Blazor and .NET, on the portal template | SvelteKit, Tailwind and TypeScript |
+| Stack | Blazor and .NET, made from the live customer portals | SvelteKit, Tailwind and TypeScript |
 | Hosting | Azure, with Azure SQL | Vercel, with one Supabase project |
 | Bootstrap | `--type portal` | `--type saas` |
 | Carry on at | section 2 | section 3 |
@@ -34,7 +34,7 @@ Write the type as the first line under *How it is built* in the repository's `PR
 
 ## 2. A business portal
 
-A portal is the portal template (`jamesbeadle/portal-template`) with its company's domain added, and that path is already complete: the template's own instructions carry the Azure setup, its migrations and the register of sibling portals (`portals/portals.json`). Start from the template as its instructions say, run this kit's bootstrap with `--type portal`, and follow *A repository built on a template carries a template change to its siblings* in `CLAUDE.md`. Nothing in section 3 applies.
+A portal is stamped from the reference portal of its type, never from a template repository. Your Business Today's *Create a customer portal* (`/ybt-new-portal`, `read_agent_skill` with `create_customer_portal`) is the process: it names the reference and the live portals (`list_project_types`), and the kit carries the tools. Run this kit's bootstrap with `--type portal` in the new repository, fill in the `tools/portals/portal.json` it writes (the portal's name, repository, folders and words, as another portal's holds them), clone the reference beside it, and stamp: `python3 -m tools.portals new --into . --reference <reference portal>`, then `python3 -m tools.portals seed --into .` after its first migration. The new portal starts with the skills feature and no skills. Then follow *A fault in what a project's type shares is fixed on every product of the type* in `CLAUDE.md`. Nothing in section 3 applies.
 
 ## 3. A high volume SaaS
 

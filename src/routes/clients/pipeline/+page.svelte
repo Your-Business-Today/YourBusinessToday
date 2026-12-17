@@ -21,7 +21,7 @@
 
 	let { data, form } = $props();
 
-	const { view, card, sending, nextSending, isAdmin, pickMoreRun, testResults } = $derived(data);
+	const { view, card, sending, nextSending, isAdmin, pickMoreRun, testResults, heldReplies } = $derived(data);
 	const { stage, counts, countAtStage, narrowing } = $derived(view);
 	const stageRows = $derived(stage === pipelineStages.readyToSend ? linedUpFirst(view.rows) : view.rows);
 	const filter = new PipelineFilter();
@@ -50,7 +50,7 @@
 </svelte:head>
 
 <div class="mx-auto flex w-full max-w-[100rem] flex-col gap-3 px-6 py-4">
-	<PipelineHeader {counts} {pickMoreRun} {testResults} />
+	<PipelineHeader {counts} {pickMoreRun} {testResults} {heldReplies} />
 	<FormOutcomeNote message={form?.message} />
 
 	<DashboardPanel>

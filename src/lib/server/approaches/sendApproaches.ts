@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachEmailOf } from './approachEmail';
+import { approachReplyAddress } from '$lib/server/receivedReplies/inboundEmailSettings';
 import { approachStates } from '$lib/data/approaches/approachRules';
 import { markApproach } from './approachWriter';
 import { firmsToCover, isRegardingFirms, type LinkGroups } from '$lib/data/prospectLinks/linkGroups';
@@ -66,7 +67,7 @@ async function sendOne(sending: Sending, draft: ProspectApproach): Promise<void>
 	const isOverCap = tally.sent >= sending.room;
 	if (isOverCap || tally.isEmailUnconfigured) return holdForLater(tally);
 	const firmName = companies.get(draft.companyNumber)?.name ?? draft.firmName;
-	const delivery = await sendTransactionalEmail(approachEmailOf({ ...draft, firmName }));
+	const delivery = await sendTransactionalEmail(approachEmailOf({ ...draft, firmName }, approachReplyAddress()));
 	if (delivery === emailDeliveries.skipped) return markUnconfigured(tally);
 	if (delivery === emailDeliveries.failed) return failed(supabase, draft, tally);
 	await markApproach(supabase, draft.id, approachStates.sent);

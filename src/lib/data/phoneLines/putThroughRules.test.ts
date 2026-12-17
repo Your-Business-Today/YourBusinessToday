@@ -13,17 +13,23 @@ const wellFormedPerson = {
 
 describe('someone to put callers through to, checked against their columns', () => {
 	it('is added when no putThroughId is given', () => {
-		expect(validatePutThroughPerson(wellFormedPerson)).toEqual({ ...wellFormedPerson, putThroughId: null });
+		expect(validatePutThroughPerson(wellFormedPerson)).toEqual({ ...wellFormedPerson, isRungFirst: false, putThroughId: null });
+	});
+
+	it('rings first, before the voice agent answers, when the box is ticked or true is given', () => {
+		expect(validatePutThroughPerson({ ...wellFormedPerson, isRungFirst: 'on' })).toMatchObject({ isRungFirst: true });
+		expect(validatePutThroughPerson({ ...wellFormedPerson, isRungFirst: 'true' })).toMatchObject({ isRungFirst: true });
 	});
 
 	it('changes the one named by its putThroughId', () => {
 		const given = { ...wellFormedPerson, putThroughId: madeUpPutThroughId };
-		expect(validatePutThroughPerson(given)).toEqual(given);
+		expect(validatePutThroughPerson(given)).toEqual({ ...given, isRungFirst: false });
 	});
 
 	it.each([
 		['a putThroughId that is not one', { putThroughId: 'office' }, phoneLineRefusals.putThroughNotKnown],
 		['a number not in international form', { number: '01234 567890' }, phoneLineRefusals.numberNotInternational],
+		['a ring-first answer that is neither yes nor no', { isRungFirst: 'maybe' }, phoneLineRefusals.isRungFirstNotYesOrNo],
 		['no word on when to use them', { whenToUse: '' }, phoneLineRefusals.whenToUseMissing],
 		['too many words on when to use them', { whenToUse: 'w'.repeat(1001) }, phoneLineRefusals.whenToUseTooLong]
 	])('refuses %s', (_, change, refusal) => {

@@ -1,7 +1,7 @@
 """Renders the score's breakdown as the markdown table the report and the README box share."""
 from __future__ import annotations
 
-from .elements import THOUSAND_LINES_UNIT
+from .elements import STORY_UNIT, THOUSAND_LINES_UNIT
 
 
 def percentage(score: float | None) -> str:
@@ -19,8 +19,8 @@ def reading(row: dict) -> str:
 def zeroPoint(row: dict) -> str:
     if not row["unit"]:
         return f"{row['zeroAt']:g}"
-    if row["unit"] == THOUSAND_LINES_UNIT:
-        return f"{row['zeroAt']:g} per thousand lines"
+    if row["unit"] in (THOUSAND_LINES_UNIT, STORY_UNIT):
+        return f"{row['zeroAt']:g} per {row['unit']}"
     return f"{row['zeroAt']:.0%} of {row['unit']}"
 
 

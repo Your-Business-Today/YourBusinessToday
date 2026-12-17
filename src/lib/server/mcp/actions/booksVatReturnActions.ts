@@ -1,6 +1,7 @@
 import { ukClockAt } from '$lib/data/ukClock';
 import { readVatReturn } from '$lib/server/books/vatReturn/vatReturnReading';
 import { findFiledVatReturns } from '$lib/server/books/vatReturn/filedVatReturns';
+import { findVatReceipts } from '$lib/server/books/hmrc/vatSubmissions';
 import { markVatReturnFiled } from '$lib/server/books/vatReturn/markVatReturnFiled';
 import { moduleAction } from '../organisationModuleGate';
 import { objectSchema } from '../actionTypes';
@@ -8,13 +9,15 @@ import { answerOrRefusal, booksRefusalOpenings } from './booksAnswer';
 import { booksOrganisationField, periodEndField, periodStartField } from './booksFields';
 import { describeFiledVatReturns, describeVatReturn } from './describeVatReturn';
 import type { McpAction } from '../actionTypes';
+import { booksHmrcVatActions } from './booksHmrcVatActions';
+import { booksHmrcVatFilingActions } from './booksHmrcVatFilingActions';
 
 const todayOnUkClock = (): string => ukClockAt(new Date()).date;
 
 const vatReturnGuidance =
 	'The boxes are worked from the ledger under the standard scheme: box 1 is the VAT owed on sales and under the construction reverse charge, ' +
 	'box 4 the VAT reclaimed on bills and expenses, boxes 6 and 7 sales and purchases before VAT in whole pounds. Give the figures as read; ' +
-	'never round or estimate one. Sending a return to HMRC is not done here.';
+	'never round or estimate one. A return is sent to HMRC with send_vat_return_to_hmrc, pressed on the VAT page.';
 
 const periodSchema = objectSchema({ organisationId: booksOrganisationField, periodStart: periodStartField, periodEnd: periodEndField }, [
 	'organisationId',
@@ -48,7 +51,8 @@ export const booksVatReturnActions: McpAction[] = [
 		run: async (caller, _input, organisation) =>
 			answerOrRefusal(booksRefusalOpenings.reading, async () => {
 				const filedReturns = await findFiledVatReturns(caller.supabase, organisation.id);
-				return describeFiledVatReturns(organisation.name, filedReturns);
+				const receipts = await findVatReceipts(caller.supabase, organisation.id);
+				return describeFiledVatReturns(organisation.name, filedReturns, receipts);
 			})
 	}),
 	moduleAction('books', {
@@ -67,5 +71,7 @@ export const booksVatReturnActions: McpAction[] = [
 				const reading = await markVatReturnFiled(caller.supabase, organisation.id, period, { accountId: caller.accountId }, todayOnUkClock());
 				return describeVatReturn(organisation.name, reading);
 			})
-	})
+	}),
+	...booksHmrcVatActions,
+	...booksHmrcVatFilingActions
 ];

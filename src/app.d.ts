@@ -12,6 +12,7 @@ declare global {
 			portalOrganisationId: string | null;
 			rememberedPicks: RememberedPicks;
 			isAwaitingAccess?: boolean;
+			heldOrganisationId?: string | null;
 		}
 		interface PageState {
 			taskSheet?: { projectId: string; taskId: string };

@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { preOnboardingQuestions } from '$lib/data/preOnboarding/preOnboardingQuestions';
+	import { answerLinesOf } from '$lib/data/preOnboarding/answerWords';
 	import type { PreOnboardingAnswers } from '$lib/data/preOnboarding/validatePreOnboardingAnswers';
 
 	let { answers }: { answers: PreOnboardingAnswers } = $props();
 
-	const notAnswered = 'Not answered';
-	const fields = preOnboardingQuestions.flatMap((question) => question.fields);
+	const lines = $derived(answerLinesOf(answers));
 </script>
 
-<dl class="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
-	{#each fields as field (field.key)}
-		<dt class="text-sm text-ink-subtle">{field.label}</dt>
-		<dd class="text-ink">{answers[field.key] ?? notAnswered}</dd>
+<h3 class="mt-4 text-sm font-semibold text-ink-subtle">Lead answers, unverified</h3>
+<dl class="mt-2 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+	{#each lines as line (line.question)}
+		<dt class="text-sm text-ink-subtle">{line.question}</dt>
+		<dd class="text-ink">{line.said}</dd>
 	{/each}
 </dl>

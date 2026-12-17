@@ -35,7 +35,8 @@ import { supportTaskActions } from './actions/supportTaskActions';
 import { taskActions } from './actions/taskActions';
 import { todoActions } from './actions/todoActions';
 import { waitingActions } from './actions/waitingActions';
-import { actionAudiences, type ActionArea, type McpAction } from './actionTypes';
+import { isForAudience } from './actionAudience';
+import type { ActionArea, McpAction } from './actionTypes';
 import type { AccountStanding } from './resolveAccountStanding';
 
 const everyAction: McpAction[] = [
@@ -91,10 +92,4 @@ export function findAction(name: string, standing: AccountStanding): McpAction |
 
 export function areasFor(standing: AccountStanding): ActionArea[] {
 	return [...new Set(actionsFor(standing, null).map((action) => action.area))];
-}
-
-function isForAudience(action: McpAction, standing: AccountStanding): boolean {
-	if (action.audience === actionAudiences.everyone) return true;
-	if (action.audience === actionAudiences.admin) return standing.isAdmin;
-	return standing.isStaff;
 }

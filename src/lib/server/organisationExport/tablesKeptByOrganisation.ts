@@ -1,4 +1,6 @@
 import { booksTablesKeptByOrganisation } from './booksTablesKeptByOrganisation';
+import { chatTablesKeptByOrganisation } from './chatTablesKeptByOrganisation';
+import { businessProfileTablesKeptByOrganisation } from './businessProfileTablesKeptByOrganisation';
 
 /** The tables that carry an organisation column of their own, read by it. */
 export const tablesKeptByOrganisation = [
@@ -8,6 +10,8 @@ export const tablesKeptByOrganisation = [
 	'organisation_copy_downs',
 	'organisation_data_exports',
 	'organisation_mailboxes',
+	'self_declared_businesses',
+	...businessProfileTablesKeptByOrganisation,
 	...booksTablesKeptByOrganisation,
 	'business_brains',
 	'business_brain_sources',
@@ -68,14 +72,7 @@ export const tablesKeptByOrganisation = [
 	'ai_first_map_first_views',
 	'news_watch_list',
 	'news_stories',
-	'chat_rooms',
-	'chat_messages',
-	'chat_room_reads',
-	'chat_moves',
-	'chat_message_files',
-	'chat_room_summaries',
-	'chat_decisions',
-	'chat_whiteboards',
+	...chatTablesKeptByOrganisation,
 	'company_statutory_dates',
 	'staff_members',
 	'staff_leave_settings',
@@ -96,5 +93,6 @@ export const tablesKeptByOrganisation = [
 	'account_closure_confirmations',
 	'service_end_steps',
 	'lead_quote_invoicings',
-	'phone_lines'
+	'phone_lines',
+	'morning_brief_emails'
 ];

@@ -32,6 +32,10 @@ describe('an approach email as it leaves', () => {
 		expect(email.from).toBe('Nigel Reilly at Your Business Today <hello@yourbusiness.today>');
 	});
 
+	it('asks for replies at the address the site receives, once it is given one', () => {
+		expect(approachEmailOf(approach, 'consulting@reply.yourbusiness.today').replyTo).toBe('consulting@reply.yourbusiness.today');
+	});
+
 	it('goes as plain text alone, with the drafted paragraphs as written and nothing hidden', () => {
 		expect(email.html).toBeUndefined();
 		expect(email.text).toContain('Hello Brightwell,\n\nWe take quoting <off> your team.');

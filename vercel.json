@@ -188,6 +188,14 @@
 			"schedule": "5 8 * * *"
 		},
 		{
+			"path": "/api/watch/morning_briefs",
+			"schedule": "10 6 * * *"
+		},
+		{
+			"path": "/api/watch/morning_briefs",
+			"schedule": "10 7 * * *"
+		},
+		{
 			"path": "/api/watch/cashflow_snapshots",
 			"schedule": "20 6 * * *"
 		},

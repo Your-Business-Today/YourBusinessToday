@@ -7,7 +7,7 @@ description: Refactor this repository — one measured round that follows the re
 
 A round is Stage 4 of `tools/refactor/playbook.md`, run once, measured before and after. It never adds a feature and never changes the schema. The only refusal it adds is a door refusing a value its column cannot hold. It runs on its own branch: `refactor/round-N` off a fresh base branch (`staging` where the repository has one, else the default branch), committed step by step, pushed, and opened as a pull request that merges once its checks pass. It never commits to the default branch. It is asked for by name, and it is due every N commits on the default branch since the baseline was last committed (`tools/refactor/deploys_since_baseline.sh`, ten unless the project says otherwise); Your Business Today may also have raised `REFACTOR: round N` on the project as the reminder — that task is where the round's record goes.
 
-Read, in this order, before the first change: the coding rules at the top of `CLAUDE.md`, `tools/refactor/playbook.md` (Stage 4 is the method this skill applies), `tools/refactor/rules.json`, then `tools/refactor/baseline-report.md`. If the repository has no `tools/refactor/`, run the project-process bootstrap first (`bootstrap.sh --kit <a checkout of the kit>`, or the `curl` line in the kit's README when the kit is public) and tell the person it was installed.
+The round opens by bringing the repository up to the latest released kit (step 0a), so no repository is left behind on an old one. Read, in this order, before the first change: the coding rules at the top of `CLAUDE.md`, `tools/refactor/playbook.md` (Stage 4 is the method this skill applies), `tools/refactor/rules.json`, then `tools/refactor/baseline-report.md`. If the repository has no `tools/refactor/`, run the project-process bootstrap first (`bootstrap.sh --kit <a checkout of the kit>`, or the `curl` line in the kit's README when the kit is public) and tell the person it was installed.
 
 ## 0. Branch
 
@@ -19,6 +19,14 @@ git switch -c refactor/round-N --no-track origin/<base>
 `<base>` is `staging` where the repository has one (`git ls-remote --heads origin staging` prints a line; `git branch -r` proves nothing in a clone made to fetch one branch), else the default branch — the branch the pull request goes into, so the work starts from what it will merge into.
 
 If the working tree holds uncommitted changes, stop and ask the person what they belong to — a round starts clean.
+
+## 0a. Bring the repository up to the latest kit
+
+```
+tools/refactor/bring_kit_up_to_date.sh
+```
+
+Before anything else on the branch, the repository is brought up to the kit's released version: the script compares the version the repository carries (`tools/refactor/kit-version`) with `VERSION` on the kit's `main`, never its staging. Level, it says so in one line: put that line in the report and carry on. Behind, it runs the bootstrap from that `main` here; commit what it wrote as the branch's first commit, `Carry kit <version>`, on its own. The baseline step below then runs the checks and the gate on the carried kit, and where the bootstrap said the reading changed the gate's drift is adopted there as it always is. Where it cannot read the kit's `main` (exit 69), say so in the report and go on with the kit the repository carries.
 
 ## 1. Baseline first, then the plan
 
@@ -35,6 +43,8 @@ Before taking a step, read the standing of the designs from the site definition 
 `tools/refactor/refactor-plan.md` is now current, and it is what the round goes off: every step a refactor of this repository needs, numbered, in the order they are to be done, with the measured detail behind the first targets — the component-sized blocks of each long view and their line ranges, the functions that are used nowhere but inside each block, the functions other files import from a view, the functions whose body is repeated word for word in more than one file, the widgets whose markup views still write by hand and where, the files the design patterns predict but which are missing, the entities outside their expected file count. **Do not spend the round rediscovering any of that.** Take the next five to ten steps from the top, in order. Do not jump ahead to a later pass while an earlier one still has steps, and do not pick by interest. **The round never asks which steps to take**: the plan's order is the answer, and a round that stops to ask is not a process. The only question a round may put to the person is the one the step itself cannot settle — a check that will not build in this environment, a step that fails twice — and it is reported, not asked. Skip a step only when the repository's own checks cannot build that file in this environment, and say so in the report.
 
 ## 2. The passes
+
+**Pass 0 — The story** comes first where the readability test has been run: each place its last reading (`tools/refactor/readability.json`) found the code does not read as its story is a step, in the test's words. Fix it in the domain's words (the name, the step, the missing story), then run the readability test again on the files the round touched and commit the new `readability.json` with the round: the Story element moves only when a new reading says so, and the gate never holds it. A finding that is a fault rather than a reading (a real bug) is not fixed in a round: it is a `FIX:` of its own.
 
 Each step is one of five kinds, and each kind has its own method. The playbook's Stage 4 has the reasoning; this is the procedure.
 

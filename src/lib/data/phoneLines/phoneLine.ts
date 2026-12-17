@@ -4,6 +4,7 @@ export type PutThroughPerson = {
 	name: string;
 	number: string;
 	whenToUse: string;
+	isRungFirst: boolean;
 };
 
 /** A team's own mailbox on a line: a message the agent takes for that team goes there, the line's mailbox copied in. */
@@ -22,9 +23,23 @@ export type PhoneLineSetUp = {
 	greeting: string;
 };
 
+/**
+ * How a line rings the team before the voice agent answers. A null ringSeconds keeps the agent answering every call
+ * straight away; the office is open Monday to Friday between opensAt and closesAt, UK time, bank holidays closed.
+ */
+export type PhoneLineRinging = {
+	ringSeconds: number | null;
+	opensAt: string;
+	closesAt: string;
+	missedCallGreeting: string;
+	voiceAgentNumberId: string | null;
+	voiceAgentAssistantId: string | null;
+};
+
 /** A client's phone line as YBT holds it, with the company it answers for and who its calls may go to. */
 export type PhoneLine = PhoneLineSetUp & {
 	id: string;
+	ringing: PhoneLineRinging;
 	companyName: string;
 	putThroughPeople: PutThroughPerson[];
 	teamMailboxes: TeamMailbox[];
