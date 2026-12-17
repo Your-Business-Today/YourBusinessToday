@@ -1,5 +1,6 @@
 import { describeFit } from '../prospectSummary/prospectSummary';
 import { formatPounds } from '../filedFigures';
+import { formatUkDateTime } from '../britishDate';
 
 /** What a firm's row at Ready to send is ranked on: its place among the emails ready, and the points that set it beside the others. */
 export type ReadyRanking = {
@@ -11,6 +12,7 @@ export type ReadyRanking = {
 	fit: number | null;
 	hasNoteWaiting: boolean;
 	isLinedUp: boolean;
+	sendOn: string | null;
 };
 
 /** How an email at Ready to send stands, as its row and its card say it: lined up to go in the hourly sending, or a draft waiting for a person. */
@@ -42,10 +44,16 @@ export function describeFiguresAndFit({ cash, averageEmployees, fit }: ReadyRank
 	return points.filter((point): point is string => point !== null).join(' · ');
 }
 
+/** "lined up to go", with the UK day and time it waits until when it was given one. */
+function describeLinedUp(sendOn: string | null): string {
+	if (sendOn === null) return linedUpToGo;
+	return `${linedUpToGo} from ${formatUkDateTime(sendOn)}`;
+}
+
 /** A firm's ranking as a Claude reads it at the end of its line. */
 export function describeRanking(ranking: ReadyRanking): string {
 	const note = ranking.hasNoteWaiting ? noteWaiting : '';
-	const linedUp = ranking.isLinedUp ? linedUpToGo : '';
+	const linedUp = ranking.isLinedUp ? describeLinedUp(ranking.sendOn) : '';
 	return [`place ${ranking.place} of ${ranking.outOf}`, describeKind(ranking), describeFiguresAndFit(ranking), linedUp, note].filter((part) => part !== '').join(' · ');
 }
 

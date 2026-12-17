@@ -48,10 +48,11 @@ export function parseBatchRow(row: Record<string, unknown>): ApproachBatch {
 }
 
 export function parseSendingRow(row: Record<string, unknown> | null): ApproachSending {
-	if (row === null) return { isAutomatic: false, switchedBy: null, switchedAt: null };
+	if (row === null) return { isAutomatic: false, switchedBy: null, switchedAt: null, dailyPace: null };
 	return {
 		isAutomatic: row.is_automatic === true,
 		switchedBy: (row.switched_by ?? null) as string | null,
-		switchedAt: (row.switched_at ?? null) as string | null
+		switchedAt: (row.switched_at ?? null) as string | null,
+		dailyPace: (row.daily_pace ?? null) as number | null
 	};
 }

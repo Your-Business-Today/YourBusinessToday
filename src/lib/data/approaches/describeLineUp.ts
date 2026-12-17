@@ -1,7 +1,8 @@
+import { formatUkDateTime } from '../britishDate';
 import { sendingHoursInWords } from './sendingHours';
 
-/** What a lining up or a standing down did: how many emails were lined up, and how many taken back out. */
-export type LineUpOutcome = { linedUp: number; stoodDown: number };
+/** What a lining up or a standing down did: how many emails were lined up, and how many taken back out; and the moment they wait until, when a day was given. */
+export type LineUpOutcome = { linedUp: number; stoodDown: number; sendOn?: string | null };
 
 export const notLinedUp = {
 	notReady: 'That firm has no email at Ready to send, so there is nothing to line up. Nothing was changed.',
@@ -22,9 +23,10 @@ export function describeTooManyTicked(mostAtOnce: number): string {
 export const whenLinedUpGoes = `Lined up emails go out ${sendingHoursInWords}, in ranked order and within the day's limit.`;
 
 /** The outcome in a sentence, as the page says it straight after the button. */
-export function describeLineUp({ linedUp, stoodDown }: LineUpOutcome): string {
+export function describeLineUp({ linedUp, stoodDown, sendOn = null }: LineUpOutcome): string {
 	if (stoodDown > 0) return `${stoodDown} stood down: still at Ready to send, and not going until lined up again.`;
-	if (linedUp === 0) return 'Nothing more was lined up: it was lined up already, or today has no room left.';
+	if (linedUp === 0) return 'Nothing more was lined up: it was lined up already (stand it down and line it up again to give it another day), or today has no room left.';
+	if (sendOn !== null) return `${linedUp} lined up to go from ${formatUkDateTime(sendOn)}: they wait until then, and go in the first sending after, within the day's limit and the pace set.`;
 	return `${linedUp} lined up. ${whenLinedUpGoes}`;
 }
 

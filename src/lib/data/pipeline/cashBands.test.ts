@@ -3,7 +3,7 @@ import { bandCountsOf, cashBands, hasAnyCash, isInBand, rowsInBand } from './cas
 import { pipelineStages } from './pipelineStages';
 
 function firmWithCash(name: string, cash: number | null) {
-	const ranking = { place: 1, outOf: 1, kindOfBusiness: null, cash, averageEmployees: null, fit: null, hasNoteWaiting: false, isLinedUp: false };
+	const ranking = { place: 1, outOf: 1, kindOfBusiness: null, cash, averageEmployees: null, fit: null, hasNoteWaiting: false, isLinedUp: false, sendOn: null };
 	return { companyNumber: name, name, stage: pipelineStages.readyToSend, line: '', pickedFrom: '', fit: null, ranking };
 }
 
