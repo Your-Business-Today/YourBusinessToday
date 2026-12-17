@@ -36,6 +36,14 @@ export type PhoneLineRinging = {
 	voiceAgentAssistantId: string | null;
 };
 
+/** Days a line is closed, first to last inclusive, such as a Christmas shutdown: the voice agent answers every call on them. */
+export type PhoneLineClosure = {
+	id: string;
+	firstDay: string;
+	lastDay: string;
+	reason: string;
+};
+
 /** A client's phone line as YBT holds it, with the company it answers for and who its calls may go to. */
 export type PhoneLine = PhoneLineSetUp & {
 	id: string;
@@ -43,4 +51,5 @@ export type PhoneLine = PhoneLineSetUp & {
 	companyName: string;
 	putThroughPeople: PutThroughPerson[];
 	teamMailboxes: TeamMailbox[];
+	closures: PhoneLineClosure[];
 };

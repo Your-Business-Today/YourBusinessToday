@@ -23,6 +23,10 @@ const madeUpRow = {
 	team_mailboxes: [
 		{ team: 'quotes', mailbox: 'quotes@harbourlane.example' },
 		{ team: 'accounts', mailbox: 'accounts@harbourlane.example' }
+	],
+	closures: [
+		{ id: 'easter', first_day: '2027-03-26', last_day: '2027-03-29', reason: 'Easter' },
+		{ id: 'christmas', first_day: '2026-12-24', last_day: '2027-01-01', reason: 'Christmas shutdown' }
 	]
 };
 
@@ -53,9 +57,15 @@ describe('a phone line as it is read', () => {
 		expect(line.teamMailboxes.map((teamMailbox) => teamMailbox.team)).toEqual(['accounts', 'quotes']);
 	});
 
+	it('lists the days closed, soonest first', () => {
+		expect(line.closures.map((closure) => closure.id)).toEqual(['christmas', 'easter']);
+		expect(line.closures[0].lastDay).toBe('2027-01-01');
+	});
+
 	it('holds no one when the line has nobody to put callers through to', () => {
-		const bareLine = parsePhoneLineRecord({ ...madeUpRow, put_throughs: null, team_mailboxes: undefined });
+		const bareLine = parsePhoneLineRecord({ ...madeUpRow, put_throughs: null, team_mailboxes: undefined, closures: null });
 		expect(bareLine.putThroughPeople).toEqual([]);
 		expect(bareLine.teamMailboxes).toEqual([]);
+		expect(bareLine.closures).toEqual([]);
 	});
 });

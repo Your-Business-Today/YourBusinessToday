@@ -1,4 +1,4 @@
-import type { PhoneLine, PhoneLineRinging, PutThroughPerson, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
+import type { PhoneLine, PhoneLineClosure, PhoneLineRinging, PutThroughPerson, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
 
 type Row = Record<string, unknown>;
 
@@ -6,7 +6,8 @@ export const phoneLineColumns =
 	'id, line_code, number, name, organisation_id, mailbox, greeting, organisation:organisations(name), ' +
 	'ring_seconds, opens_at, closes_at, missed_call_greeting, voice_agent_number_id, voice_agent_assistant_id, ' +
 	'put_throughs:phone_line_put_throughs(id, name, number, when_to_use, is_rung_first, added_at), ' +
-	'team_mailboxes:phone_line_team_mailboxes(team, mailbox)';
+	'team_mailboxes:phone_line_team_mailboxes(team, mailbox), ' +
+	'closures:phone_line_closures(id, first_day, last_day, reason)';
 
 function rowsIn(value: unknown): Row[] {
 	return Array.isArray(value) ? (value as Row[]) : [];
@@ -47,6 +48,10 @@ function parseTeamMailbox(row: Row): TeamMailbox {
 	return { team: String(row.team), mailbox: String(row.mailbox) };
 }
 
+function parseClosure(row: Row): PhoneLineClosure {
+	return { id: String(row.id), firstDay: String(row.first_day), lastDay: String(row.last_day), reason: String(row.reason) };
+}
+
 function inOrderAdded(rows: Row[]): Row[] {
 	return [...rows].sort((first, second) => String(first.added_at).localeCompare(String(second.added_at)));
 }
@@ -65,6 +70,7 @@ export function parsePhoneLineRecord(row: Row): PhoneLine {
 		greeting: String(row.greeting),
 		ringing: parseRinging(row),
 		putThroughPeople: inOrderAdded(rowsIn(row.put_throughs)).map(parsePutThrough),
-		teamMailboxes: teamMailboxes.sort((first, second) => first.team.localeCompare(second.team))
+		teamMailboxes: teamMailboxes.sort((first, second) => first.team.localeCompare(second.team)),
+		closures: rowsIn(row.closures).map(parseClosure).sort((first, second) => first.firstDay.localeCompare(second.firstDay))
 	};
 }

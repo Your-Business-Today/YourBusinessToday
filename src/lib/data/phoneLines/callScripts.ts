@@ -17,13 +17,17 @@ function spoken(words: string): string {
 	return `<Say voice="${speakingVoice}">${escapedForXml(words)}</Say>`;
 }
 
-export type RingingPlan = { numbers: string[]; ringSeconds: number; afterRingingAddress: string; screeningAddress: string };
+export type RingingPlan = { lineNumber: string; numbers: string[]; ringSeconds: number; afterRingingAddress: string; screeningAddress: string };
 
-/** Rings every phone in the group at once; the first to press to answer takes the call, and nobody answering moves on. */
+/**
+ * Rings every phone in the group at once, showing the line's own number rather than the caller's, so the team knows
+ * which company the call is for; the first to press to answer takes the call, and nobody answering moves on.
+ */
 export function ringTheTeamScript(plan: RingingPlan): string {
 	const screening = escapedForXml(plan.screeningAddress);
 	const numbers = plan.numbers.map((number) => `<Number url="${screening}" method="POST">${escapedForXml(number)}</Number>`);
-	const dial = `<Dial timeout="${plan.ringSeconds}" answerOnBridge="true" action="${escapedForXml(plan.afterRingingAddress)}" method="POST">`;
+	const callerId = `callerId="${escapedForXml(plan.lineNumber)}"`;
+	const dial = `<Dial ${callerId} timeout="${plan.ringSeconds}" answerOnBridge="true" action="${escapedForXml(plan.afterRingingAddress)}" method="POST">`;
 	return response(`${dial}${numbers.join('')}</Dial>`);
 }
 
