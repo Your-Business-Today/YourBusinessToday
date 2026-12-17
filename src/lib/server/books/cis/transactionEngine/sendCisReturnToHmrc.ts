@@ -1,18 +1,16 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { cis300EnvelopeOf, type CisReturnDeclarations } from '$lib/data/books/cis/govTalk/cis300Body';
-import { acknowledgementRefusalOf, CisSubmissionStanding, type CisReturnSubmission } from '$lib/data/books/cis/govTalk/cisReturnSubmission';
+import type { CisReturnSubmission } from '$lib/data/books/cis/govTalk/cisReturnSubmission';
 import { cisSendingRefusalOf } from '$lib/data/books/cis/govTalk/cisSendingRefusal';
-import { GovTalkClass, govTalkSubmissionXmlOf } from '$lib/data/books/cis/govTalk/govTalkMessage';
-import { GovTalkStanding, govTalkErrorWordsOf } from '$lib/data/books/cis/govTalk/govTalkAnswer';
+import { GovTalkClass } from '$lib/data/books/cis/govTalk/govTalkMessage';
 import { taxOfficeKeysOf } from '$lib/data/books/cis/govTalk/irHeader';
 import { describeTaxMonth, isTaxMonthOver } from '$lib/data/books/cis/taxMonths';
 import { ukToday } from '$lib/data/ukClock';
 import { BooksRefusal, refuseWhen } from '$lib/server/books/booksRefusal';
 import { readCisReturn } from '../cisReturns';
 import { findCisReturnSubmissions, keepCisReturnSent } from './cisReturnSubmissions';
-import { irmarkOf } from './irmark';
-import { postToTransactionEngine } from './transactionEngine';
-import { readTestSender, testTransactionEngine, transactionEngineNotSetUp } from './transactionEngineAccess';
+import { readTestSender, transactionEngineNotSetUp } from './transactionEngineAccess';
+import { receiptRefusalOf, sendToTransactionEngine } from './transactionEngineSending';
 
 /** Who sends the return, and what they declare on sending it. */
 export type CisReturnSending = { organisationId: string; taxMonth: unknown; accountId: string; declarations: CisReturnDeclarations };
@@ -31,18 +29,10 @@ export async function sendCisReturnToHmrc(supabase: SupabaseClient, sending: Cis
 	refuseWhen(isTaxMonthOver(taxMonth, ukToday()) ? null : `${describeTaxMonth(taxMonth)} is not over yet, so its return cannot be sent.`);
 	const submissions = await findCisReturnSubmissions(supabase, organisationId);
 	refuseWhen(cisSendingRefusalOf(cisReturn, declarations, submissions.get(taxMonth) ?? null));
-	const irmark = irmarkOf(cis300EnvelopeOf(cisReturn, declarations, null));
-	const irEnvelope = cis300EnvelopeOf(cisReturn, declarations, irmark);
 	const keys = taxOfficeKeysOf(contractor.employerReference);
-	const xml = govTalkSubmissionXmlOf({ messageClass: GovTalkClass.monthlyReturn, sender, keys, irEnvelope });
-	const answer = await postToTransactionEngine(testTransactionEngine.submitAddress, xml);
-	const isRefused = answer.standing === GovTalkStanding.refused;
-	const standing = isRefused ? CisSubmissionStanding.refused : CisSubmissionStanding.waiting;
-	const { correlationId, pollIntervalSeconds, errors } = answer;
-	const pollAddress = answer.pollAddress ?? testTransactionEngine.pollAddress;
-	refuseWhen(acknowledgementRefusalOf(correlationId, pollAddress));
-	const sent = { taxMonth, correlationId, pollAddress, pollIntervalSeconds, standing, hmrcAnswer: govTalkErrorWordsOf(errors), irmark, isTest: sender.isTest };
-	await keepCisReturnSent(supabase, organisationId, sent, accountId);
-	refuseWhen(isRefused ? `HMRC's Transaction Engine refused the return: ${sent.hmrcAnswer}` : null);
+	const irEnvelopeWith = (irmark: string | null) => cis300EnvelopeOf(cisReturn, declarations, irmark);
+	const receipt = await sendToTransactionEngine({ messageClass: GovTalkClass.monthlyReturn, sender, keys, irEnvelopeWith });
+	await keepCisReturnSent(supabase, organisationId, { taxMonth, ...receipt }, accountId);
+	refuseWhen(receiptRefusalOf(receipt, 'the return'));
 	return (await findCisReturnSubmissions(supabase, organisationId)).get(taxMonth) as CisReturnSubmission;
 }
