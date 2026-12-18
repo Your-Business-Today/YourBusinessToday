@@ -16,6 +16,7 @@ export type TransactionalEmail = {
 	text?: string;
 	attachments?: EmailAttachment[];
 	replyTo?: string;
+	cc?: string;
 	bcc?: string;
 	from?: string;
 	headers?: Record<string, string>;
@@ -46,6 +47,7 @@ async function deliverThroughResend(email: TransactionalEmail): Promise<EmailDel
 			text: email.text,
 			attachments: email.attachments,
 			reply_to: email.replyTo,
+			cc: email.cc,
 			bcc: email.bcc,
 			headers: email.headers
 		})
