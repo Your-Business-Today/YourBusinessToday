@@ -1,5 +1,6 @@
 import { moduleNotSwitchedOn, usableModuleOrganisation } from '../organisationModuleGate';
 import { readText, textField } from '../actionTypes';
+import { yourBusinessTodayOrganisationId } from '$lib/server/organisations/yourBusinessTodayOrganisation';
 import type { McpCaller } from '../resolveMcpCaller';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
 
@@ -12,7 +13,7 @@ export const salesNotSwitchedOn = moduleNotSwitchedOn('sales');
 /** The organisation a sales action works on: the one named, else Your Business Today's own; null where Sales is off or out of reach. */
 export async function salesOrganisationOf(caller: McpCaller, input: Record<string, unknown>): Promise<Organisation | null> {
 	const namedId = readText(input, 'organisationId');
-	const organisationId = namedId === '' ? await yourBusinessTodayOrganisationId(caller) : namedId;
+	const organisationId = namedId === '' ? await yourBusinessTodayOrganisationId(caller.supabase) : namedId;
 	return salesOrganisationWithId(caller, organisationId);
 }
 
@@ -20,10 +21,4 @@ export async function salesOrganisationOf(caller: McpCaller, input: Record<strin
 export async function salesOrganisationWithId(caller: McpCaller, organisationId: string): Promise<Organisation | null> {
 	if (organisationId === '') return null;
 	return usableModuleOrganisation(caller, organisationId, 'sales');
-}
-
-async function yourBusinessTodayOrganisationId(caller: McpCaller): Promise<string> {
-	const { data, error } = await caller.supabase.rpc('your_business_today_organisation_id');
-	if (error) throw error;
-	return (data ?? '') as string;
 }
