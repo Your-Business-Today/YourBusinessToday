@@ -8,7 +8,8 @@ export type StoryAndParts = { storyStatus: TaskStatus; partStatuses: TaskStatus[
  * is reopened. A story on hold stays where someone put it, and a started story is never put back in the backlog.
  */
 export function storyStatusFromParts(story: StoryAndParts): TaskStatus | null {
-	const hasParts = story.partStatuses.length > 0;
+	const { partStatuses } = story;
+	const hasParts = partStatuses.length > 0;
 	if (!hasParts || story.storyStatus === taskStatuses.onHold) return null;
 	if (isTaskDone(story.storyStatus)) return statusOfReopenedStory(story);
 	if (areAllPartsDone(story) && !story.hasWorkLeft) return doneTaskStatus;
