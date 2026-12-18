@@ -42,6 +42,12 @@
 					Phone lines
 				</a>
 				<a
+					href="/admin/company-mail"
+					class="font-display text-xs text-ink-subtle underline transition hover:text-ink"
+				>
+					Company mail
+				</a>
+				<a
 					href="/admin/ddb"
 					class="font-display text-xs text-ink-subtle underline transition hover:text-ink"
 				>

@@ -3,6 +3,7 @@ import { isRefusal } from '$lib/server/portal/portalFormReading';
 import { openLeadOrganisation, type OpenedLeadOrganisation } from '$lib/server/onboarding/openLeadOrganisation';
 import { objectSchema, readOptionalText, readText, textField } from '../actionTypes';
 import type { McpAction } from '../actionTypes';
+import { selfConnectedBusinessActions } from './selfConnectedBusinessActions';
 import type { McpCaller } from '../resolveMcpCaller';
 
 const leadOrganisationGuidance =
@@ -30,7 +31,8 @@ export const leadOrganisationActions: McpAction[] = [
 			['clientId']
 		),
 		run: async (caller, input) => openOrganisationOfLead(caller, input)
-	}
+	},
+	...selfConnectedBusinessActions
 ];
 
 async function openOrganisationOfLead(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
