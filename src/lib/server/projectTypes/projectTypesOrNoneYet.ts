@@ -1,5 +1,4 @@
 import { getAllProjectTypes } from './getAllProjectTypes';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { ProjectType } from '$lib/data/projectTypes/projectType';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -10,7 +9,6 @@ export async function projectTypesOrNoneYet(supabase: SupabaseClient): Promise<P
 	try {
 		return await getAllProjectTypes(supabase);
 	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) return noTypesYet;
 		throw failure;
 	}
 }

@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { FindingSeed } from './validateFinding';
 import type { ProspectFinding } from '$lib/data/prospectResearch/prospectFinding';
 import type { ResearchTopic } from '$lib/data/prospectResearch/researchTopics';
@@ -32,7 +31,6 @@ export async function readFindings(supabase: SupabaseClient, companyNumber: stri
 export async function countFindings(supabase: SupabaseClient, companyNumbers: string[]): Promise<Map<string, number>> {
 	if (companyNumbers.length === 0) return new Map();
 	const { data, error } = await supabase.from(findingsTable).select('company_number').in('company_number', companyNumbers);
-	if (isSchemaNotYetMigrated(error)) return new Map();
 	if (error) throw error;
 	const counts = new Map<string, number>();
 	for (const row of data) counts.set(row.company_number, (counts.get(row.company_number) ?? 0) + 1);

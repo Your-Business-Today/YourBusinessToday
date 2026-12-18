@@ -7,7 +7,6 @@ import { validateBusinessBrainPage } from '$lib/server/businessBrain/validateBus
 import { openLeadOrganisation } from '$lib/server/onboarding/openLeadOrganisation';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { isRefusal } from '$lib/server/portal/portalFormReading';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { readFindings } from './findingWriter';
 import type { ProspectFinding } from '$lib/data/prospectResearch/prospectFinding';
 
@@ -40,7 +39,6 @@ async function findingsOf(service: SupabaseClient, companyNumber: string): Promi
 	try {
 		return await readFindings(service, companyNumber);
 	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) return [];
 		throw failure;
 	}
 }

@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { parseLifecycleStep, type LifecycleStep } from './lifecycleStepRecord';
 import { subjectFilter, type ConversationSubject } from '$lib/server/conversations/conversationSubject';
 
@@ -14,7 +13,6 @@ export async function getLifecycleSteps(
 		.select('*')
 		.eq(filter.column, filter.id)
 		.order('created_at', { ascending: true });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []).map(parseLifecycleStep);
 }

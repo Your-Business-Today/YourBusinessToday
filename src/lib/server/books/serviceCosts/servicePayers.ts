@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ServiceKey } from '$lib/data/books/serviceCosts/registerServices';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const servicePayersTable = 'books_service_payers';
 
@@ -10,7 +9,6 @@ type ServicePayerRow = { service_key: ServiceKey; payer_organisation_id: string 
 export async function findServicePayers(supabase: SupabaseClient, organisationId: string): Promise<Map<ServiceKey, string>> {
 	const payers = new Map<ServiceKey, string>();
 	const { data, error } = await supabase.from(servicePayersTable).select('service_key, payer_organisation_id').eq('organisation_id', organisationId);
-	if (isSchemaNotYetMigrated(error)) return payers;
 	if (error) throw error;
 	(data as ServicePayerRow[]).forEach((row) => payers.set(row.service_key, row.payer_organisation_id));
 	return payers;

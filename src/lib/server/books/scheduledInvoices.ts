@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { BillingPeriod } from '$lib/data/books/billingPeriods';
 import type { InvoiceStatus } from '$lib/data/books/invoiceStatuses';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { readEveryPage } from './everyPage';
 import { invoicesTable } from './invoiceRecord';
 import { billingSchedulesTable } from './billingScheduleRecord';
@@ -31,7 +30,6 @@ export async function findScheduledInvoices(supabase: SupabaseClient, organisati
 		});
 		return rows.filter((row) => (row.billing_schedule_id ?? null) !== null).map(fromOriginRow);
 	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) return [];
 		throw failure;
 	}
 }

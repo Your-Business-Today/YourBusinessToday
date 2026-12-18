@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { PayJournalLine } from '$lib/data/staff/payBooks/payPostingAmounts';
 import { payBooksTables } from './payBooksStorage';
 
@@ -22,7 +21,6 @@ export async function readPayPostings(supabase: SupabaseClient, payPeriodId: str
 		.select('id, version_id, journal_id, posted_at')
 		.eq('pay_period_id', payPeriodId)
 		.order('posted_at', { ascending: true });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const rows = data as Row[];
 	const reversed = await reversedPostingIds(

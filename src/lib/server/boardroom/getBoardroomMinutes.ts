@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { rowsOfMeeting } from './rowsOfMeeting';
 import {
 	boardMinutesTables,
@@ -15,7 +14,6 @@ import { noMeetingMinutes, type MeetingClosing, type MeetingMinutes } from '$lib
 /** How a meeting closed, null while it is open, or undefined before 0192 has run. */
 async function getClosingOfMeeting(supabase: SupabaseClient, meetingId: string): Promise<MeetingClosing | null | undefined> {
 	const { data, error } = await supabase.from(boardMinutesTables.closings).select(meetingClosingColumns).eq('meeting_id', meetingId).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return undefined;
 	if (error) throw error;
 	return data === null ? null : parseMeetingClosingRecord(data);
 }

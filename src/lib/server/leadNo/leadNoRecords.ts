@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { parseLeadMaterialCounts } from '$lib/data/leadNo/leadMaterial';
 import type { CertificateSent, LeadDataDeletion } from '$lib/data/leadNo/leadDataDeletion';
 import type { LeadNoRoute, LeadRefusal } from '$lib/data/leadNo/leadNoRules';
@@ -38,7 +37,6 @@ function certificateSentOf({ certificate_sent_to: to, certificate_sent_at: at }:
 /** The No staff recorded for a lead, or null when none is, or while migration 0490 has not run. */
 export async function readLeadRefusal(service: SupabaseClient, clientId: string): Promise<LeadRefusal | null> {
 	const { data, error } = await service.from(leadRefusalsTable).select('told_on, how_told').eq('client_id', clientId).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	if (data === null) return null;
 	return { toldOn: data.told_on as string, howTold: data.how_told as string };
@@ -47,7 +45,6 @@ export async function readLeadRefusal(service: SupabaseClient, clientId: string)
 /** The record of the lead's material deleted, or null when it has not been. */
 export async function readLeadDataDeletion(service: SupabaseClient, clientId: string): Promise<LeadDataDeletion | null> {
 	const { data, error } = await service.from(leadDataDeletionsTable).select(deletionColumns).eq('client_id', clientId).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	if (data === null) return null;
 	return parseDeletionRow(data as DeletionRow);
@@ -59,8 +56,6 @@ export async function listClientsWithNoRecorded(service: SupabaseClient): Promis
 		service.from(leadRefusalsTable).select('client_id'),
 		service.from(leadDataDeletionsTable).select('client_id')
 	]);
-	const isWaitingOnMigration = isSchemaNotYetMigrated(refusals.error) || isSchemaNotYetMigrated(deletions.error);
-	if (isWaitingOnMigration) return { toldNo: [], deleted: new Set() };
 	if (refusals.error) throw refusals.error;
 	if (deletions.error) throw deletions.error;
 	const idsOf = (rows: { client_id: string }[]) => rows.map((row) => row.client_id);

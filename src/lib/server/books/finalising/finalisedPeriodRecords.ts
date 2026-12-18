@@ -5,7 +5,6 @@ import type { FinalisingPeriod, PeriodKind } from '$lib/data/books/finalising/fi
 import type { KeptStatements } from '$lib/data/books/finalising/keptStatements';
 import type { BooksStatement } from '$lib/data/books/page/booksStatements';
 import { isUuid } from '$lib/data/isUuid';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const finalisedPeriodsTable = 'books_finalised_periods';
 
@@ -26,7 +25,6 @@ function summaryOf(row: SummaryRow): FinalisedPeriodSummary {
 /** Every period the organisation has finalised, the latest first; none until the migration has run. */
 export async function readFinalisedPeriods(supabase: SupabaseClient, organisationId: string): Promise<FinalisedPeriodSummary[]> {
 	const { data, error } = await supabase.from(finalisedPeriodsTable).select(summaryColumns).eq('organisation_id', organisationId);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return newestFirst((data as SummaryRow[]).map(summaryOf));
 }

@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { todoStatuses } from '$lib/data/todo';
-import { parseTodoRecord, type Todo } from './todoRecord';
-import { withTodoColumns } from './withTodoColumns';
+import { parseTodoRecord, todoColumns, type Todo } from './todoRecord';
 import type { TodoChanges } from '$lib/data/validateTodo';
 
 /** Where a new to-do sits: whose it is, the task and project it was born out of, and the company of one on no project. */
@@ -29,7 +28,7 @@ export async function addTodo(
 		...changeColumns(changes),
 		created_by: createdBy
 	};
-	const { data, error } = await withTodoColumns((columns) => supabase.from('todos').insert(row).select(columns).single());
+	const { data, error } = await supabase.from('todos').insert(row).select(todoColumns).single();
 	if (error) throw error;
 	return parseTodoRecord(data as Record<string, unknown>);
 }
@@ -41,9 +40,7 @@ export async function updateTodo(
 ): Promise<Todo> {
 	const owner = 'ownerAccountId' in changes ? { owner_account_id: changes.ownerAccountId } : {};
 	const columns = { ...changeColumns(changes), ...owner, ...companyColumn(changes), updated_at: new Date().toISOString() };
-	const { data, error } = await withTodoColumns((selected) =>
-		supabase.from('todos').update(columns).eq('id', todoId).select(selected).single()
-	);
+	const { data, error } = await supabase.from('todos').update(columns).eq('id', todoId).select(todoColumns).single();
 	if (error) throw error;
 	return parseTodoRecord(data as Record<string, unknown>);
 }

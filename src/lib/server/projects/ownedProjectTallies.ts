@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { tallyOwnedProjectsInSite } from './tallyOwnedProjectsInSite';
 
 /** The current work on a project: a task under a long term goal counts toward none of these. */
@@ -17,7 +16,6 @@ export async function getTalliesOfOwnedProjects(
 	ownerId: string
 ): Promise<Map<string, ProjectTally>> {
 	const { data, error } = await supabase.rpc('owned_project_tallies', { owner: ownerId });
-	if (isSchemaNotYetMigrated(error)) return tallyOwnedProjectsInSite(supabase, ownerId);
 	if (error) throw error;
 	return new Map(data.map((row: Record<string, unknown>) => [row.project_id as string, parseTally(row)]));
 }

@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { readProjectsById } from '$lib/server/agentSkills/readProjectsById';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { bringMergesLive } from './bringMergesLive';
 import { recentMergesSince } from './readMergeDeploys';
 
@@ -22,7 +21,6 @@ async function findProjectsWithWaitingMerges(supabase: SupabaseClient, now: Date
 		.select('project_id')
 		.is('live_at', null)
 		.gte('merged_at', recentMergesSince(now));
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return [...new Set((data ?? []).map((row) => row.project_id as string))];
 }

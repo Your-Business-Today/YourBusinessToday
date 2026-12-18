@@ -8,7 +8,6 @@ import { getOrganisation } from '$lib/server/organisations/getOrganisation';
 import { draftServiceEndConfirmation } from './draftServiceEndConfirmation';
 import { oversizedColumnRefusal } from './draftedColumnRules';
 import { serviceEndTables } from './serviceEndConfirmationRecord';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { BillingSchedule } from '$lib/server/books/billingScheduleRecord';
 
 type HeldConfirmation = { id: string; ends_on: string; state: string; recorded_at: string };
@@ -24,7 +23,6 @@ export async function noteServiceEnding(service: SupabaseClient, booksOrganisati
 	try {
 		await noteEndingOfCustomer(service, booksOrganisationId, customerId);
 	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) return;
 		throw failure;
 	}
 }

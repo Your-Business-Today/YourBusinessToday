@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { StripeEventOutcomes, type StripeEventOutcome } from '$lib/data/billing/stripeEventRules';
 import { minutesBeforeUnfinished, type StripeEventToCheck } from '$lib/data/billing/stripeEventToCheck';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { stripeEventsTable } from './stripeEventRows';
 
 type StripeEventToCheckRow = {
@@ -34,7 +33,6 @@ export async function findStripeEventsToCheck(service: SupabaseClient, now: Date
 		.is('dealt_with_at', null)
 		.or(`outcome.in.(${unmatched},${failed}),and(outcome.eq.${received},received_at.lt."${unfinishedBefore}")`)
 		.order('received_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data as StripeEventToCheckRow[]).map(fromRow);
 }

@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { WorkflowMapVersion } from '$lib/data/workflowMap/workflowMap';
 import type { StationReviewState, StationStanding, StationStandings } from '$lib/data/workflowMap/stationReview';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -20,7 +19,6 @@ export async function readStationStandings(
 		shown_stage: map.stage,
 		shown_version: map.versionNumber
 	});
-	if (isSchemaNotYetMigrated(error)) return {};
 	if (error) throw error;
 	const rows = (data ?? []) as StandingRow[];
 	return Object.fromEntries(rows.map((row) => [String(row.station_key), standingOf(row, map.versionNumber)]));

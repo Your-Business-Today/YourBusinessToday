@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CisSubmissionStanding } from '$lib/data/books/cis/govTalk/cisReturnSubmission';
 import type { CisVerification } from '$lib/data/books/cis/govTalk/cisVerification';
 import type { SubcontractorKind } from '$lib/data/books/cis/govTalk/subcontractorIdentity';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { KeptTransactionEngineAnswer } from './transactionEngineAnswers';
 
 const verificationsTable = 'books_cis_verifications';
@@ -32,7 +31,6 @@ export async function findLatestCisVerification(supabase: SupabaseClient, organi
 		.eq('supplier_id', supplierId)
 		.order('sent_at', { ascending: false })
 		.limit(1);
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error !== null) throw error;
 	const [row] = data as VerificationRow[];
 	return row === undefined ? null : fromVerificationRow(row);

@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { validateRecordId } from '$lib/data/isUuid';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { BooksRefusal, refuseWhen } from './booksRefusal';
 import { cashflowItemsTable } from './cashflowItems';
 
@@ -15,7 +14,6 @@ export async function findCashflowItemCostCentres(supabase: SupabaseClient, orga
 		.select('id, cost_centre_id')
 		.eq('organisation_id', organisationId)
 		.not('cost_centre_id', 'is', null);
-	if (error !== null && isSchemaNotYetMigrated(error)) return new Map();
 	if (error !== null) throw error;
 	return new Map((data as ItemCostCentreRow[]).map((row) => [row.id, row.cost_centre_id]));
 }

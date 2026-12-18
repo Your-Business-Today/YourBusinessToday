@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { mergeDeployColumns, parseMergeDeploy, type MergeDeploy } from './mergeDeploy';
 import { parseCommitCheck, type CommitCheck } from './commitCheck';
 
@@ -21,7 +20,6 @@ export async function findMergeDeploys(
 		.from('task_merge_deploys')
 		.select(mergeDeployColumns)
 		.match({ project_id: projectId, commit_sha: commitSha });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map(parseMergeDeploy);
 }
@@ -37,7 +35,6 @@ export async function readRecentMerges(
 		.select(mergeDeployColumns)
 		.eq('project_id', projectId)
 		.gte('merged_at', since);
-	if (isSchemaNotYetMigrated(error)) return { merges: [], checks: [] };
 	if (error) throw error;
 	const merges = data.map(parseMergeDeploy);
 	return { merges, checks: await readChecksOn(supabase, projectId, merges) };

@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { ExportTally } from './organisationExportEntries';
 
 /** One export on the log: when, by whom, and what it carried. */
@@ -43,7 +42,6 @@ export async function findOrganisationExports(supabase: SupabaseClient, organisa
 		.eq('organisation_id', organisationId)
 		.order('exported_at', { ascending: false })
 		.limit(latestExportCount);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return data.map(parseOrganisationExportRecord);
 }

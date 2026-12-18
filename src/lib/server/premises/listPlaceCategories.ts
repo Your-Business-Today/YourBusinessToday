@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { literalInLike } from '$lib/server/schema/likePattern';
 
 /** A category of trading place a territory holds, named as Overture Maps writes it: how many places trade there, and how many of those list a phone number. */
@@ -18,7 +17,6 @@ export async function listPlaceCategories(supabase: SupabaseClient, patchId: str
 	const held = supabase.rpc('patch_place_categories', { target_patch_id: patchId }, { count: 'exact' });
 	const containingWord = word === '' ? held : held.ilike('category', `%${literalInLike(word)}%`);
 	const { data, error, count } = await containingWord.order('place_count', { ascending: false }).order('category').limit(mostCategoriesListed);
-	if (error !== null && isSchemaNotYetMigrated(error)) return noneHeld;
 	if (error) throw error;
 	const categories = data.map(parsePlaceCategory);
 	return { categories, matchedCount: count ?? categories.length };

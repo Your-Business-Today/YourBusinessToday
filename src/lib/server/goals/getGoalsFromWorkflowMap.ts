@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { MapStage } from '$lib/data/workflowMap/workflowMap';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -16,7 +15,6 @@ export async function getGoalsFromWorkflowMap(
 		.select('id, project_id, title, workflow_map_versions!inner(stage, version_number)')
 		.in('project_id', projectIds)
 		.order('created_at');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map(toGoalFromWorkflowMap);
 }

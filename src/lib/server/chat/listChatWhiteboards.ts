@@ -1,5 +1,4 @@
 import { chatWhiteboardLimits, type ListedChatWhiteboard } from '$lib/data/chat/chatWhiteboardRules';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { chatWhiteboardColumns, chatWhiteboardOf, chatWhiteboardsTable, type ChatWhiteboardRow } from './chatWhiteboardRecord';
 import { nameWhiteboards } from './nameChatWhiteboards';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -15,7 +14,6 @@ export async function listWhiteboardsOfRoom(supabase: SupabaseClient, roomId: st
 		.eq('room_id', roomId)
 		.order('updated_at', { ascending: false })
 		.limit(chatWhiteboardLimits.latestBoardsListed);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return nameWhiteboards((data as ChatWhiteboardRow[]).map(chatWhiteboardOf));
 }

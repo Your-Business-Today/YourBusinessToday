@@ -1,6 +1,6 @@
 import { getProjectsForOrganisation } from '$lib/server/organisations/getProjectsForOrganisation';
 import { markReachableProjects } from '$lib/server/organisations/markReachableProjects';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
+import { isWaitingOnMigration } from '$lib/server/schema/migrationWaits';
 import { PortalSurfaces } from '$lib/server/portal/portalSurfaces';
 import { projectsTheyCanOpen } from './openableProjects';
 import type { FramePickOption } from '$lib/components/frame/framePicks';
@@ -27,7 +27,7 @@ async function readPortalProjects(supabase: SupabaseClient, clientId: string): P
 		.select('id, name')
 		.eq('client_id', clientId)
 		.order('name');
-	if (isSchemaNotYetMigrated(error)) return [];
+	if (await isWaitingOnMigration(error, 'readPortalProjects')) return [];
 	if (error) throw error;
 	return data.map((row) => ({ id: row.id as string, name: row.name as string }));
 }

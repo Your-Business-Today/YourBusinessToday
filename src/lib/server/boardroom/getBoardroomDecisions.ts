@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { rowsOfMeeting } from './rowsOfMeeting';
 import {
 	boardDecisionColumns,
@@ -20,7 +19,6 @@ async function getRuleInForce(supabase: SupabaseClient, organisationId: string):
 		.eq('organisation_id', organisationId)
 		.order('recorded_at', { ascending: false })
 		.limit(1);
-	if (isSchemaNotYetMigrated(error)) return undefined;
 	if (error) throw error;
 	const latest = data[0];
 	return latest === undefined ? modelArticlesRule : parseDecisionRuleRecord(latest);

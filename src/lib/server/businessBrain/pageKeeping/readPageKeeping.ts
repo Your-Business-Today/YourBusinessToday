@@ -1,5 +1,4 @@
 import { pageNotKeptYet, type PageKeeping } from '$lib/data/businessBrainPageKeeping';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /** How the organisation's page is kept, or null when it has no page by that id; not kept yet until 0460 has run. */
@@ -10,7 +9,6 @@ export async function readPageKeeping(supabase: SupabaseClient, organisationId: 
 		.eq('id', pageId)
 		.eq('organisation_id', organisationId)
 		.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return pageNotKeptYet;
 	if (error) throw error;
 	if (data === null) return null;
 	return {

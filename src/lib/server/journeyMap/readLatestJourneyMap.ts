@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { JourneyMap } from '$lib/data/journeyMap/journeyMap';
 
@@ -8,7 +7,6 @@ import type { JourneyMap } from '$lib/data/journeyMap/journeyMap';
  */
 export async function readLatestJourneyMap(supabase: SupabaseClient, projectId: string): Promise<JourneyMap | null> {
 	const { data, error } = await supabase.rpc('read_project_site_map_version', { target_project: projectId });
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	if (data === null) return null;
 	return data as JourneyMap;

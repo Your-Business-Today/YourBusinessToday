@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { businessBrainReadLimits, type BusinessBrainPartKind } from '$lib/data/businessBrainRules';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { BusinessBrainIndexEntry } from './readBusinessBrainIndex';
 
 /** A page that matches a search, with the words of its body around the match. */
@@ -47,7 +46,6 @@ export async function searchBusinessBrainParts(
 
 function matchesOf(answer: { data: unknown; error: unknown }): BusinessBrainPageMatch[] | null {
 	const { data, error } = answer;
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	return ((data ?? []) as SearchRow[]).map(matchOf);
 }

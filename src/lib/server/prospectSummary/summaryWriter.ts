@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { ProspectSummary } from '$lib/data/prospectSummary/prospectSummary';
 import type { SummarySeed } from './validateSummary';
 import type { Trend } from '$lib/data/prospectSummary/summaryRules';
@@ -29,7 +28,6 @@ export async function saveSummary(supabase: SupabaseClient, seed: SummarySeed, r
 export async function readSummaries(supabase: SupabaseClient, companyNumbers: string[]): Promise<Map<string, ProspectSummary>> {
 	if (companyNumbers.length === 0) return new Map();
 	const { data, error } = await supabase.from(summariesTable).select(summaryColumns).in('company_number', companyNumbers);
-	if (isSchemaNotYetMigrated(error)) return new Map();
 	if (error) throw error;
 	return new Map(data.map((row) => [row.company_number as string, parseSummaryRow(row)]));
 }

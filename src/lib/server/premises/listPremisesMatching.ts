@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { literalInLike } from '$lib/server/schema/likePattern';
 import { parsePremisesRecord, premisesColumns, type Premises } from './premisesRecord';
 import type { PremisesSource } from '$lib/data/foodHygieneRules';
@@ -31,7 +30,6 @@ export async function listPremisesMatching(supabase: SupabaseClient, outcodes: s
 	const ofCategory = category === '' ? fromSource : fromSource.ilike('category', `%${literalInLike(category)}%`);
 	const arrived = arrivedSince === null ? ofCategory : ofCategory.eq('is_later_arrival', true).gte('first_seen_at', arrivedSince);
 	const { data, error, count } = await arrived.order('first_seen_at', { ascending: false }).order('business_name').order('id').limit(mostPremisesListed);
-	if (error !== null && isSchemaNotYetMigrated(error)) return noneMatched;
 	if (error) throw error;
 	const premises = data.map(parsePremisesRecord);
 	return { premises, matchedCount: count ?? premises.length };

@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachStates } from '$lib/data/approaches/approachRules';
 import { discussionTable } from './discussionWriter';
 import { isPostedByClaude } from '$lib/data/approachDiscussion/discussionMessage';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 const waitingToGo = [approachStates.drafted, approachStates.failed];
 const lastWordColumns = 'posted_via, approach:prospect_approaches!inner(company_number, state)';
@@ -21,7 +20,6 @@ function addressedFirmOf({ approach }: LastWordRow): string {
 export async function readNotesWaiting(supabase: SupabaseClient): Promise<Set<string>> {
 	const said = supabase.from(discussionTable).select(lastWordColumns).in('approach.state', waitingToGo);
 	const { data, error } = await said.order('created_at');
-	if (isSchemaNotYetMigrated(error)) return new Set();
 	if (error) throw error;
 	const lastWordIsClaudes = new Map<string, boolean>();
 	for (const row of data as LastWordRow[]) lastWordIsClaudes.set(addressedFirmOf(row), isPostedByClaude(row.posted_via));

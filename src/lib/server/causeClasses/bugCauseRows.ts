@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /** A top level task as the cause counts and the repeat check read it. */
@@ -23,7 +22,6 @@ export async function getBugCauseRows(supabase: SupabaseClient, projectId: strin
 		.eq('project_id', projectId)
 		.is('parent_task_id', null)
 		.ilike('title', bugTitlePattern);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []).map(parseBugCauseRow);
 }

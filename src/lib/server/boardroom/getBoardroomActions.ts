@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { actionRaisingColumns, boardActionColumns, boardActionTables, parseActionRaisingRecord, parseBoardActionRecord } from './boardroomActionRecord';
 import { actionRaisedAs, noMeetingActions, type ActionRaising, type MeetingActions } from '$lib/data/boardroomAction';
@@ -10,7 +9,6 @@ const madeTables = { task: 'tasks', todo: 'todos' } as const;
 
 async function rowsOfMeeting(supabase: SupabaseClient, table: string, columns: string, meetingId: string) {
 	const { data, error } = await supabase.from(table).select(columns).eq('meeting_id', meetingId);
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	return (data ?? []) as unknown as Record<string, unknown>[];
 }

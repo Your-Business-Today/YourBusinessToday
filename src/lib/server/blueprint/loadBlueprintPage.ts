@@ -1,6 +1,5 @@
 import { getGoalsForProject } from '$lib/server/goals/getGoalsForProject';
 import { getProjectBlueprint } from './getProjectBlueprint';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { blueprintReadingKinds, readProjectBlueprint } from './readProjectBlueprint';
 import { requireProjectAccess } from '$lib/server/auth/requireProjectAccess';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
@@ -24,7 +23,6 @@ async function readFirstBlueprint(project: Project): Promise<ProjectBlueprint | 
 		const reading = await readProjectBlueprint(supabaseServiceClient(), project);
 		return reading.kind === blueprintReadingKinds.read ? reading.blueprint : null;
 	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) return null;
 		throw failure;
 	}
 }

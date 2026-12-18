@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { LibrarySearchLimits, type LibraryMatch, type LibraryMatchKind } from '$lib/projectLibrary/libraryMatch';
 import { excerptPartsOf } from '$lib/projectLibrary/libraryExcerpt';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { VideoLibrary } from '$lib/projectVideos/videoLibraries';
 
 type SearchRow = {
@@ -21,7 +20,6 @@ type SearchRow = {
 export async function searchProjectLibrary(supabase: SupabaseClient, projectId: string, words: string): Promise<LibraryMatch[] | null> {
 	const search = { target_project: projectId, search_text: words, most_matches: LibrarySearchLimits.mostMatches };
 	const { data, error } = await supabase.rpc('search_project_library', search);
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	return ((data ?? []) as SearchRow[]).map((row) => matchOf(projectId, row));
 }

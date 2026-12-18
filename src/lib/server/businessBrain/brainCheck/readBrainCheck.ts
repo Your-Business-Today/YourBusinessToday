@@ -1,6 +1,5 @@
 import { isBrainCheckKind } from '$lib/data/brainCheck';
 import { sourceKind } from '$lib/data/sourceKind';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { brainCheckCandidates } from './brainCheckCandidates';
 import { keptKeyOf, type BrainCheckHeld, type CheckedPage } from './brainCheckHeld';
 import { organisationOwnPages, readInScope } from '../domainScope';
@@ -16,7 +15,6 @@ export async function readBrainCheck(supabase: SupabaseClient, organisationId: s
 	try {
 		return brainCheckCandidates(await readBrainCheckHeld(supabase, organisationId));
 	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) return [];
 		throw failure;
 	}
 }

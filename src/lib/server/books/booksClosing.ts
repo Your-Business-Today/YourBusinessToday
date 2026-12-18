@@ -3,7 +3,6 @@ import { monthOfDay } from '$lib/data/books/monthKey';
 import type { LedgerAccountType } from '$lib/data/books/ledgerAccountTypes';
 import type { CostShare } from '$lib/data/books/sharing/costShare';
 import { nothingClosed, type BooksClosing, type ClosedPart } from '$lib/data/books/sharing/closedMonths';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const BooksClosingTables = { closes: 'books_month_closes', parts: 'books_cost_share_closed_parts' } as const;
 export const closedPartColumns = 'cost_share_id, month, account_id, account_code, account_name, account_type, cost_centre_id, debit, credit';
@@ -30,7 +29,6 @@ export async function findLatestClose(supabase: SupabaseClient, organisationId: 
 		.order('closed_at', { ascending: false })
 		.limit(1)
 		.maybeSingle();
-	if (error !== null && isSchemaNotYetMigrated(error)) return null;
 	if (error !== null) throw error;
 	return data as CloseRow | null;
 }

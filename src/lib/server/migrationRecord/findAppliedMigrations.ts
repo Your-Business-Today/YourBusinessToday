@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { appliedMigrationColumns, fromAppliedMigrationRow, type AppliedMigration } from './appliedMigrationRecord';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -8,7 +7,6 @@ export async function findAppliedMigrations(supabase: SupabaseClient): Promise<A
 		.from('applied_migrations')
 		.select(appliedMigrationColumns)
 		.order('file_name', { ascending: true });
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error !== null) throw error;
 	return data.map(fromAppliedMigrationRow);
 }

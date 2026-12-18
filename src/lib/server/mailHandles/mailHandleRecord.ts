@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { mailAddressOf, type MailHandle } from '$lib/data/mailHandles/mailHandleRules';
 
 export const mailHandlesTable = 'organisation_mail_handles';
@@ -28,7 +27,6 @@ function writtenFrom(answer: { data: unknown; error: { code?: string } | null })
 /** The handle the organisation chose, or null while it has none. */
 export async function readMailHandle(supabase: SupabaseClient, organisationId: string): Promise<MailHandle | null> {
 	const { data, error } = await supabase.from(mailHandlesTable).select(handleColumns).eq('organisation_id', organisationId).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	return data === null ? null : toMailHandle(data as HandleRow);
 }

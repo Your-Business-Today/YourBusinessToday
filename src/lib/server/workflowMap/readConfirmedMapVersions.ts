@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { MapConfirmation } from '$lib/data/workflowMap/mapConfirmed';
 import type { MapStage } from '$lib/data/workflowMap/workflowMap';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -15,7 +14,6 @@ export async function readConfirmedMapVersions(supabase: SupabaseClient, organis
 		.select(confirmedColumns)
 		.eq('workflow_map_versions.organisation_id', organisationId)
 		.order('confirmed_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map(toConfirmedVersion);
 }
@@ -27,7 +25,6 @@ export async function findConfirmedMapVersion(supabase: SupabaseClient, versionI
 		.select(confirmedColumns)
 		.eq('version_id', versionId)
 		.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	return data === null ? null : toConfirmedVersion(data);
 }

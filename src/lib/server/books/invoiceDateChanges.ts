@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { InvoiceDateChange } from '$lib/data/books/invoiceDateChange';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 type DateChangeRow = {
 	previous_issue_date: string;
@@ -24,7 +23,6 @@ export async function findInvoiceDateChanges(supabase: SupabaseClient, organisat
 		.eq('invoice_id', invoiceId)
 		.order('changed_at')
 		.order('id');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return ((data ?? []) as unknown as DateChangeRow[]).map(fromDateChangeRow);
 }

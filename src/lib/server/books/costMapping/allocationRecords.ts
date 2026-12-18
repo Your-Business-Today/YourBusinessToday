@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { AllocationInput } from '$lib/data/books/costMapping/costAllocationRules';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const costAllocationsTable = 'books_cost_allocations';
 const mapCostStep = 'books_map_cost';
@@ -16,7 +15,6 @@ export async function findAllocations(supabase: SupabaseClient, organisationId: 
 	if (of.expenseId !== undefined) query = query.eq('expense_id', of.expenseId);
 	if (of.invoiceId !== undefined) query = query.eq('invoice_id', of.invoiceId);
 	const { data, error } = await query;
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data as AllocationRow[]).map((row) => ({ expenseId: row.expense_id, invoiceId: row.invoice_id, amount: Number(row.amount) }));
 }

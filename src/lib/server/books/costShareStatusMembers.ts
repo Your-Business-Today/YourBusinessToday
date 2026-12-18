@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { monthOfDay } from '$lib/data/books/monthKey';
 import type { CostShareMember } from '$lib/data/books/sharing/costShare';
 import { membersByStatus, type ProjectStatusChange } from '$lib/data/books/sharing/statusSpells';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const projectStatusChangesTable = 'project_status_changes';
 
@@ -15,7 +14,6 @@ export async function findLiveProjectMembers(supabase: SupabaseClient, organisat
 		.select('project_id, status, changed_month, is_starting_status')
 		.eq('organisation_id', organisationId)
 		.order('changed_at');
-	if (error !== null && isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return membersByStatus(historiesByProject(data as StatusChangeRow[]));
 }

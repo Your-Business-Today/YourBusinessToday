@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { VatReturnBoxes } from '$lib/data/books/vatReturn/vatReturnBoxes';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { fromFiledVatReturnRow, type FiledVatReturnRow } from './filedVatReturnRow';
 
 /** A VAT return marked filed: its period, its nine boxes as they stood, and who marked it filed and when. */
@@ -20,7 +19,6 @@ export async function findFiledVatReturns(supabase: SupabaseClient, organisation
 		.select('*')
 		.eq('organisation_id', organisationId)
 		.order('period_start', { ascending: false });
-	if (error !== null && isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data as FiledVatReturnRow[]).map(fromFiledVatReturnRow);
 }

@@ -2,12 +2,10 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { requestStandingOf, requestStandings } from '$lib/projectDocuments/signing/signingStanding';
 import { signingRequestTable } from '$lib/server/documentSigning/signingRecords';
 import { ukToday } from '$lib/server/documentSigning/signingCommands';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { readQuoteSendings } from './quoteSendingRecords';
 
 async function earlierVersionIds(supabase: SupabaseClient, clientId: string, latestVersion: number): Promise<string[]> {
 	const { data, error } = await supabase.from('lead_quotes').select('id').eq('client_id', clientId).lt('version', latestVersion);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data ?? []).map((row) => row.id as string);
 }

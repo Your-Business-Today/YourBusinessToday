@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { ukClockAt } from '$lib/data/ukClock';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 /** A payment taken back off an invoice: the day and amount it was recorded as, the UK day it was taken back, and the journal that reversed it. */
 export type InvoicePaymentTakeBack = { paidOn: string; amount: number; takenBackOn: string; reversalJournalId: string | null };
@@ -18,7 +17,6 @@ export async function findInvoicePaymentTakeBacks(supabase: SupabaseClient, orga
 		.eq('invoice_id', invoiceId)
 		.order('taken_back_at')
 		.order('id');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return ((data ?? []) as unknown as TakeBackRow[]).map(fromTakeBackRow);
 }

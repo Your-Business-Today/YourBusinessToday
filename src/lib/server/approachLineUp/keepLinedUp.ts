@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachStates } from '$lib/data/approaches/approachRules';
 import { approachTables } from '$lib/server/approaches/approachRecord';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 const waitingToGo = [approachStates.drafted, approachStates.failed];
 
@@ -11,7 +10,6 @@ type LineUp = { lined_up_at: string; lined_up_by: string | null };
 async function readLineUp(supabase: SupabaseClient, approachId: string): Promise<LineUp | null> {
 	const lineUp = supabase.from(approachTables.approaches).select('lined_up_at, lined_up_by').eq('id', approachId);
 	const { data, error } = await lineUp.not('lined_up_at', 'is', null).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	return data as LineUp | null;
 }

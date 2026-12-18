@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { isOrganisationModule, type OrganisationModule } from '$lib/data/organisationModules';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
+import { isWaitingOnMigration } from '$lib/server/schema/migrationWaits';
 
 /** The modules switched on for one organisation; none until migration 0145 has run. */
 export async function getSwitchedOnModules(
@@ -12,7 +12,7 @@ export async function getSwitchedOnModules(
 		.select('module')
 		.eq('organisation_id', organisationId)
 		.eq('is_on', true);
-	if (isSchemaNotYetMigrated(error)) return [];
+	if (await isWaitingOnMigration(error, 'getSwitchedOnModules')) return [];
 	if (error) throw error;
 	const modules = data.map((row) => String(row.module));
 	return modules.filter(isOrganisationModule);

@@ -4,7 +4,6 @@ import { findSuppliers } from '$lib/server/books/suppliers/suppliers';
 import { domainOfEmail } from '$lib/data/emailDomains';
 import { isFreeMailDomain } from '$lib/data/freeMailDomains';
 import { literalInLike } from '$lib/server/schema/likePattern';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import {
 	organisationRecordKinds,
 	recordsForAddress,
@@ -45,7 +44,6 @@ async function findLeadsKeptBy(supabase: SupabaseClient, organisationId: string,
 		.select('id, name, email, website')
 		.eq('kept_by_organisation_id', organisationId)
 		.or(leadSearchFor(addresses));
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data as LeadRow[]).map((row) => ({
 		kind: organisationRecordKinds.lead,

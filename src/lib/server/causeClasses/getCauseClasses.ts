@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { parseCauseClass, type CauseClass } from '$lib/data/causeClass';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -12,7 +11,6 @@ export async function getCauseClasses(supabase: SupabaseClient, projectId: strin
 		.select(causeClassColumns)
 		.eq('project_id', projectId)
 		.order('created_at');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []).map(parseCauseClass);
 }

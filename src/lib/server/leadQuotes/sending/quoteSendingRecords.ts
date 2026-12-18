@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { quoteSendingShownOf, type QuoteSending, type QuoteSendingShown } from '$lib/data/quotes/quoteSending';
 import { ukToday } from '$lib/server/documentSigning/signingCommands';
 import { parseSigningRequest, signingRequestColumns } from '$lib/server/documentSigning/signingRecords';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const quoteSendingTable = 'lead_quote_sendings';
 
@@ -20,7 +19,6 @@ export async function readQuoteSendings(supabase: SupabaseClient, leadQuoteIds: 
 	const sendings = new Map<string, QuoteSending>();
 	if (leadQuoteIds.length === 0) return sendings;
 	const { data, error } = await supabase.from(quoteSendingTable).select(sendingColumns).in('lead_quote_id', leadQuoteIds);
-	if (isSchemaNotYetMigrated(error)) return sendings;
 	if (error !== null) throw error;
 	for (const row of (data ?? []) as unknown as SendingRow[]) sendings.set(row.lead_quote_id, parseQuoteSending(row));
 	return sendings;

@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { ApproverRole } from '$lib/data/books/approvers/recordApprovers';
 import type { BillDecision, BillDecisionRecord } from '$lib/data/books/payables/billDecisions';
 
@@ -46,7 +45,6 @@ export async function readLatestBillDecisions(supabase: SupabaseClient, organisa
 	if (expenseIds.length === 0) return latest;
 	const query = supabase.from(billDecisionsTable).select(decisionColumns).eq('organisation_id', organisationId);
 	const { data, error } = await query.in('expense_id', expenseIds).order('decided_at');
-	if (isSchemaNotYetMigrated(error)) return latest;
 	if (error) throw error;
 	(data as BillDecisionRow[]).forEach((row) => latest.set(row.expense_id, fromDecisionRow(row)));
 	return latest;

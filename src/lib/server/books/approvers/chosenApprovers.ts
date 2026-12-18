@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { unchosenApprover, type ApproverRole, type ChoosableRecordKind } from '$lib/data/books/approvers/recordApprovers';
 
 export const recordApproverTable = 'books_record_approvers';
@@ -16,7 +15,6 @@ export async function readChosenApprovers(supabase: SupabaseClient, organisation
 		.select('record_kind, approver_role')
 		.eq('organisation_id', organisationId)
 		.order('set_at', { ascending: true });
-	if (isSchemaNotYetMigrated(error)) return chosen;
 	if (error) throw error;
 	(data as ChoiceRow[]).forEach((row) => (chosen[row.record_kind] = row.approver_role));
 	return chosen;

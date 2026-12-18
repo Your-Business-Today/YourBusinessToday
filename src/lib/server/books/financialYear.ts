@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { FinancialYear } from '$lib/data/books/financialYear';
 import { booksSettingsTable } from '$lib/data/books/booksSettings';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 /** The month a financial year starts in when the organisation has not saved its settings: the column's default. */
 export const defaultFinancialYearStartMonth = 4;
@@ -17,7 +16,6 @@ const financialYearColumns = `${startMonthColumn}, first_period_start, first_per
  */
 export async function findFinancialYear(supabase: SupabaseClient, organisationId: string): Promise<FinancialYear> {
 	const { data, error } = await settingsOf(supabase, organisationId, financialYearColumns);
-	if (isSchemaNotYetMigrated(error)) return { startMonth: await findStartMonth(supabase, organisationId), firstPeriod: null };
 	if (error !== null) throw error;
 	return financialYearOf(data as FinancialYearRow | null);
 }

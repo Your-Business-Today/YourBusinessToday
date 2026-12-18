@@ -1,5 +1,4 @@
 import { isProjectOfClient, projectsOfClient } from './clientScope';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { PortalSurfaceColumns, PortalSurfaces } from './portalSurfaces';
 import { toPortalProject } from './portalProjectRecord';
 import { withProjectWork } from './portalProjectWork';
@@ -20,7 +19,6 @@ export async function getPortalProjects(
 		.select(PortalSurfaceColumns.projects)
 		.eq('client_id', clientId)
 		.order('name');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const projectRows = await withProjectWork(supabase, data);
 	return projectsOfClient(projectRows.map(toPortalProject), clientId);

@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /** One person's logins: the main one, then every other login linked to it. */
@@ -26,7 +25,6 @@ export async function getLoginsOfPeople(
 async function readLinks(supabase: SupabaseClient, column: string, ids: string[]): Promise<LinkRow[]> {
 	if (ids.length === 0) return [];
 	const { data, error } = await supabase.from('linked_logins').select('account_id, person_account_id').in(column, ids);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []) as LinkRow[];
 }

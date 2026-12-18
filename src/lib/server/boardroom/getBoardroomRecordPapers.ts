@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { parseBoardroomRecordPaperRecord } from './boardroomRecordPaperRecord';
 import type { BoardroomRecordPaper } from '$lib/data/boardroomRecordPaper';
 
@@ -12,7 +11,6 @@ export async function getRecordPapersOfMeeting(supabase: SupabaseClient, meeting
 		.select('*')
 		.eq('meeting_id', meetingId)
 		.order('created_at', { ascending: true });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map(parseBoardroomRecordPaperRecord);
 }
@@ -29,7 +27,6 @@ export async function getBoardroomRecordPaper(
 		.eq('organisation_id', organisationId)
 		.eq('id', paperId)
 		.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	if (data === null) return null;
 	return parseBoardroomRecordPaperRecord(data);

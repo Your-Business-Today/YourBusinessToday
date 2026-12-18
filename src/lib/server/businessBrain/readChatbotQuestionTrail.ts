@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { chatbotTrailLimits, type ChatbotTrailFilters } from '$lib/data/businessBrainChatbotTrailRules';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { endOfUkDay, startOfUkDay } from '$lib/data/ukDayBounds';
 import { readAnswersOf, readReadingsOf, type ChatbotAnswerRecord, type ChatbotReadingRecord } from './readChatbotTrailParts';
 
@@ -35,7 +34,6 @@ export async function readChatbotQuestionTrail(
 		.order('asked_at', { ascending: false })
 		.order('id')
 		.range(firstRow, firstRow + lastListedRow);
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	const rows = (data ?? []) as QuestionRow[];
 	const questionIds = rows.map((row) => row.id);

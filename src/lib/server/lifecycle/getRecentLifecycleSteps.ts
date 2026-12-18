@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { parseLifecycleStep, type LifecycleStep } from './lifecycleStepRecord';
 
 export type RecentLifecycleStep = LifecycleStep & { taskTitle: string; goalTitle: string };
@@ -17,7 +16,6 @@ export async function getRecentLifecycleSteps(
 		.in('project_id', projectIds)
 		.order('created_at', { ascending: false })
 		.limit(limit);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []).map(parseRecentStep);
 }

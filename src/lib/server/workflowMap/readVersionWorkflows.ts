@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { MapWorkflow } from '$lib/data/workflowMap/workflowMap';
 
@@ -9,7 +8,6 @@ export async function readVersionWorkflows(supabase: SupabaseClient, versionId: 
 		.select('workflow_key, name, started_by, outcome, station_keys')
 		.eq('version_id', versionId)
 		.order('position');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map((row) => ({
 		key: String(row.workflow_key),

@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { chatbotRecordKeepingLimits, type ChatbotRecordDeletion, type ChatbotRecordDeletionReason } from '$lib/data/chatbotRecordKeepingRules';
 
 type DeletionRow = {
@@ -26,7 +25,6 @@ export async function readChatbotRecordDeletions(
 		.eq('organisation_id', organisationId);
 	if (chatbotId !== null) query = query.eq('chatbot_id', chatbotId);
 	const { data, error } = await query.order('deleted_at', { ascending: false }).range(firstListedRow, lastListedRow);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return ((data ?? []) as DeletionRow[]).map(deletionOf);
 }

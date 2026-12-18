@@ -4,7 +4,6 @@ import { summariseBillingSchedule } from '$lib/data/books/billingScheduleSummary
 import type { BilledSchedule, OrganisationBilling } from '$lib/data/books/organisationBilling';
 import { ukClockAt } from '$lib/data/ukClock';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { findBillingSchedules } from '../billingSchedules';
 import { findBooksSettings } from '../booksSettings';
 import { findBilledCustomer, findBillerBooks, type BillerBooks } from '../billerBooks';
@@ -24,7 +23,6 @@ export async function readOrganisationBilling(service: SupabaseClient, organisat
 		if (books === null) return null;
 		return await readBillingInBooks(service, books, organisation.id);
 	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) return null;
 		throw failure;
 	}
 }

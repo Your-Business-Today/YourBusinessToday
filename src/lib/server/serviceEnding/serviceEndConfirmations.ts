@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { serviceEndConfirmationStates, type ServiceEndConfirmation } from '$lib/data/serviceEnding/serviceEndConfirmation';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { confirmationColumns, parseConfirmationRow, serviceEndTables, type ConfirmationRow } from './serviceEndConfirmationRecord';
 
 /** One confirmation by its id, or null when none has it. */
@@ -31,7 +30,6 @@ export async function findConfirmationsSent(service: SupabaseClient): Promise<Se
 }
 
 function readRows({ data, error }: { data: unknown; error: { code?: string; message?: string } | null }): ServiceEndConfirmation[] {
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return ((data ?? []) as ConfirmationRow[]).map(parseConfirmationRow);
 }

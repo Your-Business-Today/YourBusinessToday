@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { noBillDetails, type BillDetails } from '$lib/data/books/suppliers/supplierRegister';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const billsTable = 'books_bills';
 
@@ -14,7 +13,6 @@ export async function findBills(supabase: SupabaseClient, organisationId: string
 	if (expenseIds.length === 0) return bills;
 	const query = supabase.from(billsTable).select('expense_id, reference, due_on, file_url').eq('organisation_id', organisationId);
 	const { data, error } = await query.in('expense_id', expenseIds);
-	if (isSchemaNotYetMigrated(error)) return bills;
 	if (error) throw error;
 	(data as BillRow[]).forEach((row) => bills.set(row.expense_id, fromBillRow(row)));
 	return bills;

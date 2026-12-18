@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { isUuid } from '$lib/data/isUuid';
 import { firstTermsLinkColumns, firstTermsLinksTable, parseFirstTermsLinkRow } from './firstTermsLinkRecord';
 import type { FirstTermsLink } from '$lib/data/leadFirstTerms/firstTermsLink';
@@ -14,7 +13,6 @@ export async function readFirstTermsLinks(supabase: SupabaseClient, clientId: st
 		.select(firstTermsLinkColumns)
 		.eq('client_id', clientId)
 		.order('made_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	return data.map(parseFirstTermsLinkRow);
 }

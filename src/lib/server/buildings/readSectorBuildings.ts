@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { listBuildingsForSector } from './listBuildingsForSector';
 import { listPremisesBeside } from '$lib/server/premises/listPremisesBeside';
 import type { Building } from './buildingRecord';
@@ -13,7 +12,6 @@ export async function readSectorBuildings(supabase: SupabaseClient, patchId: str
 		const buildings = await listBuildingsForSector(supabase, patchId, sector);
 		return await Promise.all(buildings.map((building) => readBuilding(supabase, outcodes, building)));
 	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) return [];
 		throw failure;
 	}
 }

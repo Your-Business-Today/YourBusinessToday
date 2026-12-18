@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { readProjectBlueprint, type BlueprintReading } from './readProjectBlueprint';
 import type { Project } from '$lib/server/projects/projectRecord';
 
@@ -17,7 +16,6 @@ export async function readBlueprintOnDeploy(
 	try {
 		return (await readProjectBlueprint(supabase, project, ref)).kind;
 	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) return blueprintNotYetMigrated;
 		throw failure;
 	}
 }

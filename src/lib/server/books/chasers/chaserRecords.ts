@@ -3,7 +3,6 @@ import type { ChaserDraft } from '$lib/data/books/chasers/chaserDraft';
 import { draftedChaser, type ChaserStatus } from '$lib/data/books/chasers/chaserRules';
 import { invoiceNumberAsPrinted } from '$lib/server/books/invoiceNamings';
 import { findInvoiceNumbers } from '$lib/server/books/chases/invoiceNumbers';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const chaserDraftsTable = 'books_chaser_drafts';
 export const chaserDraftInvoicesTable = 'books_chaser_draft_invoices';
@@ -31,7 +30,6 @@ async function selectDrafts(supabase: SupabaseClient, organisationId: string, as
 	const forCustomer = asked.customerId === null ? all : all.eq('customer_id', asked.customerId);
 	const query = asked.draftId === null ? forCustomer.eq('status', draftedChaser) : forCustomer.eq('id', asked.draftId);
 	const { data, error } = await query.order('drafted_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data as DraftRow[];
 }

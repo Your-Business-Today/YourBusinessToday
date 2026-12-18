@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { isProjectClosed } from '$lib/data/projectStatus';
 import { parseProjectRecord, type Project } from '$lib/server/projects/projectRecord';
 
@@ -10,7 +9,6 @@ export async function findProjectsWithDeployWindow(supabase: SupabaseClient): Pr
 		.select('*')
 		.neq('repository_url', '')
 		.not('deploy_staging_at', 'is', null);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map(parseProjectRecord).filter((project) => !isProjectClosed(project));
 }

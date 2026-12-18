@@ -1,14 +1,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { isApprovalMove, mayApproveProspects, prospectApprovalRefusal } from '$lib/data/prospectApproval';
 import { getStaffDirectory } from '$lib/server/projects/getStaffDirectory';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { Client } from './clientRecord';
 import type { ClientStage } from '$lib/data/clientLifecycle';
 
 /** The accounts an organisation names as able to approve its leads to Prospect; none until the migration has run. */
 export async function findProspectApprovers(supabase: SupabaseClient, organisationId: string): Promise<string[]> {
 	const { data, error } = await supabase.rpc('prospect_approvers', { organisation: organisationId });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data as string[]).map(String);
 }

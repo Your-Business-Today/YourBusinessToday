@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { monthOfDay } from '$lib/data/books/monthKey';
 import { CostShareSplitBy, usageKeyOf, type UsageReadings } from '$lib/data/books/sharing/costShareUsage';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const costShareUsageTable = 'books_cost_share_usage';
 
@@ -16,7 +15,6 @@ export async function findUsageReadings(
 	const isAnyByUsage = shareRows.some((row) => row.split_by === CostShareSplitBy.usage);
 	if (!isAnyByUsage) return new Map();
 	const { data, error } = await supabase.from(costShareUsageTable).select('cost_share_id, project_id, cost_centre_id, month, usage').eq('organisation_id', organisationId);
-	if (error !== null && isSchemaNotYetMigrated(error)) return new Map();
 	if (error !== null) throw error;
 	const readings = new Map<string, UsageReadings>();
 	for (const row of data as UsageRow[]) keepReading(readings, row);

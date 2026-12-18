@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { CostShareSplitBy } from '$lib/data/books/sharing/costShareUsage';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { BooksRefusal } from './booksRefusal';
 import { CostShareTables } from './costShares';
 import { setCostShareSplitBy } from './costShareUsageWrites';
@@ -22,7 +21,6 @@ const fromRow = (row: AzureShareRow): AzureCostShare => ({ organisationId: row.o
 export async function findAzureCostShares(supabase: SupabaseClient, organisationId: string | null = null): Promise<AzureCostShare[]> {
 	const query = supabase.from(CostShareTables.shares).select('organisation_id, id, cost_centre_id').eq('usage_read_from', UsageReadFrom.azure);
 	const { data, error } = organisationId === null ? await query : await query.eq('organisation_id', organisationId);
-	if (error !== null && isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data as AzureShareRow[]).map(fromRow);
 }

@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /**
@@ -16,7 +15,6 @@ export async function findPostIdsOfPieces(
 		.select('content_piece_id, post_id')
 		.eq('organisation_id', organisationId)
 		.in('content_piece_id', contentPieceIds);
-	if (isSchemaNotYetMigrated(error)) return new Map();
 	if (error) throw error;
 	return new Map((data ?? []).map((row) => [row.content_piece_id as string, row.post_id as string]));
 }

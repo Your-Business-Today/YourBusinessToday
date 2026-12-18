@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { libraryItemColumns, parseLibraryItem } from '$lib/server/brandLibrary/libraryItemRecord';
 import { noPictures, type PostPictures } from '$lib/brand/pictures/postPictures';
 import type { LibraryItem } from '$lib/brand/library/libraryItem';
@@ -39,7 +38,6 @@ async function findPictureNeeds(supabase: SupabaseClient, organisationId: string
 		.eq('organisation_id', organisationId)
 		.in('id', postIds)
 		.not('picture_needed', 'is', null);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []).map((row) => ({
 		id: row.id as string,
@@ -55,7 +53,6 @@ async function findPictureLinks(supabase: SupabaseClient, organisationId: string
 		.eq('organisation_id', organisationId)
 		.in('post_id', postIds)
 		.order('chosen_at');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []).map((row) => ({ postId: row.post_id as string, libraryItemId: row.library_item_id as string }));
 }

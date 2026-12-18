@@ -1,13 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { businessBrainPartKinds, type BusinessBrainPartKind } from '$lib/data/businessBrainRules';
 import { readPartKinds } from './readBusinessBrainIndex';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { BusinessBrainChatbot } from '$lib/data/businessBrainChatbotRules';
 
 type ChatbotRow = { id: string; name: string; purpose?: string; made_at: string };
 
 const chatbotColumns = 'id, name, purpose, made_at';
-const columnsBeforePurpose = 'id, name, made_at';
 type CurrentGrants = { partsByChatbot: Map<string, BusinessBrainPartKind[]>; peopleByChatbot: Map<string, string[]> };
 
 /** The organisation's chatbots by name, or the one named, each with the parts it reads and the people who use it now. */
@@ -23,14 +21,9 @@ export async function readBusinessBrainChatbots(
 }
 
 async function readChatbotRows(supabase: SupabaseClient, organisationId: string, chatbotId: string | null): Promise<ChatbotRow[]> {
-	const read = (columns: string) => {
-		const query = supabase.from('business_brain_chatbots').select(columns).eq('organisation_id', organisationId);
-		const chosen = chatbotId === null ? query : query.eq('id', chatbotId);
-		return chosen.order('name');
-	};
-	const withPurpose = await read(chatbotColumns);
-	const isPurposeMissing = isSchemaNotYetMigrated(withPurpose.error);
-	const { data, error } = isPurposeMissing ? await read(columnsBeforePurpose) : withPurpose;
+	const query = supabase.from('business_brain_chatbots').select(chatbotColumns).eq('organisation_id', organisationId);
+	const chosen = chatbotId === null ? query : query.eq('id', chatbotId);
+	const { data, error } = await chosen.order('name');
 	if (error) throw error;
 	return (data ?? []) as unknown as ChatbotRow[];
 }

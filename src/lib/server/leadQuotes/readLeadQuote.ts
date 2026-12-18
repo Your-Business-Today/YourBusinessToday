@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { parseLeadQuote, type LeadQuoteRow } from './parseLeadQuote';
 import type { LeadQuote, LeadQuoteVersion } from '$lib/data/leadQuoteRules';
 
@@ -13,7 +12,6 @@ export async function readLeadQuote(supabase: SupabaseClient, clientId: string, 
 	const query = supabase.from('lead_quotes').select(quoteColumns).eq('client_id', clientId);
 	const chosen = version === null ? query.order('version', { ascending: false }) : query.eq('version', version);
 	const { data, error } = await chosen.limit(1).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	if (data === null) return null;
 	return parseLeadQuote(data as unknown as LeadQuoteRow);
@@ -26,7 +24,6 @@ export async function listLeadQuoteVersions(supabase: SupabaseClient, clientId: 
 		.select('version, title, filed_at')
 		.eq('client_id', clientId)
 		.order('version', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []).map((row) => ({ version: row.version as number, title: row.title as string, filedAt: row.filed_at as string }));
 }

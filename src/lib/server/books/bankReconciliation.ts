@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { validateIsoDate } from '$lib/data/books/isoDate';
 import { buildBankReconciliation, type BankReconciliation } from '$lib/data/books/reconciliation/bankReconciliation';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { BankLineMatchings, findBankLines, type BankLine } from './bankLines';
 import { findBankAccountSides } from './bankAccountSides';
 import { findStatementAccountIfHeld, type StatementAccount } from './bankStatementAccount';
@@ -43,8 +42,7 @@ export async function readBankStanding(supabase: SupabaseClient, organisationId:
 		const lines = await findBankLines(supabase, organisationId, { bankAccountId: account.id, from: null, to: null, matching: BankLineMatchings.all });
 		return await bankStandingOf(supabase, organisationId, account.id, lines);
 	} catch (failure) {
-		const isUnreadable = failure instanceof BooksRefusal || isSchemaNotYetMigrated(failure);
-		if (isUnreadable) return null;
+		if (failure instanceof BooksRefusal) return null;
 		throw failure;
 	}
 }

@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { liveProjectStatuses } from '$lib/data/books/sharing/costShareMembersBy';
 import type { PortalProviders, PortalWithProviders } from '$lib/data/trustAndSecurity/portalProviders';
 import { projectTypeKeys } from '$lib/data/projectTypes/projectType';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { parsePortalProvidersRecord, portalProvidersColumns } from './portalProvidersRecord';
 
 type PortalInUse = { projectId: string; portalName: string };
@@ -23,14 +22,12 @@ export async function readPortalsInUse(supabase: SupabaseClient): Promise<Portal
 		.eq('project_type', projectTypeKeys.customerPortal)
 		.in('status', [...liveProjectStatuses])
 		.order('name');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []).map((row) => ({ projectId: String(row.id), portalName: String(row.name) }));
 }
 
 async function readRecordedProviders(supabase: SupabaseClient): Promise<PortalProviders[]> {
 	const { data, error } = await supabase.from('portal_providers').select(portalProvidersColumns);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []).map((row) => parsePortalProvidersRecord(row as Record<string, unknown>));
 }

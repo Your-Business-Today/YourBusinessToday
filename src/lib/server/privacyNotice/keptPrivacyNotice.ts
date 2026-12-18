@@ -1,6 +1,5 @@
 import { documentOwnerKinds } from '$lib/projectDocuments/documentOwner';
 import { findKeptDocument } from '$lib/server/projectDocuments/findProjectDocuments';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { privacyRecordKinds, recordKindNotKept, type PrivacyRecordKind, type PrivacyRecordKindEntry } from '$lib/data/privacyNotice/privacyRecordKinds';
 import type { KeptDocument } from '$lib/projectDocuments/projectDocument';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -10,7 +9,6 @@ export const privacyTables = { recordKinds: 'privacy_record_kinds', notices: 'or
 /** What the organisation says of every kind of record, a kind it has not said reading as not kept; none kept until migration 0357 has run. */
 export async function findPrivacyRecordKinds(supabase: SupabaseClient, organisationId: string): Promise<PrivacyRecordKindEntry[]> {
 	const { data, error } = await supabase.from(privacyTables.recordKinds).select('record_kind, is_kept, retention, shared_with').eq('organisation_id', organisationId);
-	if (isSchemaNotYetMigrated(error)) return privacyRecordKinds.map(recordKindNotKept);
 	if (error) throw error;
 	return privacyRecordKinds.map((recordKind) => {
 		const row = data.find((candidate) => candidate.record_kind === recordKind);
@@ -29,7 +27,6 @@ export async function keepPrivacyRecordKinds(supabase: SupabaseClient, organisat
 /** The organisation's privacy notice document, once a version has been kept. */
 export async function findPrivacyNoticeDocument(supabase: SupabaseClient, organisationId: string): Promise<KeptDocument | null> {
 	const { data, error } = await supabase.from(privacyTables.notices).select('document_id').eq('organisation_id', organisationId).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	if (data === null) return null;
 	const owner = { kind: documentOwnerKinds.organisation, id: organisationId };

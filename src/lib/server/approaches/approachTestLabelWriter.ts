@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachTables } from './approachRecord';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { noTestLabel, type ApproachTestLabel } from '$lib/data/approaches/approachTestLabel';
 
 export const testLabelColumns = 'test_round, test_version';
@@ -15,7 +14,6 @@ export async function readTestLabel(supabase: SupabaseClient, approachId: string
 	if (approachId === null) return noTestLabel;
 	const label = supabase.from(approachTables.approaches).select(testLabelColumns).eq('id', approachId);
 	const { data, error } = await label.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return noTestLabel;
 	if (error) throw error;
 	return data === null ? noTestLabel : parseTestLabel(data);
 }

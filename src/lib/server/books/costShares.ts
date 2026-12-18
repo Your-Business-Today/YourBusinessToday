@@ -4,7 +4,6 @@ import { CostShareMembersBy, type CostShareMembersByChoice } from '$lib/data/boo
 import { equalWeight } from '$lib/data/books/sharing/costShareWeights';
 import { CostShareSplitBy, type CostShareSplitByChoice } from '$lib/data/books/sharing/costShareUsage';
 import { monthOfDay } from '$lib/data/books/monthKey';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { findLiveProjectMembers } from './costShareStatusMembers';
 import { findUsageReadings } from './costShareUsageReadings';
 
@@ -40,7 +39,6 @@ export async function findCostShares(supabase: SupabaseClient, organisationId: s
 		supabase.from(CostShareTables.members).select(costShareMemberColumns).eq('organisation_id', organisationId).order('joined_month')
 	]);
 	const error = shares.error ?? members.error;
-	if (error !== null && isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	const shareRows = shares.data as CostShareRow[];
 	const isAnyByRule = shareRows.some(isKeptByRule);

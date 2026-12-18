@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CisReturnSubmission, CisSubmissionStanding } from '$lib/data/books/cis/govTalk/cisReturnSubmission';
 import type { TaxMonth } from '$lib/data/books/cis/taxMonths';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 const submissionsTable = 'books_cis_return_submissions';
 
@@ -23,7 +22,6 @@ type SubmissionRow = {
 export async function findCisReturnSubmissions(supabase: SupabaseClient, organisationId: string): Promise<Map<TaxMonth, CisReturnSubmission>> {
 	const latest = new Map<TaxMonth, CisReturnSubmission>();
 	const { data, error } = await supabase.from(submissionsTable).select('*').eq('organisation_id', organisationId).order('sent_at', { ascending: true });
-	if (isSchemaNotYetMigrated(error)) return latest;
 	if (error !== null) throw error;
 	(data as SubmissionRow[]).forEach((row) => latest.set(row.tax_month, fromSubmissionRow(row)));
 	return latest;

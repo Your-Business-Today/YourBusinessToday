@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { companyDatesTable } from './companyDatesRow';
 import { findDeadlinesOrganisations } from './deadlinesOrganisations';
 import { registeredNumberOf, type DatedOrganisation } from './refreshCompanyDates';
@@ -26,7 +25,6 @@ function byLongestUnread(earlier: DueOrganisation, later: DueOrganisation): numb
 
 async function findLastReads(supabase: SupabaseClient, organisationIds: string[]): Promise<Map<string, string>> {
 	const { data, error } = await supabase.from(companyDatesTable).select('organisation_id, read_at').in('organisation_id', organisationIds);
-	if (isSchemaNotYetMigrated(error)) return new Map();
 	if (error) throw error;
 	return new Map(data.map((row) => [String(row.organisation_id), String(row.read_at)]));
 }

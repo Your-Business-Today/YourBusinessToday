@@ -1,7 +1,6 @@
 import { standingWords } from '$lib/data/agentSkills/describeAgentSkillStanding';
 import { isWaitingToRun } from '$lib/data/agentSkills/agentSkillStanding';
 import { getProfileFlags } from '$lib/server/auth/getProfileFlags';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { projectHref, projectSegments } from '$lib/components/projects/projectAddresses';
 import { readAgentSkillsOnProject } from './readAgentSkillsOnProjects';
 import type { ProjectHeaderFact } from '$lib/data/projectHeaderFacts';
@@ -21,7 +20,6 @@ export async function agentSkillFactsFor(locals: App.Locals, project: Project): 
 			.filter((skill) => isWaitingToRun(skill.standing))
 			.map((skill) => ({ label: `${skill.title} ${standingWords(skill.standing).toLowerCase()}`, href }));
 	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) return noFacts;
 		throw failure;
 	}
 }

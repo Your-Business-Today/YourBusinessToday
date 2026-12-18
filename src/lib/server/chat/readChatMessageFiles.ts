@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { chatMessageFileColumns, chatMessageFileOf, chatMessageFilesTable, type ChatMessageFileRow } from './chatMessageFileRecord';
 import type { ChatMessageFile } from '$lib/data/chat/chatFileRules';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -27,7 +26,6 @@ export async function readFilesOfMessages(supabase: SupabaseClient, messageIds: 
 		.select(chatMessageFileColumns)
 		.in('message_id', messageIds)
 		.order('created_at', { ascending: true });
-	if (isSchemaNotYetMigrated(error)) return new Map();
 	if (error !== null) throw error;
 	return groupedByMessage(data as unknown as ChatMessageFileRow[]);
 }

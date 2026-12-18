@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { validateRecordId } from '$lib/data/isUuid';
 import type { Supplier } from '$lib/data/books/suppliers/supplierRegister';
 import type { SupplierGroup } from '$lib/data/books/suppliers/supplierRules';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { BooksRefusal, refuseWhen } from '$lib/server/books/booksRefusal';
 
 export const suppliersTable = 'books_suppliers';
@@ -18,7 +17,6 @@ const fromSupplierRow = (row: SupplierRow): Supplier => ({ id: row.id, name: row
 /** Every supplier on the organisation's register, by name; none before 0341 has run. */
 export async function findSuppliers(supabase: SupabaseClient, organisationId: string): Promise<Supplier[]> {
 	const { data, error } = await supabase.from(suppliersTable).select(supplierColumns).eq('organisation_id', organisationId).order('name');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data as SupplierRow[]).map(fromSupplierRow);
 }

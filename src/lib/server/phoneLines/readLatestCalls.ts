@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CallWay } from '$lib/data/phoneLines/callWay';
 import type { CallOutcome, PhoneLineCall } from '$lib/data/phoneLines/phoneLineCall';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 type Row = Record<string, unknown>;
 
@@ -35,7 +34,6 @@ export async function readLatestCalls(supabase: SupabaseClient): Promise<PhoneLi
 		.select(callColumns)
 		.order('started_at', { ascending: false })
 		.limit(latestCallCount);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const rows: unknown[] = data ?? [];
 	return rows.map((row) => parsePhoneLineCall(row as Row));

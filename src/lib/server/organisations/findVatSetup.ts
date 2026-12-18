@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { notVatRegistered, type VatSetup } from '$lib/data/vat/vatSetup';
 import type { VatRate } from '$lib/data/vat/vatRates';
 
@@ -12,7 +11,6 @@ export async function findVatSetup(supabase: SupabaseClient, organisationId: str
 		.select('is_vat_registered, vat_number, default_vat_rate')
 		.eq('id', organisationId)
 		.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return notVatRegistered;
 	if (error !== null) throw error;
 	if (data === null) return notVatRegistered;
 	const row = data as VatSetupRow;

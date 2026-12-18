@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { keptForTheBrainsLife, type ChatbotRecordKeeping } from '$lib/data/chatbotRecordKeepingRules';
 
 /** Who sets the keeping period, in which organisation, and to how many days: null for as long as the Brain is kept. */
@@ -14,7 +13,6 @@ export async function readChatbotRecordKeeping(supabase: SupabaseClient, organis
 		.select('kept_days, set_at')
 		.eq('organisation_id', organisationId)
 		.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return keptForTheBrainsLife;
 	if (error) throw error;
 	const row = data as KeepingRow | null;
 	if (row === null) return keptForTheBrainsLife;

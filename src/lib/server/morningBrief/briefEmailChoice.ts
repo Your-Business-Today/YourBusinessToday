@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 const choicesTable = 'morning_brief_emails';
 const notChosen = false;
@@ -20,7 +19,6 @@ export async function readBriefEmailChoice(supabase: SupabaseClient, reader: Bri
 		.eq('organisation_id', reader.organisationId)
 		.eq('account_id', reader.accountId)
 		.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return notChosen;
 	if (error) throw error;
 	return data?.is_chosen === true;
 }
