@@ -1,10 +1,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { doneTaskStatus, type TaskStatus } from '$lib/data/taskStatus';
-
-const fullyComplete = 100;
+import type { TaskStatus } from '$lib/data/taskStatus';
+import { bringStoriesInStep } from './bringStoriesInStep';
+import { writeTaskStatus } from './writeTaskStatus';
 
 /**
- * Move a task to a status, recording who moved it so the feed can say so.
+ * Move a task to a status, recording who moved it so the feed can say so, and bring the story it is part of in step.
  * A merged pull request moves it with nobody signed in: pass null.
  */
 export async function updateTaskStatus(
@@ -13,10 +13,6 @@ export async function updateTaskStatus(
 	status: TaskStatus,
 	movedBy: string | null
 ): Promise<void> {
-	const completion = status === doneTaskStatus ? { completion_percent: fullyComplete } : {};
-	const { error } = await supabase
-		.from('tasks')
-		.update({ status, status_set_by: movedBy, ...completion })
-		.eq('id', taskId);
-	if (error) throw error;
+	await writeTaskStatus(supabase, taskId, status, movedBy);
+	await bringStoriesInStep(supabase, taskId, movedBy);
 }
