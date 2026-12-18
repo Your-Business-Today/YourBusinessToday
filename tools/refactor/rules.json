@@ -308,6 +308,7 @@
         "ownedBy": "PageTitle",
         "unlessGlobs": [
           "src/lib/components/about/*",
+          "src/lib/components/built/*",
           "src/lib/components/case-study/*",
           "src/lib/components/demo/*",
           "src/lib/components/home/*",
