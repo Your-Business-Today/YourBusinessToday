@@ -13,6 +13,7 @@ import { jbbArchiveFinancialsAgreement } from './jbbArchiveFinancials';
 import { jbbArchiveProfitSummaryAgreement } from './jbbArchiveProfitSummary';
 import { jbbArchiveProjectCashflowAgreement } from './jbbArchiveProjectCashflow';
 import { jbbArchiveVariationAgreement, jbbArchiveVariationsAgreement } from './jbbArchiveVariations';
+import { jbbArchivePortalAddressAgreements } from './jbbArchivePortalAddresses';
 import { jbbArchiveArchitectInstructionsAgreement, jbbArchiveSiteInstructionsAgreement } from './jbbArchiveInstructions';
 import { jbbArchiveBidPackageAgreement, jbbArchiveBidPackagesAgreement } from './jbbArchiveBidPackages';
 import { jbbArchiveReconciliationAuditAgreement } from './jbbArchiveFinance';
@@ -91,5 +92,6 @@ export const legacyArchiveAgreements: PageAgreement[] = [
 	jbbArchiveInspectionAgreement,
 	jbbArchiveHsAgreement,
 	jbbArchiveHsAuditAgreement,
-	...jbbArchiveOfficeAgreements
+	...jbbArchiveOfficeAgreements,
+	...jbbArchivePortalAddressAgreements
 ];
