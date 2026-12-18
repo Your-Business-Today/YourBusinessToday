@@ -22,6 +22,6 @@
 	{#if organisationId === null || brain === null}
 		<NoLeadOrganisation company={client} />
 	{:else}
-		<BusinessBrainBody {organisationId} {brain} />
+		<BusinessBrainBody {organisationId} businessName={client.name} {brain} />
 	{/if}
 </div>
