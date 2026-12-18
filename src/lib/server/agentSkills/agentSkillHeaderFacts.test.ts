@@ -32,8 +32,8 @@ describe('the agent skill facts on a project’s header', () => {
 		expect(await agentSkillFactsFor(locals, aLiveProject())).toEqual([]);
 	});
 
-	it('shows nothing before 0336 has run', async () => {
+	it('fails on a missing table rather than show nothing', async () => {
 		world.failure = { code: '42P01' };
-		expect(await agentSkillFactsFor(locals, aLiveProject())).toEqual([]);
+		await expect(agentSkillFactsFor(locals, aLiveProject())).rejects.toMatchObject({ code: '42P01' });
 	});
 });

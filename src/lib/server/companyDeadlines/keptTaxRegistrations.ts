@@ -1,13 +1,11 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { noTaxRegistrations, type PayePayments, type TaxRegistrations, type VatPeriods } from '$lib/data/companyDeadlines/taxRegistrations';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 const registrationsTable = 'company_tax_registrations';
 
-/** What the organisation is registered for; nothing until its people say, or until migration 0338 has run. */
+/** What the organisation is registered for; nothing until its people say. */
 export async function findTaxRegistrations(supabase: SupabaseClient, organisationId: string): Promise<TaxRegistrations> {
 	const { data, error } = await supabase.from(registrationsTable).select('vat_periods, paye_payments, is_cis_contractor').eq('organisation_id', organisationId).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return noTaxRegistrations;
 	if (error) throw error;
 	if (data === null) return noTaxRegistrations;
 	return { vatPeriods: data.vat_periods as VatPeriods, payePayments: data.paye_payments as PayePayments, isCisContractor: Boolean(data.is_cis_contractor) };

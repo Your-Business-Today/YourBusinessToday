@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { ContractPosition, PositionGiven } from '$lib/projectDocuments/positions/contractPosition';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -20,7 +19,6 @@ function parsePosition(row: Record<string, unknown>): ContractPosition {
 /** The company's contract positions, in its own order. */
 export async function readPositionsOf(supabase: SupabaseClient, organisationId: string): Promise<ContractPosition[]> {
 	const { data, error } = await supabase.from(positionTable).select(positionColumns).eq('organisation_id', organisationId).order('position');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data ?? []).map(parsePosition);
 }

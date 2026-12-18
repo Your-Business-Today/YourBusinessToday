@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { validateRecordId } from '$lib/data/isUuid';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { BooksRefusal, refuseWhen } from './booksRefusal';
 import { cashflowItemsTable } from './cashflowItems';
 
@@ -8,14 +7,13 @@ const PostgresErrors = { foreignKeyViolation: '23503' } as const;
 
 type ItemCostCentreRow = { id: string; cost_centre_id: string };
 
-/** The cost centre each forecast item is kept against, by item; empty until the migration that keeps it has run. */
+/** The cost centre each forecast item is kept against, by item. */
 export async function findCashflowItemCostCentres(supabase: SupabaseClient, organisationId: string): Promise<Map<string, string>> {
 	const { data, error } = await supabase
 		.from(cashflowItemsTable)
 		.select('id, cost_centre_id')
 		.eq('organisation_id', organisationId)
 		.not('cost_centre_id', 'is', null);
-	if (error !== null && isSchemaNotYetMigrated(error)) return new Map();
 	if (error !== null) throw error;
 	return new Map((data as ItemCostCentreRow[]).map((row) => [row.id, row.cost_centre_id]));
 }

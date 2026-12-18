@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { PortalSurfaceColumns, PortalSurfaces, type PortalWorkSurface } from './portalSurfaces';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -11,7 +10,7 @@ export async function withProjectWork(supabase: SupabaseClient, projectRows: Row
 	if (projectRows.length === 0) return [];
 	const projectIds = projectRows.map((row) => row.id as string);
 	const [goals, tasks] = await Promise.all([
-		readGoals(supabase, projectIds),
+		readWork(supabase, PortalSurfaces.goals, PortalSurfaceColumns.goals, projectIds),
 		readWork(supabase, PortalSurfaces.tasks, PortalSurfaceColumns.tasks, projectIds)
 	]);
 	return projectRows.map((row) => ({
@@ -19,23 +18,6 @@ export async function withProjectWork(supabase: SupabaseClient, projectRows: Row
 		goals: rowsOfProject(goals, row.id),
 		tasks: rowsOfProject(tasks, row.id)
 	}));
-}
-
-/** The goals with the confirmed workflow map each came from; before migration 0213, without it. */
-async function readGoals(supabase: SupabaseClient, projectIds: string[]): Promise<Row[]> {
-	const columnsNewestFirst = [PortalSurfaceColumns.goalOrigins, PortalSurfaceColumns.goals];
-	const [newest, ...older] = columnsNewestFirst;
-	return readGoalsWith(supabase, projectIds, newest, older);
-}
-
-async function readGoalsWith(supabase: SupabaseClient, projectIds: string[], columns: string, older: string[]): Promise<Row[]> {
-	try {
-		return await readWork(supabase, PortalSurfaces.goals, columns, projectIds);
-	} catch (failure) {
-		const [nextColumns, ...rest] = older;
-		if (!isSchemaNotYetMigrated(failure) || nextColumns === undefined) throw failure;
-		return readGoalsWith(supabase, projectIds, nextColumns, rest);
-	}
 }
 
 async function readWork(

@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { moneyInOf, moneyOutOf, statementBalancesOf, type BankLineRow } from '$lib/data/books/page/bankLineRows';
 import { describeBankPageStanding } from '$lib/data/books/page/bankStanding';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { bankStandingOf } from './bankReconciliation';
 import { BankLineMatchings, findBankLines, type BankLine } from './bankLines';
 import { findStatementAccountIfHeld } from './bankStatementAccount';
@@ -28,7 +27,6 @@ export async function readBankPage(supabase: SupabaseClient, organisationId: str
 		return { lines: bankLineRowsOf(lines, journalDescriptions), standing: describeBankPageStanding(standing) };
 	} catch (failure) {
 		if (failure instanceof BooksRefusal) return { lines: [], standing: failure.message };
-		if (isSchemaNotYetMigrated(failure)) return noStatementYet;
 		throw failure;
 	}
 }

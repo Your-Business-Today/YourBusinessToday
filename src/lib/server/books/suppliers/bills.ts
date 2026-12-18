@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { noBillDetails, type BillDetails } from '$lib/data/books/suppliers/supplierRegister';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const billsTable = 'books_bills';
 
@@ -8,13 +7,12 @@ type BillRow = { expense_id: string; reference: string; due_on: string | null; f
 
 const fromBillRow = (row: BillRow): BillDetails => ({ reference: row.reference, dueOn: row.due_on, fileUrl: row.file_url });
 
-/** The bill details of each cost asked about that has them, by its cost's id; none before 0341 has run. */
+/** The bill details of each cost asked about that has them, by its cost's id. */
 export async function findBills(supabase: SupabaseClient, organisationId: string, expenseIds: string[]): Promise<Map<string, BillDetails>> {
 	const bills = new Map<string, BillDetails>();
 	if (expenseIds.length === 0) return bills;
 	const query = supabase.from(billsTable).select('expense_id, reference, due_on, file_url').eq('organisation_id', organisationId);
 	const { data, error } = await query.in('expense_id', expenseIds);
-	if (isSchemaNotYetMigrated(error)) return bills;
 	if (error) throw error;
 	(data as BillRow[]).forEach((row) => bills.set(row.expense_id, fromBillRow(row)));
 	return bills;

@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { isTaskDone, parseTaskStatus } from '$lib/data/taskStatus';
 import { portalTaskStatusLabel } from '$lib/portal/portalTaskStatus';
 import { taskKinds } from '$lib/data/taskKind';
@@ -18,7 +17,6 @@ export async function getPortalRequests(supabase: SupabaseClient, projectId: str
 		.select<string, Row>(requestColumns)
 		.eq('project_id', projectId)
 		.order('created_at', newestFirst);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const messages = await readMessages(supabase, data.map((row) => row.id as string));
 	return portalRequestsOf(data, messages);

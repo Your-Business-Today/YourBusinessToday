@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { AgentPush, AgentPushOutcome, AgentSetting } from '$lib/data/phoneLines/agentPush';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 const pushColumns = 'id, setting, known_value, new_value, asked_at, outcome, note, decided_at, line:phone_lines(line_code, name)';
 const latestPushCount = 20;
@@ -27,10 +26,9 @@ function parseAgentPush(row: Row): AgentPush {
 	};
 }
 
-/** The latest pushes to the lines' voice agents, those waiting for approval first; none before 0505 has run. */
+/** The latest pushes to the lines' voice agents, those waiting for approval first. */
 export async function readAgentPushes(supabase: SupabaseClient): Promise<AgentPush[]> {
 	const { data, error } = await supabase.from('phone_line_agent_pushes').select(pushColumns).order('asked_at', { ascending: false }).limit(latestPushCount);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const pushes = ((data ?? []) as Row[]).map(parseAgentPush);
 	const waiting = pushes.filter((push) => push.outcome === null);

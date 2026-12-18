@@ -6,7 +6,7 @@ import { raiseRefactorRoundIfDue, type RoundOutcome } from '$lib/server/refactor
 import { readLatestKitVersion, readKitVersionOfProject, type KitVersionReading } from '$lib/server/kit/readKitVersions';
 import { readPushEvent, type PushedDeploy } from './readPushEvent';
 import { recordDeploy } from './recordDeploy';
-import { readBlueprintOnDeploy } from '$lib/server/blueprint/readBlueprintOnDeploy';
+import { readProjectBlueprint, type BlueprintReading } from '$lib/server/blueprint/readProjectBlueprint';
 import type { Project } from '$lib/server/projects/projectRecord';
 
 export type PushOutcome =
@@ -18,7 +18,7 @@ type DeployOutcome = {
 	isNew: boolean;
 	round: RoundOutcome;
 	kit: KitVersionReading;
-	blueprint: Awaited<ReturnType<typeof readBlueprintOnDeploy>>;
+	blueprint: BlueprintReading['kind'];
 };
 
 /**
@@ -52,7 +52,7 @@ async function recordAndRaise(
 ): Promise<DeployOutcome> {
 	const isNew = await recordDeploy(supabase, { projectId: project.id, deliveryId, deploy });
 	const kit = await readKitVersionOfProject(supabase, project, pushedRef(deploy));
-	const blueprint = await readBlueprintOnDeploy(supabase, project, pushedRef(deploy));
+	const { kind: blueprint } = await readProjectBlueprint(supabase, project, pushedRef(deploy));
 	const round = isNew ? await raiseRefactorRoundIfDue(supabase, project) : 'not_due';
 	return { projectId: project.id, isNew, round, kit, blueprint };
 }

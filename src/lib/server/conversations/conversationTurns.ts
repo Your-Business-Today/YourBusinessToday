@@ -1,6 +1,4 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { idBatches } from "$lib/server/schema/idBatches";
-import { isSchemaNotYetMigrated } from "$lib/server/schema/schemaNotYetMigrated";
 import {
   parseHandOff,
   parsePostedVia,
@@ -27,31 +25,8 @@ async function readTurnRows(
   const { data, error } = await supabase
     .rpc("conversation_turns_on_tasks", { task_ids: taskIds })
     .select(turnColumns);
-  if (isSchemaNotYetMigrated(error)) return readViewTurns(supabase, taskIds);
   if (error) throw error;
   return data as unknown as Record<string, unknown>[];
-}
-
-async function readViewTurns(
-  supabase: SupabaseClient,
-  taskIds: string[],
-): Promise<Record<string, unknown>[]> {
-  const batches = await Promise.all(
-    idBatches(taskIds).map((batch) => readViewTurnBatch(supabase, batch)),
-  );
-  return batches.flat();
-}
-
-async function readViewTurnBatch(
-  supabase: SupabaseClient,
-  taskIds: string[],
-): Promise<Record<string, unknown>[]> {
-  const { data, error } = await supabase
-    .from("conversation_turns")
-    .select(turnColumns)
-    .in("task_id", taskIds);
-  if (error) throw error;
-  return data;
 }
 
 function parseTurn(row: Record<string, unknown>): ConversationTurn {

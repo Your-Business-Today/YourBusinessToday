@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { addTodo } from '$lib/server/todos/saveTodo';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 type LapsedProviders = { projectId: string; portalName: string; recordedBy: string | null };
 
@@ -17,7 +16,6 @@ async function findUnflaggedLapsedProviders(supabase: SupabaseClient, today: str
 		.select('project_id, recorded_by, project:projects(name)')
 		.lt('lapses_on', today)
 		.is('lapse_flagged_on', null);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []).map((row) => lapsedProvidersOf(row as Record<string, unknown>));
 }

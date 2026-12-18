@@ -1,21 +1,17 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { VatBalances, VatLiability, VatPayment } from '$lib/data/books/hmrc/vatBalance';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 type Money = number | string;
 type LiabilityRow = { period_from: string; period_to: string; charge_type: string; original_amount: Money; outstanding_amount: Money | null; due_on: string | null };
 type PaymentRow = { amount: Money; received_on: string | null };
 
-const noBalances: VatBalances = { liabilities: [], payments: [] };
-
-/** What HMRC last said the organisation owes and has paid, latest first; nothing before the tables' migration has run. */
+/** What HMRC last said the organisation owes and has paid, latest first. */
 export async function findVatBalances(supabase: SupabaseClient, organisationId: string): Promise<VatBalances> {
 	const liabilities = await supabase
 		.from('books_vat_liabilities')
 		.select('period_from, period_to, charge_type, original_amount, outstanding_amount, due_on')
 		.eq('organisation_id', organisationId)
 		.order('period_from', { ascending: false });
-	if (isSchemaNotYetMigrated(liabilities.error)) return noBalances;
 	if (liabilities.error !== null) throw liabilities.error;
 	const payments = await supabase
 		.from('books_vat_payments')

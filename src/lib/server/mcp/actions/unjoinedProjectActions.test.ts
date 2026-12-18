@@ -10,7 +10,7 @@ const { addedMembers, swopt } = vi.hoisted(() => ({
 
 vi.mock('$lib/server/projects/getProjectsForOwner', () => ({ getProjectsForOwner: async () => [] }));
 vi.mock('$lib/server/members/getTeamProjects', () => ({ getTeamProjects: async () => [] }));
-vi.mock('$lib/server/projectTypes/projectTypesOrNoneYet', () => ({ projectTypesOrNoneYet: async () => [] }));
+vi.mock('$lib/server/projectTypes/getAllProjectTypes', () => ({ getAllProjectTypes: async () => [] }));
 vi.mock('$lib/server/projects/getAssignedTaskCounts', () => ({ getAssignedTaskCounts: async () => ({}) }));
 vi.mock('$lib/server/projects/everyProject/getUnjoinedProjects', () => ({
 	getUnjoinedProjects: async () => [

@@ -1,5 +1,4 @@
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { selfDeclaredBusinessesTable } from './selfDeclaredBusinessRecord';
 
 /** A business that connected by itself and that staff have not yet linked to a lead: who accepted its terms, and when. */
@@ -36,7 +35,6 @@ export async function listSelfConnectedBusinesses(): Promise<SelfConnectedBusine
 		.select(columns)
 		.is('linked_at', null)
 		.order('accepted_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map(businessOf);
 }

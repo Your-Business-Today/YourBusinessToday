@@ -3,27 +3,24 @@ import { readItemPlacing, type CashflowGroup, type ItemPlacing } from '$lib/data
 import { validateRecordId } from '$lib/data/isUuid';
 import { BooksRefusal, refuseWhen } from '$lib/server/books/booksRefusal';
 import { cashflowItemsTable } from '$lib/server/books/cashflowItems';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 type PlacingRow = { id: string; cashflow_group: CashflowGroup | null; day_of_month: number };
 
 type ProposedRow = { id: string; is_proposed: boolean };
 
-/** The ids of the forecast items that are only proposed; none until 0349 has run. */
+/** The ids of the forecast items that are only proposed. */
 async function findProposedItemIds(supabase: SupabaseClient, organisationId: string): Promise<Set<string>> {
 	const { data, error } = await supabase.from(cashflowItemsTable).select('id, is_proposed').eq('organisation_id', organisationId).eq('is_proposed', true);
-	if (isSchemaNotYetMigrated(error)) return new Set();
 	if (error !== null) throw error;
 	return new Set((data as ProposedRow[]).map((row) => row.id));
 }
 
-/** Where each forecast item is placed in the weekly grid, and whether it is only proposed, by item; empty until 0348 has run. */
+/** Where each forecast item is placed in the weekly grid, and whether it is only proposed, by item. */
 export async function findItemPlacings(supabase: SupabaseClient, organisationId: string): Promise<Map<string, ItemPlacing>> {
 	const [{ data, error }, proposed] = await Promise.all([
 		supabase.from(cashflowItemsTable).select('id, cashflow_group, day_of_month').eq('organisation_id', organisationId),
 		findProposedItemIds(supabase, organisationId)
 	]);
-	if (isSchemaNotYetMigrated(error)) return new Map();
 	if (error !== null) throw error;
 	const placingOf = (row: PlacingRow) => ({ group: row.cashflow_group, dayOfMonth: row.day_of_month, isProposed: proposed.has(row.id) });
 	return new Map((data as PlacingRow[]).map((row) => [row.id, placingOf(row)]));

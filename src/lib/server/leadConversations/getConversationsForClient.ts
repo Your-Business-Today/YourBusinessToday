@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getStaffDirectory } from '$lib/server/projects/getStaffDirectory';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { ConversationChannel, LeadConversation } from '$lib/data/leadConversationRules';
 
 const someoneUnnamed = 'Someone';
@@ -18,7 +17,6 @@ export async function getConversationsForClient(supabase: SupabaseClient, client
 			.order('logged_at', { ascending: false }),
 		getStaffDirectory(supabase)
 	]);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const staffNames = new Map(staffMembers.map((member) => [member.id, member.name]));
 	return (data as Record<string, unknown>[]).map((row) => parseConversation(row, staffNames));

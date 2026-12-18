@@ -3,7 +3,6 @@ import type { Chase } from '$lib/data/books/chases/chase';
 import type { ChaseMethod } from '$lib/data/books/chases/chaseRules';
 import { invoiceNumberAsPrinted } from '$lib/server/books/invoiceNamings';
 import { findInvoiceNumbers } from './invoiceNumbers';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const chasesTable = 'books_invoice_chases';
 export const chaseInvoicesTable = 'books_invoice_chase_invoices';
@@ -28,7 +27,6 @@ async function selectChases(supabase: SupabaseClient, organisationId: string, cu
 	const all = supabase.from(chasesTable).select(chaseColumns).eq('organisation_id', organisationId);
 	const query = customerId === null ? all : all.eq('customer_id', customerId);
 	const { data, error } = await query.order('chased_on', { ascending: false }).order('recorded_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data as ChaseRow[];
 }
@@ -49,7 +47,7 @@ function chaseOf(row: ChaseRow, invoiceIds: string[], printedOf: (invoiceId: str
 	return { id, ...said, ...promise, invoiceIds, invoiceNumbers: invoiceIds.map(printedOf) };
 }
 
-/** The chases on an organisation's register, or one customer's, latest first, each with the invoices it covers; none before 0346 has run. */
+/** The chases on an organisation's register, or one customer's, latest first, each with the invoices it covers. */
 export async function findChases(supabase: SupabaseClient, organisationId: string, asked: { customerId: string | null; invoicePrefix: string }): Promise<Chase[]> {
 	const rows = await selectChases(supabase, organisationId, asked.customerId);
 	const covered = await readCovered(supabase, rows.map((row) => row.id));

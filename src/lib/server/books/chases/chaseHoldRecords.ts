@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ChaseHold } from '$lib/data/books/chases/chase';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const chaseHoldsTable = 'books_invoice_chase_holds';
 
@@ -8,11 +7,10 @@ type HoldRow = { id: string; invoice_id: string; reason: string; held_by_name: s
 
 const holdOf = (row: HoldRow): ChaseHold => ({ id: row.id, invoiceId: row.invoice_id, reason: row.reason, heldByName: row.held_by_name, heldAt: row.held_at });
 
-/** Every invoice in an organisation's books held off chase now, with why; none before 0346 has run. */
+/** Every invoice in an organisation's books held off chase now, with why. */
 export async function findOpenHolds(supabase: SupabaseClient, organisationId: string): Promise<ChaseHold[]> {
 	const query = supabase.from(chaseHoldsTable).select('id, invoice_id, reason, held_by_name, held_at').eq('organisation_id', organisationId);
 	const { data, error } = await query.is('released_at', null);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data as HoldRow[]).map(holdOf);
 }

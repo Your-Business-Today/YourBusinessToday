@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { OrganisationMailbox } from '$lib/data/organisationMailboxRules';
 
 const mailboxesTable = 'organisation_mailboxes';
@@ -11,7 +10,6 @@ type MailboxRow = { id: string; organisation_id: string; mailbox: string; named_
 /** The mailboxes an organisation has named for triage, in address order. */
 export async function listOrganisationMailboxes(supabase: SupabaseClient, organisationId: string): Promise<OrganisationMailbox[]> {
 	const { data, error } = await supabase.from(mailboxesTable).select(mailboxColumns).eq('organisation_id', organisationId).order('mailbox');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data as MailboxRow[]).map(toMailbox);
 }
@@ -19,7 +17,6 @@ export async function listOrganisationMailboxes(supabase: SupabaseClient, organi
 /** The organisation that named the mailbox, as far as the caller can see; null when none they reach has. */
 export async function findMailboxOrganisationId(supabase: SupabaseClient, mailbox: string): Promise<string | null> {
 	const { data, error } = await supabase.from(mailboxesTable).select('organisation_id').eq('mailbox', mailbox).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	return (data as { organisation_id: string } | null)?.organisation_id ?? null;
 }

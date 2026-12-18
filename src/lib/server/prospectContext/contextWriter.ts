@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { AddedText, ContextFileGiven } from '$lib/data/prospectContext/contextRules';
 import type { ContextItem } from '$lib/data/prospectContext/contextItem';
 import type { StoredFile } from '$lib/server/projects/attachmentRecord';
@@ -39,7 +38,6 @@ export async function insertContextFile(supabase: SupabaseClient, row: ContextFi
 /** Everything added to the firm, the oldest first. */
 export async function readFirmContext(supabase: SupabaseClient, companyNumber: string): Promise<ContextItem[]> {
 	const { data, error } = await supabase.from(contextTable).select(contextColumns).eq('company_number', companyNumber).order('added_at');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map(parseContextRow);
 }

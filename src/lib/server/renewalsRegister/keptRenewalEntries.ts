@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { RenewalEntry } from '$lib/data/renewalsRegister/renewalEntry';
 import type { RenewalHolder, RenewalKind } from '$lib/data/renewalsRegister/renewalEntryRules';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -36,10 +35,9 @@ export function columnsOf(fields: RenewalEntryFields): Record<string, unknown> {
 	};
 }
 
-/** Every row of the organisation's register, soonest to expire first; none until migration 0353 has run. */
+/** Every row of the organisation's register, soonest to expire first. */
 export async function findRenewalEntries(supabase: SupabaseClient, organisationId: string): Promise<RenewalEntry[]> {
 	const { data, error } = await supabase.from(entriesTable).select(entryColumns).eq('organisation_id', organisationId).order('expires_on');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map(entryOf);
 }

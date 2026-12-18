@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { payStandingOf, type PayPeriod, type PayStanding } from '$lib/data/staff/pay/payPeriod';
 import { payTables, periodColumns } from './payStorage';
 import { parsePayPeriod } from './payRecords';
@@ -17,7 +16,6 @@ export async function readPayPeriods(supabase: SupabaseClient, organisationId: s
 		.select(periodColumns)
 		.eq('organisation_id', organisationId)
 		.order('first_day', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const periods = (data as unknown as Row[]).map(parsePayPeriod);
 	const versions = await readPayFilings(

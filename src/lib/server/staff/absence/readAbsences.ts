@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { absenceColumns, absenceTables } from './absenceStorage';
 import { parseAbsence } from './absenceRecords';
 import type { StaffAbsence } from '$lib/data/staff/absence/staffAbsence';
@@ -21,7 +20,6 @@ export async function readAbsences(supabase: SupabaseClient, staffMemberIds: str
 		.select(absenceColumns)
 		.in('staff_member_id', staffMemberIds)
 		.order('first_day', { ascending: true });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const absences = (data as unknown as Row[]).map(parseAbsence);
 	const removed = await removedAbsenceIds(

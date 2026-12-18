@@ -1,4 +1,4 @@
-import { addRaisedTodo } from '$lib/server/todos/raiseCompanyTodo';
+import { addTodo } from '$lib/server/todos/saveTodo';
 import { companyHeldBy } from '$lib/server/todos/companyTodoHolder';
 import { newsSourceLabels, type NewsStory } from '$lib/data/news/newsStoryRules';
 import { storyRaiseRefusals, type StoryRaise } from '$lib/data/news/storyRaiseRules';
@@ -32,7 +32,7 @@ export async function raiseNewsStory(
 	if (raise.projectId === null) {
 		const organisationId = await companyHeldBy(reader.accountId, reader.organisationId);
 		const place = { ownerAccountId: reader.accountId, projectId: null, taskId: null, organisationId };
-		await addRaisedTodo(supabase, place, { title: raise.title, notes: details }, reader.accountId);
+		await addTodo(supabase, place, { title: raise.title, notes: details }, reader.accountId);
 		return { message: raisedAsTodo };
 	}
 	const refusal = await raiseTask(raise.projectId, raise.title, details);

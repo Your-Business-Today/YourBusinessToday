@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { serviceEndConfirmationStates, type ServiceEndConfirmation } from '$lib/data/serviceEnding/serviceEndConfirmation';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { confirmationColumns, parseConfirmationRow, serviceEndTables, type ConfirmationRow } from './serviceEndConfirmationRecord';
 
 /** One confirmation by its id, or null when none has it. */
@@ -11,7 +10,7 @@ export async function readServiceEndConfirmation(service: SupabaseClient, confir
 	return parseConfirmationRow(data as unknown as ConfirmationRow);
 }
 
-/** Every confirmation of one organisation, the latest recorded first; none while the migration has not run. */
+/** Every confirmation of one organisation, the latest recorded first. */
 export async function readServiceEndConfirmationsOf(service: SupabaseClient, organisationId: string): Promise<ServiceEndConfirmation[]> {
 	const query = service.from(serviceEndTables.confirmations).select(confirmationColumns).eq('organisation_id', organisationId);
 	return readRows(await query.order('recorded_at', { ascending: false }));
@@ -31,7 +30,6 @@ export async function findConfirmationsSent(service: SupabaseClient): Promise<Se
 }
 
 function readRows({ data, error }: { data: unknown; error: { code?: string; message?: string } | null }): ServiceEndConfirmation[] {
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return ((data ?? []) as ConfirmationRow[]).map(parseConfirmationRow);
 }

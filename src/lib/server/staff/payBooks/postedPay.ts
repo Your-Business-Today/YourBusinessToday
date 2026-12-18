@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { PayJournalLine } from '$lib/data/staff/payBooks/payPostingAmounts';
 import { payBooksTables } from './payBooksStorage';
 
@@ -15,14 +14,13 @@ async function reversedPostingIds(supabase: SupabaseClient, postingIds: string[]
 	return new Set((data as Row[]).map((row) => String(row.posting_id)));
 }
 
-/** Every journal a period's filings posted, oldest first; none until migration 0365 has run. */
+/** Every journal a period's filings posted, oldest first. */
 export async function readPayPostings(supabase: SupabaseClient, payPeriodId: string): Promise<PayPosting[]> {
 	const { data, error } = await supabase
 		.from(payBooksTables.postings)
 		.select('id, version_id, journal_id, posted_at')
 		.eq('pay_period_id', payPeriodId)
 		.order('posted_at', { ascending: true });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const rows = data as Row[];
 	const reversed = await reversedPostingIds(

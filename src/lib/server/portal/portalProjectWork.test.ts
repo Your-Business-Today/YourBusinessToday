@@ -51,9 +51,8 @@ describe('withProjectWork', () => {
 		expect(projects[1].tasks).toEqual([]);
 	});
 
-	it('still reads the goals before migration 0213 adds the workflow map each came from', async () => {
-		const projects = await withProjectWork(fakeSupabase([], false), [{ id: 'project-1' }]);
-		expect(projects[0].goals).toEqual([rowsBySurface.portal_goals[0]]);
+	it('fails on a missing workflow map column rather than read the goals without it', async () => {
+		await expect(withProjectWork(fakeSupabase([], false), [{ id: 'project-1' }])).rejects.toBe(columnMissing);
 	});
 
 	it('reads nothing when the contact reaches no project', async () => {

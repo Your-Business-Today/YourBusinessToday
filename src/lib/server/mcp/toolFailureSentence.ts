@@ -1,12 +1,10 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
-
 const PostgresErrorCode = {
 	InvalidTextRepresentation: '22P02',
 	ForeignKeyViolation: '23503',
 	UniqueViolation: '23505'
 } as const;
 
-const missingTableSentence =
+export const missingMigrationSentence =
 	'This action needs a database change that has not been applied yet, so it fails whatever you ' +
 	'pass and retrying will not help. Tell the person, so the missing migration can be run.';
 
@@ -21,7 +19,6 @@ const sentencesByPostgresError: Record<string, string> = {
 export const transientFailureSentence = 'That did not work. Try again shortly.';
 
 export function toolFailureSentence(failure: unknown): string {
-	if (isSchemaNotYetMigrated(failure)) return missingTableSentence;
 	return sentencesByPostgresError[postgresErrorCode(failure)] ?? transientFailureSentence;
 }
 

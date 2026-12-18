@@ -8,7 +8,6 @@ import { getOrganisation } from '$lib/server/organisations/getOrganisation';
 import { draftServiceEndConfirmation } from './draftServiceEndConfirmation';
 import { oversizedColumnRefusal } from './draftedColumnRules';
 import { serviceEndTables } from './serviceEndConfirmationRecord';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { BillingSchedule } from '$lib/server/books/billingScheduleRecord';
 
 type HeldConfirmation = { id: string; ends_on: string; state: string; recorded_at: string };
@@ -21,12 +20,7 @@ const unsentStates = [states.held, states.drafted];
  * them, or held saying why. An unsent confirmation for any other date is withdrawn. Read and written with the service key.
  */
 export async function noteServiceEnding(service: SupabaseClient, booksOrganisationId: string, customerId: string): Promise<void> {
-	try {
-		await noteEndingOfCustomer(service, booksOrganisationId, customerId);
-	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) return;
-		throw failure;
-	}
+	await noteEndingOfCustomer(service, booksOrganisationId, customerId);
 }
 
 async function noteEndingOfCustomer(service: SupabaseClient, booksOrganisationId: string, customerId: string): Promise<void> {

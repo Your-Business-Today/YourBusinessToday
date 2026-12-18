@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { Idea } from '$lib/data/ideas/idea';
 import type { IdeaCategory } from '$lib/data/ideas/ideaRules';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -24,7 +23,6 @@ function ideaOf(row: Record<string, unknown>): Idea {
 export async function findIdeas(supabase: SupabaseClient): Promise<Idea[]> {
 	const waiting = supabase.from(ideasTable).select(ideaColumns).is('promoted_at', null);
 	const { data, error } = await waiting.order('priority', { ascending: true, nullsFirst: false }).order('created_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map(ideaOf);
 }

@@ -1,5 +1,4 @@
 import { parseSigningRequest, signingRequestColumns, signingRequestTable } from './signingRecords';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { DocumentSigningRequest } from '$lib/projectDocuments/signing/documentSigning';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -10,7 +9,6 @@ export async function readSigningRequestsOn(supabase: SupabaseClient, documentId
 		.select(signingRequestColumns)
 		.eq('document_id', documentId)
 		.order('sent_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data ?? []).map(parseSigningRequest);
 }

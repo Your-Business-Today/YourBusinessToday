@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { BoardroomMeeting } from '$lib/data/boardroomMeeting';
 import type { DirectorTurn } from '$lib/data/boardroomTurnCalls';
 
@@ -29,7 +28,6 @@ export async function insertNewTurnCalls(supabase: SupabaseClient, meeting: Boar
 	const rows = turns.map((turn) => rowOfTurn(meeting, turn));
 	const inserting = supabase.from(turnCallsTable).upsert(rows, { onConflict: turnCallKey, ignoreDuplicates: true });
 	const { data, error } = await inserting.select(turnCallKey);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const newKeys = new Set((data ?? []).map(keyOfRow));
 	return turns.filter((turn) => newKeys.has(keyOfTurn(turn)));

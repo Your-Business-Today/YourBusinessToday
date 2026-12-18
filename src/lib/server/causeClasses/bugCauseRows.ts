@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /** A top level task as the cause counts and the repeat check read it. */
@@ -15,7 +14,7 @@ export type BugCauseRow = {
 const bugCauseColumns = 'id, title, branch_name, status, cause_class_id, created_at, staged_at';
 const bugTitlePattern = 'FIX:%';
 
-/** Every top level FIX task of a project; none until migration 0297 has run. */
+/** Every top level FIX task of a project. */
 export async function getBugCauseRows(supabase: SupabaseClient, projectId: string): Promise<BugCauseRow[]> {
 	const { data, error } = await supabase
 		.from('tasks')
@@ -23,7 +22,6 @@ export async function getBugCauseRows(supabase: SupabaseClient, projectId: strin
 		.eq('project_id', projectId)
 		.is('parent_task_id', null)
 		.ilike('title', bugTitlePattern);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []).map(parseBugCauseRow);
 }

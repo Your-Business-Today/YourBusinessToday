@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /** Where a person's conversation with the agent stands: when they last spoke, the last item raised, and what they have put off. */
@@ -16,7 +15,6 @@ export async function getConversationRecord(
 		supabase.from('agent_conversations').select('last_spoke_at, last_item_key').in('account_id', accountIds),
 		supabase.from('agent_snoozes').select('item_key').in('account_id', accountIds).gt('until_day', today)
 	]);
-	if (isSchemaNotYetMigrated(conversations.error) || isSchemaNotYetMigrated(snoozes.error)) return freshConversation();
 	if (conversations.error) throw conversations.error;
 	if (snoozes.error) throw snoozes.error;
 	const [latest] = [...(conversations.data ?? [])].sort(byLatestSpoken);

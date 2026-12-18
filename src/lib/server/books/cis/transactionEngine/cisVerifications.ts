@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CisSubmissionStanding } from '$lib/data/books/cis/govTalk/cisReturnSubmission';
 import type { CisVerification } from '$lib/data/books/cis/govTalk/cisVerification';
 import type { SubcontractorKind } from '$lib/data/books/cis/govTalk/subcontractorIdentity';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { KeptTransactionEngineAnswer } from './transactionEngineAnswers';
 
 const verificationsTable = 'books_cis_verifications';
@@ -23,7 +22,7 @@ type VerificationRow = {
 	answered_at: string | null;
 };
 
-/** The supplier's latest verification with HMRC, or null when it has none or before 0502 has run. */
+/** The supplier's latest verification with HMRC, or null when it has none. */
 export async function findLatestCisVerification(supabase: SupabaseClient, organisationId: string, supplierId: string): Promise<CisVerification | null> {
 	const { data, error } = await supabase
 		.from(verificationsTable)
@@ -32,7 +31,6 @@ export async function findLatestCisVerification(supabase: SupabaseClient, organi
 		.eq('supplier_id', supplierId)
 		.order('sent_at', { ascending: false })
 		.limit(1);
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error !== null) throw error;
 	const [row] = data as VerificationRow[];
 	return row === undefined ? null : fromVerificationRow(row);

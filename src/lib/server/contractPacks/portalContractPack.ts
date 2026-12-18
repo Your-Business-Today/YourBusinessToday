@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { contractPackTable } from './contractPackTables';
 import { documentVersionTable } from '$lib/server/projectDocuments/projectDocumentFiles';
 import { packColumns, type PackRow } from './contractPackRows';
@@ -23,7 +22,6 @@ export async function findPortalContractPack(service: SupabaseClient, clientId: 
 		.order('prepared_at', { ascending: false })
 		.limit(1)
 		.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	if (data === null) return null;
 	return parseContractPack(data as unknown as PackRow);

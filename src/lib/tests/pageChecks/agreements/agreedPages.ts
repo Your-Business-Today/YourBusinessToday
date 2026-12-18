@@ -5,6 +5,7 @@ import { businessBrainPageAgreement } from './businessBrainPage';
 import { organisationDocumentAgreement } from './documentSigning';
 import { legalPageAgreements } from './hostingPages';
 import { legacyArchiveAgreements } from './legacyArchiveAgreements';
+import { migrationWaitPageAgreements } from './migrationWaitPages';
 import { notificationsAgreement } from './notifications';
 import { organisationAgreements } from './organisationPagesAgreed';
 import { projectAgreements } from './projectPagesAgreed';
@@ -35,6 +36,7 @@ export const agreedPages: PageAgreement[] = [
 	accountAgreement,
 	secondStepAgreement,
 	...adminAgreements,
+	...migrationWaitPageAgreements,
 	businessBrainPageAgreement,
 	organisationBrainAgreement,
 	companyBrainAgreement

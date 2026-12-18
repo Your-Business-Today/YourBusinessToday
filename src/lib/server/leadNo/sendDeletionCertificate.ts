@@ -2,7 +2,6 @@ import { emailDeliveries } from '$lib/data/emailDelivery';
 import { consultingMailbox } from '$lib/data/emailToSendRules';
 import { getContactsForClient } from '$lib/server/clients/getContactsForClient';
 import { sendTransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { renderDeletionCertificateEmail } from './deletionCertificateEmail';
 import { leadDataDeletionsTable } from './leadNoRecords';
 import type { ClientContact } from '$lib/server/clients/clientContactRecord';
@@ -35,6 +34,5 @@ async function keepCertificateSent(service: SupabaseClient, deletionId: string, 
 		.from(leadDataDeletionsTable)
 		.update({ certificate_sent_to: sent.to, certificate_sent_at: sent.at })
 		.eq('id', deletionId);
-	if (isSchemaNotYetMigrated(error)) return;
 	if (error) throw error;
 }

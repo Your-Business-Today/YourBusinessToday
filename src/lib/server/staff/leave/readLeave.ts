@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { defaultLeaveSettings, type LeaveSettings } from '$lib/data/staff/leave/leaveSettings';
 import { allowanceColumns, decisionColumns, leaveSettingsColumns, leaveTables, requestColumns } from './leaveStorage';
 import { parseAllowanceOverride, parseLeaveRequest, parseLeaveSettings } from './leaveRecords';
@@ -16,7 +15,6 @@ export async function readLeaveSettings(supabase: SupabaseClient, organisationId
 		.eq('organisation_id', organisationId)
 		.order('set_at', { ascending: false })
 		.limit(1);
-	if (isSchemaNotYetMigrated(error)) return defaultLeaveSettings;
 	if (error) throw error;
 	const rows = data as unknown as Row[];
 	if (rows.length === 0) return defaultLeaveSettings;
@@ -30,7 +28,6 @@ export async function readAllowanceOverrides(supabase: SupabaseClient, staffMemb
 		.select(allowanceColumns)
 		.eq('staff_member_id', staffMemberId)
 		.order('set_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data as unknown as Row[]).map(parseAllowanceOverride);
 }
@@ -43,7 +40,6 @@ export async function readLeaveRequests(supabase: SupabaseClient, staffMemberIds
 		.select(requestColumns)
 		.in('staff_member_id', staffMemberIds)
 		.order('first_day', { ascending: true });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const rows = data as unknown as Row[];
 	const decisions = await latestDecisionsOf(

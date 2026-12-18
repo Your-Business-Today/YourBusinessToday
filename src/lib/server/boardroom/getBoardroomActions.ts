@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { actionRaisingColumns, boardActionColumns, boardActionTables, parseActionRaisingRecord, parseBoardActionRecord } from './boardroomActionRecord';
 import { actionRaisedAs, noMeetingActions, type ActionRaising, type MeetingActions } from '$lib/data/boardroomAction';
@@ -10,7 +9,6 @@ const madeTables = { task: 'tasks', todo: 'todos' } as const;
 
 async function rowsOfMeeting(supabase: SupabaseClient, table: string, columns: string, meetingId: string) {
 	const { data, error } = await supabase.from(table).select(columns).eq('meeting_id', meetingId);
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	return (data ?? []) as unknown as Record<string, unknown>[];
 }
@@ -37,8 +35,7 @@ async function standingsOf(raisings: ActionRaising[]): Promise<Record<string, st
 
 /**
  * A meeting's actions, how each was raised, and how each task or to-do made from them stands now. The standing is
- * read with the service role, after the director check every caller has passed, and gives only its status. Nothing
- * at all until migration 0194 has run.
+ * read with the service role, after the director check every caller has passed, and gives only its status.
  */
 export async function getActionsOfMeeting(supabase: SupabaseClient, meetingId: string): Promise<MeetingActions> {
 	const [actionRows, raisingRows] = await Promise.all([

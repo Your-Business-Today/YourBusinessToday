@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { dataInventoryColumns, fromDataInventoryRow, type DataInventory } from './dataInventoryRecord';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -12,7 +11,6 @@ export async function findLatestDataInventories(supabase: SupabaseClient): Promi
 		.order('taken_at', { ascending: false })
 		.order('moment', { ascending: true })
 		.limit(readingsCompared);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return data.map(fromDataInventoryRow);
 }

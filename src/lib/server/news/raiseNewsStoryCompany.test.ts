@@ -51,10 +51,10 @@ describe('a Business News story raised as a to-do of one’s own', () => {
 		expect(news.places).toEqual([expect.objectContaining({ ownerAccountId: 'wendell', organisationId: null })]);
 	});
 
-	it('is still raised, with no company, while the company column is not there yet', async () => {
+	it('fails on a missing company column rather than raise it with no company', async () => {
 		news.isCompanyColumnThere = false;
-		await raise('odile');
-		expect(news.places).toEqual([expect.objectContaining({ ownerAccountId: 'odile', organisationId: null })]);
+		await expect(raise('odile')).rejects.toBe(companyNotYetMigrated);
+		expect(news.places).toEqual([]);
 	});
 
 	it('raised on a project goes to the project’s raiser and makes no to-do with a company', async () => {
