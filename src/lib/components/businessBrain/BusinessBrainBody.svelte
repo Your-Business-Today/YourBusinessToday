@@ -1,6 +1,5 @@
 <script lang="ts">
 	import BrainCheckTable from './BrainCheckTable.svelte';
-	import BusinessBrainDrawn from './BusinessBrainDrawn.svelte';
 	import BusinessBrainFilesTable from './BusinessBrainFilesTable.svelte';
 	import BusinessBrainQuestionRecordLinks from './BusinessBrainQuestionRecordLinks.svelte';
 	import BusinessBrainPagesTable from './BusinessBrainPagesTable.svelte';
@@ -15,7 +14,7 @@
 
 	let { organisationId, brain }: { organisationId: string; brain: BusinessBrainForPage } = $props();
 
-	const { index, listedFiles, drawing, brainsWithRecords, checkCandidates } = $derived(brain);
+	const { index, listedFiles, brainsWithRecords, checkCandidates } = $derived(brain);
 	const { entries: pages, pageCount } = $derived(index);
 	const { files, fileCount } = $derived(listedFiles);
 	const addresses = $derived(businessBrainAddresses(organisationId));
@@ -31,7 +30,6 @@
 </nav>
 <DashboardPanel>
 	{#if shownTab === businessBrainTabKeys.brain}
-		<BusinessBrainDrawn {drawing} {addresses} />
 		<BusinessBrainQuestionRecordLinks brains={brainsWithRecords} {addresses} />
 	{:else if shownTab === businessBrainTabKeys.files}
 		<BusinessBrainFilesTable {files} {addresses} />
