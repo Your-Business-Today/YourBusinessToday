@@ -40,7 +40,8 @@ export function callLengthInWords(durationSeconds: number | null): string {
 export function callTimeInWords(startedAt: string | null): string {
 	if (startedAt === null) return 'unknown';
 	const moment = new Date(startedAt);
-	if (Number.isNaN(moment.getTime())) return startedAt;
+	const isReadable = !Number.isNaN(moment.getTime());
+	if (!isReadable) return startedAt;
 	return moment.toLocaleString('en-GB', { timeZone: 'Europe/London', dateStyle: 'short', timeStyle: 'short' });
 }
 

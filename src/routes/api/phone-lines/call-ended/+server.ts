@@ -2,7 +2,7 @@ import { error, json } from '@sveltejs/kit';
 import { emailDeliveries } from '$lib/data/emailDelivery';
 import { endOfCallMessage, parseCallReport } from '$lib/data/phoneLines/callReport';
 import { isFromVoiceAgent } from '$lib/server/phoneLines/calls/voiceAgentWebhook';
-import { sendCallEmail } from '$lib/server/phoneLines/callEmails/sendCallEmail';
+import { noLineHeld, sendCallEmail } from '$lib/server/phoneLines/callEmails/sendCallEmail';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import type { RequestHandler } from './$types';
 
@@ -17,7 +17,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	const message = endOfCallMessage(await request.json().catch(() => null));
 	if (message === null) return json({ ok: true, skipped: 'not an end-of-call report' });
 	const result = await sendCallEmail(supabaseServiceClient(), parseCallReport(message));
-	if (result.delivery === 'no_line') error(HttpStatus.notFound, 'no_line_on_that_number');
+	if (result.delivery === noLineHeld) error(HttpStatus.notFound, 'no_line_on_that_number');
 	if (result.delivery !== emailDeliveries.sent) error(HttpStatus.failed, 'call_email_not_sent');
 	return json({ ok: true, sentTo: result.sentTo });
 };

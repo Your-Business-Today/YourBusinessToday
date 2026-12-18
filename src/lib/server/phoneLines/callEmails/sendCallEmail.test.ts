@@ -43,19 +43,18 @@ describe('sending a call’s email', () => {
 		delivery.send.mockResolvedValueOnce('failed');
 		const result = await sendCallEmail(service, reportFor({ message_for: 'accounts' }));
 		expect(result).toEqual({ delivery: 'sent', sentTo: 'info@jewelps.co.uk' });
-		const fallback = delivery.send.mock.calls[1][0];
-		expect(fallback.to).toBe('info@jewelps.co.uk');
-		expect(fallback.subject).toBe('[Could not deliver to accounts@jewelps.co.uk] Jewel Property Serve call message for accounts');
+		const fallbackSubject = '[Could not deliver to accounts@jewelps.co.uk] Jewel Property Serve call message for accounts';
+		const fallback = expect.objectContaining({ to: 'info@jewelps.co.uk', subject: fallbackSubject });
+		expect(delivery.send).toHaveBeenNthCalledWith(2, fallback);
 	});
 
 	it('logs a failed send without the caller’s number or what was said', async () => {
 		delivery.send.mockResolvedValue('failed');
 		const result = await sendCallEmail(service, reportFor({}));
 		expect(result).toEqual({ delivery: 'failed', sentTo: null });
-		const logged = JSON.stringify(vi.mocked(console.error).mock.calls);
-		expect(logged).toContain('call-1012');
-		expect(logged).not.toContain('+447700900999');
-		expect(logged).not.toContain('Craig');
+		const outcome = { callId: 'call-1012', line: '1012', delivery: 'failed', sentTo: null };
+		expect(console.error).toHaveBeenCalledWith('Call email NOT sent', outcome);
+		expect(console.error).toHaveBeenCalledTimes(1);
 	});
 
 	it('sends nothing for a number no line holds', async () => {

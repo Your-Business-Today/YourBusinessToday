@@ -8,6 +8,7 @@ export type CallEmailAddressing = { to: string; copyTo: string | null; team: str
 /** The detail the agent names the team a message is for under, such as admin, accounts or quotes. */
 const messageForDetail = 'message_for';
 const companyForDetails = ['jewel_company', 'company_for'];
+const urgentDetail = 'urgent';
 const urgentAnswer = /^(yes|true)$/i;
 
 function teamMailboxFor(line: PhoneLine, team: string): string | null {
@@ -32,7 +33,7 @@ function firstDetail(report: CallReport, names: string[]): string {
 export function callEmailSubject(companyName: string, report: CallReport, addressing: CallEmailAddressing): string {
 	const callerName = firstDetail(report, callerNameDetails);
 	const companyFor = firstDetail(report, companyForDetails);
-	const isUrgent = urgentAnswer.test(report.details.urgent ?? '');
+	const isUrgent = urgentAnswer.test(firstDetail(report, [urgentDetail]));
 	const isForwarded = callOutcomeInWords(report.endedReason) === forwardedCallOutcome;
 	const parts = [
 		isUrgent ? 'URGENT -' : '',

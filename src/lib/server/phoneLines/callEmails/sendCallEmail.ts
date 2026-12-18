@@ -8,7 +8,10 @@ import { sendTransactionalEmail } from '$lib/server/email/sendTransactionalEmail
 import { findPhoneLineByNumber } from '../calls/findPhoneLineByNumber';
 
 /** What became of a call's email: sent (to whom), no line held on the number called, or not sent. */
-export type CallEmailResult = { delivery: EmailDelivery | 'no_line'; sentTo: string | null };
+export type CallEmailResult = { delivery: EmailDelivery | typeof noLineHeld; sentTo: string | null };
+
+/** The delivery of a call to a number no line holds, so there is nobody to email. */
+export const noLineHeld = 'no_line';
 
 const callsMailbox = 'calls@yourbusiness.today';
 const charactersAnAddressCannotHoldInAName = /["\\<>\r\n]/g;
@@ -41,11 +44,12 @@ export async function sendCallEmail(service: SupabaseClient, report: CallReport)
 	const line = await findPhoneLineByNumber(service, report.lineNumber);
 	if (line === null) {
 		console.error('Call email not sent: no line holds the number called', { callId: report.callId });
-		return { delivery: 'no_line', sentTo: null };
+		return { delivery: noLineHeld, sentTo: null };
 	}
 	const result = await sendToLine(line, report);
 	const outcome = { callId: report.callId, line: line.lineCode, delivery: result.delivery, sentTo: result.sentTo };
-	if (result.delivery === emailDeliveries.sent) console.log('Call email sent', outcome);
-	else console.error('Call email NOT sent', outcome);
+	const isSent = result.delivery === emailDeliveries.sent;
+	const writeToLog = isSent ? console.log : console.error;
+	writeToLog(isSent ? 'Call email sent' : 'Call email NOT sent', outcome);
 	return result;
 }

@@ -57,10 +57,10 @@ describe('who each line’s call email goes to, as the live mailer sends it', ()
 
 describe('reading the agent’s report', () => {
 	it('takes the call details from structured outputs as well, with the summary left out of them', () => {
-		const message = endOfCallReportFor(receptionLine, { call_summary: 'Short.' });
-		message.message.analysis = { summary: '', structuredData: { call_summary: 'Short.' } };
-		Object.assign(message.message.analysis, { structuredOutputs: { one: { name: 'reason', result: { kind: 'leak' } } } });
-		const report = parseCallReport(endOfCallMessage(message) ?? {});
+		const webhook = endOfCallReportFor(receptionLine, {});
+		const structuredOutputs = { one: { name: 'reason', result: { kind: 'leak' } } };
+		const analysis = { summary: '', structuredData: { call_summary: 'Short.' }, structuredOutputs };
+		const report = parseCallReport({ ...webhook.message, analysis });
 		expect(report.summary).toBe('Short.');
 		expect(report.details).toEqual({ reason: '{"kind":"leak"}' });
 	});
