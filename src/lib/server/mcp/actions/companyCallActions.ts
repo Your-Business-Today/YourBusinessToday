@@ -1,5 +1,5 @@
 import { isCallLogMoment, notOnTheCompany, readsCompanyCalls } from '$lib/data/phoneLines/callLogAccess';
-import { readCallGaps, readCompanyCall, readCompanyCalls } from '$lib/server/phoneLines/archive/readCallArchive';
+import { readAllCallGaps, readCallForCompany, readCallsForCompany } from '$lib/server/phoneLines/archive/readCallArchive';
 import { noSuchOrganisation, reachableOrganisation } from '../organisationAccess';
 import { objectSchema, readOptionalText, readText, textField, type McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -17,19 +17,19 @@ async function companyReadBy(caller: McpCaller, organisationId: string) {
 	return organisation;
 }
 
-async function readCallLog(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
+async function answerCallLog(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
 	const organisation = await companyReadBy(caller, readText(input, 'organisationId'));
 	if (typeof organisation === 'string') return organisation;
 	const startedBefore = readOptionalText(input, 'startedBefore');
 	if (startedBefore !== null && !isCallLogMoment(startedBefore)) return 'startedBefore must be a moment, such as 2026-12-17T09:00:00Z.';
-	const [calls, gaps] = await Promise.all([readCompanyCalls(caller.supabase, organisation.id, startedBefore), readCallGaps(caller.supabase)]);
+	const [calls, gaps] = await Promise.all([readCallsForCompany(caller.supabase, organisation.id, startedBefore), readAllCallGaps(caller.supabase)]);
 	return describeCallLog(organisation.name, calls, gaps);
 }
 
 async function readOneCall(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
 	const organisation = await companyReadBy(caller, readText(input, 'organisationId'));
 	if (typeof organisation === 'string') return organisation;
-	const call = await readCompanyCall(caller.supabase, organisation.id, readText(input, 'callId'));
+	const call = await readCallForCompany(caller.supabase, organisation.id, readText(input, 'callId'));
 	if (call === null) return 'No such call is kept for this company. read_company_calls lists them with their callId.';
 	return describeFullCall(call);
 }
@@ -46,7 +46,7 @@ export const companyCallActions: McpAction[] = [
 			{ organisationId: organisationIdField, startedBefore: textField('For an older page: the time of the last call the page before gave') },
 			['organisationId']
 		),
-		run: readCallLog
+		run: answerCallLog
 	},
 	{
 		name: 'read_company_call',

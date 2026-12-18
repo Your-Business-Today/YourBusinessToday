@@ -10,7 +10,7 @@ const callGaps = 'phone_line_call_gaps';
 /** What one fetch did: the calls kept, the moment it read up to, or why it read nothing. */
 export type CallArchiving = { keptCount: number; fetchedAt: string | null; note: string };
 
-async function readLineIdsByAgentNumber(service: SupabaseClient): Promise<Map<string, string>> {
+async function readLinesByAgentNumber(service: SupabaseClient): Promise<Map<string, string>> {
 	const { data, error } = await service.from('phone_lines').select('id, voice_agent_number_id').not('voice_agent_number_id', 'is', null);
 	if (error) throw error;
 	const lines = (data ?? []) as { id: string; voice_agent_number_id: string }[];
@@ -37,7 +37,7 @@ async function recordGap(service: SupabaseClient, gap: CallGap | null): Promise<
 	if (error) throw error;
 }
 
-async function deleteWhatIsPastAYear(service: SupabaseClient, now: Date): Promise<void> {
+async function deleteExpired(service: SupabaseClient, now: Date): Promise<void> {
 	const keptSince = callKeptSince(now).toISOString();
 	const calls = await service.from(archivedCalls).delete().lt('started_at', keptSince);
 	if (calls.error) throw calls.error;
@@ -61,9 +61,9 @@ export async function archiveAgentCalls(service: SupabaseClient, now: Date, last
 	const window = callFetchWindow(now, lastFetchedAt);
 	const fetched = await fetchAgentCalls(window.from);
 	if ('failure' in fetched) return { keptCount: 0, fetchedAt: null, note: fetched.failure };
-	const { rows, refusals, offLineCount } = rowsFor(fetched.calls, await readLineIdsByAgentNumber(service));
+	const { rows, refusals, offLineCount } = rowsFor(fetched.calls, await readLinesByAgentNumber(service));
 	await keepCalls(service, rows);
 	await recordGap(service, window.gap);
-	await deleteWhatIsPastAYear(service, now);
+	await deleteExpired(service, now);
 	return { keptCount: rows.length, fetchedAt: now.toISOString(), note: noteOf(rows.length, refusals, offLineCount) };
 }

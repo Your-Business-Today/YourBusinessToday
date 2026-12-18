@@ -32,10 +32,12 @@ function transcriptOf(call: AgentCall): string {
 }
 
 function overLimit(row: AgentCallRow): string | null {
-	const { agent_call_id: callId, caller, ended_reason: endedReason, summary, transcript } = row;
+	const { agent_call_id: callId, summary, transcript } = row;
+	const caller = row.caller ?? '';
+	const endedReason = row.ended_reason ?? '';
 	if (callId.length > archivedCallLimits.longestAgentCallId) return `its id is over ${archivedCallLimits.longestAgentCallId} characters`;
-	if ((caller ?? '').length > archivedCallLimits.longestCaller) return `its caller is over ${archivedCallLimits.longestCaller} characters`;
-	if ((endedReason ?? '').length > archivedCallLimits.longestEndedReason) return `its ending is over ${archivedCallLimits.longestEndedReason} characters`;
+	if (caller.length > archivedCallLimits.longestCaller) return `its caller is over ${archivedCallLimits.longestCaller} characters`;
+	if (endedReason.length > archivedCallLimits.longestEndedReason) return `its ending is over ${archivedCallLimits.longestEndedReason} characters`;
 	if (summary.length > archivedCallLimits.longestSummary) return `its summary is over ${archivedCallLimits.longestSummary} characters`;
 	if (transcript.length > archivedCallLimits.longestTranscript) return `its transcript is over ${archivedCallLimits.longestTranscript} characters`;
 	return null;

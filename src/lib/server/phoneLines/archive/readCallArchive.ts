@@ -33,7 +33,7 @@ function parseGap(row: Row): CallGap {
 }
 
 /** The company's calls, newest first, a page at a time: those that started before the moment given, or the latest. */
-export async function readCompanyCalls(supabase: SupabaseClient, organisationId: string, startedBefore: string | null): Promise<ArchivedCall[]> {
+export async function readCallsForCompany(supabase: SupabaseClient, organisationId: string, startedBefore: string | null): Promise<ArchivedCall[]> {
 	let query = supabase.from('phone_line_agent_calls').select(callColumns).eq('line.organisation_id', organisationId);
 	if (startedBefore !== null) query = query.lt('started_at', startedBefore);
 	const { data, error } = await query.order('started_at', { ascending: false }).limit(callLogPageSize);
@@ -44,7 +44,7 @@ export async function readCompanyCalls(supabase: SupabaseClient, organisationId:
 }
 
 /** One of the company's calls with its call details and transcript, or null when it holds no such call. */
-export async function readCompanyCall(supabase: SupabaseClient, organisationId: string, callId: string): Promise<ArchivedCallInFull | null> {
+export async function readCallForCompany(supabase: SupabaseClient, organisationId: string, callId: string): Promise<ArchivedCallInFull | null> {
 	const { data, error } = await supabase
 		.from('phone_line_agent_calls')
 		.select(fullCallColumns)
@@ -60,7 +60,7 @@ export async function readCompanyCall(supabase: SupabaseClient, organisationId: 
 }
 
 /** Every stretch of the last year whose calls could not be fetched, newest first. */
-export async function readCallGaps(supabase: SupabaseClient): Promise<CallGap[]> {
+export async function readAllCallGaps(supabase: SupabaseClient): Promise<CallGap[]> {
 	const { data, error } = await supabase.from('phone_line_call_gaps').select('gap_from, gap_to, reason').order('gap_from', { ascending: false });
 	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
