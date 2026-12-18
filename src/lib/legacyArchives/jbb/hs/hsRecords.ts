@@ -1,5 +1,6 @@
 import type { BadgeTone } from '$lib/components/site/badgeTones';
 import { closedStatus, HsRecordKinds, recordKindNameOf, recordStatusNameOf, severityNameOf, severityToneOf } from './hsRecordWords';
+import { datedFirst } from '$lib/legacyArchives/jbb/datedFirst';
 
 /** One record of the H&S register as the portal's HsRecords table kept it, with its thread. */
 export type ArchivedHsRecord = {
@@ -64,7 +65,7 @@ export function threadsOf(comments: Record<string, string>[], photos: Record<str
 /** The corrective actions, closed ones last, the rest by due day with undated ones after. */
 export function actionsOf(records: ArchivedHsRecord[]): ArchivedHsRecord[] {
 	const actions = records.filter(({ isCorrectiveAction }) => isCorrectiveAction);
-	return actions.sort((first, second) => Number(!first.isOpen) - Number(!second.isOpen) || dueOrderOf(first.dueAt, second.dueAt));
+	return actions.sort((first, second) => Number(!first.isOpen) - Number(!second.isOpen) || datedFirst(first.dueAt, second.dueAt));
 }
 
 /** Everything else on the register, newest raised first. */
@@ -81,13 +82,6 @@ function ownerOf(fields: Record<string, string>): string {
 function threadTextOf(commentCount: number): string {
 	if (commentCount === 0) return '—';
 	return commentCount === 1 ? '1 comment' : `${commentCount} comments`;
-}
-
-function dueOrderOf(first: string, second: string): number {
-	if (first === second) return 0;
-	if (first === '') return 1;
-	if (second === '') return -1;
-	return first.localeCompare(second);
 }
 
 function dayOf(isoMoment: string): string {
