@@ -8,6 +8,14 @@ import type { PageAgreement } from './pageAgreement';
 
 const whatTheCheckFinds = ['3 candidates open.', 'Thin page', 'Told and never verified', 'How a quote is written', 'How an invoice is raised'];
 
+const keptDomainPage = { body: 'Filed from the domain run.', updated_at: '2026-12-01T09:00:00Z', owner_role: null, last_checked_on: null, retired_at: null, folded_into_page_id: null };
+
+function organisationWithFiledDomain(): MadeUpData {
+	const tables = madeUpDomainTables();
+	const business_brain_pages = (tables.business_brain_pages ?? []).map((page) => ({ ...page, ...keptDomainPage }));
+	return organisationWith({ ...tables, business_brain_pages });
+}
+
 function clientWithBrain(): MadeUpData {
 	const world = quotesKept();
 	const clientOrganisation = { id: clientOrganisationId, name: 'Elm Row Property Care', client_id: quotedCompanyId, created_at: '2026-06-01T09:00:00Z' };
@@ -26,7 +34,7 @@ export const organisationBrainAgreement: PageAgreement = {
 			address: `/organisations/${madeUpOrganisationId}/business-brain`,
 			isSignedIn: true,
 			isEmpty: false,
-			madeUp: () => organisationWith(madeUpDomainTables()),
+			madeUp: organisationWithFiledDomain,
 			mustShow: ['Your Business Brain', 'Job', 'Site visit', 'Invoice', '4 things across 3 areas.'],
 			mustOffer: ['Job', 'Site visit', 'Invoice']
 		},
