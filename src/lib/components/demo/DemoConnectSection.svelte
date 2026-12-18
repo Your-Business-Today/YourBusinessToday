@@ -19,18 +19,18 @@
 		{business.trade}, in {business.town}. This copy is yours alone: connect your Claude to it,
 		ask it anything and let it act. Keep this page's address to come back to the same copy.
 	</p>
-	<div class="mt-10 flex flex-col gap-3 rounded-md border border-line p-5">
+	<div class="mt-10 flex min-w-0 flex-col gap-3 rounded-md border border-line p-5">
 		<span class="font-display text-xs text-ink-subtle">
 			The link your Claude connects to
 		</span>
 		<div class="flex flex-wrap items-center gap-3">
-			<code class="break-all rounded-md border border-line bg-page px-4 py-2.5 text-sm text-ink">
+			<code class="min-w-0 wrap-anywhere rounded-md border border-line bg-page px-4 py-2.5 text-sm text-ink">
 				{connectorUrl}
 			</code>
 			<CopyTextButton text={connectorUrl} label="Copy the link" />
 		</div>
 		<p class="text-sm text-ink-subtle">
-			This page is at <a href={demoUrl} class="text-ink underline">{demoUrl}</a>.
+			This page is at <a href={demoUrl} class="wrap-anywhere text-ink underline">{demoUrl}</a>.
 		</p>
 	</div>
 	<div class="mt-8 border-t border-line">

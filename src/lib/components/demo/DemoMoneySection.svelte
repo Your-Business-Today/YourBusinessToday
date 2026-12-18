@@ -26,7 +26,7 @@
 				<span class="font-display text-3xl font-medium text-action">{pounds(finding.figure)}</span>
 				<h3 class="font-display text-lg font-medium">{finding.title}</h3>
 				<p class="text-sm text-ink-muted">{finding.sentence}</p>
-				<p class="text-xs text-ink-subtle">Ask Claude to put it right; it uses {finding.fixWith}.</p>
+				<p class="text-xs text-ink-subtle">Ask Claude to put it right; it uses <code>{finding.fixWith}</code>.</p>
 			</div>
 		{/each}
 	</div>
