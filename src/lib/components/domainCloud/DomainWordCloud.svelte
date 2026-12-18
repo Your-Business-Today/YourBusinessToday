@@ -11,10 +11,11 @@
 	let chosenSlug = $state<string | null>(null);
 	const shownWords = $derived(cloudShown(cloud, chosenSlug));
 	const chosenWord = $derived(shownWords.find((word) => word.isChosen));
-	const wordCount = $derived(cloud.words.length);
+	const { words, areaCount } = $derived(cloud);
+	const wordCount = $derived(words.length);
 	const countLine = $derived(
 		chosenWord === undefined
-			? domainCloudMessages.wholeCount(wordCount, cloud.areaCount)
+			? domainCloudMessages.wholeCount(wordCount, areaCount)
 			: domainCloudMessages.partCount(shownWords.length, wordCount)
 	);
 </script>
