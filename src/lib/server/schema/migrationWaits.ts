@@ -32,11 +32,11 @@ function messageOf(failure: unknown): string {
  * Whether a read failed because its merged migration has not run yet, counting each such failure
  * into the site's error log under the reader's name. Only the readers every request runs, and the
  * doors that tell the caller a migration is missing, may ask this (migrationWaitPlaces.test.ts):
- * everywhere else the failure is thrown, so a misspelt column is never read as an empty answer.
+ * everywhere else the failure is thrown, so a misspelt column is never read as an empty answer. The error log is
+ * loaded on a wait alone, so the readers every request runs do not carry the service client's settings with them.
  */
 export async function isWaitingOnMigration(failure: unknown, reader: string): Promise<boolean> {
 	if (!isSchemaNotYetMigrated(failure)) return false;
-	// Loaded on a wait alone, so the readers every request runs do not carry the service client's settings with them.
 	const { recordOwnError } = await import('$lib/server/projectErrors/ownErrorLog');
 	await recordOwnError(`Waiting on a migration: ${messageOf(failure)}`, reader);
 	return true;
