@@ -2,6 +2,7 @@ import { isUuid } from '$lib/data/isUuid';
 import { getClient } from '$lib/server/clients/getClient';
 import { findOrganisationLinkById } from '$lib/server/onboarding/organisationLinks';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
+import { readSelfDeclaredBusinessOf } from '$lib/server/selfDeclaredBusiness/selfDeclaredBusinessRecord';
 import { readFirstTermsLinks } from './readFirstTermsLinks';
 import { refusalForCompany, type HeldCompany } from './firstTermsRefusal';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -19,12 +20,17 @@ export async function refusalUntilFirstTermsAccepted(organisationId: string): Pr
 	return hold?.refusal ?? null;
 }
 
-/** The lead an organisation belongs to while the first terms hold it back, or null when nothing does. */
+/**
+ * The lead an organisation belongs to while the first terms hold it back, or null when nothing does. An organisation
+ * a business opened for itself is never held: it accepted the first terms for a business that connects by itself.
+ */
 export async function firstTermsHoldOf(organisationId: string): Promise<FirstTermsHold | null> {
 	if (!isUuid(organisationId)) return null;
 	const service = supabaseServiceClient();
 	const company = await companyOfOrganisation(service, organisationId);
 	if (company === null) return null;
+	const selfConnected = await readSelfDeclaredBusinessOf(service, organisationId);
+	if (selfConnected !== null) return null;
 	const links = await readFirstTermsLinks(service, company.id);
 	const refusal = refusalForCompany(company, links);
 	if (refusal === null) return null;

@@ -36,3 +36,11 @@ export async function heldOrganisationOf(supabase: SupabaseClient, accountId: st
 	if (business === null || business.isLinked) return null;
 	return business.organisationId;
 }
+
+/** The business that opened this organisation for itself, linked or not; null for any organisation staff opened. */
+export async function readSelfDeclaredBusinessOf(service: SupabaseClient, organisationId: string): Promise<SelfDeclaredBusiness | null> {
+	const { data, error } = await service.from(selfDeclaredBusinessesTable).select(columns).eq('organisation_id', organisationId).maybeSingle();
+	if (isSchemaNotYetMigrated(error)) return null;
+	if (error) throw error;
+	return businessOf(data);
+}
