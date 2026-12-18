@@ -4,14 +4,9 @@ import { actionRaisingColumns, boardActionColumns, boardActionTables, parseActio
 import { actionRaisedAs, noMeetingActions, type ActionRaising, type MeetingActions } from '$lib/data/boardroomAction';
 import { parseTaskStatus, taskStatusLabels } from '$lib/data/taskStatus';
 import { parseTodoStatus, todoStatusLabels, todoStatuses } from '$lib/data/todo';
+import { rowsOfMeeting } from './rowsOfMeeting';
 
 const madeTables = { task: 'tasks', todo: 'todos' } as const;
-
-async function rowsOfMeeting(supabase: SupabaseClient, table: string, columns: string, meetingId: string) {
-	const { data, error } = await supabase.from(table).select(columns).eq('meeting_id', meetingId);
-	if (error) throw error;
-	return (data ?? []) as unknown as Record<string, unknown>[];
-}
 
 function statusLabelOf(table: string, status: unknown): string {
 	if (table === madeTables.task) return taskStatusLabels[parseTaskStatus(status)];
