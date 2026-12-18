@@ -19,3 +19,8 @@ export function voiceAgentKey(): string | null {
 export function twilioAccountSid(): string | null {
 	return secretOrNothing(env.TWILIO_ACCOUNT_SID);
 }
+
+/** The secret the voice agent sends with each webhook (VAPI_WEBHOOK_SECRET); null until set, so every webhook is refused. */
+export function voiceAgentWebhookSecret(): string | null {
+	return secretOrNothing(env.VAPI_WEBHOOK_SECRET);
+}
