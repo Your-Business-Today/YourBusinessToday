@@ -72,4 +72,5 @@ export const documentModule = { reachableDocument: async () => keptDocument };
 export const organisationModule = { getOrganisation: async (_: unknown, id: string) => companies.find((organisation) => organisation.id === id) ?? null };
 export const underModule = { getProjectsUnderOrganisations: async (_: unknown, ids: string[]) => projects.filter(({ organisation }) => ids.includes(organisation.id)) };
 export const organisationsOfModule = { getOrganisationsOfProjects: async (_: unknown, ids: string[]) => new Map(ids.map((id) => [id, organisationOf(id)])) };
-export const saidModule = { getSaidToPerson: async (_: unknown, reading: { person: { accountId: string }; projectIds: string[] }) => ifMira(reading.person.accountId, said).filter(isOn(reading.projectIds)) };
+type SaidReading = { person: { accountId: string }; projectIds: string[] };
+export const saidModule = { getSaidToPerson: async (_: unknown, { person, projectIds }: SaidReading) => ifMira(person.accountId, said).filter(isOn(projectIds)) };

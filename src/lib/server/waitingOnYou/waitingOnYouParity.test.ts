@@ -27,7 +27,6 @@ vi.mock('$lib/server/organisations/getOrganisation', async () => (await fixture(
 vi.mock('$lib/server/organisations/getProjectsUnderOrganisations', async () => (await fixture()).underModule);
 vi.mock('$lib/server/organisations/getOrganisationsOfProjects', async () => (await fixture()).organisationsOfModule);
 vi.mock('$lib/server/saidToYou/getSaidToPerson', async () => (await fixture()).saidModule);
-
 const [listWaitingOnMe] = waitingActions;
 const countedHeading = /\((\d+)\)/;
 const headingsOf = (page: WaitingOnYouPage) => page.groups.map((group) => group.heading);
