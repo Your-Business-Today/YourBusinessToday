@@ -18,5 +18,5 @@
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
-	<BusinessBrainBody organisationId={organisation.id} {brain} />
+	<BusinessBrainBody organisationId={organisation.id} businessName={organisation.name} {brain} />
 </div>
