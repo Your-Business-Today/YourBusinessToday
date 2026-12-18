@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T09:27:45+00:00",
+  "generatedAt": "2026-12-18T09:33:32+00:00",
   "kitVersion": "1.71.3",
   "score": {
-    "overall": 95.4,
+    "overall": 95.5,
     "groups": [
       {
         "group": "Standard baseline checks",
@@ -31,7 +31,7 @@
       },
       {
         "group": "Connector coverage",
-        "score": 65.2,
+        "score": 66.0,
         "weight": 16
       },
       {
@@ -50,7 +50,7 @@
         "unit": "files",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 10669,
+        "measuredAgainst": 10671,
         "score": 100.0
       },
       {
@@ -74,7 +74,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 15683,
+        "measuredAgainst": 15675,
         "score": 100.0
       },
       {
@@ -86,7 +86,7 @@
         "unit": "branches",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 14179,
+        "measuredAgainst": 14173,
         "score": 100.0
       },
       {
@@ -97,7 +97,7 @@
         "zeroAt": 20,
         "unit": "",
         "isMeasured": true,
-        "offenders": 0.07,
+        "offenders": 0.06,
         "measuredAgainst": 1,
         "score": 99.7
       },
@@ -110,7 +110,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 392.73,
+        "measuredAgainst": 392.71,
         "score": 100.0
       },
       {
@@ -122,7 +122,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 13,
-        "measuredAgainst": 392.73,
+        "measuredAgainst": 392.71,
         "score": 99.8
       },
       {
@@ -134,7 +134,7 @@
         "unit": "components and functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 17285,
+        "measuredAgainst": 17277,
         "score": 100.0
       },
       {
@@ -146,7 +146,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 392.73,
+        "measuredAgainst": 392.71,
         "score": 100.0
       },
       {
@@ -158,7 +158,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 392.73,
+        "measuredAgainst": 392.71,
         "score": 100.0
       },
       {
@@ -170,7 +170,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 15683,
+        "measuredAgainst": 15675,
         "score": 100.0
       },
       {
@@ -205,7 +205,7 @@
         "unit": "branches",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 14179,
+        "measuredAgainst": 14173,
         "score": 100.0
       },
       {
@@ -217,7 +217,7 @@
         "unit": "branches",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 14179,
+        "measuredAgainst": 14173,
         "score": 100.0
       },
       {
@@ -229,7 +229,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 15683,
+        "measuredAgainst": 15675,
         "score": 100.0
       },
       {
@@ -264,9 +264,9 @@
         "zeroAt": 0.5,
         "unit": "site commands",
         "isMeasured": true,
-        "offenders": 38,
+        "offenders": 36,
         "measuredAgainst": 392,
-        "score": 80.6
+        "score": 81.6
       },
       {
         "key": "commandsWithoutSite",
@@ -276,9 +276,9 @@
         "zeroAt": 0.5,
         "unit": "connector commands",
         "isMeasured": true,
-        "offenders": 133,
+        "offenders": 131,
         "measuredAgainst": 529,
-        "score": 49.7
+        "score": 50.5
       },
       {
         "key": "storyFindings",
@@ -297,17 +297,17 @@
     "fileLength": {
       "limit": 100,
       "filesOverLimit": 0,
-      "totalFiles": 10669,
-      "totalLines": 392730,
+      "totalFiles": 10671,
+      "totalLines": 392712,
       "worstFileLines": 0,
       "worstFileTimesOverLimit": 0.0
     },
     "functionShape": {
       "limit": 30,
       "functionsOverLimit": 0,
-      "totalFunctions": 15683,
+      "totalFunctions": 15675,
       "elseBlocks": 0,
-      "ifBlocks": 14179,
+      "ifBlocks": 14173,
       "measurementIsHeuristic": true
     },
     "functionNames": {
@@ -320,13 +320,13 @@
       "measurementIsHeuristic": true
     },
     "duplication": {
-      "clones": 31,
-      "duplicatedLines": 277,
-      "totalLines": 400017,
-      "duplicatedPercentage": 0.07
+      "clones": 27,
+      "duplicatedLines": 226,
+      "totalLines": 400018,
+      "duplicatedPercentage": 0.06
     },
     "naming": {
-      "bannedAbbreviationHits": 290,
+      "bannedAbbreviationHits": 294,
       "unprefixedBooleans": 38
     },
     "comments": {
@@ -352,7 +352,7 @@
     },
     "orphans": {
       "orphanFunctions": 0,
-      "functionsExamined": 15683
+      "functionsExamined": 15675
     },
     "designPatterns": {
       "roleFamilies": 450,
@@ -393,21 +393,21 @@
     "connectorCoverage": {
       "connectorFiles": 1112,
       "siteCommands": 392,
-      "commandsWithoutConnector": 38
+      "commandsWithoutConnector": 36
     },
     "siteCoverage": {
       "connectorCommands": 529,
-      "commandsWithoutSite": 133
+      "commandsWithoutSite": 131
     },
     "story": {
       "skipped": "no readability reading yet: say \"Run the readability test\" to take one"
     },
     "fileAreas": {
-      "totalFiles": 11653,
-      "backend": 3069,
+      "totalFiles": 11655,
+      "backend": 3068,
       "frontend": 2293,
-      "shared": 2287,
-      "tests": 2021,
+      "shared": 2289,
+      "tests": 2022,
       "api": 1165,
       "database": 431,
       "tooling": 203,
@@ -421,8 +421,8 @@
       "summary": {
         "limit": 100,
         "filesOverLimit": 0,
-        "totalFiles": 10669,
-        "totalLines": 392730,
+        "totalFiles": 10671,
+        "totalLines": 392712,
         "worstFileLines": 0,
         "worstFileTimesOverLimit": 0.0
       },
@@ -433,9 +433,9 @@
       "summary": {
         "limit": 30,
         "functionsOverLimit": 0,
-        "totalFunctions": 15683,
+        "totalFunctions": 15675,
         "elseBlocks": 0,
-        "ifBlocks": 14179,
+        "ifBlocks": 14173,
         "measurementIsHeuristic": true
       },
       "offenders": []
@@ -460,7 +460,7 @@
     "naming": {
       "name": "naming",
       "summary": {
-        "bannedAbbreviationHits": 290,
+        "bannedAbbreviationHits": 294,
         "unprefixedBooleans": 38
       },
       "offenders": {
@@ -504,6 +504,22 @@
           {
             "file": "src/lib/legacyArchives/jbb/requests/archivedRequest.ts",
             "line": 70
+          },
+          {
+            "file": "src/lib/server/admin/accountStandingActions.test.ts",
+            "line": 3
+          },
+          {
+            "file": "src/lib/server/admin/accountStandingActions.test.ts",
+            "line": 4
+          },
+          {
+            "file": "src/lib/server/admin/accountStandingActions.test.ts",
+            "line": 5
+          },
+          {
+            "file": "src/lib/server/admin/accountStandingActions.test.ts",
+            "line": 7
           },
           {
             "file": "src/lib/server/backgroundRuns/knockWatchDoor.test.ts",
@@ -648,22 +664,6 @@
           {
             "file": "src/lib/server/chat/readChatRoomAsAsked.test.ts",
             "line": 24
-          },
-          {
-            "file": "src/lib/server/chat/readUnreadInEveryRoom.test.ts",
-            "line": 8
-          },
-          {
-            "file": "src/lib/server/chat/updateChatRoom.test.ts",
-            "line": 11
-          },
-          {
-            "file": "src/lib/server/clientDocuments/docx/buildWordDocument.test.ts",
-            "line": 26
-          },
-          {
-            "file": "src/lib/server/clientDocuments/docx/wordBlocksXml.ts",
-            "line": 33
           }
         ],
         "booleans": [
@@ -1166,7 +1166,7 @@
       "name": "orphans",
       "summary": {
         "orphanFunctions": 0,
-        "functionsExamined": 15683
+        "functionsExamined": 15675
       },
       "offenders": []
     },
@@ -1188,11 +1188,11 @@
           "+page.svelte": 287,
           "+server.ts": 57,
           "absence": 9,
-          "access": 18,
+          "access": 17,
           "account": 13,
           "accounts": 14,
           "action": 43,
-          "actions": 448,
+          "actions": 449,
           "address": 17,
           "addresses": 7,
           "adverts": 4,
@@ -1586,7 +1586,7 @@
           "task": 32,
           "tasks": 19,
           "terms": 10,
-          "test": 1730,
+          "test": 1731,
           "text": 18,
           "tiles": 10,
           "time": 8,
@@ -21140,7 +21140,7 @@
       "summary": {
         "connectorFiles": 1112,
         "siteCommands": 392,
-        "commandsWithoutConnector": 38
+        "commandsWithoutConnector": 36
       },
       "offenders": {
         "withoutConnector": [
@@ -21156,22 +21156,6 @@
             "file": "src/lib/server/admin/getAdminUserList.ts",
             "name": "getAdminUserList",
             "line": 12,
-            "reachedFrom": [
-              "src/routes/admin/+page.server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/admin/setAccountRestriction.ts",
-            "name": "setAccountRestriction",
-            "line": 3,
-            "reachedFrom": [
-              "src/routes/admin/+page.server.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/admin/setStaffAccess.ts",
-            "name": "setStaffAccess",
-            "line": 3,
             "reachedFrom": [
               "src/routes/admin/+page.server.ts"
             ]
@@ -21471,26 +21455,10 @@
       "name": "siteCoverage",
       "summary": {
         "connectorCommands": 529,
-        "commandsWithoutSite": 133
+        "commandsWithoutSite": 131
       },
       "offenders": {
         "withoutSite": [
-          {
-            "file": "src/lib/server/admin/setAccountStanding.ts",
-            "name": "setStaffAccessFor",
-            "line": 4,
-            "reachedFrom": [
-              "src/lib/server/mcp/actions/accountAdminActions.ts"
-            ]
-          },
-          {
-            "file": "src/lib/server/admin/setAccountStanding.ts",
-            "name": "setAccountRestrictionFor",
-            "line": 10,
-            "reachedFrom": [
-              "src/lib/server/mcp/actions/accountAdminActions.ts"
-            ]
-          },
           {
             "file": "src/lib/server/approaches/approachBatchWriter.ts",
             "name": "openBatchId",
@@ -22377,6 +22345,26 @@
               "src/lib/server/mcp/actions/patchPlaceActions.ts",
               "src/lib/server/mcp/browseActions.ts"
             ]
+          },
+          {
+            "file": "src/lib/server/places/placesWriter.ts",
+            "name": "markPlacesGone",
+            "line": 25,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/patchPlaceActions.ts",
+              "src/lib/server/mcp/browseActions.ts"
+            ]
+          },
+          {
+            "file": "src/lib/server/postcodes/postcodesNotFoundWriter.ts",
+            "name": "rememberPostcodesNotFound",
+            "line": 6,
+            "reachedFrom": [
+              "src/lib/server/mcp/actionRegistry.ts",
+              "src/lib/server/mcp/actions/registerActions.ts",
+              "src/lib/server/mcp/browseActions.ts"
+            ]
           }
         ]
       }
@@ -22384,11 +22372,11 @@
     "fileAreas": {
       "name": "fileAreas",
       "summary": {
-        "totalFiles": 11653,
-        "backend": 3069,
+        "totalFiles": 11655,
+        "backend": 3068,
         "frontend": 2293,
-        "shared": 2287,
-        "tests": 2021,
+        "shared": 2289,
+        "tests": 2022,
         "api": 1165,
         "database": 431,
         "tooling": 203,
@@ -22398,9 +22386,9 @@
       "offenders": [
         {
           "area": "backend",
-          "files": 3069,
-          "sourceFiles": 3056,
-          "sourceLines": 98857
+          "files": 3068,
+          "sourceFiles": 3055,
+          "sourceLines": 98816
         },
         {
           "area": "frontend",
@@ -22410,21 +22398,21 @@
         },
         {
           "area": "shared",
-          "files": 2287,
-          "sourceFiles": 2265,
-          "sourceLines": 82994
+          "files": 2289,
+          "sourceFiles": 2267,
+          "sourceLines": 83013
         },
         {
           "area": "tests",
-          "files": 2021,
-          "sourceFiles": 1996,
-          "sourceLines": 91603
+          "files": 2022,
+          "sourceFiles": 1997,
+          "sourceLines": 91586
         },
         {
           "area": "api",
           "files": 1165,
           "sourceFiles": 1164,
-          "sourceLines": 51470
+          "sourceLines": 51491
         },
         {
           "area": "database",
@@ -22476,20 +22464,12 @@
     "duplication": {
       "name": "duplication",
       "summary": {
-        "clones": 31,
-        "duplicatedLines": 277,
-        "totalLines": 400017,
-        "duplicatedPercentage": 0.07
+        "clones": 27,
+        "duplicatedLines": 226,
+        "totalLines": 400018,
+        "duplicatedPercentage": 0.06
       },
       "offenders": [
-        {
-          "file": "src/lib/server/mcp/actions/booksCostVatActions.test.ts",
-          "duplicatedLineInstances": 24
-        },
-        {
-          "file": "src/lib/server/mcp/actions/booksReverseChargeCostActions.test.ts",
-          "duplicatedLineInstances": 24
-        },
         {
           "file": "src/routes/portal/brain/+page.svelte",
           "duplicatedLineInstances": 24
@@ -22501,10 +22481,6 @@
         {
           "file": "src/lib/components/books/CostCodingFields.svelte",
           "duplicatedLineInstances": 23
-        },
-        {
-          "file": "src/lib/server/callsNoAiModel.test.ts",
-          "duplicatedLineInstances": 20
         },
         {
           "file": "src/lib/tests/pageChecks/agreements/jbbArchiveForms.ts",
@@ -22539,8 +22515,20 @@
           "duplicatedLineInstances": 14
         },
         {
-          "file": "src/lib/server/email/replyToAddresses.test.ts",
-          "duplicatedLineInstances": 11
+          "file": "src/lib/components/legacyArchive/jbbRequests/RequestRegisterTable.svelte",
+          "duplicatedLineInstances": 9
+        },
+        {
+          "file": "src/lib/components/legacyArchive/jbbRequests/RfisAcrossProjectsTable.svelte",
+          "duplicatedLineInstances": 9
+        },
+        {
+          "file": "src/lib/components/pipeline/ChangeAddressModal.svelte",
+          "duplicatedLineInstances": 9
+        },
+        {
+          "file": "src/lib/components/pipeline/TestLabelModal.svelte",
+          "duplicatedLineInstances": 9
         }
       ]
     }
