@@ -43,3 +43,19 @@ To switch one:
    (HTTP POST), keeping `https://api.vapi.ai/twilio/inbound_call` as its fallback so Ellie still answers if YBT is
    down. Trial line 1012 first, in January, once it rings the office phone again.
 4. Check the call email arrives for a missed call: the mailer is reached by the Vapi number's server URL.
+
+## The call log
+
+Every call the voice agent (Ellie, on Vapi) takes on a held line is kept in `phone_line_agent_calls` (0504) for 365
+days: when it started, the line, the caller, how it ended, Ellie's summary and call details, and the transcript. The
+`call_archive` watcher (`src/lib/server/watch/callArchiveSource.ts`) is knocked at 05:47 UTC each day and reads every
+call Vapi still holds (Vapi keeps 14 days), so a call still running at one fetch is kept whole at the next. A call is
+matched to its line by the line's voice agent number id; a call on a number no line holds is left out.
+
+The watcher's marker is the moment the last fetch that worked read up to. A fetch that fails, or runs with no
+`VAPI_PRIVATE_KEY`, moves nothing; the next one that works records the calls Vapi let go in between as a gap in
+`phone_line_call_gaps`, shown on the log. Calls and gaps more than 365 days old are deleted by the same run.
+
+A transcript is the caller's personal data, so only the people on the line's company read its calls: the page
+`/organisations/<id>/calls` (and one call at `/organisations/<id>/calls/<callId>`), and the connector's
+`read_company_calls` and `read_company_call`. YBT staff who are not on the company do not see them.

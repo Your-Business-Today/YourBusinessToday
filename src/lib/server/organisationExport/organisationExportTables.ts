@@ -86,6 +86,7 @@ const tablesKeptUnderAParent: ExportedTable[] = [
 	underAParent('phone_line_put_throughs', 'phone_line_id', phoneLines),
 	underAParent('phone_line_team_mailboxes', 'phone_line_id', phoneLines),
 	underAParent('phone_line_calls', 'phone_line_id', phoneLines),
+	underAParent('phone_line_agent_calls', 'phone_line_id', phoneLines),
 	underAParent('phone_line_closures', 'phone_line_id', phoneLines)
 ];
 
