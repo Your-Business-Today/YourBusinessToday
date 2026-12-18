@@ -7,9 +7,10 @@ const pageAt = (search: string) => new URL(`https://www.yourbusiness.today/organ
 const domainWithNothingFiled = { things: [], rules: [], glossaries: [] } as unknown as OrganisationDomain;
 
 describe('the tabs of the Domain page', () => {
-	it('opens on Map when the address names no tab, or one the page does not have', () => {
-		expect(domainTabOf(pageAt(''))).toBe(domainTabKeys.map);
-		expect(domainTabOf(pageAt('?tab=people'))).toBe(domainTabKeys.map);
+	it('opens on the Cloud when the address names no tab, or one the page does not have', () => {
+		expect(domainTabOf(pageAt(''))).toBe(domainTabKeys.cloud);
+		expect(domainTabOf(pageAt('?tab=people'))).toBe(domainTabKeys.cloud);
+		expect(domainTabOf(pageAt('?tab=map'))).toBe(domainTabKeys.cloud);
 	});
 
 	it('opens on the tab the address names', () => {
@@ -22,10 +23,10 @@ describe('the tabs of the Domain page', () => {
 		expect(domainTabOf(pageAt(domainThingHref('work-order')))).toBe(domainTabKeys.things);
 	});
 
-	it('shows Map first, then Things, Rules, Words and Questions last, counting the questions open', () => {
+	it('shows the Cloud first, then Things, Rules, Words and Questions last, counting the questions open', () => {
 		const tabs = domainTabsFor(domainWithNothingFiled, [], 3);
 		expect(tabs.map(({ label, href, count }) => [label, href, count])).toEqual([
-			['Map', '?tab=map', null],
+			['Cloud', '?tab=cloud', null],
 			['Things', '?tab=things', null],
 			['Rules', '?tab=rules', null],
 			['Words', '?tab=words', null],

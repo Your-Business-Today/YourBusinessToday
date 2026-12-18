@@ -4,15 +4,17 @@ import { projectBoardAgreement } from './projectBoard';
 import { projectDeploysAgreement } from './projectDeploys';
 import { projectErrorsAgreement } from './projectErrors';
 import { projectStagedAgreement } from './projectStaged';
+import { projectSiteMapAgreement } from './projectSiteMap';
 import { projectsAgreement } from './projects';
 import type { PageAgreement } from './pageAgreement';
 
-/** The projects list, a project's board, deploys, errors, staged work and documents, and ideas. */
+/** The projects list, a project's board, deploys, errors, site map, staged work and documents, and ideas. */
 export const projectAgreements: PageAgreement[] = [
 	projectsAgreement,
 	projectBoardAgreement,
 	projectDeploysAgreement,
 	projectErrorsAgreement,
+	projectSiteMapAgreement,
 	projectStagedAgreement,
 	projectDocumentAgreement,
 	ideasAgreement

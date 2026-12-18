@@ -67,20 +67,3 @@ export type DomainRelationship = {
 export function entitiesOf(domain: DomainModel): DomainEntity[] {
 	return domain.contexts.flatMap((context) => context.aggregates.flatMap((aggregate) => aggregate.entities));
 }
-
-/** A key that tells one relationship from another, even two between the same entities. */
-export function relationshipKey(relationship: DomainRelationship): string {
-	return `${relationship.fromEntityName}-${relationship.fieldName}-${relationship.toEntityName}`;
-}
-
-/** The names of the entities on the other end of every relationship that touches this one. */
-export function relatedEntityNames(domain: DomainModel, entityName: string): Set<string> {
-	const touching = relationshipsTouching(domain, entityName);
-	return new Set(touching.flatMap((relationship) => [relationship.fromEntityName, relationship.toEntityName]));
-}
-
-export function relationshipsTouching(domain: DomainModel, entityName: string): DomainRelationship[] {
-	return domain.relationships.filter(
-		(relationship) => relationship.fromEntityName === entityName || relationship.toEntityName === entityName
-	);
-}
