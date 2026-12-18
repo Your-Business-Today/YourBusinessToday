@@ -24,5 +24,7 @@ export function inboundRouteOf(recipients: string[]): InboundRoute {
 
 /** Whether the email was sent to none of YBT's receiving domains, so it is another product's mail and left alone. */
 export function isNotOurs(route: InboundRoute): boolean {
-	return !route.isApproachReply && route.handles.length === 0;
+	const { isApproachReply, handles } = route;
+	const hasNoHandles = handles.length === 0;
+	return !isApproachReply && hasNoHandles;
 }

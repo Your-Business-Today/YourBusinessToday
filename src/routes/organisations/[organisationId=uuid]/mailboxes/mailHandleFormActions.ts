@@ -7,12 +7,13 @@ import type { RequestEvent } from './$types';
 const forbidden = 403;
 const badRequest = 400;
 
-async function actOnHandle(event: RequestEvent, isChange: boolean) {
-	const { user, organisation, canManage, isStaff } = await requireOrganisationAccess(event.locals, event.params.organisationId);
+async function actOnHandle({ locals, params, request }: RequestEvent, isChange: boolean) {
+	const { user, organisation, canManage, isStaff } = await requireOrganisationAccess(locals, params.organisationId);
 	if (!canManage) return fail(forbidden, { message: notAnOrganisationManager });
-	const given = (await event.request.formData()).get('handle');
+	const formData = await request.formData();
+	const given = formData.get('handle');
 	const actor = { organisationId: organisation.id, accountId: user.id };
-	const done = isChange ? await changeMailHandle(event.locals.supabase, { ...actor, isStaff }, given) : await chooseMailHandle(event.locals.supabase, actor, given);
+	const done = isChange ? await changeMailHandle(locals.supabase, { ...actor, isStaff }, given) : await chooseMailHandle(locals.supabase, actor, given);
 	if ('refusal' in done) return fail(badRequest, { message: done.refusal });
 	return { message: `${organisation.name}'s address is ${done.address}.` };
 }

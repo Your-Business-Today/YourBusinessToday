@@ -8,17 +8,21 @@ const uniqueViolation = '23505';
 
 type HandleRow = { organisation_id: string; handle: string; chosen_at: string };
 
-/** Whether a write was refused because another organisation holds the handle. */
-export type HandleWritten = MailHandle | 'taken';
+/** What a write answers when another organisation holds the handle already. */
+export const handleTaken = 'taken';
+
+/** The handle as written, or that another organisation holds it. */
+export type HandleWritten = MailHandle | typeof handleTaken;
 
 function toMailHandle(row: HandleRow): MailHandle {
 	return { organisationId: row.organisation_id, handle: row.handle, address: mailAddressOf(row.handle), chosenAt: row.chosen_at };
 }
 
 function writtenFrom(answer: { data: unknown; error: { code?: string } | null }): HandleWritten {
-	if (answer.error?.code === uniqueViolation) return 'taken';
-	if (answer.error) throw answer.error;
-	return toMailHandle(answer.data as HandleRow);
+	const { data, error } = answer;
+	if (error?.code === uniqueViolation) return handleTaken;
+	if (error) throw error;
+	return toMailHandle(data as HandleRow);
 }
 
 /** The handle the organisation chose, or null while it has none. */

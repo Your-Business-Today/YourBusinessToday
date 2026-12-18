@@ -1,9 +1,7 @@
 /** Why mail to a company address reached no company: nobody holds its handle. */
 export const companyMailHeldReasons = { noHandle: 'no_handle' } as const;
 
-export type CompanyMailHeldReason = (typeof companyMailHeldReasons)[keyof typeof companyMailHeldReasons];
-
-/** An email received at <handle>@mail.yourbusiness.today, as staff see it: held mail in full, a company's by its address alone. */
+/** An email received at a company address, as staff see it: held mail in full, a company's by its address alone. */
 export type CompanyMailReceived = {
 	id: string;
 	address: string;

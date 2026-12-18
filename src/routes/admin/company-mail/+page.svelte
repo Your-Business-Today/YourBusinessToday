@@ -5,6 +5,8 @@
 	import { companyDetails } from '$lib/data/companyDetails';
 
 	let { data } = $props();
+
+	const received = $derived(data.received);
 </script>
 
 <svelte:head>
@@ -20,7 +22,7 @@
 			held here in full, so nothing bounces; a company’s own mail shows only its address and when it came.
 		</p>
 	</div>
-	<DashboardPanel title="Received" count={data.received.length}>
-		<CompanyMailReceivedTable received={data.received} />
+	<DashboardPanel title="Received" count={received.length}>
+		<CompanyMailReceivedTable {received} />
 	</DashboardPanel>
 </div>

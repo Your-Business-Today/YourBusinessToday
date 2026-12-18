@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { mailHandleRefusals, validateMailHandle, type MailHandle } from '$lib/data/mailHandles/mailHandleRules';
-import { insertMailHandle, readMailHandle, updateMailHandle } from './mailHandleRecord';
+import { handleTaken, insertMailHandle, readMailHandle, updateMailHandle } from './mailHandleRecord';
 
 /** Who acts on which organisation's handle; the gate that they manage it, or are staff, is the caller's. */
 export type HandleChooser = { organisationId: string; accountId: string };
@@ -14,7 +14,7 @@ export async function chooseMailHandle(supabase: SupabaseClient, chooser: Handle
 	const held = await readMailHandle(supabase, chooser.organisationId);
 	if (held !== null) return { refusal: mailHandleRefusals.alreadyChosen };
 	const chosen = await insertMailHandle(supabase, chooser.organisationId, handle, chooser.accountId);
-	if (chosen === 'taken') return { refusal: mailHandleRefusals.taken };
+	if (chosen === handleTaken) return { refusal: mailHandleRefusals.taken };
 	return chosen;
 }
 
@@ -26,6 +26,6 @@ export async function changeMailHandle(supabase: SupabaseClient, changer: Handle
 	const held = await readMailHandle(supabase, changer.organisationId);
 	if (held === null) return { refusal: mailHandleRefusals.noneChosen };
 	const changed = await updateMailHandle(supabase, changer.organisationId, handle, changer.accountId);
-	if (changed === 'taken') return { refusal: mailHandleRefusals.taken };
+	if (changed === handleTaken) return { refusal: mailHandleRefusals.taken };
 	return changed;
 }

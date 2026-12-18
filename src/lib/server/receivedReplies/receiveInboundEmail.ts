@@ -13,9 +13,12 @@ export type InboundReceipt = { outcome: 'not_ours' } | { approachReply: ReplyRec
  * to its company, and mail for another product on the same Resend account nowhere, unread.
  */
 export async function receiveInboundEmail(supabase: SupabaseClient, notice: ReceivedEmailNotice, settings: InboundEmailSettings): Promise<InboundReceipt> {
-	const route = inboundRouteOf(notice.recipients);
+	const { emailId, recipients } = notice;
+	const route = inboundRouteOf(recipients);
 	if (isNotOurs(route)) return { outcome: 'not_ours' };
-	const approachReply = route.isApproachReply ? await receiveApproachReply(supabase, notice.emailId, settings) : null;
-	const companyMail = route.handles.length > 0 ? await receiveCompanyMail(supabase, notice.emailId, route.handles, settings.receivingKey) : [];
+	const { isApproachReply, handles } = route;
+	const approachReply = isApproachReply ? await receiveApproachReply(supabase, emailId, settings) : null;
+	const hasHandles = handles.length > 0;
+	const companyMail = hasHandles ? await receiveCompanyMail(supabase, emailId, handles, settings.receivingKey) : [];
 	return { approachReply, companyMail };
 }
