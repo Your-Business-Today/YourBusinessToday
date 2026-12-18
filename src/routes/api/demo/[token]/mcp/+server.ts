@@ -3,7 +3,7 @@ import { answerDemoRequest } from '$lib/server/demo/answerDemoRequest';
 import { demoNotReadySentence, noSuchDemoSentence, openDemoCopy } from '$lib/server/demo/openDemoCopy';
 import { McpErrorCode, mcpFailure } from '$lib/server/mcp/mcpErrors';
 import { isNotification, readMcpRequest, type McpRequest } from '$lib/server/mcp/readMcpRequest';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
+import { isWaitingOnMigration } from '$lib/server/schema/migrationWaits';
 import type { RequestHandler } from './$types';
 
 const acknowledged = 202;
@@ -23,7 +23,7 @@ export const POST: RequestHandler = async ({ request, params }) => {
 	try {
 		return await answer(params.token, mcpRequest);
 	} catch (failure) {
-		return json(failureAnswer(mcpRequest, failure));
+		return json(await failureAnswer(mcpRequest, failure));
 	}
 };
 
@@ -36,8 +36,8 @@ async function answer(token: string, mcpRequest: McpRequest): Promise<Response> 
 	return json(await answerDemoRequest(copy, mcpRequest));
 }
 
-function failureAnswer(mcpRequest: McpRequest, failure: unknown) {
-	if (isSchemaNotYetMigrated(failure)) {
+async function failureAnswer(mcpRequest: McpRequest, failure: unknown) {
+	if (await isWaitingOnMigration(failure, 'demo connector')) {
 		return mcpFailure(mcpRequest.id, McpErrorCode.InternalError, demoNotReadySentence);
 	}
 	console.error('Demo MCP request failed', failure);

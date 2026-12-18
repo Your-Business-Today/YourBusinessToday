@@ -1,3 +1,4 @@
+import { domainCloudOf } from '$lib/data/domainCloud/domainCloudOf';
 import { domainCompletenessGaps } from './domainCompletenessGaps';
 import { organisationDomainOf } from './organisationDomainOf';
 import { isBusinessBrainOpen } from '$lib/server/organisations/isBusinessBrainOpen';
@@ -19,7 +20,7 @@ export type OrganisationDomainReading = Awaited<ReturnType<typeof readDomainForP
 /** The organisation's domain as its Domain page shows it, wherever that page is shown from, with the thing the address opens. */
 export async function readDomainForPage(locals: App.Locals, access: OrganisationAccess, url: URL) {
 	const { organisation } = access;
-	const nothingFiled = { domain: null, words: [], thingStations: [], wordStationCounts: {}, stationNames: {}, questions: [], thingPage: null };
+	const nothingFiled = { domain: null, cloud: null, words: [], thingStations: [], wordStationCounts: {}, stationNames: {}, questions: [], thingPage: null };
 	const isBrainOpen = await isBusinessBrainOpen(locals.supabase, access);
 	if (!isBrainOpen) return { isBrainOpen, ...nothingFiled };
 	const domain = organisationDomainOf(await readDomainPages(locals.supabase, { organisationId: organisation.id, projectId: null }));
@@ -34,5 +35,5 @@ export async function readDomainForPage(locals: App.Locals, access: Organisation
 	const wordStationCounts = Object.fromEntries(words.map((word) => [wordKey(word), stationsUsingWord(todaysMap, word)]));
 	const stationNames = stationNamesOf(todaysMap);
 	const questions = domainCompletenessGaps({ domain, words, map: todaysMap });
-	return { isBrainOpen, domain, words, thingStations, wordStationCounts, stationNames, questions, thingPage };
+	return { isBrainOpen, domain, cloud: domainCloudOf(domain), words, thingStations, wordStationCounts, stationNames, questions, thingPage };
 }

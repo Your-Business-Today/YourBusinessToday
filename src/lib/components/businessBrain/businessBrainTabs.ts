@@ -12,12 +12,12 @@ export type BusinessBrainCounts = { pageCount: number; fileCount: number; openCa
 const tabQueryKey = 'tab';
 const everyTabKey: BusinessBrainTabKey[] = Object.values(businessBrainTabKeys);
 
-/** The tab the address names; the drawn brain when it names none or one the page does not have. */
+/** The tab the address names; the word cloud when it names none or one the page does not have. */
 export function businessBrainTabOf(address: URL): BusinessBrainTabKey {
 	return tabNamedIn(address, tabQueryKey, everyTabKey, businessBrainTabKeys.brain);
 }
 
-/** The drawn brain first, then Pages and Files, each counting what it holds, then Check counting what is open. */
+/** The word cloud first, then Pages and Files, each counting what it holds, then Check counting what is open. */
 export function businessBrainTabsFor(counts: BusinessBrainCounts): Tab[] {
 	const tab = (key: BusinessBrainTabKey, label: string, count: number | null) => ({
 		key,

@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { ReminderDue } from '$lib/data/tradeReady/account/remindersDue';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -10,7 +9,6 @@ export async function findAccountsWantingReminders(supabase: SupabaseClient): Pr
 		.from('trade_ready_reminder_consents')
 		.select('account_id, has_asked_for_reminders')
 		.order('decided_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const latestAnswers = new Map<string, boolean>();
 	for (const { account_id: accountId, has_asked_for_reminders: hasAskedForReminders } of (data ?? []) as ReminderAnswer[]) {

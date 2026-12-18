@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { MainRun } from '$lib/data/mainRun';
 import { branchRunTables, type BranchRunTable } from './branchRunTables';
 
@@ -19,7 +18,6 @@ export async function getMainRunsForProject(
 		.eq('project_id', projectId)
 		.eq('is_named_for_its_check', true)
 		.order('check_name');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map((row) => ({
 		checkName: row.check_name,

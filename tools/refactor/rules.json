@@ -227,6 +227,7 @@
       "src/routes/connect/+page.server.ts",
       "src/routes/links/+page.server.ts",
       "src/routes/what-we-do/+page.server.ts",
+      "src/routes/what-we-have-built/+page.server.ts",
       "src/routes/privacy/+page.server.ts",
       "src/routes/complaints/+page.server.ts",
       "src/routes/promo/+page.server.ts",
@@ -307,6 +308,7 @@
         "ownedBy": "PageTitle",
         "unlessGlobs": [
           "src/lib/components/about/*",
+          "src/lib/components/built/*",
           "src/lib/components/case-study/*",
           "src/lib/components/demo/*",
           "src/lib/components/home/*",

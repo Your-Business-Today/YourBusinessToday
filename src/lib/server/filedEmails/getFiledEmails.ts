@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { filingTargetColumns } from './fileEmail';
 import type { FiledEmail, FiledEmailDirection, FilingTarget } from '$lib/data/filedEmailRules';
 
@@ -29,7 +28,6 @@ async function getEmailsFiledAgainst(supabase: SupabaseClient, target: FilingTar
 		.eq(filingTargetColumns[target.kind], target.id)
 		.order('sent_at', { ascending: false });
 	const { data, error } = await (most === undefined ? query : query.limit(most));
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data as Record<string, unknown>[]).map(parseFiledEmail);
 }

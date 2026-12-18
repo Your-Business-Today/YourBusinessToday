@@ -1,4 +1,4 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
+import { isWaitingOnMigration } from '$lib/server/schema/migrationWaits';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 const termsAcceptancesTable = 'terms_acceptances';
@@ -11,7 +11,7 @@ export type TermsAcceptance = {
 
 /**
  * Whether an account has accepted this version of the terms.
- * Until the migration that keeps acceptances has run, nobody is held back, since nobody could accept.
+ * Until the migration that keeps acceptances has run, nobody is held back, since nobody could accept; the wait is counted.
  */
 export async function hasAcceptedTerms(
 	supabase: SupabaseClient,
@@ -22,7 +22,7 @@ export async function hasAcceptedTerms(
 		.select('account_id', { count: 'exact', head: true })
 		.eq('account_id', acceptance.accountId)
 		.eq('terms_version', acceptance.termsVersion);
-	if (isSchemaNotYetMigrated(error)) return true;
+	if (await isWaitingOnMigration(error, 'hasAcceptedTerms')) return true;
 	if (error) throw error;
 	return (count ?? 0) > 0;
 }

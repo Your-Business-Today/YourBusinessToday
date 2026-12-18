@@ -110,86 +110,89 @@ All code follows the conventions in [CLAUDE.md](./CLAUDE.md).
 ## Code quality
 
 <table><tr><td align="center">
-<strong>Code quality score</strong><h2>98.5%</h2>
-<sub>measured 2026-12-12 · project-process kit 1.62.0</sub>
+<strong>Code quality score</strong><h2>95.5%</h2>
+<sub>measured 2026-12-18 · project-process kit 1.71.3</sub>
 </td></tr></table>
 
-8,531 files · backend 2,349 · frontend 1,603 · shared 1,512 · tests 1,425 · api 991 · database 362 · tooling 174 · docs 96 · infrastructure 19
+11,655 files · backend 3,068 · frontend 2,293 · shared 2,289 · tests 2,022 · api 1,165 · database 431 · tooling 203 · docs 164 · infrastructure 20
 
-The site by route: 135 routes, 1040 components, 0 pieces of markup written by hand where a widget should be — [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md), refreshed alone by *"Run the widget identification"*.
+The site by route: 286 routes, 1589 components, 0 pieces of markup written by hand where a widget should be — [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md), refreshed alone by *"Run the widget identification"*.
 
 Brand and widget designs: brand checked never, 9 widget sheets checked 2026-12-06 — say *"Check the site against the brand"* or *"Check the widgets against their designs"* (the `widget-design` skill; every widget's standing is in [`tools/refactor/site-definition.md`](tools/refactor/site-definition.md)).
 
 <details>
-<summary><strong>How the 98.5% is made up</strong></summary>
+<summary><strong>How the 95.5% is made up</strong></summary>
 
 | Element | Reading | Score | Weight | 0% at |
 | --- | --- | --- | --- | --- |
 | **Standard baseline checks** | | **99.9%** | **60** | |
-| Files over the line limit | 0 in 7712 files | 100.0% | 10 | 50% of files |
+| Files over the line limit | 0 in 10671 files | 100.0% | 10 | 50% of files |
 | Worst file, in limits over | 0 | 100.0% | 5 | 9 |
-| Functions over the line limit | 0 in 11882 functions | 100.0% | 8 | 25% of functions |
-| Else blocks | 0 in 10998 branches | 100.0% | 5 | 50% of branches |
-| Duplication % | 0.02 | 99.9% | 8 | 20 |
-| Explanatory comment lines | 0 in 288.2 thousand lines | 100.0% | 4 | 50 per thousand lines |
-| Inline magic values | 0 in 288.2 thousand lines | 100.0% | 4 | 20 per thousand lines |
-| Orphan components and functions | 0 in 12934 components and functions | 100.0% | 4 | 10% of components and functions |
-| Long member chain lines | 0 in 288.2 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Deeply indented lines | 0 in 288.2 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Overlong function names | 0 in 11882 functions | 100.0% | 4 | 10% of functions |
+| Functions over the line limit | 0 in 15675 functions | 100.0% | 8 | 25% of functions |
+| Else blocks | 0 in 14173 branches | 100.0% | 5 | 50% of branches |
+| Duplication % | 0.06 | 99.7% | 8 | 20 |
+| Explanatory comment lines | 0 in 392.71 thousand lines | 100.0% | 4 | 50 per thousand lines |
+| Inline magic values | 13 in 392.71 thousand lines | 99.8% | 4 | 20 per thousand lines |
+| Orphan components and functions | 0 in 17277 components and functions | 100.0% | 4 | 10% of components and functions |
+| Long member chain lines | 0 in 392.71 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Deeply indented lines | 0 in 392.71 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Overlong function names | 0 in 15675 functions | 100.0% | 4 | 10% of functions |
 | **Design pattern file count** | | **100.0%** | **10** | |
-| Files the patterns predict but are missing | 0 in 409 predicted files | 100.0% | 10 | 50% of predicted files |
+| Files the patterns predict but are missing | 0 in 741 predicted files | 100.0% | 10 | 50% of predicted files |
 | Entities outside their expected file count | not measured | not measured | — | 50% of entities |
 | **Prose** | | **100.0%** | **20** | |
-| Conditions with calls tangled inside calls | 0 in 10998 branches | 100.0% | 8 | 25% of branches |
-| Conditions compared to a raw literal | 0 in 10998 branches | 100.0% | 6 | 25% of branches |
-| Accessor names that want to be a property | 0 in 11882 functions | 100.0% | 6 | 10% of functions |
+| Conditions with calls tangled inside calls | 0 in 14173 branches | 100.0% | 8 | 25% of branches |
+| Conditions compared to a raw literal | 0 in 14173 branches | 100.0% | 6 | 25% of branches |
+| Accessor names that want to be a property | 0 in 15675 functions | 100.0% | 6 | 10% of functions |
 | **Widget adoption** | | **100.0%** | **8** | |
-| Markup written by hand where a widget should be | 0 in 923 widget slots | 100.0% | 8 | 50% of widget slots |
+| Markup written by hand where a widget should be | 0 in 1924 widget slots | 100.0% | 8 | 50% of widget slots |
 | **Input validation** | | **100.0%** | **8** | |
-| Doors that write without checking their input against the columns | 0 in 604 write doors | 100.0% | 8 | 50% of write doors |
-| **Connector coverage** | | **78.3%** | **8** | |
-| Commands the site offers that the connector does not | 38 in 350 site commands | 78.3% | 8 | 50% of site commands |
+| Doors that write without checking their input against the columns | 0 in 745 write doors | 100.0% | 8 | 50% of write doors |
+| **Connector coverage** | | **66.0%** | **16** | |
+| Commands the site offers that the connector does not | 36 in 392 site commands | 81.6% | 8 | 50% of site commands |
+| Commands the connector offers that the site does not | 131 in 529 connector commands | 50.5% | 8 | 50% of connector commands |
+| **Story** | | **not measured** | **0** | |
+| Places the code does not read as its story | not measured | not measured | — | 5 per thousand lines read |
 
 Each element scores 100% with no offenders and falls in a straight line to 0% when its offenders, measured against the size of the codebase, reach the figure in the last column. The score is the weighted average of the elements that could be measured; an element that could not be measured lends its weight to the rest. Weights and zero points are set in `tools/refactor/rules.json` under `score.elements`. The offenders behind every reading are in `tools/refactor/audit-output/audit.json` once the audit has run there; git ignores it.
 
 </details>
 
 <details>
-<summary><strong>The repository by area: 8,531 files</strong></summary>
+<summary><strong>The repository by area: 11,655 files</strong></summary>
 
 | Area | Files | Of which audited source | Source lines |
 | --- | --- | --- | --- |
-| backend | 2,349 | 2,336 | 78,181 |
-| frontend | 1,603 | 1,473 | 48,548 |
-| shared | 1,512 | 1,493 | 52,356 |
-| tests | 1,425 | 1,403 | 64,494 |
-| api | 991 | 990 | 43,993 |
-| database | 362 | 8 | 254 |
-| tooling | 174 | 9 | 370 |
-| docs | 96 | 0 | 0 |
-| infrastructure | 19 | 0 | 0 |
-| **whole repository** | **8,531** | **7,712** | **288,196** |
+| backend | 3,068 | 3,055 | 98,816 |
+| frontend | 2,293 | 2,163 | 66,875 |
+| shared | 2,289 | 2,267 | 83,013 |
+| tests | 2,022 | 1,997 | 91,586 |
+| api | 1,165 | 1,164 | 51,491 |
+| database | 431 | 8 | 254 |
+| tooling | 203 | 17 | 677 |
+| docs | 164 | 0 | 0 |
+| infrastructure | 20 | 0 | 0 |
+| **whole repository** | **11,655** | **10,671** | **392,712** |
 
 </details>
 
 <details>
-<summary><strong>The refactoring plan: 39 steps, in order</strong></summary>
+<summary><strong>The refactoring plan: 138 steps, in order</strong></summary>
 
 **Pass 5 — The sweep to zero**
 
-1. Give the connector `deleteUserAccount` in `src/lib/server/admin/deleteUserAccount.ts`. The site runs it from `src/routes/admin/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
-2. Give the connector `getAdminUserList` in `src/lib/server/admin/getAdminUserList.ts`. The site runs it from `src/routes/admin/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
-3. Give the connector `setAccountRestriction` in `src/lib/server/admin/setAccountRestriction.ts`. The site runs it from `src/routes/admin/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
-4. Give the connector `setStaffAccess` in `src/lib/server/admin/setStaffAccess.ts`. The site runs it from `src/routes/admin/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
-5. Give the connector `writeLinedUp` in `src/lib/server/approachLineUp/lineUpWriter.ts`. The site runs it from `src/routes/clients/picked/[companyNumber]/+page.server.ts`, `src/routes/clients/pipeline/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
-6. Give the connector `clearLinedUp` in `src/lib/server/approachLineUp/lineUpWriter.ts`. The site runs it from `src/routes/clients/picked/[companyNumber]/+page.server.ts`, `src/routes/clients/pipeline/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
-7. Give the connector `writeApproachSending` in `src/lib/server/approaches/approachSending.ts`. The site runs it from `src/routes/clients/picked/[companyNumber]/+page.server.ts`, `src/routes/clients/pipeline/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
-8. Give the connector `optOutOfApproaches` in `src/lib/server/approaches/optOutOfApproaches.ts`. The site runs it from `src/routes/approach/stop/[token]/+page.server.ts`, `src/routes/approach/stop/[token]/one-click/+server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
-9. Give the connector `saveDisplayName` in `src/lib/server/auth/saveDisplayName.ts`. The site runs it from `src/routes/account/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
-10. Give the connector `keepBankFeedToken` in `src/lib/server/books/bankFeeds/bankFeeds.ts`. The site runs it from `src/routes/organisations/[organisationId=uuid]/books/bank/+page.server.ts`; nothing in the connector reaches it. Add the tool or action beside its siblings, calling this same command with its own checks at its gate, and make sure a read hands over every id it takes. If the command is written in the page itself, move it to a module both sides call. Only a door the connector can never be, a sign-in or a provider's webhook, is recorded in `connectorCoverage.exemptGlobs`.
+1. Give the site `openBatchId` in `src/lib/server/approaches/approachBatchWriter.ts`. The connector runs it from `src/lib/server/mcp/actionRegistry.ts`, `src/lib/server/mcp/actions/approachActions.ts`, `src/lib/server/mcp/actions/companyReadingActions.ts`; no page, route or endpoint reaches it. Put it on the page where the person would look for it, as a form or a button that runs this same command, or hands its form to the connector's action by name, with the form mirroring the limits the action checks. A press that emails someone shows who it goes to and what it says before it sends. Only what a person's Claude alone ever does, such as reading a prompt the connector serves, is recorded in `connectorCoverage.connectorOnlyGlobs`.
+2. Give the site `replaceDraftWording` in `src/lib/server/approaches/approachRedraftWriter.ts`. The connector runs it from `src/lib/server/mcp/actionRegistry.ts`, `src/lib/server/mcp/actions/approachCloseActions.ts`, `src/lib/server/mcp/actions/approachRedraftActions.ts`; no page, route or endpoint reaches it. Put it on the page where the person would look for it, as a form or a button that runs this same command, or hands its form to the connector's action by name, with the form mirroring the limits the action checks. A press that emails someone shows who it goes to and what it says before it sends. Only what a person's Claude alone ever does, such as reading a prompt the connector serves, is recorded in `connectorCoverage.connectorOnlyGlobs`.
+3. Give the site `insertApproach` in `src/lib/server/approaches/approachWriter.ts`. The connector runs it from `src/lib/server/mcp/actionRegistry.ts`, `src/lib/server/mcp/actions/approachActions.ts`, `src/lib/server/mcp/actions/approachCloseActions.ts`; no page, route or endpoint reaches it. Put it on the page where the person would look for it, as a form or a button that runs this same command, or hands its form to the connector's action by name, with the form mirroring the limits the action checks. A press that emails someone shows who it goes to and what it says before it sends. Only what a person's Claude alone ever does, such as reading a prompt the connector serves, is recorded in `connectorCoverage.connectorOnlyGlobs`.
+4. Give the site `takeOutDraftsTo` in `src/lib/server/approaches/approachWriter.ts`. The connector runs it from `src/lib/server/mcp/actionRegistry.ts`, `src/lib/server/mcp/actions/approachActions.ts`, `src/lib/server/mcp/actions/approachCloseActions.ts`; no page, route or endpoint reaches it. Put it on the page where the person would look for it, as a form or a button that runs this same command, or hands its form to the connector's action by name, with the form mirroring the limits the action checks. A press that emails someone shows who it goes to and what it says before it sends. Only what a person's Claude alone ever does, such as reading a prompt the connector serves, is recorded in `connectorCoverage.connectorOnlyGlobs`.
+5. Give the site `rewriteApproachClose` in `src/lib/server/approaches/rewriteApproachClose.ts`. The connector runs it from `src/lib/server/mcp/actions/approachCloseActions.ts`; no page, route or endpoint reaches it. Put it on the page where the person would look for it, as a form or a button that runs this same command, or hands its form to the connector's action by name, with the form mirroring the limits the action checks. A press that emails someone shows who it goes to and what it says before it sends. Only what a person's Claude alone ever does, such as reading a prompt the connector serves, is recorded in `connectorCoverage.connectorOnlyGlobs`.
+6. Give the site `rewordAgendaItem` in `src/lib/server/boardroom/reviseAgendaItem.ts`. The connector runs it from `src/lib/server/mcp/actionRegistry.ts`, `src/lib/server/mcp/actions/boardroomActions.ts`, `src/lib/server/mcp/actions/boardroomMeetingActions.ts`; no page, route or endpoint reaches it. Put it on the page where the person would look for it, as a form or a button that runs this same command, or hands its form to the connector's action by name, with the form mirroring the limits the action checks. A press that emails someone shows who it goes to and what it says before it sends. Only what a person's Claude alone ever does, such as reading a prompt the connector serves, is recorded in `connectorCoverage.connectorOnlyGlobs`.
+7. Give the site `withdrawAgendaItem` in `src/lib/server/boardroom/reviseAgendaItem.ts`. The connector runs it from `src/lib/server/mcp/actionRegistry.ts`, `src/lib/server/mcp/actions/boardroomActions.ts`, `src/lib/server/mcp/actions/boardroomMeetingActions.ts`; no page, route or endpoint reaches it. Put it on the page where the person would look for it, as a form or a button that runs this same command, or hands its form to the connector's action by name, with the form mirroring the limits the action checks. A press that emails someone shows who it goes to and what it says before it sends. Only what a person's Claude alone ever does, such as reading a prompt the connector serves, is recorded in `connectorCoverage.connectorOnlyGlobs`.
+8. Give the site `insertDecisionRule` in `src/lib/server/boardroom/saveBoardroomDecisions.ts`. The connector runs it from `src/lib/server/mcp/actionRegistry.ts`, `src/lib/server/mcp/actions/boardroomActions.ts`, `src/lib/server/mcp/actions/boardroomDecisionActions.ts`; no page, route or endpoint reaches it. Put it on the page where the person would look for it, as a form or a button that runs this same command, or hands its form to the connector's action by name, with the form mirroring the limits the action checks. A press that emails someone shows who it goes to and what it says before it sends. Only what a person's Claude alone ever does, such as reading a prompt the connector serves, is recorded in `connectorCoverage.connectorOnlyGlobs`.
+9. Give the site `insertMinutesVersion` in `src/lib/server/boardroom/saveBoardroomMinutes.ts`. The connector runs it from `src/lib/server/mcp/actionRegistry.ts`, `src/lib/server/mcp/actions/boardroomActions.ts`, `src/lib/server/mcp/actions/boardroomMinutesActions.ts`; no page, route or endpoint reaches it. Put it on the page where the person would look for it, as a form or a button that runs this same command, or hands its form to the connector's action by name, with the form mirroring the limits the action checks. A press that emails someone shows who it goes to and what it says before it sends. Only what a person's Claude alone ever does, such as reading a prompt the connector serves, is recorded in `connectorCoverage.connectorOnlyGlobs`.
+10. Give the site `insertNotePaper` in `src/lib/server/boardroom/saveBoardroomPaper.ts`. The connector runs it from `src/lib/server/mcp/actionRegistry.ts`, `src/lib/server/mcp/actions/boardroomActions.ts`, `src/lib/server/mcp/actions/boardroomPaperActions.ts`; no page, route or endpoint reaches it. Put it on the page where the person would look for it, as a form or a button that runs this same command, or hands its form to the connector's action by name, with the form mirroring the limits the action checks. A press that emails someone shows who it goes to and what it says before it sends. Only what a person's Claude alone ever does, such as reading a prompt the connector serves, is recorded in `connectorCoverage.connectorOnlyGlobs`.
 
-… and 29 more steps. The whole plan, with the measured detail, is in [`tools/refactor/refactor-plan.md`](tools/refactor/refactor-plan.md).
+… and 128 more steps. The whole plan, with the measured detail, is in [`tools/refactor/refactor-plan.md`](tools/refactor/refactor-plan.md).
 
 </details>
 

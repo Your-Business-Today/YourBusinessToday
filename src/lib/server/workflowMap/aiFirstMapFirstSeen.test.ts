@@ -27,10 +27,10 @@ describe('the day a business first sees its AI-first map', () => {
 		);
 	});
 
-	it('keeps nothing, and breaks no page, before its migration has run', async () => {
+	it('fails aloud on a missing table, reading or keeping', async () => {
 		const { service } = serviceThatUpserts(tableNotThereYet);
-		await expect(recordAiFirstMapSeen(service, viewing)).resolves.toBeUndefined();
-		expect(await readAiFirstMapSighting(serviceThatReads({ data: null, error: tableNotThereYet }), organisationId)).toBeNull();
+		await expect(recordAiFirstMapSeen(service, viewing)).rejects.toBe(tableNotThereYet);
+		await expect(readAiFirstMapSighting(serviceThatReads({ data: null, error: tableNotThereYet }), organisationId)).rejects.toBe(tableNotThereYet);
 	});
 
 	it('fails aloud on any other database failure', async () => {

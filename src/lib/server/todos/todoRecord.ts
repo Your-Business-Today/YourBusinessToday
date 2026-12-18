@@ -26,12 +26,9 @@ type LinkedTask = { title: string } | null;
 type LinkedProject = { name: string } | null;
 type LinkedOrganisation = { name: string } | null;
 
-/** The columns read before migration 0329 gave a to-do a company; read while it has not run. */
-export const todoColumnsBeforeCompany =
+export const todoColumns =
 	'id, owner_account_id, project_id, task_id, title, notes, status, due_date, created_by, ' +
-	'created_at, completed_at, tasks(title), projects(name)';
-
-export const todoColumns = `${todoColumnsBeforeCompany}, organisation_id, organisations(name)`;
+	'created_at, completed_at, tasks(title), projects(name), organisation_id, organisations(name)';
 
 export function parseTodoRecord(row: Record<string, unknown>): Todo {
 	const task = row.tasks as LinkedTask;

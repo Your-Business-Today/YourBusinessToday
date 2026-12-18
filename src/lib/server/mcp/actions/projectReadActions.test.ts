@@ -25,8 +25,8 @@ const { harbourDental, quayBakery, ownProjects, teamProjects } = vi.hoisted(() =
 
 vi.mock('$lib/server/projects/getProjectsForOwner', () => ({ getProjectsForOwner: async () => ownProjects }));
 vi.mock('$lib/server/members/getTeamProjects', () => ({ getTeamProjects: async () => teamProjects }));
-vi.mock('$lib/server/projectTypes/projectTypesOrNoneYet', () => ({
-	projectTypesOrNoneYet: async () => [
+vi.mock('$lib/server/projectTypes/getAllProjectTypes', () => ({
+	getAllProjectTypes: async () => [
 		{ key: 'customer_portal', name: 'Customer portal', referenceProjectId: 'skill-swap', referenceProjectName: 'Skill swap' }
 	]
 }));

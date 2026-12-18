@@ -1,4 +1,5 @@
-import { savedFromText, tradeReadySaveRules } from '$lib/data/tradeReady/account/tradeReadySaveRules';
+import { parsedJsonOrNull } from '$lib/data/jsonText';
+import { tradeReadySaveRules } from '$lib/data/tradeReady/account/tradeReadySaveRules';
 import { formatShortDate } from '$lib/data/tradeReady/tradeReadyFormatting';
 import { languages } from '$lib/data/tradeReady/wording/languages';
 import { readTradeReadyAccount } from '$lib/server/tradeReady/readTradeReadyAccount';
@@ -55,7 +56,7 @@ async function describeSave(caller: McpCaller): Promise<string> {
 }
 
 async function saveFromConnector(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
-	const saved = savedFromText(readText(input, 'saved'));
+	const saved = parsedJsonOrNull(readText(input, 'saved'));
 	const refusal = await saveTradeReadyFor(caller.supabase, caller.accountId, saved, readText(input, 'language'));
 	return refusal ?? 'Trade Ready is saved to your account.';
 }

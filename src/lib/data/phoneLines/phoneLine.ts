@@ -48,6 +48,7 @@ export type PhoneLineClosure = {
 export type PhoneLine = PhoneLineSetUp & {
 	id: string;
 	ringing: PhoneLineRinging;
+	greetingKnownOnAgent: string | null;
 	companyName: string;
 	putThroughPeople: PutThroughPerson[];
 	teamMailboxes: TeamMailbox[];

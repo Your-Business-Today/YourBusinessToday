@@ -1,4 +1,3 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { BreachCorrection, BreachDecision, BreachRecord, DataBreach } from '$lib/data/dataBreaches/dataBreach';
 import type { BreachDecisionKind } from '$lib/data/dataBreaches/dataBreachRules';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -23,10 +22,9 @@ function decisionOf(row: Record<string, unknown>): BreachDecision {
 	return { id: String(row.id), decision: row.decision as BreachDecisionKind, reason: String(row.reason), toldIcoAt, decidedByName: String(row.decided_by_name), decidedAt: String(row.decided_at) };
 }
 
-/** Every breach of the organisation with what was added to each, latest found first; none until migration 0356 has run. */
+/** Every breach of the organisation with what was added to each, latest found first. */
 export async function findBreachRecords(supabase: SupabaseClient, organisationId: string): Promise<BreachRecord[]> {
 	const { data, error } = await supabase.from(breachTables.breaches).select(breachColumns).eq('organisation_id', organisationId).order('found_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const breaches = data.map(breachOf);
 	const [corrections, decisions] = await Promise.all([findAdded(supabase, organisationId, breachTables.corrections, correctionColumns, 'added_at'), findAdded(supabase, organisationId, breachTables.decisions, decisionColumns, 'decided_at')]);

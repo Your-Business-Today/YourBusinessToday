@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachStates } from '$lib/data/approaches/approachRules';
 import { approachTables } from './approachRecord';
 import { invitationsTable } from '$lib/server/preOnboarding/preOnboardingRecord';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { parseTestLabel, testLabelColumns } from './approachTestLabelWriter';
 import { readEveryRow } from '$lib/server/pipeline/readEveryRow';
 import { tallyTestResults, type TestedEmail, type TestResult } from '$lib/data/approaches/testResults';
@@ -26,13 +25,8 @@ function testedEmailOf(row: Record<string, unknown>, replies: Map<string, boolea
 	return { label: parseTestLabel(row), hasReplied: hasMeeting !== undefined, hasMeeting: hasMeeting === true };
 }
 
-/** The sent emails that carry a test round or version, counted by each with their replies and meetings; none before 0482 has run. */
+/** The sent emails that carry a test round or version, counted by each with their replies and meetings. */
 export async function readTestResults(supabase: SupabaseClient): Promise<TestResult[]> {
-	try {
-		const [rows, replies] = await Promise.all([readLabelledSentRows(supabase), readReplies(supabase)]);
-		return tallyTestResults(rows.map((row) => testedEmailOf(row, replies)));
-	} catch (error) {
-		if (isSchemaNotYetMigrated(error)) return [];
-		throw error;
-	}
+	const [rows, replies] = await Promise.all([readLabelledSentRows(supabase), readReplies(supabase)]);
+	return tallyTestResults(rows.map((row) => testedEmailOf(row, replies)));
 }

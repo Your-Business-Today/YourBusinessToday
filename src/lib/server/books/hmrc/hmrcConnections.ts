@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { ukClockAt } from '$lib/data/ukClock';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { refreshHmrcTokens, type HmrcTokens } from './hmrcSignIn';
 import type { HmrcConnection, HmrcEnvironment } from '$lib/data/books/hmrc/hmrcConnection';
 import type { HmrcAccess } from './hmrcAccess';
@@ -12,11 +11,10 @@ type ConnectionRow = { hmrc_environment: HmrcEnvironment; connected_at: string }
 
 const renewalMarginInMilliseconds = 60000;
 
-/** The organisation's sign-in, or null when it has none, or the table is not there yet. */
+/** The organisation's sign-in, or null when it has none. */
 export async function findHmrcConnection(supabase: SupabaseClient, organisationId: string): Promise<HmrcConnection | null> {
 	const query = supabase.from('books_hmrc_connections').select('hmrc_environment, connected_at').eq('organisation_id', organisationId);
 	const { data, error } = await query.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error !== null) throw error;
 	const row = data as ConnectionRow | null;
 	if (row === null) return null;

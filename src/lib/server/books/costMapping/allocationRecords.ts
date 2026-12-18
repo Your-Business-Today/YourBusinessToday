@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { AllocationInput } from '$lib/data/books/costMapping/costAllocationRules';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const costAllocationsTable = 'books_cost_allocations';
 const mapCostStep = 'books_map_cost';
@@ -10,13 +9,12 @@ export type KeptAllocation = { expenseId: string; invoiceId: string; amount: num
 
 type AllocationRow = { expense_id: string; invoice_id: string; amount: number | string };
 
-/** Every share kept in the organisation's books, of one cost, of one invoice, or all of them; none before 0351 has run. */
+/** Every share kept in the organisation's books, of one cost, of one invoice, or all of them. */
 export async function findAllocations(supabase: SupabaseClient, organisationId: string, of: { expenseId?: string; invoiceId?: string } = {}): Promise<KeptAllocation[]> {
 	let query = supabase.from(costAllocationsTable).select('expense_id, invoice_id, amount').eq('organisation_id', organisationId);
 	if (of.expenseId !== undefined) query = query.eq('expense_id', of.expenseId);
 	if (of.invoiceId !== undefined) query = query.eq('invoice_id', of.invoiceId);
 	const { data, error } = await query;
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data as AllocationRow[]).map((row) => ({ expenseId: row.expense_id, invoiceId: row.invoice_id, amount: Number(row.amount) }));
 }

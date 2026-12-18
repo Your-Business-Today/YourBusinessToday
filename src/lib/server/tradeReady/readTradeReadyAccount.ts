@@ -1,4 +1,4 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
+import { isWaitingOnMigration } from '$lib/server/schema/migrationWaits';
 import type { TradeReadyAccount, TradeReadySave } from '$lib/data/tradeReady/account/tradeReadyAccount';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -8,10 +8,10 @@ export async function readTradeReadyAccount(supabase: SupabaseClient, accountId:
 	return { email, save, hasAskedForReminders };
 }
 
-/** The account's save, or null when it has none or the table does not exist yet. */
+/** The account's save, or null when it has none. */
 export async function readTradeReadySave(supabase: SupabaseClient, accountId: string): Promise<TradeReadySave | null> {
 	const { data, error } = await supabase.from('trade_ready_saves').select('saved, language, saved_at').eq('account_id', accountId).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
+	if (await isWaitingOnMigration(error, 'readTradeReadySave')) return null;
 	if (error) throw error;
 	if (data === null) return null;
 	const { saved, language, saved_at: savedAt } = data;
@@ -27,7 +27,7 @@ export async function readWantsReminders(supabase: SupabaseClient, accountId: st
 		.order('decided_at', { ascending: false })
 		.limit(1)
 		.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return false;
+	if (await isWaitingOnMigration(error, 'readWantsReminders')) return false;
 	if (error) throw error;
 	return data?.has_asked_for_reminders === true;
 }

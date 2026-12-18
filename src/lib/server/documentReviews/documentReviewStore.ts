@@ -1,5 +1,4 @@
 import { clauseRow, parseReview, reviewClauseTable, reviewColumns, reviewTable } from './reviewRecords';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { DocumentReview, ReviewBasis, ReviewFiled } from '$lib/projectDocuments/review/documentReview';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -11,7 +10,6 @@ export async function readReviewsOn(supabase: SupabaseClient, documentId: string
 		.eq('document_id', documentId)
 		.order('version_number', { ascending: false })
 		.order('reviewed_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data ?? []).map(parseReview);
 }

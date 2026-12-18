@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { monthOfDay, monthStart, type MonthKey } from '$lib/data/books/monthKey';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const costShareLoanPostingsTable = 'books_cost_share_loan_postings';
 
@@ -9,13 +8,12 @@ export type CostShareLoanPosting = { memberId: string; month: MonthKey; journalI
 
 type LoanPostingRow = { cost_share_member_id: string; month: string; journal_id: string; amount: number | string };
 
-/** Every month's part already moved onto a director's loan in the organisation's books; none until the migration has run. */
+/** Every month's part already moved onto a director's loan in the organisation's books. */
 export async function findLoanPostings(supabase: SupabaseClient, organisationId: string): Promise<CostShareLoanPosting[]> {
 	const { data, error } = await supabase
 		.from(costShareLoanPostingsTable)
 		.select('cost_share_member_id, month, journal_id, amount')
 		.eq('organisation_id', organisationId);
-	if (error !== null && isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data as LoanPostingRow[]).map((row) => ({
 		memberId: row.cost_share_member_id,

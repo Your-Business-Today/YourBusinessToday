@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import {
 	boardContributionColumns,
 	boardroomRoomColumns,
@@ -17,7 +16,6 @@ async function getRoom(supabase: SupabaseClient, meetingId: string): Promise<Boa
 		.select(boardroomRoomColumns)
 		.eq('meeting_id', meetingId)
 		.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return undefined;
 	if (error) throw error;
 	return data === null ? null : parseBoardroomRoomRecord(data);
 }
@@ -40,7 +38,7 @@ async function getOutcomes(supabase: SupabaseClient, meetingId: string): Promise
 
 /**
  * Everything said in a meeting's room, which every director of the board reads; empty until the room is
- * opened, and until migration 0185 has run. No brief is ever part of it.
+ * opened. No brief is ever part of it.
  */
 export async function getRoomOfMeeting(supabase: SupabaseClient, meetingId: string): Promise<MeetingRoom> {
 	const room = await getRoom(supabase, meetingId);

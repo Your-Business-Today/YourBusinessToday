@@ -10,7 +10,7 @@ import { reachableProject } from '../projectAccess';
 import { topRank } from '$lib/data/topRank';
 import { unjoinedProjectLines } from './describeUnjoinedProjects';
 import { whatReadProjectSays } from './whatReadProjectSays';
-import { projectTypesOrNoneYet } from '$lib/server/projectTypes/projectTypesOrNoneYet';
+import { getAllProjectTypes } from '$lib/server/projectTypes/getAllProjectTypes';
 import { projectTypePhrase } from '$lib/data/projectTypes/projectTypeWords';
 import type { McpAction } from '../actionTypes';
 import type { ProjectType } from '$lib/data/projectTypes/projectType';
@@ -44,7 +44,7 @@ export const projectReadActions: McpAction[] = [
 				.filter(({ project }) => typeKey === null || project.projectType === typeKey);
 			const notOnLines = typeKey === null ? await unjoinedProjectLines(caller, filter) : [];
 			if (shown.length === 0 && notOnLines.length === 0) return noProjectsShown(typeKey);
-			const types = await projectTypesOrNoneYet(caller.supabase);
+			const types = await getAllProjectTypes(caller.supabase);
 			const yourLines = shown.map((placed) => placedProjectLine(placed, types));
 			return ['Your projects, in your own priority order:', ...yourLines, ...notOnLines].join('\n');
 		}

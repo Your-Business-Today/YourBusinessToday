@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CisDeduction } from '$lib/data/books/cis/cisDeduction';
 import type { CisDeductionStatus } from '$lib/data/books/cis/cisRegistrationRules';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const cisDeductionsTable = 'books_cis_deductions';
 
@@ -30,19 +29,17 @@ const fromDeductionRow = (row: DeductionRow): KeptCisDeduction => ({
 	deduction: Number(row.deduction)
 });
 
-/** Every deduction the organisation's books keep; none before 0451 has run. */
+/** Every deduction the organisation's books keep. */
 export async function findCisDeductions(supabase: SupabaseClient, organisationId: string): Promise<KeptCisDeduction[]> {
 	const { data, error } = await supabase.from(cisDeductionsTable).select(deductionColumns).eq('organisation_id', organisationId);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data as DeductionRow[]).map(fromDeductionRow);
 }
 
-/** The deduction kept on one bill, or null when none is; none before 0451 has run. */
+/** The deduction kept on one bill, or null when none is. */
 export async function findCisDeduction(supabase: SupabaseClient, organisationId: string, expenseId: string): Promise<KeptCisDeduction | null> {
 	const query = supabase.from(cisDeductionsTable).select(deductionColumns).eq('organisation_id', organisationId);
 	const { data, error } = await query.eq('expense_id', expenseId).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	return data === null ? null : fromDeductionRow(data as DeductionRow);
 }

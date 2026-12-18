@@ -16,7 +16,7 @@ import { getTasksForProject } from '$lib/server/projects/getTasksForProject';
 import { readBuildFacts } from '$lib/server/lifecycle/buildFacts';
 import { readScrumBoard } from '$lib/server/scrumBoard/readScrumBoard';
 import { readInternalItemFacts } from './readInternalItemFacts';
-import { projectTypesOrNoneYet } from '$lib/server/projectTypes/projectTypesOrNoneYet';
+import { getAllProjectTypes } from '$lib/server/projectTypes/getAllProjectTypes';
 import { projectTypeLine } from '$lib/data/projectTypes/projectTypeWords';
 import type { Project } from '$lib/server/projects/projectRecord';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -37,7 +37,7 @@ export async function whatReadProjectSays(supabase: SupabaseClient, project: Pro
 	const deployWindowLine = await deployWindowLineFor(supabase, project);
 	const buildFacts = await readBuildFacts(supabase, project.id);
 	const scrumBoard = await readScrumBoard(supabase, project.id, tasks, buildFacts);
-	const typeLine = projectTypeLine(project, await projectTypesOrNoneYet(supabase));
+	const typeLine = projectTypeLine(project, await getAllProjectTypes(supabase));
 	const description = describeProject(project, goals, backlog, { cadenceLine: `${cadenceLine} ${kitLine}${deployWindowLine}`, typeLine }, facts);
 	return `${description}\n\n${describeScrumBoard(scrumBoard)}`;
 }

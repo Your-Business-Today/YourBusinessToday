@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { payAccountColumns, payAccountNames, type PayAccounts } from '$lib/data/staff/payBooks/payAccounts';
 import { payBooksTables } from './payBooksStorage';
 
@@ -14,7 +13,6 @@ export async function findPayAccounts(supabase: SupabaseClient, organisationId: 
 		.order('chosen_at', { ascending: false })
 		.limit(1)
 		.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	if (data === null) return null;
 	const row = data as unknown as Record<string, unknown>;

@@ -1,15 +1,16 @@
 import { error, json } from '@sveltejs/kit';
 import { inboundEmailSettings } from '$lib/server/receivedReplies/inboundEmailSettings';
 import { isSignedByResend } from '$lib/server/receivedReplies/resendSignature';
-import { receivedEmailIdOf } from '$lib/server/receivedReplies/receivedEmailNotice';
-import { receiveApproachReply } from '$lib/server/receivedReplies/receiveApproachReply';
+import { receivedEmailNoticeOf } from '$lib/server/receivedReplies/receivedEmailNotice';
+import { receiveInboundEmail } from '$lib/server/receivedReplies/receiveInboundEmail';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import type { RequestHandler } from './$types';
 
 /**
- * Resend calls this for every email received at reply.yourbusiness.today (email.received): a reply to an approach is
- * kept, its firm moves to Replied, and consulting gets its copy. Only a call Resend signed is let in, and nothing is
- * let in until the inbound route is set up. An error answers 500, so Resend sends the call again.
+ * Resend calls this for every email received on its account (email.received). Its recipients say where it goes: a
+ * reply to an approach at reply.yourbusiness.today, a company's mail at <handle>@mail.yourbusiness.today, and any
+ * other domain's mail is left unread. Only a call Resend signed is let in, and nothing is let in until the inbound
+ * route is set up. An error answers 500, so Resend sends the call again.
  */
 export const POST: RequestHandler = async ({ request }) => {
 	const settings = inboundEmailSettings();
@@ -21,7 +22,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		signature: request.headers.get('svix-signature')
 	};
 	if (!isSignedByResend(body, signature, settings.webhookSecret)) error(400, 'invalid_signature');
-	const emailId = receivedEmailIdOf(body);
-	if (emailId === null) return json({ outcome: 'not_a_received_email' });
-	return json(await receiveApproachReply(supabaseServiceClient(), emailId, settings));
+	const notice = receivedEmailNoticeOf(body);
+	if (notice === null) return json({ outcome: 'not_a_received_email' });
+	return json(await receiveInboundEmail(supabaseServiceClient(), notice, settings));
 };

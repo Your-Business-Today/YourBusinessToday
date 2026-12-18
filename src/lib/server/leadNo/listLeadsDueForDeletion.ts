@@ -1,7 +1,6 @@
 import { leadsRegister } from '$lib/data/salesRegisters';
 import { parseClientStage } from '$lib/data/clientLifecycle';
 import { leadNoStandingKinds } from '$lib/data/leadNo/leadNoStanding';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { listClientsWithNoRecorded } from './leadNoRecords';
 import { readLeadNo, type LeadNamed, type LeadNoReading } from './readLeadNo';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -39,7 +38,6 @@ async function findUndeletedLeads(service: SupabaseClient): Promise<LeadNamed[]>
 
 async function clientIdsIn(service: SupabaseClient, table: string): Promise<string[]> {
 	const { data, error } = await service.from(table).select('client_id').not('client_id', 'is', null);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map((row) => row.client_id as string);
 }

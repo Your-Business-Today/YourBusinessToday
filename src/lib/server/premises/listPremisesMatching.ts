@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { literalInLike } from '$lib/server/schema/likePattern';
 import { parsePremisesRecord, premisesColumns, type Premises } from './premisesRecord';
 import type { PremisesSource } from '$lib/data/foodHygieneRules';
@@ -20,7 +19,7 @@ const noneMatched: PremisesMatched = { premises: [], matchedCount: 0 };
 
 /**
  * The premises still trading in the patch's outcodes that fit the narrowing, the newest first, narrowed by the database itself.
- * Which premises arrived later is marked by migration 0251, and until it has run none has.
+ * Which premises arrived later is marked by migration 0251.
  */
 export async function listPremisesMatching(supabase: SupabaseClient, outcodes: string[], narrowing: PremisesNarrowing): Promise<PremisesMatched> {
 	if (outcodes.length === 0) return noneMatched;
@@ -31,7 +30,6 @@ export async function listPremisesMatching(supabase: SupabaseClient, outcodes: s
 	const ofCategory = category === '' ? fromSource : fromSource.ilike('category', `%${literalInLike(category)}%`);
 	const arrived = arrivedSince === null ? ofCategory : ofCategory.eq('is_later_arrival', true).gte('first_seen_at', arrivedSince);
 	const { data, error, count } = await arrived.order('first_seen_at', { ascending: false }).order('business_name').order('id').limit(mostPremisesListed);
-	if (error !== null && isSchemaNotYetMigrated(error)) return noneMatched;
 	if (error) throw error;
 	const premises = data.map(parsePremisesRecord);
 	return { premises, matchedCount: count ?? premises.length };

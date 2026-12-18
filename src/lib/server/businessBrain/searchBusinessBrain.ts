@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { businessBrainReadLimits, type BusinessBrainPartKind } from '$lib/data/businessBrainRules';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { BusinessBrainIndexEntry } from './readBusinessBrainIndex';
 
 /** A page that matches a search, with the words of its body around the match. */
@@ -20,7 +19,7 @@ const { mostPagesFound } = businessBrainReadLimits;
 
 /**
  * The organisation's pages that match the words, best first, as search_business_brain (migration 0158)
- * ranks them; null while that migration has not run yet.
+ * ranks them.
  */
 export async function searchBusinessBrain(
 	supabase: SupabaseClient,
@@ -33,7 +32,7 @@ export async function searchBusinessBrain(
 
 /**
  * The organisation's pages in the parts named that match the words, best first, as
- * search_business_brain_parts (migration 0167) ranks them; null while that migration has not run yet.
+ * search_business_brain_parts (migration 0167) ranks them.
  */
 export async function searchBusinessBrainParts(
 	supabase: SupabaseClient,
@@ -47,7 +46,6 @@ export async function searchBusinessBrainParts(
 
 function matchesOf(answer: { data: unknown; error: unknown }): BusinessBrainPageMatch[] | null {
 	const { data, error } = answer;
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	return ((data ?? []) as SearchRow[]).map(matchOf);
 }

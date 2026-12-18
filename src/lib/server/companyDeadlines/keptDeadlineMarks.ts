@@ -1,13 +1,11 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { DeadlineMark, MarkedDeadline } from '$lib/data/companyDeadlines/deadlineMarks';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 const marksTable = 'company_deadline_marks';
 
-/** Every deadline of the organisation warned of or marked done; none until migration 0339 has run. */
+/** Every deadline of the organisation warned of or marked done. */
 export async function findDeadlineMarks(supabase: SupabaseClient, organisationId: string): Promise<DeadlineMark[]> {
 	const { data, error } = await supabase.from(marksTable).select('deadline_key, due_on, warned_on, done_at').eq('organisation_id', organisationId);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data.map((row) => ({
 		deadlineKey: String(row.deadline_key),

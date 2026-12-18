@@ -1,4 +1,6 @@
 <script lang="ts">
+	import AgentGreetingState from '$lib/components/admin/phoneLines/AgentGreetingState.svelte';
+	import AgentPushList from '$lib/components/admin/phoneLines/AgentPushList.svelte';
 	import ClosureForm from '$lib/components/admin/phoneLines/ClosureForm.svelte';
 	import PhoneLineDetails from '$lib/components/admin/phoneLines/PhoneLineDetails.svelte';
 	import PhoneLineForm from '$lib/components/admin/phoneLines/PhoneLineForm.svelte';
@@ -27,7 +29,7 @@
 		<PageTitle>Phone lines</PageTitle>
 		<p class="text-ink-muted">
 			Each client line YBT runs: the company it answers for, the mailbox its calls go to, how it is answered, who
-			rings first and who callers may be put through to. A line rings the team first only once its number sends its calls to
+			rings first and who callers may be put through to. A changed greeting reaches Ellie only once an administrator approves its push, and never over a change made in Vapi meanwhile. A line rings the team first only once its number sends its calls to
 			YBT; until then the live line runs as it did.
 		</p>
 	</div>
@@ -35,6 +37,7 @@
 	{#each lines as line (line.id)}
 		<DashboardPanel title={`${line.lineCode}, ${line.name}`} isPadded>
 			<PhoneLineDetails {line} />
+			<div class="mt-4"><AgentGreetingState {line} /></div>
 			<details class="mt-4">
 				<summary class="cursor-pointer font-display text-sm font-semibold text-ink-subtle">Change how it rings the team</summary>
 				<div class="pt-4"><RingingForm {line} /></div>
@@ -49,6 +52,9 @@
 		<PhoneLineForm companies={data.companies} />
 	</DashboardPanel>
 	{#if hasLines}
+		<DashboardPanel title="Pushes to Ellie" isPadded>
+			<AgentPushList pushes={data.pushes} />
+		</DashboardPanel>
 		<DashboardPanel title="Latest calls" isPadded>
 			<RecentCallsTable calls={data.calls} />
 		</DashboardPanel>

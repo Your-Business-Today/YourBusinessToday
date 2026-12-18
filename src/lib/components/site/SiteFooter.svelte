@@ -1,6 +1,7 @@
 <script lang="ts">
 	import BrandWordmark from './BrandWordmark.svelte';
 	import NewsletterFooterSignUp from '$lib/components/newsletter/NewsletterFooterSignUp.svelte';
+	import { whatWeHaveBuiltLabel, whatWeHaveBuiltPath } from '$lib/data/builtProducts';
 	import { caseStudyPath } from '$lib/data/caseStudies';
 	import { companyDetails } from '$lib/data/companyDetails';
 	import { complaintsLabel, complaintsPath } from '$lib/data/complaintsHandling';
@@ -35,6 +36,9 @@
 			</a>
 			<a href={caseStudyPath} class="text-sm text-ink-subtle transition hover:text-ink">
 				Case study
+			</a>
+			<a href={whatWeHaveBuiltPath} class="text-sm text-ink-subtle transition hover:text-ink">
+				{whatWeHaveBuiltLabel}
 			</a>
 			<a href={taxCalculatorPath} class="text-sm text-ink-subtle transition hover:text-ink">
 				{taxCalculatorLabel}

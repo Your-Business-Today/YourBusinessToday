@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { businessBrainPartKinds, businessBrainReadLimits, type BusinessBrainPartKind } from '$lib/data/businessBrainRules';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { readAnswerInScope, type DomainScope, type ScopeFilter } from './domainScope';
 
 /** One page as the index lists it: enough to choose which pages to read. */
@@ -65,16 +64,9 @@ async function readIndexOfScope(
 
 const inUseFilter: ScopeFilter = ['retired_at', 'is', null];
 
-/** The scope's pages still in use, by title; every page until 0460 has run, since none can be retired before it. */
+/** The scope's pages still in use, by title. */
 async function readPagesInUse(supabase: SupabaseClient, scope: DomainScope, pagesWanted: ScopeFilter) {
-	const listed = (keepingFilters: ScopeFilter[]) =>
-		readAnswerInScope(scope, (filter) => listedPages(supabase, scope.organisationId, [pagesWanted, filter, ...keepingFilters]));
-	try {
-		return await listed([inUseFilter]);
-	} catch (failure) {
-		if (!isSchemaNotYetMigrated(failure)) throw failure;
-		return listed([]);
-	}
+	return readAnswerInScope(scope, (filter) => listedPages(supabase, scope.organisationId, [pagesWanted, filter, inUseFilter]));
 }
 
 function listedPages(supabase: SupabaseClient, organisationId: string, filters: ScopeFilter[]) {

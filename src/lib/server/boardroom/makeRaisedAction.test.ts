@@ -80,11 +80,9 @@ describe('an action raised becomes a task on its project or a to-do on its owner
 		expect(board.todos[0]).not.toHaveProperty('organisation_id');
 	});
 
-	it('still raises the to-do, without its company, while the company column is not there yet', async () => {
+	it('fails on a missing company column rather than raise the to-do without its company', async () => {
 		board.todoError = companyNotYetMigrated;
-		await make(tellTheBank, 'made-todo');
-		expect(board.todos).toHaveLength(1);
-		expect(board.todos[0]).not.toHaveProperty('organisation_id');
+		await expect(make(tellTheBank, 'made-todo')).rejects.toBe(companyNotYetMigrated);
 	});
 
 	it('leaves one already made with that id as it is, and lets any other failure be told', async () => {

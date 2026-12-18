@@ -43,6 +43,7 @@ export function describePhoneLine(line: PhoneLine): string {
 		`- Company: ${line.companyName} (organisationId ${line.organisationId})`,
 		`- Mailbox: ${line.mailbox}`,
 		`- Greeting: ${line.greeting}`,
+		`- Greeting the voice agent was last known to hold: ${line.greetingKnownOnAgent ?? 'not read yet'}`,
 		...ringingLines(line.ringing),
 		...closureLines(line.closures),
 		...teamMailboxLines(line.teamMailboxes),

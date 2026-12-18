@@ -41,7 +41,8 @@ const sectionsKeptOnTheMainSite = new Set([
 	'terms',
 	'upload',
 	'vision',
-	'what-we-do'
+	'what-we-do',
+	'what-we-have-built'
 ]);
 
 /** A directory named by a matcher stands for every section the matcher takes: a company's page is under Leads or Clients. */

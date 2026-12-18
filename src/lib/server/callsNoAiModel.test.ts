@@ -1,18 +1,10 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { sourceFilesUnder } from '$lib/server/testing/sourceFilesUnder';
 
 const sourceFolder = 'src';
 const thisTest = 'src/lib/server/callsNoAiModel.test.ts';
 const forbiddenReferences = ['ANTHROPIC_API_KEY', 'api.anthropic.com', '@anthropic-ai/'];
-
-function sourceFilesUnder(folder: string): string[] {
-	return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
-		const path = join(folder, entry.name);
-		if (entry.isDirectory()) return sourceFilesUnder(path);
-		return [relative('.', path)];
-	});
-}
 
 function referencesIn(path: string): string[] {
 	const source = readFileSync(path, 'utf8');

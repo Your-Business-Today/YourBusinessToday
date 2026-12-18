@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { InvoiceQuoteSource, QuoteInvoicing } from '$lib/data/quotes/quoteInvoicing';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const quoteInvoicingTable = 'lead_quote_invoicings';
 export const quoteScheduleTable = 'lead_quote_billing_schedules';
@@ -21,7 +20,6 @@ function parseQuoteInvoicing(row: InvoicingRow): QuoteInvoicing {
 /** What a version raised, or null when it has raised nothing yet. */
 export async function findQuoteInvoicing(supabase: SupabaseClient, leadQuoteId: string): Promise<QuoteInvoicing | null> {
 	const { data, error } = await supabase.from(quoteInvoicingTable).select(invoicingColumns).eq('lead_quote_id', leadQuoteId).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error !== null) throw error;
 	return data === null ? null : parseQuoteInvoicing(data as unknown as InvoicingRow);
 }
@@ -43,7 +41,6 @@ export async function findInvoiceQuoteSource(supabase: SupabaseClient, organisat
 		.eq('organisation_id', organisationId)
 		.eq('invoice_id', invoiceId)
 		.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error !== null) throw error;
 	const quote = data === null ? null : (data as unknown as SourceRow).lead_quotes;
 	if (quote === null || quote.clients === null) return null;

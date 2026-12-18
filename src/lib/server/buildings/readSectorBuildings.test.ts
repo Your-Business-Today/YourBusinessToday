@@ -25,8 +25,8 @@ describe("the largest buildings of a sector with what is known in each", () => {
 		]);
 	});
 
-	it('answers with no buildings until the buildings migration has run', async () => {
+	it('fails on a missing buildings table rather than answer with no buildings', async () => {
 		buildingsRead.mockRejectedValue({ code: '42P01' });
-		expect(await readSectorBuildings(premisesTableOf(held), 'patch-1', ['KT6'], 'KT6 5')).toEqual([]);
+		await expect(readSectorBuildings(premisesTableOf(held), 'patch-1', ['KT6'], 'KT6 5')).rejects.toMatchObject({ code: '42P01' });
 	});
 });

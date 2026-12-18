@@ -1,7 +1,6 @@
 import { draftDeletionCertificate } from '$lib/data/leadNo/deletionCertificate';
 import { parseLeadMaterialCounts, type LeadMaterialCounts } from '$lib/data/leadNo/leadMaterial';
 import { leadNoStandingKinds, leadNoStandingOf, type LeadNoStanding } from '$lib/data/leadNo/leadNoStanding';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { readLeadNoFacts, readLeadOrganisation, type LeadOrganisation } from './readLeadNoFacts';
 import type { ClientStage } from '$lib/data/clientLifecycle';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -25,11 +24,10 @@ export async function readLeadNo(service: SupabaseClient, lead: LeadNamed, today
 	return { ...reading, certificate };
 }
 
-/** What the lead holds with us, counted; null while migration 0490 has not run. */
+/** What the lead holds with us, counted. */
 export async function countLeadMaterial(service: SupabaseClient, clientId: string, organisation: LeadOrganisation | null): Promise<LeadMaterialCounts | null> {
 	const parameters = { p_client_id: clientId, p_organisation_id: organisation?.id ?? null };
 	const { data, error } = await service.rpc('lead_material_counts', parameters);
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	return parseLeadMaterialCounts(data);
 }

@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getMainRunsForProject } from '$lib/server/mainRuns/getMainRunsForProject';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { Project } from '$lib/server/projects/projectRecord';
 import type { PullRequestEvent } from '$lib/server/deploys/readPullRequestEvent';
 
@@ -26,7 +25,6 @@ export async function awaitMergeDeploy(
 		},
 		{ onConflict: 'task_id,commit_sha', ignoreDuplicates: true }
 	);
-	if (isSchemaNotYetMigrated(error)) return false;
 	if (error) throw error;
 	return true;
 }

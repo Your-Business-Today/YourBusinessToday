@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { sumMoney } from '$lib/data/books/money';
 import type { PayRun, PayRunEntry } from '$lib/data/books/payRuns/payRun';
 import { drawnUpRun, liveRunStatuses, type PayRunStatus } from '$lib/data/books/payRuns/payRunRules';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const payRunsTable = 'books_pay_runs';
 export const payRunBillsTable = 'books_pay_run_bills';
@@ -36,11 +35,10 @@ async function readRunBills(supabase: SupabaseClient, runIds: string[]): Promise
 	return data as PayRunBillRow[];
 }
 
-/** The organisation's pay runs, the latest day first, each with its bills; none before 0343 has run. */
+/** The organisation's pay runs, the latest day first, each with its bills. */
 export async function findPayRuns(supabase: SupabaseClient, organisationId: string): Promise<PayRun[]> {
 	const query = supabase.from(payRunsTable).select(runColumns).eq('organisation_id', organisationId);
 	const { data, error } = await query.order('pay_on', { ascending: false }).order('drawn_up_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const rows = data as PayRunRow[];
 	const billRows = await readRunBills(supabase, rows.map((row) => row.id));

@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 /**
  * Makes the task's assignees exactly the people given. Only the people joining are written and
@@ -59,9 +58,7 @@ async function addAssignees(
 	if (assignedBy === null) return insertAssigneeRows(supabase, rows);
 	const signedRows = rows.map((row) => ({ ...row, assigned_by: assignedBy }));
 	const { error } = await supabase.from('task_assignees').insert(signedRows);
-	if (error === null) return;
-	if (!isSchemaNotYetMigrated(error)) throw error;
-	await insertAssigneeRows(supabase, rows);
+	if (error) throw error;
 }
 
 async function insertAssigneeRows(supabase: SupabaseClient, rows: Record<string, string>[]): Promise<void> {

@@ -24,12 +24,12 @@ describe('findLatestSummaryOfRoom', () => {
 		expect(lookingFor).toHaveBeenCalledWith('room_id', 'finance');
 	});
 
-	it('answers none when the room has no catch-up, and while migration 0276 has not run', async () => {
+	it('answers none when the room has no catch-up', async () => {
 		expect(await findLatestSummaryOfRoom(answering({ data: null, error: null }), 'finance')).toBeNull();
-		expect(await findLatestSummaryOfRoom(answering({ data: null, error: { code: '42P01' } }), 'finance')).toBeNull();
 	});
 
-	it('fails on any other failure, rather than hide it', async () => {
+	it('fails on any failure, a missing table too, rather than hide it', async () => {
 		await expect(findLatestSummaryOfRoom(answering({ data: null, error: { code: '57014' } }), 'finance')).rejects.toMatchObject({ code: '57014' });
+		await expect(findLatestSummaryOfRoom(answering({ data: null, error: { code: '42P01' } }), 'finance')).rejects.toMatchObject({ code: '42P01' });
 	});
 });

@@ -1,4 +1,5 @@
 import { fail } from '@sveltejs/kit';
+import { accountStandingActions } from './accountStandingActions';
 import { buildModelActions } from './buildModelActions';
 import { deleteUserAccount } from '$lib/server/admin/deleteUserAccount';
 import { getAdminUserList } from '$lib/server/admin/getAdminUserList';
@@ -7,8 +8,6 @@ import { passwordActions } from './passwordActions';
 import { readWaysBackIn } from '$lib/server/secondStepRecoveries/readWaysBackIn';
 import { wayBackInActions } from './wayBackInActions';
 import { requireAdmin } from '$lib/server/admin/requireAdmin';
-import { setAccountRestriction } from '$lib/server/admin/setAccountRestriction';
-import { setStaffAccess } from '$lib/server/admin/setStaffAccess';
 import { findStripeEventsToCheck } from '$lib/server/billing/stripeEventsToCheck';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import type { Actions, PageServerLoad } from './$types';
@@ -28,26 +27,7 @@ export const actions: Actions = {
 	...passwordActions,
 	...buildModelActions,
 	...wayBackInActions,
-	setRestriction: async ({ locals, request }) => {
-		await requireAdmin(locals);
-		const formData = await request.formData();
-		const targetEmail = String(formData.get('targetEmail') ?? '');
-		const shouldRestrict = String(formData.get('shouldRestrict')) === 'true';
-		if (targetEmail === '') return fail(400, { message: 'A user is required.' });
-		await setAccountRestriction(locals.supabase, targetEmail, shouldRestrict);
-		const restrictionState = shouldRestrict ? 'restricted' : 'unrestricted';
-		return { message: `${targetEmail} is now ${restrictionState}.` };
-	},
-	setStaff: async ({ locals, request }) => {
-		await requireAdmin(locals);
-		const formData = await request.formData();
-		const targetEmail = String(formData.get('targetEmail') ?? '');
-		const shouldBeStaff = String(formData.get('shouldBeStaff')) === 'true';
-		if (targetEmail === '') return fail(400, { message: 'A user is required.' });
-		await setStaffAccess(locals.supabase, targetEmail, shouldBeStaff);
-		const staffState = shouldBeStaff ? 'now staff' : 'no longer staff';
-		return { message: `${targetEmail} is ${staffState}.` };
-	},
+	...accountStandingActions,
 	deleteUser: async ({ locals, request }) => {
 		await requireAdmin(locals);
 		const formData = await request.formData();
