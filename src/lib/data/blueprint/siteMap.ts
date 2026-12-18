@@ -36,6 +36,3 @@ export function screenAtRoute(siteMap: SiteMap, route: string): Screen | undefin
 	return siteMap.screens.find((screen) => routeShape(screen.route) === shape);
 }
 
-export function screensOfEntity(siteMap: SiteMap, entityName: string): Screen[] {
-	return siteMap.screens.filter((screen) => screen.entityName === entityName);
-}
