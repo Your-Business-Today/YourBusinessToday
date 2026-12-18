@@ -1,5 +1,7 @@
 import { agendaFromChase } from './agendaFromChase';
 import { agendaFromOwes } from './agendaFromOwes';
+import { agendaFromSaid } from './agendaFromSaid';
+import { getSaidToPerson } from '$lib/server/saidToYou/getSaidToPerson';
 import { longTermGoalItems } from './boardItems';
 import { getActiveProjectIds } from './activeProjects';
 import { getChaseList } from '$lib/server/mcp/actions/chaseList';
@@ -32,13 +34,15 @@ export async function buildAgenda(caller: McpCaller, focus: AgendaFocus, now: Da
 	const { person } = owes;
 	const { ownedProjectIds } = caller;
 	const isManager = ownedProjectIds.length > 0;
-	const [chase, record, everyActiveProjectId] = await Promise.all([
+	const saidReading = { person, projectIds: companyScope.projectIds, isStaff: caller.isStaff };
+	const [chase, record, everyActiveProjectId, said] = await Promise.all([
 		isManager ? getChaseList(caller, false, companyScope) : null,
 		getConversationRecord(caller.supabase, person.accountIds, dayOf(now.getTime())),
-		getActiveProjectIds(caller.supabase, caller.accountId)
+		getActiveProjectIds(caller.supabase, caller.accountId),
+		getSaidToPerson(caller.supabase, saidReading, now)
 	]);
 	const activeProjectIds = everyActiveProjectId.filter((projectId) => isProjectWithinScope(projectId, companyScope));
-	const owedItems = agendaFromOwes(owes);
+	const owedItems = [...agendaFromOwes(owes), ...agendaFromSaid(said)];
 	const board = await loadAgendaBoard(caller.supabase, projectIdsToLoad(activeProjectIds, owedItems));
 	const activeBoard = boardOnProjects(board, activeProjectIds);
 	const chaseItems = chase === null ? [] : agendaFromChase(chase);

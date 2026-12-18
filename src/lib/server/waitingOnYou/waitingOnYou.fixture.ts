@@ -42,6 +42,7 @@ const goals = [{ id: 'second-shop', title: 'Open a second shop', projectId: shop
 const todos = [todo('glue', 'Buy wood glue', workshop, null), todo('hygiene', 'Renew the food hygiene certificate', null, harbourview), todo('dentist', 'Book the dentist', null, null)];
 const inputRequest = { id: 'cut-list', documentId: 'cut-list-doc', askedOf: mira.id, askedBy: tomas.id, question: 'Which oak?', answer: null, answeredAt: null, createdAt: '2026-11-02T00:00:00Z' };
 const keptDocument = { document: { title: 'Cut list', owner: { kind: 'project', id: workshop.id } }, reached: { name: workshop.name } };
+const said = [{ reason: 'answer', subjectKind: 'task', subjectId: 'vice', subjectTitle: 'FIX: bench vice slips', taskStatus: 'done', projectId: workshop.id, projectName: workshop.name, authorAccountId: tomas.id, authorName: tomas.name, body: 'Mira, fixed.', createdAt: '2026-12-02T09:00:00Z', latestId: 'said-vice', count: 1 }];
 const isOn = (projectIds: string[]) => (record: { projectId: string }) => projectIds.includes(record.projectId);
 const isMira = (accountId: string) => accountId === mira.id;
 const ifMira = <Found>(accountId: string, found: Found[]) => (isMira(accountId) ? found : []);
@@ -71,3 +72,4 @@ export const documentModule = { reachableDocument: async () => keptDocument };
 export const organisationModule = { getOrganisation: async (_: unknown, id: string) => companies.find((organisation) => organisation.id === id) ?? null };
 export const underModule = { getProjectsUnderOrganisations: async (_: unknown, ids: string[]) => projects.filter(({ organisation }) => ids.includes(organisation.id)) };
 export const organisationsOfModule = { getOrganisationsOfProjects: async (_: unknown, ids: string[]) => new Map(ids.map((id) => [id, organisationOf(id)])) };
+export const saidModule = { getSaidToPerson: async (_: unknown, reading: { person: { accountId: string }; projectIds: string[] }) => ifMira(reading.person.accountId, said).filter(isOn(reading.projectIds)) };

@@ -2,6 +2,7 @@ import { atCompany, companyHeading, companySpanLine, noCompanyTodoSection } from
 import { companyParts, isAcrossCompanies, todosOnNoCompany } from '$lib/server/owed/companyParts';
 import { countYbtSummary, ybtSummaryWithin, type YbtSummary } from './ybtSummary';
 import { describeChaseList } from './describeChaseList';
+import { describeSaidToYou } from './describeSaidToYou';
 import { describeSummary } from './describeSummary';
 import { summaryWalkthrough } from './summaryWalkthrough';
 import { todoLine } from './describeTodos';
@@ -22,6 +23,7 @@ export function describeYbtSummary(whole: YbtSummary, groups: CompanyScope[], sc
 }
 
 function summarySections(share: YbtSummary, viewerId: string): string[] {
-	const { waiting, todos, owed, chase } = share;
-	return [...describeSummary({ waiting, todos, owed, viewerId }), '', ...describeChaseList(chase, viewerId)];
+	const { waiting, todos, owed, saidToYou, chase } = share;
+	const summary = describeSummary({ waiting, todos, owed, viewerId });
+	return [...summary, '', ...describeSaidToYou(saidToYou), ...describeChaseList(chase, viewerId)];
 }

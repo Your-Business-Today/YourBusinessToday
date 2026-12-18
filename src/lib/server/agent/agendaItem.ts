@@ -1,15 +1,16 @@
 import type { GoalHorizon } from '$lib/data/goalHorizon';
 
 /**
- * What the YBT agent can raise with a person, one at a time: an ask of each kind, a task in their
- * name, a to-do they promised on a task, one on their own list, or someone to chase. Never work to
+ * What the YBT agent can raise with a person, one at a time: an ask of each kind, what was said to
+ * them and not yet seen, a task in their name, a to-do they promised on a task, one on their own list, or someone to chase. Never work to
  * build: building is Claude's, picked up from the queue, and never a person's.
  */
-export type AgendaKind = 'information' | 'setup' | 'task' | 'promise' | 'todo' | 'chase' | 'goal';
+export type AgendaKind = 'information' | 'setup' | 'said' | 'task' | 'promise' | 'todo' | 'chase' | 'goal';
 
 export const agendaKinds = {
 	information: 'information',
 	setup: 'setup',
+	said: 'said',
 	task: 'task',
 	promise: 'promise',
 	todo: 'todo',
@@ -19,9 +20,9 @@ export const agendaKinds = {
 
 /**
  * The order the agent works through, after every bug and the quick answers: information, setup,
- * tasks, promises, to-dos and chasing; a long term goal to make current comes after everything.
+ * what was said to them, tasks, promises, to-dos and chasing; a long term goal to make current comes after everything.
  */
-export const agendaKindOrder: AgendaKind[] = ['information', 'setup', 'task', 'promise', 'todo', 'chase', 'goal'];
+export const agendaKindOrder: AgendaKind[] = ['information', 'setup', 'said', 'task', 'promise', 'todo', 'chase', 'goal'];
 
 /** The kinds that ask only a quick answer of the person, a yes, a no or a fact, so they come first. */
 export const quickAnswerKinds: AgendaKind[] = ['information', 'setup'];
@@ -29,6 +30,7 @@ export const quickAnswerKinds: AgendaKind[] = ['information', 'setup'];
 export const agendaKindLabels: Record<AgendaKind, string> = {
 	information: 'Information to give',
 	setup: 'Something to set up',
+	said: 'Said to you, not seen yet',
 	task: 'A task in your name',
 	promise: 'Something you promised',
 	todo: 'On your own list',
@@ -37,7 +39,7 @@ export const agendaKindLabels: Record<AgendaKind, string> = {
 };
 
 /** The kinds the person owes themselves: raised on every active project they are on, or on hold or closed when asked. */
-export const owedKinds: AgendaKind[] = ['information', 'setup', 'task', 'promise', 'todo'];
+export const owedKinds: AgendaKind[] = ['information', 'setup', 'said', 'task', 'promise', 'todo'];
 
 /** What an item is said on: a goal or a task. */
 export const subjectKinds = { goal: 'goal', task: 'task' } as const;

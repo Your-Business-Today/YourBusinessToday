@@ -26,6 +26,7 @@ vi.mock('$lib/server/mcp/actions/documentPeople', async () => (await fixture()).
 vi.mock('$lib/server/organisations/getOrganisation', async () => (await fixture()).organisationModule);
 vi.mock('$lib/server/organisations/getProjectsUnderOrganisations', async () => (await fixture()).underModule);
 vi.mock('$lib/server/organisations/getOrganisationsOfProjects', async () => (await fixture()).organisationsOfModule);
+vi.mock('$lib/server/saidToYou/getSaidToPerson', async () => (await fixture()).saidModule);
 
 const [listWaitingOnMe] = waitingActions;
 const countedHeading = /\((\d+)\)/;
@@ -84,7 +85,7 @@ describe('the Waiting on you page and list_waiting_on_me', () => {
 		expectSameAsConnector(ledgerPage, await connectorFor(mira.id, { organisationId: ledgerline.id }));
 		expectSameAsConnector(harbourPage, await connectorFor(mira.id, { organisationId: harbourview.id }));
 		expect(headingsOf(ledgerPage)).toEqual([null]);
-		expect(panelKeysOf(ledgerPage)).toEqual(['asks-information', 'documentInput', 'todos', 'assigned', 'followUps', 'named']);
+		expect(panelKeysOf(ledgerPage)).toEqual(['asks-information', 'saidToYou', 'documentInput', 'todos', 'assigned', 'followUps', 'named']);
 		expect(panelKeysOf(harbourPage)).toEqual(['tasklessGoals', 'asks-setup', 'todos', 'assigned', 'named']);
 	});
 
