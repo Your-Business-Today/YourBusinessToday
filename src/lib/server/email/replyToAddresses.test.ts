@@ -10,7 +10,8 @@ const whereRepliesGo = {
 	theSellersCompanyEmailInTheBooks: ['seller.email'],
 	theProspectWhoBookedTheMeeting: ['meeting.toEmail'],
 	theReplyAddressTheSiteReceives: ['replyAddress'],
-	theProspectWhoReplied: ['reply.fromEmail']
+	theProspectWhoReplied: ['reply.fromEmail'],
+	theMailboxOfThePhoneLineCalled: ['addressing.to']
 };
 
 const repliesByEmail: Record<string, string[]> = {
@@ -20,6 +21,7 @@ const repliesByEmail: Record<string, string[]> = {
 	'src/lib/server/documentSigning/completeSigning.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/documentSigning/sendSigningLink.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/leadNo/sendDeletionCertificate.ts': whereRepliesGo.theConsultingMailbox,
+	'src/lib/server/phoneLines/callEmails/sendCallEmail.ts': whereRepliesGo.theMailboxOfThePhoneLineCalled,
 	'src/lib/server/newsletter/newsletterEmail.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/preOnboarding/meetingInviteEmail.ts': [...whereRepliesGo.theConsultingMailbox, ...whereRepliesGo.theProspectWhoBookedTheMeeting],
 	'src/lib/server/preOnboarding/preOnboardingEmail.ts': whereRepliesGo.theConsultingMailbox,
