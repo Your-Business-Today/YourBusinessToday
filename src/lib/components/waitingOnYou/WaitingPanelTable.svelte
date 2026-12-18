@@ -29,5 +29,5 @@
 			{#if panel.canMarkSeen}<RecordsCell kind="actions"><SeenForm subjectKey={row.key} label={seenLabel} /></RecordsCell>{/if}
 		{/snippet}
 	</RecordsTable>
-	{#if canSeeEverything}<SeenForm subjectKey={null} label={seenEverythingLabel} />{/if}
+	{#if canSeeEverything}<div class="flex justify-end p-4"><SeenForm subjectKey={null} label={seenEverythingLabel} /></div>{/if}
 </DashboardPanel>
