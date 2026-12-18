@@ -1,4 +1,5 @@
 import { adminAgreement, adminPhoneLinesAgreement } from './admin';
+import { adminDdbAgreement, adminDdbTranscriptAgreement } from './adminDdb';
 import { booksAgreements } from './booksPagesAgreed';
 import { companyBrainAgreement, organisationBrainAgreement } from './brainHomePages';
 import { businessBrainPageAgreement } from './businessBrainPage';
@@ -36,6 +37,8 @@ export const agreedPages: PageAgreement[] = [
 	secondStepAgreement,
 	adminAgreement,
 	adminPhoneLinesAgreement,
+	adminDdbAgreement,
+	adminDdbTranscriptAgreement,
 	businessBrainPageAgreement,
 	organisationBrainAgreement,
 	companyBrainAgreement

@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
+import { ringingLine } from '$lib/data/phoneLines/ringingLine.fixture';
 
 const log = vi.hoisted(() => ({ reached: vi.fn(), outcome: vi.fn(), answeredBy: vi.fn(async () => null as string | null) }));
 const agent = vi.hoisted(() => ({ script: vi.fn(async () => '<Response><Connect/></Response>' as string | null) }));
@@ -25,26 +25,7 @@ const call = { callSid: 'CA01', caller: '+447700900999', lineNumber: '+447700900
 const tuesdayMorning = new Date('2026-12-15T09:30:00Z');
 const saturday = new Date('2026-12-19T10:00:00Z');
 
-const line: PhoneLine = {
-	id: 'line',
-	lineCode: '2041',
-	number: '+447700900141',
-	name: 'Harbour Lane Reception 2041',
-	organisationId: 'company',
-	companyName: 'Harbour Lane Consulting',
-	mailbox: 'hello@harbourlane.example',
-	greeting: 'Hello.',
-	putThroughPeople: [{ id: 'p1', name: 'Office phone', number: '+447700900150', whenToUse: 'Office.', isRungFirst: true }],
-	teamMailboxes: [],
-	ringing: {
-		ringSeconds: 20,
-		opensAt: '08:00',
-		closesAt: '16:00',
-		missedCallGreeting: 'Sorry the team could not get to the phone.',
-		voiceAgentNumberId: 'number',
-		voiceAgentAssistantId: 'assistant'
-	}
-};
+const line = ringingLine;
 
 beforeEach(() => {
 	vi.clearAllMocks();

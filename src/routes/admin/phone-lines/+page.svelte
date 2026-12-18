@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ClosureForm from '$lib/components/admin/phoneLines/ClosureForm.svelte';
 	import PhoneLineDetails from '$lib/components/admin/phoneLines/PhoneLineDetails.svelte';
 	import PhoneLineForm from '$lib/components/admin/phoneLines/PhoneLineForm.svelte';
 	import PutThroughForm from '$lib/components/admin/phoneLines/PutThroughForm.svelte';
@@ -53,6 +54,9 @@
 		</DashboardPanel>
 		<DashboardPanel title="Add someone callers may be put through to" isPadded>
 			<PutThroughForm {lines} />
+		</DashboardPanel>
+		<DashboardPanel title="Close a line for some days" isPadded>
+			<ClosureForm {lines} />
 		</DashboardPanel>
 		<DashboardPanel title="Give a team its own mailbox" isPadded>
 			<TeamMailboxForm {lines} />

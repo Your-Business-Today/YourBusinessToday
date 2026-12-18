@@ -35,7 +35,7 @@ export const booksSuppliersAgreement: PageAgreement = {
 
 export const booksSupplierAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]',
-	agreed: "One supplier: its bills and statements, its CIS status as HMRC gave it, its CIS statement for each tax month, its group and email, and the emails triaged under it from the organisation's mailboxes.",
+	agreed: "One supplier: its bills and statements, its CIS status as HMRC gave it, where its verification with HMRC stands, its CIS statement for each tax month, its group and email, and the emails triaged under it from the organisation's mailboxes.",
 	visits: [
 		{
 			name: 'a subcontractor paid net',

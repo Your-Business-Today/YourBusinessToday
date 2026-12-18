@@ -1,11 +1,13 @@
 <script lang="ts">
 	import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
 	import { ringingWords } from '$lib/data/phoneLines/callWords';
+	import ClosureList from './ClosureList.svelte';
 	import PutThroughList from './PutThroughList.svelte';
 
 	let { line }: { line: PhoneLine } = $props();
 
 	const ringing = $derived(line.ringing);
+	const closures = $derived(line.closures);
 </script>
 
 <div class="flex flex-col gap-4">
@@ -27,6 +29,12 @@
 		<dt class="text-ink-subtle">Missed-call greeting</dt>
 		<dd class="text-ink">{ringing.missedCallGreeting}</dd>
 	</dl>
+	{#if closures.length > 0}
+		<div class="flex flex-col gap-1">
+			<h3 class="font-display text-sm font-semibold text-ink-subtle">Closed, Ellie answering every call</h3>
+			<ClosureList {closures} />
+		</div>
+	{/if}
 	<div class="flex flex-col gap-1">
 		<h3 class="font-display text-sm font-semibold text-ink-subtle">Callers may be put through to</h3>
 		<PutThroughList people={line.putThroughPeople} />

@@ -77,3 +77,4 @@ A button or connector call whose work waits on an outside service or takes minut
 - Project types, such as customer portal, and the reference project of each: `docs/project-types.md`.
 - A business that opens itself from the Connect your Claude page, and how it is held to its own business: `docs/self-declared-businesses.md`.
 - A lead that never signs: its No, the certificate of deletion and the Delete a person presses: `docs/leads-that-never-sign.md`.
+- DDB, the transcripts of the Juno live streams a code-review agent will learn from, on the admin pages and the connector: `docs/ddb.md`.

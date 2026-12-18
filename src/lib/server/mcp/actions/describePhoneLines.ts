@@ -1,5 +1,5 @@
-import { ringingWords } from '$lib/data/phoneLines/callWords';
-import type { PhoneLine, PhoneLineRinging, PutThroughPerson, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
+import { closureWords, ringingWords } from '$lib/data/phoneLines/callWords';
+import type { PhoneLine, PhoneLineClosure, PhoneLineRinging, PutThroughPerson, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
 
 function describePutThrough(person: PutThroughPerson): string {
 	const ringsFirst = person.isRungFirst ? ', rings first' : '';
@@ -30,6 +30,12 @@ function teamMailboxLines(teamMailboxes: TeamMailbox[]): string[] {
 	return ['- Team mailboxes, the line mailbox copied in:', ...teamMailboxes.map(describeTeamMailbox)];
 }
 
+function closureLines(closures: PhoneLineClosure[]): string[] {
+	if (closures.length === 0) return [];
+	const describeClosure = (closure: PhoneLineClosure) => `  - ${closureWords(closure)} (closureId ${closure.id})`;
+	return ['- Closed, Ellie answering every call:', ...closures.map(describeClosure)];
+}
+
 /** One line as the connector tells it: what it is, where its calls go and who callers may be put through to. */
 export function describePhoneLine(line: PhoneLine): string {
 	return [
@@ -38,6 +44,7 @@ export function describePhoneLine(line: PhoneLine): string {
 		`- Mailbox: ${line.mailbox}`,
 		`- Greeting: ${line.greeting}`,
 		...ringingLines(line.ringing),
+		...closureLines(line.closures),
 		...teamMailboxLines(line.teamMailboxes),
 		...putThroughLines(line.putThroughPeople)
 	].join('\n');

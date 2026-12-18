@@ -8,4 +8,8 @@ export const load: PageServerLoad = async ({ locals, params, parent }) => {
 	return readCisReturnOnPage(locals.supabase, booksOrganisation.id, params.taxMonth);
 };
 
-export const actions = { markCisReturnFiled: pressing(cisPresses.markCisReturnFiled) } satisfies Actions;
+export const actions = {
+	markCisReturnFiled: pressing(cisPresses.markCisReturnFiled),
+	sendCisReturnToHmrc: pressing(cisPresses.sendCisReturnToHmrc),
+	checkCisReturnWithHmrc: pressing(cisPresses.checkCisReturnWithHmrc)
+} satisfies Actions;

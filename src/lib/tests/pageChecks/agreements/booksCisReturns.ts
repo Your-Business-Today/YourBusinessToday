@@ -24,7 +24,7 @@ export const booksCisReturnsAgreement: PageAgreement = {
 
 export const booksCisReturnAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/books/cis/[taxMonth]',
-	agreed: 'One tax month’s CIS300: each subcontractor paid with its gross, materials and deduction, what is due to HMRC and by when, and marking it filed.',
+	agreed: 'One tax month’s CIS300: each subcontractor paid with its gross, materials and deduction, what is due to HMRC and by when, where it stands with HMRC once sent through its Transaction Engine, the press that sends it with its declarations and asks HMRC for its answer, and marking it filed.',
 	visits: [
 		{
 			name: 'a month over, with a subcontractor paid',

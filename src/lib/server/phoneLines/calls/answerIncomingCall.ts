@@ -11,6 +11,7 @@ import { AgentOpenings, voiceAgentScript } from './voiceAgentHandover';
 function ringingScript(line: PhoneLine, origin: string): string {
 	const { ringing } = line;
 	return ringTheTeamScript({
+		lineNumber: line.number,
 		numbers: ringGroupOf(line),
 		ringSeconds: ringing.ringSeconds ?? 0,
 		afterRingingAddress: callStepAddress(origin, CallSteps.afterRinging),
