@@ -1,9 +1,8 @@
 <script lang="ts">
+	import AgentPushDecision from './AgentPushDecision.svelte';
 	import EmptyState from '$lib/components/site/EmptyState.svelte';
-	import SubmitButton from '$lib/components/site/SubmitButton.svelte';
-	import { dangerButtonClasses, primaryButtonClasses } from '$lib/components/site/formStyles';
 	import { formatUkDateTime } from '$lib/data/britishDate';
-	import { agentPushFields, type AgentPush } from '$lib/data/phoneLines/agentPush';
+	import type { AgentPush } from '$lib/data/phoneLines/agentPush';
 	import { agentPushChangeWords, agentPushOutcomeWords } from '$lib/data/phoneLines/agentPushWords';
 
 	let { pushes }: { pushes: AgentPush[] } = $props();
@@ -21,18 +20,7 @@
 					<p class="text-sm text-ink-muted">Asked {formatUkDateTime(push.askedAt)}</p>
 					{#if push.note !== null}<p class="text-sm text-ink-muted">{push.note}</p>{/if}
 				</div>
-				{#if push.outcome === null}
-					<div class="flex flex-wrap gap-3">
-						<form method="POST" action="?/approveAgentPush">
-							<input type="hidden" name={agentPushFields.pushId} value={push.id} />
-							<SubmitButton class={primaryButtonClasses} savingLabel="Pushing…">Approve and push</SubmitButton>
-						</form>
-						<form method="POST" action="?/declineAgentPush">
-							<input type="hidden" name={agentPushFields.pushId} value={push.id} />
-							<SubmitButton class={dangerButtonClasses} savingLabel="Declining…">Decline</SubmitButton>
-						</form>
-					</div>
-				{/if}
+				{#if push.outcome === null}<AgentPushDecision pushId={push.id} />{/if}
 			</li>
 		{/each}
 	</ul>

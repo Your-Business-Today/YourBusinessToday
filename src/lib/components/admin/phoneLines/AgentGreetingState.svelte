@@ -7,7 +7,8 @@
 
 	let { line }: { line: PhoneLine } = $props();
 
-	const isAgentHeld = $derived(line.ringing.voiceAgentAssistantId !== null);
+	const ringing = $derived(line.ringing);
+	const isAgentHeld = $derived(ringing.voiceAgentAssistantId !== null);
 	const known = $derived(line.greetingKnownOnAgent);
 	const canPush = $derived(isAgentHeld && hasGreetingToPush(line));
 </script>
