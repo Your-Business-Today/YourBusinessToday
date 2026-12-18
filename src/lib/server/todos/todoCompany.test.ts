@@ -46,25 +46,20 @@ function firstOf(answer: { data: unknown[] | null; error: unknown }) {
 	return { data: answer.data?.[0] ?? null, error: answer.error };
 }
 
-describe('the to-dos read before migration 0329 has run', () => {
-	it('reads every to-do as carrying no company of its own', async () => {
-		const database = { hasCompanyColumn: false, asked: [] };
-		const [todo] = await getTodosOwnedBy(supabaseOver(database), 'ruth');
-		expect(todo).toMatchObject({ title: 'Renew the van insurance', organisationId: null, organisationName: null });
-		expect(database.asked).toHaveLength(2);
-		expect((await getTodo(supabaseOver(database), 'todo-1'))?.organisationId).toBeNull();
-	});
-
-	it('saves a to-do given no company', async () => {
-		const database = { hasCompanyColumn: false, asked: [] };
-		const place = { ownerAccountId: 'ruth', projectId: null, taskId: null };
-		const todo = await addTodo(supabaseOver(database), place, { title: 'Renew the van insurance' }, 'ruth');
-		expect(todo.organisationId).toBeNull();
-	});
-
-	it('reads the company once the column is there, and nothing when the table itself is not', async () => {
+describe('the company a to-do carries', () => {
+	it('reads the company with the to-do', async () => {
 		const [todo] = await getTodosOwnedBy(supabaseOver({ hasCompanyColumn: true, asked: [] }), 'ruth');
 		expect(todo).toMatchObject({ organisationId: 'org-1', organisationName: 'Lantern Press' });
-		expect(await getTodosOwnedBy(supabaseOver({ hasCompanyColumn: false, hasTable: false, asked: [] }), 'ruth')).toEqual([]);
+		expect((await getTodo(supabaseOver({ hasCompanyColumn: true, asked: [] }), 'todo-1'))?.organisationId).toBe('org-1');
+	});
+
+	it('fails on a missing column or table rather than read the to-dos as carrying none, or as none at all', async () => {
+		await expect(getTodosOwnedBy(supabaseOver({ hasCompanyColumn: false, asked: [] }), 'ruth')).rejects.toBe(undefinedColumn);
+		await expect(getTodosOwnedBy(supabaseOver({ hasCompanyColumn: true, hasTable: false, asked: [] }), 'ruth')).rejects.toBe(undefinedTable);
+	});
+
+	it('fails to save a to-do while the company column is missing', async () => {
+		const place = { ownerAccountId: 'ruth', projectId: null, taskId: null };
+		await expect(addTodo(supabaseOver({ hasCompanyColumn: false, asked: [] }), place, { title: 'Renew the van insurance' }, 'ruth')).rejects.toBe(undefinedColumn);
 	});
 });

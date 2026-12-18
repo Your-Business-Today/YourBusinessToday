@@ -11,7 +11,7 @@ export async function getTodosByTask(supabase: SupabaseClient, taskIds: string[]
 async function readTodosUnder(supabase: SupabaseClient, taskIds: string[]): Promise<Todo[]> {
 	const { data, error } = await supabase.from('todos').select(todoColumns).in('task_id', taskIds).order('created_at', { ascending: true });
 	if (error) throw error;
-	return ((data ?? []) as Record<string, unknown>[]).map(parseTodoRecord);
+	return ((data ?? []) as unknown as Record<string, unknown>[]).map(parseTodoRecord);
 }
 
 function todosKeyedByTask(todos: Todo[]): Record<string, Todo[]> {

@@ -1,5 +1,3 @@
-import { recordOwnError } from '$lib/server/projectErrors/ownErrorLog';
-
 const PostgresErrorCode = {
 	UndefinedTable: '42P01',
 	UndefinedColumn: '42703',
@@ -38,6 +36,8 @@ function messageOf(failure: unknown): string {
  */
 export async function isWaitingOnMigration(failure: unknown, reader: string): Promise<boolean> {
 	if (!isSchemaNotYetMigrated(failure)) return false;
+	// Loaded on a wait alone, so the readers every request runs do not carry the service client's settings with them.
+	const { recordOwnError } = await import('$lib/server/projectErrors/ownErrorLog');
 	await recordOwnError(`Waiting on a migration: ${messageOf(failure)}`, reader);
 	return true;
 }

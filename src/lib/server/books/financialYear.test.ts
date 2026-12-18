@@ -45,13 +45,8 @@ describe('findFinancialYear', () => {
 		});
 	});
 
-	it('reads the start month alone as before while migration 0218 has not run', async () => {
-		const answers = [
-			{ data: null, error: columnNotThereYet },
-			{ data: { financial_year_start_month: 8 }, error: null }
-		];
-		const { supabase, selected } = settingsAnswering(answers);
-		expect(await findFinancialYear(supabase, organisation)).toEqual({ startMonth: 8, firstPeriod: null });
-		expect(selected).toEqual(['financial_year_start_month, first_period_start, first_period_end', 'financial_year_start_month']);
+	it('fails on a missing column rather than read the start month alone', async () => {
+		const { supabase } = settingsAnswering([{ data: null, error: columnNotThereYet }]);
+		await expect(findFinancialYear(supabase, organisation)).rejects.toBe(columnNotThereYet);
 	});
 });

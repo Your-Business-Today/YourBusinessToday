@@ -18,8 +18,8 @@ describe('listWhiteboardsOfRoom', () => {
 		]);
 	});
 
-	it('answers none while migration 0278 has not run, since the room asks on every visit', async () => {
+	it('fails on a missing table rather than answer none', async () => {
 		const missing = { code: '42P01', message: 'relation "public.chat_whiteboards" does not exist' };
-		expect(await listWhiteboardsOfRoom(readerGetting({ data: null, error: missing }), 'finance')).toEqual([]);
+		await expect(listWhiteboardsOfRoom(readerGetting({ data: null, error: missing }), 'finance')).rejects.toMatchObject(missing);
 	});
 });

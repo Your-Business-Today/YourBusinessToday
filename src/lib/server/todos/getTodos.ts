@@ -24,7 +24,7 @@ export async function getUntakenTodos(supabase: SupabaseClient, projectIds: stri
 export async function getTodo(supabase: SupabaseClient, todoId: string): Promise<Todo | null> {
 	const { data, error } = await supabase.from('todos').select(todoColumns).eq('id', todoId).maybeSingle();
 	if (error) throw error;
-	return data === null ? null : parseTodoRecord(data as Record<string, unknown>);
+	return data === null ? null : parseTodoRecord(data as unknown as Record<string, unknown>);
 }
 
 function readTodos({ data, error }: { data: unknown; error: unknown }): Todo[] {
