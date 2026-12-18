@@ -1,4 +1,5 @@
-import { adminAgreement, adminPhoneLinesAgreement } from './admin';
+import { adminAgreement } from './admin';
+import { adminPhoneLinesAgreement } from './adminPhoneLines';
 import { adminCompanyMailAgreement } from './adminCompanyMail';
 import { adminDdbAgreement, adminDdbTranscriptAgreement } from './adminDdb';
 import type { PageAgreement } from './pageAgreement';
