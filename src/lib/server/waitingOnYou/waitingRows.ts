@@ -7,6 +7,9 @@ import { todoStatusLabels } from '$lib/data/todo';
 import type { GlobalTask } from '$lib/server/projects/getGlobalTaskPage';
 import type { InputWaiting } from '$lib/server/mcp/actions/describeInputWaiting';
 import type { OwedTasks } from '$lib/server/mcp/actions/owedTasks';
+import type { SaidToYou } from '$lib/server/saidToYou/saidToYouRecord';
+import { saidDetail } from '$lib/server/mcp/actions/describeSaidToYou';
+import { seenSubjectKey } from '$lib/data/seenSubjectKey';
 import type { TasklessGoal } from '$lib/server/goals/getTasklessGoalsRaisedBy';
 import type { Todo } from '$lib/server/todos/todoRecord';
 import type { WaitingQuestion } from '$lib/server/conversations/waitingQuestion';
@@ -29,6 +32,11 @@ export function inputWaitingRow(waiting: InputWaiting): WaitingRow {
 	return { key: requestId, title: documentTitle, href: documentsHrefOf(owner), place: ownerName, detail };
 }
 
+export function saidToYouRow(entry: SaidToYou): WaitingRow {
+	const { subjectTitle, projectName } = entry;
+	return { key: seenSubjectKey(entry), title: subjectTitle, href: askSubjectPath(entry), place: projectName, detail: saidDetail(entry) };
+}
+
 export function todoRow(todo: Todo): WaitingRow {
 	const { id, title, status, dueDate } = todo;
 	const due = dueDate === null ? '' : `, due ${formatBritishDate(dueDate)}`;
@@ -46,8 +54,8 @@ const subjectPaths: Record<WaitingQuestion['subjectKind'], (projectId: string, s
 	task: taskPathOf
 };
 
-function askSubjectPath(question: WaitingQuestion): string {
-	const { subjectKind, subjectId, projectId } = question;
+function askSubjectPath(subject: Pick<WaitingQuestion, 'subjectKind' | 'subjectId' | 'projectId'>): string {
+	const { subjectKind, subjectId, projectId } = subject;
 	return subjectPaths[subjectKind](projectId, subjectId);
 }
 

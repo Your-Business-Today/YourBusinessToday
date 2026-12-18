@@ -7,6 +7,7 @@ import { legalPageAgreements } from './hostingPages';
 import { legacyArchiveAgreements } from './legacyArchiveAgreements';
 import { migrationWaitPageAgreements } from './migrationWaitPages';
 import { notificationsAgreement } from './notifications';
+import { waitingOnYouAgreement } from './waitingOnYou';
 import { organisationAgreements } from './organisationPagesAgreed';
 import { projectAgreements } from './projectPagesAgreed';
 import { publicSitePageAgreements } from './publicSitePages';
@@ -33,6 +34,7 @@ export const agreedPages: PageAgreement[] = [
 	...tradeReadyAgreements,
 	...workflowMapAgreements,
 	notificationsAgreement,
+	waitingOnYouAgreement,
 	organisationDocumentAgreement,
 	signerPageAgreement,
 	accountAgreement,

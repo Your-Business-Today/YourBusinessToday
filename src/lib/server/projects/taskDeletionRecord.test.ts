@@ -7,7 +7,7 @@ const baseSchemaFiles = ['docs/sql/base-schema.sql', 'docs/sql/fix-everything.sq
 const recordFunction = 'function public.keep_record_of_deleted_task()';
 const linkToTask = /references\s+(?:public\.)?tasks\b/gi;
 const tableOpened = /(?:create table(?: if not exists)?|alter table(?: only)?)\s+(?:public\.)?(\w+)/gi;
-const notHistory = ['notifications', 'task_upload_grants'];
+const notHistory = ['notifications', 'said_to_you_sightings', 'task_upload_grants'];
 const addItToTheCopy = 'hangs off a task: copy it in keep_record_of_deleted_task in a new migration, or name it here as not history';
 
 function statementsOf(file: string): string {

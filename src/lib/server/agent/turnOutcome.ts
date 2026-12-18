@@ -18,6 +18,7 @@ export const turnOutcomeOrder: TurnOutcome[] = Object.values(turnOutcomes);
 export const outcomesByKind: Record<AgendaKind, TurnOutcome[]> = {
 	information: [turnOutcomes.answered, turnOutcomes.promised, turnOutcomes.snoozed],
 	setup: [turnOutcomes.answered, turnOutcomes.promised, turnOutcomes.snoozed],
+	said: [turnOutcomes.done, turnOutcomes.answered, turnOutcomes.snoozed],
 	task: [turnOutcomes.started, turnOutcomes.finished, turnOutcomes.promised, turnOutcomes.answered, turnOutcomes.snoozed],
 	promise: [turnOutcomes.done, turnOutcomes.snoozed],
 	todo: [turnOutcomes.done, turnOutcomes.snoozed],

@@ -31,6 +31,12 @@ describe('where an answer is recorded', () => {
 		expect(turnDelegation(item({}), answer({ outcome: 'snoozed', text: null }))).toBeNull();
 	});
 
+	it('marks what was said to the person seen on its goal or task, and posts their reply there', () => {
+		const said = item({ key: 'said:t1', kind: 'said' });
+		expect(turnDelegation(said, answer({ outcome: 'done', text: null }))).toEqual({ actionName: 'mark_said_to_me_seen', input: { taskId: 't1' } });
+		expect(turnDelegation(said, answer({}))).toEqual({ actionName: 'post_message', input: { taskId: 't1', body: 'Yes' } });
+	});
+
 	it('refuses an answer that has no goal or task to go on', () => {
 		expect(turnDelegation(item({ subjectId: null }), answer({}))).toContain('Nothing was recorded');
 	});
