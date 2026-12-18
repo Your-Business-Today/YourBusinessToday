@@ -9,6 +9,7 @@ import { migrationWaitPageAgreements } from './migrationWaitPages';
 import { notificationsAgreement } from './notifications';
 import { organisationAgreements } from './organisationPagesAgreed';
 import { projectAgreements } from './projectPagesAgreed';
+import { publicSitePageAgreements } from './publicSitePages';
 import { salesAgreements } from './salesPagesAgreed';
 import { accountAgreement, secondStepAgreement } from './secondStep';
 import { signerPageAgreement } from './signerPage';
@@ -26,6 +27,7 @@ export const agreedPages: PageAgreement[] = [
 	...staffAgreements,
 	...organisationAgreements,
 	...legalPageAgreements,
+	...publicSitePageAgreements,
 	...trustPageAgreements,
 	...legacyArchiveAgreements,
 	...tradeReadyAgreements,

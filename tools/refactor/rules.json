@@ -227,6 +227,7 @@
       "src/routes/connect/+page.server.ts",
       "src/routes/links/+page.server.ts",
       "src/routes/what-we-do/+page.server.ts",
+      "src/routes/what-we-have-built/+page.server.ts",
       "src/routes/privacy/+page.server.ts",
       "src/routes/complaints/+page.server.ts",
       "src/routes/promo/+page.server.ts",

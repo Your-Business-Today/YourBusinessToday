@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ClientBusinessCard from './ClientBusinessCard.svelte';
+	import { whatWeHaveBuiltLabel, whatWeHaveBuiltPath } from '$lib/data/builtProducts';
 	import { caseStudyBusinesses, caseStudyPath } from '$lib/data/caseStudies';
 </script>
 
@@ -17,11 +18,16 @@
 			<ClientBusinessCard {business} />
 		{/each}
 	</div>
-	<a
-		href={caseStudyPath}
-		class="mt-10 inline-block rounded border border-action px-6 py-2.5 font-display text-sm
-			text-action transition hover:bg-information-ground hover:text-ink"
-	>
-		Read the case study
-	</a>
+	<div class="mt-10 flex flex-wrap items-center gap-6">
+		<a
+			href={caseStudyPath}
+			class="inline-block rounded border border-action px-6 py-2.5 font-display text-sm
+				text-action transition hover:bg-information-ground hover:text-ink"
+		>
+			Read the case study
+		</a>
+		<a href={whatWeHaveBuiltPath} class="font-display text-sm text-action underline-offset-4 hover:underline">
+			{whatWeHaveBuiltLabel}
+		</a>
+	</div>
 </section>
