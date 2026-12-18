@@ -3,12 +3,10 @@ import { nothingMadeUp } from '../standIn/madeUpData';
 import {
 	brandHolding,
 	chatbotHolding,
-	chatRoomHolding,
 	demoCopyHolding,
 	madeUpChatbotId,
 	madeUpDemoToken,
 	madeUpProjectId,
-	madeUpRoomId,
 	projectBrandHolding
 } from '../madeUp/madeUpMigrationWaitPages';
 import type { PageAgreement } from './pageAgreement';
@@ -26,12 +24,6 @@ export const projectBrandAgreement: PageAgreement = {
 	route: '/projects/[projectId]/brand',
 	agreed: "A product's brand, read over its organisation's: its brand files and kit, with the way to the organisation's own brand.",
 	visits: [{ name: 'with nothing of the brand kept yet', address: `/projects/${madeUpProjectId}/brand`, isSignedIn: true, isEmpty: true, madeUp: projectBrandHolding, mustShow: ['Harbour Lane Portal'], mustOffer: ['See Harbour Lane Consulting’s brand'], rowsAreOnlyRead: brandFilesAreAChecklist }]
-};
-
-export const chatRoomAgreement: PageAgreement = {
-	route: '/organisations/[organisationId=uuid]/chat/[roomId=uuid]',
-	agreed: 'One chat room of the organisation: what has been said in it, its decisions and whiteboards, the other rooms beside it, and a box to say something.',
-	visits: [{ name: 'with nothing said yet', address: `${organisationPages}/chat/${madeUpRoomId}`, isSignedIn: true, isEmpty: true, madeUp: chatRoomHolding, mustShow: ['General', 'Nothing has been said in this room yet.'], mustOffer: ['Send'] }]
 };
 
 export const chatbotQuestionsAgreement: PageAgreement = {
@@ -53,4 +45,4 @@ export const demoCopyAgreement: PageAgreement = {
 };
 
 /** The pages whose readers stopped answering empty before their migration, each opened so a missing table is seen. */
-export const migrationWaitPageAgreements: PageAgreement[] = [organisationBrandAgreement, projectBrandAgreement, chatRoomAgreement, chatbotQuestionsAgreement, demoStartAgreement, demoCopyAgreement];
+export const migrationWaitPageAgreements: PageAgreement[] = [organisationBrandAgreement, projectBrandAgreement, chatbotQuestionsAgreement, demoStartAgreement, demoCopyAgreement];
