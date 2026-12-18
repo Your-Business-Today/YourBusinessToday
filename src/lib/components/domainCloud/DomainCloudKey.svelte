@@ -5,8 +5,8 @@
 	const kinds = Object.keys(areaKindNames) as SubdomainKind[];
 </script>
 
-<ul aria-label="What the colours mean" class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+<p aria-label="What the colours mean" class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
 	{#each kinds as kind (kind)}
-		<li class={areaKindInks[kind]}>{areaKindNames[kind]}</li>
+		<span class={areaKindInks[kind]}>{areaKindNames[kind]}</span>
 	{/each}
-</ul>
+</p>
