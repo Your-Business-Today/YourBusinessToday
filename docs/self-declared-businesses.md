@@ -15,3 +15,12 @@ While its row has no `linked_at`, the account is **held** to that organisation:
 - Its brain keeps at most the pages, files and file size in `selfDeclaredLimits.ts`.
 
 Its organisation is linked to no lead, so the lead's first-terms hold does not apply: its own acceptance was given on opening.
+
+## Staff put it on the Leads register
+
+Your Business Today's own Leads register shows the businesses still held in a *Connected by themselves* panel (`selfConnectedOnRegister`), each with the company, its number, who accepted the terms and when. A company already on the register is never joined to it by itself; staff choose one of two (`linkSelfConnectedBusiness.ts`, the page's `linkSelfConnected` and `addSelfConnectedAsLead`, the connector's `link_self_connected_business` and `add_self_connected_business_as_lead`, read with `list_self_connected_businesses`):
+
+- **Link it to a lead already on the register.** Its organisation becomes the lead's through `openLeadOrganisation`, with the brain it built. A lead that has its own organisation already is refused, since a company has one organisation.
+- **Add it as a new lead**, kept on Your Business Today's register with the source *Connected by themselves* (`self_connected`, 0504), then linked the same way.
+
+Either way `linked_at` and `linked_by` are set, so the account is no longer held or limited. Its organisation now belongs to a lead, but the first terms hold never applies to it (`firstTermsHold.ts`): it accepted the first terms for a business that connects by itself on opening.

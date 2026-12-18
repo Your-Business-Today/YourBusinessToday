@@ -50,7 +50,7 @@ A line's greeting is changed in YBT with *Set up the line*, but Ellie (the line'
 is pushed, as jewel-telephony's apply workflow did with its `apply-to-vapi` label:
 
 1. *Ask to push the greeting to Ellie* on the line (connector `ask_phone_line_agent_push`) records the push in
-   `phone_line_agent_pushes` (0504), with what Ellie was last known to say (`phone_lines.greeting_known_on_agent`).
+   `phone_line_agent_pushes` (0505), with what Ellie was last known to say (`phone_lines.greeting_known_on_agent`).
 2. An administrator presses *Approve and push* (`approve_phone_line_agent_push`) or *Decline*. Approving reads the
    assistant from Vapi and sends `firstMessage` alone, by `PATCH /assistant/<id>`, only when Ellie still says what YBT
    last knew. A greeting edited in the Vapi dashboard meanwhile is refused and nothing is sent; *Read Ellie's live

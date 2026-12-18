@@ -27,7 +27,7 @@ function parseAgentPush(row: Row): AgentPush {
 	};
 }
 
-/** The latest pushes to the lines' voice agents, those waiting for approval first; none before 0504 has run. */
+/** The latest pushes to the lines' voice agents, those waiting for approval first; none before 0505 has run. */
 export async function readAgentPushes(supabase: SupabaseClient): Promise<AgentPush[]> {
 	const { data, error } = await supabase.from('phone_line_agent_pushes').select(pushColumns).order('asked_at', { ascending: false }).limit(latestPushCount);
 	if (isSchemaNotYetMigrated(error)) return [];

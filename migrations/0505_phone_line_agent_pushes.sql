@@ -1,4 +1,4 @@
--- 0504: a change to a line's greeting is pushed to the voice agent (Ellie, on Vapi) only once an administrator
+-- 0505: a change to a line's greeting is pushed to the voice agent (Ellie, on Vapi) only once an administrator
 -- approves it, and only where the agent still holds what YBT last knew.
 --
 -- Story of task ccc497bc, under 7d333a07: jewel-telephony's apply workflow, run from YBT. Only the fields that changed

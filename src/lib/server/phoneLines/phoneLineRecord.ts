@@ -9,7 +9,7 @@ export const phoneLineColumns =
 	'team_mailboxes:phone_line_team_mailboxes(team, mailbox), ' +
 	'closures:phone_line_closures(id, first_day, last_day, reason)';
 
-/** The same with what the line's voice agent was last known to hold (0504), for the page and the connector, not the call doors. */
+/** The same with what the line's voice agent was last known to hold (0505), for the page and the connector, not the call doors. */
 export const phoneLineWithAgentColumns = `${phoneLineColumns}, greeting_known_on_agent`;
 
 function rowsIn(value: unknown): Row[] {
