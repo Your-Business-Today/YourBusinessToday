@@ -14,7 +14,7 @@ export const invoiceDateChangesTable = 'books_invoice_date_changes';
 
 const dateChangeColumns = 'id, previous_issue_date, new_issue_date, previous_due_date, new_due_date, changed_by_name, changed_at';
 
-/** Every change of the invoice's date, the earliest first; none until migration 0328 has run. */
+/** Every change of the invoice's date, the earliest first. */
 export async function findInvoiceDateChanges(supabase: SupabaseClient, organisationId: string, invoiceId: string): Promise<InvoiceDateChange[]> {
 	const { data, error } = await supabase
 		.from(invoiceDateChangesTable)

@@ -7,7 +7,7 @@ export type AiFirstMapViewing = { organisationId: string; accountId: string };
 
 /**
  * Keeps the day an organisation's contact first saw its AI-first map. Only the first viewing is kept: a later one
- * changes nothing. Nothing is kept until migration 0480 has run.
+ * changes nothing.
  */
 export async function recordAiFirstMapSeen(service: SupabaseClient, viewing: AiFirstMapViewing): Promise<void> {
 	const row = { organisation_id: viewing.organisationId, seen_by: viewing.accountId };

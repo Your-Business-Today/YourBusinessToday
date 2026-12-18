@@ -23,7 +23,7 @@ const fromFiledRow = (row: FiledRow): FiledCisReturn => ({
 	markedFiledAt: row.marked_filed_at
 });
 
-/** Each tax month's return marked filed, by its tax month; none before 0452 has run. */
+/** Each tax month's return marked filed, by its tax month. */
 export async function findFiledCisReturns(supabase: SupabaseClient, organisationId: string): Promise<Map<TaxMonth, FiledCisReturn>> {
 	const filed = new Map<TaxMonth, FiledCisReturn>();
 	const columns = 'tax_month, subcontractor_count, gross, materials, deduction, marked_filed_by_name, marked_filed_at';

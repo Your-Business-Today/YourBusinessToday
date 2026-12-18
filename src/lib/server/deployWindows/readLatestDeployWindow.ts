@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { deployWindowColumns, parseDeployWindow } from './deployWindowRecord';
 import { deployWindowStarts, type DeployWindow, type DeployWindowHistory } from '$lib/data/deployWindow';
 
-/** The project's latest run of either kind and its latest timed window; neither until the migration runs. */
+/** The project's latest run of either kind and its latest timed window. */
 export async function readDeployWindowHistory(supabase: SupabaseClient, projectId: string): Promise<DeployWindowHistory> {
 	const [latest, lastTimed] = await Promise.all([
 		readLatestRun(supabase, projectId),
@@ -11,7 +11,7 @@ export async function readDeployWindowHistory(supabase: SupabaseClient, projectI
 	return { latest, lastTimed };
 }
 
-/** The project's most recent timed window, or null when none has run; none until the migration runs. */
+/** The project's most recent timed window, or null when none has run. */
 export async function readLatestTimedWindow(supabase: SupabaseClient, projectId: string): Promise<DeployWindow | null> {
 	const { data, error } = await latestRunsQuery(supabase, projectId).eq('started_by', deployWindowStarts.window).maybeSingle();
 	if (error) throw error;

@@ -4,9 +4,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 export type NewPostOfPiece = { organisationId: string; accountId: string; contentPieceId: string };
 
 /**
- * Keeps a new piece as the first channel of a post of its own, under the piece's own id, as migration 0188 copies
- * every piece kept before it. In the moments before that migration has run there is nowhere to keep the post yet,
- * and nothing is lost: the piece reads as a post of its own, and the migration's copy keeps its post when it runs.
+ * Keeps a new piece as the first channel of a post of its own, under the piece's own id, as migration 0188 copied
+ * every piece kept before it.
  */
 export async function keepPostOfPiece(supabase: SupabaseClient, { organisationId, accountId, contentPieceId }: NewPostOfPiece): Promise<void> {
 	const post = { id: contentPieceId, organisation_id: organisationId, created_by: accountId };

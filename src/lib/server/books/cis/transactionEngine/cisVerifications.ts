@@ -22,7 +22,7 @@ type VerificationRow = {
 	answered_at: string | null;
 };
 
-/** The supplier's latest verification with HMRC, or null when it has none or before 0502 has run. */
+/** The supplier's latest verification with HMRC, or null when it has none. */
 export async function findLatestCisVerification(supabase: SupabaseClient, organisationId: string, supplierId: string): Promise<CisVerification | null> {
 	const { data, error } = await supabase
 		.from(verificationsTable)

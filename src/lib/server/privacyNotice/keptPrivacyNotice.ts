@@ -6,7 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 export const privacyTables = { recordKinds: 'privacy_record_kinds', notices: 'organisation_privacy_notices' } as const;
 
-/** What the organisation says of every kind of record, a kind it has not said reading as not kept; none kept until migration 0357 has run. */
+/** What the organisation says of every kind of record, a kind it has not said reading as not kept. */
 export async function findPrivacyRecordKinds(supabase: SupabaseClient, organisationId: string): Promise<PrivacyRecordKindEntry[]> {
 	const { data, error } = await supabase.from(privacyTables.recordKinds).select('record_kind, is_kept, retention, shared_with').eq('organisation_id', organisationId);
 	if (error) throw error;

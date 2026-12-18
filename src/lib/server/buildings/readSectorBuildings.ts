@@ -6,14 +6,10 @@ import type { Building } from './buildingRecord';
 /** A building as a Claude reads it: the places it holds and the premises known in or beside it. */
 export type BuildingReading = { building: Building; knownNearby: string[] };
 
-/** The largest buildings of the sector with what is known in each, or none until the buildings migration has run. */
+/** The largest buildings of the sector with what is known in each. */
 export async function readSectorBuildings(supabase: SupabaseClient, patchId: string, outcodes: string[], sector: string): Promise<BuildingReading[]> {
-	try {
-		const buildings = await listBuildingsForSector(supabase, patchId, sector);
-		return await Promise.all(buildings.map((building) => readBuilding(supabase, outcodes, building)));
-	} catch (failure) {
-		throw failure;
-	}
+	const buildings = await listBuildingsForSector(supabase, patchId, sector);
+	return Promise.all(buildings.map((building) => readBuilding(supabase, outcodes, building)));
 }
 
 async function readBuilding(supabase: SupabaseClient, outcodes: string[], building: Building): Promise<BuildingReading> {

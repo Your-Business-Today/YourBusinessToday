@@ -18,7 +18,7 @@ type SubmissionRow = {
 	answered_at: string | null;
 };
 
-/** The latest sending of each tax month's return, by its tax month; none before 0501 has run. */
+/** The latest sending of each tax month's return, by its tax month. */
 export async function findCisReturnSubmissions(supabase: SupabaseClient, organisationId: string): Promise<Map<TaxMonth, CisReturnSubmission>> {
 	const latest = new Map<TaxMonth, CisReturnSubmission>();
 	const { data, error } = await supabase.from(submissionsTable).select('*').eq('organisation_id', organisationId).order('sent_at', { ascending: true });

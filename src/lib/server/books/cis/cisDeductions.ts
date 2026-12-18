@@ -29,14 +29,14 @@ const fromDeductionRow = (row: DeductionRow): KeptCisDeduction => ({
 	deduction: Number(row.deduction)
 });
 
-/** Every deduction the organisation's books keep; none before 0451 has run. */
+/** Every deduction the organisation's books keep. */
 export async function findCisDeductions(supabase: SupabaseClient, organisationId: string): Promise<KeptCisDeduction[]> {
 	const { data, error } = await supabase.from(cisDeductionsTable).select(deductionColumns).eq('organisation_id', organisationId);
 	if (error) throw error;
 	return (data as DeductionRow[]).map(fromDeductionRow);
 }
 
-/** The deduction kept on one bill, or null when none is; none before 0451 has run. */
+/** The deduction kept on one bill, or null when none is. */
 export async function findCisDeduction(supabase: SupabaseClient, organisationId: string, expenseId: string): Promise<KeptCisDeduction | null> {
 	const query = supabase.from(cisDeductionsTable).select(deductionColumns).eq('organisation_id', organisationId);
 	const { data, error } = await query.eq('expense_id', expenseId).maybeSingle();

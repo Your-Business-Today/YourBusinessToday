@@ -15,7 +15,7 @@ type SearchRow = {
 
 /**
  * The project's videos and documents that match the words, best first, as search_project_library (migration 0269)
- * ranks them; null while that migration has not run yet.
+ * ranks them.
  */
 export async function searchProjectLibrary(supabase: SupabaseClient, projectId: string, words: string): Promise<LibraryMatch[] | null> {
 	const search = { target_project: projectId, search_text: words, most_matches: LibrarySearchLimits.mostMatches };

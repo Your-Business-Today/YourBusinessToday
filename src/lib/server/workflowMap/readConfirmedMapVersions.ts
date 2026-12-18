@@ -7,7 +7,7 @@ export type ConfirmedMapVersion = MapConfirmation & { id: string; organisationId
 
 const confirmedColumns = 'version_id, confirmed_at, workflow_map_versions!inner(organisation_id, stage, version_number)';
 
-/** Every version of an organisation's maps its client confirmed, latest confirmation first; none before migration 0213. */
+/** Every version of an organisation's maps its client confirmed, latest confirmation first. */
 export async function readConfirmedMapVersions(supabase: SupabaseClient, organisationId: string): Promise<ConfirmedMapVersion[]> {
 	const { data, error } = await supabase
 		.from('workflow_map_confirmations')

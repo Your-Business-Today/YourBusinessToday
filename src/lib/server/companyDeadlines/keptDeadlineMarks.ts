@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 const marksTable = 'company_deadline_marks';
 
-/** Every deadline of the organisation warned of or marked done; none until migration 0339 has run. */
+/** Every deadline of the organisation warned of or marked done. */
 export async function findDeadlineMarks(supabase: SupabaseClient, organisationId: string): Promise<DeadlineMark[]> {
 	const { data, error } = await supabase.from(marksTable).select('deadline_key, due_on, warned_on, done_at').eq('organisation_id', organisationId);
 	if (error) throw error;

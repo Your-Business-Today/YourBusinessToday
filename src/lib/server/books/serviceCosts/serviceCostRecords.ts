@@ -26,7 +26,7 @@ const fromServiceCostRow = (row: ServiceCostRow): ServiceCostEntry => ({
 	billReference: row.bill_reference
 });
 
-/** The bills kept on the register that fall in the month, the earliest first; none before 0465 has run. */
+/** The bills kept on the register that fall in the month, the earliest first. */
 export async function findKeptServiceCosts(supabase: SupabaseClient, organisationId: string, month: MonthKey): Promise<ServiceCostEntry[]> {
 	const inRegister = supabase.from(serviceCostsTable).select(serviceCostColumns).eq('organisation_id', organisationId);
 	const inMonth = inRegister.gte('billed_on', monthStart(month)).lte('billed_on', monthEnd(month));

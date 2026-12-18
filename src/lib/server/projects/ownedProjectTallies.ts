@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { tallyOwnedProjectsInSite } from './tallyOwnedProjectsInSite';
 
 /** The current work on a project: a task under a long term goal counts toward none of these. */
 export type TaskTally = {

@@ -1,7 +1,7 @@
 import { ideasTable } from './keptIdeas';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-/** The projects moved to Ideas and not promoted since; none until migration 0368 has run. */
+/** The projects moved to Ideas and not promoted since. */
 export async function findProjectsHeldAsIdeas(supabase: SupabaseClient): Promise<Set<string>> {
 	const { data, error } = await supabase.from(ideasTable).select('project_id').is('promoted_at', null).not('project_id', 'is', null);
 	if (error) throw error;

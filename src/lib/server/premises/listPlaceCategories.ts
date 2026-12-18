@@ -10,9 +10,7 @@ export type PlaceCategoriesMatched = { categories: PlaceCategory[]; matchedCount
 /** As many categories as one answer to a Claude lists: a territory holds hundreds, and an answer has to fit one reply. */
 export const mostCategoriesListed = 100;
 
-const noneHeld: PlaceCategoriesMatched = { categories: [], matchedCount: 0 };
-
-/** The territory's categories of trading place whose name contains the word, the commonest first, counted by the database; none until its migration has run. */
+/** The territory's categories of trading place whose name contains the word, the commonest first, counted by the database. */
 export async function listPlaceCategories(supabase: SupabaseClient, patchId: string, word: string): Promise<PlaceCategoriesMatched> {
 	const held = supabase.rpc('patch_place_categories', { target_patch_id: patchId }, { count: 'exact' });
 	const containingWord = word === '' ? held : held.ilike('category', `%${literalInLike(word)}%`);

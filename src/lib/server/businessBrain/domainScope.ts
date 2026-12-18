@@ -40,7 +40,7 @@ function answerOf<Result extends { error: PostgrestError | null }>(answer: Resul
 	return answer;
 }
 
-/** The product column of a new page in the scope: none for the organisation's own, so it files before 0203 runs. */
+/** The product column of a new page in the scope: none for the organisation's own. */
 export function productColumnOf({ projectId }: Pick<DomainScope, 'projectId'>): { project_id?: string } {
 	return projectId === null ? {} : { project_id: projectId };
 }

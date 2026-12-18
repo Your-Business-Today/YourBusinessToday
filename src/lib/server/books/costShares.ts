@@ -31,7 +31,7 @@ export type CostShareMemberRow = {
 
 /**
  * Every shared cost in the organisation's books with the projects that share it, by the month each joined: its named
- * members, or every project live each month for one kept by rule, beside any cost centres named; none until the migration has run.
+ * members, or every project live each month for one kept by rule, beside any cost centres named.
  */
 export async function findCostShares(supabase: SupabaseClient, organisationId: string): Promise<CostShare[]> {
 	const [shares, members] = await Promise.all([

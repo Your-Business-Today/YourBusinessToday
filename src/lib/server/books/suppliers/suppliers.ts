@@ -14,7 +14,7 @@ const supplierColumns = 'id, name, supplier_group, email';
 
 const fromSupplierRow = (row: SupplierRow): Supplier => ({ id: row.id, name: row.name, group: row.supplier_group, email: row.email });
 
-/** Every supplier on the organisation's register, by name; none before 0341 has run. */
+/** Every supplier on the organisation's register, by name. */
 export async function findSuppliers(supabase: SupabaseClient, organisationId: string): Promise<Supplier[]> {
 	const { data, error } = await supabase.from(suppliersTable).select(supplierColumns).eq('organisation_id', organisationId).order('name');
 	if (error) throw error;

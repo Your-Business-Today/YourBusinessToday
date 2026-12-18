@@ -7,7 +7,7 @@ const quoteColumns =
 	'lead_quote_lines (position, name, delivers, timing, fee_basis, fee_amount, fee_note, ' +
 	'quantity, unit_price, discount_percent, income_account_id, cost_centre_id, vat_rate, vat_percent)';
 
-/** A company's quote: the version named, or the latest when none is; null when none is filed or the tables are not there yet. */
+/** A company's quote: the version named, or the latest when none is; null when none is filed. */
 export async function readLeadQuote(supabase: SupabaseClient, clientId: string, version: number | null = null): Promise<LeadQuote | null> {
 	const query = supabase.from('lead_quotes').select(quoteColumns).eq('client_id', clientId);
 	const chosen = version === null ? query.order('version', { ascending: false }) : query.eq('version', version);

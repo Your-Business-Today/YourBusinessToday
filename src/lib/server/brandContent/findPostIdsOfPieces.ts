@@ -1,8 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /**
- * The post each of the organisation's pieces is a channel of, by piece id. A piece on no post is left out, and so is
- * every piece in the moments before the posts' migration has run, so each reads as a post of its own.
+ * The post each of the organisation's pieces is a channel of, by piece id. A piece on no post is left out, so it reads
+ * as a post of its own.
  */
 export async function findPostIdsOfPieces(
 	supabase: SupabaseClient,

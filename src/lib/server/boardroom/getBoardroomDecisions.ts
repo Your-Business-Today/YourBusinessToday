@@ -11,7 +11,7 @@ import {
 } from './boardroomDecisionRecord';
 import { modelArticlesRule, noMeetingDecisions, type DecisionRule, type MeetingDecisions } from '$lib/data/boardroomDecision';
 
-/** The rule an organisation's directors last recorded from its own articles, or the model articles; undefined before 0189 has run. */
+/** The rule an organisation's directors last recorded from its own articles, or the model articles. */
 async function getRuleInForce(supabase: SupabaseClient, organisationId: string): Promise<DecisionRule | undefined> {
 	const { data, error } = await supabase
 		.from(boardDecisionTables.rules)
@@ -26,7 +26,7 @@ async function getRuleInForce(supabase: SupabaseClient, organisationId: string):
 
 /**
  * A meeting's decisions and every director's answer to them, which every director of the board reads, with the
- * rule a decision put now is decided by. Nothing at all until migration 0189 has run.
+ * rule a decision put now is decided by.
  */
 export async function getDecisionsOfMeeting(supabase: SupabaseClient, organisationId: string, meetingId: string): Promise<MeetingDecisions> {
 	const ruleInForce = await getRuleInForce(supabase, organisationId);

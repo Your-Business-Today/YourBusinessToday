@@ -33,7 +33,7 @@ export async function findLatestClose(supabase: SupabaseClient, organisationId: 
 	return data as CloseRow | null;
 }
 
-/** Where the books are closed to, and every shared cost's parts kept for the months closed; nothing closed until the migration has run. */
+/** Where the books are closed to, and every shared cost's parts kept for the months closed. */
 export async function findBooksClosing(supabase: SupabaseClient, organisationId: string, shares: CostShare[]): Promise<BooksClosing> {
 	const latest = await findLatestClose(supabase, organisationId);
 	if (latest === null) return nothingClosed;

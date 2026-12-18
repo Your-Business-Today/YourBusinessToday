@@ -16,8 +16,7 @@ function groupedByMessage(rows: ChatMessageFileRow[]): FilesByMessage {
 }
 
 /**
- * The files the named messages carry, read as the reader reads them. The open room reads them every five seconds, so
- * they answer none while migration 0275 has not run rather than close the room.
+ * The files the named messages carry, read as the reader reads them.
  */
 export async function readFilesOfMessages(supabase: SupabaseClient, messageIds: string[]): Promise<FilesByMessage> {
 	if (messageIds.length === 0) return new Map();

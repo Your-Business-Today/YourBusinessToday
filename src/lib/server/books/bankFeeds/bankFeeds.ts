@@ -35,7 +35,7 @@ type BankFeedRow = {
 	failure_told_at: string | null;
 };
 
-/** The organisation's feed, or null when none is connected, or the table is not there yet. */
+/** The organisation's feed, or null when none is connected. */
 export async function findBankFeed(supabase: SupabaseClient, organisationId: string): Promise<BankFeed | null> {
 	const { data, error } = await supabase.from(bankFeedsTable).select(bankFeedColumns).eq('organisation_id', organisationId).maybeSingle();
 	if (error !== null) throw error;

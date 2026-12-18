@@ -6,8 +6,7 @@ import type { NamedChatSummary } from '$lib/data/chat/chatSummaryRules';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /**
- * The latest catch-up written for the room, with who wrote it, or null when there is none; none either while
- * migration 0276 has not run, since the room's load asks on every visit. The writer is named through the service role,
+ * The latest catch-up written for the room, with who wrote it, or null when there is none. The writer is named through the service role,
  * as a message's author is.
  */
 export async function findLatestSummaryOfRoom(supabase: SupabaseClient, roomId: string): Promise<NamedChatSummary | null> {

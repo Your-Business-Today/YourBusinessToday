@@ -5,7 +5,7 @@ export const cisContractorsTable = 'books_cis_contractors';
 
 type ContractorRow = { employer_reference: string; accounts_office_reference: string; unique_taxpayer_reference: string };
 
-/** The organisation's own CIS references, or none kept yet; none before 0452 has run. */
+/** The organisation's own CIS references, or none kept yet. */
 export async function findCisContractor(supabase: SupabaseClient, organisationId: string): Promise<CisContractor> {
 	const query = supabase.from(cisContractorsTable).select('employer_reference, accounts_office_reference, unique_taxpayer_reference');
 	const { data, error } = await query.eq('organisation_id', organisationId).maybeSingle();

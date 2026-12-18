@@ -1,9 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { parseBuildModel, type BuildModelSettings } from '$lib/data/buildModels';
 
-const notYetSet: BuildModelSettings = { models: [], reviewModelId: '' };
-
-/** The build models in order of the work they take, and the one that reviews; empty until 0116 has run. */
+/** The build models in order of the work they take, and the one that reviews. */
 export async function getBuildModelSettings(supabase: SupabaseClient): Promise<BuildModelSettings> {
 	const models = await supabase
 		.from('build_models')

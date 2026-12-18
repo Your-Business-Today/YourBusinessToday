@@ -8,8 +8,7 @@ type PictureNeedRow = { id: string; needed: string | null; expectedFrom: string 
 
 /**
  * What each of the posts says of its picture, and the library items chosen for it in the order they were chosen, by post
- * id. A post nobody has said anything of is left out, and so is every post in the moments before the pictures' migration
- * has run, so each reads as one with nothing said.
+ * id. A post nobody has said anything of is left out, so it reads as one with nothing said.
  */
 export async function findPostPictures(supabase: SupabaseClient, organisationId: string, postIds: string[]): Promise<Map<string, PostPictures>> {
 	if (postIds.length === 0) return new Map();

@@ -1,7 +1,7 @@
-import { pageNotKeptYet, type PageKeeping } from '$lib/data/businessBrainPageKeeping';
+import type { PageKeeping } from '$lib/data/businessBrainPageKeeping';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-/** How the organisation's page is kept, or null when it has no page by that id; not kept yet until 0460 has run. */
+/** How the organisation's page is kept, or null when it has no page by that id. */
 export async function readPageKeeping(supabase: SupabaseClient, organisationId: string, pageId: string): Promise<PageKeeping | null> {
 	const { data, error } = await supabase
 		.from('business_brain_pages')

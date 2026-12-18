@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ExitStep } from '$lib/data/serviceEnding/exitSteps';
 import { exitStepColumns, exitStepTable, parseExitStepRow, type ExitStepRow } from './exitStepRecord';
 
-/** Every step taken for these confirmations, the earliest first; none while the migration has not run. */
+/** Every step taken for these confirmations, the earliest first. */
 export async function readExitStepsOf(service: SupabaseClient, confirmationIds: string[]): Promise<ExitStep[]> {
 	if (confirmationIds.length === 0) return [];
 	const query = service.from(exitStepTable).select(exitStepColumns).in('confirmation_id', confirmationIds);

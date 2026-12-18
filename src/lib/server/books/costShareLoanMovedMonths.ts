@@ -8,7 +8,7 @@ export type CostShareLoanPosting = { memberId: string; month: MonthKey; journalI
 
 type LoanPostingRow = { cost_share_member_id: string; month: string; journal_id: string; amount: number | string };
 
-/** Every month's part already moved onto a director's loan in the organisation's books; none until the migration has run. */
+/** Every month's part already moved onto a director's loan in the organisation's books. */
 export async function findLoanPostings(supabase: SupabaseClient, organisationId: string): Promise<CostShareLoanPosting[]> {
 	const { data, error } = await supabase
 		.from(costShareLoanPostingsTable)

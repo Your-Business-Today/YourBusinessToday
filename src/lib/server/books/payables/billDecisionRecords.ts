@@ -39,7 +39,7 @@ function fromDecisionRow(row: BillDecisionRow): BillDecisionRecord {
 	};
 }
 
-/** The latest decision on each bill asked about, by its cost's id; none before 0342 has run. */
+/** The latest decision on each bill asked about, by its cost's id. */
 export async function readLatestBillDecisions(supabase: SupabaseClient, organisationId: string, expenseIds: string[]): Promise<Map<string, BillDecisionRecord>> {
 	const latest = new Map<string, BillDecisionRecord>();
 	if (expenseIds.length === 0) return latest;

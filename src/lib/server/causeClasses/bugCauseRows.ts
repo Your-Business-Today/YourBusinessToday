@@ -14,7 +14,7 @@ export type BugCauseRow = {
 const bugCauseColumns = 'id, title, branch_name, status, cause_class_id, created_at, staged_at';
 const bugTitlePattern = 'FIX:%';
 
-/** Every top level FIX task of a project; none until migration 0297 has run. */
+/** Every top level FIX task of a project. */
 export async function getBugCauseRows(supabase: SupabaseClient, projectId: string): Promise<BugCauseRow[]> {
 	const { data, error } = await supabase
 		.from('tasks')

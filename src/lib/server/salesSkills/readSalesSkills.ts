@@ -4,7 +4,7 @@ import type { SalesSkill, SalesSkillVersion } from '$lib/data/salesSkills/salesS
 import { firstSalesSkillWording } from './firstWording/firstSalesSkillWording';
 import { parseSalesSkillRecord, salesSkillColumns, salesSkillTable } from './salesSkillRecord';
 
-/** Every wording a skill has had, latest first; none before 0334 has run. */
+/** Every wording a skill has had, latest first. */
 export async function readSavedWordings(supabase: SupabaseClient, key: SalesSkillKey): Promise<SalesSkillVersion[]> {
 	const { data, error } = await supabase
 		.from(salesSkillTable)

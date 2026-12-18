@@ -3,9 +3,7 @@ import { checkStates, type CheckState, type CommitCheck } from './commitCheck';
 
 export type RecordedCheck = { isRecorded: false } | { isRecorded: true; previousState: CheckState | null };
 
-const notYetMigrated: RecordedCheck = { isRecorded: false };
-
-/** Keeps how a check ended on its commit, and says how it stood before; nothing until its migration runs. */
+/** Keeps how a check ended on its commit, and says how it stood before. */
 export async function recordCommitCheck(
 	supabase: SupabaseClient,
 	projectId: string,

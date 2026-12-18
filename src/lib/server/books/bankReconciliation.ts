@@ -33,7 +33,7 @@ export async function readBankReconciliation(
 
 /**
  * The books' Bank account reconciled on the day of its statement's last line, for the front page of the books; null when
- * no statement has been brought in, the account cannot hold one, or the statement lines' table is not there yet.
+ * no statement has been brought in or the account cannot hold one.
  */
 export async function readBankStanding(supabase: SupabaseClient, organisationId: string): Promise<BankReconciliation | null> {
 	try {

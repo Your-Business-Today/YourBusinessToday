@@ -14,7 +14,7 @@ async function reversedPostingIds(supabase: SupabaseClient, postingIds: string[]
 	return new Set((data as Row[]).map((row) => String(row.posting_id)));
 }
 
-/** Every journal a period's filings posted, oldest first; none until migration 0365 has run. */
+/** Every journal a period's filings posted, oldest first. */
 export async function readPayPostings(supabase: SupabaseClient, payPeriodId: string): Promise<PayPosting[]> {
 	const { data, error } = await supabase
 		.from(payBooksTables.postings)

@@ -8,7 +8,7 @@ type TakeBackRow = { paid_on: string; amount: number | string; taken_back_at: st
 
 const takeBacksTable = 'books_invoice_payment_takebacks';
 
-/** The payments taken back off the invoice, the earliest taken back first; none until migration 0227 has run. */
+/** The payments taken back off the invoice, the earliest taken back first. */
 export async function findInvoicePaymentTakeBacks(supabase: SupabaseClient, organisationId: string, invoiceId: string): Promise<InvoicePaymentTakeBack[]> {
 	const { data, error } = await supabase
 		.from(takeBacksTable)

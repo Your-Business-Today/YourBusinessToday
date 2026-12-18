@@ -11,7 +11,7 @@ const foreignKeyViolation = '23503';
 
 type SourceRow = { match_kind: AzureCostMatchKind; match_value: string; cost_centre_id: string };
 
-/** Where each client's Azure cost is found and the cost centre it is kept in, named; none until migration 0313 has run. */
+/** Where each client's Azure cost is found and the cost centre it is kept in, named. */
 export async function findAzureCostSources(supabase: SupabaseClient, organisationId: string): Promise<AzureCostSource[]> {
 	const { data, error } = await supabase.from(azureCostSourcesTable).select('match_kind, match_value, cost_centre_id').eq('organisation_id', organisationId);
 	if (error !== null) throw error;

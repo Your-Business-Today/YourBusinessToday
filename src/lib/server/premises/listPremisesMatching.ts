@@ -19,7 +19,7 @@ const noneMatched: PremisesMatched = { premises: [], matchedCount: 0 };
 
 /**
  * The premises still trading in the patch's outcodes that fit the narrowing, the newest first, narrowed by the database itself.
- * Which premises arrived later is marked by migration 0251, and until it has run none has.
+ * Which premises arrived later is marked by migration 0251.
  */
 export async function listPremisesMatching(supabase: SupabaseClient, outcodes: string[], narrowing: PremisesNarrowing): Promise<PremisesMatched> {
 	if (outcodes.length === 0) return noneMatched;

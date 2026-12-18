@@ -7,7 +7,7 @@ const PostgresErrors = { foreignKeyViolation: '23503' } as const;
 
 type ItemCostCentreRow = { id: string; cost_centre_id: string };
 
-/** The cost centre each forecast item is kept against, by item; empty until the migration that keeps it has run. */
+/** The cost centre each forecast item is kept against, by item. */
 export async function findCashflowItemCostCentres(supabase: SupabaseClient, organisationId: string): Promise<Map<string, string>> {
 	const { data, error } = await supabase
 		.from(cashflowItemsTable)

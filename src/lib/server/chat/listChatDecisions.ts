@@ -8,7 +8,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 /** Which decisions are asked for: those raised in one room, or every one of the organisation. */
 type DecisionsAsked = { column: 'room_id' | 'organisation_id'; value: string };
 
-/** The latest decisions asked for, read as the reader reads them; none while migration 0277 has not run. */
+/** The latest decisions asked for, read as the reader reads them. */
 async function findDecisionsAsked(supabase: SupabaseClient, asked: DecisionsAsked): Promise<ChatDecision[]> {
 	const { data, error } = await supabase
 		.from(chatDecisionsTable)

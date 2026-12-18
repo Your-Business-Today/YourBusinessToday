@@ -4,7 +4,7 @@ import { parseContractPack } from './parseContractPack';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ContractPack } from '$lib/data/contractPack';
 
-/** The organisation's latest contract pack, or the one named; null when it has none or the tables are not there yet. */
+/** The organisation's latest contract pack, or the one named; null when it has none. */
 export async function readContractPack(supabase: SupabaseClient, organisationId: string, packId: string | null = null): Promise<ContractPack | null> {
 	const query = supabase.from(contractPackTable).select(packColumns).eq('organisation_id', organisationId);
 	const chosen = packId === null ? query.order('prepared_at', { ascending: false }) : query.eq('id', packId);

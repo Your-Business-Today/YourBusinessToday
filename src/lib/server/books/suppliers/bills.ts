@@ -7,7 +7,7 @@ type BillRow = { expense_id: string; reference: string; due_on: string | null; f
 
 const fromBillRow = (row: BillRow): BillDetails => ({ reference: row.reference, dueOn: row.due_on, fileUrl: row.file_url });
 
-/** The bill details of each cost asked about that has them, by its cost's id; none before 0341 has run. */
+/** The bill details of each cost asked about that has them, by its cost's id. */
 export async function findBills(supabase: SupabaseClient, organisationId: string, expenseIds: string[]): Promise<Map<string, BillDetails>> {
 	const bills = new Map<string, BillDetails>();
 	if (expenseIds.length === 0) return bills;

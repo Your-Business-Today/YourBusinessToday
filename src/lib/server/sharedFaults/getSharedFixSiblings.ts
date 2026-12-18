@@ -5,7 +5,7 @@ type SiblingRow = { id: string; title: string; status: string; project_id: strin
 
 const noSiblings: SharedFixSibling[] = [];
 
-/** The other FIXes of the same shared fault, on the other products of the type, by project name; none before 0401. */
+/** The other FIXes of the same shared fault, on the other products of the type, by project name. */
 export async function getSharedFixSiblings(supabase: SupabaseClient, taskId: string): Promise<SharedFixSibling[]> {
 	const own = await supabase.from('tasks').select('shared_fault_id').eq('id', taskId).maybeSingle();
 	if (own.error) throw own.error;

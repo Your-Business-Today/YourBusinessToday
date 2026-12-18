@@ -12,7 +12,7 @@ type ObligationRow = {
 	received_on: string | null;
 };
 
-/** The obligations HMRC last gave the organisation, latest period first; none before the table's migration has run. */
+/** The obligations HMRC last gave the organisation, latest period first. */
 export async function findVatObligations(supabase: SupabaseClient, organisationId: string): Promise<VatObligation[]> {
 	const query = supabase.from(obligationsTable).select('period_key, period_start, period_end, due_on, status, received_on');
 	const { data, error } = await query.eq('organisation_id', organisationId).order('period_start', { ascending: false });

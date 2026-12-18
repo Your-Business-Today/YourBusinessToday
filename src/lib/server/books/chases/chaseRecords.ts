@@ -47,7 +47,7 @@ function chaseOf(row: ChaseRow, invoiceIds: string[], printedOf: (invoiceId: str
 	return { id, ...said, ...promise, invoiceIds, invoiceNumbers: invoiceIds.map(printedOf) };
 }
 
-/** The chases on an organisation's register, or one customer's, latest first, each with the invoices it covers; none before 0346 has run. */
+/** The chases on an organisation's register, or one customer's, latest first, each with the invoices it covers. */
 export async function findChases(supabase: SupabaseClient, organisationId: string, asked: { customerId: string | null; invoicePrefix: string }): Promise<Chase[]> {
 	const rows = await selectChases(supabase, organisationId, asked.customerId);
 	const covered = await readCovered(supabase, rows.map((row) => row.id));

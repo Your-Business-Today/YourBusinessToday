@@ -58,7 +58,7 @@ function placedCompanyColumn(place: TodoPlace): Record<string, unknown> {
 	return { organisation_id: organisationId };
 }
 
-/** The company column, written only when a company is given or cleared, so a to-do without one is saved before migration 0329 runs. */
+/** The company column, written only when a company is given or cleared. */
 function companyColumn(holding: TodoHolding): Record<string, unknown> {
 	if (holding.organisationId === undefined) return {};
 	return { organisation_id: holding.organisationId };

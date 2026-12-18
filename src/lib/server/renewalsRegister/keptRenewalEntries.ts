@@ -35,7 +35,7 @@ export function columnsOf(fields: RenewalEntryFields): Record<string, unknown> {
 	};
 }
 
-/** Every row of the organisation's register, soonest to expire first; none until migration 0353 has run. */
+/** Every row of the organisation's register, soonest to expire first. */
 export async function findRenewalEntries(supabase: SupabaseClient, organisationId: string): Promise<RenewalEntry[]> {
 	const { data, error } = await supabase.from(entriesTable).select(entryColumns).eq('organisation_id', organisationId).order('expires_on');
 	if (error) throw error;

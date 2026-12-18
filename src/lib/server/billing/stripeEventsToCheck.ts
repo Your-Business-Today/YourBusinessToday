@@ -22,7 +22,7 @@ const nothing = 0;
 
 /**
  * Every Stripe event nobody has dealt with that the books could not finish by themselves, newest first: money that
- * matches no invoice, posting stopped on an error, and posting that never finished. None until migration 0182 has run.
+ * matches no invoice, posting stopped on an error, and posting that never finished.
  */
 export async function findStripeEventsToCheck(service: SupabaseClient, now: Date = new Date()): Promise<StripeEventToCheck[]> {
 	const unfinishedBefore = new Date(now.getTime() - minutesBeforeUnfinished * millisecondsInMinute).toISOString();

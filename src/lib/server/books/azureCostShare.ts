@@ -17,7 +17,7 @@ type AzureShareRow = { organisation_id: string; id: string; cost_centre_id: stri
 
 const fromRow = (row: AzureShareRow): AzureCostShare => ({ organisationId: row.organisation_id, costShareId: row.id, costCentreId: row.cost_centre_id });
 
-/** Every organisation's Azure shared cost, or one organisation's; none until migration 0313 has run. */
+/** Every organisation's Azure shared cost, or one organisation's. */
 export async function findAzureCostShares(supabase: SupabaseClient, organisationId: string | null = null): Promise<AzureCostShare[]> {
 	const query = supabase.from(CostShareTables.shares).select('organisation_id, id, cost_centre_id').eq('usage_read_from', UsageReadFrom.azure);
 	const { data, error } = organisationId === null ? await query : await query.eq('organisation_id', organisationId);

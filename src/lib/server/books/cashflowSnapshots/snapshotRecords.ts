@@ -19,7 +19,7 @@ const fromSnapshotRow = (row: SnapshotRow): CashflowSnapshot => ({
 	weeks: row.weeks
 });
 
-/** Every snapshot the organisation's books keep, latest first; none before 0350 has run. */
+/** Every snapshot the organisation's books keep, latest first. */
 export async function findCashflowSnapshots(supabase: SupabaseClient, organisationId: string): Promise<CashflowSnapshot[]> {
 	const { data, error } = await supabase.from(cashflowSnapshotsTable).select(snapshotColumns).eq('organisation_id', organisationId).order('week_of', { ascending: false });
 	if (error !== null) throw error;

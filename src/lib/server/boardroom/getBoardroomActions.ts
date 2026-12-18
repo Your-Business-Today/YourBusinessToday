@@ -35,8 +35,7 @@ async function standingsOf(raisings: ActionRaising[]): Promise<Record<string, st
 
 /**
  * A meeting's actions, how each was raised, and how each task or to-do made from them stands now. The standing is
- * read with the service role, after the director check every caller has passed, and gives only its status. Nothing
- * at all until migration 0194 has run.
+ * read with the service role, after the director check every caller has passed, and gives only its status.
  */
 export async function getActionsOfMeeting(supabase: SupabaseClient, meetingId: string): Promise<MeetingActions> {
 	const [actionRows, raisingRows] = await Promise.all([

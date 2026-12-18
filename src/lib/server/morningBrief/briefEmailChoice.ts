@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 const choicesTable = 'morning_brief_emails';
-const notChosen = false;
 
 /** One reader of one organisation's brief: the pair a choice to get it by email is kept for. */
 export type BriefReader = { organisationId: string; accountId: string };

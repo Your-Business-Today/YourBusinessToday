@@ -20,11 +20,7 @@ const unsentStates = [states.held, states.drafted];
  * them, or held saying why. An unsent confirmation for any other date is withdrawn. Read and written with the service key.
  */
 export async function noteServiceEnding(service: SupabaseClient, booksOrganisationId: string, customerId: string): Promise<void> {
-	try {
-		await noteEndingOfCustomer(service, booksOrganisationId, customerId);
-	} catch (failure) {
-		throw failure;
-	}
+	await noteEndingOfCustomer(service, booksOrganisationId, customerId);
 }
 
 async function noteEndingOfCustomer(service: SupabaseClient, booksOrganisationId: string, customerId: string): Promise<void> {

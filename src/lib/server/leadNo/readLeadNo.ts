@@ -24,7 +24,7 @@ export async function readLeadNo(service: SupabaseClient, lead: LeadNamed, today
 	return { ...reading, certificate };
 }
 
-/** What the lead holds with us, counted; null while migration 0490 has not run. */
+/** What the lead holds with us, counted. */
 export async function countLeadMaterial(service: SupabaseClient, clientId: string, organisation: LeadOrganisation | null): Promise<LeadMaterialCounts | null> {
 	const parameters = { p_client_id: clientId, p_organisation_id: organisation?.id ?? null };
 	const { data, error } = await service.rpc('lead_material_counts', parameters);

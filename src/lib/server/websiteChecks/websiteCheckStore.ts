@@ -20,7 +20,7 @@ export async function saveWebsiteCheck(supabase: SupabaseClient, check: WebsiteC
 	if (error) throw error;
 }
 
-/** Each client's latest check, by client id; none until the migration has run. */
+/** Each client's latest check, by client id. */
 export async function findLatestWebsiteChecks(supabase: SupabaseClient, clientIds: string[]): Promise<Map<string, WebsiteCheck>> {
 	const latest = new Map<string, WebsiteCheck>();
 	if (clientIds.length === 0) return latest;

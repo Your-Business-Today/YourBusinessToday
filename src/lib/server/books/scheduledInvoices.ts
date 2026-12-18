@@ -19,19 +19,15 @@ type OriginRow = {
 
 const originColumns = 'id, invoice_number, status, billing_schedule_id, period_start, period_end';
 
-/** Every invoice of the organisation raised from a schedule, oldest number first; none until migration 0224 has run. */
+/** Every invoice of the organisation raised from a schedule, oldest number first. */
 export async function findScheduledInvoices(supabase: SupabaseClient, organisationId: string): Promise<ScheduledInvoiceRecord[]> {
-	try {
-		const rows = await readEveryPage(async (pageStart, pageEnd) => {
-			const query = supabase.from(invoicesTable).select(originColumns).eq('organisation_id', organisationId);
-			const { data, error } = await query.order('invoice_number').range(pageStart, pageEnd);
-			if (error !== null) throw error;
-			return data as unknown as OriginRow[];
-		});
-		return rows.filter((row) => (row.billing_schedule_id ?? null) !== null).map(fromOriginRow);
-	} catch (failure) {
-		throw failure;
-	}
+	const rows = await readEveryPage(async (pageStart, pageEnd) => {
+		const query = supabase.from(invoicesTable).select(originColumns).eq('organisation_id', organisationId);
+		const { data, error } = await query.order('invoice_number').range(pageStart, pageEnd);
+		if (error !== null) throw error;
+		return data as unknown as OriginRow[];
+	});
+	return rows.filter((row) => (row.billing_schedule_id ?? null) !== null).map(fromOriginRow);
 }
 
 /** The title of each of the organisation's schedules, by id. */

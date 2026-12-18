@@ -47,7 +47,7 @@ function draftOf(row: DraftRow, invoiceIds: string[], printedOf: (invoiceId: str
 	return { id, subject, body, status, ...kept, invoiceIds, invoiceNumbers: invoiceIds.map(printedOf) };
 }
 
-/** The chasers asked for, latest first, each with the invoices it covers; none before 0347 has run. */
+/** The chasers asked for, latest first, each with the invoices it covers. */
 export async function findChaserDrafts(supabase: SupabaseClient, organisationId: string, asked: ChaserAsked): Promise<ChaserDraft[]> {
 	const rows = await selectDrafts(supabase, organisationId, asked);
 	const covered = await coveredBy(supabase, rows.map((row) => row.id));

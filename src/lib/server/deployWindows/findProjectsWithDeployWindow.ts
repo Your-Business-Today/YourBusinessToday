@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { isProjectClosed } from '$lib/data/projectStatus';
 import { parseProjectRecord, type Project } from '$lib/server/projects/projectRecord';
 
-/** Every project with a repository and a deploy time set, and not closed; none until the migration runs. */
+/** Every project with a repository and a deploy time set, and not closed. */
 export async function findProjectsWithDeployWindow(supabase: SupabaseClient): Promise<Project[]> {
 	const { data, error } = await supabase
 		.from('projects')

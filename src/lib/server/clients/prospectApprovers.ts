@@ -4,7 +4,7 @@ import { getStaffDirectory } from '$lib/server/projects/getStaffDirectory';
 import type { Client } from './clientRecord';
 import type { ClientStage } from '$lib/data/clientLifecycle';
 
-/** The accounts an organisation names as able to approve its leads to Prospect; none until the migration has run. */
+/** The accounts an organisation names as able to approve its leads to Prospect. */
 export async function findProspectApprovers(supabase: SupabaseClient, organisationId: string): Promise<string[]> {
 	const { data, error } = await supabase.rpc('prospect_approvers', { organisation: organisationId });
 	if (error) throw error;

@@ -34,7 +34,7 @@ export async function recordOrganisationExport(serviceClient: SupabaseClient, lo
 	if (error !== null) throw error;
 }
 
-/** The organisation's latest exports, newest first; none while the log's migration has not run, so the page stands. */
+/** The organisation's latest exports, newest first. */
 export async function findOrganisationExports(supabase: SupabaseClient, organisationId: string): Promise<OrganisationExportRecord[]> {
 	const { data, error } = await supabase
 		.from(exportsTable)

@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 const registrationsTable = 'company_tax_registrations';
 
-/** What the organisation is registered for; nothing until its people say, or until migration 0338 has run. */
+/** What the organisation is registered for; nothing until its people say. */
 export async function findTaxRegistrations(supabase: SupabaseClient, organisationId: string): Promise<TaxRegistrations> {
 	const { data, error } = await supabase.from(registrationsTable).select('vat_periods, paye_payments, is_cis_contractor').eq('organisation_id', organisationId).maybeSingle();
 	if (error) throw error;

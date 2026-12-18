@@ -28,7 +28,7 @@ async function readStatementRows(supabase: SupabaseClient, organisationId: strin
 	return data as StatementRow[];
 }
 
-/** A supplier's statements, the latest first, each with how many lines it holds; none before 0345 has run. */
+/** A supplier's statements, the latest first, each with how many lines it holds. */
 export async function findStatements(supabase: SupabaseClient, organisationId: string, supplierId: string): Promise<StatementSummary[]> {
 	const rows = await readStatementRows(supabase, organisationId, supplierId);
 	const lines = await readLines(supabase, rows.map((row) => row.id));

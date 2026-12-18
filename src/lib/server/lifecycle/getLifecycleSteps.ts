@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { parseLifecycleStep, type LifecycleStep } from './lifecycleStepRecord';
 import { subjectFilter, type ConversationSubject } from '$lib/server/conversations/conversationSubject';
 
-/** One goal's or task's lifecycle, oldest step first; empty until migration 0114 has run. */
+/** One goal's or task's lifecycle, oldest step first. */
 export async function getLifecycleSteps(
 	supabase: SupabaseClient,
 	subject: ConversationSubject

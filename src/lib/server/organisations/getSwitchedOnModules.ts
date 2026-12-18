@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { isOrganisationModule, type OrganisationModule } from '$lib/data/organisationModules';
 import { isWaitingOnMigration } from '$lib/server/schema/migrationWaits';
 
-/** The modules switched on for one organisation; none until migration 0145 has run. */
+/** The modules switched on for one organisation. */
 export async function getSwitchedOnModules(
 	supabase: SupabaseClient,
 	organisationId: string

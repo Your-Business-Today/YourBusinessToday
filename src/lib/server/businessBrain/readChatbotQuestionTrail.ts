@@ -23,7 +23,7 @@ const lastListedRow = chatbotTrailLimits.mostQuestionsListed - 1;
 
 const firstRowOfTheTrail = 0;
 
-/** The organisation's questions asked through its chatbots, narrowed by the filters, from the row asked for; null until migration 0175 has run. */
+/** The organisation's questions asked through its chatbots, narrowed by the filters, from the row asked for. */
 export async function readChatbotQuestionTrail(
 	supabase: SupabaseClient,
 	organisationId: string,

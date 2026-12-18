@@ -2,7 +2,7 @@ import { companyDatesTable, readingOfRow, rowOfDates } from './companyDatesRow';
 import type { CompanyDatesReading, CompanyStatutoryDates } from '$lib/data/companyDeadlines/companyStatutoryDates';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-/** The dates last read for the organisation, or null before the first read or before migration 0337 has run. */
+/** The dates last read for the organisation, or null before the first read. */
 export async function findKeptCompanyDates(supabase: SupabaseClient, organisationId: string): Promise<CompanyDatesReading | null> {
 	const { data, error } = await supabase.from(companyDatesTable).select('*').eq('organisation_id', organisationId).maybeSingle();
 	if (error) throw error;

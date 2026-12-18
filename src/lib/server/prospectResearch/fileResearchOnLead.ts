@@ -36,11 +36,7 @@ export async function fileResearchOnLead(lead: LeadWithResearch): Promise<number
 }
 
 async function findingsOf(service: SupabaseClient, companyNumber: string): Promise<ProspectFinding[]> {
-	try {
-		return await readFindings(service, companyNumber);
-	} catch (failure) {
-		throw failure;
-	}
+	return readFindings(service, companyNumber);
 }
 
 /** One when the finding became a page, none when its page was there already or it does not fit a page. */

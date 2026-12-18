@@ -35,7 +35,7 @@ async function readRunBills(supabase: SupabaseClient, runIds: string[]): Promise
 	return data as PayRunBillRow[];
 }
 
-/** The organisation's pay runs, the latest day first, each with its bills; none before 0343 has run. */
+/** The organisation's pay runs, the latest day first, each with its bills. */
 export async function findPayRuns(supabase: SupabaseClient, organisationId: string): Promise<PayRun[]> {
 	const query = supabase.from(payRunsTable).select(runColumns).eq('organisation_id', organisationId);
 	const { data, error } = await query.order('pay_on', { ascending: false }).order('drawn_up_at', { ascending: false });

@@ -15,7 +15,7 @@ type SubmissionRow = {
 	payment_indicator: VatPaymentIndicator | null;
 };
 
-/** Every return of the organisation's that HMRC accepted; none before the table's migration has run. */
+/** Every return of the organisation's that HMRC accepted. */
 export async function findVatSubmissions(supabase: SupabaseClient, organisationId: string): Promise<VatSubmission[]> {
 	const { data, error } = await supabase.from(submissionsTable).select('*').eq('organisation_id', organisationId);
 	if (error !== null) throw error;

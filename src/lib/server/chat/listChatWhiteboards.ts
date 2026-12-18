@@ -4,8 +4,7 @@ import { nameWhiteboards } from './nameChatWhiteboards';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /**
- * The room's whiteboards, the latest saved first, with who saved each last, read as the reader reads them. None while
- * migration 0278 has not run, since the room asks on every visit.
+ * The room's whiteboards, the latest saved first, with who saved each last, read as the reader reads them.
  */
 export async function listWhiteboardsOfRoom(supabase: SupabaseClient, roomId: string): Promise<ListedChatWhiteboard[]> {
 	const { data, error } = await supabase

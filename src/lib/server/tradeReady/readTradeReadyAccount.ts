@@ -8,7 +8,7 @@ export async function readTradeReadyAccount(supabase: SupabaseClient, accountId:
 	return { email, save, hasAskedForReminders };
 }
 
-/** The account's save, or null when it has none or the table does not exist yet. */
+/** The account's save, or null when it has none. */
 export async function readTradeReadySave(supabase: SupabaseClient, accountId: string): Promise<TradeReadySave | null> {
 	const { data, error } = await supabase.from('trade_ready_saves').select('saved, language, saved_at').eq('account_id', accountId).maybeSingle();
 	if (await isWaitingOnMigration(error, 'readTradeReadySave')) return null;

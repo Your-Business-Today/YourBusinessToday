@@ -21,7 +21,7 @@ const fromRegistrationRow = (row: RegistrationRow): CisRegistration => ({
 	verifiedOn: row.verified_on
 });
 
-/** Each subcontractor's CIS standing by its supplier's id; none before 0450 has run. */
+/** Each subcontractor's CIS standing by its supplier's id. */
 export async function findCisRegistrations(supabase: SupabaseClient, organisationId: string): Promise<Map<string, CisRegistration>> {
 	const registrations = new Map<string, CisRegistration>();
 	const { data, error } = await supabase.from(cisSubcontractorsTable).select(registrationColumns).eq('organisation_id', organisationId);

@@ -5,7 +5,7 @@ export const servicePayersTable = 'books_service_payers';
 
 type ServicePayerRow = { service_key: ServiceKey; payer_organisation_id: string };
 
-/** The company that should pay each service, by the service; none before 0465 has run. */
+/** The company that should pay each service, by the service. */
 export async function findServicePayers(supabase: SupabaseClient, organisationId: string): Promise<Map<ServiceKey, string>> {
 	const payers = new Map<ServiceKey, string>();
 	const { data, error } = await supabase.from(servicePayersTable).select('service_key, payer_organisation_id').eq('organisation_id', organisationId);

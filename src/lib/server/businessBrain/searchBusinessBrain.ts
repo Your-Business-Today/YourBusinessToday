@@ -19,7 +19,7 @@ const { mostPagesFound } = businessBrainReadLimits;
 
 /**
  * The organisation's pages that match the words, best first, as search_business_brain (migration 0158)
- * ranks them; null while that migration has not run yet.
+ * ranks them.
  */
 export async function searchBusinessBrain(
 	supabase: SupabaseClient,
@@ -32,7 +32,7 @@ export async function searchBusinessBrain(
 
 /**
  * The organisation's pages in the parts named that match the words, best first, as
- * search_business_brain_parts (migration 0167) ranks them; null while that migration has not run yet.
+ * search_business_brain_parts (migration 0167) ranks them.
  */
 export async function searchBusinessBrainParts(
 	supabase: SupabaseClient,

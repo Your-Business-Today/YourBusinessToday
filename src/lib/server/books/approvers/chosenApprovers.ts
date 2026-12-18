@@ -7,7 +7,7 @@ type ChoiceRow = { record_kind: ChoosableRecordKind; approver_role: ApproverRole
 
 export type ChosenApprovers = Record<ChoosableRecordKind, ApproverRole>;
 
-/** The role in force for each choosable kind: its latest choice, or nobody where none was made; nobody before 0338 has run. */
+/** The role in force for each choosable kind: its latest choice, or nobody where none was made. */
 export async function readChosenApprovers(supabase: SupabaseClient, organisationId: string): Promise<ChosenApprovers> {
 	const chosen: ChosenApprovers = { invoice: unchosenApprover, bill: unchosenApprover };
 	const { data, error } = await supabase

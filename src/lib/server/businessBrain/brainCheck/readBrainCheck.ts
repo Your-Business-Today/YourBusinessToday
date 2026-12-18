@@ -10,13 +10,9 @@ type PageRow = { id: string; title: string; slug: string; body: string; source_i
 
 const mostPagesChecked = 2000;
 
-/** What the brain check finds open across the organisation's own pages in use; nothing until 0460, 0463 and 0470 have run. */
+/** What the brain check finds open across the organisation's own pages in use. */
 export async function readBrainCheck(supabase: SupabaseClient, organisationId: string): Promise<BrainCheckCandidate[]> {
-	try {
-		return brainCheckCandidates(await readBrainCheckHeld(supabase, organisationId));
-	} catch (failure) {
-		throw failure;
-	}
+	return brainCheckCandidates(await readBrainCheckHeld(supabase, organisationId));
 }
 
 async function readBrainCheckHeld(supabase: SupabaseClient, organisationId: string): Promise<BrainCheckHeld> {

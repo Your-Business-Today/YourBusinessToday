@@ -22,7 +22,7 @@ function summaryOf(row: SummaryRow): FinalisedPeriodSummary {
 	return { id, kind: period_kind, start: period_start, end: period_end, finalisedByName: finalised_by_name, finalisedAt: finalised_at };
 }
 
-/** Every period the organisation has finalised, the latest first; none until the migration has run. */
+/** Every period the organisation has finalised, the latest first. */
 export async function readFinalisedPeriods(supabase: SupabaseClient, organisationId: string): Promise<FinalisedPeriodSummary[]> {
 	const { data, error } = await supabase.from(finalisedPeriodsTable).select(summaryColumns).eq('organisation_id', organisationId);
 	if (error !== null) throw error;

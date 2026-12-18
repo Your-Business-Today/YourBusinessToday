@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ProjectBlueprint } from '$lib/data/blueprint/projectBlueprint';
 
-/** The project's last reading of its product, or null when none has been read or its migration has not run; every column is read so the MCP map is simply missing until its own migration runs. */
+/** The project's last reading of its product, or null when none has been read. */
 export async function getProjectBlueprint(supabase: SupabaseClient, projectId: string): Promise<ProjectBlueprint | null> {
 	const { data, error } = await supabase
 		.from('project_blueprints')

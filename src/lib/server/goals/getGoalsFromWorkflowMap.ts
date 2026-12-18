@@ -4,7 +4,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 /** A goal raised from a confirmed workflow map, with the version it came from. */
 export type GoalFromWorkflowMap = { id: string; projectId: string; title: string; stage: MapStage; versionNumber: number };
 
-/** Every goal on these projects raised from a confirmed workflow map; none before migration 0213. */
+/** Every goal on these projects raised from a confirmed workflow map. */
 export async function getGoalsFromWorkflowMap(
 	supabase: SupabaseClient,
 	projectIds: string[]

@@ -6,7 +6,7 @@ export const costShareUsageTable = 'books_cost_share_usage';
 
 type UsageRow = { cost_share_id: string; project_id: string | null; cost_centre_id: string | null; month: string; usage: number | string };
 
-/** Every usage reading of the organisation's costs split by usage, by shared cost; none until the migration that keeps them has run. */
+/** Every usage reading of the organisation's costs split by usage, by shared cost. */
 export async function findUsageReadings(
 	supabase: SupabaseClient,
 	organisationId: string,

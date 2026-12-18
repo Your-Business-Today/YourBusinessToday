@@ -19,10 +19,6 @@ export async function loadBlueprintPage(locals: App.Locals, projectId: string) {
 
 async function readFirstBlueprint(project: Project): Promise<ProjectBlueprint | null> {
 	if (project.repositoryUrl === '') return null;
-	try {
-		const reading = await readProjectBlueprint(supabaseServiceClient(), project);
-		return reading.kind === blueprintReadingKinds.read ? reading.blueprint : null;
-	} catch (failure) {
-		throw failure;
-	}
+	const reading = await readProjectBlueprint(supabaseServiceClient(), project);
+	return reading.kind === blueprintReadingKinds.read ? reading.blueprint : null;
 }

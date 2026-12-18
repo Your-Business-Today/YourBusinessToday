@@ -10,7 +10,7 @@ export async function readServiceEndConfirmation(service: SupabaseClient, confir
 	return parseConfirmationRow(data as unknown as ConfirmationRow);
 }
 
-/** Every confirmation of one organisation, the latest recorded first; none while the migration has not run. */
+/** Every confirmation of one organisation, the latest recorded first. */
 export async function readServiceEndConfirmationsOf(service: SupabaseClient, organisationId: string): Promise<ServiceEndConfirmation[]> {
 	const query = service.from(serviceEndTables.confirmations).select(confirmationColumns).eq('organisation_id', organisationId);
 	return readRows(await query.order('recorded_at', { ascending: false }));

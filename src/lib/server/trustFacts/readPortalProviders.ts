@@ -6,7 +6,7 @@ import { parsePortalProvidersRecord, portalProvidersColumns } from './portalProv
 
 type PortalInUse = { projectId: string; portalName: string };
 
-/** Every client portal that is running, by name, with its own providers as recorded; none recorded before 0481 has run. */
+/** Every client portal that is running, by name, with its own providers as recorded. */
 export async function readPortalProviders(supabase: SupabaseClient): Promise<PortalWithProviders[]> {
 	const portals = await readPortalsInUse(supabase);
 	const recorded = await readRecordedProviders(supabase);

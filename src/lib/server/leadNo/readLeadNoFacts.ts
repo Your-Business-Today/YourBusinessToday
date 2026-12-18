@@ -33,7 +33,7 @@ export async function readLeadNoFacts(service: SupabaseClient, lead: LeadNamed, 
 		readLeadDataDeletion(service, clientId),
 		organisation === null ? null : readAiFirstMapSighting(service, organisation.id)
 	]);
-	const hasAcceptedFirstTerms = (firstTermsLinks ?? []).some((link) => link.acceptance !== null);
+	const hasAcceptedFirstTerms = firstTermsLinks.some((link) => link.acceptance !== null);
 	return {
 		hasSigned: !isOnLeadsRegister(lead.stage),
 		hasAcceptedQuote: quotes.some((quote) => quote.standing === quoteStandings.accepted),

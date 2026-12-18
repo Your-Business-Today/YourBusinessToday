@@ -11,7 +11,7 @@ export type TermsAcceptance = {
 
 /**
  * Whether an account has accepted this version of the terms.
- * Until the migration that keeps acceptances has run, nobody is held back, since nobody could accept.
+ * Until the migration that keeps acceptances has run, nobody is held back, since nobody could accept; the wait is counted.
  */
 export async function hasAcceptedTerms(
 	supabase: SupabaseClient,

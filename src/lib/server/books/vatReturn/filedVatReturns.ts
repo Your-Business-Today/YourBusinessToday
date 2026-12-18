@@ -12,7 +12,7 @@ export type FiledVatReturn = {
 	filedAt: string;
 };
 
-/** Every return the organisation has marked filed, latest period first; none before the table's migration has run. */
+/** Every return the organisation has marked filed, latest period first. */
 export async function findFiledVatReturns(supabase: SupabaseClient, organisationId: string): Promise<FiledVatReturn[]> {
 	const { data, error } = await supabase
 		.from('books_vat_returns')

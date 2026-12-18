@@ -10,7 +10,7 @@ export function recentMergesSince(now: Date = new Date()): string {
 	return new Date(now.getTime() - lookbackDays * millisecondsPerDay).toISOString();
 }
 
-/** The task merges made as this commit on the project, one per task on its branch; none until the migration runs. */
+/** The task merges made as this commit on the project, one per task on its branch. */
 export async function findMergeDeploys(
 	supabase: SupabaseClient,
 	projectId: string,

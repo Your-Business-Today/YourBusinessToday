@@ -4,7 +4,7 @@ import type { BoardroomRecordPaper } from '$lib/data/boardroomRecordPaper';
 
 export const recordPapersTable = 'boardroom_record_papers';
 
-/** Every paper taken from the records for one meeting's agenda, in the order taken; none until migration 0162 has run. */
+/** Every paper taken from the records for one meeting's agenda, in the order taken. */
 export async function getRecordPapersOfMeeting(supabase: SupabaseClient, meetingId: string): Promise<BoardroomRecordPaper[]> {
 	const { data, error } = await supabase
 		.from(recordPapersTable)

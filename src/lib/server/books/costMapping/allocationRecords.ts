@@ -9,7 +9,7 @@ export type KeptAllocation = { expenseId: string; invoiceId: string; amount: num
 
 type AllocationRow = { expense_id: string; invoice_id: string; amount: number | string };
 
-/** Every share kept in the organisation's books, of one cost, of one invoice, or all of them; none before 0351 has run. */
+/** Every share kept in the organisation's books, of one cost, of one invoice, or all of them. */
 export async function findAllocations(supabase: SupabaseClient, organisationId: string, of: { expenseId?: string; invoiceId?: string } = {}): Promise<KeptAllocation[]> {
 	let query = supabase.from(costAllocationsTable).select('expense_id, invoice_id, amount').eq('organisation_id', organisationId);
 	if (of.expenseId !== undefined) query = query.eq('expense_id', of.expenseId);

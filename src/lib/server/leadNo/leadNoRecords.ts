@@ -34,7 +34,7 @@ function certificateSentOf({ certificate_sent_to: to, certificate_sent_at: at }:
 	return { to, at };
 }
 
-/** The No staff recorded for a lead, or null when none is, or while migration 0490 has not run. */
+/** The No staff recorded for a lead, or null when none is. */
 export async function readLeadRefusal(service: SupabaseClient, clientId: string): Promise<LeadRefusal | null> {
 	const { data, error } = await service.from(leadRefusalsTable).select('told_on, how_told').eq('client_id', clientId).maybeSingle();
 	if (error) throw error;
