@@ -9,6 +9,9 @@ export const phoneLineColumns =
 	'team_mailboxes:phone_line_team_mailboxes(team, mailbox), ' +
 	'closures:phone_line_closures(id, first_day, last_day, reason)';
 
+/** The same with what the line's voice agent was last known to hold (0504), for the page and the connector, not the call doors. */
+export const phoneLineWithAgentColumns = `${phoneLineColumns}, greeting_known_on_agent`;
+
 function rowsIn(value: unknown): Row[] {
 	return Array.isArray(value) ? (value as Row[]) : [];
 }
@@ -69,6 +72,7 @@ export function parsePhoneLineRecord(row: Row): PhoneLine {
 		mailbox: String(row.mailbox),
 		greeting: String(row.greeting),
 		ringing: parseRinging(row),
+		greetingKnownOnAgent: textOrNothing(row.greeting_known_on_agent),
 		putThroughPeople: inOrderAdded(rowsIn(row.put_throughs)).map(parsePutThrough),
 		teamMailboxes: teamMailboxes.sort((first, second) => first.team.localeCompare(second.team)),
 		closures: rowsIn(row.closures).map(parseClosure).sort((first, second) => first.firstDay.localeCompare(second.firstDay))

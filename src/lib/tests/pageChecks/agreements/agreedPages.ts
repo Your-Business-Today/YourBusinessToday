@@ -1,4 +1,5 @@
-import { adminAgreement, adminPhoneLinesAgreement } from './admin';
+import { adminAgreement } from './admin';
+import { adminPhoneLinesAgreement } from './adminPhoneLines';
 import { adminDdbAgreement, adminDdbTranscriptAgreement } from './adminDdb';
 import { booksAgreements } from './booksPagesAgreed';
 import { companyBrainAgreement, organisationBrainAgreement } from './brainHomePages';

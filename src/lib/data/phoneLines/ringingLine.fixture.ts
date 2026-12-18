@@ -16,6 +16,7 @@ export const ringingLine: PhoneLine = {
 	putThroughPeople: [officePhone, dutyMobile],
 	teamMailboxes: [],
 	closures: [],
+	greetingKnownOnAgent: null,
 	ringing: {
 		ringSeconds: 20,
 		opensAt: '08:00',

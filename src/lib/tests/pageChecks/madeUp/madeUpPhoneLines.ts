@@ -18,6 +18,7 @@ const madeUpLine: MadeUpRow = {
 	missed_call_greeting: "Sorry the team couldn't get to the phone. This is Ellie, I can take a message for them.",
 	voice_agent_number_id: 'made-up-number-2041',
 	voice_agent_assistant_id: 'made-up-assistant-2041',
+	greeting_known_on_agent: "Hello, Harbour Lane Consulting, Ellie speaking. How can I help?",
 	put_throughs: [
 		{
 			id: '58585858-5858-4858-8858-000000000011',
@@ -63,10 +64,37 @@ const madeUpCalls: MadeUpRow[] = [
 	}
 ];
 
+const madeUpPushes: MadeUpRow[] = [
+	{
+		id: '58585858-5858-4858-8858-000000000041',
+		setting: 'first_message',
+		known_value: "Hello, Harbour Lane Consulting, Ellie speaking. How can I help?",
+		new_value: "Hello, you're through to Harbour Lane Consulting, Ellie speaking. Calls are recorded. How can I help?",
+		asked_at: '2026-12-16T10:00:00Z',
+		outcome: null,
+		note: null,
+		decided_at: null,
+		line: { line_code: '2041', name: 'Harbour Lane Reception 2041' }
+	},
+	{
+		id: '58585858-5858-4858-8858-000000000042',
+		setting: 'first_message',
+		known_value: 'Hello, Harbour Lane.',
+		new_value: "Hello, Harbour Lane Consulting, Ellie speaking. How can I help?",
+		asked_at: '2026-12-14T10:00:00Z',
+		outcome: 'refused_drift',
+		note: "Ellie's greeting was changed outside YBT, so nothing was sent.",
+		decided_at: '2026-12-14T10:05:00Z',
+		line: { line_code: '2041', name: 'Harbour Lane Reception 2041' }
+	}
+];
+
 /** What the phone lines page reads: the lines held, with the made-up company they answer for, and their latest calls. */
 export function phoneLinesHolding(lines: MadeUpRow[]): MadeUpData {
 	const calls = lines.length === 0 ? [] : madeUpCalls;
-	return madeUpTogether(madeUpStaffMember, { tables: { ...madeUpStaffMember.tables, phone_lines: lines, phone_line_calls: calls } });
+	const pushes = lines.length === 0 ? [] : madeUpPushes;
+	const tables = { ...madeUpStaffMember.tables, phone_lines: lines, phone_line_calls: calls, phone_line_agent_pushes: pushes };
+	return madeUpTogether(madeUpStaffMember, { tables });
 }
 
 export const madeUpPhoneLines: MadeUpRow[] = [madeUpLine];
