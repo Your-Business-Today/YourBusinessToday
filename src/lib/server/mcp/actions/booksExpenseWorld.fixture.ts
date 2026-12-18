@@ -1,4 +1,5 @@
 import { clearLedgerTables, ledgerTables } from './booksLedgerDatabase.fixture';
+import { organisationId } from './booksInvoicePostingWorld.fixture';
 
 export const softwareId = '00000000-0000-4000-8000-000000006100';
 export const prepaymentsId = '00000000-0000-4000-8000-000000001300';
@@ -34,4 +35,23 @@ export function holdUnpaidHosting(): void {
 /** The cost the books hold with that id, or nothing when they no longer hold it. */
 export function heldExpense(id: unknown = expenseId): Record<string, unknown> | undefined {
 	return (ledgerTables.books_expenses ?? []).find((expense) => expense.id === id);
+}
+
+export const laptop = {
+	expenseDate: '2026-11-05',
+	supplier: 'Dell',
+	description: 'Laptop',
+	amount: 1200,
+	expenseAccountId: softwareId
+};
+
+export function registerForVat(): void {
+	ledgerTables.organisations = [
+		{
+			id: organisationId,
+			is_vat_registered: true,
+			vat_number: 'GB123456789',
+			default_vat_rate: 'standard'
+		}
+	];
 }

@@ -1,6 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { sourceFilesUnder } from '$lib/server/testing/sourceFilesUnder';
 
 const sourceFolder = 'src';
 const replyToSetting = /\breplyTo: ([\w.]+)/g;
@@ -29,14 +29,6 @@ const repliesByEmail: Record<string, string[]> = {
 	'src/lib/server/serviceEnding/exitSteps/claimExitStep.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/serviceEnding/sendServiceEndConfirmation.ts': whereRepliesGo.theConsultingMailbox
 };
-
-function sourceFilesUnder(folder: string): string[] {
-	return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
-		const path = join(folder, entry.name);
-		if (entry.isDirectory()) return sourceFilesUnder(path);
-		return [relative('.', path)];
-	});
-}
 
 function replyToSettingsIn(path: string): string[] {
 	const source = readFileSync(path, 'utf8');

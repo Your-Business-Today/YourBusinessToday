@@ -1,5 +1,6 @@
 import { outstandingGrossOf, outstandingNetOf, paidNetOf, settledFractionOf } from './billPayments';
 import type { PurchaseCostLine } from './purchaseCostLines';
+import { datedFirst } from '$lib/legacyArchives/jbb/datedFirst';
 
 /** A purchase line still owed, as the unpaid list showed it. */
 export type UnpaidPurchaseLine = PurchaseCostLine & {
@@ -42,13 +43,6 @@ function bySupplierThenDate(first: UnpaidPurchaseLine, second: UnpaidPurchaseLin
 	const date = datedFirst(first.date, second.date);
 	if (date !== 0) return date;
 	return first.invoiceNumber.localeCompare(second.invoiceNumber);
-}
-
-function datedFirst(first: string, second: string): number {
-	if (first === second) return 0;
-	if (first === '') return 1;
-	if (second === '') return -1;
-	return first.localeCompare(second);
 }
 
 /** The unpaid list's footer: the lines' net, what is settled, and what is still owed net and gross. */
