@@ -19,7 +19,7 @@ describe('the rules a billing schedule is kept to', () => {
 	it('keeps a new schedule as given, filling in only what the table defaults', () => {
 		expect(validateNewBillingSchedule(schedule, today, notVatRegistered)).toEqual({
 			...schedule,
-			lines: [{ ...line, costCentreId: null, vatRate: 'none', vatPercent: 0 }],
+			lines: [{ ...line, costCentreId: null, vatRate: 'none', vatPercent: 0, buysReceptionistMinutes: false }],
 			paymentTermsDays: null,
 			notes: '',
 			isPaused: false,

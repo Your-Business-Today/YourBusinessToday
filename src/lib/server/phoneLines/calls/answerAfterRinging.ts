@@ -6,7 +6,8 @@ import { CallOutcomes, type ArrivingCall, type CallOutcome } from '$lib/data/pho
 import { logCallOutcome, readCallAnsweredBy } from '../phoneLineCallLog';
 import { findPhoneLineByNumber } from './findPhoneLineByNumber';
 import { textTheTeam } from './textTheTeam';
-import { AgentOpenings, voiceAgentScript } from './voiceAgentHandover';
+import { AgentOpenings } from './voiceAgentHandover';
+import { receptionistScript } from './receptionistScript';
 
 const callerRangOff = 'canceled';
 
@@ -25,9 +26,9 @@ async function textedOrNot(line: PhoneLine | null, words: string): Promise<numbe
 /**
  * After the team was rung: a call someone pressed to take is logged as answered and ends here; one the caller rang
  * off from is logged as such; any other is logged as missed and handed to the voice agent with its missed-call
- * greeting. Everyone rung is texted how the call went.
+ * greeting, or to a voicemail when the company holds no receptionist minutes. Everyone rung is texted how the call went.
  */
-export async function answerAfterRinging(service: SupabaseClient, call: ArrivingCall, ringingEnd: RingingEnd): Promise<string> {
+export async function answerAfterRinging(service: SupabaseClient, call: ArrivingCall, ringingEnd: RingingEnd, origin: string): Promise<string> {
 	const line = await findPhoneLineByNumber(service, call.lineNumber);
 	const answeredBy = await readCallAnsweredBy(service, call.callSid);
 	const outcome = outcomeOf(answeredBy, ringingEnd);
@@ -40,6 +41,6 @@ export async function answerAfterRinging(service: SupabaseClient, call: Arriving
 		return hangUpScript;
 	}
 	if (line === null) return agentUnreachableScript;
-	const [agentScript] = await Promise.all([voiceAgentScript(line, call.caller, AgentOpenings.missedCall), texting]);
-	return agentScript ?? agentUnreachableScript;
+	const [script] = await Promise.all([receptionistScript(service, line, call.caller, AgentOpenings.missedCall, origin), texting]);
+	return script;
 }

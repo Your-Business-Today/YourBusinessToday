@@ -2,10 +2,10 @@ import type { LineVatChoice } from '$lib/data/vat/lineVatChoice';
 import type { BilledAzureCost } from './azure/azureCostAgainstFee';
 import type { InvoiceStatus } from './invoiceStatuses';
 import type { BillingScheduleSettings } from './billingSchedule';
-import type { InvoiceLineInput } from './invoiceLineRules';
+import type { ScheduleLineInput } from '$lib/data/receptionistMinutes/minutesLineRules';
 
 /** One line of a schedule as the Billing tab shows it, with what it comes to. */
-export type BilledScheduleLine = InvoiceLineInput & { id: string; amount: number };
+export type BilledScheduleLine = ScheduleLineInput & { id: string; amount: number };
 
 /** A schedule on the Billing tab: what it is set to, its lines, and the line that reads it at a glance. */
 export type BilledSchedule = BillingScheduleSettings & { id: string; summary: string; lines: BilledScheduleLine[] };

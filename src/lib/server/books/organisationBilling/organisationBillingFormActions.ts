@@ -5,6 +5,8 @@ import { BooksRefusal } from '$lib/server/books/booksRefusal';
 import { changeOrganisationBilling, pauseOrganisationBilling, setUpOrganisationBilling } from './organisationBillingWrites';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
+import { topUpReceptionistMinutes } from '$lib/server/receptionistMinutes/topUpReceptionistMinutes';
+import { minutesFormFields } from '$lib/data/receptionistMinutes/receptionistMinutes';
 
 export const onlyStaffSetBilling = 'Only Your Business Today staff set what an organisation is billed.';
 
@@ -29,7 +31,7 @@ async function savedOrRefused(save: () => Promise<unknown>, savedMessage: string
 	}
 }
 
-/** The Billing tab's form actions on an organisation's overview: staff only, each the same step as its connector action. */
+/** The Billing and Minutes tabs' form actions on an organisation's overview: staff only, each the same step as its connector action. */
 export const organisationBillingActions = {
 	setUpBilling: async ({ locals, params, request }) => {
 		const organisation = await requireStaffAt(locals, params.organisationId);
@@ -55,5 +57,12 @@ export const organisationBillingActions = {
 		const scheduleId = formData.get(billingFormFields.scheduleId);
 		const pause = () => pauseOrganisationBilling(supabaseServiceClient(), organisation, scheduleId, isPaused);
 		return savedOrRefused(pause, isPaused ? 'Billing paused: nothing is raised until it is resumed.' : 'Billing resumed.');
+	},
+	topUpMinutes: async ({ locals, params, request }) => {
+		const { organisation, isStaff, user } = await requireOrganisationAccess(locals, params.organisationId);
+		if (!isStaff) error(forbidden, onlyStaffSetBilling);
+		const minutes = (await request.formData()).get(minutesFormFields.minutes);
+		const topUp = () => topUpReceptionistMinutes(supabaseServiceClient(), organisation, { minutes }, user.id);
+		return savedOrRefused(topUp, `Minutes added to ${organisation.name}, with a draft invoice for them in Books.`);
 	}
 } satisfies Record<string, Action<{ organisationId: string }>>;

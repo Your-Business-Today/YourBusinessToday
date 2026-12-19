@@ -96,5 +96,6 @@ export const tablesKeptByOrganisation = [
 	'service_end_steps',
 	'lead_quote_invoicings',
 	'phone_lines',
+	'receptionist_minute_entries',
 	'morning_brief_emails'
 ];

@@ -23,6 +23,7 @@ import { workflowMapActions } from './workflowMapActions';
 import { workflowMapRunActions } from './workflowMapRunActions';
 import { organisationMailboxActions } from './organisationMailboxActions';
 import { companyCallActions } from './companyCallActions';
+import { receptionistMinutesActions } from './receptionistMinutesActions';
 import { businessProfileActions } from './businessProfileActions';
 import { mailHandleActions } from './mailHandleActions';
 import { skillSwapActions } from './skillSwapActions';
@@ -34,6 +35,7 @@ export const organisationActions: McpAction[] = [
 	...morningBriefActions,
 	...organisationMailboxActions,
 	...companyCallActions,
+	...receptionistMinutesActions,
 	...mailHandleActions,
 	...businessProfileActions,
 	...skillSwapActions,

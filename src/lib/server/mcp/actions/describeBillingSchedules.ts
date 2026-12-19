@@ -2,7 +2,7 @@ import { formatBritishDate } from '$lib/data/britishDate';
 import { formatPoundsAndPence } from '$lib/data/books/money';
 import { BillingCovers, billingFrequencyLabels, type BillingCover } from '$lib/data/books/billingSchedule';
 import { nextScheduledInvoice, standingOfSchedule, type BillingScheduleStanding } from '$lib/data/books/billingScheduleStanding';
-import type { BillingSchedule } from '$lib/server/books/billingScheduleRecord';
+import type { BillingSchedule, ScheduleLine } from '$lib/server/books/billingScheduleRecord';
 import { customerNameOf, type InvoiceNamings } from '$lib/server/books/invoiceNamings';
 import type { ScheduledInvoiceRecord } from '$lib/server/books/scheduledInvoices';
 import { describeInvoiceLine, printedOnlyWhenGiven } from './describeInvoices';
@@ -34,10 +34,15 @@ export function describeBillingSchedule(schedule: BillingSchedule, told: Schedul
 		describeSending(schedule.sendsByItself),
 		...printedOnlyWhenGiven('Last date', schedule.endsOn === null ? '' : formatBritishDate(schedule.endsOn)),
 		'Lines:',
-		...schedule.lines.map((line) => describeInvoiceLine(line, namings)),
+		...schedule.lines.map((line) => describeScheduleLine(line, namings)),
 		...printedOnlyWhenGiven('Notes printed on each invoice', schedule.notes),
 		describeRaisedInvoices(raised, namings)
 	].join('\n');
+}
+
+function describeScheduleLine(line: ScheduleLine, namings: InvoiceNamings): string {
+	const described = describeInvoiceLine(line, namings);
+	return line.buysReceptionistMinutes ? `${described} Buys ${line.quantity} receptionist minutes each invoice.` : described;
 }
 
 const standingWords: Record<BillingScheduleStanding, (nextInvoice: string, endsOn: string) => string> = {

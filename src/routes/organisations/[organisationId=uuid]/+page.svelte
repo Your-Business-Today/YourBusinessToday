@@ -38,6 +38,7 @@
 		connectorsFound={data.connectorsFound}
 		members={data.members}
 		accountClosures={data.accountClosures ?? []}
+		receptionistMinutes={data.receptionistMinutes}
 		modules={data.modules}
 		directors={data.directors}
 		billing={data.billing}

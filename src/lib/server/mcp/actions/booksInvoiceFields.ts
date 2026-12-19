@@ -13,7 +13,7 @@ export const invoiceHeadingFields = {
 	notes: textField('Leave out, or the notes the person asked to print on the invoice')
 };
 
-const invoiceLineField = {
+export const invoiceLineField = {
 	type: 'object',
 	properties: {
 		description: textField('What the line is for, in the words the person gave'),
