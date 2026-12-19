@@ -15,7 +15,7 @@ export function draftDeletionCertificate({ clientName, leadNo, counts, deletedOn
 	const whatWent = held.length === 0 ? noMaterial : `Deleted: ${held.join('; ')}.`;
 	return [
 		`Certificate of deletion: ${clientName}`,
-		`${clientName} ${describeHowNoCame(leadNo)}. Under "If you do not go ahead" in Your Business Today's first terms, everything we read from its systems and built from it is deleted within ${leadNoDays.toDeleteAfterNo} days.`,
+		`${clientName} ${describeHowNoCame(leadNo)}. Under "If you do not go ahead" in Your Business Today's first terms, everything we read from its systems and built from it, and what we kept about it before it accepted, is deleted within ${leadNoDays.toDeleteAfterNo} days.`,
 		whatWent,
 		`Deleted on ${formatBritishDate(deletedOn)}, due by ${formatBritishDate(leadNo.deleteBy)}, by a person at Your Business Today, who read this certificate first. Copies in routine backups go when they expire, and the first terms cover them until then.`
 	].join('\n\n');

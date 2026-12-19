@@ -2,12 +2,12 @@ import { firstTermsSections } from '$lib/data/leadFirstTerms/firstTermsSections'
 import type { LegalSection } from '$lib/data/legalDocument';
 
 /**
- * The version of the first terms a business that connects by itself accepts, published on 17 December 2026: the
- * lead's version 1.1 with points 1, 2 and 6 worded for a business nobody at YBT has spoken to. A change is a new version.
+ * The version of the first terms a business that connects by itself accepts, published on 19 December 2026: the
+ * lead's version 1.2 with points 1, 2 and 6 worded for a business nobody at YBT has spoken to. A change is a new version.
  */
-export const selfConnectedFirstTermsVersion = '1.1-self';
+export const selfConnectedFirstTermsVersion = '1.2-self';
 
-export const selfConnectedFirstTermsPublishedOn = '17 December 2026';
+export const selfConnectedFirstTermsPublishedOn = '19 December 2026';
 
 const rewordedSections: Record<string, LegalSection> = {
 	'What this is for': {
@@ -26,7 +26,7 @@ const rewordedSections: Record<string, LegalSection> = {
 	'If you do not go ahead': {
 		heading: 'If you stop',
 		paragraphs: [
-			'Tell us you want to stop and we delete everything we read and built from it within 30 days and send you a certificate of deletion. Copies in routine backups go when they expire, and these terms cover them until then.'
+			'Tell us you want to stop and we delete everything we read and built from it, and what we kept about you before you accepted, within 30 days and send you a certificate of deletion. Copies in routine backups go when they expire, and these terms cover them until then.'
 		]
 	}
 };
