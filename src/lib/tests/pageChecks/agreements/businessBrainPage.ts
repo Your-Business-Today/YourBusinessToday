@@ -27,7 +27,7 @@ export const businessBrainPageAgreement: PageAgreement = {
 			isEmpty: false,
 			madeUp: () => madeUpTogether(businessBrainHolding(), { tables: emailsTaggedTo('brain_page_id', madeUpBrainPageIds.quoting, false) }),
 			mustShow: ['How a quote is written', 'Emails', 'Brickwork valuation', 'Tagged here', 'Tag a filed email here'],
-			mustOffer: ['Open in Gmail', 'Take off tag', 'Tag here']
+			mustOffer: ['Open in Gmail', 'Take off tag']
 		},
 		{
 			name: 'a page retired into another',

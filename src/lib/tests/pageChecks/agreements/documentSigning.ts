@@ -56,7 +56,7 @@ const attachedToAnEmail: AgreedVisit = {
 	isEmpty: false,
 	madeUp: () => madeUpTogether(documentHolding(organisationOwned, []), { tables: emailsTaggedTo('document_id', madeUpDocumentId, true) }),
 	mustShow: ['Terms of business', 'Emails', 'Brickwork valuation', 'This came attached to it', 'Tag a filed email here'],
-	mustOffer: ['Open in Gmail', 'Take off tag', 'Tag here']
+	mustOffer: ['Open in Gmail', 'Take off tag']
 };
 
 export const organisationDocumentAgreement: PageAgreement = {

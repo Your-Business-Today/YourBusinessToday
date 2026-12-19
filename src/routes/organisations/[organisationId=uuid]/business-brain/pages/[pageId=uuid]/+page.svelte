@@ -39,7 +39,6 @@
 	<div class={dashboardGridClasses}>
 		<div class="flex min-w-0 flex-col gap-4">
 			<BusinessBrainPageText {shown} currentHref={addresses.page(page.pageId)} />
-			<FiledEmailsSection {emails} {tagging} emptyMessage={noEmailsOnPage} />
 		</div>
 		<aside class="flex min-w-0 flex-col gap-4">
 			<BusinessBrainKeepingPanel {keeping} {otherPages} {addresses} />
@@ -49,4 +48,5 @@
 			<BusinessBrainLinksPanel parent={parentPage} {links} {addresses} />
 		</aside>
 	</div>
+	<FiledEmailsSection {emails} {tagging} emptyMessage={noEmailsOnPage} />
 </div>
