@@ -31,10 +31,10 @@ export type EmailOnRecord = FiledEmail & { tagId: string | null; isAttachment: b
 export type TaggableEmail = { id: string; label: string };
 
 /** The most filed emails offered to tag on a page, the latest first. */
-export const mostTaggableEmails = 50;
+export const mostTaggableEmails = 20;
 
 export const emailTagRefusals = {
-	kind: `The kind is one of ${everyEmailTagKind.join(', ')}.`,
+	kind: `The recordKind is one of ${everyEmailTagKind.join(', ')}.`,
 	noSuchEmail:
 		'No email of that filedEmailId is filed for this organisation. An email is filed first, with file_email_to_organisation_record, and tagged after.',
 	noSuchTarget: 'The organisation holds nothing of that kind and id to tag the email to.',

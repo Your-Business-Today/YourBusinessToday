@@ -14,7 +14,7 @@ const notFound = 404;
 export const tagEmailPress: Action = async ({ locals, params, request }) => {
 	const { user, organisation } = await requireOrganisationAccess(locals, params.organisationId ?? '');
 	const formData = await request.formData();
-	const fields = { filedEmailId: formData.get('filedEmailId'), kind: formData.get('kind'), id: formData.get('id'), isAttachment: false };
+	const fields = { filedEmailId: formData.get('filedEmailId'), recordKind: formData.get('recordKind'), recordId: formData.get('recordId'), isAttachment: false };
 	const tag = validateEmailTag(organisation.id, fields);
 	if (typeof tag === 'string') return fail(badRequest, { message: tag });
 	const tagging = await tagEmail(locals.supabase, tag, user.id);

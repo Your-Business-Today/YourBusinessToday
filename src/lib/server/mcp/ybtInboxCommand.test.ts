@@ -5,6 +5,7 @@ import { inboxTriageActions } from './actions/inboxTriageActions';
 import { approachReplyActions } from './actions/approachReplyActions';
 import { organisationMailboxActions } from './actions/organisationMailboxActions';
 import { organisationEmailFilingActions } from './actions/organisationEmailFilingActions';
+import { emailTagActions } from './actions/emailTagActions';
 import { getMcpPrompt } from './mcpPrompts';
 import { inboxCommand } from './ybtInboxCommand';
 
@@ -13,6 +14,7 @@ const triageInOrder = [
 	'read_inbox_triage',
 	'find_organisation_records_for_email',
 	'file_email_to_organisation_record',
+	'tag_filed_email',
 	'find_records_for_email', 'file_email_to_client', 'record_approach_reply',
 	'list_actions',
 	'record_triage_decision'
@@ -33,7 +35,7 @@ describe('/ybt-inbox', () => {
 	});
 
 	it('names only actions the connector offers', () => {
-		const offered = [...inboxTriageActions, ...emailOwnerActions, ...filedEmailActions, ...approachReplyActions, ...organisationMailboxActions, ...organisationEmailFilingActions].map((action) => action.name);
+		const offered = [...inboxTriageActions, ...emailOwnerActions, ...filedEmailActions, ...approachReplyActions, ...organisationMailboxActions, ...organisationEmailFilingActions, ...emailTagActions].map((action) => action.name);
 		const actions = triageInOrder.filter((name) => !connectorTools.includes(name));
 		for (const name of actions) expect(offered, name).toContain(name);
 	});

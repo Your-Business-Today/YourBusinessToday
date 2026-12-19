@@ -9,7 +9,7 @@ const acme = { id: '11111111-1111-1111-1111-111111111111', name: 'Acme Plumbing'
 const filedEmailId = '22222222-2222-2222-2222-222222222222';
 const documentId = '33333333-3333-3333-3333-333333333333';
 const tagId = '44444444-4444-4444-4444-444444444444';
-const tagInput = { organisationId: acme.id, filedEmailId, kind: 'document', id: documentId, isAttachment: true };
+const tagInput = { organisationId: acme.id, filedEmailId, recordKind: 'document', recordId: documentId, isAttachment: true };
 
 const { reaching, tagging, untagging, naming, reading } = vi.hoisted(() => ({ reaching: vi.fn(), tagging: vi.fn(), untagging: vi.fn(), naming: vi.fn(), reading: vi.fn() }));
 vi.mock('../organisationAccess', async (original) => ({ ...(await original<typeof import('../organisationAccess')>()), reachableOrganisation: reaching }));
@@ -54,8 +54,8 @@ describe('the email tag actions', () => {
 	});
 
 	it('refuses an organisation the caller is not on, an unknown kind, an id that is no id and a flag that is no yes or no, before anything is written', async () => {
-		expect(await run('tag_filed_email', { ...tagInput, kind: 'task' })).toBe(emailTagRefusals.kind);
-		expect(await run('tag_filed_email', { ...tagInput, id: 'Q-104' })).toContain('The id must be an id');
+		expect(await run('tag_filed_email', { ...tagInput, recordKind: 'task' })).toBe(emailTagRefusals.kind);
+		expect(await run('tag_filed_email', { ...tagInput, recordId: 'Q-104' })).toContain('The recordId must be an id');
 		expect(await run('tag_filed_email', { ...tagInput, filedEmailId: '' })).toContain('The filedEmailId must be an id');
 		expect(await run('tag_filed_email', { ...tagInput, isAttachment: 'yes' })).toBe('isAttachment is true or false.');
 		reaching.mockResolvedValue(null);
@@ -79,12 +79,12 @@ describe('the email tag actions', () => {
 	it('lists the emails on a document with what keeps each there, and refuses a thing the organisation does not hold', async () => {
 		naming.mockResolvedValue('Quote Q-104');
 		reading.mockResolvedValue([emailOnRecord]);
-		const answer = String(await run('list_emails_on_record', { organisationId: acme.id, kind: 'document', id: documentId }));
+		const answer = String(await run('list_emails_on_record', { organisationId: acme.id, recordKind: 'document', recordId: documentId }));
 		expect(answer).toContain('Emails on Quote Q-104, the latest first:');
 		expect(answer).toContain(`this came attached to it — filed email ${filedEmailId}, tag ${tagId}`);
 		reading.mockResolvedValue([]);
-		expect(await run('list_emails_on_record', { organisationId: acme.id, kind: 'document', id: documentId })).toContain('No email is filed against or tagged to Quote Q-104');
+		expect(await run('list_emails_on_record', { organisationId: acme.id, recordKind: 'document', recordId: documentId })).toContain('No email is filed against or tagged to Quote Q-104');
 		naming.mockResolvedValue(null);
-		expect(await run('list_emails_on_record', { organisationId: acme.id, kind: 'document', id: documentId })).toBe(emailTagRefusals.noSuchTarget);
+		expect(await run('list_emails_on_record', { organisationId: acme.id, recordKind: 'document', recordId: documentId })).toBe(emailTagRefusals.noSuchTarget);
 	});
 });

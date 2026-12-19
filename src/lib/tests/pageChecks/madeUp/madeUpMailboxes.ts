@@ -31,15 +31,32 @@ const filedEmail = (number: number, column: string, recordId: string, from: stri
 	filed_at: '2026-12-10T10:00:00Z'
 });
 
-/** An email triaged from the office mailbox onto a customer, and one onto a subcontractor. */
+const remittance = filedEmail(1, 'books_customer_id', madeUpCustomerIds.elmRow, 'hannah@example.test', 'Remittance for invoice 2', 'Says invoice 2 is paid by bank transfer on Friday.');
+const valuation = filedEmail(2, 'books_supplier_id', madeUpSubcontractorId, 'hb@example.test', 'Brickwork valuation', 'Sends the December valuation for the garden wall.');
+const wallQuote = filedEmail(3, 'books_customer_id', madeUpCustomerIds.elmRow, 'hannah@example.test', 'Garden wall quote accepted', 'Accepts the quote for the garden wall and asks for a start date.');
+
+/** A tag from a filed email to one thing it bears on, with the email embedded as the database answers it. */
+export const madeUpEmailTag = (number: number, column: string, recordId: string, email: MadeUpRow, isAttachment = false): MadeUpRow => ({
+	id: `51515151-5151-4151-8151-${String(number).padStart(12, '0')}`,
+	organisation_id: madeUpOrganisationId,
+	filed_email_id: email.id,
+	[column]: recordId,
+	is_attachment: isAttachment,
+	filed_emails: email
+});
+
+/** Emails triaged from the office mailbox onto a customer and a subcontractor, the customer's acceptance tagged to the subcontractor it bears on. */
 export const madeUpTriagedEmails: MadeUpData['tables'] = {
-	filed_emails: [
-		filedEmail(1, 'books_customer_id', madeUpCustomerIds.elmRow, 'hannah@example.test', 'Remittance for invoice 2', 'Says invoice 2 is paid by bank transfer on Friday.'),
-		filedEmail(2, 'books_supplier_id', madeUpSubcontractorId, 'hb@example.test', 'Brickwork valuation', 'Sends the December valuation for the garden wall.')
-	]
+	filed_emails: [remittance, valuation, wallQuote],
+	filed_email_tags: [madeUpEmailTag(1, 'books_supplier_id', madeUpSubcontractorId, wallQuote)]
 };
 
-/** Books in use, with the office mailbox's emails triaged onto a customer and a subcontractor. */
+/** The office mailbox's emails with the valuation tagged to one document or Brain page, as the email it came attached to or one that bears on it. */
+export function emailsTaggedTo(column: string, recordId: string, isAttachment: boolean): MadeUpData['tables'] {
+	return { filed_emails: [remittance, valuation, wallQuote], filed_email_tags: [madeUpEmailTag(2, column, recordId, valuation, isAttachment)] };
+}
+
+/** Books in use, with the office mailbox's emails triaged onto a customer and a subcontractor, and one tagged across. */
 export function booksWithTriagedEmails(): MadeUpData {
 	return madeUpTogether(booksInUse(), { tables: madeUpTriagedEmails });
 }
