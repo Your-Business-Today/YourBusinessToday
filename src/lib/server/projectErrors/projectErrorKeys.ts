@@ -4,6 +4,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 export const projectErrorKeysTable = 'project_error_keys';
 
 const keyBytes = 32;
+const bearerPrefix = 'Bearer ';
+
+export const projectKeyRefusal = `key: send the project's error key as "Authorization: ${bearerPrefix}<key>". The project's Errors page makes one.`;
 
 function hashOf(key: string): string {
 	return createHash('sha256').update(key).digest('hex');
@@ -33,6 +36,13 @@ export async function isProjectErrorKey(service: SupabaseClient, projectId: stri
 	if (error !== null) throw error;
 	if (data === null) return false;
 	return isSameHash(hashOf(key), data.key_hash);
+}
+
+/** Whether a call from a project's own system came with the project's key in its Authorization header. */
+export async function isCalledWithProjectKey(service: SupabaseClient, projectId: string, authorisation: string | null): Promise<boolean> {
+	if (authorisation === null || !authorisation.startsWith(bearerPrefix)) return false;
+	const key = authorisation.slice(bearerPrefix.length).trim();
+	return key !== '' && (await isProjectErrorKey(service, projectId, key));
 }
 
 /** When the project's key was made, or null while it has none. */
