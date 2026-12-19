@@ -44,6 +44,17 @@ describe('how a project stands', () => {
 		expect(stateOf([task('terms', 'Add terms')]).verdict).toBe('stalled');
 	});
 
+	it('is stalled when nothing merged or finished all week, however much was raised or said', () => {
+		const talkedAbout: ConversationTurn = { ...waitingOnJeremy, awaiting: null, since: yesterday };
+		const state = stateOf([task('terms', 'Add terms', { createdAt: yesterday })], [['terms', talkedAbout]]);
+		expect(state.verdict).toBe('stalled');
+	});
+
+	it('is on track when a task was finished this week', () => {
+		const state = stateOf([task('terms', 'Add terms'), task('cards', 'Cards', { status: 'done', resolvedAt: yesterday })]);
+		expect(state.verdict).toBe('onTrack');
+	});
+
 	it('is on track when work merged this week', () => {
 		const state = stateOf([task('terms', 'Add terms'), task('cards', 'Cards', { status: 'done', stagedAt: yesterday })]);
 		expect(state.verdict).toBe('onTrack');
