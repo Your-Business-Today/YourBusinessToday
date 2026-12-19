@@ -29,7 +29,7 @@ const bookTheVan = {
 } as unknown as TaskTreeNode;
 
 describe('what read_project says of an internal project', () => {
-	const said = describeInternalProject(officeMove, [], [bookTheVan], noFacts);
+	const said = describeInternalProject(officeMove, [], [bookTheVan], noFacts, true);
 
 	it('names it internal and gives its Internal work', () => {
 		expect(said).toMatch(/^Office move — .*, internal \(id: office-move\)/);
