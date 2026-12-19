@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { validateBillingScheduleChange } from '$lib/data/books/billingScheduleRules';
 import type { BillingScheduleChange } from '$lib/data/books/billingSchedule';
-import type { InvoiceLineInput } from '$lib/data/books/invoiceLineRules';
+import type { ScheduleLineInput } from '$lib/data/receptionistMinutes/minutesLineRules';
 import { ukClockAt } from '$lib/data/ukClock';
 import { validateRecordId } from '$lib/data/isUuid';
 import { BooksRefusal, refuseWhen } from './booksRefusal';
@@ -54,7 +54,7 @@ async function changeSettings(supabase: SupabaseClient, organisationId: string, 
 	throw error;
 }
 
-async function replaceLines(supabase: SupabaseClient, organisationId: string, schedule: BillingSchedule, lines: InvoiceLineInput[]): Promise<void> {
+async function replaceLines(supabase: SupabaseClient, organisationId: string, schedule: BillingSchedule, lines: ScheduleLineInput[]): Promise<void> {
 	const inputs = { target_organisation_id: organisationId, target_schedule_id: schedule.id, new_lines: lines.map(toScheduleLineRow) };
 	const { data, error } = await supabase.rpc(replaceLinesStep, inputs);
 	if (error !== null) throw error;

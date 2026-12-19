@@ -4,6 +4,7 @@ const xmlEntities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&
 const speakingVoice = 'Polly.Amy';
 const secondsToPressToAnswer = 6;
 const answeringKey = '1';
+const longestVoicemailSeconds = 120;
 
 function escapedForXml(text: string): string {
 	return text.replace(/[&<>"']/g, (character) => xmlEntities[character]);
@@ -53,3 +54,13 @@ export const hangUpScript = response('<Hangup/>');
 export const agentUnreachableScript = response(
 	`${spoken('Sorry, nobody can take your call just now. Please call again in a few minutes.')}<Hangup/>`
 );
+
+/**
+ * A plain voicemail, for a company that holds no receptionist minutes: the caller leaves a message after the tone and
+ * the network keeps the recording, so no minute of the voice agent is used. Once it ends the call goes to the address given.
+ */
+export function voicemailScript(voicemailLeftAddress: string): string {
+	const greeting = spoken('Sorry, nobody can take your call just now. Please leave a message after the tone.');
+	const recording = `<Record maxLength="${longestVoicemailSeconds}" playBeep="true" action="${escapedForXml(voicemailLeftAddress)}" method="POST"/>`;
+	return response(`${greeting}${recording}<Hangup/>`);
+}

@@ -108,3 +108,21 @@ log), with the weeks before it a press away, and over the connector as `read_com
 The review is worked out from the call log when it is opened, so nothing is stored twice: a week's review lasts as long
 as its calls, which is a year from its Monday, and a week not yet over has none. How each call is sorted is in
 `src/lib/data/phoneLines/reviewedCallKind.ts`; any gap in the log that touches the week is named on it.
+
+## Receptionist minutes
+
+Each company pays for its receptionist in minutes (migration 0508; task efa715eb). The line of its billing schedule
+ticked *Buys receptionist minutes* says how many minutes each invoice buys, at its price per minute; the step that
+raises the invoice adds them to the company's ledger (`receptionist_minute_entries`). The company's managers
+(and staff) buy a one-off top-up from the organisation's *Minutes* tab (*Buy minutes*) or `buy_receptionist_minutes`:
+the minutes are added and a draft invoice for them, at the same price per minute, waits in Books. Staff alone can give
+minutes free (*Give minutes free*, `give_receptionist_minutes`), with a reason and no invoice. Minutes carry forward
+and never expire.
+
+- **Before Ellie answers**, the company's balance is read. With none left a plain voicemail answers instead
+  (`voicemailScript`; the recording is kept by the network, and Twilio comes back to `voicemail-left` to end the call),
+  so in office hours the team's phones still ring first, then the voicemail. No minute is ever billed beyond those bought.
+- **When the call ends**, the end-of-call report takes its length, rounded up to whole minutes, from the balance
+  (`take_receptionist_call_minutes`), never more than the company holds and once per call id.
+- The *Minutes* tab and `read_receptionist_minutes` show the balance, the line that buys them and the ledger, to staff
+  and whoever manages the company.

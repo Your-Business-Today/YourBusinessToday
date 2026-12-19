@@ -6,7 +6,8 @@ import type { ArrivingCall } from '$lib/data/phoneLines/phoneLineCall';
 import { logCallReached } from '../phoneLineCallLog';
 import { CallSteps, callStepAddress } from './callAddresses';
 import { findPhoneLineByNumber } from './findPhoneLineByNumber';
-import { AgentOpenings, voiceAgentScript } from './voiceAgentHandover';
+import { AgentOpenings } from './voiceAgentHandover';
+import { receptionistScript } from './receptionistScript';
 
 function ringingScript(line: PhoneLine, origin: string): string {
 	const { ringing } = line;
@@ -21,7 +22,8 @@ function ringingScript(line: PhoneLine, origin: string): string {
 
 /**
  * A call reaching one of the lines: in office hours it rings the team first; out of hours, or on a line that rings
- * nobody first, the voice agent answers straight away with its own greeting. Every call is logged with its way.
+ * nobody first, the voice agent answers straight away with its own greeting, or a voicemail when the company holds no
+ * receptionist minutes. Every call is logged with its way.
  */
 export async function answerIncomingCall(service: SupabaseClient, call: ArrivingCall, origin: string, moment: Date): Promise<string> {
 	const line = await findPhoneLineByNumber(service, call.lineNumber);
@@ -29,6 +31,5 @@ export async function answerIncomingCall(service: SupabaseClient, call: Arriving
 	const way = wayForCall(line, moment);
 	await logCallReached(service, line.id, call, way);
 	if (way === CallWays.rangTheTeam) return ringingScript(line, origin);
-	const agentScript = await voiceAgentScript(line, call.caller, AgentOpenings.ownGreeting);
-	return agentScript ?? agentUnreachableScript;
+	return receptionistScript(service, line, call.caller, AgentOpenings.ownGreeting, origin);
 }
