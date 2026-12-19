@@ -68,7 +68,7 @@ export const taskReadActions: McpAction[] = [
 			if (task === null) return noSuchTask;
 			const workspace = await loadTaskWorkspace(caller.supabase, task.projectId, task.id);
 			if (workspace === null) return noSuchTask;
-			return describeTask(workspace);
+			return describeTask(workspace, caller.isStaff);
 		}
 	}
 ];

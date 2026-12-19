@@ -16,14 +16,15 @@ export function describeInternalProject(
 	project: Project,
 	goals: Goal[],
 	backlog: TaskTreeNode[],
-	facts: InternalItemFacts
+	facts: InternalItemFacts,
+	isStaff: boolean
 ): string {
 	return [
 		`${project.name} — ${projectStatusLabels[project.status]}, ${internalLabel} (id: ${project.id})`,
 		descriptionLine(project),
 		`An ${internalLabel} project: ${internalProjectMeaning}. ${leaveRepositoryBlankForInternal}`,
 		'',
-		...goalSectionLines(goals),
+		...goalSectionLines(goals, isStaff),
 		...backlogSideLines(backlog, goals, facts, [boardSides.internal])
 	].join('\n').trimEnd();
 }

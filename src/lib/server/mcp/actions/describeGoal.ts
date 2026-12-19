@@ -1,4 +1,4 @@
-import { autocompleteWord } from '$lib/data/autocomplete';
+import { goalAutocompleteClause } from './autocompleteTelling';
 import { goalHorizonLabels, goalHorizonOrder, goalsOnHorizon, type GoalHorizon } from '$lib/data/goalHorizon';
 import { goalStatusLabels } from '$lib/data/goalStatus';
 import { taskKindLabels, taskStatusLabelFor } from '$lib/data/taskKind';
@@ -15,13 +15,13 @@ import type { ProjectTask } from '$lib/server/projects/taskRecord';
 
 export const noSuchGoal = 'No goal you can reach has that id. Call find_goals on the project first.';
 
-export function goalLine(goal: Goal): string {
+export function goalLine(goal: Goal, isStaff: boolean): string {
 	const measure = goal.measure === '' ? 'no measure written yet' : `measured by: ${goal.measure}`;
 	const horizon = goalHorizonLabels[goal.horizon].toLowerCase();
 	const place = `priority ${goal.priority} among the ${horizon} goals, id: ${goal.id}`;
-	const autocomplete = `autocomplete ${autocompleteWord(goal.isAutocomplete)}`;
+	const autocomplete = goalAutocompleteClause(goal.isAutocomplete, isStaff);
 	const service = serviceOrigin(goal);
-	return `${goal.title} — ${goalStatusLabels[goal.status]}, ${horizon} goal${service}, ${autocomplete}, ${measure} (${place})`;
+	return `${goal.title} — ${goalStatusLabels[goal.status]}, ${horizon} goal${service}${autocomplete}, ${measure} (${place})`;
 }
 
 function serviceOrigin(goal: Goal): string {
@@ -31,18 +31,18 @@ function serviceOrigin(goal: Goal): string {
 }
 
 /** "Current goals, in priority order:" and the lines under it, then the long term ones. */
-export function goalSectionLines(goals: Goal[]): string[] {
+export function goalSectionLines(goals: Goal[], isStaff: boolean): string[] {
 	return goalHorizonOrder.flatMap((horizon) => [
 		`${goalHorizonLabels[horizon]} goals, in priority order:`,
-		...goalLinesOn(goals, horizon),
+		...goalLinesOn(goals, horizon, isStaff),
 		''
 	]);
 }
 
-function goalLinesOn(goals: Goal[], horizon: GoalHorizon): string[] {
+function goalLinesOn(goals: Goal[], horizon: GoalHorizon, isStaff: boolean): string[] {
 	const goalsOnIt = goalsOnHorizon(goals, horizon);
 	if (goalsOnIt.length === 0) return ['None yet.'];
-	return goalsOnIt.map(goalLine);
+	return goalsOnIt.map((goal) => goalLine(goal, isStaff));
 }
 
 export type GoalReading = {
@@ -51,14 +51,15 @@ export type GoalReading = {
 	lifecycle: GoalLifecycle;
 	messages: ConversationMessage[];
 	accounts: Account[];
+	isStaff: boolean;
 };
 
 export type GoalLifecycle = { steps: LifecycleStep[]; marksByTask: Map<string, LifecycleMark> };
 
 export function describeGoal(reading: GoalReading): string {
-	const { goal, tasks, lifecycle, messages, accounts } = reading;
+	const { goal, tasks, lifecycle, messages, accounts, isStaff } = reading;
 	return [
-		goalLine(goal),
+		goalLine(goal, isStaff),
 		...lifecycleLines(lifecycle.steps),
 		'',
 		...taskLines(tasks, lifecycle.marksByTask),

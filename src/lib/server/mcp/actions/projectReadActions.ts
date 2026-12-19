@@ -60,7 +60,7 @@ export const projectReadActions: McpAction[] = [
 		run: async (caller, input) => {
 			const project = await reachableProject(caller, readText(input, 'projectId'));
 			if (project === null) return noSuchProject;
-			return whatReadProjectSays(caller.supabase, project);
+			return whatReadProjectSays(caller, project);
 		}
 	}
 ];

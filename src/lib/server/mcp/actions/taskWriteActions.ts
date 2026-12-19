@@ -38,9 +38,7 @@ export const taskWriteActions: McpAction[] = [
 			'so it shows as a sequence. Files the task needs go on it ' +
 			'with attach_file_to_task once it exists. Finished work with nothing left to build — research, a report, briefs — is never a task: ' +
 			'keep it as project documents (add_project_document, or file_task_attachments_as_project_documents for files already on a task), ' +
-			'and put any question about it to the person as a message. A development task raised here by staff starts ' +
-			'with autocomplete on, and by anyone else off; set_task_autocomplete switches it. An ' +
-			'infrastructure, administration, sales or marketing task is always off: a person does it. ' +
+			'and put any question about it to the person as a message. ' +
 			'Before raising, check the request against the system’s design as the raising doctrine says: one that ' +
 			'changes the design, or needs an infrastructure change or upgrade, a cost or a new dependency, is pushed ' +
 			'back on first, and raised with designChange only when the person still wants it, so it waits on ' +

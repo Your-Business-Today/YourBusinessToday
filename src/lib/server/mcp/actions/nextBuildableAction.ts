@@ -52,6 +52,6 @@ export const nextBuildableAction: McpAction = {
 		await recordLifecycleStep(caller.supabase, task.projectId, { taskId: task.id }, step);
 		const workspace = await loadTaskWorkspace(caller.supabase, task.projectId, task.id);
 		if (workspace === null) return nothingToBuild;
-		return [`Claimed for ${step.agent}. Build this task:`, describeTask(workspace)].join('\n');
+		return [`Claimed for ${step.agent}. Build this task:`, describeTask(workspace, caller.isStaff)].join('\n');
 	}
 };

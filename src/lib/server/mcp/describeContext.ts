@@ -9,6 +9,7 @@ import { organisationNameLookup } from '$lib/data/organisationNames';
 import { raisingDoctrine } from './raisingDoctrine';
 import { reachableProjectIds } from './projectAccess';
 import { siteMapRunLine } from './siteMapRunLine';
+import { standingLine } from './standingLine';
 import { workflowMapRunLine } from './workflowMapRunLine';
 import { workingDoctrine } from './workingDoctrine';
 import { ybtCommandsDoctrine } from './ybtCommands';
@@ -27,7 +28,7 @@ export async function describeContext(caller: McpCaller): Promise<string> {
 		await domainRunLine(caller),
 		siteMapRunLine(reachableProjectIds(caller)),
 		await clientContactLine(caller),
-		staffLine(caller),
+		standingLine(caller),
 		`Areas you can reach: ${areasFor(caller).join(', ')}.`,
 		`${actionsFor(caller, null).length} actions are available to you — call list_actions to see them.`,
 		ybtCommandsDoctrine,
@@ -75,12 +76,4 @@ async function clientContactLine(caller: McpCaller): Promise<string | null> {
 	if (contacts.length === 0) return null;
 	const organisations = countOf(contacts.length, 'organisation');
 	return `You are a contact at ${organisations} YBT works for: call list_portal_projects for their projects, then raise_portal_request and list_portal_requests, as on your portal.`;
-}
-
-function staffLine(caller: McpCaller): string | null {
-	if (caller.isAdmin)
-		return 'You are an administrator at Your Business Today, with the clients register and admin as well.';
-	if (caller.isStaff)
-		return 'You are staff at Your Business Today, with the clients register as well.';
-	return null;
 }
