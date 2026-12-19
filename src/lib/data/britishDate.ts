@@ -51,18 +51,17 @@ export function formatUkTime(isoDate: string): string {
 	return new Date(isoDate).toLocaleTimeString(britishLocale, { timeZone: londonTimeZone, hour: '2-digit', minute: '2-digit' });
 }
 
-const ukWeekdayDayAndTime = new Intl.DateTimeFormat(britishLocale, {
-	timeZone: londonTimeZone,
-	weekday: 'short',
-	day: '2-digit',
-	month: '2-digit',
-	hour: '2-digit',
-	minute: '2-digit',
-	hourCycle: 'h23'
-});
-
 /** A moment in the week as the UK clock read it, with its weekday: "Tue 01/12 14:04". */
 export function formatUkWeekdayAndTime(isoDate: string): string {
-	const parts = new Map(ukWeekdayDayAndTime.formatToParts(new Date(isoDate)).map((part) => [part.type, part.value]));
+	const clock = new Intl.DateTimeFormat(britishLocale, {
+		timeZone: londonTimeZone,
+		weekday: 'short',
+		day: '2-digit',
+		month: '2-digit',
+		hour: '2-digit',
+		minute: '2-digit',
+		hourCycle: 'h23'
+	});
+	const parts = new Map(clock.formatToParts(new Date(isoDate)).map((part) => [part.type, part.value]));
 	return `${parts.get('weekday')} ${parts.get('day')}/${parts.get('month')} ${parts.get('hour')}:${parts.get('minute')}`;
 }
