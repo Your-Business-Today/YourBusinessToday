@@ -2,6 +2,7 @@ import { accountsFiledSource } from './accountsFiledSource';
 import { azureClientCostsSource } from './azureClientCostsSource';
 import { bankFeedsSource } from './bankFeedsSource';
 import { billingSchedulesSource } from './billingSchedulesSource';
+import { callArchiveSource } from './callArchiveSource';
 import { cashScreensSource } from './cashScreensSource';
 import { cashflowSnapshotsSource } from './cashflowSnapshotsSource';
 import { chatbotRecordKeepingSource } from './chatbotRecordKeepingSource';
@@ -35,7 +36,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { WatchSource } from './watchSource';
 
 /** Every watcher the cron door knows by name; a name not here is refused. */
-export const watchSources: WatchSource[] = [heartbeatSource, geocodeRegisterSource, foodHygieneSource, accountsFiledSource, gazetteNoticesSource, registerWatchSource, filingsSource, deployWindowsSource, connectorSelfCheckSource, billingSchedulesSource, bankFeedsSource, azureClientCostsSource, cashScreensSource, fillTerritoriesSource, tradingPlacesSource, chatbotRecordKeepingSource, websiteChecksSource, prospectPickingSource, approachSendingSource, serviceEndConfirmationsSource, preOnboardingSource, salesScoreboardSource, morningBriefsSource, govUkNewsSource, publicTendersSource, watchedCompanyFilingsSource, trustFactsSource, companyDatesSource, deadlineWarningsSource, cashflowSnapshotsSource, tradeReadyRemindersSource, pickMoreNowSource];
+export const watchSources: WatchSource[] = [heartbeatSource, geocodeRegisterSource, foodHygieneSource, accountsFiledSource, gazetteNoticesSource, registerWatchSource, filingsSource, deployWindowsSource, connectorSelfCheckSource, billingSchedulesSource, bankFeedsSource, azureClientCostsSource, cashScreensSource, fillTerritoriesSource, tradingPlacesSource, chatbotRecordKeepingSource, websiteChecksSource, prospectPickingSource, approachSendingSource, serviceEndConfirmationsSource, preOnboardingSource, salesScoreboardSource, morningBriefsSource, govUkNewsSource, publicTendersSource, watchedCompanyFilingsSource, trustFactsSource, companyDatesSource, deadlineWarningsSource, cashflowSnapshotsSource, tradeReadyRemindersSource, pickMoreNowSource, callArchiveSource];
 
 /** The watcher a request names, or null: the one value the door accepts from outside is checked against this list. */
 export function validateWatchSourceName(name: string): WatchSource | null {
