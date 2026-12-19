@@ -19,7 +19,7 @@ export const organisationMailboxesAgreement: PageAgreement = {
 			isEmpty: false,
 			madeUp: () => deadlinesHolding({ ...madeUpMailboxes, ...madeUpMailHandle }),
 			mustShow: ['Mailboxes', madeUpCompanyAddress, madeUpOfficeMailbox, '1 Dec 2026'],
-			mustOffer: ['Change handle', nameMailbox],
+			mustOffer: ['Change handle', 'Open the Inbox', nameMailbox],
 			rowsAreOnlyRead: 'A named mailbox is read here; its Claude works it from the triage command.'
 		},
 		{

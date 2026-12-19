@@ -70,6 +70,7 @@ A button or connector call whose work waits on an outside service or takes minut
 
 ## Where the rest is described
 
+- A company's own address on mail.yourbusiness.today, its Inbox and how its mail is triaged: `docs/company-mail.md`.
 - Billing schedules raising their invoices each morning: `docs/billing-schedules.md`.
 - The connector's self-check after every production deploy: `docs/connector-self-check.md`.
 - YBT Weekly, written over the connector and sent by YBT: `docs/ybt-weekly.md`.

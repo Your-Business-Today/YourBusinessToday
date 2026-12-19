@@ -1,3 +1,4 @@
+import { mailTablesKeptByOrganisation } from './mailTablesKeptByOrganisation';
 import { booksTablesKeptByOrganisation } from './booksTablesKeptByOrganisation';
 import { chatTablesKeptByOrganisation } from './chatTablesKeptByOrganisation';
 import { businessProfileTablesKeptByOrganisation } from './businessProfileTablesKeptByOrganisation';
@@ -9,9 +10,7 @@ export const tablesKeptByOrganisation = [
 	'organisation_connectors',
 	'organisation_copy_downs',
 	'organisation_data_exports',
-	'organisation_mailboxes',
-	'organisation_mail_handles',
-	'received_company_emails',
+	...mailTablesKeptByOrganisation,
 	'self_declared_businesses',
 	...businessProfileTablesKeptByOrganisation,
 	...booksTablesKeptByOrganisation,
