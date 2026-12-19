@@ -1,5 +1,6 @@
 import { formatBritishDate, formatUkDateTime } from '$lib/data/britishDate';
 import type { MailHandle } from '$lib/data/mailHandles/mailHandleRules';
+import type { CompanySendingToday } from '$lib/data/companyMail/companySending';
 import type { CompanyMailReceived } from '$lib/data/companyMail/companyMailReceived';
 
 export function noHandleYet(organisationName: string): string {
@@ -8,6 +9,12 @@ export function noHandleYet(organisationName: string): string {
 
 export function describeMailHandle(organisationName: string, handle: MailHandle): string {
 	return `${organisationName}'s handle is ${handle.handle}, chosen ${formatBritishDate(handle.chosenAt)}: its address is ${handle.address}.`;
+}
+
+/** What leaves from the address, and how much of today's limit it has used. */
+export function describeSendingToday(organisationName: string, today: CompanySendingToday | null): string {
+	const sent = today === null ? '' : ` ${today.sentToday} of ${today.limit} emails have left from it today.`;
+	return `Invoices, chasers, quotes and signing requests go out from it in ${organisationName}'s name, with replies to its Inbox.${sent}`;
 }
 
 function describeOne(received: CompanyMailReceived): string {

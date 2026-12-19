@@ -1,12 +1,17 @@
 import { consultingMailbox } from '$lib/data/emailToSendRules';
 import { accountsSenderInTheSellersName } from '$lib/server/email/accountsSender';
 import { approachSender } from '$lib/server/approaches/approachSender';
+import { companyDetails } from '$lib/data/companyDetails';
+
+const yourBusinessTodaysHello = 'Your Business Today <hello@yourbusiness.today>';
+const theCompanysOwnAddress = `"<the company>" <<its handle>@${companyDetails.companyMailDomain}>`;
 
 /** Who an email that an action sends goes out as, written as the person receiving it reads it. */
 export const emailSenders = {
-	yourBusinessToday: 'Your Business Today <hello@yourbusiness.today>',
+	yourBusinessToday: yourBusinessTodaysHello,
 	approachesFromTheMeetingHost: approachSender,
-	accountsInTheSellersName: accountsSenderInTheSellersName,
+	theCompanysOwnAddressElseAccounts: `${theCompanysOwnAddress}, or ${accountsSenderInTheSellersName} while it has no handle`,
+	theCompanysOwnAddressElseYourBusinessToday: `${theCompanysOwnAddress}, or ${yourBusinessTodaysHello} while it has no handle`,
 	consultingThroughGmail: `${consultingMailbox} through Gmail`
 } as const;
 

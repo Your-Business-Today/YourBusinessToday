@@ -13,7 +13,9 @@ async function answeredRequestOf(supabase: SupabaseClient, requestId: string) {
 	const request = await findSigningRequest(supabase, requestId);
 	const document = request === null ? null : await findKeptDocumentById(supabase, request.documentId);
 	if (request === null || document === null) return null;
-	const answered: AnsweredRequest = { supabase, request, ownerName: await ownerNameOf(supabase, document.owner), documentTitle: document.title };
+	const { owner } = document;
+	const ownerName = await ownerNameOf(supabase, owner);
+	const answered: AnsweredRequest = { supabase, request, ownerName, documentTitle: document.title, documentOwner: owner };
 	return { answered, document };
 }
 

@@ -25,7 +25,7 @@ export const quoteSendingActions: McpAction[] = [
 		audience: 'everyone',
 		isWrite: true,
 		summary: sendsEmailFrom(
-			emailSenders.yourBusinessToday,
+			emailSenders.theCompanysOwnAddressElseYourBusinessToday,
 			"send the latest version of a company's quote to the person who accepts it, by a one-time link where they sign it or decline it with a reason"
 		),
 		guidance:
