@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/migrationWaits';
+import { isWaitingOnMigration } from '$lib/server/schema/migrationWaits';
 
 const minutesLeftStep = 'receptionist_minutes_left';
 
@@ -11,7 +11,7 @@ const noMinutes = 0;
  */
 export async function findMinutesLeft(service: SupabaseClient, organisationId: string): Promise<number> {
 	const { data, error } = await service.rpc(minutesLeftStep, { target_organisation_id: organisationId });
-	if (isSchemaNotYetMigrated(error)) return noMinutes;
+	if (await isWaitingOnMigration(error, 'findMinutesLeft')) return noMinutes;
 	if (error !== null) throw error;
 	return Number(data ?? noMinutes);
 }

@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { MinuteEntry, ReceptionistMinutes } from '$lib/data/receptionistMinutes/receptionistMinutes';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/migrationWaits';
 import { findCompanyMinutesLine, shownMinutesLine } from './companyMinutesLine';
 import { findMinutesLeft } from './minutesLeft';
 import { fromMinuteEntryRow, minuteEntriesTable, minuteEntryColumns, type MinuteEntryRow } from './minuteEntryRecord';
@@ -15,7 +14,6 @@ async function findLatestEntries(service: SupabaseClient, organisationId: string
 		.eq('organisation_id', organisationId)
 		.order('recorded_at', { ascending: false })
 		.limit(latestEntriesShown);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data as unknown as MinuteEntryRow[]).map(fromMinuteEntryRow);
 }
