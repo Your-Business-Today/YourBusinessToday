@@ -25,6 +25,7 @@ export type ScrumCard = {
 	pullRequestUrl: string;
 	waitsForTitle: string | null;
 	isLongTerm: boolean;
+	leftAs: string | null;
 };
 
 export type ScrumColumn = {

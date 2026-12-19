@@ -32,6 +32,10 @@ function markOf(taskId: string, step: LifecycleMark['latest']['step']): Lifecycl
 	return { latest: { taskId, step, agent: 'Local model' }, claim: null } as unknown as LifecycleMark;
 }
 
+function consideredAs(taskId: string, outcome: LifecycleMark['latest']['outcome']): LifecycleMark {
+	return { latest: { taskId, step: lifecycleSteps.considered, outcome, agent: 'Cloud session' }, claim: null } as unknown as LifecycleMark;
+}
+
 describe('the Development side as a scrum board', () => {
 	const tasks = [
 		taskOf('story', 'Show the board', departments.development, { status: 'in_progress', pullRequestUrl: 'https://github.com/x/pull/1' }),
@@ -95,7 +99,11 @@ describe('what holds a card back from being built', () => {
 	];
 	const board = scrumBoardOf({
 		projectTasks: tasks,
-		marks: new Map(),
+		marks: new Map([
+			['first', consideredAs('first', 'waiting_on_person')],
+			['second', consideredAs('second', 'buildable')],
+			['now', markOf('now', lifecycleSteps.building)]
+		]),
 		buildModels: [opus],
 		goals: [
 			{ id: 'later', horizon: 'long_term' },
@@ -107,13 +115,17 @@ describe('what holds a card back from being built', () => {
 	const cardOf = (id: string) => board.columns.flatMap((column) => column.cards).find((card) => card.id === id);
 
 	it.each([
-		['waits for an unfinished task', 'second', 'Read the schedule', false],
-		['waits for a finished task', 'freed', null, false],
-		['waits for nothing', 'first', null, false],
-		['counts toward a long term goal', 'someday', null, true],
-		['is part of a task under a long term goal', 'part', null, true],
-		['counts toward a current goal', 'now', null, false]
-	])('a task that %s', (_case, id, waitsForTitle, isLongTerm) => {
-		expect(cardOf(id)).toMatchObject({ waitsForTitle, isLongTerm });
+		['waits for an unfinished task', 'second', { waitsForTitle: 'Read the schedule', isLongTerm: false }],
+		['waits for a finished task', 'freed', { waitsForTitle: null, isLongTerm: false }],
+		['waits for nothing', 'first', { waitsForTitle: null, isLongTerm: false }],
+		['counts toward a long term goal', 'someday', { waitsForTitle: null, isLongTerm: true }],
+		['is part of a task under a long term goal', 'part', { waitsForTitle: null, isLongTerm: true }],
+		['counts toward a current goal', 'now', { waitsForTitle: null, isLongTerm: false }],
+		['was last considered and left waiting on a person', 'first', { leftAs: 'waiting on a person' }],
+		['was last considered and found buildable', 'second', { leftAs: null }],
+		['has moved on since it was considered', 'now', { leftAs: null }],
+		['no AI has touched', 'freed', { leftAs: null }]
+	])('a task that %s', (_case, id, held) => {
+		expect(cardOf(id)).toMatchObject(held);
 	});
 });

@@ -3,6 +3,7 @@ import { buildStageOf } from '$lib/data/buildStageOf';
 import { departments } from '$lib/data/department';
 import { developmentKindOfTask } from '$lib/data/developmentKind';
 import { isInternalWork } from '$lib/data/boardSide';
+import { leftAsOf } from '$lib/data/lifecycleStep';
 import { longTermGoalHorizon } from '$lib/data/goalHorizon';
 import { modelNeededFor } from '$lib/data/taskModel';
 import { taskHorizons, type HorizonedGoal } from '$lib/data/taskHorizons';
@@ -59,7 +60,8 @@ function cardsFor(task: ProjectTask, { sources, tasksById, longTermTaskIds }: Bo
 			lifecycle: mark === undefined ? null : badgeOf(mark),
 			pullRequestUrl: task.pullRequestUrl,
 			waitsForTitle: waitedFor === null ? null : waitedFor.title,
-			isLongTerm: longTermTaskIds.has(task.id)
+			isLongTerm: longTermTaskIds.has(task.id),
+			leftAs: leftAsOf(mark === undefined ? null : mark.latest)
 		}
 	];
 }

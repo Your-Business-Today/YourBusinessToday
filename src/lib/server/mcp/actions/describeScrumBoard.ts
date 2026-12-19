@@ -5,7 +5,7 @@ import { velocityWeekCount, weekLabelOf, type Velocity } from '$lib/data/weeklyV
 
 const boardHeading =
 	'Development by build stage — where each bug, feature and infrastructure task stands, bugs first in each column; ' +
-	'a card that waits for an unfinished task or counts toward a long term goal says so, and is not built yet:';
+	'a card that waits for an unfinished task, counts toward a long term goal, or was considered and left as not buildable says so, and is not built yet:';
 
 const longTermFact = 'under a long term goal';
 
@@ -28,10 +28,11 @@ function cardLine(card: ScrumCard): string {
 function optionalFacts(card: ScrumCard): string[] {
 	const waitFact = card.waitsForTitle === null ? [] : [`waits for "${card.waitsForTitle}"`];
 	const horizonFact = card.isLongTerm ? [longTermFact] : [];
+	const leftFact = card.leftAs === null ? [] : [`left as ${card.leftAs}`];
 	const modelFact = card.modelLabel === null ? [] : [`needs ${card.modelLabel}`];
 	const lifecycleFact = card.lifecycle === null ? [] : [badgeText(card.lifecycle)];
 	const pullRequestFact = card.pullRequestUrl === '' ? [] : [`pull request ${card.pullRequestUrl}`];
-	return [...waitFact, ...horizonFact, ...modelFact, ...lifecycleFact, ...pullRequestFact];
+	return [...waitFact, ...horizonFact, ...leftFact, ...modelFact, ...lifecycleFact, ...pullRequestFact];
 }
 
 function velocityLines(velocity: Velocity): string[] {

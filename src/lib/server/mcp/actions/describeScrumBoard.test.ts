@@ -16,7 +16,8 @@ describe('the scrum board read_project gives', () => {
 			lifecycle: { step: 'building', agent: 'Local model', isHeld: true },
 			pullRequestUrl: '',
 			waitsForTitle: null,
-			isLongTerm: false
+			isLongTerm: false,
+			leftAs: null
 		},
 		{
 			id: 'task-2',
@@ -29,7 +30,8 @@ describe('the scrum board read_project gives', () => {
 			lifecycle: null,
 			pullRequestUrl: '',
 			waitsForTitle: 'Read the schedule',
-			isLongTerm: true
+			isLongTerm: true,
+			leftAs: 'waiting on a person'
 		}
 	]);
 	const velocity = {
@@ -49,7 +51,7 @@ describe('the scrum board read_project gives', () => {
 
 	it('says what holds a card back from being built, straight after its points', () => {
 		expect(text).toContain(
-			'- Price the schedule — feature, 5 points, waits for "Read the schedule", under a long term goal, needs Claude Opus (id: task-2)'
+			'- Price the schedule — feature, 5 points, waits for "Read the schedule", under a long term goal, left as waiting on a person, needs Claude Opus (id: task-2)'
 		);
 	});
 
