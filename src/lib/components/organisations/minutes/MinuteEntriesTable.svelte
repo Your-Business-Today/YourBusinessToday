@@ -2,8 +2,8 @@
 	import RecordsCell from '$lib/components/workspace/RecordsCell.svelte';
 	import RecordsTable from '$lib/components/workspace/RecordsTable.svelte';
 	import { formatUkDateTime } from '$lib/data/britishDate';
-	import { callLengthInWords, entryMinutesInWords } from '$lib/data/receptionistMinutes/describeReceptionistMinutes';
-	import { minuteEntryKindWords, type MinuteEntry } from '$lib/data/receptionistMinutes/receptionistMinutes';
+	import { callLengthInWords, entryInWords, entryMinutesInWords } from '$lib/data/receptionistMinutes/describeReceptionistMinutes';
+	import { type MinuteEntry } from '$lib/data/receptionistMinutes/receptionistMinutes';
 	import type { RecordsColumn } from '$lib/components/workspace/recordsTable';
 
 	let { entries }: { entries: MinuteEntry[] } = $props();
@@ -26,7 +26,7 @@
 >
 	{#snippet cells(entry)}
 		<RecordsCell kind="link">{formatUkDateTime(entry.recordedAt)}</RecordsCell>
-		<RecordsCell label="What">{minuteEntryKindWords[entry.kind]}</RecordsCell>
+		<RecordsCell label="What">{entryInWords(entry)}</RecordsCell>
 		<RecordsCell label="Call length">{callLengthInWords(entry.callSeconds)}</RecordsCell>
 		<RecordsCell kind="figure" label="Minutes">{entryMinutesInWords(entry.minutes)}</RecordsCell>
 	{/snippet}

@@ -1,5 +1,5 @@
 import { formatPoundsAndPence } from '$lib/data/books/money';
-import type { MinutesLine, ReceptionistMinutes } from './receptionistMinutes';
+import { minuteEntryKindWords, type MinuteEntry, type MinutesLine, type ReceptionistMinutes } from './receptionistMinutes';
 
 /** A company's minutes in words: how many it holds, and what buys them. */
 export type MinutesInWords = { headline: string; buying: string; atNone: string };
@@ -13,7 +13,7 @@ function minutesInWords(minutes: number): string {
 }
 
 function buyingInWords(line: MinutesLine | null): string {
-	if (line === null) return 'No billing schedule buys minutes yet: tick "Buys receptionist minutes" on a line of a schedule on the Billing tab.';
+	if (line === null) return 'No billing schedule sets a price per minute yet, so minutes cannot be bought: Your Business Today ticks "Buys receptionist minutes" on a line of its billing.';
 	const price = formatPoundsAndPence(line.pricePerMinute);
 	const bought = minutesInWords(line.minutesEachInvoice);
 	return `${line.scheduleTitle} buys ${bought} with each invoice, at ${price} a minute. Minutes not used carry forward and never expire.`;
@@ -41,4 +41,10 @@ export function callLengthInWords(callSeconds: number | null): string {
 	const wholeMinutes = Math.floor(callSeconds / secondsInAMinute);
 	const seconds = String(callSeconds % secondsInAMinute).padStart(2, '0');
 	return `${wholeMinutes}m ${seconds}s`;
+}
+
+/** What an entry was, as the ledger shows it, with why minutes were given free. */
+export function entryInWords(entry: MinuteEntry): string {
+	const kind = minuteEntryKindWords[entry.kind];
+	return entry.reason === null ? kind : `${kind}: ${entry.reason}`;
 }

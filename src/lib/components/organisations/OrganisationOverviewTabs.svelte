@@ -86,7 +86,7 @@
 {:else if shownTab === organisationOverviewTabs.billing && billing !== null}
 	<OrganisationBillingPanel {billing} {serviceEnding} />
 {:else if shownTab === organisationOverviewTabs.minutes && receptionistMinutes !== null}
-	<ReceptionistMinutesPanel minutes={receptionistMinutes} canTopUp={isStaff} />
+	<ReceptionistMinutesPanel minutes={receptionistMinutes} canBuy={canManage} canAssign={isStaff} />
 {:else if shownTab === organisationOverviewTabs.data && exports !== null}
 	<OrganisationDataPanel organisationId={organisation.id} organisationName={organisation.name} {exports} {exportRun} {members} {exportLinks} />
 {/if}

@@ -113,9 +113,11 @@ as its calls, which is a year from its Monday, and a week not yet over has none.
 
 Each company pays for its receptionist in minutes (migration 0508; task efa715eb). The line of its billing schedule
 ticked *Buys receptionist minutes* says how many minutes each invoice buys, at its price per minute; the step that
-raises the invoice adds them to the company's ledger (`receptionist_minute_entries`). Staff add a one-off top-up from
-the organisation's *Minutes* tab or `top_up_receptionist_minutes`: the minutes are added and a draft invoice for them,
-at the same price per minute, waits in Books. Minutes carry forward and never expire.
+raises the invoice adds them to the company's ledger (`receptionist_minute_entries`). The company's managers
+(and staff) buy a one-off top-up from the organisation's *Minutes* tab (*Buy minutes*) or `buy_receptionist_minutes`:
+the minutes are added and a draft invoice for them, at the same price per minute, waits in Books. Staff alone can give
+minutes free (*Give minutes free*, `give_receptionist_minutes`), with a reason and no invoice. Minutes carry forward
+and never expire.
 
 - **Before Ellie answers**, the company's balance is read. With none left a plain voicemail answers instead
   (`voicemailScript`; the recording is kept by the network, and Twilio comes back to `voicemail-left` to end the call),

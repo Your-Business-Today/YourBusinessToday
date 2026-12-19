@@ -6,13 +6,15 @@
 -- that rolls over. A minutes line on the company's billing schedule says how many minutes each invoice buys. When the
 -- schedule raises that invoice, those minutes are added to the company's balance. Unused minutes carry forward and never
 -- expire. Staff can also add a one-off top-up, which is invoiced on its own in Books. At zero the team's phones ring,
--- then voicemail, and no overage is ever billed."
+-- then voicemail, and no overage is ever billed." And, 19 Dec 2026: "there should be an admin way to assign credits and
+-- people can buy yeah": staff grant minutes free, and a company's managers buy a top-up themselves.
 --
 --   books_billing_schedule_lines.buys_receptionist_minutes
 --       the line whose quantity is the minutes each invoice of the schedule buys, at its unit price per minute. At most
 --       one line of a schedule; every line already kept buys none.
 --   receptionist_minute_entries
---       the ledger of one company's minutes: every bundle an invoice bought, every top-up and every call taken from it.
+--       the ledger of one company's minutes: every bundle an invoice bought, every top-up bought, every grant staff gave
+--       free with its reason, and every call taken from it.
 --       A company's balance is the sum of its entries. An entry that bought minutes names the invoice that bills them, and
 --       goes with it if that invoice is ever deleted, so no minute is held that nothing bills. A call is kept once, by the
 --       voice agent's own call id, and takes no more than the balance held, so the balance never falls below zero.
@@ -39,18 +41,20 @@ create unique index if not exists books_billing_schedule_lines_one_minutes_line
 create table if not exists public.receptionist_minute_entries (
 	id uuid primary key default gen_random_uuid(),
 	organisation_id uuid not null references public.organisations (id) on delete cascade,
-	kind text not null check (kind in ('bundle', 'top_up', 'call')),
+	kind text not null check (kind in ('bundle', 'top_up', 'granted', 'call')),
 	minutes integer not null,
 	books_organisation_id uuid,
 	invoice_id uuid,
 	agent_call_id text check (char_length(agent_call_id) between 1 and 64),
 	call_seconds integer check (call_seconds >= 0),
+	reason text check (char_length(reason) between 1 and 200),
 	recorded_by uuid references auth.users (id) on delete set null,
 	recorded_at timestamptz not null default now(),
 	foreign key (books_organisation_id, invoice_id)
 		references public.books_invoices (organisation_id, id) on delete cascade,
 	check (
 		(kind in ('bundle', 'top_up') and minutes > 0 and invoice_id is not null and agent_call_id is null)
+		or (kind = 'granted' and minutes > 0 and invoice_id is null and agent_call_id is null and reason is not null)
 		or (kind = 'call' and minutes <= 0 and invoice_id is null and agent_call_id is not null and call_seconds is not null)
 	)
 );

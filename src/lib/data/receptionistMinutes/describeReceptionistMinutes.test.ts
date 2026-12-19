@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { callLengthInWords, describeReceptionistMinutes, entryMinutesInWords } from './describeReceptionistMinutes';
+import { callLengthInWords, describeReceptionistMinutes, entryInWords, entryMinutesInWords } from './describeReceptionistMinutes';
 
 const minutesLine = { scheduleTitle: 'Monthly fees', minutesEachInvoice: 500, pricePerMinute: 0.2 };
 const company = { organisationName: 'Prentice', minutesLeft: 1234, minutesLine, entries: [] };
@@ -17,7 +17,7 @@ describe("a company's receptionist minutes in words", () => {
 		const words = describeReceptionistMinutes({ ...company, minutesLeft: 0, minutesLine: null });
 		expect(words.headline).toBe('No receptionist minutes left');
 		expect(words.atNone).toContain('The receptionist is not answering');
-		expect(words.buying).toContain('tick "Buys receptionist minutes"');
+		expect(words.buying).toContain('ticks "Buys receptionist minutes"');
 	});
 
 	it('shows each entry with its sign and each call with its length', () => {
@@ -25,5 +25,8 @@ describe("a company's receptionist minutes in words", () => {
 		expect(entryMinutesInWords(-3)).toBe('-3');
 		expect(callLengthInWords(185)).toBe('3m 05s');
 		expect(callLengthInWords(null)).toBe('');
+		expect(entryInWords({ id: 'e1', kind: 'granted', minutes: 300, invoiceId: null, callSeconds: null, reason: "Jewel's own lines", recordedAt: '2026-12-19T12:00:00Z' })).toBe(
+			"Given by Your Business Today: Jewel's own lines"
+		);
 	});
 });

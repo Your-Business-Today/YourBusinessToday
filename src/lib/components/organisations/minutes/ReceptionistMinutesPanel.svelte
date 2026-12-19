@@ -1,6 +1,7 @@
 <script lang="ts">
 	import MinuteEntriesTable from './MinuteEntriesTable.svelte';
-	import TopUpMinutesForm from './TopUpMinutesForm.svelte';
+	import AssignMinutesForm from './AssignMinutesForm.svelte';
+	import BuyMinutesForm from './BuyMinutesForm.svelte';
 	import Button from '$lib/components/site/Button.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import Modal from '$lib/components/site/Modal.svelte';
@@ -8,18 +9,24 @@
 	import { describeReceptionistMinutes } from '$lib/data/receptionistMinutes/describeReceptionistMinutes';
 	import type { ReceptionistMinutes } from '$lib/data/receptionistMinutes/receptionistMinutes';
 
-	let { minutes, canTopUp }: { minutes: ReceptionistMinutes; canTopUp: boolean } = $props();
+	let { minutes, canBuy, canAssign }: { minutes: ReceptionistMinutes; canBuy: boolean; canAssign: boolean } = $props();
 
-	let isTopUpOpen = $state(false);
+	let isBuyOpen = $state(false);
+	let isAssignOpen = $state(false);
 
 	const words = $derived(describeReceptionistMinutes(minutes));
 	const entries = $derived(minutes.entries);
-	const canBuy = $derived(canTopUp && minutes.minutesLine !== null);
+	const hasPrice = $derived(minutes.minutesLine !== null);
 </script>
 
-{#if canBuy}
+{#if canBuy || canAssign}
 	<div class={paneToolbarClasses}>
-		<Button onclick={() => (isTopUpOpen = true)}>Top up minutes</Button>
+		{#if canBuy && hasPrice}
+			<Button onclick={() => (isBuyOpen = true)}>Buy minutes</Button>
+		{/if}
+		{#if canAssign}
+			<Button onclick={() => (isAssignOpen = true)}>Give minutes free</Button>
+		{/if}
 	</div>
 {/if}
 
@@ -35,8 +42,13 @@
 	</DashboardPanel>
 </div>
 
-{#if canBuy}
-	<Modal title={`Top up ${minutes.organisationName}'s minutes`} bind:isOpen={isTopUpOpen}>
-		<TopUpMinutesForm onSaved={() => (isTopUpOpen = false)} />
+{#if canBuy && hasPrice}
+	<Modal title={`Buy minutes for ${minutes.organisationName}`} bind:isOpen={isBuyOpen}>
+		<BuyMinutesForm onSaved={() => (isBuyOpen = false)} />
+	</Modal>
+{/if}
+{#if canAssign}
+	<Modal title={`Give ${minutes.organisationName} minutes free`} bind:isOpen={isAssignOpen}>
+		<AssignMinutesForm onSaved={() => (isAssignOpen = false)} />
 	</Modal>
 {/if}

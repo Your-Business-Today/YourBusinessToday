@@ -1,12 +1,13 @@
-/** How a company's receptionist minutes moved: bought by an invoice of its billing schedule, a one-off top-up, or a call. */
-export const MinuteEntryKinds = { bundle: 'bundle', topUp: 'top_up', call: 'call' } as const;
+/** How a company's receptionist minutes moved: bought by its billing schedule, a top-up bought, a grant from staff, or a call. */
+export const MinuteEntryKinds = { bundle: 'bundle', topUp: 'top_up', granted: 'granted', call: 'call' } as const;
 
 export type MinuteEntryKind = (typeof MinuteEntryKinds)[keyof typeof MinuteEntryKinds];
 
 /** How each kind of entry reads on the ledger. */
 export const minuteEntryKindWords: Record<MinuteEntryKind, string> = {
 	bundle: 'Bought by its billing schedule',
-	top_up: 'One-off top-up',
+	top_up: 'Top-up bought',
+	granted: 'Given by Your Business Today',
 	call: 'Call answered'
 };
 
@@ -17,6 +18,7 @@ export type MinuteEntry = {
 	minutes: number;
 	invoiceId: string | null;
 	callSeconds: number | null;
+	reason: string | null;
 	recordedAt: string;
 };
 
@@ -32,10 +34,19 @@ export type ReceptionistMinutes = {
 };
 
 /** The fields the Minutes tab's top-up form posts. */
-export const minutesFormFields = { minutes: 'minutes' } as const;
+export const minutesFormFields = { minutes: 'minutes', reason: 'reason' } as const;
 
 /** The limits of a minutes column (migration 0508), stated once for the service and the forms. */
-export const receptionistMinuteLimits = { fewestMinutes: 1, mostMinutes: 1_000_000 } as const;
+export const receptionistMinuteLimits = { fewestMinutes: 1, mostMinutes: 1_000_000, longestReason: 200 } as const;
+
+/** Why staff gave minutes free, as given, or why it cannot be kept: never trimmed or cut short. */
+export function validateGrantReason(candidate: unknown): string | { reason: string } {
+	const { longestReason } = receptionistMinuteLimits;
+	const isGiven = typeof candidate === 'string' && candidate.trim() !== '';
+	if (!isGiven) return 'reason says why the minutes are given free, such as "Jewel\'s own lines".';
+	if (candidate.length > longestReason) return `reason is at most ${longestReason} characters; ${candidate.length} were given.`;
+	return { reason: candidate };
+}
 
 /** The minutes as given, a whole number within the limits, or why they cannot be kept: never rounded. */
 export function validateMinutes(fieldName: string, candidate: unknown): number | string {

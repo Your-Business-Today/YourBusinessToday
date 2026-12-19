@@ -9,14 +9,17 @@
 
 	let { onSaved }: { onSaved: () => void } = $props();
 
-	const tracker = new FormTracker({ doneNotice: 'Minutes added' });
-	const { fewestMinutes, mostMinutes } = receptionistMinuteLimits;
+	const tracker = new FormTracker({ doneNotice: 'Minutes given' });
+	const { fewestMinutes, mostMinutes, longestReason } = receptionistMinuteLimits;
 </script>
 
-<form method="POST" action="?/topUpMinutes" use:enhance={tracker.submit(onSaved)} class="flex flex-col gap-4">
-	<FormField label="Minutes to add" hint="They are added now, and a draft invoice for them waits in Books to be issued.">
+<form method="POST" action="?/assignMinutes" use:enhance={tracker.submit(onSaved)} class="flex flex-col gap-4">
+	<FormField label="Minutes to give" hint="They are added now, free: nothing is invoiced.">
 		<input type="number" name={minutesFormFields.minutes} min={fewestMinutes} max={mostMinutes} step="1" required />
 	</FormField>
+	<FormField label="Why they are given free">
+		<input type="text" name={minutesFormFields.reason} maxlength={longestReason} required />
+	</FormField>
 	<FormErrorNote message={tracker.errorMessage} />
-	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} class={organisationSubmitClasses}>Add minutes</SubmitButton>
+	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} class={organisationSubmitClasses}>Give minutes</SubmitButton>
 </form>
