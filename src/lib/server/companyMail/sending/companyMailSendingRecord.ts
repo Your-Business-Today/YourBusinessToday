@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CompanySendingKind } from '$lib/data/companyMail/companySending';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/migrationWaits';
+import { isWaitingOnMigration } from '$lib/server/schema/migrationWaits';
 
 export const companyMailSendingsTable = 'company_mail_sendings';
 
@@ -14,7 +14,7 @@ export async function countSentSince(supabase: SupabaseClient, organisationId: s
 		.select('id', { count: 'exact', head: true })
 		.eq('organisation_id', organisationId)
 		.gte('sent_at', since.toISOString());
-	if (isSchemaNotYetMigrated(error)) return null;
+	if (await isWaitingOnMigration(error, 'countSentSince')) return null;
 	if (error) throw error;
 	return count ?? 0;
 }
