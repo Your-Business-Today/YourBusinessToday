@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ArchivedCall, ArchivedCallInFull, CallGap } from '$lib/data/phoneLines/archivedCall';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 type Row = Record<string, unknown>;
 
@@ -37,7 +36,6 @@ export async function readCallsForCompany(supabase: SupabaseClient, organisation
 	let query = supabase.from('phone_line_agent_calls').select(callColumns).eq('line.organisation_id', organisationId);
 	if (startedBefore !== null) query = query.lt('started_at', startedBefore);
 	const { data, error } = await query.order('started_at', { ascending: false }).limit(callLogPageSize);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const rows: unknown[] = data ?? [];
 	return rows.map((row) => parseArchivedCall(row as Row));
@@ -51,7 +49,6 @@ export async function readCallForCompany(supabase: SupabaseClient, organisationI
 		.eq('id', callId)
 		.eq('line.organisation_id', organisationId)
 		.maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error) throw error;
 	if (data === null) return null;
 	const row = data as Row;
@@ -62,7 +59,6 @@ export async function readCallForCompany(supabase: SupabaseClient, organisationI
 /** Every stretch of the last year whose calls could not be fetched, newest first. */
 export async function readAllCallGaps(supabase: SupabaseClient): Promise<CallGap[]> {
 	const { data, error } = await supabase.from('phone_line_call_gaps').select('gap_from, gap_to, reason').order('gap_from', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const rows: unknown[] = data ?? [];
 	return rows.map((row) => parseGap(row as Row));
