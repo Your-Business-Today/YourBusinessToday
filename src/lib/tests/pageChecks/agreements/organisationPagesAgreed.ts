@@ -6,8 +6,8 @@ import { businessFinderAgreement, businessPageAgreement } from './businesses';
 import { skillSwapAdAgreement, skillSwapBoardAgreement } from './skillSwaps';
 import { boardroomMeetingAgreement } from './boardroomMeetingPage';
 import { chatRoomAgreement } from './chatRoomPage';
-import { companyCallAgreement, companyCallsAgreement } from './companyCalls';
+import { companyCallAgreement, companyCallsAgreement, companyWeeklyCallReviewAgreement } from './companyCalls';
 import type { PageAgreement } from './pageAgreement';
 
 /** An organisation's own pages: its page, its morning brief, its privacy notice, its business profile, the finder and pages of other businesses, the skill swap board, a chat room, a board meeting, and the calls on its phone lines. */
-export const organisationAgreements: PageAgreement[] = [organisationAgreement, morningBriefAgreement, privacyNoticeAgreement, businessProfileAgreement, businessFinderAgreement, businessPageAgreement, skillSwapBoardAgreement, skillSwapAdAgreement, chatRoomAgreement, boardroomMeetingAgreement, companyCallsAgreement, companyCallAgreement];
+export const organisationAgreements: PageAgreement[] = [organisationAgreement, morningBriefAgreement, privacyNoticeAgreement, businessProfileAgreement, businessFinderAgreement, businessPageAgreement, skillSwapBoardAgreement, skillSwapAdAgreement, chatRoomAgreement, boardroomMeetingAgreement, companyCallsAgreement, companyCallAgreement, companyWeeklyCallReviewAgreement];
