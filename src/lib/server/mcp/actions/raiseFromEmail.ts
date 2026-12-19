@@ -1,4 +1,5 @@
-import { gmailThreadLink, type EmailDetails } from '$lib/data/filedEmailRules';
+import type { EmailDetails } from '$lib/data/filedEmailRules';
+import { emailOpenLink } from '$lib/data/companyMail/ybtKeptMailbox';
 import { validateEmailDetails } from '$lib/server/filedEmails/validateFiledEmail';
 import { findEmailSender, isSentByClient, type EmailSender } from '$lib/server/filedEmails/findEmailSender';
 import { fileEmailFromSender } from '$lib/server/filedEmails/fileEmailFromSender';
@@ -56,6 +57,6 @@ function asSupportRequest(raising: Raising): Record<string, unknown> {
 
 function notesNamingEmail(input: Record<string, unknown>, facts: EmailDetails): string {
 	const notes = readOptionalText(input, 'notes');
-	const source = `From the email "${facts.subject}" from ${facts.from}, sent ${facts.sentAt}: ${gmailThreadLink(facts)}`;
+	const source = `From the email "${facts.subject}" from ${facts.from}, sent ${facts.sentAt}: ${emailOpenLink(facts)}`;
 	return notes === null ? source : `${notes}\n\n${source}`;
 }

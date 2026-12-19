@@ -1,6 +1,6 @@
+import { mailTablesKeptByOrganisation } from './mailTablesKeptByOrganisation';
 import { booksTablesKeptByOrganisation } from './booksTablesKeptByOrganisation';
 import { chatTablesKeptByOrganisation } from './chatTablesKeptByOrganisation';
-import { mailTablesKeptByOrganisation } from './mailTablesKeptByOrganisation';
 import { businessProfileTablesKeptByOrganisation } from './businessProfileTablesKeptByOrganisation';
 
 /** The tables that carry an organisation column of their own, read by it. */

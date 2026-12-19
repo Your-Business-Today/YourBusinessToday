@@ -23,6 +23,9 @@ export type ScrumCard = {
 	modelLabel: string | null;
 	lifecycle: LifecycleBadge | null;
 	pullRequestUrl: string;
+	waitsForTitle: string | null;
+	isLongTerm: boolean;
+	leftAs: string | null;
 };
 
 export type ScrumColumn = {

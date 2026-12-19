@@ -4,7 +4,8 @@
 	import RecordsCell from '$lib/components/workspace/RecordsCell.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { formatBritishDate } from '$lib/data/britishDate';
-	import { filedEmailDirectionLabels, gmailThreadLink } from '$lib/data/filedEmailRules';
+	import { filedEmailDirectionLabels } from '$lib/data/filedEmailRules';
+	import { emailOpenLabel, emailOpenLink } from '$lib/data/companyMail/ybtKeptMailbox';
 	import type { EmailOnRecord } from '$lib/data/emailTags/emailTagRules';
 	import { quietButtonClasses } from '$lib/components/site/formStyles';
 
@@ -29,7 +30,7 @@
 </RecordsCell>
 <RecordsCell kind="actions">
 	<span class="inline-flex items-center gap-2">
-		<a href={gmailThreadLink(email)} target="_blank" rel="noopener noreferrer" class={quietButtonClasses}>Open in Gmail</a>
+		<a href={emailOpenLink(email)} target="_blank" rel="noopener noreferrer" class={quietButtonClasses}>{emailOpenLabel(email)}</a>
 		{#if email.tagId === null}
 			<form method="POST" action="?/unfileEmail" use:enhance={tracker.submit()}>
 				<input type="hidden" name="filedEmailId" value={email.id} />

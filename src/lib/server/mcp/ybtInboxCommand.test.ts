@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { emailOwnerActions } from './actions/emailOwnerActions';
 import { filedEmailActions } from './actions/filedEmailActions';
 import { inboxTriageActions } from './actions/inboxTriageActions';
@@ -6,12 +6,16 @@ import { approachReplyActions } from './actions/approachReplyActions';
 import { organisationMailboxActions } from './actions/organisationMailboxActions';
 import { organisationEmailFilingActions } from './actions/organisationEmailFilingActions';
 import { emailTagActions } from './actions/emailTagActions';
+import { companyInboxActions } from './actions/companyInboxActions';
 import { getMcpPrompt } from './mcpPrompts';
 import { inboxCommand } from './ybtInboxCommand';
+
+vi.mock('$lib/server/payments/supabaseServiceClient', () => ({ supabaseServiceClient: () => ({}) }));
 
 const actionName = /\b[a-z]+(?:_[a-z]+)+\b/g;
 const triageInOrder = [
 	'read_inbox_triage',
+	'list_company_inbox', 'read_company_email',
 	'find_organisation_records_for_email',
 	'file_email_to_organisation_record',
 	'tag_filed_email',
@@ -35,7 +39,7 @@ describe('/ybt-inbox', () => {
 	});
 
 	it('names only actions the connector offers', () => {
-		const offered = [...inboxTriageActions, ...emailOwnerActions, ...filedEmailActions, ...approachReplyActions, ...organisationMailboxActions, ...organisationEmailFilingActions, ...emailTagActions].map((action) => action.name);
+		const offered = [...inboxTriageActions, ...emailOwnerActions, ...filedEmailActions, ...approachReplyActions, ...organisationMailboxActions, ...organisationEmailFilingActions, ...companyInboxActions, ...emailTagActions].map((action) => action.name);
 		const actions = triageInOrder.filter((name) => !connectorTools.includes(name));
 		for (const name of actions) expect(offered, name).toContain(name);
 	});
