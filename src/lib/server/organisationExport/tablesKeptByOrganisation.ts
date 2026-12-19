@@ -1,6 +1,7 @@
 import { booksTablesKeptByOrganisation } from './booksTablesKeptByOrganisation';
 import { chatTablesKeptByOrganisation } from './chatTablesKeptByOrganisation';
 import { businessProfileTablesKeptByOrganisation } from './businessProfileTablesKeptByOrganisation';
+import { boardroomTablesKeptByOrganisation } from './boardroomTablesKeptByOrganisation';
 import { phoneLineTablesKeptByOrganisation } from './phoneLineTablesKeptByOrganisation';
 
 /** The tables that carry an organisation column of their own, read by it. */
@@ -35,27 +36,7 @@ export const tablesKeptByOrganisation = [
 	'business_brain_chatbot_record_keeping',
 	'business_brain_chatbot_record_deletions',
 	'company_context_versions',
-	'boardroom_rooms',
-	'boardroom_directors',
-	'boardroom_seat_settings',
-	'boardroom_meetings',
-	'boardroom_agenda_papers',
-	'boardroom_record_papers',
-	'boardroom_briefs',
-	'boardroom_contributions',
-	'boardroom_held_contributions',
-	'boardroom_held_contribution_answers',
-	'boardroom_steer_notes',
-	'boardroom_turn_calls',
-	'boardroom_item_outcomes',
-	'boardroom_decisions',
-	'boardroom_decision_rules',
-	'boardroom_decision_answers',
-	'boardroom_actions',
-	'boardroom_action_raisings',
-	'boardroom_minutes',
-	'boardroom_minutes_answers',
-	'boardroom_meeting_closings',
+	...boardroomTablesKeptByOrganisation,
 	'brand_kits',
 	'brand_kit_traits',
 	'brand_kit_decisions',
