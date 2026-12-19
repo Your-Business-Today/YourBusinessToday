@@ -45,6 +45,7 @@ describe('the Development side as a scrum board', () => {
 		projectTasks: tasks,
 		marks: new Map([['story', markOf('story', lifecycleSteps.pullRequestOpen)]]),
 		buildModels: [opus],
+		goals: [],
 		doneAtByTask: new Map(),
 		now
 	});
@@ -79,5 +80,40 @@ describe('the Development side as a scrum board', () => {
 		const { weeks } = board.velocity;
 		const thisWeek = weeks.at(-1);
 		expect(thisWeek?.points).toBe(5);
+	});
+});
+
+describe('what holds a card back from being built', () => {
+	const tasks = [
+		taskOf('first', 'Read the schedule', departments.development, { isBuildable: true }),
+		taskOf('second', 'Price the schedule', departments.development, { isBuildable: true, waitsForTaskId: 'first' }),
+		taskOf('finished', 'Draw the form', departments.development, { status: 'done', stagedAt: '2026-11-10T00:00:00Z' }),
+		taskOf('freed', 'Save the form', departments.development, { isBuildable: true, waitsForTaskId: 'finished' }),
+		taskOf('someday', 'Open a second office', departments.development, { goalId: 'later' }),
+		taskOf('part', 'Find the office', departments.development, { parentTaskId: 'someday' }),
+		taskOf('now', 'Send the invoice', departments.development, { goalId: 'current' })
+	];
+	const board = scrumBoardOf({
+		projectTasks: tasks,
+		marks: new Map(),
+		buildModels: [opus],
+		goals: [
+			{ id: 'later', horizon: 'long_term' },
+			{ id: 'current', horizon: 'current' }
+		],
+		doneAtByTask: new Map(),
+		now
+	});
+	const cardOf = (id: string) => board.columns.flatMap((column) => column.cards).find((card) => card.id === id);
+
+	it.each([
+		['waits for an unfinished task', 'second', 'Read the schedule', false],
+		['waits for a finished task', 'freed', null, false],
+		['waits for nothing', 'first', null, false],
+		['counts toward a long term goal', 'someday', null, true],
+		['is part of a task under a long term goal', 'part', null, true],
+		['counts toward a current goal', 'now', null, false]
+	])('a task that %s', (_case, id, waitsForTitle, isLongTerm) => {
+		expect(cardOf(id)).toMatchObject({ waitsForTitle, isLongTerm });
 	});
 });

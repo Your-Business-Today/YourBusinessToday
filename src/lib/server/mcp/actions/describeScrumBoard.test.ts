@@ -14,7 +14,22 @@ describe('the scrum board read_project gives', () => {
 			storyPoints: 3,
 			modelLabel: 'Claude Opus',
 			lifecycle: { step: 'building', agent: 'Local model', isHeld: true },
-			pullRequestUrl: ''
+			pullRequestUrl: '',
+			waitsForTitle: null,
+			isLongTerm: false
+		},
+		{
+			id: 'task-2',
+			projectId: 'p',
+			title: 'Price the schedule',
+			stage: buildStages.ready,
+			workKind: workKinds.feature,
+			storyPoints: 5,
+			modelLabel: 'Claude Opus',
+			lifecycle: null,
+			pullRequestUrl: '',
+			waitsForTitle: 'Read the schedule',
+			isLongTerm: true
 		}
 	]);
 	const velocity = {
@@ -30,6 +45,12 @@ describe('the scrum board read_project gives', () => {
 		expect(text).toMatch(/^Backlog \(.*\) — 0 cards, 0 points\.$/m);
 		expect(text).toMatch(/^Building \(.*\) — 1 card, 3 points:$/m);
 		expect(text).toContain('- FIX: the board is blank — bug, 3 points, needs Claude Opus, Building, Local model (id: task-1)');
+	});
+
+	it('says what holds a card back from being built, straight after its points', () => {
+		expect(text).toContain(
+			'- Price the schedule — feature, 5 points, waits for "Read the schedule", under a long term goal, needs Claude Opus (id: task-2)'
+		);
 	});
 
 	it('gives the points that went live each week and their average', () => {
