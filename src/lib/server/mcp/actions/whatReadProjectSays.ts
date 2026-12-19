@@ -21,24 +21,28 @@ import { projectTypeLine } from '$lib/data/projectTypes/projectTypeWords';
 import type { Project } from '$lib/server/projects/projectRecord';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+/** Whoever reads the project: staff are told how its builds are scheduled, and nobody else is. */
+type ProjectReader = { supabase: SupabaseClient; isStaff: boolean };
+
 /**
  * What read_project says of a project: the project and its backlog on both sides, then its development work by build stage.
  * An internal project gives its Internal work alone.
  */
-export async function whatReadProjectSays(supabase: SupabaseClient, project: Project): Promise<string> {
+export async function whatReadProjectSays(reader: ProjectReader, project: Project): Promise<string> {
+	const { supabase, isStaff } = reader;
 	const tasks = await getTasksForProject(supabase, project.id);
 	const goals = await getGoalsForProject(supabase, project.id);
 	const facts = await readInternalItemFacts(supabase, project.id, tasks);
 	const isInternal = isInternalProject(project, [...tasks, ...goals]);
 	const backlog = buildTaskTree(tasks);
-	if (isInternal) return describeInternalProject(project, goals, backlog, facts);
+	if (isInternal) return describeInternalProject(project, goals, backlog, facts, isStaff);
 	const cadenceLine = await cadenceLineFor(supabase, project);
 	const kitLine = await kitLineFor(supabase, project);
 	const deployWindowLine = await deployWindowLineFor(supabase, project);
 	const buildFacts = await readBuildFacts(supabase, project.id);
 	const scrumBoard = await readScrumBoard(supabase, project.id, { projectTasks: tasks, goals }, buildFacts);
 	const typeLine = projectTypeLine(project, await getAllProjectTypes(supabase));
-	const description = describeProject(project, goals, backlog, { cadenceLine: `${cadenceLine} ${kitLine}${deployWindowLine}`, typeLine }, facts);
+	const description = describeProject(project, goals, backlog, { cadenceLine: `${cadenceLine} ${kitLine}${deployWindowLine}`, typeLine }, facts, isStaff);
 	return `${description}\n\n${describeScrumBoard(scrumBoard)}`;
 }
 

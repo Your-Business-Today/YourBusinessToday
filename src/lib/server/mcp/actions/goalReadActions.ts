@@ -39,7 +39,7 @@ export const goalReadActions: McpAction[] = [
 			const goals = await findGoals(caller.supabase, project.id, readText(input, 'words'));
 			if (goals.length === 0)
 				return `No goal on ${project.name} matches. Widen the words, or offer to create one.`;
-			return goals.map(goalLine).join('\n');
+			return goals.map((goal) => goalLine(goal, caller.isStaff)).join('\n');
 		}
 	},
 	{
@@ -72,7 +72,7 @@ async function readGoalInFull(caller: McpCaller, goal: Goal): Promise<string> {
 	const authorIds = conversationAccountIds(messages);
 	const accounts = await getAccountsById(caller.supabase, authorIds);
 	const lifecycle = await readGoalLifecycle(caller, goal);
-	return describeGoal({ goal, tasks, lifecycle, messages, accounts });
+	return describeGoal({ goal, tasks, lifecycle, messages, accounts, isStaff: caller.isStaff });
 }
 
 async function readGoalLifecycle(caller: McpCaller, goal: Goal): Promise<GoalLifecycle> {
