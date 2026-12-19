@@ -2,6 +2,7 @@ import { boardroomPapersBucket } from '$lib/server/boardroom/boardroomPaperStora
 import { brandLibraryBucket } from '$lib/server/brandLibrary/brandLibraryStorage';
 import { businessBrainFilesBucket } from '$lib/server/businessBrain/businessBrainFileStorage';
 import { chatFilesBucket } from '$lib/server/chat/chatFileBucket';
+import { companyMailAttachmentsBucket } from '$lib/server/companyMail/companyMailAttachmentStorage';
 import { projectDocumentBucket } from '$lib/server/projectDocuments/projectDocumentFiles';
 import { staffDocumentsBucket } from '$lib/server/staff/staffStorage';
 import type { ExportedRow } from './rowsKeptIn';
@@ -22,6 +23,7 @@ export const organisationExportFileStores: ExportFileStore[] = [
 	{ tableName: 'boardroom_agenda_papers', bucket: boardroomPapersBucket },
 	{ tableName: 'brand_library_items', bucket: brandLibraryBucket },
 	{ tableName: 'chat_message_files', bucket: chatFilesBucket, isWrittenOnArrival: true },
+	{ tableName: 'received_company_email_attachments', bucket: companyMailAttachmentsBucket, isWrittenOnArrival: true },
 	{ tableName: 'project_document_versions', bucket: projectDocumentBucket },
 	{ tableName: 'staff_documents', bucket: staffDocumentsBucket }
 ];

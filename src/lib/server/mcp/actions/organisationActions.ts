@@ -25,6 +25,7 @@ import { organisationMailboxActions } from './organisationMailboxActions';
 import { companyCallActions } from './companyCallActions';
 import { businessProfileActions } from './businessProfileActions';
 import { mailHandleActions } from './mailHandleActions';
+import { companyInboxActions } from './companyInboxActions';
 import { skillSwapActions } from './skillSwapActions';
 import { organisationEmailFilingActions } from './organisationEmailFilingActions';
 import type { McpAction } from '../actionTypes';
@@ -35,6 +36,7 @@ export const organisationActions: McpAction[] = [
 	...organisationMailboxActions,
 	...companyCallActions,
 	...mailHandleActions,
+	...companyInboxActions,
 	...businessProfileActions,
 	...skillSwapActions,
 	...organisationEmailFilingActions,

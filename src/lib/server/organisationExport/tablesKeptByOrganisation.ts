@@ -12,6 +12,7 @@ export const tablesKeptByOrganisation = [
 	'organisation_mailboxes',
 	'organisation_mail_handles',
 	'received_company_emails',
+	'received_company_email_attachments',
 	'self_declared_businesses',
 	...businessProfileTablesKeptByOrganisation,
 	...booksTablesKeptByOrganisation,

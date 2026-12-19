@@ -1,5 +1,6 @@
 import { triageDecisionLimits, triageOutcomeLabels, triageOutcomes } from '$lib/data/triageDecisionRules';
 import type { InboxTriage } from '$lib/server/emailTriage/readInboxTriage';
+import { isKeptByYbt } from '$lib/data/companyMail/ybtKeptMailbox';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
 
 const { daysRemembered, mostIdsShown } = triageDecisionLimits;
@@ -20,11 +21,19 @@ export function describeInboxTriage(triage: InboxTriage, organisation: Organisat
 		`Inbox triage of ${triage.mailbox}.`,
 		keeperLine(organisation),
 		lastDecisionLine(triage.lastDecidedAt),
-		`Search Gmail with: ${gmailSearchForTriage(triage.lastDecidedAt)}`,
+		whereToReadLine(triage),
 		`In the last ${daysRemembered} days ${triage.recentCount} emails were decided: ${outcomeCounts(triage)}.`,
 		skipLine(triage)
 	];
 	return lines.join('\n');
+}
+
+function whereToReadLine(triage: InboxTriage): string {
+	if (!isKeptByYbt(triage.mailbox)) return `Search Gmail with: ${gmailSearchForTriage(triage.lastDecidedAt)}`;
+	return (
+		'YBT keeps this mailbox, not Gmail, so no Gmail connector is needed: read it with list_company_inbox and read_company_email, ' +
+		'give each email\'s emailId as both its messageId and its threadId when filing and recording, and leave labels and archiving out.'
+	);
 }
 
 function lastDecisionLine(lastDecidedAt: string | null): string {
