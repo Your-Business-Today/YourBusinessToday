@@ -27,6 +27,11 @@ function inboxEmailOf(row: Omit<ListedRow, 'received_company_email_attachments'>
 	return { id, address: mailAddressOf(handle), fromEmail, subject, receivedAt, attachmentCount };
 }
 
+function listedEmailOf(row: ListedRow): CompanyInboxEmail {
+	const { received_company_email_attachments: attachments } = row;
+	return inboxEmailOf(row, attachments.length);
+}
+
 function companyEmailOf(row: FullRow): CompanyEmail {
 	const placed = [...row.received_company_email_attachments].sort((first, second) => first.position - second.position);
 	const attachments = placed.map(attachmentOf);
@@ -40,7 +45,7 @@ export async function findCompanyInbox(supabase: SupabaseClient, organisationId:
 	const { data, error } = await query.order('received_at', { ascending: false }).limit(inboxPageSize);
 	if (error) throw error;
 	const rows = data as unknown as ListedRow[];
-	return rows.map((row) => inboxEmailOf(row, row.received_company_email_attachments.length));
+	return rows.map(listedEmailOf);
 }
 
 /** One of the company's emails in full, or null when it keeps none of that id. */

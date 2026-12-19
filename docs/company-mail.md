@@ -1,0 +1,8 @@
+# A company's own mail
+
+A company on YBT chooses a handle once, and its address is `<handle>@mail.yourbusiness.today` (James, 17 Dec 2026).
+
+- **Arriving.** Resend receives the subdomain and calls `/api/inbound-email` for every email. Its recipients say where it goes (`inboundRoute.ts`): a company's address keeps it in `received_company_emails` for the company holding the handle, with each file it carried in `received_company_email_attachments` and the private `company-mail-attachments` bucket. Mail to a handle nobody holds is held for staff on `/admin/company-mail`, without its files. An email sent as HTML alone is kept with its words read as text; the HTML is never drawn.
+- **Reading.** Only the people on the company read its mail, not YBT staff as such: the Inbox page (`/organisations/<id>/inbox`), one email's page, and the connector's `list_company_inbox`, `read_company_email` and `read_company_email_attachment`. A file opens through a ten-minute signed link.
+- **Keeping.** Mail stays until someone on the company deletes it, on the email's page or with `delete_company_email`, or until the organisation's data is deleted. Nothing deletes it by itself (James, 18 Dec 2026). It is carried in the company data export, files included.
+- **Triage.** Choosing a handle names its address as one of the organisation's mailboxes, so the `ybt-inbox` command triages it like any other: the triage reading tells Claude to read it through the connector rather than Gmail, with the email's id as both its message id and its thread id. A filed email from it opens in the company's Inbox through `/company-mail/<id>`. Arriving mail is never acted on by itself.

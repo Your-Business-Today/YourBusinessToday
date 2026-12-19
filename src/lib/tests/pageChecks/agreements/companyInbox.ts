@@ -48,7 +48,8 @@ export const companyEmailAgreement: PageAgreement = {
 			isEmpty: false,
 			madeUp: companyInboxHolding,
 			mustShow: [madeUpInboxSubject, `From ${madeUpHeldSender}`, madeUpInboxWords, madeUpAttachmentName, '47.1 KB'],
-			mustOffer: ['Inbox', 'Delete email', madeUpAttachmentName]
+			mustOffer: ['Inbox', 'Delete email', madeUpAttachmentName],
+			rowsAreOnlyRead: "An arrived email is the sender's words: it is read here, and only ever deleted, never changed."
 		}
 	]
 };

@@ -13,9 +13,9 @@ const seeOther = 303;
 const noSuchEmail = 'No such email is kept for this company';
 
 async function requireMailReader(locals: App.Locals, organisationId: string) {
-	const access = await requireOrganisationAccess(locals, organisationId);
-	if (!readsCompanyMail(access.visitor, access.organisation.id)) error(forbidden, notOnTheCompanyMail);
-	return access.organisation;
+	const { organisation, visitor } = await requireOrganisationAccess(locals, organisationId);
+	if (!readsCompanyMail(visitor, organisation.id)) error(forbidden, notOnTheCompanyMail);
+	return organisation;
 }
 
 export const load: PageServerLoad = async ({ locals, params }) => {

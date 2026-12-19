@@ -1,6 +1,10 @@
 import { reviewWeekQueryKey } from '$lib/data/phoneLines/reviewWeek';
 
-/** The organisation's own pages: what it is, the team's jobs across its products, its own documents, the mail sent to its address, the mailboxes its Claude triages, the calls on its phone lines, its business profile, its domain and its workflow map. */
+/**
+ * The organisation's own pages: what it is, the team's jobs across its products, its own documents, the mail sent to
+ * its address, the mailboxes its Claude triages, the calls on its phone lines, its business profile, its domain and
+ * its workflow map.
+ */
 export type OrganisationPage = 'overview' | 'task-management' | 'documents' | 'inbox' | 'mailboxes' | 'calls' | 'profile' | 'domain' | 'workflow-map';
 
 export const organisationPages = {

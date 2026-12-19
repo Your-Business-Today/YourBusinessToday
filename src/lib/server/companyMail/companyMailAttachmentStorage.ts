@@ -17,18 +17,19 @@ export function attachmentStoragePath(kept: KeptEmail, position: number, filenam
 }
 
 async function keepFile(serviceSupabase: SupabaseClient, kept: KeptEmail, file: ReceivedFile, position: number): Promise<void> {
-	const storagePath = attachmentStoragePath(kept, position, file.filename);
-	const stored = await serviceSupabase.storage
-		.from(companyMailAttachmentsBucket)
-		.upload(storagePath, file.bytes, { contentType: file.contentType, upsert: true });
+	const { filename, contentType, bytes } = file;
+	const storagePath = attachmentStoragePath(kept, position, filename);
+	const { storage } = serviceSupabase;
+	const bucket = storage.from(companyMailAttachmentsBucket);
+	const stored = await bucket.upload(storagePath, bytes, { contentType, upsert: true });
 	if (stored.error) throw stored.error;
 	const row = {
 		email_id: kept.emailId,
 		organisation_id: kept.organisationId,
 		position,
-		filename: file.filename,
-		content_type: file.contentType,
-		byte_count: file.bytes.length,
+		filename,
+		content_type: contentType,
+		byte_count: bytes.length,
 		storage_path: storagePath
 	};
 	const { error } = await serviceSupabase.from(companyMailAttachmentsTable).upsert(row, { onConflict: 'email_id,position', ignoreDuplicates: true });

@@ -18,7 +18,9 @@ function arrivingEmail(email: ReceivedReply, receivingKey: string): ArrivingEmai
 async function keepForHandle(supabase: SupabaseClient, arriving: ArrivingEmail, handle: string): Promise<string> {
 	const organisationId = await findHandleOrganisationId(supabase, handle);
 	const emailId = await keepCompanyEmail(supabase, arriving.email, handle, organisationId);
-	if (organisationId !== null) await keepCompanyMailAttachments(supabase, { emailId, organisationId }, await arriving.files());
+	if (organisationId === null) return companyMailReceipt(handle, organisationId);
+	const files = await arriving.files();
+	await keepCompanyMailAttachments(supabase, { emailId, organisationId }, files);
 	return companyMailReceipt(handle, organisationId);
 }
 

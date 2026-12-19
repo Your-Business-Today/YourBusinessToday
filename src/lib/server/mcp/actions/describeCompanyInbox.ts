@@ -23,7 +23,8 @@ function describeAttachment(attachment: CompanyEmailAttachment): string {
 /** One email in full: who sent it to whom, its words, and each file it carried with the id that fetches it. */
 export function describeCompanyEmail(email: CompanyEmail): string {
 	const heading = [`Email ${email.id} to ${email.address}, received ${formatUkDateTime(email.receivedAt)} UK time.`, `From: ${email.fromEmail}`, `To: ${email.toEmails.join(', ')}`, `Subject: ${subjectShown(email.subject)}`];
-	const files = email.attachments.length === 0 ? ['Files: none.'] : ['Files (read_company_email_attachment fetches each):', ...email.attachments.map(describeAttachment)];
+	const { attachments } = email;
+	const files = attachments.length === 0 ? ['Files: none.'] : ['Files (read_company_email_attachment fetches each):', ...attachments.map(describeAttachment)];
 	const triage = `To triage it, give ${email.address} as the mailbox and ${email.id} as both the messageId and the threadId.`;
 	return [heading.join('\n'), thirdPartyWarning, `Words:\n${email.textBody === '' ? '(none)' : email.textBody}`, files.join('\n'), triage].join('\n\n');
 }

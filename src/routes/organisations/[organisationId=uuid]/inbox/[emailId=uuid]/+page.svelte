@@ -14,6 +14,7 @@
 	let isDeleteModalOpen = $state(false);
 	const { organisation, email } = $derived(data);
 	const title = $derived(subjectShown(email.subject));
+	const attachments = $derived(email.attachments);
 	const inboxCrumb = $derived({ label: 'Inbox', href: organisationHref(organisation.id, organisationPages.inbox) });
 	const facts = $derived([
 		{ label: formatUkDateTime(email.receivedAt) },
@@ -37,8 +38,8 @@
 	<DashboardPanel title="Email" isPadded>
 		<pre class="font-sans text-sm whitespace-pre-wrap wrap-anywhere text-ink">{email.textBody === '' ? 'This email has no words, only what it carried.' : email.textBody}</pre>
 	</DashboardPanel>
-	<DashboardPanel title="Files" count={email.attachments.length}>
-		<EmailAttachmentsList organisationId={organisation.id} attachments={email.attachments} />
+	<DashboardPanel title="Files" count={attachments.length}>
+		<EmailAttachmentsList organisationId={organisation.id} {attachments} />
 	</DashboardPanel>
 </div>
 

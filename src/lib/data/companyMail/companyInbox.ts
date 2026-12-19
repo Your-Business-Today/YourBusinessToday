@@ -43,7 +43,9 @@ export function filesCarried(count: number): string {
 
 /** A file's size as a person reads it, to a tenth of a kilobyte or megabyte. */
 export function fileSizeShown(byteCount: number): string {
-	if (byteCount >= bytesInMegabyte) return `${(byteCount / bytesInMegabyte).toFixed(1)} MB`;
-	if (byteCount >= bytesInKilobyte) return `${(byteCount / bytesInKilobyte).toFixed(1)} KB`;
+	const megabytes = (byteCount / bytesInMegabyte).toFixed(1);
+	const kilobytes = (byteCount / bytesInKilobyte).toFixed(1);
+	if (byteCount >= bytesInMegabyte) return `${megabytes} MB`;
+	if (byteCount >= bytesInKilobyte) return `${kilobytes} KB`;
 	return `${byteCount} bytes`;
 }
