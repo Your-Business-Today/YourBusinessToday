@@ -96,3 +96,15 @@ The watcher's marker is the moment the last fetch that worked read up to. A fetc
 A transcript is the caller's personal data, so only the people on the line's company read its calls: the page
 `/organisations/<id>/calls` (and one call at `/organisations/<id>/calls/<callId>`), and the connector's
 `read_company_calls` and `read_company_call`. YBT staff who are not on the company do not see them.
+
+## The weekly call review
+
+Each Monday the company's last full week of calls (Monday to Sunday, UK time) is reviewed as jewel-telephony's
+`scripts/weekly.py` wrote it: how many calls, messages, calls put through, silent hang-ups, sales and noise, and urgent
+calls; then the urgent calls, the calls needing a call back, who callers asked for, and the sales calls and recorded
+messages. A caller's number is never in it. It is at `/organisations/<id>/calls/weekly` (*Weekly review* on the call
+log), with the weeks before it a press away, and over the connector as `read_company_weekly_call_review`.
+
+The review is worked out from the call log when it is opened, so nothing is stored twice: a week's review lasts as long
+as its calls, which is a year from its Monday, and a week not yet over has none. How each call is sorted is in
+`src/lib/data/phoneLines/reviewedCallKind.ts`; any gap in the log that touches the week is named on it.

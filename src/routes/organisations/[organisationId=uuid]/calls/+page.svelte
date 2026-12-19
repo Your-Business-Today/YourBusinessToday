@@ -6,7 +6,7 @@
 	import CallGapsNote from '$lib/components/organisations/calls/CallGapsNote.svelte';
 	import { formatUkDateTime } from '$lib/data/britishDate';
 	import { callArchiveDays, endingWords } from '$lib/data/phoneLines/archivedCall';
-	import { organisationHref, organisationPages } from '$lib/components/organisations/organisationPages';
+	import { organisationHref, organisationPages, weeklyCallReviewHref } from '$lib/components/organisations/organisationPages';
 	import { headerButtonClasses, workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data } = $props();
@@ -30,6 +30,7 @@
 
 <WorkspaceHeader crumbs={[]} {title}>
 	{#snippet actions()}
+		<a href={weeklyCallReviewHref(organisation.id)} class={headerButtonClasses}>Weekly review</a>
 		{#if !isFirstPage}
 			<a href={callsHref} class={headerButtonClasses}>Latest calls</a>
 		{/if}
