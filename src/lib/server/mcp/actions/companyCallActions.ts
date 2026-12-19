@@ -4,6 +4,8 @@ import { noSuchOrganisation, reachableOrganisation } from '../organisationAccess
 import { objectSchema, readOptionalText, readText, textField, type McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 import { describeCallLog, describeFullCall } from './describeCompanyCalls';
+import { describeWeeklyCallReview } from './describeWeeklyCallReview';
+import { readWeeklyCallReview } from '$lib/server/phoneLines/archive/readWeeklyCallReview';
 import { organisationIdField } from './organisationDetailsFields';
 
 const callGuidance =
@@ -34,6 +36,14 @@ async function readOneCall(caller: McpCaller, input: Record<string, unknown>): P
 	return describeFullCall(call);
 }
 
+async function readWeekReview(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
+	const organisation = await companyReadBy(caller, readText(input, 'organisationId'));
+	if (typeof organisation === 'string') return organisation;
+	const review = await readWeeklyCallReview(caller.supabase, organisation.id, readOptionalText(input, 'week'));
+	if (typeof review === 'string') return review;
+	return describeWeeklyCallReview(organisation.name, review);
+}
+
 export const companyCallActions: McpAction[] = [
 	{
 		name: 'read_company_calls',
@@ -60,5 +70,18 @@ export const companyCallActions: McpAction[] = [
 			['organisationId', 'callId']
 		),
 		run: readOneCall
+	},
+	{
+		name: 'read_company_weekly_call_review',
+		area: 'organisations',
+		audience: 'everyone',
+		isWrite: false,
+		summary: "a company's calls over one week, Monday to Sunday UK time: how many, urgent calls, calls needing a call back, sales and noise, and who callers asked for",
+		guidance: `${callGuidance} The review never names a caller's number. Leave the week out for the last full week, read each Monday.`,
+		inputSchema: objectSchema(
+			{ organisationId: organisationIdField, week: textField('Any date in the week to review, such as 2026-11-30; left out, the last full week') },
+			['organisationId']
+		),
+		run: readWeekReview
 	}
 ];

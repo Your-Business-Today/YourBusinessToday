@@ -51,9 +51,26 @@ export async function readCallForCompany(supabase: SupabaseClient, organisationI
 		.maybeSingle();
 	if (error) throw error;
 	if (data === null) return null;
-	const row = data as Row;
+	return parseFullCall(data as Row);
+}
+
+function parseFullCall(row: Row): ArchivedCallInFull {
 	const details = (row.details ?? {}) as Record<string, unknown>;
 	return { ...parseArchivedCall(row), details, transcript: String(row.transcript ?? '') };
+}
+
+/** Every call the company's lines took that started in the stretch given, in full, for its weekly review. */
+export async function readCallsForCompanyBetween(supabase: SupabaseClient, organisationId: string, from: string, to: string): Promise<ArchivedCallInFull[]> {
+	const { data, error } = await supabase
+		.from('phone_line_agent_calls')
+		.select(fullCallColumns)
+		.eq('line.organisation_id', organisationId)
+		.gte('started_at', from)
+		.lt('started_at', to)
+		.order('started_at', { ascending: true });
+	if (error) throw error;
+	const rows: unknown[] = data ?? [];
+	return rows.map((row) => parseFullCall(row as Row));
 }
 
 /** Every stretch of the last year whose calls could not be fetched, newest first. */
