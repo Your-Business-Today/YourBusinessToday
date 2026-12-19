@@ -454,6 +454,7 @@
       "src/routes/oauth/**/*.ts",
       "src/routes/organisations/hmrc-signed-in/**/*.ts",
       "src/routes/sign/**/*.ts", "src/routes/account/second-step/**/*.ts", "src/routes/open-your-business/**/*.ts",
+      "src/routes/api/projects/*/live-builds/**/+server.ts",
       "src/routes/api/watch/*/+server.ts",
       "**/*.test.ts"
     ],
