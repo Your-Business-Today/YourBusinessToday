@@ -20,7 +20,7 @@
 
 	let { data, form } = $props();
 
-	const { supplier, statements, cisMonths, emails, hmrcVerification, suppliersHref, booksOrganisation, today } = $derived(data);
+	const { supplier, statements, cisMonths, emails, tagging, hmrcVerification, suppliersHref, booksOrganisation, today } = $derived(data);
 	const cisStatementHrefOf = (taxMonth: string) => booksCisStatementPathOf(booksOrganisation.id, supplier.id, taxMonth);
 	const isUnderCis = $derived(supplier.cis !== null || cisMonths.length > 0);
 	const statementHrefOf = (statementId: string) => booksStatementPathOf(booksOrganisation.id, supplier.id, statementId);
@@ -60,5 +60,5 @@
 	<DashboardPanel title="Group and email">
 		<SupplierSettingsForm {supplier} />
 	</DashboardPanel>
-	<FiledEmailsSection {emails} />
+	<FiledEmailsSection {emails} {tagging} />
 </div>
