@@ -9,6 +9,9 @@
 -- Read and written only by the service role, behind the project's own key: no policy opens it to a signed-in person,
 -- who reads the result as a message on the task.
 --
+-- A deleted task's record (keep_record_of_deleted_task) does not copy this table: every check's lines are already on
+-- the task as a message, which the record keeps.
+--
 -- Adds only: one table. Safe to re-run.
 
 begin;
