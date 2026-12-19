@@ -2,6 +2,7 @@
  * What has been said to a person and waits for them to see it: an answer after their own ask, a message
  * that opens with their name, or a task someone gave them. It stays until they speak on that goal or
  * task, or mark it seen, so nothing said to them goes quiet because the thread says nobody is waiting.
+ * Finished work is left out, as the bell leaves it out: a done task, and a goal that is met or dropped.
  */
 export type SaidToYouReason = 'answer' | 'addressed' | 'given';
 
