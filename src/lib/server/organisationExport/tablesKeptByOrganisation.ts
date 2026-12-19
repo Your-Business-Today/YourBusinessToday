@@ -63,6 +63,7 @@ export const tablesKeptByOrganisation = [
 	'staff_pay_accounts',
 	'company_tax_registrations',
 	'company_deadline_marks',
+	'todos',
 	'renewal_register_entries',
 	'data_breaches',
 	'data_breach_corrections',
