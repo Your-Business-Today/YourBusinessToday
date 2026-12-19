@@ -22,7 +22,8 @@ const finishedStatuses: readonly ProjectStatus[] = ['complete', 'closed'];
 
 /** One project's line: an idea, done, on hold or its verdict, who it waits on, what comes next, and a finished project still holding open work. */
 export function boardLineOfProject(onBoard: ProjectOnBoard): BoardLine {
-	const { project, state } = onBoard;
+	const { project } = onBoard;
+	const { nextStep } = onBoard.state;
 	const standing = standingOf(onBoard);
 	const isWorked = !unworkedBoardStandings.includes(standing);
 	return {
@@ -32,7 +33,7 @@ export function boardLineOfProject(onBoard: ProjectOnBoard): BoardLine {
 		companyName: onBoard.companyName,
 		standing,
 		waitsOn: waitsOnOf(onBoard),
-		nextStep: isWorked ? (state.nextStep?.title ?? '') : '',
+		nextStep: isWorked ? (nextStep?.title ?? '') : '',
 		warning: warningOf(onBoard, standing),
 		href: `/projects/${project.id}`
 	};

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getMemberProjectIds } from '$lib/server/members/getMemberProjectIds';
 import { getOwnedProjects } from '$lib/server/projects/getOwnedProjects';
-import { getOrganisationNames } from './getOrganisationNames';
+import { organisationNamesById } from './organisationNamesById';
 import { parseProjectRecord, type Project } from '$lib/server/projects/projectRecord';
 
 /** A project on a person's board, with the name of the company it is for. */
@@ -13,7 +13,7 @@ export async function getProjectsOnBoard(supabase: SupabaseClient, accountId: st
 	const ownedIds = new Set(ownedProjects.map((project) => project.id));
 	const teamProjects = await getProjectsById(supabase, memberProjectIds.filter((id) => !ownedIds.has(id)));
 	const projects = [...ownedProjects, ...teamProjects];
-	const companyNames = await getOrganisationNames(supabase, projects);
+	const companyNames = await organisationNamesById(supabase, projects);
 	return projects.map((project) => ({ project, companyName: companyNames.get(project.organisationId ?? '') ?? '' }));
 }
 

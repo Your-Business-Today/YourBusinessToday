@@ -13,7 +13,7 @@ export async function readMyBoard(supabase: SupabaseClient, accountId: string, n
 		findProjectsHeldAsIdeas(supabase),
 		findIdeasHadBy(supabase, accountId)
 	]);
-	const projectLines = await Promise.all(projects.map((onBoard) => projectLineOf(supabase, onBoard, heldAsIdeas.has(onBoard.project.id), now)));
+	const projectLines = await Promise.all(projects.map(({ project, companyName }) => projectLineOf(supabase, { project, companyName }, heldAsIdeas.has(project.id), now)));
 	return inBoardOrder([...projectLines, ...ideas.map(boardLineOfIdea)]);
 }
 

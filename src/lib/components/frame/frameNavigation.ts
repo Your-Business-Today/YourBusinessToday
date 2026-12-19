@@ -3,7 +3,6 @@ import {
 	adminLink,
 	canSeeOrganisations,
 	organisationsLink,
-	projectsLink,
 	type NavigationAccess,
 	type NavigationLink
 } from '$lib/components/site/siteNavigation';
@@ -17,9 +16,7 @@ import {
 	portalWorkflowMapPath
 } from '$lib/portal/portalPaths';
 import { everySalesFrameLink, salesJourneyFrameLinks } from './salesJourneyLinks';
-import { ideasLabel, ideasPath } from '$lib/data/ideas/ideasPage';
-import { waitingOnYouLabel, waitingOnYouPath } from '$lib/data/waitingOnYou';
-import { myBoardLabel, myBoardPath } from '$lib/data/boardStanding';
+import { staffWorkLinks, workLinks } from './workFrameLinks';
 import type { FrameLink } from './frameGroups';
 import type { SalesJourneyCounts } from '$lib/data/salesJourney';
 
@@ -42,19 +39,6 @@ const portalLinks: FrameLink[] = [
 ];
 
 const portalPeopleLink: FrameLink = { href: portalPeoplePath, label: 'People', icon: 'users' };
-
-const workProjectsLink: FrameLink = { ...projectsLink, icon: 'folderKanban', group: 'work' };
-
-const waitingOnYouLink: FrameLink = { href: waitingOnYouPath, label: waitingOnYouLabel, icon: 'listChecks', group: 'work' };
-
-const myBoardLink: FrameLink = { href: myBoardPath, label: myBoardLabel, icon: 'layoutDashboard', group: 'work' };
-
-const ideasLink: FrameLink = { href: ideasPath, label: ideasLabel, icon: 'lightbulb', group: 'work' };
-
-const workLinks: FrameLink[] = [workProjectsLink, myBoardLink, waitingOnYouLink];
-
-/** Ideas, the stage before a project, are kept by Your Business Today's staff, so only they are offered the page. */
-const staffWorkLinks: FrameLink[] = [workProjectsLink, myBoardLink, ideasLink, waitingOnYouLink];
 
 /**
  * The side bar's links beyond the picked organisation's own: work inside an organisation, and nothing above one.
