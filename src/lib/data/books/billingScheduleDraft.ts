@@ -2,6 +2,7 @@ import { blankLineDraft, fieldsOfLines, linesTotal, type BillingLineDraft } from
 import { monthOfDay, shiftMonth } from './monthKey';
 import { BillingCovers, BillingFrequencies, type BillingCover, type BillingFrequency } from './billingSchedule';
 import type { ScheduleToSummarise } from './billingScheduleSummary';
+import type { InvoiceLineInput } from './invoiceLineRules';
 import type { LineVatChoice } from '$lib/data/vat/lineVatChoice';
 import type { MoneyWithVat } from '$lib/data/vat/lineVat';
 
@@ -39,8 +40,11 @@ export function blankScheduleDraft(today: string, incomeAccountId: string, vat: 
 	};
 }
 
+/** A line of a schedule the books hold, and whether it buys receptionist minutes. */
+type LineOfAHeldSchedule = InvoiceLineInput & { buysReceptionistMinutes?: boolean };
+
 /** A schedule the books hold, as the form shows it to be changed. */
-export function draftOfSchedule(schedule: ScheduleToSummarise): BillingScheduleDraft {
+export function draftOfSchedule(schedule: Omit<ScheduleToSummarise, 'lines'> & { lines: LineOfAHeldSchedule[] }): BillingScheduleDraft {
 	const { title, frequency, nextInvoiceDate, covers, sendsByItself, notes } = schedule;
 	return {
 		title,
@@ -57,7 +61,8 @@ export function draftOfSchedule(schedule: ScheduleToSummarise): BillingScheduleD
 			unitPrice: String(line.unitPrice),
 			incomeAccountId: line.incomeAccountId,
 			costCentreId: line.costCentreId ?? leftEmpty,
-			vatRate: line.vatRate
+			vatRate: line.vatRate,
+			buysReceptionistMinutes: line.buysReceptionistMinutes ?? false
 		}))
 	};
 }

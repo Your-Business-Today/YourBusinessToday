@@ -3,7 +3,8 @@ export const CallSteps = {
 	incoming: 'incoming',
 	screening: 'screening',
 	answered: 'answered',
-	afterRinging: 'after-ringing'
+	afterRinging: 'after-ringing',
+	voicemailLeft: 'voicemail-left'
 } as const;
 
 export type CallStep = (typeof CallSteps)[keyof typeof CallSteps];

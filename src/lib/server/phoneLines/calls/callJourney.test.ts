@@ -16,6 +16,7 @@ vi.mock('./voiceAgentHandover', () => ({
 	AgentOpenings: { missedCall: 'missed_call', ownGreeting: 'own_greeting' }
 }));
 vi.mock('./findPhoneLineByNumber', () => ({ findPhoneLineByNumber: async () => madeUpLine.current }));
+vi.mock('$lib/server/receptionistMinutes/minutesLeft', () => ({ findMinutesLeft: async () => 500 }));
 
 const { answerIncomingCall } = await import('./answerIncomingCall');
 const { answerAfterRinging } = await import('./answerAfterRinging');
@@ -24,6 +25,7 @@ const service = {} as SupabaseClient;
 const call = { callSid: 'CA01', caller: '+447700900999', lineNumber: '+447700900141' };
 const tuesdayMorning = new Date('2026-12-15T09:30:00Z');
 const saturday = new Date('2026-12-19T10:00:00Z');
+const origin = 'https://ybt.example';
 
 const line = ringingLine;
 
@@ -49,33 +51,33 @@ describe('a call to a line that rings the team first', () => {
 
 	it('is logged as answered and ends when a team member pressed to take it', async () => {
 		log.answeredBy.mockResolvedValue('Office phone');
-		const script = await answerAfterRinging(service, call, { dialStatus: 'completed', answeredSeconds: 84 });
+		const script = await answerAfterRinging(service, call, { dialStatus: 'completed', answeredSeconds: 84 }, origin);
 		expect(log.outcome).toHaveBeenCalledWith(service, 'CA01', 'answered', 84);
 		expect(script).toContain('<Hangup/>');
 	});
 
 	it('is handed to the agent with the missed-call greeting when nobody answers', async () => {
-		const script = await answerAfterRinging(service, call, { dialStatus: 'no-answer', answeredSeconds: null });
+		const script = await answerAfterRinging(service, call, { dialStatus: 'no-answer', answeredSeconds: null }, origin);
 		expect(log.outcome).toHaveBeenCalledWith(service, 'CA01', 'missed', null);
 		expect(agent.script).toHaveBeenCalledWith(line, call.caller, 'missed_call');
 		expect(script).toBe('<Response><Connect/></Response>');
 	});
 
 	it('counts a voicemail that picked up but never pressed to answer as missed', async () => {
-		await answerAfterRinging(service, call, { dialStatus: 'completed', answeredSeconds: 30 });
+		await answerAfterRinging(service, call, { dialStatus: 'completed', answeredSeconds: 30 }, origin);
 		expect(log.outcome).toHaveBeenCalledWith(service, 'CA01', 'missed', null);
 		expect(agent.script).toHaveBeenCalled();
 	});
 
 	it('is logged as the caller ringing off when they hang up while the team is rung', async () => {
-		await answerAfterRinging(service, call, { dialStatus: 'canceled', answeredSeconds: null });
+		await answerAfterRinging(service, call, { dialStatus: 'canceled', answeredSeconds: null }, origin);
 		expect(log.outcome).toHaveBeenCalledWith(service, 'CA01', 'caller_hung_up', null);
 		expect(agent.script).not.toHaveBeenCalled();
 	});
 
 	it('apologises rather than falling silent when the agent cannot be reached', async () => {
 		agent.script.mockResolvedValueOnce(null);
-		const script = await answerAfterRinging(service, call, { dialStatus: 'busy', answeredSeconds: null });
+		const script = await answerAfterRinging(service, call, { dialStatus: 'busy', answeredSeconds: null }, origin);
 		expect(script).toContain('Sorry, nobody can take your call just now.');
 	});
 });

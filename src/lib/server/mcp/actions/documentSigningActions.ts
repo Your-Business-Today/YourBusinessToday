@@ -12,7 +12,7 @@ export const documentSigningActions: McpAction[] = [
 		area: 'organisations',
 		audience: 'everyone',
 		isWrite: true,
-		summary: sendsEmailFrom(emailSenders.yourBusinessToday, 'send the version a document holds now to named people to sign, each by a one-time link that needs no login'),
+		summary: sendsEmailFrom(emailSenders.theCompanysOwnAddressElseYourBusinessToday, 'send the version a document holds now to named people to sign, each by a one-time link that needs no login'),
 		guidance: `${yesFirst} Replies go to the person sending. A deed, which needs a witness, is not signed this way.`,
 		inputSchema: sendForSigningSchema,
 		run: sendForSigning
@@ -31,7 +31,7 @@ export const documentSigningActions: McpAction[] = [
 		area: 'organisations',
 		audience: 'everyone',
 		isWrite: true,
-		summary: sendsEmailFrom(emailSenders.yourBusinessToday, 'send a signer whose turn it is a fresh link, as a reminder; their earlier link stops working'),
+		summary: sendsEmailFrom(emailSenders.theCompanysOwnAddressElseYourBusinessToday, 'send a signer whose turn it is a fresh link, as a reminder; their earlier link stops working'),
 		guidance: yesFirst,
 		inputSchema: remindSignerSchema,
 		run: remind

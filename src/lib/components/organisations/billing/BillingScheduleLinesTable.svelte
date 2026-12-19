@@ -18,7 +18,7 @@
 <RecordsTable label={`${title}: lines`} {columns} rows={lines} keyOf={(line) => line.id} isDense isCardsOnPhone>
 	{#snippet cells(line)}
 		<RecordsCell kind="link">{line.description}</RecordsCell>
-		<RecordsCell kind="figure" label="Quantity">{line.quantity}</RecordsCell>
+		<RecordsCell kind="figure" label="Quantity">{line.buysReceptionistMinutes ? `${line.quantity} minutes` : line.quantity}</RecordsCell>
 		<RecordsCell kind="figure" label="Price">{formatPoundsAndPence(line.unitPrice)}</RecordsCell>
 		<RecordsCell kind="figure" label="Amount">{formatPoundsAndPence(line.amount)}</RecordsCell>
 	{/snippet}

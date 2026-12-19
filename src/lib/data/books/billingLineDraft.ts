@@ -13,6 +13,7 @@ export type BillingLineDraft = {
 	incomeAccountId: string;
 	costCentreId: string;
 	vatRate: LineVatRate;
+	buysReceptionistMinutes?: boolean;
 };
 
 /** A new line, posting to the income account the books offer first, at the VAT rate a new line starts at. */

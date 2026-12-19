@@ -1,5 +1,6 @@
 import { validateRecordId } from '$lib/data/isUuid';
 import { validateInvoiceLines } from './invoiceLineRules';
+import { withMinutesLine, type ScheduleLineInput } from '$lib/data/receptionistMinutes/minutesLineRules';
 import type { VatSetup } from '$lib/data/vat/vatSetup';
 import { billingSettingNames, billingSettingRules } from './billingScheduleSettingRules';
 import type { BillingScheduleChange, BillingScheduleSettings, NewBillingSchedule } from './billingSchedule';
@@ -24,7 +25,7 @@ export function validateNewBillingSchedule(fields: Record<string, unknown>, toda
 	if (missing !== undefined) return neededToStart[missing];
 	const refusal = validateRecordId('customer', String(fields.customerId)) ?? givenSettingRefusal(fields, today);
 	if (refusal !== null) return refusal;
-	const lines = validateInvoiceLines(fields.lines, vatSetup);
+	const lines = validateScheduleLines(fields.lines, vatSetup);
 	if (typeof lines === 'string') return lines;
 	const settings = { ...leftOutOfANewSchedule, ...givenSettings(fields) } as BillingScheduleSettings;
 	const lastDateRefusal = endsBeforeItStartsRefusal(settings);
@@ -42,9 +43,15 @@ export function validateBillingScheduleChange(fields: Record<string, unknown>, t
 	const refusal = givenSettingRefusal(fields, today);
 	if (refusal !== null) return refusal;
 	if (!isLinesGiven) return settings;
-	const lines = validateInvoiceLines(fields.lines, vatSetup);
+	const lines = validateScheduleLines(fields.lines, vatSetup);
 	if (typeof lines === 'string') return lines;
 	return { ...settings, lines };
+}
+
+function validateScheduleLines(givenLines: unknown, vatSetup: VatSetup): ScheduleLineInput[] | string {
+	const lines = validateInvoiceLines(givenLines, vatSetup);
+	if (typeof lines === 'string') return lines;
+	return withMinutesLine(givenLines, lines);
 }
 
 function givenSettings(fields: Record<string, unknown>): Partial<BillingScheduleSettings> {

@@ -11,7 +11,7 @@
 	let { data } = $props();
 
 	const title = 'Mailboxes';
-	const { organisation, mailboxes, mailHandle, canManage, isStaff } = $derived(data);
+	const { organisation, mailboxes, mailHandle, sendingToday, canManage, isStaff } = $derived(data);
 	const columns = [
 		{ key: 'mailbox', label: 'Mailbox' },
 		{ key: 'namedAt', label: 'Named', isWideOnly: true }
@@ -32,7 +32,7 @@
 
 <div class={workspaceBodyClasses}>
 	<div class={dashboardGridClasses}>
-		<MailHandlePanel organisationName={organisation.name} {mailHandle} {canManage} {isStaff} />
+		<MailHandlePanel organisationName={organisation.name} {mailHandle} {sendingToday} {canManage} {isStaff} />
 		<DashboardPanel count={mailboxes.length}>
 			<RecordsTable label={title} {columns} rows={mailboxes} keyOf={(held) => held.id} {emptyMessage} isCardsOnPhone>
 				{#snippet cells(held)}

@@ -3,9 +3,10 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { quoteRequestWith } from '$lib/data/quotes/quoteSentRequest.fixture';
 import { sendQuoteForAcceptance } from './sendQuoteForAcceptance';
 
-const world = vi.hoisted(() => ({ quote: null as unknown, isSent: false, signed: [] as unknown[], recorded: [] as unknown[] }));
+const world = vi.hoisted(() => ({ quote: null as unknown, isSent: false, signed: [] as unknown[], recorded: [] as unknown[], limitRefusal: null as string | null }));
 
 vi.mock('../quoteDocument', () => ({ findQuoteDocument: async () => ({ quote: world.quote, companyName: 'Elm Row', versions: [] }) }));
+vi.mock('$lib/server/companyMail/sending/sendFromCompanyAddress', () => ({ companySendingRefusal: async () => world.limitRefusal }));
 vi.mock('../quotePdf/drawQuotePdf', () => ({ drawQuotePdf: async () => new Uint8Array([1, 2, 3]) }));
 vi.mock('./keepQuotePdf', () => ({ keepQuotePdf: async () => ({ id: 'document', title: 'Quote v2 for Elm Row' }) }));
 vi.mock('./quoteSendingRecords', () => ({
@@ -34,6 +35,7 @@ beforeEach(() => {
 	world.isSent = false;
 	world.signed = [];
 	world.recorded = [];
+	world.limitRefusal = null;
 });
 
 describe('sending a quote to be accepted', () => {
@@ -48,6 +50,13 @@ describe('sending a quote to be accepted', () => {
 		world.isSent = true;
 		expect(await sendQuoteForAcceptance(sender, jane)).toMatch(/^Version 2 was sent already/);
 		expect(world.signed).toEqual([]);
+	});
+
+	it('keeps and sends nothing once the company has sent all it may from its address today', async () => {
+		world.limitRefusal = 'harbour@mail.yourbusiness.today has sent 200 emails today.';
+		expect(await sendQuoteForAcceptance(sender, jane)).toBe(world.limitRefusal);
+		expect(world.signed).toEqual([]);
+		expect(world.recorded).toEqual([]);
 	});
 
 	it('sends nothing when no quote is filed, or the person who accepts is not given', async () => {

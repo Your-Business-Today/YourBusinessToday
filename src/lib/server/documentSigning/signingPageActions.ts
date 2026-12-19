@@ -12,6 +12,7 @@ import type { DocumentPageRequest, ReachPageOwner } from '$lib/server/projectDoc
 const badRequest = 400;
 const notFound = 404;
 const badGateway = 502;
+const tooManyRequests = 429;
 
 function answerAfterSending(sendings: LinkSending[]) {
 	const notice = unsentLinksNotice(sendings);
@@ -43,8 +44,9 @@ async function sendForSigning(reachOwner: ReachPageOwner, event: DocumentPageReq
 	const { document } = context;
 	const asked = validateSigningAsked(signingFormInput(form), document.id, ukToday());
 	if (typeof asked === 'string') return fail(badRequest, { message: `Not sent: ${asked}.` });
-	const { sendings } = await sendDocumentForSigning(context, asked);
-	return answerAfterSending(sendings);
+	const sent = await sendDocumentForSigning(context, asked);
+	if ('refusal' in sent) return fail(tooManyRequests, { message: sent.refusal });
+	return answerAfterSending(sent.sendings);
 }
 
 async function sendSignerLink(reachOwner: ReachPageOwner, event: DocumentPageRequest) {
@@ -55,6 +57,7 @@ async function sendSignerLink(reachOwner: ReachPageOwner, event: DocumentPageReq
 	if (context === null || request === null || signer === undefined) return fail(notFound, { message: 'That signer is no longer here.' });
 	const delivery = await remindSigner(context, request, signer);
 	if (delivery === null) return fail(badRequest, { message: `It is not ${signer.name}'s turn to sign, or the request has ended.` });
+	if (typeof delivery === 'object') return fail(tooManyRequests, { message: delivery.refusal });
 	return answerAfterSending([{ signer, delivery }]);
 }
 

@@ -3,7 +3,8 @@ import { readMailHandle } from '$lib/server/mailHandles/mailHandleRecord';
 import { changeMailHandle, chooseMailHandle } from '$lib/server/mailHandles/chooseMailHandle';
 import { findCompanyMailReceived } from '$lib/server/companyMail/findCompanyMailReceived';
 import { manageableOrganisation, noSuchOrganisation, notAnOrganisationManager, reachableOrganisation } from '../organisationAccess';
-import { describeCompanyMailReceived, describeMailHandle, noHandleYet } from './describeMailHandles';
+import { describeCompanyMailReceived, describeMailHandle, describeSendingToday, noHandleYet } from './describeMailHandles';
+import { findCompanySendingToday } from '$lib/server/companyMail/sending/companySendingToday';
 import { organisationIdField } from './organisationDetailsFields';
 import { objectSchema, readText, type McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
@@ -23,13 +24,15 @@ export const mailHandleActions: McpAction[] = [
 		area: 'organisations',
 		audience: 'everyone',
 		isWrite: false,
-		summary: "an organisation's handle and the email address made from it, <handle>@mail.yourbusiness.today, or that it has none yet; its Mailboxes page shows the same",
+		summary: "an organisation's handle and the email address made from it, <handle>@mail.yourbusiness.today, how many emails left from it today against its daily limit, or that it has none yet; its Mailboxes page shows the same",
 		inputSchema: objectSchema({ organisationId: organisationIdField }, ['organisationId']),
 		run: async (caller, input) => {
 			const organisation = await reachableOrganisation(caller, readText(input, 'organisationId'));
 			if (organisation === null) return noSuchOrganisation;
 			const handle = await readMailHandle(caller.supabase, organisation.id);
-			return handle === null ? noHandleYet(organisation.name) : describeMailHandle(organisation.name, handle);
+			if (handle === null) return noHandleYet(organisation.name);
+			const today = await findCompanySendingToday(caller.supabase, organisation.id);
+			return `${describeMailHandle(organisation.name, handle)} ${describeSendingToday(organisation.name, today)}`;
 		}
 	},
 	{

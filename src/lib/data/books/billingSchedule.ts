@@ -1,5 +1,5 @@
 import { booksSettingsRanges } from './booksSettingsRules';
-import type { InvoiceLineInput } from './invoiceLineRules';
+import type { ScheduleLineInput } from '$lib/data/receptionistMinutes/minutesLineRules';
 
 /** How often a billing schedule raises an invoice, as books_billing_schedules.frequency holds it (migration 0221). */
 export const BillingFrequencies = { monthly: 'monthly', quarterly: 'quarterly', yearly: 'yearly' } as const;
@@ -42,7 +42,7 @@ export type BillingScheduleSettings = {
 };
 
 /** A new schedule: the customer it bills, its settings and its lines. */
-export type NewBillingSchedule = BillingScheduleSettings & { customerId: string; lines: InvoiceLineInput[] };
+export type NewBillingSchedule = BillingScheduleSettings & { customerId: string; lines: ScheduleLineInput[] };
 
 /** What a person asked to change of a schedule; lines, when given, are every line it is to hold. */
-export type BillingScheduleChange = Partial<BillingScheduleSettings> & { lines?: InvoiceLineInput[] };
+export type BillingScheduleChange = Partial<BillingScheduleSettings> & { lines?: ScheduleLineInput[] };

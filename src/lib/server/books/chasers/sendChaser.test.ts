@@ -27,6 +27,7 @@ vi.mock('$lib/server/books/agedDebts/readCustomerStatement', () => ({
 }));
 vi.mock('$lib/server/books/agedDebts/customerStatementAttachment', () => ({ customerStatementAttachmentOf: async () => ({ filename: 'Statement.pdf', content: '' }) }));
 vi.mock('$lib/server/email/sendTransactionalEmail', () => ({ sendTransactionalEmail: async (email: Record<string, unknown>) => (world.emails.push(email), world.delivery) }));
+vi.mock('$lib/server/mailHandles/mailHandleRecord', () => ({ readMailHandle: async () => null }));
 vi.mock('./keepSentChaser', () => ({ keepSentChaser: async (_s: unknown, sent: Record<string, unknown>) => world.kept.push(sent) }));
 vi.mock('$lib/server/auth/getDisplayNameOf', () => ({ getDisplayNameOf: async () => 'Ann Lee' }));
 

@@ -3,14 +3,20 @@ import { requireOrganisationAccess } from '$lib/server/auth/requireOrganisationA
 import { listOrganisationMailboxes } from '$lib/server/organisationMailboxes/organisationMailboxes';
 import { nameMailbox } from '$lib/server/organisationMailboxes/nameMailbox';
 import { readMailHandle } from '$lib/server/mailHandles/mailHandleRecord';
+import { findCompanySendingToday } from '$lib/server/companyMail/sending/companySendingToday';
 import { notAnOrganisationManager } from '$lib/server/mcp/organisationAccess';
 import { mailHandleFormActions } from './mailHandleFormActions';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const { organisation, canManage, isStaff } = await requireOrganisationAccess(locals, params.organisationId);
-	const [mailboxes, mailHandle] = await Promise.all([listOrganisationMailboxes(locals.supabase, organisation.id), readMailHandle(locals.supabase, organisation.id)]);
-	return { organisation, mailboxes, mailHandle, canManage, isStaff };
+	const { supabase } = locals;
+	const [mailboxes, mailHandle, sendingToday] = await Promise.all([
+		listOrganisationMailboxes(supabase, organisation.id),
+		readMailHandle(supabase, organisation.id),
+		findCompanySendingToday(supabase, organisation.id)
+	]);
+	return { organisation, mailboxes, mailHandle, sendingToday, canManage, isStaff };
 };
 
 export const actions = {
