@@ -8,7 +8,7 @@ describe('where a filed email opens', () => {
 	it('opens mail to a company address in its Inbox, and any other mailbox in Gmail', () => {
 		expect(isKeptByYbt(companyAddress)).toBe(true);
 		expect(isKeptByYbt('office@harbourlane.example')).toBe(false);
-		expect(emailOpenLink({ mailbox: companyAddress, threadId: emailId })).toBe(`https://yourbusiness.today/company-mail/${emailId}`);
+		expect(emailOpenLink({ mailbox: companyAddress, threadId: emailId })).toBe(`https://portal.yourbusiness.today/company-mail/${emailId}`);
 		expect(emailOpenLabel({ mailbox: companyAddress, threadId: emailId })).toBe('Open in the Inbox');
 		expect(emailOpenLink({ mailbox: 'office@harbourlane.example', threadId: 't-1' })).toContain('https://mail.google.com/');
 	});
