@@ -40,6 +40,16 @@ export const lifecycleOutcomeLabels: Record<LifecycleOutcome, string> = {
 	needs_infrastructure: 'needs an infrastructure change'
 };
 
+/**
+ * What a task was left as when the AI that last considered it found it cannot be built yet, in words; nothing once it
+ * was found buildable or any later step was taken.
+ */
+export function leftAsOf(latest: { step: LifecycleStepName; outcome: LifecycleOutcome } | null): string | null {
+	if (latest === null || latest.step !== lifecycleSteps.considered) return null;
+	const isHeldBack = latest.outcome !== lifecycleOutcomes.buildable && latest.outcome !== lifecycleOutcomes.none;
+	return isHeldBack ? lifecycleOutcomeLabels[latest.outcome] : null;
+}
+
 /** The column limits of lifecycle_steps (migration 0114), stated once for the connector and any form. */
 export const lifecycleStepLimits = {
 	agent: 120,
