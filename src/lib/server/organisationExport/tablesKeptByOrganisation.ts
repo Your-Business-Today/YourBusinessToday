@@ -1,5 +1,6 @@
 import { booksTablesKeptByOrganisation } from './booksTablesKeptByOrganisation';
 import { chatTablesKeptByOrganisation } from './chatTablesKeptByOrganisation';
+import { mailTablesKeptByOrganisation } from './mailTablesKeptByOrganisation';
 import { businessProfileTablesKeptByOrganisation } from './businessProfileTablesKeptByOrganisation';
 
 /** The tables that carry an organisation column of their own, read by it. */
@@ -9,10 +10,7 @@ export const tablesKeptByOrganisation = [
 	'organisation_connectors',
 	'organisation_copy_downs',
 	'organisation_data_exports',
-	'organisation_mailboxes',
-	'organisation_mail_handles',
-	'filed_email_tags',
-	'received_company_emails',
+	...mailTablesKeptByOrganisation,
 	'self_declared_businesses',
 	...businessProfileTablesKeptByOrganisation,
 	...booksTablesKeptByOrganisation,

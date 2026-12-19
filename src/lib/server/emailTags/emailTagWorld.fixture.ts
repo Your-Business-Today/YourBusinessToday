@@ -51,7 +51,8 @@ class WorldQuery {
 	}
 
 	insert(row: WorldRow): this {
-		if (this.rows().some((held) => isSameTag(held, row))) {
+		const isTaggedAlready = this.rows().some((held) => isSameTag(held, row));
+		if (isTaggedAlready) {
 			this.failure = uniqueViolation;
 			return this;
 		}

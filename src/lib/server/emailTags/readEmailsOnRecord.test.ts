@@ -55,8 +55,10 @@ describe('the emails on a record', () => {
 
 describe("a page's Emails section", () => {
 	it("offers to tag only the organisation's filed emails that are not on the page already", async () => {
-		const onPage = await readEmailsOnPage(emailTagWorldOf(madeUpWorld()), 'acme', { kind: 'supplier', id: 'supplier-1' });
-		expect(onPage.tagging.taggableEmails.map((email) => email.id)).toEqual(['email-3']);
-		expect(onPage.tagging.taggableEmails[0].label).toBe('9 Dec 2026, sales@pipes.example: Subject of email-3');
+		const { tagging } = await readEmailsOnPage(emailTagWorldOf(madeUpWorld()), 'acme', { kind: 'supplier', id: 'supplier-1' });
+		const [onlyTaggableEmail] = tagging.taggableEmails;
+		expect(tagging.taggableEmails).toHaveLength(1);
+		expect(onlyTaggableEmail.id).toBe('email-3');
+		expect(onlyTaggableEmail.label).toBe('9 Dec 2026, sales@pipes.example: Subject of email-3');
 	});
 });

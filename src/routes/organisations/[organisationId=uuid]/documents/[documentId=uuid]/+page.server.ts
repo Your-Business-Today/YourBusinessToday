@@ -9,8 +9,10 @@ import type { Actions, PageServerLoad } from './$types';
 export const load: PageServerLoad = async (event) => {
 	const reading = await loadDocumentReading(reachOrganisationPage, event);
 	const { document, pageOwner } = reading;
+	const { owner } = pageOwner;
+	const { supabase } = event.locals;
 	const target = { kind: emailTagKinds.document, id: document.id };
-	const emailsOnPage = await readEmailsOnPage(event.locals.supabase, pageOwner.owner.id, target);
+	const emailsOnPage = await readEmailsOnPage(supabase, owner.id, target);
 	return { ...reading, ...emailsOnPage };
 };
 

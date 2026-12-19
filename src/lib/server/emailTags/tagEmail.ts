@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { emailTagHomes, findTagTargetName } from './emailTagHomes';
-import { emailTagRefusals, type EmailTagTarget } from '$lib/data/emailTags/emailTagRules';
+import { emailTagKinds, emailTagRefusals, type EmailTagTarget } from '$lib/data/emailTags/emailTagRules';
 
 const uniqueViolation = '23505';
 
@@ -12,11 +12,12 @@ export type EmailTagging = { tagId: string; subject: string; targetName: string;
 
 /** Tags an organisation's filed email to one of its own documents, records or Brain pages; tagging it again keeps the tag already there. */
 export async function tagEmail(supabase: SupabaseClient, tag: EmailTagGiven, taggedByAccountId: string): Promise<EmailTagging> {
-	const isMisplacedAttachment = tag.isAttachment && tag.target.kind !== 'document';
+	const { target } = tag;
+	const isMisplacedAttachment = tag.isAttachment && target.kind !== emailTagKinds.document;
 	if (isMisplacedAttachment) return { refusal: emailTagRefusals.attachmentIsADocument };
 	const [subject, targetName] = await Promise.all([
 		findFiledEmailSubject(supabase, tag),
-		findTagTargetName(supabase, tag.organisationId, tag.target)
+		findTagTargetName(supabase, tag.organisationId, target)
 	]);
 	if (subject === null) return { refusal: emailTagRefusals.noSuchEmail };
 	if (targetName === null) return { refusal: emailTagRefusals.noSuchTarget };
@@ -37,11 +38,12 @@ async function findFiledEmailSubject(supabase: SupabaseClient, tag: EmailTagGive
 }
 
 async function keepTag(supabase: SupabaseClient, tag: EmailTagGiven, taggedByAccountId: string): Promise<{ tagId: string; isAlreadyTagged: boolean }> {
-	const { tagColumn } = emailTagHomes[tag.target.kind];
+	const { target } = tag;
+	const { tagColumn } = emailTagHomes[target.kind];
 	const row = {
 		organisation_id: tag.organisationId,
 		filed_email_id: tag.filedEmailId,
-		[tagColumn]: tag.target.id,
+		[tagColumn]: target.id,
 		is_attachment: tag.isAttachment,
 		tagged_by_account_id: taggedByAccountId
 	};
@@ -52,12 +54,13 @@ async function keepTag(supabase: SupabaseClient, tag: EmailTagGiven, taggedByAcc
 }
 
 async function findTagKeptAlready(supabase: SupabaseClient, tag: EmailTagGiven): Promise<string> {
-	const { tagColumn } = emailTagHomes[tag.target.kind];
+	const { target } = tag;
+	const { tagColumn } = emailTagHomes[target.kind];
 	const { data, error } = await supabase
 		.from('filed_email_tags')
 		.select('id')
 		.eq('filed_email_id', tag.filedEmailId)
-		.eq(tagColumn, tag.target.id)
+		.eq(tagColumn, target.id)
 		.single();
 	if (error) throw error;
 	return data.id as string;
