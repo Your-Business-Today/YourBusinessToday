@@ -11,6 +11,7 @@ const readersEveryRequestRuns = [
 	'src/lib/server/approachRanking/rankWriter.ts',
 	'src/lib/server/auth/secondStep/emailedSecondStepReads.ts',
 	'src/lib/server/boardroom/getDirectorsOfOrganisation.ts',
+	'src/lib/server/companyMail/sending/companyMailSendingRecord.ts',
 	'src/lib/server/frame/pickProjects.ts',
 	'src/lib/server/legacyArchives/legacyDataTab.ts',
 	'src/lib/server/organisations/getMembershipsOfOrganisations.ts',

@@ -15,7 +15,9 @@ export async function sendForSigning(caller: McpCaller, input: Input): Promise<s
 	const { document } = context;
 	const asked = validateSigningAsked(input, document.id, ukToday());
 	if (typeof asked === 'string') return `Not sent: ${asked}.`;
-	const { request, sendings } = await sendDocumentForSigning(context, asked);
+	const sent = await sendDocumentForSigning(context, asked);
+	if ('refusal' in sent) return `Not sent: ${sent.refusal}`;
+	const { request, sendings } = sent;
 	const described = describeSigningRequest(request, ukToday());
 	return `Sent "${document.title}" to be signed.\n${described}\n\nLinks:\n${describeSendings(sendings)}`;
 }
@@ -39,6 +41,7 @@ export async function remind(caller: McpCaller, input: Input): Promise<string> {
 	if (signer === undefined) return 'Nobody asked to sign on that request has that signer id. Call read_document_signing for them.';
 	const delivery = await remindSigner(context, request, signer);
 	if (delivery === null) return `Not sent: it is not ${signer.name}'s turn to sign, or the request is no longer open.`;
+	if (typeof delivery === 'object') return `Not sent: ${delivery.refusal}`;
 	return `A fresh link to ${signer.name} <${signer.email}>: email ${delivery}. Their earlier link no longer works.`;
 }
 

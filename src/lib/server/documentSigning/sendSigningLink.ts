@@ -2,13 +2,17 @@ import { companyDetails } from '$lib/data/companyDetails';
 import { emailDeliveries, type EmailDelivery } from '$lib/data/emailDelivery';
 import { hashSecret, mintSecret } from '$lib/server/oauth/oauthTokens';
 import { renderSigningRequestEmail, signingRequestSubject } from '$lib/server/email/signingRequestEmail';
-import { sendTransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
+import { sendTransactionalEmail, type TransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
+import { companySendingKinds } from '$lib/data/companyMail/companySending';
+import { CompanySendingRefusal, sendFromCompanyAddress } from '$lib/server/companyMail/sending/sendFromCompanyAddress';
 import { signerTable } from './signingRecords';
+import { signingOrganisationOf } from './signingOrganisation';
+import type { DocumentOwner } from '$lib/projectDocuments/documentOwner';
 import type { DocumentSigner, DocumentSigningRequest } from '$lib/projectDocuments/signing/documentSigning';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-/** Who asks and what for, as the email carrying a link names them. */
-export type SigningSender = { senderName: string; senderEmail: string; ownerName: string; documentTitle: string };
+/** Who asks and what for, as the email carrying a link names them, and whose document it is. */
+export type SigningSender = { senderName: string; senderEmail: string; ownerName: string; documentTitle: string; documentOwner: DocumentOwner };
 
 /** Where a signer opens their link: a page that needs no login. */
 export function signingPageAddress(token: string): string {
@@ -36,6 +40,22 @@ async function recordLinkSent(supabase: SupabaseClient, signer: DocumentSigner):
 }
 
 /**
+ * The link's email, from the address of the company whose document it is; a company at its daily limit sends nothing,
+ * and the link is sent again with a reminder.
+ */
+async function sendLinkEmail(supabase: SupabaseClient, documentOwner: DocumentOwner, email: TransactionalEmail): Promise<EmailDelivery> {
+	const organisation = await signingOrganisationOf(supabase, documentOwner);
+	if (organisation === null) return sendTransactionalEmail(email);
+	const companyEmail = { organisationId: organisation.id, senderName: organisation.name, kind: companySendingKinds.signingRequest, email };
+	try {
+		return await sendFromCompanyAddress(supabase, companyEmail);
+	} catch (failure) {
+		if (failure instanceof CompanySendingRefusal) return emailDeliveries.failed;
+		throw failure;
+	}
+}
+
+/**
  * Sends the signer a fresh link, by email, and keeps only its hash, so the link before it stops working. The first
  * sending is their invitation; any after it is a reminder.
  */
@@ -48,7 +68,8 @@ export async function sendSigningLink(
 	const signingUrl = await mintSigningLink(supabase, signer);
 	const email = { ...sender, signerName: signer.name, message: request.message, expiresOn: request.expiresOn, isReminder: signer.invitedAt !== null };
 	const html = renderSigningRequestEmail({ ...email, signingUrl });
-	const delivery = await sendTransactionalEmail({ to: signer.email, subject: signingRequestSubject(email), html, replyTo: companyDetails.consultingEmail });
+	const linkEmail = { to: signer.email, subject: signingRequestSubject(email), html, replyTo: companyDetails.consultingEmail };
+	const delivery = await sendLinkEmail(supabase, sender.documentOwner, linkEmail);
 	if (delivery !== emailDeliveries.sent) return delivery;
 	await recordLinkSent(supabase, signer);
 	return delivery;

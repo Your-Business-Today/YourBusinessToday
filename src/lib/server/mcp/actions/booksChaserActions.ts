@@ -19,7 +19,7 @@ const sendOnThePersonsWord =
 	'Send a chaser only when the person says to, after reading it back to them: it emails the customer from the accounts mailbox in the seller’s name with their statement attached, and keeps the chase on the register.';
 
 const outcomeSentences: Record<EmailDelivery, (outcome: ChaserSendingOutcome) => string> = {
-	sent: (outcome) => `Sent the chaser to ${outcome.customerName} at ${outcome.sentTo}${outcome.copiedTo === null ? '' : `; a copy went to ${outcome.copiedTo}, where replies go`}. It is on the chase register.`,
+	sent: (outcome) => `Sent the chaser to ${outcome.customerName} at ${outcome.sentTo}${outcome.copiedTo === null ? '' : `; a copy went to ${outcome.copiedTo}`}. It is on the chase register.`,
 	skipped: (outcome) => `Email is not set up here, so the chaser to ${outcome.sentTo} was not sent; it is still waiting.`,
 	failed: (outcome) => `The chaser to ${outcome.sentTo} could not be sent; it is still waiting. Try again later.`
 };
@@ -65,7 +65,7 @@ export const booksChaserActions: McpAction[] = [
 		area: 'books',
 		audience: 'everyone',
 		isWrite: true,
-		summary: sendsEmailFrom(emailSenders.accountsInTheSellersName, "email a drafted chaser to the customer with their statement attached, keeping it on the chase register"),
+		summary: sendsEmailFrom(emailSenders.theCompanysOwnAddressElseAccounts, "email a drafted chaser to the customer with their statement attached, keeping it on the chase register"),
 		guidance: sendOnThePersonsWord,
 		inputSchema: objectSchema({ organisationId, draftId }, ['organisationId', 'draftId']),
 		run: async (caller, input, organisation) =>
