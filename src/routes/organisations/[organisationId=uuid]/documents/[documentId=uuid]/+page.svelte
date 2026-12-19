@@ -1,10 +1,13 @@
 <script lang="ts">
 	import DocumentReading from '$lib/components/projects/documents/DocumentReading.svelte';
+	import FiledEmailsSection from '$lib/components/clients/emails/FiledEmailsSection.svelte';
+	import { workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 
 	let { data } = $props();
 
-	const { document, pageOwner } = $derived(data);
+	const { document, pageOwner, emails, tagging } = $derived(data);
+	const noEmailsOnDocument = 'No email is tagged to this document yet. Tag one below, or ask your Claude to tag the emails that bear on it.';
 </script>
 
 <svelte:head>
@@ -16,3 +19,7 @@
 </div>
 
 <DocumentReading reading={data} />
+
+<div class="{workspaceBodyClasses} print:hidden">
+	<FiledEmailsSection {emails} {tagging} emptyMessage={noEmailsOnDocument} />
+</div>

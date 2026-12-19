@@ -1,4 +1,5 @@
 import { documentHolding, madeUpDocumentId, organisationOwned, projectOwned, signerRow, signingRequestRow } from '../madeUp/madeUpDocuments';
+import { emailsTaggedTo } from '../madeUp/madeUpMailboxes';
 import { madeUpOrganisationId } from '../madeUp/madeUpStaffMember';
 import { madeUpProjectId, projectHolding } from '../madeUp/madeUpProject';
 import { madeUpTogether } from '../standIn/madeUpData';
@@ -46,10 +47,22 @@ function visitsOn(address: string, holding: typeof documentHolding): AgreedVisit
 	];
 }
 
+const organisationDocumentAddress = `/organisations/${madeUpOrganisationId}/documents/${madeUpDocumentId}`;
+
+const attachedToAnEmail: AgreedVisit = {
+	name: 'kept from the email it came attached to',
+	address: organisationDocumentAddress,
+	isSignedIn: true,
+	isEmpty: false,
+	madeUp: () => madeUpTogether(documentHolding(organisationOwned, []), { tables: emailsTaggedTo('document_id', madeUpDocumentId, true) }),
+	mustShow: ['Terms of business', 'Emails', 'Brickwork valuation', 'This came attached to it', 'Tag a filed email here'],
+	mustOffer: ['Open in Gmail', 'Take off tag']
+};
+
 export const organisationDocumentAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/documents/[documentId=uuid]',
-	agreed,
-	visits: visitsOn(`/organisations/${madeUpOrganisationId}/documents/${madeUpDocumentId}`, documentHolding)
+	agreed: `${agreed} Under it, the emails tagged to it from the organisation's mailboxes, the one it came attached to among them, each with a press to take the tag off, and a way to tag another filed email here.`,
+	visits: [...visitsOn(organisationDocumentAddress, documentHolding), attachedToAnEmail]
 };
 
 const projectDocumentHolding: typeof documentHolding = (_owner, requests) => madeUpTogether(documentHolding(projectOwned, requests), projectHolding([]));

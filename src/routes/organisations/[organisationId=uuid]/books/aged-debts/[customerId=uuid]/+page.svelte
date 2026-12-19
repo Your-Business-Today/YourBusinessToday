@@ -15,7 +15,7 @@
 
 	let { data, form } = $props();
 
-	const { booksOrganisation, asAt, customer, debts, standings, chases, chasers, emails, agedDebtsHref } = $derived(data);
+	const { booksOrganisation, asAt, customer, debts, standings, chases, chasers, emails, tagging, agedDebtsHref } = $derived(data);
 	const { customerName, customerId } = $derived(debts);
 	const crumbs = $derived([{ label: framePageLabels.agedDebts, href: agedDebtsHref }]);
 	const statementHref = $derived(customerStatementPdfPathOf(booksOrganisation.id, customerId));
@@ -53,5 +53,5 @@
 	<DashboardPanel title="Chases">
 		<ChasesTable {chases} />
 	</DashboardPanel>
-	<FiledEmailsSection {emails} />
+	<FiledEmailsSection {emails} {tagging} />
 </div>
