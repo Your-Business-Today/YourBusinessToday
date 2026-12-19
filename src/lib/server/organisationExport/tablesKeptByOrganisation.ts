@@ -1,6 +1,7 @@
 import { booksTablesKeptByOrganisation } from './booksTablesKeptByOrganisation';
 import { chatTablesKeptByOrganisation } from './chatTablesKeptByOrganisation';
 import { businessProfileTablesKeptByOrganisation } from './businessProfileTablesKeptByOrganisation';
+import { phoneLineTablesKeptByOrganisation } from './phoneLineTablesKeptByOrganisation';
 
 /** The tables that carry an organisation column of their own, read by it. */
 export const tablesKeptByOrganisation = [
@@ -95,7 +96,6 @@ export const tablesKeptByOrganisation = [
 	'account_closure_confirmations',
 	'service_end_steps',
 	'lead_quote_invoicings',
-	'phone_lines',
-	'receptionist_minute_entries',
+	...phoneLineTablesKeptByOrganisation,
 	'morning_brief_emails'
 ];

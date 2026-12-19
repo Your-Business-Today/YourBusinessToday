@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { organisationOverviewTabsFor, type OverviewTabFacts } from './organisationOverviewTabs';
 
-const staffedWithBoardroom: OverviewTabFacts = { memberCount: 4, switchedOnModuleCount: 3, hasModulesTab: true, directorCount: 2, billingScheduleCount: null, hasMinutesTab: false, exportCount: null };
+const staffedWithBoardroom: OverviewTabFacts = {
+	memberCount: 4,
+	switchedOnModuleCount: 3,
+	hasModulesTab: true,
+	directorCount: 2,
+	billingScheduleCount: null,
+	hasMinutesTab: false,
+	exportCount: null
+};
 
 const tabsOf = (facts: OverviewTabFacts) => organisationOverviewTabsFor(facts).map(({ label, count }) => [label, count]);
 

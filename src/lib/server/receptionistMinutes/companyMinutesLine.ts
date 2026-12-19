@@ -36,5 +36,6 @@ export async function findCompanyMinutesLine(service: SupabaseClient, organisati
 /** The minutes line as the Minutes tab and the connector show it. */
 export function shownMinutesLine(found: CompanyMinutesLine | null): MinutesLine | null {
 	if (found === null) return null;
-	return { scheduleTitle: found.schedule.title, minutesEachInvoice: found.line.quantity, pricePerMinute: found.line.unitPrice };
+	const { schedule, line } = found;
+	return { scheduleTitle: schedule.title, minutesEachInvoice: line.quantity, pricePerMinute: line.unitPrice };
 }

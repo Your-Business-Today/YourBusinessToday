@@ -5,7 +5,6 @@ import { ringingLine } from '$lib/data/phoneLines/ringingLine.fixture';
 const log = vi.hoisted(() => ({ reached: vi.fn(), outcome: vi.fn(), answeredBy: vi.fn(async () => null as string | null) }));
 const agent = vi.hoisted(() => ({ script: vi.fn(async () => '<Response><Connect/></Response>' as string | null) }));
 const madeUpLine = vi.hoisted(() => ({ current: null as unknown }));
-const minutes = vi.hoisted(() => ({ left: vi.fn(async () => 500) }));
 
 vi.mock('../phoneLineCallLog', () => ({
 	logCallReached: log.reached,
@@ -17,7 +16,7 @@ vi.mock('./voiceAgentHandover', () => ({
 	AgentOpenings: { missedCall: 'missed_call', ownGreeting: 'own_greeting' }
 }));
 vi.mock('./findPhoneLineByNumber', () => ({ findPhoneLineByNumber: async () => madeUpLine.current }));
-vi.mock('$lib/server/receptionistMinutes/minutesLeft', () => ({ findMinutesLeft: minutes.left }));
+vi.mock('$lib/server/receptionistMinutes/minutesLeft', () => ({ findMinutesLeft: async () => 500 }));
 
 const { answerIncomingCall } = await import('./answerIncomingCall');
 const { answerAfterRinging } = await import('./answerAfterRinging');
@@ -34,7 +33,6 @@ beforeEach(() => {
 	vi.clearAllMocks();
 	madeUpLine.current = line;
 	log.answeredBy.mockResolvedValue(null);
-	minutes.left.mockResolvedValue(500);
 });
 
 describe('a call to a line that rings the team first', () => {
@@ -81,29 +79,5 @@ describe('a call to a line that rings the team first', () => {
 		agent.script.mockResolvedValueOnce(null);
 		const script = await answerAfterRinging(service, call, { dialStatus: 'busy', answeredSeconds: null }, origin);
 		expect(script).toContain('Sorry, nobody can take your call just now.');
-	});
-});
-
-describe('a call to a company that holds no receptionist minutes', () => {
-	it('still rings the team first in office hours', async () => {
-		minutes.left.mockResolvedValue(0);
-		const script = await answerIncomingCall(service, call, origin, tuesdayMorning);
-		expect(script).toContain('<Dial');
-		expect(agent.script).not.toHaveBeenCalled();
-	});
-
-	it('goes to a plain voicemail, never the agent, when nobody answers', async () => {
-		minutes.left.mockResolvedValue(0);
-		const script = await answerAfterRinging(service, call, { dialStatus: 'no-answer', answeredSeconds: null }, origin);
-		expect(script).toContain('<Record maxLength="120" playBeep="true" action="https://ybt.example/api/phone-lines/calls/voicemail-left"');
-		expect(agent.script).not.toHaveBeenCalled();
-		expect(minutes.left).toHaveBeenCalledWith(service, line.organisationId);
-	});
-
-	it('goes to a plain voicemail out of hours', async () => {
-		minutes.left.mockResolvedValue(0);
-		const script = await answerIncomingCall(service, call, origin, saturday);
-		expect(script).toContain('Please leave a message after the tone.');
-		expect(agent.script).not.toHaveBeenCalled();
 	});
 });

@@ -13,6 +13,7 @@
 	let isTopUpOpen = $state(false);
 
 	const words = $derived(describeReceptionistMinutes(minutes));
+	const entries = $derived(minutes.entries);
 	const canBuy = $derived(canTopUp && minutes.minutesLine !== null);
 </script>
 
@@ -29,8 +30,8 @@
 			<p>{words.atNone}</p>
 		</div>
 	</DashboardPanel>
-	<DashboardPanel title="Minutes ledger" count={minutes.entries.length}>
-		<MinuteEntriesTable entries={minutes.entries} />
+	<DashboardPanel title="Minutes ledger" count={entries.length}>
+		<MinuteEntriesTable {entries} />
 	</DashboardPanel>
 </div>
 

@@ -12,15 +12,15 @@ export type KeptTopUp = { minutes: number; invoiceId: string; booksOrganisationI
 
 const topUpReference = 'Receptionist minutes top-up';
 
-function noMinutesLineRefusal(organisation: Organisation): string {
-	return (
+function noMinutesLineRefusal(organisation: Organisation): BooksRefusal {
+	return new BooksRefusal(
 		`Nothing sets ${organisation.name}'s price per minute yet. Tick "Buys receptionist minutes" on a line of its billing ` +
-		'schedule first: a top-up is charged at that line\'s price per minute.'
+			'schedule first: a top-up is charged at that line\'s price per minute.'
 	);
 }
 
 function topUpInvoiceFields(found: CompanyMinutesLine, minutes: number): Record<string, unknown> {
-	const { line } = found;
+	const { line, customer } = found;
 	const topUpLine = {
 		description: `Receptionist minutes, one-off top-up of ${minutes} minutes`,
 		quantity: minutes,
@@ -29,7 +29,7 @@ function topUpInvoiceFields(found: CompanyMinutesLine, minutes: number): Record<
 		costCentreId: line.costCentreId,
 		vatRate: line.vatRate
 	};
-	return { customerId: found.customer.id, reference: topUpReference, lines: [topUpLine] };
+	return { customerId: customer.id, reference: topUpReference, lines: [topUpLine] };
 }
 
 async function keepEntryOrWithdraw(service: SupabaseClient, organisation: Organisation, topUp: KeptTopUp, recordedBy: string | null): Promise<void> {
@@ -61,9 +61,10 @@ export async function topUpReceptionistMinutes(
 	const minutes = validateMinutes('minutes', fields.minutes);
 	if (typeof minutes === 'string') throw new BooksRefusal(minutes);
 	const found = await findCompanyMinutesLine(service, organisation);
-	if (found === null) throw new BooksRefusal(noMinutesLineRefusal(organisation));
-	const invoiceId = await draftInvoice(service, found.books.id, topUpInvoiceFields(found, minutes));
-	const topUp = { minutes, invoiceId, booksOrganisationId: found.books.id };
+	if (found === null) throw noMinutesLineRefusal(organisation);
+	const { books } = found;
+	const invoiceId = await draftInvoice(service, books.id, topUpInvoiceFields(found, minutes));
+	const topUp = { minutes, invoiceId, booksOrganisationId: books.id };
 	await keepEntryOrWithdraw(service, organisation, topUp, recordedBy);
 	return topUp;
 }

@@ -36,7 +36,8 @@ function describeEntry(entry: MinuteEntry): string {
 
 function describeMinutes(minutes: ReceptionistMinutes): string {
 	const words = describeReceptionistMinutes(minutes);
-	const ledger = minutes.entries.length === 0 ? ['No minutes have been bought or used yet.'] : ['Latest entries:', ...minutes.entries.map(describeEntry)];
+	const { entries } = minutes;
+	const ledger = entries.length === 0 ? ['No minutes have been bought or used yet.'] : ['Latest entries:', ...entries.map(describeEntry)];
 	return [`${minutes.organisationName}: ${words.headline}.`, words.buying, words.atNone, ...ledger].join('\n');
 }
 

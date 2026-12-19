@@ -20,21 +20,31 @@ import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClien
 import { requireOrganisationAccess } from '$lib/server/auth/requireOrganisationAccess';
 import { usableModules } from '$lib/data/organisationModuleAccess';
 import { companyConnectorAddressFor } from '$lib/server/oauth/connectorAddress';
+import type { Organisation } from '$lib/server/organisations/organisationRecord';
 import type { Actions, PageServerLoad } from './$types';
+
+/** What only staff read of how the organisation is billed, and what whoever manages it reads of its receptionist minutes. */
+async function readBillingSide(organisation: Organisation, isStaff: boolean, canManage: boolean) {
+	const service = supabaseServiceClient();
+	const [billing, serviceEnding, receptionistMinutes] = await Promise.all([
+		isStaff ? readOrganisationBilling(service, organisation) : null,
+		isStaff ? readServiceEndingOf(service, organisation.id) : null,
+		canManage ? readReceptionistMinutes(service, organisation) : null
+	]);
+	return { billing, serviceEnding, receptionistMinutes };
+}
 
 export const load: PageServerLoad = async ({ locals, params, url }) => {
 	const { organisation, canManage, isStaff, visitor, user } = await requireOrganisationAccess(locals, params.organisationId);
-	const [members, switchedOn, directors, billing, exports, exportRun, serviceEnding, accountClosures, connectorsFound, receptionistMinutes] = await Promise.all([
+	const [members, switchedOn, directors, billingSide, exports, exportRun, accountClosures, connectorsFound] = await Promise.all([
 		getMembersOfOrganisation(locals.supabase, organisation.id),
 		getSwitchedOnModules(locals.supabase, organisation.id),
 		getDirectorsOfOrganisation(locals.supabase, organisation.id),
-		isStaff ? readOrganisationBilling(supabaseServiceClient(), organisation) : null,
+		readBillingSide(organisation, isStaff, canManage),
 		canManage ? findOrganisationExports(locals.supabase, organisation.id) : null,
 		canManage ? readExportRun(organisation.id, user.id) : null,
-		isStaff ? readServiceEndingOf(supabaseServiceClient(), organisation.id) : null,
 		canManage ? readAccountClosuresOf(supabaseServiceClient(), organisation.id) : null,
-		readConnectorsFound(supabaseServiceClient(), organisation.id),
-		canManage ? readReceptionistMinutes(supabaseServiceClient(), organisation) : null
+		readConnectorsFound(supabaseServiceClient(), organisation.id)
 	]);
 	const modules = usableModules(visitor, { organisation, switchedOn });
 	return {
@@ -44,12 +54,10 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 		members,
 		modules,
 		directors: modules.includes('boardroom') ? sittingDirectors(directors) : [],
-		billing,
+		...billingSide,
 		exports,
 		exportRun,
-		serviceEnding,
 		accountClosures,
-		receptionistMinutes,
 		canManage,
 		isStaff
 	};

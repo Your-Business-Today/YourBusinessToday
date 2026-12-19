@@ -13,7 +13,8 @@ const noMinutes = 0;
  */
 export async function receptionistScript(service: SupabaseClient, line: PhoneLine, caller: string, opening: AgentOpening, origin: string): Promise<string> {
 	const minutesLeft = await findMinutesLeft(service, line.organisationId);
-	if (minutesLeft <= noMinutes) return voicemailScript(callStepAddress(origin, CallSteps.voicemailLeft));
+	const voicemailLeftAddress = callStepAddress(origin, CallSteps.voicemailLeft);
+	if (minutesLeft <= noMinutes) return voicemailScript(voicemailLeftAddress);
 	const agentScript = await voiceAgentScript(line, caller, opening);
 	return agentScript ?? agentUnreachableScript;
 }
