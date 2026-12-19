@@ -21,11 +21,11 @@ export const projectVerdictLabels: Record<ProjectVerdict, string> = {
 export const projectVerdictMeanings: Record<ProjectVerdict, string> = {
 	bugsOpen: 'an existing feature is not working, and fixing it comes first',
 	waitingOnPeople: 'work cannot move until someone answers, sets up or tests something',
-	stalled: 'nothing has been merged, finished or said for a week, and nothing waits on anyone',
+	stalled: 'nothing has been merged or finished for a week, and nothing waits on anyone',
 	onTrack: 'work is being built and merged, and nothing is held up by anyone'
 };
 
-/** How long a project may go without anything merged, finished or said before it counts as stalled. */
+/** How long a project may go without anything merged or finished before it counts as stalled: raising tasks or talking is not movement. */
 export const stalledAfterDays = 7;
 
 /** The window the movement on a project is counted over. */
