@@ -24,8 +24,12 @@ Content-Type: application/json
 ```
 
 - `lines` holds 1 to 30 lines. `line` is one 'Done looks like' line of the build (1 to 500 characters), `outcome` is `Passed`, `Failed` or `Could not check`, and `seen` is what was on screen or why it could not be checked (1 to 1,000 characters). Nothing else is accepted and nothing is cut to fit: a value that does not fit is `400`, naming the field and its limit. The limits are stated once, in `src/lib/data/liveBuildChecks/buildSeenRules.ts`.
-- The first check of a going live stands: it answers `200 { "recorded": true }`, the lines are posted on the task as a message, and a `Failed` line raises one `FIX:` on the project, under the task's goal, naming the task and what was seen. Sent again it answers `200 { "recorded": false }` and changes nothing, so a caller that was not sure its answer arrived sends it again.
+- The first check of a going live stands: it answers `200 { "isNewlyRecorded": true }`, the lines are posted on the task as a message, and a `Failed` line raises one `FIX:` on the project, under the task's goal, naming the task and what was seen. Sent again it answers `200 { "isNewlyRecorded": false }` and changes nothing, so a caller that was not sure its answer arrived sends it again.
 - A task that is not on the list and was never checked is `404`.
+
+## Why the connector has no tool for it
+
+These two doors are a product's own system talking to YBT with the project's key, as a provider's webhook does, so the audit records them as exempt (`connectorCoverage.exemptGlobs`). A person reads the result on the task, in the site and through `read_task`.
 
 ## Where it lives
 

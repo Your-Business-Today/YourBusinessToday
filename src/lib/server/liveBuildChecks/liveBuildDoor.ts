@@ -5,7 +5,7 @@ import { getProject } from '$lib/server/projects/getProject';
 import { findBuildsToSee, liveBuildChecksTable, type BuildToSee } from './buildsToSee';
 import { recordBuildSeen } from './recordBuildSeen';
 
-export type LiveBuildAnswer = { status: number; body: { builds: BuildToSee[] } | { recorded: boolean } | { refusal: string } };
+export type LiveBuildAnswer = { status: number; body: { builds: BuildToSee[] } | { isNewlyRecorded: boolean } | { refusal: string } };
 
 export const LiveBuildStatus = { answered: 200, refused: 400, wrongKey: 401, notWaiting: 404, tooLarge: 413 } as const;
 
@@ -52,8 +52,9 @@ export type BuildSeenCall = { projectId: string; taskId: string; authorisation: 
 export async function answerBuildSeen(service: SupabaseClient, call: BuildSeenCall, now: Date): Promise<LiveBuildAnswer> {
 	const isTheirKey = await isCalledWithProjectKey(service, call.projectId, call.authorisation);
 	if (!isTheirKey) return refused(LiveBuildStatus.wrongKey, projectKeyRefusal);
-	if (call.text.length > largestCheckCharacters) return refused(LiveBuildStatus.tooLarge, liveBuildRefusals.tooLarge);
-	const sent = objectOf(call.text);
+	const { text } = call;
+	if (text.length > largestCheckCharacters) return refused(LiveBuildStatus.tooLarge, liveBuildRefusals.tooLarge);
+	const sent = objectOf(text);
 	if (sent === null) return refused(LiveBuildStatus.refused, liveBuildRefusals.notAnObject);
 	const lines = validateBuildSeen(sent);
 	if (isRefusedBuildSeen(lines)) return refused(LiveBuildStatus.refused, lines.refusal);
@@ -61,11 +62,11 @@ export async function answerBuildSeen(service: SupabaseClient, call: BuildSeenCa
 	const build = buildsToSee.find((waiting) => waiting.taskId === call.taskId);
 	const project = await getProject(service, call.projectId);
 	if (build === undefined || project === null) return answerNotWaiting(service, call);
-	return { status: LiveBuildStatus.answered, body: { recorded: await recordBuildSeen(service, project, build, lines, now) } };
+	return { status: LiveBuildStatus.answered, body: { isNewlyRecorded: await recordBuildSeen(service, project, build, lines, now) } };
 }
 
 async function answerNotWaiting(service: SupabaseClient, call: BuildSeenCall): Promise<LiveBuildAnswer> {
 	const isSeen = await isSeenAlready(service, call.projectId, call.taskId);
-	if (isSeen) return { status: LiveBuildStatus.answered, body: { recorded: false } };
+	if (isSeen) return { status: LiveBuildStatus.answered, body: { isNewlyRecorded: false } };
 	return refused(LiveBuildStatus.notWaiting, liveBuildRefusals.notWaiting);
 }
