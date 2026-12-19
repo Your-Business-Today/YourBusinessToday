@@ -2,7 +2,16 @@ import { forwardedCall } from './callReportWords';
 import { detailOf, oneLine, saidOf, type CallDetails } from './reviewedCallWords';
 
 /** Where a call falls in the weekly review, as jewel-telephony's weekly review sorted them. */
-export type ReviewedCallKind = 'silent' | 'noise' | 'transferred' | 'urgent' | 'callBack' | 'message';
+export const reviewedCallKinds = {
+	silent: 'silent',
+	noise: 'noise',
+	transferred: 'transferred',
+	urgent: 'urgent',
+	callBack: 'callBack',
+	message: 'message'
+} as const;
+
+export type ReviewedCallKind = (typeof reviewedCallKinds)[keyof typeof reviewedCallKinds];
 
 /** What the review reads of one kept call. */
 export type CallToReview = { summary: string; details: CallDetails; transcript: string; endedReason: string | null };
@@ -27,28 +36,31 @@ function needsAction(details: CallDetails): boolean {
 
 function kindOfMessage(call: CallToReview, callType: string): ReviewedCallKind {
 	const hasDetails = Object.keys(call.details).length > 0;
-	if (callType === noMessageLeft) return 'callBack';
-	if (!hasDetails) return 'callBack';
-	if (needsAction(call.details)) return 'callBack';
-	return 'message';
+	if (callType === noMessageLeft) return reviewedCallKinds.callBack;
+	if (!hasDetails) return reviewedCallKinds.callBack;
+	if (needsAction(call.details)) return reviewedCallKinds.callBack;
+	return reviewedCallKinds.message;
 }
 
 /** Where the call falls: silent, sales and noise, put through, urgent, waiting on a call back, or a message taken. */
 export function reviewedCallKind(call: CallToReview): ReviewedCallKind {
 	const callType = detailOf(call.details, 'call_type').toLowerCase();
 	const isForwarded = call.endedReason === forwardedCall;
-	if (saidOf(call.transcript).length === 0) return 'silent';
-	if (noiseCallTypes.has(callType)) return 'noise';
-	if (isForwarded) return isUrgent(call.details) ? 'urgent' : 'transferred';
-	if (isUrgent(call.details)) return 'urgent';
+	const isUrgentCall = isUrgent(call.details);
+	const said = saidOf(call.transcript);
+	if (said.length === 0) return reviewedCallKinds.silent;
+	if (noiseCallTypes.has(callType)) return reviewedCallKinds.noise;
+	if (isForwarded) return isUrgentCall ? reviewedCallKinds.urgent : reviewedCallKinds.transferred;
+	if (isUrgentCall) return reviewedCallKinds.urgent;
 	return kindOfMessage(call, callType);
 }
 
 /** The review's line on the call: the agent's summary, else the reason noted, else what the caller first said. */
 export function reviewedCallText(call: CallToReview, kind: ReviewedCallKind): string {
-	if (kind === 'silent') return silentWords;
 	const callType = detailOf(call.details, 'call_type').toLowerCase();
-	if (kind === 'callBack' && callType === noMessageLeft) return noMessageWords;
+	const isHangUpBeforeAMessage = kind === reviewedCallKinds.callBack && callType === noMessageLeft;
+	if (kind === reviewedCallKinds.silent) return silentWords;
+	if (isHangUpBeforeAMessage) return noMessageWords;
 	const said = saidOf(call.transcript);
 	const firstRealWords = said.find((line) => line.split(/\s+/).length >= fewestWordsBeyondAGreeting) ?? said.join(' ');
 	const reason = detailOf(call.details, 'reason');

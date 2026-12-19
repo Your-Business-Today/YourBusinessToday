@@ -1,5 +1,5 @@
 import type { ArchivedCallInFull, CallGap } from './archivedCall';
-import { reviewedCallKind, reviewedCallText, type ReviewedCallKind } from './reviewedCallKind';
+import { reviewedCallKind, reviewedCallKinds, reviewedCallText, type ReviewedCallKind } from './reviewedCallKind';
 import { detailOf, whoCalled } from './reviewedCallWords';
 import type { ReviewWeek } from './reviewWeek';
 
@@ -33,14 +33,18 @@ function countOf(calls: ReviewedCall[], kinds: ReviewedCallKind[]): number {
 	return calls.filter((call) => kinds.includes(call.kind)).length;
 }
 
+function callsOfKind(calls: ReviewedCall[], kind: ReviewedCallKind): ReviewedCall[] {
+	return calls.filter((call) => call.kind === kind);
+}
+
 function glanceAt(calls: ReviewedCall[]): CallsAtAGlance {
 	return {
 		calls: calls.length,
-		messages: countOf(calls, ['message', 'callBack']),
-		putThrough: countOf(calls, ['transferred']),
-		silent: countOf(calls, ['silent']),
-		noise: countOf(calls, ['noise']),
-		urgent: countOf(calls, ['urgent'])
+		messages: countOf(calls, [reviewedCallKinds.message, reviewedCallKinds.callBack]),
+		putThrough: countOf(calls, [reviewedCallKinds.transferred]),
+		silent: countOf(calls, [reviewedCallKinds.silent]),
+		noise: countOf(calls, [reviewedCallKinds.noise]),
+		urgent: countOf(calls, [reviewedCallKinds.urgent])
 	};
 }
 
@@ -49,7 +53,8 @@ function askedForIn(calls: ArchivedCallInFull[]): AskedFor[] {
 	const callsByName = new Map<string, number>();
 	for (const call of calls) {
 		const name = detailOf(call.details, 'asked_for').trim();
-		if (name !== '') callsByName.set(name, (callsByName.get(name) ?? 0) + 1);
+		const callsSoFar = callsByName.get(name) ?? 0;
+		if (name !== '') callsByName.set(name, callsSoFar + 1);
 	}
 	const asked = [...callsByName].map(([name, count]) => ({ name, calls: count }));
 	return asked.sort((first, second) => second.calls - first.calls);
@@ -72,9 +77,9 @@ export function weeklyCallReview(week: ReviewWeek, keptCalls: ArchivedCallInFull
 	return {
 		week,
 		glance: glanceAt(reviewed),
-		urgent: reviewed.filter((call) => call.kind === 'urgent'),
-		callBack: reviewed.filter((call) => call.kind === 'callBack'),
-		noise: reviewed.filter((call) => call.kind === 'noise'),
+		urgent: callsOfKind(reviewed, reviewedCallKinds.urgent),
+		callBack: callsOfKind(reviewed, reviewedCallKinds.callBack),
+		noise: callsOfKind(reviewed, reviewedCallKinds.noise),
 		askedFor: askedForIn(inOrder),
 		gaps: gaps.filter((gap) => overlapsWeek(gap, week))
 	};
