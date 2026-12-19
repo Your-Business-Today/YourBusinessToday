@@ -15,6 +15,7 @@ export const sectionsServedOnlyAtThePortal = new Set([
 	'company-mail',
 	'ideas',
 	'leads',
+	'my-board',
 	'notifications',
 	'organisations',
 	'people',
