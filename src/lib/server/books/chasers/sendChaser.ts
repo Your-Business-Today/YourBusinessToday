@@ -11,7 +11,9 @@ import { BooksRefusal, refuseWhen } from '$lib/server/books/booksRefusal';
 import { findInvoicePrefix } from '$lib/server/books/chases/invoicePrefix';
 import { sellersCopyOf } from '$lib/server/books/sellersCopy';
 import { accountsSenderFor } from '$lib/server/email/accountsSender';
-import { sendTransactionalEmail, type TransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
+import type { TransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
+import { companySendingKinds } from '$lib/data/companyMail/companySending';
+import { companySendingRefusal, sendFromCompanyAddress } from '$lib/server/companyMail/sending/sendFromCompanyAddress';
 import { findChaserDrafts } from './chaserRecords';
 import { keepSentChaser } from './keepSentChaser';
 
@@ -39,8 +41,9 @@ async function chaserEmailOf(draft: ChaserDraft, statement: CustomerStatement): 
 }
 
 /**
- * Emails a drafted chaser from the accounts mailbox in the seller's name with the customer's statement attached, and,
- * once it has gone, keeps it on the chase register against the invoices still owed and marks it sent.
+ * Emails a drafted chaser from the company's own address, else the accounts mailbox in the seller's name, with the
+ * customer's statement attached, and, once it has gone, keeps it on the chase register against the invoices still owed
+ * and marks it sent.
  */
 export async function sendChaser(supabase: SupabaseClient, sending: ChaserSending): Promise<ChaserSendingOutcome> {
 	const { organisationId, accountId } = sending;
@@ -50,8 +53,10 @@ export async function sendChaser(supabase: SupabaseClient, sending: ChaserSendin
 	const owedIds = new Set(debts.invoices.map((invoice) => invoice.invoiceId));
 	const stillOwed = draft.invoiceIds.filter((invoiceId) => owedIds.has(invoiceId));
 	refuseWhen(stillOwed.length === 0 ? chaserRefusals.nothingStillOwed : null);
+	refuseWhen(await companySendingRefusal(supabase, organisationId));
 	const email = await chaserEmailOf(draft, statement);
-	const delivery = await sendTransactionalEmail(email);
+	const { seller } = statement;
+	const delivery = await sendFromCompanyAddress(supabase, { organisationId, senderName: seller.name, kind: companySendingKinds.chaser, email });
 	const outcome = { sentTo: draft.sendTo, copiedTo: email.bcc ?? null, customerName: debts.customerName, delivery };
 	if (delivery !== emailDeliveries.sent) return outcome;
 	const sentByName = await getDisplayNameOf(supabase, accountId);

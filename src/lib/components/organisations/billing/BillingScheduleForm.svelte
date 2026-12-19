@@ -31,7 +31,7 @@
 		<input type="hidden" name={billingFormFields.scheduleId} value={scheduleId} />
 	{/if}
 	<BillingScheduleSettingsFields bind:draft today={billing.today} />
-	<BillingScheduleLineRows bind:lines={draft.lines} incomeAccounts={billing.incomeAccounts} costCentres={billing.costCentres} vat={billing.vat} />
+	<BillingScheduleLineRows bind:lines={draft.lines} incomeAccounts={billing.incomeAccounts} costCentres={billing.costCentres} vat={billing.vat} offersMinutesLine />
 	<FormErrorNote message={tracker.errorMessage} />
 	<SubmitButton isSaving={tracker.isSaving} isSaved={tracker.isSaved} class={organisationSubmitClasses}>Save billing</SubmitButton>
 </form>

@@ -13,7 +13,12 @@ type ReceivedEmailBody = {
 	html: string | null;
 	headers: Record<string, string> | null;
 };
-type AttachmentListing = { data: { filename: string; download_url: string }[] };
+type ListedAttachment = { filename: string; content_type?: string | null; download_url: string };
+type AttachmentListing = { data: ListedAttachment[] };
+const unknownKind = 'application/octet-stream';
+
+/** A file a received email carried, as fetched from Resend: its name, its kind and its bytes. */
+export type ReceivedFile = { filename: string; contentType: string; bytes: Buffer };
 
 async function readFromResend<Answer>(path: string, receivingKey: string): Promise<Answer> {
 	const response = await fetch(`${receivingEndpoint}/${path}`, {
@@ -46,15 +51,21 @@ export async function readReceivedReply(emailId: string, receivingKey: string): 
 	};
 }
 
-async function attachmentOf(listed: { filename: string; download_url: string }): Promise<EmailAttachment> {
+async function fileOf(listed: ListedAttachment): Promise<ReceivedFile> {
 	const response = await fetch(listed.download_url);
 	if (!response.ok) throw new Error(`An attachment of a received email answered ${response.status}`);
 	const bytes = Buffer.from(await response.arrayBuffer());
-	return { filename: listed.filename, content: bytes.toString('base64') };
+	return { filename: listed.filename, contentType: listed.content_type || unknownKind, bytes };
+}
+
+/** The files a received email carried, in the order it carried them. */
+export async function readReceivedFiles(emailId: string, receivingKey: string): Promise<ReceivedFile[]> {
+	const listing = await readFromResend<AttachmentListing>(`${encodeURIComponent(emailId)}/attachments?limit=${mostAttachments}`, receivingKey);
+	return Promise.all(listing.data.map(fileOf));
 }
 
 /** The files the reply carried, in base64 as Resend takes them to send on. */
 export async function readReceivedAttachments(emailId: string, receivingKey: string): Promise<EmailAttachment[]> {
-	const listing = await readFromResend<AttachmentListing>(`${encodeURIComponent(emailId)}/attachments?limit=${mostAttachments}`, receivingKey);
-	return Promise.all(listing.data.map(attachmentOf));
+	const files = await readReceivedFiles(emailId, receivingKey);
+	return files.map((file) => ({ filename: file.filename, content: file.bytes.toString('base64') }));
 }

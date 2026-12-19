@@ -11,8 +11,16 @@
 		incomeAccounts,
 		costCentres,
 		vat,
-		legend = 'Lines on each invoice'
-	}: { lines: BillingLineDraft[]; incomeAccounts: BillingChoice[]; costCentres: BillingChoice[]; vat: LineVatChoice; legend?: string } = $props();
+		legend = 'Lines on each invoice',
+		offersMinutesLine = false
+	}: {
+		lines: BillingLineDraft[];
+		incomeAccounts: BillingChoice[];
+		costCentres: BillingChoice[];
+		vat: LineVatChoice;
+		legend?: string;
+		offersMinutesLine?: boolean;
+	} = $props();
 
 	const fewestLines = 1;
 	const total = $derived(linesTotal(lines));
@@ -38,6 +46,7 @@
 			{incomeAccounts}
 			{costCentres}
 			isVatRegistered={vat.isVatRegistered}
+			{offersMinutesLine}
 			onRemove={() => removeLine(position)}
 		/>
 	{/each}

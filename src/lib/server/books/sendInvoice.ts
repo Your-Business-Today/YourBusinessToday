@@ -7,7 +7,9 @@ import { portalAddress } from '$lib/portal/portalAddress';
 import { portalBilledInvoicePath } from '$lib/portal/portalPaths';
 import { accountsSenderFor } from '$lib/server/email/accountsSender';
 import { invoiceEmailSubject, renderInvoiceEmail } from '$lib/server/email/invoiceEmail';
-import { sendTransactionalEmail, type TransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
+import type { TransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
+import { companySendingKinds } from '$lib/data/companyMail/companySending';
+import { companySendingRefusal, sendFromCompanyAddress } from '$lib/server/companyMail/sending/sendFromCompanyAddress';
 import { BooksRefusal, refuseWhen } from './booksRefusal';
 import { findCustomer } from './customers';
 import { findInvoiceDocument } from './invoiceDocument';
@@ -23,9 +25,9 @@ export type InvoiceSendingRequest = { organisationId: string; invoiceId: unknown
 export type InvoiceSendingOutcome = { invoiceId: string; printedNumber: string; sentTo: string; copiedTo: string | null; delivery: EmailDelivery };
 
 /**
- * Emails an issued or paid invoice to its customer, or to the address given, from the accounts mailbox in the seller's
- * name, with the invoice attached as a PDF, replies and a copy going to the books' company email, and keeps the sending
- * whatever became of the email.
+ * Emails an issued or paid invoice to its customer, or to the address given, from the company's own address, else the
+ * accounts mailbox in the seller's name, with the invoice attached as a PDF and a copy to the books' company email, and
+ * keeps the sending whatever became of the email. Replies go to the company's own address, else the books' email.
  */
 export async function sendInvoice(supabase: SupabaseClient, request: InvoiceSendingRequest): Promise<InvoiceSendingOutcome> {
 	const invoiceId = String(request.invoiceId ?? '');
@@ -36,8 +38,11 @@ export async function sendInvoice(supabase: SupabaseClient, request: InvoiceSend
 	refuseWhen(sendingStatusRefusal(document.printedNumber, document.status));
 	const sentTo = recipientOf(request.to, document.customer);
 	refuseWhen(noRecipientRefusal(document.printedNumber, document.customer, sentTo));
+	refuseWhen(await companySendingRefusal(supabase, request.organisationId));
 	const email = await invoiceEmailOf(supabase, request.organisationId, document, sentTo);
-	const delivery = await sendTransactionalEmail(email);
+	const { seller } = document;
+	const companyEmail = { organisationId: request.organisationId, senderName: seller.name, kind: companySendingKinds.invoice, email };
+	const delivery = await sendFromCompanyAddress(supabase, companyEmail);
 	await keepInvoiceSending(supabase, { organisationId: request.organisationId, invoiceId, sentTo, delivery, sentByAccountId: request.sentByAccountId });
 	return { invoiceId, printedNumber: document.printedNumber, sentTo, copiedTo: email.bcc ?? null, delivery };
 }

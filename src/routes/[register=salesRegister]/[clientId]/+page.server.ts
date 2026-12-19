@@ -26,7 +26,9 @@ import { getConversationsForClient } from '$lib/server/leadConversations/getConv
 import { loadOrganisationSalespeople } from '$lib/server/salesPeople/loadOrganisationSalespeople';
 import { requireSalesSwitchedOn } from '$lib/server/salesPeople/requireSalesSwitchedOn';
 import { leadConversationActions } from './leadConversationActions';
-import { getEmailsForClient } from '$lib/server/filedEmails/getFiledEmails';
+import { readEmailsOnRecord } from '$lib/server/emailTags/readEmailsOnRecord';
+import { untagEmailPress } from '$lib/server/emailTags/emailTagPresses';
+import { emailTagKinds } from '$lib/data/emailTags/emailTagRules';
 import { readBeforeSigning } from '$lib/server/leadFirstTerms/readBeforeSigning';
 import { filedEmailActions } from './filedEmailActions';
 import { broughtInByActions } from './broughtInByActions';
@@ -60,7 +62,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 			getConversationsForClient(locals.supabase, client.id),
 			loadOrganisationSalespeople(locals.supabase, client.keptByOrganisationId, [client.ownerId]),
 			getPremisesForClient(locals.supabase, client.id),
-			getEmailsForClient(locals.supabase, client.id),
+			readEmailsOnRecord(locals.supabase, { kind: emailTagKinds.lead, id: client.id }),
 			findOrganisationOfClient(locals.supabase, client.id),
 			readBeforeSigning(locals.supabase, client),
 			networkOfLead(locals.supabase, client.id)
@@ -87,6 +89,7 @@ export const actions: Actions = {
 	...groupActions,
 	...leadConversationActions,
 	...filedEmailActions,
+	untagEmail: untagEmailPress,
 	...broughtInByActions,
 	...leadOrganisationActions,
 	...leadFirstTermsActions,

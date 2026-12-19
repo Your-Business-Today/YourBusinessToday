@@ -1,36 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { scrumBoardOf } from './scrumBoardOf';
+import { markOf, now, opus, taskOf } from './scrumBoard.fixtures';
 import { buildStages } from '$lib/data/buildStage';
-import { departments, type Department } from '$lib/data/department';
+import { departments } from '$lib/data/department';
 import { lifecycleSteps } from '$lib/data/lifecycleStep';
 import { workKinds } from '$lib/data/scrumBoard';
-import type { LifecycleMark } from '$lib/server/lifecycle/getLifecycleMarks';
-import type { ProjectTask } from '$lib/server/projects/taskRecord';
-
-const now = new Date('2026-11-11T15:00:00Z');
-const opus = { modelId: 'claude-opus', label: 'Claude Opus', runsOn: '', leastPoints: 1, mostPoints: 13 };
-
-function taskOf(id: string, title: string, department: Department, fields: Partial<ProjectTask> = {}): ProjectTask {
-	return {
-		id,
-		projectId: 'project',
-		parentTaskId: null,
-		title,
-		department,
-		status: 'backlog',
-		storyPoints: 3,
-		isBuildable: false,
-		modelNeeded: null,
-		stagedAt: null,
-		liveAt: null,
-		pullRequestUrl: '',
-		...fields
-	} as ProjectTask;
-}
-
-function markOf(taskId: string, step: LifecycleMark['latest']['step']): LifecycleMark {
-	return { latest: { taskId, step, agent: 'Local model' }, claim: null } as unknown as LifecycleMark;
-}
 
 describe('the Development side as a scrum board', () => {
 	const tasks = [
@@ -45,6 +19,7 @@ describe('the Development side as a scrum board', () => {
 		projectTasks: tasks,
 		marks: new Map([['story', markOf('story', lifecycleSteps.pullRequestOpen)]]),
 		buildModels: [opus],
+		goals: [],
 		doneAtByTask: new Map(),
 		now
 	});

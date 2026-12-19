@@ -22,20 +22,28 @@ import { onboardingRunActions } from './onboardingRunActions';
 import { workflowMapActions } from './workflowMapActions';
 import { workflowMapRunActions } from './workflowMapRunActions';
 import { organisationMailboxActions } from './organisationMailboxActions';
+import { companyCallActions } from './companyCallActions';
+import { receptionistMinutesActions } from './receptionistMinutesActions';
 import { businessProfileActions } from './businessProfileActions';
 import { mailHandleActions } from './mailHandleActions';
+import { companyInboxActions } from './companyInboxActions';
 import { skillSwapActions } from './skillSwapActions';
 import { organisationEmailFilingActions } from './organisationEmailFilingActions';
+import { emailTagActions } from './emailTagActions';
 import type { McpAction } from '../actionTypes';
 
 export const organisationActions: McpAction[] = [
 	...organisationReadActions,
 	...morningBriefActions,
 	...organisationMailboxActions,
+	...companyCallActions,
+	...receptionistMinutesActions,
 	...mailHandleActions,
+	...companyInboxActions,
 	...businessProfileActions,
 	...skillSwapActions,
 	...organisationEmailFilingActions,
+	...emailTagActions,
 	...organisationWriteActions,
 	...organisationVatActions,
 	...organisationInviteActions,

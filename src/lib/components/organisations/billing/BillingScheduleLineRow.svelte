@@ -14,6 +14,7 @@
 		incomeAccounts,
 		costCentres,
 		isVatRegistered,
+		offersMinutesLine,
 		onRemove
 	}: {
 		line: BillingLineDraft;
@@ -22,6 +23,7 @@
 		incomeAccounts: BillingChoice[];
 		costCentres: BillingChoice[];
 		isVatRegistered: boolean;
+		offersMinutesLine: boolean;
 		onRemove: () => void;
 	} = $props();
 
@@ -64,6 +66,12 @@
 				{/each}
 			</select>
 		</FormField>
+	{/if}
+	{#if offersMinutesLine}
+		<label class="col-span-full flex items-center gap-2 text-sm text-ink">
+			<input type="checkbox" bind:checked={line.buysReceptionistMinutes} />
+			Buys receptionist minutes: the quantity is the minutes each invoice adds to the balance, and the price is per minute.
+		</label>
 	{/if}
 	<Button onclick={onRemove} disabled={!canRemove} label={`Remove line ${lineNumber}`}>Remove</Button>
 </div>

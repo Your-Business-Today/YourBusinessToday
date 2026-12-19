@@ -6,17 +6,18 @@ import { sendTransactionalEmail } from '$lib/server/email/sendTransactionalEmail
 import { signersAtTheirTurn } from '$lib/projectDocuments/signing/signingStanding';
 import { ukToday } from './signingCommands';
 import type { DocumentSigner, DocumentSigningRequest } from '$lib/projectDocuments/signing/documentSigning';
+import type { DocumentOwner } from '$lib/projectDocuments/documentOwner';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-/** The request a signer has just answered, with the names its emails use. */
-export type AnsweredRequest = { supabase: SupabaseClient; request: DocumentSigningRequest; ownerName: string; documentTitle: string };
+/** The request a signer has just answered, with the names its emails use and whose document it is. */
+export type AnsweredRequest = { supabase: SupabaseClient; request: DocumentSigningRequest; ownerName: string; documentTitle: string; documentOwner: DocumentOwner };
 
 /** Who sent the request, as its emails name them; the company stands in when that person's account is gone. */
-export async function senderOfRequest({ supabase, request, ownerName, documentTitle }: AnsweredRequest): Promise<SigningSender | null> {
+export async function senderOfRequest({ supabase, request, ownerName, documentTitle, documentOwner }: AnsweredRequest): Promise<SigningSender | null> {
 	const accounts = request.sentBy === null ? [] : await getAccountsById(supabase, [request.sentBy]);
 	const [account] = accounts;
 	if (account === undefined) return null;
-	return { senderName: account.name, senderEmail: account.email, ownerName, documentTitle };
+	return { senderName: account.name, senderEmail: account.email, ownerName, documentTitle, documentOwner };
 }
 
 /** Tells the sender a signer has signed or declined. */

@@ -11,12 +11,14 @@ const whereRepliesGo = {
 	theProspectWhoBookedTheMeeting: ['meeting.toEmail'],
 	theReplyAddressTheSiteReceives: ['replyAddress'],
 	theProspectWhoReplied: ['reply.fromEmail'],
-	theMailboxOfThePhoneLineCalled: ['addressing.to']
+	theMailboxOfThePhoneLineCalled: ['addressing.to'],
+	theCompanysOwnAddressWhoseInboxItReads: ['address']
 };
 
 const repliesByEmail: Record<string, string[]> = {
 	'src/lib/server/accountClosure/confirmAccountClosed.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/approaches/approachEmail.ts': whereRepliesGo.theReplyAddressTheSiteReceives,
+	'src/lib/server/companyMail/sending/sendFromCompanyAddress.ts': whereRepliesGo.theCompanysOwnAddressWhoseInboxItReads,
 	'src/lib/server/books/sellersCopy.ts': whereRepliesGo.theSellersCompanyEmailInTheBooks,
 	'src/lib/server/documentSigning/completeSigning.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/documentSigning/sendSigningLink.ts': whereRepliesGo.theConsultingMailbox,

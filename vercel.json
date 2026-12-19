@@ -306,6 +306,10 @@
 		{
 			"path": "/api/watch/sales_scoreboard",
 			"schedule": "15 8 * * 1"
+		},
+		{
+			"path": "/api/watch/call_archive",
+			"schedule": "47 5 * * *"
 		}
 	],
 	"git": {

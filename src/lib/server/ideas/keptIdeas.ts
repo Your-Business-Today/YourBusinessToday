@@ -50,3 +50,11 @@ export async function findIdeaRowOfProject(supabase: SupabaseClient, projectId: 
 	if (data === null) return null;
 	return { ideaId: String(data.id), isWaiting: data.promoted_at === null };
 }
+
+/** The ideas a person had that are still waiting and were never a project: a project held as an idea is listed as that project. */
+export async function findIdeasHadBy(supabase: SupabaseClient, accountId: string): Promise<Idea[]> {
+	const waiting = supabase.from(ideasTable).select(ideaColumns).is('promoted_at', null).is('project_id', null);
+	const { data, error } = await waiting.eq('had_by', accountId).order('created_at', { ascending: true });
+	if (error) throw error;
+	return data.map(ideaOf);
+}

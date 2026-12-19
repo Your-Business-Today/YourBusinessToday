@@ -3,7 +3,7 @@ import { scrumColumnsOf, workKinds, type ScrumCard, type WorkKind } from './scru
 import { buildStageOrder, buildStages, type BuildStage } from './buildStage';
 
 function cardOf(id: string, stage: BuildStage, workKind: WorkKind, storyPoints: number): ScrumCard {
-	return { id, projectId: 'p', title: id, stage, workKind, storyPoints, modelLabel: null, lifecycle: null, pullRequestUrl: '' };
+	return { id, projectId: 'p', title: id, stage, workKind, storyPoints, modelLabel: null, lifecycle: null, pullRequestUrl: '', waitsForTitle: null, isLongTerm: false, leftAs: null };
 }
 
 describe('the scrum board columns', () => {

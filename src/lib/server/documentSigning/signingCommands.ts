@@ -1,6 +1,7 @@
 import { findSigningRequest } from './readDocumentSigning';
 import { sendSigningLink, type SigningSender } from './sendSigningLink';
 import { signingRequestTable, signerTable } from './signingRecords';
+import { signingSendingRefusal } from './signingOrganisation';
 import { signersAtTheirTurn } from '$lib/projectDocuments/signing/signingStanding';
 import { ukClockAt } from '$lib/data/ukClock';
 import type { Account } from '$lib/server/accounts/accountRecord';
@@ -20,7 +21,7 @@ export function ukToday(): string {
 }
 
 function senderOf({ account, ownerName, document }: SigningContext): SigningSender {
-	return { senderName: account.name, senderEmail: account.email, ownerName, documentTitle: document.title };
+	return { senderName: account.name, senderEmail: account.email, ownerName, documentTitle: document.title, documentOwner: document.owner };
 }
 
 async function insertRequest(context: SigningContext, asked: SigningAsked): Promise<string> {
@@ -52,18 +53,39 @@ async function sendLinksDue(context: SigningContext, request: DocumentSigningReq
 	return sendings;
 }
 
-/** Sends the version the document holds now to be signed: keeps the request and its signers, then emails a link to everyone whose turn it is. */
-export async function sendDocumentForSigning(context: SigningContext, asked: SigningAsked): Promise<{ request: DocumentSigningRequest; sendings: LinkSending[] }> {
+/** Why no link was sent: the company has sent all it may from its address today. */
+export type SigningRefused = { refusal: string };
+
+async function sendingRefusedFor({ supabase, document }: SigningContext): Promise<SigningRefused | null> {
+	const refusal = await signingSendingRefusal(supabase, document.owner);
+	return refusal === null ? null : { refusal };
+}
+
+/** A request kept, and each link its sending tried. */
+export type SentForSigning = { request: DocumentSigningRequest; sendings: LinkSending[] };
+
+/**
+ * Sends the version the document holds now to be signed: keeps the request and its signers, then emails a link to
+ * everyone whose turn it is. Refused, with nothing kept, while the company has sent all it may today.
+ */
+export async function sendDocumentForSigning(context: SigningContext, asked: SigningAsked): Promise<SentForSigning | SigningRefused> {
+	const refused = await sendingRefusedFor(context);
+	if (refused !== null) return refused;
 	const requestId = await insertRequest(context, asked);
 	await insertSigners(context.supabase, requestId, asked);
 	const request = (await findSigningRequest(context.supabase, requestId)) as DocumentSigningRequest;
 	return { request, sendings: await sendLinksDue(context, request) };
 }
 
-/** Sends a signer whose turn it is a fresh link, as their invitation if the first never went, or as a reminder; null when it is not their turn. */
-export async function remindSigner(context: SigningContext, request: DocumentSigningRequest, signer: DocumentSigner): Promise<EmailDelivery | null> {
+/**
+ * Sends a signer whose turn it is a fresh link, as their invitation if the first never went, or as a reminder; null
+ * when it is not their turn, and why when the company has sent all it may today.
+ */
+export async function remindSigner(context: SigningContext, request: DocumentSigningRequest, signer: DocumentSigner): Promise<EmailDelivery | null | SigningRefused> {
 	const isDue = signersAtTheirTurn(request, ukToday()).some((dueSigner) => dueSigner.id === signer.id);
 	if (!isDue) return null;
+	const refused = await sendingRefusedFor(context);
+	if (refused !== null) return refused;
 	return sendSigningLink(context.supabase, request, signer, senderOf(context));
 }
 

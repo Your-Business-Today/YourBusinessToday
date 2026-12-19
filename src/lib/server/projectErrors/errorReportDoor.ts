@@ -1,5 +1,5 @@
 import { isRefusedReport, validateErrorReport } from '$lib/data/projectErrors/validateErrorReport';
-import { isProjectErrorKey } from './projectErrorKeys';
+import { isCalledWithProjectKey, projectKeyRefusal } from './projectErrorKeys';
 import { recordProjectError } from './keptProjectErrors';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -11,21 +11,15 @@ export const DoorStatus = { recorded: 200, refused: 400, wrongKey: 401, tooLarge
 export const errorReportDoorPath = (projectId: string) => `/api/projects/${projectId}/errors`;
 
 const largestReportCharacters = 8_000;
-const bearerPrefix = 'Bearer ';
 
 export const doorRefusals = {
-	wrongKey: `key: send the project's error key as "Authorization: ${bearerPrefix}<key>". The project's Errors page makes one.`,
+	wrongKey: projectKeyRefusal,
 	tooLarge: `report: at most ${largestReportCharacters} characters.`,
 	notAnObject: 'report: send one JSON object with whatFailed and whereFailed.'
 } as const;
 
 function refused(status: number, refusal: string): DoorAnswer {
 	return { status, body: { refusal } };
-}
-
-function keyOf(authorisation: string | null): string {
-	if (authorisation === null || !authorisation.startsWith(bearerPrefix)) return '';
-	return authorisation.slice(bearerPrefix.length).trim();
 }
 
 function reportObjectOf(text: string): Record<string, unknown> | null {
@@ -40,8 +34,7 @@ function reportObjectOf(text: string): Record<string, unknown> | null {
 
 /** The gate a project's own system reports an error through: its own key first, then every field against its column. */
 export async function answerErrorReport(service: SupabaseClient, projectId: string, authorisation: string | null, text: string, receivedAt: Date): Promise<DoorAnswer> {
-	const key = keyOf(authorisation);
-	const isTheirKey = key !== '' && (await isProjectErrorKey(service, projectId, key));
+	const isTheirKey = await isCalledWithProjectKey(service, projectId, authorisation);
 	if (!isTheirKey) return refused(DoorStatus.wrongKey, doorRefusals.wrongKey);
 	if (text.length > largestReportCharacters) return refused(DoorStatus.tooLarge, doorRefusals.tooLarge);
 	const sent = reportObjectOf(text);

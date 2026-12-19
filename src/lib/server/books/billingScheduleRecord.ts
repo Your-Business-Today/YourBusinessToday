@@ -1,10 +1,13 @@
 import type { BillingCover, BillingFrequency, BillingScheduleSettings } from '$lib/data/books/billingSchedule';
-import type { InvoiceLineInput } from '$lib/data/books/invoiceLineRules';
+import type { ScheduleLineInput } from '$lib/data/receptionistMinutes/minutesLineRules';
 import type { InvoiceLine } from './invoiceRecord';
-import type { InvoiceLineRow } from './invoiceLineRecord';
+import { fromInvoiceLineRow, type InvoiceLineRow } from './invoiceLineRecord';
+
+/** A schedule's line as kept: an invoice line, and whether its quantity is the receptionist minutes each invoice buys. */
+export type ScheduleLine = InvoiceLine & { buysReceptionistMinutes: boolean };
 
 /** A schedule as the organisation's books hold it: its customer, its settings and its lines in the order they print. */
-export type BillingSchedule = BillingScheduleSettings & { id: string; customerId: string; lines: InvoiceLine[] };
+export type BillingSchedule = BillingScheduleSettings & { id: string; customerId: string; lines: ScheduleLine[] };
 
 export type BillingScheduleRow = {
 	id: string;
@@ -20,7 +23,7 @@ export type BillingScheduleRow = {
 	ends_on: string | null;
 };
 
-export type BillingScheduleLineRow = InvoiceLineRow & { schedule_id: string };
+export type BillingScheduleLineRow = InvoiceLineRow & { schedule_id: string; buys_receptionist_minutes: boolean };
 
 export const billingSchedulesTable = 'books_billing_schedules';
 
@@ -29,7 +32,7 @@ export const billingScheduleLinesTable = 'books_billing_schedule_lines';
 export const billingScheduleColumns =
 	'id, customer_id, title, frequency, next_invoice_date, covers, payment_terms_days, sends_by_itself, notes, is_paused, ends_on';
 
-export const billingScheduleLineColumns = 'id, schedule_id, description, quantity, unit_price, income_account_id, cost_centre_id, vat_rate, vat_percent';
+export const billingScheduleLineColumns = 'id, schedule_id, description, quantity, unit_price, income_account_id, cost_centre_id, vat_rate, vat_percent, buys_receptionist_minutes';
 
 /** Each setting's column in books_billing_schedules (migration 0221), stated once for reading and writing. */
 const settingColumns: Record<keyof BillingScheduleSettings, keyof BillingScheduleRow> = {
@@ -50,13 +53,18 @@ export function toSettingColumns(settings: Partial<BillingScheduleSettings>): Re
 	return Object.fromEntries(given.map(([name, value]) => [settingColumns[name as keyof BillingScheduleSettings], value]));
 }
 
-export function fromBillingScheduleRow(row: BillingScheduleRow, lines: InvoiceLine[]): BillingSchedule {
+export function fromBillingScheduleRow(row: BillingScheduleRow, lines: ScheduleLine[]): BillingSchedule {
 	const settings = Object.fromEntries(Object.entries(settingColumns).map(([name, column]) => [name, row[column]]));
 	return { ...(settings as BillingScheduleSettings), id: row.id, customerId: row.customer_id, lines };
 }
 
 /** A line as the database step and the lines table take it, in its place on the schedule. */
-export function toScheduleLineRow(line: InvoiceLineInput) {
+export function fromScheduleLineRow(row: BillingScheduleLineRow): ScheduleLine {
+	return { ...fromInvoiceLineRow(row), buysReceptionistMinutes: row.buys_receptionist_minutes };
+}
+
+/** A line as the database step and the lines table take it, in its place on the schedule. */
+export function toScheduleLineRow(line: ScheduleLineInput) {
 	return {
 		description: line.description,
 		quantity: line.quantity,
@@ -64,6 +72,7 @@ export function toScheduleLineRow(line: InvoiceLineInput) {
 		income_account_id: line.incomeAccountId,
 		cost_centre_id: line.costCentreId,
 		vat_rate: line.vatRate,
-		vat_percent: line.vatPercent
+		vat_percent: line.vatPercent,
+		buys_receptionist_minutes: line.buysReceptionistMinutes
 	};
 }

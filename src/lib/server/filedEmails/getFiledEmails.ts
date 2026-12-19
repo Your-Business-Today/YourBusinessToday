@@ -3,7 +3,7 @@ import { filingTargetColumns } from './fileEmail';
 import type { FiledEmail, FiledEmailDirection, FilingTarget } from '$lib/data/filedEmailRules';
 
 const nobodyNamed = '';
-const filedEmailColumns =
+export const filedEmailColumns =
 	'id, person_id, mailbox, gmail_message_id, gmail_thread_id, direction, from_address, to_addresses, subject, sent_at, summary, filed_at, people (name)';
 
 /** The emails filed under a client, the latest sent first; all of them unless a most is given. */

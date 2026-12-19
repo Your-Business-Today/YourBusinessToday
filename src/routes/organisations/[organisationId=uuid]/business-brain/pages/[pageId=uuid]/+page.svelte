@@ -5,6 +5,7 @@
 	import BusinessBrainLinksPanel from '$lib/components/businessBrain/BusinessBrainLinksPanel.svelte';
 	import BusinessBrainPageText from '$lib/components/businessBrain/BusinessBrainPageText.svelte';
 	import BusinessBrainSourcePanel from '$lib/components/businessBrain/BusinessBrainSourcePanel.svelte';
+	import FiledEmailsSection from '$lib/components/clients/emails/FiledEmailsSection.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import Badge from '$lib/components/site/Badge.svelte';
 	import { businessBrainAddresses } from '$lib/data/businessBrainAddresses';
@@ -16,10 +17,11 @@
 
 	let { data } = $props();
 
-	const { organisation, page, history, links, files, parentPage, revision, keeping, otherPages } = $derived(data);
+	const { organisation, page, history, links, files, parentPage, revision, keeping, otherPages, emails, tagging } = $derived(data);
 	const addresses = $derived(businessBrainAddresses(organisation.id));
 	const shown = $derived(pageAsShown(page, revision));
 	const noFilesMessage = 'This page names no source file.';
+	const noEmailsOnPage = 'No email is tagged to this page yet. Tag one below, or ask your Claude to tag the emails that bear on it.';
 </script>
 
 <svelte:head>
@@ -46,4 +48,5 @@
 			<BusinessBrainLinksPanel parent={parentPage} {links} {addresses} />
 		</aside>
 	</div>
+	<FiledEmailsSection {emails} {tagging} emptyMessage={noEmailsOnPage} />
 </div>

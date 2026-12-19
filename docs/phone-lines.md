@@ -80,3 +80,49 @@ is pushed, as jewel-telephony's apply workflow did with its `apply-to-vapi` labe
 Only the greeting is sent: no secret, no other field, and nothing is created or deleted in Vapi. It uses the same
 `VAPI_PRIVATE_KEY` as the call doors; until it is set, a push fails and says so. Put-through people are not pushed:
 on Jewel's lines one transfer tool in Vapi serves several lines, so a change for one line would change the others.
+
+## The call log
+
+Every call the voice agent (Ellie, on Vapi) takes on a held line is kept in `phone_line_agent_calls` (0504) for 365
+days: when it started, the line, the caller, how it ended, Ellie's summary and call details, and the transcript. The
+`call_archive` watcher (`src/lib/server/watch/callArchiveSource.ts`) is knocked at 05:47 UTC each day and reads every
+call Vapi still holds (Vapi keeps 14 days), so a call still running at one fetch is kept whole at the next. A call is
+matched to its line by the line's voice agent number id; a call on a number no line holds is left out.
+
+The watcher's marker is the moment the last fetch that worked read up to. A fetch that fails, or runs with no
+`VAPI_PRIVATE_KEY`, moves nothing; the next one that works records the calls Vapi let go in between as a gap in
+`phone_line_call_gaps`, shown on the log. Calls and gaps more than 365 days old are deleted by the same run.
+
+A transcript is the caller's personal data, so only the people on the line's company read its calls: the page
+`/organisations/<id>/calls` (and one call at `/organisations/<id>/calls/<callId>`), and the connector's
+`read_company_calls` and `read_company_call`. YBT staff who are not on the company do not see them.
+
+## The weekly call review
+
+Each Monday the company's last full week of calls (Monday to Sunday, UK time) is reviewed as jewel-telephony's
+`scripts/weekly.py` wrote it: how many calls, messages, calls put through, silent hang-ups, sales and noise, and urgent
+calls; then the urgent calls, the calls needing a call back, who callers asked for, and the sales calls and recorded
+messages. A caller's number is never in it. It is at `/organisations/<id>/calls/weekly` (*Weekly review* on the call
+log), with the weeks before it a press away, and over the connector as `read_company_weekly_call_review`.
+
+The review is worked out from the call log when it is opened, so nothing is stored twice: a week's review lasts as long
+as its calls, which is a year from its Monday, and a week not yet over has none. How each call is sorted is in
+`src/lib/data/phoneLines/reviewedCallKind.ts`; any gap in the log that touches the week is named on it.
+
+## Receptionist minutes
+
+Each company pays for its receptionist in minutes (migration 0508; task efa715eb). The line of its billing schedule
+ticked *Buys receptionist minutes* says how many minutes each invoice buys, at its price per minute; the step that
+raises the invoice adds them to the company's ledger (`receptionist_minute_entries`). The company's managers
+(and staff) buy a one-off top-up from the organisation's *Minutes* tab (*Buy minutes*) or `buy_receptionist_minutes`:
+the minutes are added and a draft invoice for them, at the same price per minute, waits in Books. Staff alone can give
+minutes free (*Give minutes free*, `give_receptionist_minutes`), with a reason and no invoice. Minutes carry forward
+and never expire.
+
+- **Before Ellie answers**, the company's balance is read. With none left a plain voicemail answers instead
+  (`voicemailScript`; the recording is kept by the network, and Twilio comes back to `voicemail-left` to end the call),
+  so in office hours the team's phones still ring first, then the voicemail. No minute is ever billed beyond those bought.
+- **When the call ends**, the end-of-call report takes its length, rounded up to whole minutes, from the balance
+  (`take_receptionist_call_minutes`), never more than the company holds and once per call id.
+- The *Minutes* tab and `read_receptionist_minutes` show the balance, the line that buys them and the ledger, to staff
+  and whoever manages the company.

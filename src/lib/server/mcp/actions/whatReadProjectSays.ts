@@ -36,7 +36,7 @@ export async function whatReadProjectSays(supabase: SupabaseClient, project: Pro
 	const kitLine = await kitLineFor(supabase, project);
 	const deployWindowLine = await deployWindowLineFor(supabase, project);
 	const buildFacts = await readBuildFacts(supabase, project.id);
-	const scrumBoard = await readScrumBoard(supabase, project.id, tasks, buildFacts);
+	const scrumBoard = await readScrumBoard(supabase, project.id, { projectTasks: tasks, goals }, buildFacts);
 	const typeLine = projectTypeLine(project, await getAllProjectTypes(supabase));
 	const description = describeProject(project, goals, backlog, { cadenceLine: `${cadenceLine} ${kitLine}${deployWindowLine}`, typeLine }, facts);
 	return `${description}\n\n${describeScrumBoard(scrumBoard)}`;

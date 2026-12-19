@@ -10,7 +10,7 @@ const nameMailbox = 'Name mailbox';
 export const organisationMailboxesAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/mailboxes',
 	agreed:
-		"The organisation's own email address made from its handle, with the form a manager chooses the handle on once and staff change it on; the mailboxes its Claude triages, each with the day it was named, and for a manager the form that names another.",
+		"The organisation's own email address made from its handle, how many emails left from it today against the daily limit, with the form a manager chooses the handle on once and staff change it on; the mailboxes its Claude triages, each with the day it was named, and for a manager the form that names another.",
 	visits: [
 		{
 			name: 'one mailbox named',
@@ -18,8 +18,8 @@ export const organisationMailboxesAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: () => deadlinesHolding({ ...madeUpMailboxes, ...madeUpMailHandle }),
-			mustShow: ['Mailboxes', madeUpCompanyAddress, madeUpOfficeMailbox, '1 Dec 2026'],
-			mustOffer: ['Change handle', nameMailbox],
+			mustShow: ['Mailboxes', madeUpCompanyAddress, madeUpOfficeMailbox, '1 Dec 2026', 'emails sent from it today'],
+			mustOffer: ['Change handle', 'Open the Inbox', nameMailbox],
 			rowsAreOnlyRead: 'A named mailbox is read here; its Claude works it from the triage command.'
 		},
 		{

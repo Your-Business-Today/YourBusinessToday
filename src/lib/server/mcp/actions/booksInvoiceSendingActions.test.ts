@@ -28,7 +28,7 @@ describe('send_invoice', () => {
 
 	it("emails an issued invoice to the customer's address, with replies and a copy going to the books' company email", async () => {
 		const answer = await run('send_invoice', { invoiceId });
-		expect(answer).toContain(`Sent invoice INV-6, with its PDF, to ap@bespoke.example; a copy went to ${companyEmail}, where replies go.`);
+		expect(answer).toContain(`Sent invoice INV-6, with its PDF, to ap@bespoke.example; a copy went to ${companyEmail}.`);
 		const [email] = outbox.emails;
 		expect(email).toEqual(expect.objectContaining({ from: '"Jewel Enterprises Ltd via Your Business Today" <accounts@yourbusiness.today>', to: 'ap@bespoke.example', replyTo: companyEmail, bcc: companyEmail }));
 		expect(email.subject).toBe('Invoice INV-6 from Jewel Enterprises Ltd: £1,020.50 due 1 December 2026');

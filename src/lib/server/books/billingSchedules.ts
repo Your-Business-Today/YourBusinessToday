@@ -1,15 +1,15 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { InvoiceLine } from './invoiceRecord';
-import { fromInvoiceLineRow } from './invoiceLineRecord';
 import {
 	billingScheduleColumns,
 	billingScheduleLineColumns,
 	billingScheduleLinesTable,
 	billingSchedulesTable,
 	fromBillingScheduleRow,
+	fromScheduleLineRow,
 	type BillingSchedule,
 	type BillingScheduleLineRow,
-	type BillingScheduleRow
+	type BillingScheduleRow,
+	type ScheduleLine
 } from './billingScheduleRecord';
 
 /** Which schedules to read: every one in the books, or one customer's. */
@@ -36,8 +36,8 @@ export async function findBillingSchedule(supabase: SupabaseClient, organisation
 	return fromBillingScheduleRow(data as unknown as BillingScheduleRow, linesBySchedule.get(scheduleId) ?? []);
 }
 
-async function findLinesBySchedule(supabase: SupabaseClient, organisationId: string, scheduleIds: string[]): Promise<Map<string, InvoiceLine[]>> {
-	const linesBySchedule = new Map<string, InvoiceLine[]>();
+async function findLinesBySchedule(supabase: SupabaseClient, organisationId: string, scheduleIds: string[]): Promise<Map<string, ScheduleLine[]>> {
+	const linesBySchedule = new Map<string, ScheduleLine[]>();
 	if (scheduleIds.length === 0) return linesBySchedule;
 	const { data, error } = await supabase
 		.from(billingScheduleLinesTable)
@@ -48,7 +48,7 @@ async function findLinesBySchedule(supabase: SupabaseClient, organisationId: str
 		.order('id');
 	if (error !== null) throw error;
 	for (const row of data as unknown as BillingScheduleLineRow[]) {
-		linesBySchedule.set(row.schedule_id, [...(linesBySchedule.get(row.schedule_id) ?? []), fromInvoiceLineRow(row)]);
+		linesBySchedule.set(row.schedule_id, [...(linesBySchedule.get(row.schedule_id) ?? []), fromScheduleLineRow(row)]);
 	}
 	return linesBySchedule;
 }

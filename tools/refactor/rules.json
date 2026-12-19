@@ -204,6 +204,7 @@
     "cooccurrenceThreshold": 0.75,
     "fileCountBand": 3.0,
     "acceptedGaps": [
+      "src/lib/server/companyMail/companyMailAttachmentActions.ts",
       "src/lib/server/mcp/actions/booksYourBusinessTodayRuns.ts",
       "src/lib/server/mcp/actions/brandJewelRuns.ts",
       "src/lib/client/browserActions.ts",
@@ -451,9 +452,11 @@
       "src/routes/api/github-webhook/+server.ts",
       "src/routes/api/inbound-email/+server.ts",
       "src/routes/api/phone-lines/calls/**/+server.ts",
+      "src/routes/api/phone-lines/call-ended/+server.ts",
       "src/routes/oauth/**/*.ts",
       "src/routes/organisations/hmrc-signed-in/**/*.ts",
       "src/routes/sign/**/*.ts", "src/routes/account/second-step/**/*.ts", "src/routes/open-your-business/**/*.ts",
+      "src/routes/api/projects/*/live-builds/**/+server.ts",
       "src/routes/api/watch/*/+server.ts",
       "**/*.test.ts"
     ],

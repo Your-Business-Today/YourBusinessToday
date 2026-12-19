@@ -5,6 +5,7 @@
 	import OrganisationDirectorsPanel from './OrganisationDirectorsPanel.svelte';
 	import OrganisationModulesPanel from './OrganisationModulesPanel.svelte';
 	import OrganisationPeoplePanel from './OrganisationPeoplePanel.svelte';
+	import ReceptionistMinutesPanel from './minutes/ReceptionistMinutesPanel.svelte';
 	import TabStrip from '$lib/components/workspace/TabStrip.svelte';
 	import { organisationOverviewTabs, organisationOverviewTabsFor } from './organisationOverviewTabs';
 	import type { BoardroomDirector } from '$lib/data/boardroomDirector';
@@ -17,6 +18,7 @@
 	import type { OrganisationServiceEnding } from '$lib/data/serviceEnding/organisationServiceEnding';
 	import type { AccountClosureConfirmation } from '$lib/data/accountClosure/accountClosureConfirmation';
 	import type { BackgroundRun } from '$lib/data/backgroundRuns/backgroundRun';
+	import type { ReceptionistMinutes } from '$lib/data/receptionistMinutes/receptionistMinutes';
 
 	let {
 		organisation,
@@ -28,6 +30,7 @@
 		directors,
 		billing,
 		serviceEnding = null,
+		receptionistMinutes = null,
 		exports,
 		exportRun = null,
 		exportLinks,
@@ -43,6 +46,7 @@
 		directors: BoardroomDirector[];
 		billing: OrganisationBilling | null;
 		serviceEnding?: OrganisationServiceEnding | null;
+		receptionistMinutes?: ReceptionistMinutes | null;
 		exports: OrganisationExportRecord[] | null;
 		exportRun?: BackgroundRun | null;
 		exportLinks: string[];
@@ -60,6 +64,7 @@
 			hasModulesTab: isStaff || modules.length > 0,
 			directorCount: hasBoardroom ? directors.length : null,
 			billingScheduleCount: billingScheduleCountOf(billing),
+			hasMinutesTab: receptionistMinutes !== null,
 			exportCount: exports?.length ?? null
 		})
 	);
@@ -80,6 +85,8 @@
 	<OrganisationDirectorsPanel {directors} {members} canName={isStaff} />
 {:else if shownTab === organisationOverviewTabs.billing && billing !== null}
 	<OrganisationBillingPanel {billing} {serviceEnding} />
+{:else if shownTab === organisationOverviewTabs.minutes && receptionistMinutes !== null}
+	<ReceptionistMinutesPanel minutes={receptionistMinutes} canBuy={canManage} canAssign={isStaff} />
 {:else if shownTab === organisationOverviewTabs.data && exports !== null}
 	<OrganisationDataPanel organisationId={organisation.id} organisationName={organisation.name} {exports} {exportRun} {members} {exportLinks} />
 {/if}

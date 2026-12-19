@@ -29,6 +29,7 @@ import { sightingActions } from './actions/sightingActions';
 import { sightingLeadActions } from './actions/sightingLeadActions';
 import { summaryActions } from './actions/summaryActions';
 import { projectStateActions } from './actions/projectStateActions';
+import { myBoardActions } from './actions/myBoardActions';
 import { nextTurnActions } from './actions/nextTurnActions';
 import { answerTurnActions } from './actions/answerTurnActions';
 import { linkPersonActions } from './actions/linkPersonActions';
@@ -74,6 +75,7 @@ const everyAction: McpAction[] = [
 	...waitingActions,
 	...summaryActions,
 	...projectStateActions,
+	...myBoardActions,
 	...nextTurnActions,
 	...answerTurnActions,
 	...linkPersonActions,

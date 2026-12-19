@@ -55,11 +55,9 @@ function verdictOf(openBugCount: number, blockingCount: number, hasMoved: boolea
 	return projectVerdicts.onTrack;
 }
 
-function hasMovedLately({ tasks, turnsByTask, now }: ProjectStateSources): boolean {
+function hasMovedLately({ tasks, now }: ProjectStateSources): boolean {
 	const openTasks = tasks.filter((task) => !isTaskDone(task.status));
 	if (openTasks.length === 0) return true;
 	const isRecent = (moment: string | null) => isWithinDays(moment, stalledAfterDays, now);
-	const hasTaskMoved = tasks.some((task) => isRecent(task.stagedAt) || isRecent(task.resolvedAt) || isRecent(task.createdAt));
-	const hasConversationMoved = [...turnsByTask.values()].some((turn) => isRecent(turn.since));
-	return hasTaskMoved || hasConversationMoved;
+	return tasks.some((task) => isRecent(task.stagedAt) || isRecent(task.resolvedAt));
 }
