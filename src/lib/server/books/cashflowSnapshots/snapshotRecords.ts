@@ -3,7 +3,6 @@ import type { CashflowSnapshot } from '$lib/data/books/cashflow/snapshots/cashfl
 import type { CashflowWeek } from '$lib/data/books/cashflow/weeks/cashflowWeeks';
 import { validateRecordId } from '$lib/data/isUuid';
 import { BooksRefusal, refuseWhen } from '$lib/server/books/booksRefusal';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const cashflowSnapshotsTable = 'books_cashflow_snapshots';
 
@@ -20,10 +19,9 @@ const fromSnapshotRow = (row: SnapshotRow): CashflowSnapshot => ({
 	weeks: row.weeks
 });
 
-/** Every snapshot the organisation's books keep, latest first; none before 0350 has run. */
+/** Every snapshot the organisation's books keep, latest first. */
 export async function findCashflowSnapshots(supabase: SupabaseClient, organisationId: string): Promise<CashflowSnapshot[]> {
 	const { data, error } = await supabase.from(cashflowSnapshotsTable).select(snapshotColumns).eq('organisation_id', organisationId).order('week_of', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data as SnapshotRow[]).map(fromSnapshotRow);
 }

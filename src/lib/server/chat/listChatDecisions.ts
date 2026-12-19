@@ -1,6 +1,5 @@
 import { chatDecisionLimits, type ChatDecision, type ListedChatDecision } from '$lib/data/chat/chatDecisionRules';
 import { decisionsOpenFirst } from '$lib/data/chat/chatDecisionOrder';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { chatDecisionColumns, chatDecisionOf, chatDecisionsTable, type ChatDecisionRow } from './chatDecisionRecord';
 import { nameDecisions } from './nameChatDecisions';
 import type { ChatRoom } from '$lib/data/chat/chatRoomRules';
@@ -9,7 +8,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 /** Which decisions are asked for: those raised in one room, or every one of the organisation. */
 type DecisionsAsked = { column: 'room_id' | 'organisation_id'; value: string };
 
-/** The latest decisions asked for, read as the reader reads them; none while migration 0277 has not run. */
+/** The latest decisions asked for, read as the reader reads them. */
 async function findDecisionsAsked(supabase: SupabaseClient, asked: DecisionsAsked): Promise<ChatDecision[]> {
 	const { data, error } = await supabase
 		.from(chatDecisionsTable)
@@ -17,7 +16,6 @@ async function findDecisionsAsked(supabase: SupabaseClient, asked: DecisionsAske
 		.eq(asked.column, asked.value)
 		.order('created_at', { ascending: false })
 		.limit(chatDecisionLimits.latestDecisionsShown);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data as ChatDecisionRow[]).map(chatDecisionOf);
 }

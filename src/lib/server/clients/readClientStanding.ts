@@ -1,5 +1,4 @@
 import { isContinuityCopyRecorded, type ClientStanding } from '$lib/data/clientDeletion';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { Client } from './clientRecord';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -30,8 +29,6 @@ async function countRowsNaming(service: SupabaseClient, link: ClientLink, client
 		.from(link.table)
 		.select('id', { count: 'exact', head: true })
 		.eq(link.column, clientId);
-	if (error === null) return count ?? 0;
-	const isTableAbsent = isSchemaNotYetMigrated(error);
-	if (isTableAbsent) return 0;
-	throw error;
+	if (error !== null) throw error;
+	return count ?? 0;
 }

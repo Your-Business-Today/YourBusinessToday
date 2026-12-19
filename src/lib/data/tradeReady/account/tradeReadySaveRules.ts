@@ -20,12 +20,3 @@ export function validateTradeReadySave(saved: unknown, language: unknown): strin
 	if (savedLength > savedMostCharacters) return `saved must be at most ${savedMostCharacters} characters`;
 	return null;
 }
-
-/** What was typed as the save, read back from the text a form or a tool sends, or null when it is not JSON. */
-export function savedFromText(text: string): unknown {
-	try {
-		return JSON.parse(text);
-	} catch {
-		return null;
-	}
-}

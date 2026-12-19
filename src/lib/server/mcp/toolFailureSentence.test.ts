@@ -1,12 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { toolFailureSentence, transientFailureSentence } from './toolFailureSentence';
 
-const missingTableCodes = ['42P01', '42703', 'PGRST204', 'PGRST205'];
-
 describe('toolFailureSentence', () => {
-	it.each(missingTableCodes)('says a missing table is not worth retrying (%s)', (code) => {
-		const sentence = toolFailureSentence({ code });
-		expect(sentence).toContain('retrying will not help');
+	it('names a duplicate rather than calling it transient', () => {
+		expect(toolFailureSentence({ code: '23505' })).toBe('That would duplicate something that already exists.');
 	});
 
 	it('keeps the transient sentence for a failure it cannot name', () => {

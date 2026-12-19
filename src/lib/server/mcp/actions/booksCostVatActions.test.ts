@@ -3,26 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { booksStanding } from './booksStanding.fixture';
 import { ledgerTables, ledgerWrites } from './booksLedgerDatabase.fixture';
 import { accountIdOfCode, journalsOfKind, organisationId, postedLines, runOnTheLedger as run, writesTo } from './booksInvoicePostingWorld.fixture';
-import { holdChartForCosts, softwareId } from './booksExpenseWorld.fixture';
-
-const laptop = {
-	expenseDate: '2026-11-05',
-	supplier: 'Dell',
-	description: 'Laptop',
-	amount: 1200,
-	expenseAccountId: softwareId
-};
-
-function registerForVat(): void {
-	ledgerTables.organisations = [
-		{
-			id: organisationId,
-			is_vat_registered: true,
-			vat_number: 'GB123456789',
-			default_vat_rate: 'standard'
-		}
-	];
-}
+import { holdChartForCosts, laptop, registerForVat, softwareId } from './booksExpenseWorld.fixture';
 
 describe('recording a supplier cost that carries VAT', () => {
 	beforeEach(() => {

@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { LatestQuote, RegisterQuote } from '$lib/data/quotes/registerQuote';
 import { quoteStandingOf } from '$lib/data/quotes/quoteStanding';
 import { ukToday } from '$lib/server/documentSigning/signingCommands';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { readQuoteSendings } from './sending/quoteSendingRecords';
 
 type QuoteRow = { id: string; client_id: string; version: number; title: string; filed_at: string };
@@ -24,7 +23,6 @@ async function findLatestQuotes(supabase: SupabaseClient, clientIds: string[]): 
 		.select('id, client_id, version, title, filed_at')
 		.in('client_id', clientIds)
 		.order('version', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return latest;
 	if (error) throw error;
 	const rows = latestRowsOf((data ?? []) as QuoteRow[]);
 	const sendings = await readQuoteSendings(supabase, rows.map(({ id }) => id));

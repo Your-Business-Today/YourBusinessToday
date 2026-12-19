@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachStates } from '$lib/data/approaches/approachRules';
 import { approachTables } from '$lib/server/approaches/approachRecord';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { DiscussionKind } from '$lib/data/approachDiscussion/discussionRules';
 import type { ReplacedWording } from '$lib/data/approachDiscussion/discussionMessage';
 
@@ -27,7 +26,6 @@ export async function insertMessage(supabase: SupabaseClient, message: MessageTo
 /** The rows of one email's discussion, the oldest first; none until the table exists. */
 export async function readMessageRows(supabase: SupabaseClient, approachId: string): Promise<Record<string, unknown>[]> {
 	const { data, error } = await supabase.from(discussionTable).select(messageColumns).eq('approach_id', approachId).order('created_at');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data;
 }

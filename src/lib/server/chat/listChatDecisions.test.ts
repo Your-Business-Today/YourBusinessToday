@@ -40,8 +40,8 @@ describe('listDecisionsOfRoom and listDecisionsOfOrganisation', () => {
 		expect(listed[0].closerName).toBeNull();
 	});
 
-	it('answers none while migration 0277 has not run, since chat home and the room ask on every visit', async () => {
+	it('fails on a missing table rather than answer none', async () => {
 		const notYet = { data: null, error: { code: '42P01', message: 'relation "public.chat_decisions" does not exist' } };
-		expect(await listDecisionsOfOrganisation(reader(notYet), 'jewel', [finance])).toEqual([]);
+		await expect(listDecisionsOfOrganisation(reader(notYet), 'jewel', [finance])).rejects.toMatchObject({ code: '42P01' });
 	});
 });

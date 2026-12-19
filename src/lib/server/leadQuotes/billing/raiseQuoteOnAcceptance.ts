@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { DocumentSigningRequest } from '$lib/projectDocuments/signing/documentSigning';
 import { getClient } from '$lib/server/clients/getClient';
 import { getSwitchedOnModules } from '$lib/server/organisations/getSwitchedOnModules';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { quoteSendingTable } from '../sending/quoteSendingRecords';
 import { raiseInvoiceFromQuote } from './raiseInvoiceFromQuote';
 
@@ -10,7 +9,6 @@ const booksModule = 'books';
 
 async function quotedClientIdOf(supabase: SupabaseClient, requestId: string): Promise<string | null> {
 	const { data, error } = await supabase.from(quoteSendingTable).select('lead_quotes (client_id)').eq('signing_request_id', requestId).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return null;
 	if (error !== null) throw error;
 	const quote = data === null ? null : (data as unknown as { lead_quotes: { client_id: string } | null }).lead_quotes;
 	return quote === null ? null : quote.client_id;

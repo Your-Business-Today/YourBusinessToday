@@ -1,4 +1,4 @@
-import { agendaRecordId, subjectKinds, type AgendaItem } from './agendaItem';
+import { agendaKinds, agendaRecordId, subjectKinds, type AgendaItem } from './agendaItem';
 import { turnOutcomes } from './turnOutcome';
 import type { TurnAnswer } from './turnAnswer';
 
@@ -7,7 +7,8 @@ export type TurnDelegation = { actionName: string; input: Record<string, unknown
 
 export const delegatedActions = {
 	postMessage: 'post_message',
-	completeTodo: 'complete_todo'
+	completeTodo: 'complete_todo',
+	markSaidSeen: 'mark_said_to_me_seen'
 } as const;
 
 const noSubjectRefusal = 'This item has no goal or task to record the answer on. Nothing was recorded.';
@@ -16,13 +17,17 @@ const noSubjectRefusal = 'This item has no goal or task to record the answer on.
 export function turnDelegation(item: AgendaItem, answer: TurnAnswer): TurnDelegation | string | null {
 	const { outcome } = answer;
 	if (outcome === turnOutcomes.snoozed) return null;
-	if (outcome === turnOutcomes.done) {
-		return { actionName: delegatedActions.completeTodo, input: { todoId: agendaRecordId(item.key) } };
-	}
 	const subject = subjectFields(item);
+	if (outcome === turnOutcomes.done) return doneDelegation(item, subject);
 	if (subject === null) return noSubjectRefusal;
 	const input = { ...subject, body: answer.text, ...messageExtras(answer) };
 	return { actionName: delegatedActions.postMessage, input };
+}
+
+function doneDelegation(item: AgendaItem, subject: Record<string, string> | null): TurnDelegation | string {
+	if (item.kind !== agendaKinds.said) return { actionName: delegatedActions.completeTodo, input: { todoId: agendaRecordId(item.key) } };
+	if (subject === null) return noSubjectRefusal;
+	return { actionName: delegatedActions.markSaidSeen, input: subject };
 }
 
 function subjectFields(item: AgendaItem): Record<string, string> | null {

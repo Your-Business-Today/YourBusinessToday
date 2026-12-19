@@ -1,6 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { sourceFilesUnder } from '$lib/server/testing/sourceFilesUnder';
 
 const sourceFolder = 'src';
 const replyToSetting = /\breplyTo: ([\w.]+)/g;
@@ -10,7 +10,8 @@ const whereRepliesGo = {
 	theSellersCompanyEmailInTheBooks: ['seller.email'],
 	theProspectWhoBookedTheMeeting: ['meeting.toEmail'],
 	theReplyAddressTheSiteReceives: ['replyAddress'],
-	theProspectWhoReplied: ['reply.fromEmail']
+	theProspectWhoReplied: ['reply.fromEmail'],
+	theMailboxOfThePhoneLineCalled: ['addressing.to']
 };
 
 const repliesByEmail: Record<string, string[]> = {
@@ -20,6 +21,7 @@ const repliesByEmail: Record<string, string[]> = {
 	'src/lib/server/documentSigning/completeSigning.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/documentSigning/sendSigningLink.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/leadNo/sendDeletionCertificate.ts': whereRepliesGo.theConsultingMailbox,
+	'src/lib/server/phoneLines/callEmails/sendCallEmail.ts': whereRepliesGo.theMailboxOfThePhoneLineCalled,
 	'src/lib/server/newsletter/newsletterEmail.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/preOnboarding/meetingInviteEmail.ts': [...whereRepliesGo.theConsultingMailbox, ...whereRepliesGo.theProspectWhoBookedTheMeeting],
 	'src/lib/server/preOnboarding/preOnboardingEmail.ts': whereRepliesGo.theConsultingMailbox,
@@ -27,14 +29,6 @@ const repliesByEmail: Record<string, string[]> = {
 	'src/lib/server/serviceEnding/exitSteps/claimExitStep.ts': whereRepliesGo.theConsultingMailbox,
 	'src/lib/server/serviceEnding/sendServiceEndConfirmation.ts': whereRepliesGo.theConsultingMailbox
 };
-
-function sourceFilesUnder(folder: string): string[] {
-	return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
-		const path = join(folder, entry.name);
-		if (entry.isDirectory()) return sourceFilesUnder(path);
-		return [relative('.', path)];
-	});
-}
 
 function replyToSettingsIn(path: string): string[] {
 	const source = readFileSync(path, 'utf8');

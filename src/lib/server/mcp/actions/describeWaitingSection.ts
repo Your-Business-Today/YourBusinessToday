@@ -3,6 +3,7 @@ import { assignedSection, followUpSection, namedSection, unnamedAccountNotice } 
 import { describeInputWaiting } from './describeInputWaiting';
 import { describeTasklessGoals } from './describeTasklessGoals';
 import { describeTodos } from './describeTodos';
+import { describeSaidToYou } from './describeSaidToYou';
 import { nothingWaiting } from './describeWaitingQuestions';
 import type { WaitingSection } from './waitingSections';
 
@@ -17,6 +18,8 @@ export function describeWaitingSection(section: WaitingSection, viewerId: string
 			return askSection(section.waiting, section.askKind, viewerId);
 		case 'nothingAsked':
 			return [nothingWaiting, ''];
+		case 'saidToYou':
+			return describeSaidToYou(section.said);
 		case 'documentInput':
 			return describeInputWaiting(section.inputs);
 		case 'todos':

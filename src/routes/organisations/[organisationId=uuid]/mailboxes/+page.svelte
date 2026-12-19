@@ -4,13 +4,14 @@
 	import RecordsTable from '$lib/components/workspace/RecordsTable.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import MailboxNameForm from '$lib/components/organisations/mailboxes/MailboxNameForm.svelte';
+	import MailHandlePanel from '$lib/components/organisations/mailboxes/MailHandlePanel.svelte';
 	import { formatBritishDate } from '$lib/data/britishDate';
 	import { dashboardGridClasses, workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data } = $props();
 
 	const title = 'Mailboxes';
-	const { organisation, mailboxes, canManage } = $derived(data);
+	const { organisation, mailboxes, mailHandle, canManage, isStaff } = $derived(data);
 	const columns = [
 		{ key: 'mailbox', label: 'Mailbox' },
 		{ key: 'namedAt', label: 'Named', isWideOnly: true }
@@ -31,6 +32,7 @@
 
 <div class={workspaceBodyClasses}>
 	<div class={dashboardGridClasses}>
+		<MailHandlePanel organisationName={organisation.name} {mailHandle} {canManage} {isStaff} />
 		<DashboardPanel count={mailboxes.length}>
 			<RecordsTable label={title} {columns} rows={mailboxes} keyOf={(held) => held.id} {emptyMessage} isCardsOnPhone>
 				{#snippet cells(held)}

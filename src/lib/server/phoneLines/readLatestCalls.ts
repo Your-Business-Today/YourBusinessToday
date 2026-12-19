@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CallWay } from '$lib/data/phoneLines/callWay';
 import type { CallOutcome, PhoneLineCall } from '$lib/data/phoneLines/phoneLineCall';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 type Row = Record<string, unknown>;
 
@@ -28,14 +27,13 @@ export function parsePhoneLineCall(row: Row): PhoneLineCall {
 	};
 }
 
-/** The latest calls that reached the lines through YBT, newest first; none before 0498 has run. */
+/** The latest calls that reached the lines through YBT, newest first. */
 export async function readLatestCalls(supabase: SupabaseClient): Promise<PhoneLineCall[]> {
 	const { data, error } = await supabase
 		.from('phone_line_calls')
 		.select(callColumns)
 		.order('started_at', { ascending: false })
 		.limit(latestCallCount);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const rows: unknown[] = data ?? [];
 	return rows.map((row) => parsePhoneLineCall(row as Row));

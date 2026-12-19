@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import {
 	heldAnswerColumns,
 	heldContributionColumns,
@@ -20,7 +19,6 @@ type SeatRows = { data: Record<string, unknown>[] | null; error: { code?: string
 async function rowsOfSeat(supabase: SupabaseClient, table: string, columns: string, place: { meetingId: string; seatId: string }) {
 	const query = supabase.from(table).select(columns).eq('meeting_id', place.meetingId).eq('director_id', place.seatId);
 	const { data, error } = (await query) as SeatRows;
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return data ?? [];
 }

@@ -1,6 +1,7 @@
 import { accountNameLookup } from '$lib/data/accountNames';
 import { askSectionHeadings } from '$lib/server/mcp/actions/describeAskSections';
-import { askRow, inputWaitingRow, owedTaskRow, tasklessGoalRow, todoRow } from './waitingRows';
+import { askRow, inputWaitingRow, owedTaskRow, saidToYouRow, tasklessGoalRow, todoRow } from './waitingRows';
+import { nothingSaidToYou, saidToYouHeading } from '$lib/data/saidToYou';
 import { assignedTasksHeading, followUpTasksHeading, namedTasksHeading } from '$lib/server/mcp/actions/describeOwedTasks';
 import { inputWaitingHeading } from '$lib/server/mcp/actions/describeInputWaiting';
 import { noTodos } from '$lib/server/mcp/actions/describeTodos';
@@ -28,6 +29,8 @@ export function waitingPanelOf(section: WaitingSection): WaitingPanel {
 			return panelOf(`asks-${section.askKind}`, askSectionHeadings[section.askKind], askRows(section.waiting), nothingWaiting);
 		case 'nothingAsked':
 			return panelOf(section.kind, askedOfYouHeading, [], nothingWaiting);
+		case 'saidToYou':
+			return { ...panelOf(section.kind, saidToYouHeading, section.said.map(saidToYouRow), nothingSaidToYou), canMarkSeen: true };
 		case 'documentInput':
 			return panelOf(section.kind, inputWaitingHeading, section.inputs.map(inputWaitingRow), noTasks);
 		case 'todos':
@@ -60,5 +63,5 @@ function askRows(waiting: WaitingQuestions): WaitingRow[] {
 }
 
 function panelOf(key: string, heading: string, rows: WaitingRow[], emptyMessage: string): WaitingPanel {
-	return { key, heading, count: rows.length, rows, emptyMessage };
+	return { key, heading, count: rows.length, rows, emptyMessage, canMarkSeen: false };
 }

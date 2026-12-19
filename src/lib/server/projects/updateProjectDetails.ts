@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import type { ProjectDatabase } from '$lib/data/projectDatabase';
 import type { ProjectDetails } from '$lib/data/projectDetailsRules';
 
@@ -28,10 +27,9 @@ export async function updateProjectDetails(
 	await saveDeploysOnMerge(supabase, projectId, update.deploysOnMerge);
 }
 
-/** Kept apart from the other details, so a project can still be saved in the minutes before the column's migration has run. */
+/** Saves whether the project deploys when its pull requests merge. */
 async function saveDeploysOnMerge(supabase: SupabaseClient, projectId: string, deploysOnMerge: boolean): Promise<void> {
 	const { error } = await supabase.from('projects').update({ deploys_on_merge: deploysOnMerge }).eq('id', projectId);
-	if (isSchemaNotYetMigrated(error)) return;
 	if (error) throw error;
 }
 

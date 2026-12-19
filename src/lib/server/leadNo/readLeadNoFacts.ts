@@ -5,7 +5,6 @@ import { quoteStandings } from '$lib/data/quotes/quoteStanding';
 import { readFirstTermsLinks } from '$lib/server/leadFirstTerms/readFirstTermsLinks';
 import { readQuoteSendings } from '$lib/server/leadQuotes/sending/quoteSendingRecords';
 import { readAiFirstMapSighting } from '$lib/server/workflowMap/aiFirstMapFirstSeen';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { readLeadDataDeletion, readLeadRefusal } from './leadNoRecords';
 import type { LeadNoFacts } from '$lib/data/leadNo/leadNoFacts';
 import type { LeadNamed } from './readLeadNo';
@@ -34,7 +33,7 @@ export async function readLeadNoFacts(service: SupabaseClient, lead: LeadNamed, 
 		readLeadDataDeletion(service, clientId),
 		organisation === null ? null : readAiFirstMapSighting(service, organisation.id)
 	]);
-	const hasAcceptedFirstTerms = (firstTermsLinks ?? []).some((link) => link.acceptance !== null);
+	const hasAcceptedFirstTerms = firstTermsLinks.some((link) => link.acceptance !== null);
 	return {
 		hasSigned: !isOnLeadsRegister(lead.stage),
 		hasAcceptedQuote: quotes.some((quote) => quote.standing === quoteStandings.accepted),
@@ -49,7 +48,6 @@ export async function readLeadNoFacts(service: SupabaseClient, lead: LeadNamed, 
 
 async function readSentQuotes(service: SupabaseClient, clientId: string, today: string): Promise<QuoteSendingShown[]> {
 	const { data, error } = await service.from('lead_quotes').select('id').eq('client_id', clientId);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const sendings = await readQuoteSendings(service, data.map((quote) => quote.id as string));
 	return [...sendings.values()].map((sending) => quoteSendingShownOf(sending, today));

@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachTables } from './approachRecord';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { optedOutReason } from '$lib/data/approaches/approachRules';
 
 const uuidShape = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -32,7 +31,6 @@ export async function optOutOfApproaches(serviceSupabase: SupabaseClient, approa
 /** The linked firms the email was regarding as well; none while the column that names them (0316) is still to be added, so a stop link never fails for want of it. */
 async function readFirmsRegarded(serviceSupabase: SupabaseClient, approachId: string): Promise<string[]> {
 	const { data, error } = await serviceSupabase.from(approachTables.approaches).select('covered_company_numbers').eq('id', approachId).maybeSingle();
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data?.covered_company_numbers ?? []) as string[];
 }

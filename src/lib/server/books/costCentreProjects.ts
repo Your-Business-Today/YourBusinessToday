@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { validateRecordId } from '$lib/data/isUuid';
 import type { ReportedCostCentre } from '$lib/data/books/reports/profitByCostCentre';
 import { reportedCostCentreOf } from '$lib/data/books/reports/reportedCostCentre';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { BooksRefusal, refuseWhen } from './booksRefusal';
 import { costCentreColumns, fromCostCentreRow, type CostCentre, type CostCentreRow } from './chartOfAccounts';
 import { findCostCentres } from './costCentres';
@@ -13,14 +12,13 @@ const PostgresErrors = { uniqueViolation: '23505' } as const;
 
 type ProjectLinkRow = { id: string; project_id: string; projects: { name: string } | null };
 
-/** The name of the project each cost centre is kept for, by cost centre; empty until the migration that keeps it has run. */
+/** The name of the project each cost centre is kept for, by cost centre. */
 export async function findCostCentreProjectNames(supabase: SupabaseClient, organisationId: string): Promise<Map<string, string>> {
 	const { data, error } = await supabase
 		.from(costCentresTable)
 		.select('id, project_id, projects(name)')
 		.eq('organisation_id', organisationId)
 		.not('project_id', 'is', null);
-	if (error !== null && isSchemaNotYetMigrated(error)) return new Map();
 	if (error !== null) throw error;
 	return new Map((data as unknown as ProjectLinkRow[]).map(projectNameEntry));
 }
@@ -54,10 +52,9 @@ function projectNameEntry(row: ProjectLinkRow): [string, string] {
 	return [row.id, project?.name ?? ''];
 }
 
-/** The cost centre each project is kept in, by project; empty until the migration that keeps it has run. */
+/** The cost centre each project is kept in, by project. */
 export async function findProjectCostCentres(supabase: SupabaseClient, organisationId: string): Promise<Map<string, string>> {
 	const { data, error } = await supabase.from(costCentresTable).select('id, project_id').eq('organisation_id', organisationId).not('project_id', 'is', null);
-	if (error !== null && isSchemaNotYetMigrated(error)) return new Map();
 	if (error !== null) throw error;
 	return new Map((data as { id: string; project_id: string }[]).map((row) => [row.project_id, row.id]));
 }

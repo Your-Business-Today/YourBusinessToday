@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { payslipFileColumns, payslipTables } from './payslipStorage';
 import type { PayslipFile } from '$lib/data/staff/payslips/payslip';
 
@@ -18,7 +17,6 @@ export async function newestFilesByPeriod(supabase: SupabaseClient, staffMemberI
 		.eq('staff_member_id', staffMemberId)
 		.not('recorded_at', 'is', null)
 		.order('added_at', { ascending: true });
-	if (isSchemaNotYetMigrated(error)) return newest;
 	if (error) throw error;
 	for (const row of data as unknown as Row[]) {
 		newest.set(String(row.pay_period_id), parsePayslipFile(row));
@@ -30,7 +28,6 @@ export async function newestFilesByPeriod(supabase: SupabaseClient, staffMemberI
 export async function noticesByFiling(supabase: SupabaseClient, staffMemberId: string): Promise<Map<string, string>> {
 	const told = new Map<string, string>();
 	const { data, error } = await supabase.from(payslipTables.notices).select('version_id, sent_at').eq('staff_member_id', staffMemberId);
-	if (isSchemaNotYetMigrated(error)) return told;
 	if (error) throw error;
 	for (const row of data as unknown as Row[]) told.set(String(row.version_id), String(row.sent_at));
 	return told;

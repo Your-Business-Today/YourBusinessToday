@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { VatPaymentIndicator, VatSubmissionReceipt } from '$lib/data/books/hmrc/vatSubmission';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 const submissionsTable = 'books_vat_submissions';
 
@@ -16,10 +15,9 @@ type SubmissionRow = {
 	payment_indicator: VatPaymentIndicator | null;
 };
 
-/** Every return of the organisation's that HMRC accepted; none before the table's migration has run. */
+/** Every return of the organisation's that HMRC accepted. */
 export async function findVatSubmissions(supabase: SupabaseClient, organisationId: string): Promise<VatSubmission[]> {
 	const { data, error } = await supabase.from(submissionsTable).select('*').eq('organisation_id', organisationId);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data as SubmissionRow[]).map(fromSubmissionRow);
 }

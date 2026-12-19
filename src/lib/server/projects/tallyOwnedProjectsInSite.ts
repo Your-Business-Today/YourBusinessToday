@@ -14,17 +14,7 @@ type TaskProgress = PlacedTask & CompletionInput & { isDone: boolean; department
 const projectTallyColumns =
 	'id, repository_url, tasks(id, parent_task_id, goal_id, status, story_points, completion_percent, department), goals(id, horizon, department)';
 
-/** The projects list's figures worked out here from every task and goal, until migration 0139 counts them. */
-export async function tallyOwnedProjectsInSite(
-	supabase: SupabaseClient,
-	ownerId: string
-): Promise<Map<string, ProjectTally>> {
-	const { data, error } = await supabase.from('projects').select(projectTallyColumns).eq('owner_id', ownerId);
-	if (error) throw error;
-	return tallyEachProject(data);
-}
-
-/** The same figures for projects someone else owns, worked out from the tasks and goals the reader can see. */
+/** The projects list's figures for projects someone else owns, worked out from the tasks and goals the reader can see. */
 export async function tallyProjectsInSite(
 	supabase: SupabaseClient,
 	projectIds: string[]

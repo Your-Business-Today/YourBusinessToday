@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachStates } from '$lib/data/approaches/approachRules';
 import { approachTables } from '$lib/server/approaches/approachRecord';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
+import { isWaitingOnMigration } from '$lib/server/schema/migrationWaits';
 
 const waitingToGo = [approachStates.drafted, approachStates.failed];
 
@@ -9,7 +9,7 @@ const waitingToGo = [approachStates.drafted, approachStates.failed];
 export async function readReadyRanks(supabase: SupabaseClient): Promise<Map<string, number>> {
 	const placed = supabase.from(approachTables.approaches).select('company_number, ready_rank').in('state', waitingToGo).not('ready_rank', 'is', null);
 	const { data, error } = await placed;
-	if (isSchemaNotYetMigrated(error)) return new Map();
+	if (await isWaitingOnMigration(error, 'readReadyRanks')) return new Map();
 	if (error) throw error;
 	return new Map(data.map((row) => [row.company_number as string, Number(row.ready_rank)]));
 }

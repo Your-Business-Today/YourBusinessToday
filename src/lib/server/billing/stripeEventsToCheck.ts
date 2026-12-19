@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { StripeEventOutcomes, type StripeEventOutcome } from '$lib/data/billing/stripeEventRules';
 import { minutesBeforeUnfinished, type StripeEventToCheck } from '$lib/data/billing/stripeEventToCheck';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { stripeEventsTable } from './stripeEventRows';
 
 type StripeEventToCheckRow = {
@@ -23,7 +22,7 @@ const nothing = 0;
 
 /**
  * Every Stripe event nobody has dealt with that the books could not finish by themselves, newest first: money that
- * matches no invoice, posting stopped on an error, and posting that never finished. None until migration 0182 has run.
+ * matches no invoice, posting stopped on an error, and posting that never finished.
  */
 export async function findStripeEventsToCheck(service: SupabaseClient, now: Date = new Date()): Promise<StripeEventToCheck[]> {
 	const unfinishedBefore = new Date(now.getTime() - minutesBeforeUnfinished * millisecondsInMinute).toISOString();
@@ -34,7 +33,6 @@ export async function findStripeEventsToCheck(service: SupabaseClient, now: Date
 		.is('dealt_with_at', null)
 		.or(`outcome.in.(${unmatched},${failed}),and(outcome.eq.${received},received_at.lt."${unfinishedBefore}")`)
 		.order('received_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error !== null) throw error;
 	return (data as StripeEventToCheckRow[]).map(fromRow);
 }

@@ -11,6 +11,8 @@ import { broughtInByRefusal, staffMemberWithId } from '$lib/data/broughtInByName
 import { loadOrganisationSalespeople } from '$lib/server/salesPeople/loadOrganisationSalespeople';
 import { requireSalesSwitchedOn } from '$lib/server/salesPeople/requireSalesSwitchedOn';
 import { ukClockAt } from '$lib/data/ukClock';
+import { selfConnectedOnRegister } from '$lib/server/selfDeclaredBusiness/selfConnectedOnRegister';
+import { selfConnectedActions } from './selfConnectedActions';
 import type { Actions, PageServerLoad } from './$types';
 
 const noOrganisationPicked = 'Pick an organisation in the side bar to add a lead to its register.';
@@ -19,8 +21,10 @@ export const load: PageServerLoad = async ({ locals, url, parent }) => {
 	const { framePicks } = await parent();
 	const reading = await loadSalesRegister(locals, url, leadsRegister, framePicks);
 	const { date: today } = ukClockAt(new Date());
-	const followUpsDue = await getFollowUpsKeptBy(locals.supabase, framePicks?.pickedOrganisationId ?? null, today);
-	return { ...reading, followUpsDue, today };
+	const pickedOrganisationId = framePicks?.pickedOrganisationId ?? null;
+	const followUpsDue = await getFollowUpsKeptBy(locals.supabase, pickedOrganisationId, today);
+	const selfConnected = await selfConnectedOnRegister(locals.supabase, pickedOrganisationId);
+	return { ...reading, followUpsDue, today, selfConnected };
 };
 
 export const actions: Actions = {
@@ -38,5 +42,6 @@ export const actions: Actions = {
 		return { message: `${seed.name} added as a lead, brought in by ${owner.name}.` };
 	},
 	moveStage: moveStageAction,
-	deleteFromRegister: deleteFromRegisterAction
+	deleteFromRegister: deleteFromRegisterAction,
+	...selfConnectedActions
 };

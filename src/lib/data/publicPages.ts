@@ -1,6 +1,7 @@
-import { caseStudyPath } from '$lib/data/caseStudies';
+import { whatWeHaveBuiltPath } from '$lib/data/builtProducts';
 import { connectYourClaudePath } from '$lib/data/connectYourClaude';
 import { complaintsPath } from '$lib/data/complaintsHandling';
+import { caseStudyPath } from '$lib/data/caseStudies';
 import { whatWeDoPath } from '$lib/data/consultancyOffer';
 import { newsletterPath } from '$lib/data/newsletterSignUp';
 import { taxCalculatorPath } from '$lib/data/taxCalculator/taxCalculatorPath';
@@ -13,6 +14,7 @@ export const indexedPublicPagePaths = [
 	frontPagePath,
 	'/about',
 	whatWeDoPath,
+	whatWeHaveBuiltPath,
 	caseStudyPath,
 	taxCalculatorPath,
 	tradeReadyPaths.refundCheck,

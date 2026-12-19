@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachStates } from '$lib/data/approaches/approachRules';
 import { approachTables } from '$lib/server/approaches/approachRecord';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 const waitingToGo = [approachStates.drafted, approachStates.failed];
 
@@ -9,7 +8,6 @@ const waitingToGo = [approachStates.drafted, approachStates.failed];
 export async function readLinedUp(supabase: SupabaseClient): Promise<Map<string, string | null>> {
 	const linedUp = supabase.from(approachTables.approaches).select('company_number, lined_up_by').in('state', waitingToGo).not('lined_up_at', 'is', null);
 	const { data, error } = await linedUp;
-	if (isSchemaNotYetMigrated(error)) return new Map();
 	if (error) throw error;
 	return new Map(data.map((row) => [row.company_number as string, (row.lined_up_by ?? null) as string | null]));
 }
@@ -18,7 +16,6 @@ export async function readLinedUp(supabase: SupabaseClient): Promise<Map<string,
 export async function readSendOnDays(supabase: SupabaseClient): Promise<Map<string, string>> {
 	const linedUp = supabase.from(approachTables.approaches).select('company_number, send_on').in('state', waitingToGo).not('lined_up_at', 'is', null);
 	const { data, error } = await linedUp.not('send_on', 'is', null);
-	if (isSchemaNotYetMigrated(error)) return new Map();
 	if (error) throw error;
 	return new Map(data.map((row) => [row.company_number as string, row.send_on as string]));
 }

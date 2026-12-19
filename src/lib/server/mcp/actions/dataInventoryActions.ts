@@ -36,6 +36,6 @@ async function readDataInventory(caller: McpCaller): Promise<string> {
 	]);
 	const [latestReading] = inventories;
 	const latestRunFiles = latestReading?.migrationFiles ?? [];
-	const state = record === null ? null : readMigrationRecordState(record, migrationFilesOnMain, latestRunFiles);
+	const state = readMigrationRecordState(record, migrationFilesOnMain, latestRunFiles);
 	return [describeDataInventories(inventories), describeMigrationRecord(state)].join('\n\n');
 }

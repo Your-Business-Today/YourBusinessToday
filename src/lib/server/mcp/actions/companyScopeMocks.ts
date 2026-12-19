@@ -12,6 +12,7 @@ vi.mock('$lib/server/owed/peopleOnProjects', async () => (await fixture()).peopl
 vi.mock('$lib/server/accounts/getAccountsById', async () => (await fixture()).accountsModule);
 vi.mock('$lib/server/conversations/getLatestMessageOnTasks', async () => (await fixture()).latestModule);
 vi.mock('$lib/server/notifications/getUnreadOnTasks', () => ({ getUnreadOnTasks: async () => new Map() }));
+vi.mock('$lib/server/saidToYou/getSaidToPerson', () => ({ getSaidToPerson: async () => [] }));
 vi.mock('$lib/server/goals/getTasklessGoalsRaisedBy', async () => (await fixture()).goalsModule);
 vi.mock('$lib/server/projectDocuments/documentInputRequests', async () => (await fixture()).documentInputModule);
 vi.mock('$lib/server/organisations/getOrganisation', async () => (await fixture()).organisationModule);

@@ -28,6 +28,24 @@ Only a request signed with the Twilio account's auth token is let in. Ellie is r
 (`phoneCallProviderBypassEnabled`), using the line's voice agent number and assistant ids, which answers the script
 that connects the caller to her. If she cannot be reached the caller hears an apology rather than silence.
 
+## The call email
+
+When a call to a line ends, the voice agent posts its end-of-call report to `POST /api/phone-lines/call-ended`
+(`src/routes/api/phone-lines/call-ended`), and YBT emails the line's team, as jewel-telephony's mailer did:
+
+- Only a webhook carrying the shared secret (`VAPI_WEBHOOK_SECRET`, as `x-vapi-secret` or a Bearer token) is let in;
+  until it is set every webhook is refused. Any message other than the end-of-call report is acknowledged and left.
+- The line is found by the number called. A message the agent took for a team with its own mailbox on the line
+  (`message_for`) goes there with the line's mailbox copied in; any other goes to the line's mailbox. Replies go to the
+  mailbox it was sent to. It comes from `"Ellie - <company> calls" <calls@yourbusiness.today>`.
+- The subject leads with URGENT when the agent marked it so, then the company, the team, the caller's name as heard,
+  who it was for and *(transfer tried)* when Ellie tried to put the caller through.
+- The body has the line and its number, the caller's number, the time (UK), the length, the outcome in words, every
+  call detail the agent filled in, the summary, the recording when its link is https, and the transcript.
+- When a team mailbox refuses the email it goes to the line's mailbox, its subject saying where it could not go. A send
+  that fails is logged with the call's id and line only, never the caller's number or what was said, and answered
+  with an error.
+
 ## Switching a line over
 
 Nothing changes on a live line until its number sends its calls to YBT, which waits on Nigel and Jeremy agreeing the
@@ -42,7 +60,26 @@ To switch one:
 3. In Twilio, set the number's *A call comes in* webhook to `https://<site>/api/phone-lines/calls/incoming`
    (HTTP POST), keeping `https://api.vapi.ai/twilio/inbound_call` as its fallback so Ellie still answers if YBT is
    down. Trial line 1012 first, in January, once it rings the office phone again.
-4. Check the call email arrives for a missed call: the mailer is reached by the Vapi number's server URL.
+4. For the call emails, set `VAPI_WEBHOOK_SECRET` in Vercel to the secret the Vapi number sends today (jewel-telephony's
+   `WEBHOOK_SECRET`), then set the Vapi number's server URL to `https://<site>/api/phone-lines/call-ended`. Change one
+   number, make a test call and see its email arrive before moving the next; moving it back to the old mailer's
+   address undoes it.
+
+## Pushing a line's greeting to Ellie
+
+A line's greeting is changed in YBT with *Set up the line*, but Ellie (the line's Vapi assistant) only says it once it
+is pushed, as jewel-telephony's apply workflow did with its `apply-to-vapi` label:
+
+1. *Ask to push the greeting to Ellie* on the line (connector `ask_phone_line_agent_push`) records the push in
+   `phone_line_agent_pushes` (0505), with what Ellie was last known to say (`phone_lines.greeting_known_on_agent`).
+2. An administrator presses *Approve and push* (`approve_phone_line_agent_push`) or *Decline*. Approving reads the
+   assistant from Vapi and sends `firstMessage` alone, by `PATCH /assistant/<id>`, only when Ellie still says what YBT
+   last knew. A greeting edited in the Vapi dashboard meanwhile is refused and nothing is sent; *Read Ellie's live
+   greeting* (`record_phone_line_agent_greeting`) records what she says now, after which a push replaces it on purpose.
+
+Only the greeting is sent: no secret, no other field, and nothing is created or deleted in Vapi. It uses the same
+`VAPI_PRIVATE_KEY` as the call doors; until it is set, a push fails and says so. Put-through people are not pushed:
+on Jewel's lines one transfer tool in Vapi serves several lines, so a change for one line would change the others.
 
 ## The call log
 

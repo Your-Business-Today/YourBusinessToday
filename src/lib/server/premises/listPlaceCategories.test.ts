@@ -48,8 +48,8 @@ describe('the categories of trading place a territory holds', () => {
 		expect(matchedCount).toBe(817);
 	});
 
-	it('answers none until the migration that adds the function has run', async () => {
-		expect(await listPlaceCategories(placeCategoriesFailingWith(functionNotYetThere), surbitonId, '')).toEqual({ categories: [], matchedCount: 0 });
+	it('fails on a missing function rather than answer an empty territory', async () => {
+		await expect(listPlaceCategories(placeCategoriesFailingWith(functionNotYetThere), surbitonId, '')).rejects.toEqual(functionNotYetThere);
 	});
 
 	it('fails on any other failure, so a database that is down is not read as an empty territory', async () => {

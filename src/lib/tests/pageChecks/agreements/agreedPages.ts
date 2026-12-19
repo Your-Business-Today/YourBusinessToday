@@ -1,14 +1,16 @@
-import { adminAgreement, adminPhoneLinesAgreement } from './admin';
-import { adminDdbAgreement, adminDdbTranscriptAgreement } from './adminDdb';
+import { adminAgreements } from './adminPagesAgreed';
 import { booksAgreements } from './booksPagesAgreed';
 import { companyBrainAgreement, organisationBrainAgreement } from './brainHomePages';
 import { businessBrainPageAgreement } from './businessBrainPage';
 import { organisationDocumentAgreement } from './documentSigning';
 import { legalPageAgreements } from './hostingPages';
 import { legacyArchiveAgreements } from './legacyArchiveAgreements';
+import { migrationWaitPageAgreements } from './migrationWaitPages';
 import { notificationsAgreement } from './notifications';
+import { waitingOnYouAgreement } from './waitingOnYou';
 import { organisationAgreements } from './organisationPagesAgreed';
 import { projectAgreements } from './projectPagesAgreed';
+import { publicSitePageAgreements } from './publicSitePages';
 import { salesAgreements } from './salesPagesAgreed';
 import { accountAgreement, secondStepAgreement } from './secondStep';
 import { signerPageAgreement } from './signerPage';
@@ -26,19 +28,19 @@ export const agreedPages: PageAgreement[] = [
 	...staffAgreements,
 	...organisationAgreements,
 	...legalPageAgreements,
+	...publicSitePageAgreements,
 	...trustPageAgreements,
 	...legacyArchiveAgreements,
 	...tradeReadyAgreements,
 	...workflowMapAgreements,
 	notificationsAgreement,
+	waitingOnYouAgreement,
 	organisationDocumentAgreement,
 	signerPageAgreement,
 	accountAgreement,
 	secondStepAgreement,
-	adminAgreement,
-	adminPhoneLinesAgreement,
-	adminDdbAgreement,
-	adminDdbTranscriptAgreement,
+	...adminAgreements,
+	...migrationWaitPageAgreements,
 	businessBrainPageAgreement,
 	organisationBrainAgreement,
 	companyBrainAgreement

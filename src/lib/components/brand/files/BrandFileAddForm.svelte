@@ -31,6 +31,7 @@
 	<form onsubmit={addFile} class="flex flex-col gap-4">
 		<FormField label="Which file" hint="Each platform's file is checked against its size, types and largest weight before it is sent">
 			<select name="brandSlot" required>
+				<option value="" disabled selected>Choose the file</option>
 				{#each platformsWithSlots as group (group.platform)}
 					<BrandSlotChoices platform={group.platform} slots={group.slots} />
 				{/each}

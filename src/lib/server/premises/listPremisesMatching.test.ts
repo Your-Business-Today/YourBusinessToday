@@ -46,10 +46,10 @@ describe("listing a territory's premises to a Claude", () => {
 		expect(await idsMatching({ arrivedSince: '2026-11-15T00:00:00Z' })).toEqual([]);
 	});
 
-	it('says none has arrived until the migration that marks the later arrivals has run', async () => {
+	it('fails on a missing column rather than say none has arrived', async () => {
 		const beforeTheMigration = premisesTableFailingWith(columnNotThereYet);
 		const arrivals = { ...everything, arrivedSince: '2026-10-30T00:00:00Z' };
-		expect(await listPremisesMatching(beforeTheMigration, surbitonOutcodes, arrivals)).toEqual({ premises: [], matchedCount: 0 });
+		await expect(listPremisesMatching(beforeTheMigration, surbitonOutcodes, arrivals)).rejects.toEqual(columnNotThereYet);
 	});
 
 	it('fails on any other failure, so a database that is down is not read as an empty territory', async () => {

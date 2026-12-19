@@ -1,13 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachStates } from '$lib/data/approaches/approachRules';
 import { approachTables } from '$lib/server/approaches/approachRecord';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
+import { isWaitingOnMigration } from '$lib/server/schema/migrationWaits';
 
 type CountedQuery = PromiseLike<{ count: number | null; error: unknown }>;
 
 export async function countOf(query: CountedQuery): Promise<number> {
 	const { count, error } = await query;
-	if (isSchemaNotYetMigrated(error)) return 0;
+	if (await isWaitingOnMigration(error, 'readProspectingCounts')) return 0;
 	if (error) throw error;
 	return count ?? 0;
 }

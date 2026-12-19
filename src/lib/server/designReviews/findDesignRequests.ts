@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { designReviewStates } from '$lib/data/designReview';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { parseTaskRecord, type ProjectTask } from '$lib/server/projects/taskRecord';
 
 const mostRequestsRead = 200;
@@ -18,7 +17,6 @@ export async function findDesignRequests(supabase: SupabaseClient, projectIds: s
 		.eq('design_review_state', designReviewStates.awaiting)
 		.order('created_at', { ascending: true })
 		.limit(mostRequestsRead);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	return (data ?? []).map(parseRequest);
 }

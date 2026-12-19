@@ -7,7 +7,7 @@ import { newDemoToken } from '$lib/server/demo/demoToken';
 import { demoNotReadySentence } from '$lib/server/demo/openDemoCopy';
 import { addressRateLimit } from '$lib/server/http/addressRateLimit';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
+import { isWaitingOnMigration } from '$lib/server/schema/migrationWaits';
 import type { Actions } from './$types';
 
 const HttpStatus = { seeOther: 303, badRequest: 400, tooManyRequests: 429, serviceUnavailable: 503 } as const;
@@ -36,7 +36,7 @@ async function startCopyUnder(token: string, kind: DemoKindValue): Promise<boole
 		await createDemoBusiness(supabaseServiceClient(), token, seedDemoBusiness(kind, isoDateOf(new Date())));
 		return true;
 	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) return false;
+		if (await isWaitingOnMigration(failure, 'demo start')) return false;
 		throw failure;
 	}
 }

@@ -1,15 +1,10 @@
 import type { TaxYearRules } from '$lib/data/taxCalculator/taxRuleTypes';
+import { isoDateOf } from '../tradeReadyFormatting';
 
 export type TaxMonth = { index: number; endsOn: string; dueOn: string };
 
 const monthsInTaxYear = 12;
 const aprilIndex = 3;
-
-function isoDateOf(date: Date): string {
-	const month = String(date.getMonth() + 1).padStart(2, '0');
-	const day = String(date.getDate()).padStart(2, '0');
-	return `${date.getFullYear()}-${month}-${day}`;
-}
 
 /** The twelve CIS tax months of the year, each ending on the 5th, with the day its statement is due. */
 export function taxMonthsOf(rules: TaxYearRules): TaxMonth[] {

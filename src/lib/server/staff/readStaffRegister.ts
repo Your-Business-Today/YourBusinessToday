@@ -1,15 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { parseStaffMember, staffMemberColumns, staffVersionColumns } from './staffMemberRecord';
 import { staffTables } from './staffStorage';
 import type { StaffMember } from '$lib/data/staff/staffDetails';
 
 type Row = Record<string, unknown>;
 
-/** Everyone on an organisation's register, each with their record as last saved, by name; none until 0354 has run. */
+/** Everyone on an organisation's register, each with their record as last saved, by name. */
 export async function readStaffRegister(supabase: SupabaseClient, organisationId: string): Promise<StaffMember[]> {
 	const { data, error } = await supabase.from(staffTables.members).select(staffMemberColumns).eq('organisation_id', organisationId);
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const memberRows = data as unknown as Row[];
 	const latest = await latestVersionsOf(

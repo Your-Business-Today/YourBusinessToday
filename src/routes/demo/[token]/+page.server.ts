@@ -3,7 +3,7 @@ import { isoDateOf } from '$lib/data/demo/demoDates';
 import { findMoneyAndOpportunity } from '$lib/data/demo/moneyAndOpportunity';
 import { startedAgain } from '$lib/data/demo/seed/seedDemoBusiness';
 import { demoNotReadySentence, noSuchDemoSentence, openDemoCopy } from '$lib/server/demo/openDemoCopy';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
+import { isWaitingOnMigration } from '$lib/server/schema/migrationWaits';
 import type { DemoCopy } from '$lib/server/demo/answerDemoRequest';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -38,7 +38,7 @@ async function openCopyOrNotReady(token: string): Promise<DemoCopy | null> {
 	try {
 		return await openDemoCopy(token);
 	} catch (failure) {
-		if (isSchemaNotYetMigrated(failure)) error(HttpStatus.serviceUnavailable, demoNotReadySentence);
+		if (await isWaitingOnMigration(failure, 'demo page')) error(HttpStatus.serviceUnavailable, demoNotReadySentence);
 		throw failure;
 	}
 }

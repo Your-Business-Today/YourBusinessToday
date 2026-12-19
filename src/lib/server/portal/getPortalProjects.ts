@@ -1,5 +1,4 @@
 import { isProjectOfClient, projectsOfClient } from './clientScope';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { PortalSurfaceColumns, PortalSurfaces } from './portalSurfaces';
 import { toPortalProject } from './portalProjectRecord';
 import { withProjectWork } from './portalProjectWork';
@@ -8,8 +7,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 /**
  * The projects YBT runs for a contact's client, read on the contact's own
- * account through the portal surfaces of migration 0100; before it runs the
- * portal home stands with no projects.
+ * account through the portal surfaces of migration 0100.
  */
 export async function getPortalProjects(
 	supabase: SupabaseClient,
@@ -20,7 +18,6 @@ export async function getPortalProjects(
 		.select(PortalSurfaceColumns.projects)
 		.eq('client_id', clientId)
 		.order('name');
-	if (isSchemaNotYetMigrated(error)) return [];
 	if (error) throw error;
 	const projectRows = await withProjectWork(supabase, data);
 	return projectsOfClient(projectRows.map(toPortalProject), clientId);

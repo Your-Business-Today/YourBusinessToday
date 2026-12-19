@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { everyPage, productColumnOf, readInScope, type ScopeFilter } from './domainScope';
+import { productColumnOf, readInScope, type ScopeFilter } from './domainScope';
 
 const columnMissing = { code: '42703', message: 'column business_brain_pages.project_id does not exist' };
 
@@ -25,14 +25,13 @@ describe('a reading of one scope’s domain pages', () => {
 		]);
 	});
 
-	it('before migration 0203 reads every page as the organisation’s, and a product as holding none', async () => {
+	it('throws a missing column rather than reading it as no pages', async () => {
 		const reading = readingThatKnowsTheColumn(false);
-		expect(await readInScope({ projectId: null }, reading.read)).toEqual(['a page']);
-		expect(reading.filtersAsked).toEqual([['project_id', 'is', null], everyPage]);
-		expect(await readInScope({ projectId: 'product-1' }, reading.read)).toBeNull();
+		await expect(readInScope({ projectId: null }, reading.read)).rejects.toMatchObject({ code: '42703' });
+		await expect(readInScope({ projectId: 'product-1' }, reading.read)).rejects.toMatchObject({ code: '42703' });
 	});
 
-	it('throws any other failure', async () => {
+	it('throws every other failure too', async () => {
 		const failing = async () => ({ data: null, error: { code: '42501', message: 'permission denied' } as never });
 		await expect(readInScope({ projectId: null }, failing)).rejects.toMatchObject({ code: '42501' });
 	});

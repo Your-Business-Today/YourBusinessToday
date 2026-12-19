@@ -1,9 +1,9 @@
 <script lang="ts">
 	import BrainCheckTable from './BrainCheckTable.svelte';
-	import BusinessBrainDrawn from './BusinessBrainDrawn.svelte';
 	import BusinessBrainFilesTable from './BusinessBrainFilesTable.svelte';
 	import BusinessBrainQuestionRecordLinks from './BusinessBrainQuestionRecordLinks.svelte';
 	import BusinessBrainPagesTable from './BusinessBrainPagesTable.svelte';
+	import DomainWordCloud from '$lib/components/domainCloud/DomainWordCloud.svelte';
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import TabStrip from '$lib/components/workspace/TabStrip.svelte';
 	import { businessBrainAddresses } from '$lib/data/businessBrainAddresses';
@@ -13,9 +13,9 @@
 	import { panelEmptyClasses } from '$lib/components/workspace/workspaceStyles';
 	import type { BusinessBrainForPage } from '$lib/server/businessBrain/readBusinessBrainForPage';
 
-	let { organisationId, brain }: { organisationId: string; brain: BusinessBrainForPage } = $props();
+	let { organisationId, businessName, brain }: { organisationId: string; businessName: string; brain: BusinessBrainForPage } = $props();
 
-	const { index, listedFiles, drawing, brainsWithRecords, checkCandidates } = $derived(brain);
+	const { index, listedFiles, cloud, brainsWithRecords, checkCandidates } = $derived(brain);
 	const { entries: pages, pageCount } = $derived(index);
 	const { files, fileCount } = $derived(listedFiles);
 	const addresses = $derived(businessBrainAddresses(organisationId));
@@ -31,7 +31,9 @@
 </nav>
 <DashboardPanel>
 	{#if shownTab === businessBrainTabKeys.brain}
-		<BusinessBrainDrawn {drawing} {addresses} />
+		<div class="p-6">
+			<DomainWordCloud {cloud} {businessName} />
+		</div>
 		<BusinessBrainQuestionRecordLinks brains={brainsWithRecords} {addresses} />
 	{:else if shownTab === businessBrainTabKeys.files}
 		<BusinessBrainFilesTable {files} {addresses} />

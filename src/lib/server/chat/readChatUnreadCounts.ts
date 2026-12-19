@@ -1,14 +1,12 @@
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { chatRoomTree } from '$lib/data/chat/chatRoomTree';
 import { unreadCountsByRoom, withUnreadCounts, type ChatRoomWithUnread, type ChatUnreadCountRow } from '$lib/data/chat/chatUnreadCounts';
 import type { ChatRoom } from '$lib/data/chat/chatRoomRules';
 import type { ChatRoomKeeper } from './chatRoomRecord';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-/** How many messages are new to the visitor in each room of the organisation; none while migration 0272 has not run. */
+/** How many messages are new to the visitor in each room of the organisation. */
 export async function readChatUnreadCounts(supabase: SupabaseClient, organisationId: string): Promise<Map<string, number>> {
 	const { data, error } = await supabase.rpc('chat_unread_counts', { organisation: organisationId });
-	if (isSchemaNotYetMigrated(error)) return new Map();
 	if (error !== null) throw error;
 	return unreadCountsByRoom(data as ChatUnreadCountRow[]);
 }

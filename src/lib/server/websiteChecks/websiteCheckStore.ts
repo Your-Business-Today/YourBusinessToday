@@ -1,5 +1,4 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 import { validateWebsiteCheck } from '$lib/data/websiteCheck/websiteCheckRules';
 import { websiteReasons, type WebsiteReason } from '$lib/data/websiteCheck/websiteReasons';
 import type { WebsiteCheck } from '$lib/data/websiteCheck/websiteCheck';
@@ -21,7 +20,7 @@ export async function saveWebsiteCheck(supabase: SupabaseClient, check: WebsiteC
 	if (error) throw error;
 }
 
-/** Each client's latest check, by client id; none until the migration has run. */
+/** Each client's latest check, by client id. */
 export async function findLatestWebsiteChecks(supabase: SupabaseClient, clientIds: string[]): Promise<Map<string, WebsiteCheck>> {
 	const latest = new Map<string, WebsiteCheck>();
 	if (clientIds.length === 0) return latest;
@@ -30,7 +29,6 @@ export async function findLatestWebsiteChecks(supabase: SupabaseClient, clientId
 		.select(checkColumns)
 		.in('client_id', clientIds)
 		.order('checked_at', { ascending: false });
-	if (isSchemaNotYetMigrated(error)) return latest;
 	if (error) throw error;
 	for (const row of data as Record<string, unknown>[]) {
 		const check = parseWebsiteCheck(row);

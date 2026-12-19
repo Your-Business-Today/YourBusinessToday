@@ -1,10 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
-const clientWithEverythingBeforeQuotes =
-	'*, client_contacts(*, people(*)), client_events(*), client_job_adverts(*), lead_conversations(*), filed_emails(*)';
-
-export const clientWithEverythingItTakes = `${clientWithEverythingBeforeQuotes}, lead_quotes(*, lead_quote_lines(*))`;
+export const clientWithEverythingItTakes =
+	'*, client_contacts(*, people(*)), client_events(*), client_job_adverts(*), lead_conversations(*), filed_emails(*), lead_quotes(*, lead_quote_lines(*))';
 
 /**
  * Writes the deletion into the record that outlives the client, under the person deleting it, with a copy
@@ -33,12 +30,10 @@ export async function withdrawClientDeletion(service: SupabaseClient, deletionId
 	if (error) throw error;
 }
 
-/** The client with everything it takes; without its quotes while their tables are not there yet, as no quote can be. */
+/** The client with everything it takes. */
 async function readClientWithHistory(service: SupabaseClient, clientId: string): Promise<Record<string, unknown>> {
 	const { data, error } = await readClientAs(service, clientId, clientWithEverythingItTakes);
-	if (!isSchemaNotYetMigrated(error)) return checkedRecord(data, error);
-	const before = await readClientAs(service, clientId, clientWithEverythingBeforeQuotes);
-	return checkedRecord(before.data, before.error);
+	return checkedRecord(data, error);
 }
 
 function readClientAs(service: SupabaseClient, clientId: string, columns: string) {

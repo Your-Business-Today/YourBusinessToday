@@ -1,12 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
-import { columnsByMigration } from './getNotificationList';
+import { notificationColumns } from './getNotificationList';
 import { parseNotificationRow, type NotificationListItem } from './notificationListItem';
 
-function readNotification(supabase: SupabaseClient, recipientId: string, notificationId: string, columns: string) {
+function readNotification(supabase: SupabaseClient, recipientId: string, notificationId: string) {
 	return supabase
 		.from('notifications')
-		.select(columns)
+		.select(notificationColumns)
 		.eq('recipient_id', recipientId)
 		.eq('id', notificationId)
 		.returns<Record<string, unknown>[]>()
@@ -19,10 +18,7 @@ export async function findNotificationFor(
 	recipientId: string,
 	notificationId: string
 ): Promise<NotificationListItem | null> {
-	for (const columns of columnsByMigration) {
-		const { data, error } = await readNotification(supabase, recipientId, notificationId, columns);
-		if (error === null) return data === null ? null : parseNotificationRow(data);
-		if (!isSchemaNotYetMigrated(error)) throw error;
-	}
-	return null;
+	const { data, error } = await readNotification(supabase, recipientId, notificationId);
+	if (error) throw error;
+	return data === null ? null : parseNotificationRow(data);
 }

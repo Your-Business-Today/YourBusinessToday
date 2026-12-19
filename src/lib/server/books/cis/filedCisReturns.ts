@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { FiledCisReturn } from '$lib/data/books/cis/cisReturn';
 import type { TaxMonth } from '$lib/data/books/cis/taxMonths';
-import { isSchemaNotYetMigrated } from '$lib/server/schema/schemaNotYetMigrated';
 
 export const cisReturnsTable = 'books_cis_returns';
 
@@ -24,12 +23,11 @@ const fromFiledRow = (row: FiledRow): FiledCisReturn => ({
 	markedFiledAt: row.marked_filed_at
 });
 
-/** Each tax month's return marked filed, by its tax month; none before 0452 has run. */
+/** Each tax month's return marked filed, by its tax month. */
 export async function findFiledCisReturns(supabase: SupabaseClient, organisationId: string): Promise<Map<TaxMonth, FiledCisReturn>> {
 	const filed = new Map<TaxMonth, FiledCisReturn>();
 	const columns = 'tax_month, subcontractor_count, gross, materials, deduction, marked_filed_by_name, marked_filed_at';
 	const { data, error } = await supabase.from(cisReturnsTable).select(columns).eq('organisation_id', organisationId);
-	if (isSchemaNotYetMigrated(error)) return filed;
 	if (error) throw error;
 	(data as FiledRow[]).forEach((row) => filed.set(row.tax_month, fromFiledRow(row)));
 	return filed;

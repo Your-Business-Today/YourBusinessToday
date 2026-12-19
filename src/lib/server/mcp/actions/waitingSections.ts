@@ -3,6 +3,7 @@ import { asksOfKind } from './describeAskSections';
 import type { GlobalTask } from '$lib/server/projects/getGlobalTaskPage';
 import type { InputWaiting } from './describeInputWaiting';
 import type { OwedTasks } from './owedTasks';
+import type { SaidToYou } from '$lib/server/saidToYou/saidToYouRecord';
 import type { TasklessGoal } from '$lib/server/goals/getTasklessGoalsRaisedBy';
 import type { Todo } from '$lib/server/todos/todoRecord';
 import type { WaitingOnMe } from './waitingOnMe';
@@ -12,6 +13,7 @@ export const waitingSectionKinds = {
 	tasklessGoals: 'tasklessGoals',
 	asks: 'asks',
 	nothingAsked: 'nothingAsked',
+	saidToYou: 'saidToYou',
 	documentInput: 'documentInput',
 	todos: 'todos',
 	assigned: 'assigned',
@@ -27,6 +29,7 @@ export type WaitingSection =
 	| { kind: 'tasklessGoals'; goals: TasklessGoal[] }
 	| { kind: 'asks'; askKind: AskKind; waiting: WaitingQuestions }
 	| { kind: 'nothingAsked' }
+	| { kind: 'saidToYou'; said: SaidToYou[] }
 	| { kind: 'documentInput'; inputs: InputWaiting[] }
 	| { kind: 'todos'; todos: Todo[] }
 	| { kind: OwedTaskKind; owed: OwedTasks; tasks: GlobalTask[] }
@@ -34,12 +37,14 @@ export type WaitingSection =
 
 /**
  * The sections of one share of what waits on a person, in the one order both the connector and the site
- * keep: goals raised with no task, the asks by kind, input asked on documents, to-dos, then the tasks.
+ * keep: goals raised with no task, the asks by kind, what was said to them and not yet seen, input asked on
+ * documents, to-dos, then the tasks.
  */
 export function waitingSectionsOf(share: WaitingOnMe): WaitingSection[] {
 	return [
 		...tasklessGoalSections(share.goals),
 		...askingSections(share.waiting),
+		...saidToYouSections(share.saidToYou),
 		...documentInputSections(share.documentInput),
 		{ kind: waitingSectionKinds.todos, todos: share.todos },
 		...owedTaskSections(share.owed)
@@ -59,6 +64,11 @@ function askingSections(waiting: WaitingQuestions): WaitingSection[] {
 		if (questions.length === 0) return [];
 		return [{ kind: waitingSectionKinds.asks, askKind, waiting: { ...waiting, questions } }];
 	});
+}
+
+function saidToYouSections(said: SaidToYou[]): WaitingSection[] {
+	if (said.length === 0) return [];
+	return [{ kind: waitingSectionKinds.saidToYou, said }];
 }
 
 function documentInputSections(inputs: InputWaiting[]): WaitingSection[] {

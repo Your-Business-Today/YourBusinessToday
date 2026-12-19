@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import { reminderAnswerRefusal, validateReminderAnswer } from '$lib/data/tradeReady/account/reminderAnswers';
-import { savedFromText } from '$lib/data/tradeReady/account/tradeReadySaveRules';
+import { parsedJsonOrNull } from '$lib/data/jsonText';
 import { requireUser } from '$lib/server/auth/requireUser';
 import { saveTradeReadyFor } from '$lib/server/tradeReady/saveTradeReady';
 import { setTradeReadyRemindersFor } from '$lib/server/tradeReady/setTradeReadyReminders';
@@ -12,7 +12,7 @@ export const actions: Actions = {
 	save: async ({ locals, request }) => {
 		const { id } = await requireUser(locals);
 		const formData = await request.formData();
-		const saved = savedFromText(String(formData.get('saved') ?? ''));
+		const saved = parsedJsonOrNull(String(formData.get('saved') ?? ''));
 		const refusal = await saveTradeReadyFor(locals.supabase, id, saved, formData.get('language'));
 		if (refusal !== null) return fail(badRequestStatus, { message: refusal });
 		return { message: null };
