@@ -7,7 +7,7 @@ const otherTaskId = '00000000-0000-4000-8000-000000000001';
 function callerReaching(taskIds: string[]) {
 	const written: Record<string, unknown>[] = [];
 	const chain = (rows: unknown[]) => {
-		const query = { select: () => query, in: () => query, eq: () => query, delete: () => query, then: (done: (value: unknown) => void) => done({ data: rows, error: null }) };
+		const query = { select: () => query, in: () => query, eq: () => query, delete: () => query, update: () => query, then: (done: (value: unknown) => void) => done({ data: rows, error: null }) };
 		return query;
 	};
 	const from = vi.fn(() => ({ ...chain(taskIds.map((id) => ({ id }))), insert: async (row: Record<string, unknown>) => (written.push(row), { error: null }) }));

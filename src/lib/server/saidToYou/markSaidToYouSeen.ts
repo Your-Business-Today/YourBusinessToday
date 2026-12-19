@@ -1,4 +1,5 @@
 import { validateRecordId } from '$lib/data/isUuid';
+import { markSubjectNotificationsRead } from '$lib/server/notifications/markSubjectNotificationsRead';
 import type { SeenSubject } from '$lib/data/seenSubjectKey';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -18,12 +19,13 @@ export async function validateSeenSubjects(supabase: SupabaseClient, marking: Se
 	return `No ${unreached.subjectKind} ${unreached.subjectId} on a project you are on. Nothing was marked seen.`;
 }
 
-/** Marks each subject seen now for this account, so what was said there before now leaves their list. */
+/** Marks each subject seen now for this account, so what was said there before leaves their list and their bell. */
 export async function markSaidToYouSeen(supabase: SupabaseClient, marking: SeenMarking): Promise<string | null> {
 	const refusal = await validateSeenSubjects(supabase, marking);
 	if (refusal !== null) return refusal;
 	const seenAt = new Date().toISOString();
 	await Promise.all(marking.subjects.map((subject) => saveSighting(supabase, marking.accountId, subject, seenAt)));
+	await Promise.all(marking.subjects.map((subject) => markSubjectNotificationsRead(supabase, marking.accountId, subject.subjectKind, subject.subjectId)));
 	return null;
 }
 
