@@ -14,7 +14,7 @@ export function firstTermsAcceptedBy(acceptance: { name: string; role: string; a
 	return `Accepted on YBT's link by ${acceptance.name}, ${acceptance.role} on ${acceptance.acceptedOn}.`;
 }
 
-/** The first terms of version 1.1 of 15 December 2026, numbered in this order: version 1.0 with what is kept before acceptance added to point 2. */
+/** The first terms of version 1.2 of 19 December 2026, numbered in this order: version 1.1 with what was kept before acceptance deleted on a No in point 6. */
 export const firstTermsSections: LegalSection[] = [
 	{
 		heading: 'What this is for',
@@ -50,7 +50,7 @@ export const firstTermsSections: LegalSection[] = [
 	{
 		heading: 'If you do not go ahead',
 		paragraphs: [
-			'Choose No in your login, or end these terms by telling us. Then we delete everything we read and built from it within 30 days and send you a certificate of deletion. If you have not chosen within 60 days of seeing your roadmap, we treat it as a No. Copies in routine backups go when they expire, and these terms cover them until then.'
+			'Choose No in your login, or end these terms by telling us. Then we delete everything we read and built from it, and what we kept about you before you accepted, within 30 days and send you a certificate of deletion. If you have not chosen within 60 days of seeing your roadmap, we treat it as a No. Copies in routine backups go when they expire, and these terms cover them until then.'
 		]
 	},
 	{

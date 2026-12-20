@@ -2,7 +2,7 @@ import { attachmentLines } from './describeAttachments';
 import { taskTodoLines } from './describeTaskTodos';
 import { describeTaskEmails } from './describeFiledEmails';
 import { taskFamilyLines } from './describeTaskFamily';
-import { autocompleteSentence } from '$lib/data/autocomplete';
+import { taskAutocompleteLine } from './autocompleteTelling';
 import { buildableLine, complexityLine, storyLine } from './describeTaskWork';
 import { branchLine } from './describeBranch';
 import { fixCauseLines } from './repeatFixLines';
@@ -24,7 +24,7 @@ export type TaskWorkspace = NonNullable<Awaited<ReturnType<typeof loadTaskWorksp
 
 export const noSuchTask = 'No task has that id. Call read_task_queue or read_project to find it.';
 
-export function describeTask(workspace: TaskWorkspace): string {
+export function describeTask(workspace: TaskWorkspace, isStaff: boolean): string {
 	const { task, project } = workspace;
 	return [
 		headline(workspace),
@@ -40,7 +40,7 @@ export function describeTask(workspace: TaskWorkspace): string {
 		designReviewLine(task.designReview ?? null),
 		complexityLine(task),
 		branchLine(task),
-		autocompleteSentence(task.autocompleteSetting, goalOf(workspace)?.isAutocomplete ?? null),
+		taskAutocompleteLine(task.autocompleteSetting, goalOf(workspace)?.isAutocomplete ?? null, isStaff),
 		...sequenceLines(workspace.sequence),
 		task.details === '' ? 'No details written yet.' : `Details: ${task.details}`,
 		...criterionLines(workspace.criteria),

@@ -45,7 +45,8 @@ export function describeProject(
 	goals: Goal[],
 	backlog: TaskTreeNode[],
 	lines: ProjectReadingLines,
-	facts: InternalItemFacts
+	facts: InternalItemFacts,
+	isStaff: boolean
 ): string {
 	return [
 		`${project.name} — ${projectStatusLabels[project.status]} (id: ${project.id})`,
@@ -54,7 +55,7 @@ export function describeProject(
 		codeLine(project, lines.cadenceLine),
 		databaseLine(project),
 		'',
-		...goalSectionLines(goals),
+		...goalSectionLines(goals, isStaff),
 		...backlogSideLines(backlog, goals, facts)
 	].join('\n').trimEnd();
 }

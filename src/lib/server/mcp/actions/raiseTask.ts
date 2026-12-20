@@ -5,7 +5,8 @@ import { newTaskRefusal } from '$lib/server/projects/newTaskRefusal';
 import { noSuchProject } from './describeProject';
 import { readOptionalText, readText } from '../actionTypes';
 import { readConnectorTaskSeed } from './connectorTaskSeed';
-import { autocompleteWord, isTaskAutocomplete } from '$lib/data/autocomplete';
+import { isTaskAutocomplete } from '$lib/data/autocomplete';
+import { raisedAutocompleteClause } from './autocompleteTelling';
 import { withRaiserAutocomplete } from '$lib/data/autocompleteStanding';
 import { readRequester } from './requestedByField';
 import { similarTasksRefusal } from './similarTasksRefusal';
@@ -50,8 +51,9 @@ export async function raiseTask(caller: McpCaller, input: Record<string, unknown
 	const raisedFix = { projectId: project.id, taskId, title: seed.title, causeClass: chosen.causeClass };
 	const repeatParagraph = await settleRaisedFix(caller.supabase, raisedFix);
 	const siblingsSentence = await shareAcrossTypeWhenAsked(caller, project, { taskId, seed }, sharing.isShared);
-	const autocomplete = autocompleteWord(isTaskAutocomplete(seed.autocomplete ?? null, null));
-	const raised = `"${seed.title}" added to ${project.name} with autocomplete ${autocomplete} (task id: ${taskId}).`;
+	const isAutocomplete = isTaskAutocomplete(seed.autocomplete ?? null, null);
+	const autocomplete = raisedAutocompleteClause(isAutocomplete, caller.isStaff);
+	const raised = `"${seed.title}" added to ${project.name}${autocomplete} (task id: ${taskId}).`;
 	return { taskId, sentence: `${raised}${placementSentence(seed, family)}${designRequestSentence(seed)}${siblingsSentence}${repeatParagraph}` };
 }
 

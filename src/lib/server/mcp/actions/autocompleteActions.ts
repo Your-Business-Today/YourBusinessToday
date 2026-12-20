@@ -25,8 +25,8 @@ import type { McpAction } from '../actionTypes';
 const autocompleteGuidance =
 	'Autocomplete lets an AI running on a schedule take the work through to a merged pull ' +
 	'request without asking anyone; turn it off where a person must give input first. Every ' +
-	'goal starts on. A person who turned it off is never overridden. Only staff can turn it on; ' +
-	'anyone can turn it off.';
+	'goal starts on. A person who turned it off is never overridden. It is how staff schedule ' +
+	'builds, so only staff are offered it.';
 
 const choiceList = Object.values(autocompleteChoices).join(', ');
 
@@ -34,7 +34,7 @@ export const autocompleteActions: McpAction[] = [
 	{
 		name: 'set_goal_autocomplete',
 		area: 'goals',
-		audience: 'everyone',
+		audience: 'staff',
 		isWrite: true,
 		summary:
 			'turn autocomplete on or off for a goal — its tasks follow it unless they have their own setting',
@@ -62,7 +62,7 @@ export const autocompleteActions: McpAction[] = [
 	{
 		name: 'set_task_autocomplete',
 		area: 'tasks',
-		audience: 'everyone',
+		audience: 'staff',
 		isWrite: true,
 		summary: 'turn autocomplete on or off for one task, or let it follow its goal',
 		guidance: autocompleteGuidance,

@@ -14,7 +14,7 @@ import type { McpAction } from '../actionTypes';
 export const registerReadAction: McpAction = {
 	name: 'read_autocomplete_register',
 	area: 'tasks',
-	audience: 'everyone',
+	audience: 'staff',
 	isWrite: false,
 	summary:
 		'the autocomplete register: how many open tasks each project lets scheduled AIs complete, ' +
