@@ -83,5 +83,5 @@
 
 <ProjectNewTaskModal bind:isOpen={isTaskModalOpen} parentTask={subtaskParent} sources={newTaskSources} />
 
-<TaskRowModals {dialogs} goals={data.goals} canTurnOnAutocomplete={data.canTurnOnAutocomplete} />
+<TaskRowModals {dialogs} goals={data.goals} />
 <TaskSheet />

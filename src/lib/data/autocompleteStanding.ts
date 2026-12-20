@@ -1,22 +1,14 @@
 import type { AutocompleteSetting } from './autocomplete';
 import { defaultDepartment, isDevelopment, type Department } from './department';
 
-export const staffOnlyAutocompleteRefusal =
-	'Only Your Business Today staff can turn autocomplete on; anyone can turn it off.';
+/**
+ * Autocomplete is how Your Business Today staff schedule builds, so it is staff's alone, everywhere:
+ * someone who is not staff is never shown it, on the site or through the connector, and cannot change
+ * it, on or off. The places it is shown and the doors that change it are listed in this file's test.
+ */
+export const staffOnlyAutocompleteRefusal = 'Autocomplete is how Your Business Today staff schedule builds, so only staff can change it.';
 
 const nonStaffAutocomplete: AutocompleteSetting = false;
-
-/**
- * Anyone may turn a task's autocomplete off. Turning it on, or handing it back to a goal that may be
- * on, is for staff alone.
- */
-export function canChooseTaskAutocomplete(setting: AutocompleteSetting, isStaff: boolean): boolean {
-	return isStaff || setting === nonStaffAutocomplete;
-}
-
-export function canSwitchGoalAutocomplete(isAutocomplete: boolean, isStaff: boolean): boolean {
-	return isStaff || !isAutocomplete;
-}
 
 /** Only a development task is built, so only a development task may be autocomplete or follow a goal that is. */
 export function canDepartmentAutocomplete(setting: AutocompleteSetting, department: Department): boolean {

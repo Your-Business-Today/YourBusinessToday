@@ -46,7 +46,7 @@
 	<title>Projects — Your Business Today</title>
 </svelte:head>
 
-<ProjectsPageHeader onNewProject={() => (isNewProjectModalOpen = true)} />
+<ProjectsPageHeader canSeeAutocomplete={data.canSeeAutocomplete} onNewProject={() => (isNewProjectModalOpen = true)} />
 
 <div class={workspaceBodyClasses}>
 	<FormOutcomeNote message={form?.message} />

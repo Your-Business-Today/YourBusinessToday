@@ -31,6 +31,7 @@ export type TaskRowActions = TaskRowHandlers & {
 	standingFor: (taskId: string) => SequenceStanding | null;
 	lifecycleFor: (taskId: string) => LifecycleBadge | null;
 	buildModelFor: (task: TaskTreeNode) => BuildModel | null;
+	canSeeAutocomplete: boolean;
 };
 
 export type TaskRowSources = {
@@ -43,6 +44,7 @@ export type TaskRowSources = {
 	lifecycleByTask: Record<string, LifecycleBadge>;
 	buildModels: BuildModel[];
 	viewerId: string;
+	canSeeAutocomplete: boolean;
 };
 
 export function createTaskRowActions(
@@ -52,6 +54,7 @@ export function createTaskRowActions(
 	const nameOf = accountNameLookup(sources.people);
 	return {
 		...handlers,
+		canSeeAutocomplete: sources.canSeeAutocomplete,
 		goalTitleFor: (goalId) => sources.goals.find((goal) => goal.id === goalId)?.title ?? null,
 		isAutocomplete: (task) => isTaskAutocomplete(task.autocompleteSetting, goalAutocomplete(sources.goals, task.goalId)),
 		assigneesFor: (taskId) => {

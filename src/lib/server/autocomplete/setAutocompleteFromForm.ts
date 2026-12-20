@@ -4,11 +4,7 @@ import { findTaskOnProject, taskOnProjectRequired } from '$lib/server/projects/f
 import { setGoalAutocomplete } from '$lib/server/goals/setGoalAutocomplete';
 import { setTaskAutocomplete } from '$lib/server/projects/setTaskAutocomplete';
 import { getGoal } from '$lib/server/goals/getGoal';
-import {
-	canChooseTaskAutocomplete,
-	canSwitchGoalAutocomplete,
-	staffOnlyAutocompleteRefusal
-} from '$lib/data/autocompleteStanding';
+import { staffOnlyAutocompleteRefusal } from '$lib/data/autocompleteStanding';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 type FormAnswer = ActionFailure<{ message: string }> | { message?: string };
@@ -20,11 +16,11 @@ export async function setTaskAutocompleteFromForm(
 	formData: FormData,
 	isStaff: boolean
 ): Promise<FormAnswer> {
+	if (!isStaff) return fail(403, { message: staffOnlyAutocompleteRefusal });
 	const task = await findTaskOnProject(supabase, formData, projectId);
 	if (task === null) return fail(400, { message: taskOnProjectRequired });
 	const setting = validateAutocompleteChoice(formData.get('autocomplete'));
 	if (setting === undefined) return fail(400, { message: autocompleteChoiceRefusal });
-	if (!canChooseTaskAutocomplete(setting, isStaff)) return fail(403, { message: staffOnlyAutocompleteRefusal });
 	await setTaskAutocomplete(supabase, task.id, setting);
 	return {};
 }
@@ -37,12 +33,12 @@ export async function setGoalAutocompleteFromForm(
 	formData: FormData,
 	isStaff: boolean
 ): Promise<FormAnswer> {
+	if (!isStaff) return fail(403, { message: staffOnlyAutocompleteRefusal });
 	const goal = await getGoal(supabase, goalId);
 	if (goal === null || goal.projectId !== projectId) {
 		return fail(400, { message: 'A goal on this project is required.' });
 	}
 	const isAutocomplete = formData.get('isAutocomplete') === 'true';
-	if (!canSwitchGoalAutocomplete(isAutocomplete, isStaff)) return fail(403, { message: staffOnlyAutocompleteRefusal });
 	await setGoalAutocomplete(supabase, goal.id, isAutocomplete);
 	const word = isAutocomplete ? 'on' : 'off';
 	return { message: `Autocomplete is ${word} for this goal and every task that follows it.` };

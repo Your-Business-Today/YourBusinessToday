@@ -38,7 +38,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		messages: withAuthorNames(workspace.messages, workspace.accounts),
 		raisedByName: accountNameLookup(workspace.accounts)(task.createdBy),
 		attachments: withUploaderNames(workspace.attachments, workspace.people),
-		canTurnOnAutocomplete: await isStaffMember(locals),
+		canSeeAutocomplete: await isStaffMember(locals),
 		viewerId: user.id
 	};
 };

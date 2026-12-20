@@ -39,8 +39,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		readConfirmedMapOfGoal(goal),
 		readWorkflowOfGoal(goal)
 	]);
-	const canTurnOnAutocomplete = await isStaffMember(locals);
-	return { goal, project, tasks, people, lifecycleSteps, canTurnOnAutocomplete, mapOrigin, workflow, ...conversation };
+	const canSeeAutocomplete = await isStaffMember(locals);
+	return { goal, project, tasks, people, lifecycleSteps, canSeeAutocomplete, mapOrigin, workflow, ...conversation };
 };
 
 export const actions: Actions = {
