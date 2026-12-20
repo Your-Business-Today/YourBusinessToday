@@ -1,3 +1,4 @@
+import { autocompleteRegisterAgreement } from './autocompleteRegister';
 import { projectDocumentAgreement } from './documentSigning';
 import { ideasAgreement } from './ideas';
 import { myBoardAgreement } from './myBoard';
@@ -10,7 +11,7 @@ import { projectSiteMapAgreement } from './projectSiteMap';
 import { projectsAgreement } from './projects';
 import type { PageAgreement } from './pageAgreement';
 
-/** The projects list, the person's own board of every project, a project's board, goals, deploys, errors, site map, staged work and documents, and ideas. */
+/** The projects list, the person's own board of every project, a project's board, goals, deploys, errors, site map, staged work and documents, ideas, and the autocomplete register. */
 export const projectAgreements: PageAgreement[] = [
 	projectsAgreement,
 	projectBoardAgreement,
@@ -21,5 +22,6 @@ export const projectAgreements: PageAgreement[] = [
 	projectStagedAgreement,
 	projectDocumentAgreement,
 	ideasAgreement,
-	myBoardAgreement
+	myBoardAgreement,
+	autocompleteRegisterAgreement
 ];
