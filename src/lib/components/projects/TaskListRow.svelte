@@ -60,6 +60,7 @@
 		{isDone}
 		goalTitle={actions.goalTitleFor(task.goalId)}
 		isAutocomplete={actions.isAutocomplete(task)}
+		canSeeAutocomplete={actions.canSeeAutocomplete}
 		lifecycle={actions.lifecycleFor(task.id)}
 		buildModel={actions.buildModelFor(task)}
 	/>

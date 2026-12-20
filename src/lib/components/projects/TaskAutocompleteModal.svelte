@@ -5,29 +5,21 @@
 	import TaskAutocompleteOption from './TaskAutocompleteOption.svelte';
 	import { FormTracker } from '$lib/client/formTracker.svelte';
 	import { autocompleteChoices, autocompleteSentence, choiceForSetting } from '$lib/data/autocomplete';
-	import { staffOnlyAutocompleteRefusal } from '$lib/data/autocompleteStanding';
 	import type { ProjectTask } from '$lib/server/projects/taskRecord';
 
 	let {
 		task,
 		isGoalAutocomplete,
-		canTurnOnAutocomplete,
 		isOpen = $bindable()
 	}: {
 		task: ProjectTask;
 		isGoalAutocomplete: boolean | null;
-		canTurnOnAutocomplete: boolean;
 		isOpen: boolean;
 	} = $props();
 
 	const tracker = new FormTracker({ doneNotice: 'Autocomplete changed' });
 	const currentChoice = $derived(choiceForSetting(task.autocompleteSetting));
-
-	const offeredChoices = $derived(
-		Object.values(autocompleteChoices).filter(
-			(choice) => canTurnOnAutocomplete || choice === autocompleteChoices.off
-		)
-	);
+	const offeredChoices = Object.values(autocompleteChoices);
 
 	$effect(() => {
 		if (!isOpen) tracker.reset();
@@ -41,9 +33,6 @@
 			When it is on, an AI running on a schedule may take this task through to a merged pull request
 			without asking. {autocompleteSentence(task.autocompleteSetting, isGoalAutocomplete)}
 		</p>
-		{#if !canTurnOnAutocomplete}
-			<p class="text-xs text-ink-subtle">{staffOnlyAutocompleteRefusal}</p>
-		{/if}
 		<FormErrorNote message={tracker.errorMessage} />
 		<WorkingNote isWorking={tracker.isSaving} />
 		<div class="grid grid-cols-3 gap-2" aria-busy={tracker.isSaving}>

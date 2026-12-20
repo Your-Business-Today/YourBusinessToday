@@ -6,12 +6,7 @@ import {
 	validateAutocompleteChoice,
 	validateGoalAutocompleteSwitch
 } from '$lib/data/autocomplete';
-import {
-	canChooseTaskAutocomplete,
-	canDepartmentAutocomplete,
-	canSwitchGoalAutocomplete,
-	staffOnlyAutocompleteRefusal
-} from '$lib/data/autocompleteStanding';
+import { canDepartmentAutocomplete, staffOnlyAutocompleteRefusal } from '$lib/data/autocompleteStanding';
 import { onlyDevelopmentIsAutocomplete } from '$lib/data/department';
 import { noSuchGoal } from './describeGoal';
 import { noSuchTask } from './describeTask';
@@ -54,7 +49,7 @@ export const autocompleteActions: McpAction[] = [
 			if (goal === null) return noSuchGoal;
 			const isAutocomplete = validateGoalAutocompleteSwitch(input.isAutocomplete);
 			if (isAutocomplete === undefined) return 'isAutocomplete is true or false.';
-			if (!canSwitchGoalAutocomplete(isAutocomplete, caller.isStaff)) return staffOnlyAutocompleteRefusal;
+			if (!caller.isStaff) return staffOnlyAutocompleteRefusal;
 			await setGoalAutocomplete(caller.supabase, goal.id, isAutocomplete);
 			return `"${goal.title}" is now autocomplete ${autocompleteWord(isAutocomplete)}.`;
 		}
@@ -75,7 +70,7 @@ export const autocompleteActions: McpAction[] = [
 			if (task === null) return noSuchTask;
 			const setting = validateAutocompleteChoice(readText(input, 'autocomplete'));
 			if (setting === undefined) return autocompleteChoiceRefusal;
-			if (!canChooseTaskAutocomplete(setting, caller.isStaff)) return staffOnlyAutocompleteRefusal;
+			if (!caller.isStaff) return staffOnlyAutocompleteRefusal;
 			if (!canDepartmentAutocomplete(setting, task.department)) return onlyDevelopmentIsAutocomplete;
 			await setTaskAutocomplete(caller.supabase, task.id, setting);
 			const goal = task.goalId === null ? null : await reachableGoal(caller, task.goalId);
