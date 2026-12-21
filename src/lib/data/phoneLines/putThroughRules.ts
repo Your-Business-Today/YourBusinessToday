@@ -1,6 +1,6 @@
 import { phoneLineFields, phoneLineLimits, phoneLinePatterns } from './phoneLineLimits';
 import { phoneLineRefusals } from './phoneLineRefusals';
-import { givenText, lineCodeRefusal, mailboxRefusal, nameRefusal, numberRefusal } from './phoneLineRules';
+import { givenText, lineCodeRefusal, mailboxRefusal, nameRefusal, numberRefusal, yesOrNoOf } from './phoneLineRules';
 
 /** Someone to put callers through to on a line; putThroughId is null when they are being added. */
 export type PutThroughGiven = {
@@ -28,14 +28,6 @@ function putThroughIdRefusal(putThroughId: string): string | null {
 	return phoneLinePatterns.uuid.test(putThroughId) ? null : phoneLineRefusals.putThroughNotKnown;
 }
 
-const answersMeaningYes = ['on', 'true'];
-const answersMeaningNo = ['', 'false'];
-
-function isRungFirstOf(answer: string): boolean | null {
-	if (answersMeaningYes.includes(answer)) return true;
-	return answersMeaningNo.includes(answer) ? false : null;
-}
-
 function teamRefusal(team: string): string | null {
 	const fits = team.length <= phoneLineLimits.longestTeam && phoneLinePatterns.team.test(team);
 	return fits ? null : phoneLineRefusals.teamNotAWord;
@@ -44,7 +36,7 @@ function teamRefusal(team: string): string | null {
 /** The put-through person checked against their columns, or the sentence saying what does not fit. */
 export function validatePutThroughPerson(given: Record<string, string>): PutThroughGiven | string {
 	const putThroughId = givenText(given, phoneLineFields.putThroughId);
-	const isRungFirst = isRungFirstOf(givenText(given, phoneLineFields.isRungFirst));
+	const isRungFirst = yesOrNoOf(givenText(given, phoneLineFields.isRungFirst));
 	if (isRungFirst === null) return phoneLineRefusals.isRungFirstNotYesOrNo;
 	const person = {
 		lineCode: givenText(given, phoneLineFields.lineCode),

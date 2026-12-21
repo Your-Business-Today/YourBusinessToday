@@ -9,6 +9,15 @@ export function givenText(given: Record<string, string>, field: string): string 
 	return (given[field] ?? '').trim();
 }
 
+const answersMeaningYes = ['on', 'true'];
+const answersMeaningNo = ['', 'false'];
+
+/** A tick box or a true or false answer as yes or no; left out is no, anything else null. */
+export function yesOrNoOf(answer: string): boolean | null {
+	if (answersMeaningYes.includes(answer)) return true;
+	return answersMeaningNo.includes(answer) ? false : null;
+}
+
 export function lineCodeRefusal(lineCode: string): string | null {
 	const fits = lineCode.length <= phoneLineLimits.longestLineCode && phoneLinePatterns.lineCode.test(lineCode);
 	return fits ? null : phoneLineRefusals.lineCodeNotACode;

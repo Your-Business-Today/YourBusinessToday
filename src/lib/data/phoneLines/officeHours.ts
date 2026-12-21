@@ -10,6 +10,12 @@ function isWeekend(day: Date): boolean {
 	return weekday === Weekdays.saturday || weekday === Weekdays.sunday;
 }
 
+/** Whether the team is rung at a moment: a call-out line's at any hour on a day it is not closed, any other's while the office is open. */
+export function isTeamRungAt(ringing: PhoneLineRinging, closures: PhoneLineClosure[], moment: Date): boolean {
+	if (!ringing.isCallOutLine) return isOfficeOpen(ringing, closures, moment);
+	return !isClosedOn(closures, ukClockAt(moment).date);
+}
+
 /** Whether the office is open at a moment: Monday to Friday, between its hours on a UK clock, not a bank holiday and not a day the line is closed. */
 export function isOfficeOpen(ringing: PhoneLineRinging, closures: PhoneLineClosure[], moment: Date): boolean {
 	const clock = ukClockAt(moment);

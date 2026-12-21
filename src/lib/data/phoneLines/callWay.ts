@@ -1,5 +1,5 @@
 import type { PhoneLine } from './phoneLine';
-import { isOfficeOpen } from './officeHours';
+import { isTeamRungAt } from './officeHours';
 
 /** The way a call that reaches YBT goes: to the team first, or straight to the voice agent, and why. */
 export const CallWays = {
@@ -15,11 +15,11 @@ export function ringGroupOf(line: PhoneLine): string[] {
 	return line.putThroughPeople.filter((person) => person.isRungFirst).map((person) => person.number);
 }
 
-/** How a call to the line goes at a moment: the agent alone when the line rings nobody first, else by the office's hours. */
+/** How a call to the line goes at a moment: the agent alone when the line rings nobody first, else by when its team is rung. */
 export function wayForCall(line: PhoneLine, moment: Date): CallWay {
 	const { ringing, closures } = line;
 	const ringGroup = ringGroupOf(line);
 	const isRingingSetUp = ringing.ringSeconds !== null && ringGroup.length > 0;
 	if (!isRingingSetUp) return CallWays.agentOnly;
-	return isOfficeOpen(ringing, closures, moment) ? CallWays.rangTheTeam : CallWays.outOfHours;
+	return isTeamRungAt(ringing, closures, moment) ? CallWays.rangTheTeam : CallWays.outOfHours;
 }

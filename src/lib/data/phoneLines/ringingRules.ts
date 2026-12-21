@@ -1,7 +1,7 @@
 import type { PhoneLineRinging } from './phoneLine';
 import { phoneLineFields, phoneLineLimits, phoneLinePatterns } from './phoneLineLimits';
 import { phoneLineRefusals } from './phoneLineRefusals';
-import { givenText, lineCodeRefusal } from './phoneLineRules';
+import { givenText, lineCodeRefusal, yesOrNoOf } from './phoneLineRules';
 
 export type PhoneLineRingingGiven = PhoneLineRinging & { lineCode: string };
 
@@ -47,6 +47,8 @@ function idOrNothing(given: Record<string, string>, field: string): string | nul
 export function validatePhoneLineRinging(given: Record<string, string>): PhoneLineRingingGiven | string {
 	const ringSeconds = ringSecondsOf(givenText(given, phoneLineFields.ringSeconds));
 	if (ringSeconds === undefined) return phoneLineRefusals.ringSecondsOutOfRange;
+	const isCallOutLine = yesOrNoOf(givenText(given, phoneLineFields.isCallOutLine));
+	if (isCallOutLine === null) return phoneLineRefusals.isCallOutLineNotYesOrNo;
 	const ringing = {
 		lineCode: givenText(given, phoneLineFields.lineCode),
 		ringSeconds,
@@ -54,7 +56,8 @@ export function validatePhoneLineRinging(given: Record<string, string>): PhoneLi
 		closesAt: givenText(given, phoneLineFields.closesAt),
 		missedCallGreeting: givenText(given, phoneLineFields.missedCallGreeting),
 		voiceAgentNumberId: idOrNothing(given, phoneLineFields.voiceAgentNumberId),
-		voiceAgentAssistantId: idOrNothing(given, phoneLineFields.voiceAgentAssistantId)
+		voiceAgentAssistantId: idOrNothing(given, phoneLineFields.voiceAgentAssistantId),
+		isCallOutLine
 	};
 	const refusals = [
 		lineCodeRefusal(ringing.lineCode),
