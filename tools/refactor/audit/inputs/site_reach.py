@@ -16,6 +16,7 @@ import re
 
 from ..declarations import declaredFunctions
 from ..source_files import SourceFile, matchesAny
+from .command_type_coverage import readTypedSiteCoverage
 from .commands import NAME
 from .connector_reach import SHOWN_DOORS, Doors, Side, readDoors, withDoorsShown
 
@@ -75,6 +76,8 @@ def withToolsShown(command: dict, doors: Doors, connector: Side) -> dict:
 
 
 def readSiteCoverage(sourceFiles: list[SourceFile], entryGlobs: list[str], coverageRules: dict) -> dict | None:
+    if coverageRules.get("commandTypePatterns"):
+        return readTypedSiteCoverage(sourceFiles, entryGlobs, coverageRules)
     doors = readDoors(sourceFiles, entryGlobs, coverageRules)
     if doors is None:
         return None
