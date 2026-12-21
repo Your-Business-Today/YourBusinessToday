@@ -78,7 +78,7 @@
 		</div>
 		<TaskAside {task} {project} {goal} {assigneeNames} people={data.people}
 			participantIds={data.participantIds} lifecycleSteps={data.lifecycleSteps}
-			buildModels={data.buildModels} canTurnOnAutocomplete={data.canTurnOnAutocomplete} />
+			buildModels={data.buildModels} canSeeAutocomplete={data.canSeeAutocomplete} />
 	</div>
 </div>
 

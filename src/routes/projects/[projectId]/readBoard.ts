@@ -35,7 +35,7 @@ export function readBoard(locals: App.Locals, project: Project, url: URL) {
 		turnsByTask: taskIdsRead.then((taskIds) => getTaskTurns(supabase, taskIds)),
 		latestKitVersion: getLatestKitVersion(supabase),
 		organisations: getPickableOrganisations(supabase, project.organisationId),
-		canTurnOnAutocomplete: isStaffMember(locals),
+		canSeeAutocomplete: isStaffMember(locals),
 		people: getPeopleOnProject(supabase, project.id),
 		buildBoard: buildFactsRead.then(buildBoardOf),
 		stagedTaskCount: countStagedTasks(supabase, project.id),

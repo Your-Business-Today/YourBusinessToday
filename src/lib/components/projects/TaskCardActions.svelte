@@ -31,7 +31,9 @@
 		{@render menuItem('Change goal…', actions.onChangeGoal)}
 		{#if isBuiltWork}
 			{@render menuItem('Story points…', actions.onChangeStoryPoints)}
-			{@render menuItem('Autocomplete…', actions.onChangeAutocomplete)}
+			{#if actions.canSeeAutocomplete}
+				{@render menuItem('Autocomplete…', actions.onChangeAutocomplete)}
+			{/if}
 		{/if}
 		{@render menuItem('Add subtask…', actions.onAddSubtask)}
 		<a href={editHref} role="menuitem" class={menuItemClasses}>Edit…</a>

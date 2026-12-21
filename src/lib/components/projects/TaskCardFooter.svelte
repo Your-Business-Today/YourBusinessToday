@@ -14,6 +14,7 @@
 		isDone,
 		goalTitle,
 		isAutocomplete,
+		canSeeAutocomplete,
 		lifecycle,
 		buildModel
 	}: {
@@ -21,12 +22,14 @@
 		isDone: boolean;
 		goalTitle: string | null;
 		isAutocomplete: boolean;
+		canSeeAutocomplete: boolean;
 		lifecycle: LifecycleBadge | null;
 		buildModel: BuildModel | null;
 	} = $props();
 
 	const hasBranch = $derived(task.branchName !== '');
 	const isBuiltWork = $derived(!isInternalWork(task.department));
+	const isNotAutocompleteShown = $derived(canSeeAutocomplete && !isAutocomplete);
 	const chipClasses = 'rounded border border-line px-2 py-0.5 font-display text-xs text-ink-subtle';
 </script>
 
@@ -41,7 +44,7 @@
 		<span title="Story points — how big the task is" class={`whitespace-nowrap ${chipClasses}`}>
 			{task.storyPoints} pts
 		</span>
-		{#if !isAutocomplete}
+		{#if isNotAutocompleteShown}
 			<span title="Autocomplete is off — a person gives input before an AI completes it" class={`whitespace-nowrap ${chipClasses}`}>
 				Not autocomplete
 			</span>

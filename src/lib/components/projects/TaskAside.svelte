@@ -21,7 +21,7 @@
 		participantIds,
 		lifecycleSteps,
 		buildModels,
-		canTurnOnAutocomplete
+		canSeeAutocomplete
 	}: {
 		task: ProjectTask;
 		project: ComponentProps<typeof TaskBranchPanel>['project'];
@@ -31,12 +31,12 @@
 		participantIds: Participants['participantIds'];
 		lifecycleSteps: LifecycleStep[];
 		buildModels: BuildModel[];
-		canTurnOnAutocomplete: boolean;
+		canSeeAutocomplete: boolean;
 	} = $props();
 </script>
 
 <aside class="flex min-w-0 flex-col gap-4">
-	<TaskFactsPanel {task} {goal} {assigneeNames} {buildModels} {canTurnOnAutocomplete} />
+	<TaskFactsPanel {task} {goal} {assigneeNames} {buildModels} {canSeeAutocomplete} />
 	<TaskComplexityPanel {task} />
 	<TaskBranchPanel {task} {project} />
 	<LifecyclePanel steps={lifecycleSteps} repositoryUrl={project.repositoryUrl} />

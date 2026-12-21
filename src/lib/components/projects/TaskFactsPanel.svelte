@@ -15,13 +15,13 @@
 		goal,
 		assigneeNames,
 		buildModels,
-		canTurnOnAutocomplete
+		canSeeAutocomplete
 	}: {
 		task: ProjectTask;
 		goal: Goal | null;
 		assigneeNames: string[];
 		buildModels: BuildModel[];
-		canTurnOnAutocomplete: boolean;
+		canSeeAutocomplete: boolean;
 	} = $props();
 
 	const queueLabel = $derived(task.globalPriority === null ? '' : ` · queue ${task.globalPriority}`);
@@ -53,5 +53,7 @@
 			{/if}
 		</dd>
 	</dl>
-	<TaskAutocompleteFact {task} isGoalAutocomplete={goal?.isAutocomplete ?? null} {canTurnOnAutocomplete} />
+	{#if canSeeAutocomplete}
+		<TaskAutocompleteFact {task} isGoalAutocomplete={goal?.isAutocomplete ?? null} />
+	{/if}
 </DashboardPanel>

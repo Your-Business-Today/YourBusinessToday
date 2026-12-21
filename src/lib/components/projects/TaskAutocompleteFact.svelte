@@ -3,11 +3,7 @@
 	import { autocompleteSentence } from '$lib/data/autocomplete';
 	import type { ProjectTask } from '$lib/server/projects/taskRecord';
 
-	let {
-		task,
-		isGoalAutocomplete,
-		canTurnOnAutocomplete
-	}: { task: ProjectTask; isGoalAutocomplete: boolean | null; canTurnOnAutocomplete: boolean } = $props();
+	let { task, isGoalAutocomplete }: { task: ProjectTask; isGoalAutocomplete: boolean | null } = $props();
 
 	let isModalOpen = $state(false);
 </script>
@@ -24,4 +20,4 @@
 	</button>
 </div>
 
-<TaskAutocompleteModal {task} {isGoalAutocomplete} {canTurnOnAutocomplete} bind:isOpen={isModalOpen} />
+<TaskAutocompleteModal {task} {isGoalAutocomplete} bind:isOpen={isModalOpen} />

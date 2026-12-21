@@ -2,12 +2,14 @@
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import { headerButtonClasses, headerPrimaryButtonClasses } from '$lib/components/workspace/workspaceStyles';
 
-	let { onNewProject }: { onNewProject: () => void } = $props();
+	let { canSeeAutocomplete, onNewProject }: { canSeeAutocomplete: boolean; onNewProject: () => void } = $props();
 </script>
 
 <WorkspaceHeader crumbs={[]} title="Projects">
 	{#snippet actions()}
-		<a href="/projects/autocomplete" class={headerButtonClasses}>Autocomplete</a>
+		{#if canSeeAutocomplete}
+			<a href="/projects/autocomplete" class={headerButtonClasses}>Autocomplete</a>
+		{/if}
 		<a href="/projects/kit-versions" class={headerButtonClasses}>Kit versions</a>
 		<button type="button" onclick={onNewProject} class={headerPrimaryButtonClasses}>
 			New project
