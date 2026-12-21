@@ -3,7 +3,7 @@ import { twilioAccountSid, twilioAuthToken } from './telephonySecrets';
 const textDeadlineMilliseconds = 4000;
 
 /** One text to send: the number it goes to and what it says. */
-export type Text = { to: string; body: string };
+export type TextMessage = { to: string; body: string };
 
 function messagesAddress(accountSid: string): string {
 	return `https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`;
@@ -23,7 +23,7 @@ async function sendText(address: string, authorisation: string, message: URLSear
  * Sends each text from the line's own number through Twilio. A text that fails is let go: it never holds up or breaks
  * a call. Answers how many were sent; none until the Twilio account id and auth token are both set.
  */
-export async function sendTexts(from: string, texts: Text[]): Promise<number> {
+export async function sendTexts(from: string, texts: TextMessage[]): Promise<number> {
 	const accountSid = twilioAccountSid();
 	const authToken = twilioAuthToken();
 	if (accountSid === null || authToken === null) return 0;
