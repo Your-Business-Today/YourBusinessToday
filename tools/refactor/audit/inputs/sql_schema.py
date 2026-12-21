@@ -2,12 +2,15 @@
 
 An ALTER COLUMN that names a type (`TYPE varchar(500)`, `SET DATA TYPE text`, or SQL Server's bare `nvarchar(500)`)
 gives the column its new length; one that only sets or drops a default or a null constraint leaves the length alone.
+A check on a column's length, written on the column, as a table constraint or added later with ALTER TABLE ADD
+CONSTRAINT, limits that column too (column_limits.py).
 """
 from __future__ import annotations
 
 import re
 
-from .column_limits import columnKey, tableKey, textLimit
+from .bracketed import topLevelItems
+from .column_limits import checkedLimits, columnKey, tableKey, textLimit, tighterLimit
 
 TABLE_NAME = r"(?P<name>[\w.\"`\[\]]+)"
 CREATE_TABLE = re.compile(rf"create\s+table\s+(?:if\s+not\s+exists\s+)?{TABLE_NAME}\s*\((?P<body>.*?)\)\s*;", re.I | re.S)
@@ -17,29 +20,26 @@ ALTERED_ITEM_PREFIX = re.compile(r"^\s*(?:alter|modify)\s+(?:column\s+)?", re.I)
 TYPE_KEYWORD = r"(?:set\s+data\s+)?type\s+"
 NAMES_A_TYPE = re.compile(rf"^\s*[\w\"`\[\]]+\s+(?:{TYPE_KEYWORD})?(?!set\b|drop\b)\w+", re.I)
 CONSTRAINT_WORDS = {"constraint", "primary", "foreign", "unique", "check", "key", "index", "exclude"}
-ITEM_SEPARATOR = ","
 NAME_QUOTES = "\"`[]"
 
 
-def topLevelItems(body: str) -> list[str]:
-    items, depth, current = [], 0, ""
-    for character in body:
-        depth += {"(": 1, ")": -1}.get(character, 0)
-        if character == ITEM_SEPARATOR and depth == 0:
-            items.append(current)
-            current = ""
-            continue
-        current += character
-    return [*items, current]
+def declaredColumn(item: str) -> str | None:
+    words = item.split()
+    if not words or words[0].lower() in CONSTRAINT_WORDS:
+        return None
+    return columnKey(words[0].strip(NAME_QUOTES))
 
 
 def sqlColumns(body: str) -> dict[str, int | None]:
-    columns = {}
-    for item in topLevelItems(body):
-        words = item.split()
-        if not words or words[0].lower() in CONSTRAINT_WORDS:
-            continue
-        columns[columnKey(words[0].strip(NAME_QUOTES))] = textLimit(item)
+    columns: dict[str, int | None] = {}
+    items = topLevelItems(body)
+    for item in items:
+        column = declaredColumn(item)
+        if column:
+            columns[column] = textLimit(item)
+    for item in items:
+        for column, limit in checkedLimits(item).items():
+            columns[column] = tighterLimit(columns.get(column), limit)
     return columns
 
 

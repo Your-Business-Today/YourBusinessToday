@@ -1,87 +1,68 @@
 """The doors into the data: each entry point, the tables it writes through everything it reaches, and its checks.
 
-A door writes a table when it, or a file it reaches, matches a write pattern naming a table the schema declares.
-It is guarded when it, or a file it reaches, matches a validator pattern. A validator that names a column of the
-table it speaks for and allows it more characters than that column holds is a looser limit: the check and the
-schema have drifted. The table a validator speaks for is the one its own declaration names (subjects.py), never
-another table the door happens to reach, so a column name shared between tables — description, name, title —
-is compared with its own table's column, and the reading is the same on every run. A line that declares a
-property, names a member in a lambda or keys an object names that column alone; any other line names every
-identifier on it.
+A door writes a table when it, or a file it reaches, matches a write pattern naming a table the schema declares, and
+it writes the columns that write sets (written_columns.py) other than those the database fills itself
+(filled_columns.py). It is guarded when a validator it reaches checks what it writes: a validator line names a
+limited column the door writes, or, where it writes no limited column, any validator stands. A validator that
+checks only some other value — a company number beside a door that writes a client's name — guards nothing. A
+validator that allows a column more than it holds is a looser limit (looser_limits.py).
 """
 from __future__ import annotations
 
 import re
 
 from ..source_files import SourceFile, matchesAny
+from .column_limits import tableKey
+from .looser_limits import columnsNamed, looserLimits
 from .reach import Reach
-from .column_limits import columnKey, tableKey
 from .subjects import Subjects
-
-LIMIT_IN_VALIDATOR = re.compile(r"(?:\bmax|maxLength|MaxLength|MaximumLength|StringLength|Length)\s*(?:\(\s*|[:=]\s*)(?:\d+\s*,\s*)?(\d+)")
-NAME = re.compile(r"[A-Za-z_]\w*")
-COLUMN_DECLARED = [re.compile(r"\b(\w+)\s*\{\s*get\b"), re.compile(r"=>\s*\w+\.(\w+)"),
-                   re.compile(r"^\s*[\"']?(\w+)[\"']?\s*:")]
+from .written_columns import columnsSet
 
 
-def tablesWritten(sourceFile: SourceFile, writePatterns: list, schema: dict) -> set[str]:
+def columnsWritten(sourceFile: SourceFile, writePatterns: list, schema: dict, filledColumns: dict) -> dict[str, set[str]]:
     text = "\n".join(sourceFile.lines)
-    named = {tableKey(found.group("table")) for pattern in writePatterns for found in pattern.finditer(text)}
-    return {table for table in named if table in schema}
+    written: dict[str, set[str]] = {}
+    for write in (found for pattern in writePatterns for found in pattern.finditer(text)):
+        table = tableKey(write.group("table"))
+        if table in schema:
+            columns = columnsSet(text, write, schema[table]) - filledColumns.get(table, set())
+            written.setdefault(table, set()).update(columns)
+    return written
 
 
 def isValidator(sourceFile: SourceFile, validatorPatterns: list) -> bool:
     return any(pattern.search(line) for line in sourceFile.lines for pattern in validatorPatterns)
 
 
-def columnsNamed(line: str) -> set[str]:
-    declared = next((found for pattern in COLUMN_DECLARED if (found := pattern.search(line))), None)
-    if declared:
-        return {columnKey(declared.group(1))}
-    return {columnKey(name) for name in NAME.findall(line)}
+def limitedColumnsWritten(written: dict[str, set[str]], schema: dict) -> set[str]:
+    return {column for table, columns in written.items() for column in columns if schema[table].get(column)}
 
 
-def limitedColumnsNamed(line: str, columns: dict) -> list[str]:
-    return sorted(column for column in columnsNamed(line) if columns.get(column))
+def checksWhatItWrites(validators: list[SourceFile], limited: set[str]) -> bool:
+    if not limited:
+        return bool(validators)
+    return any(columnsNamed(line) & limited for validator in validators for line in validator.lines)
 
 
-def looserLimitsIn(validator: SourceFile, tableByLine: list[str | None], written: set[str], schema: dict) -> list[dict]:
-    found = []
-    for number, (line, table) in enumerate(zip(validator.lines, tableByLine), start=1):
-        if table not in written:
-            continue
-        allowed = LIMIT_IN_VALIDATOR.search(line)
-        if not allowed:
-            continue
-        allowedLength = int(allowed.group(1))
-        columns = schema[table]
-        found += [{"file": validator.relative, "line": number, "table": table, "column": column,
-                   "columnLimit": columns[column], "validatorLimit": allowedLength}
-                  for column in limitedColumnsNamed(line, columns) if allowedLength > columns[column]]
-    return found
-
-
-def looserLimits(validators: list[SourceFile], written: set[str], schema: dict, subjects: Subjects) -> list[dict]:
-    ordered = sorted(validators, key=lambda validator: validator.relative)
-    return [finding for validator in ordered
-            for finding in looserLimitsIn(validator, subjects.tableByLine(validator), written, schema)]
-
-
-def readDoor(door: SourceFile, reach: Reach, subjects: Subjects, patterns: dict, schema: dict) -> dict | None:
-    reached = reach.closure(door)
-    tables = set().union(*(tablesWritten(sourceFile, patterns["write"], schema) for sourceFile in reached))
-    if not tables:
+def readDoor(door: SourceFile, reach: Reach, subjects: Subjects, patterns: dict, schema: dict, filledColumns: dict) -> dict | None:
+    written: dict[str, set[str]] = {}
+    for sourceFile in reach.closure(door):
+        for table, columns in columnsWritten(sourceFile, patterns["write"], schema, filledColumns).items():
+            written.setdefault(table, set()).update(columns)
+    if not written:
         return None
-    validators = [sourceFile for sourceFile in reached if isValidator(sourceFile, patterns["validator"])]
-    return {"file": door.relative, "tables": sorted(tables), "isGuarded": bool(validators),
+    tables = set(written)
+    validators = [sourceFile for sourceFile in reach.closure(door) if isValidator(sourceFile, patterns["validator"])]
+    isGuarded = checksWhatItWrites(validators, limitedColumnsWritten(written, schema))
+    return {"file": door.relative, "tables": sorted(tables), "isGuarded": isGuarded,
             "looserLimits": looserLimits(validators, tables, schema, subjects)}
 
 
-def readDoors(sourceFiles: list[SourceFile], inputRules: dict, schema: dict) -> list[dict]:
+def readDoors(sourceFiles: list[SourceFile], inputRules: dict, schema: dict, filledColumns: dict | None = None) -> list[dict]:
     patterns = {"write": [re.compile(pattern, re.I) for pattern in inputRules.get("writePatterns", [])],
                 "validator": [re.compile(pattern) for pattern in inputRules.get("validatorPatterns", [])]}
     entryGlobs, exemptGlobs = inputRules.get("entryPointGlobs", []), inputRules.get("exemptGlobs", [])
     reach, subjects = Reach(sourceFiles), Subjects(sourceFiles, schema)
     doors = [sourceFile for sourceFile in sourceFiles if matchesAny(sourceFile.relative, entryGlobs) and not matchesAny(sourceFile.relative, exemptGlobs)]
-    readings = [readDoor(door, reach, subjects, patterns, schema) for door in doors]
+    readings = [readDoor(door, reach, subjects, patterns, schema, filledColumns or {}) for door in doors]
     return [reading for reading in readings if reading]

@@ -13,6 +13,7 @@ import re
 from dataclasses import dataclass
 
 from ..source_files import SourceFile, matchesAny
+from .command_type_coverage import readTypedConnectorCoverage
 from .commands import NAME, WHOLE_FILE, readCommands
 from .reach import TYPE_NAMED_FILES, Reach
 
@@ -85,6 +86,8 @@ def withDoorsShown(command: dict, side: Side) -> dict:
 
 
 def readConnectorCoverage(sourceFiles: list[SourceFile], entryGlobs: list[str], coverageRules: dict) -> dict | None:
+    if coverageRules.get("commandTypePatterns"):
+        return readTypedConnectorCoverage(sourceFiles, entryGlobs, coverageRules)
     doors = readDoors(sourceFiles, entryGlobs, coverageRules)
     if doors is None:
         return None

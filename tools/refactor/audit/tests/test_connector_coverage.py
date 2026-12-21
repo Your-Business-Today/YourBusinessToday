@@ -38,6 +38,14 @@ PACKAGE_TOOL = """
 import { fillPackage, readPackage } from '$lib/server/bidPackages/packageCommands';
 export const fillPackageTool = { name: 'fill_package', run: fillPackage };
 """
+SITE_ACTIONS = """
+import { actions as packages } from '../../../routes/packages/+page.server';
+export const siteActions = { fill_package: packages.fill, save_lines: packages.lines };
+"""
+PAGE_ACTION_TOOL = """
+import { siteActions } from '../siteActions';
+export const saveLinesTool = { name: 'save_lines', run: siteActions.save_lines };
+"""
 PAGE_THAT_WRITES = "export const actions = { save: ({ locals }) => locals.supabase.from('notes').insert({}) };"
 COMMANDS, PAGE = "src/lib/server/bidPackages/packageCommands.ts", "src/routes/packages/+page.server.ts"
 TOOL = "src/lib/server/mcp/tools/packageMcpTools.ts"
@@ -57,6 +65,12 @@ class ConnectorCoverageTest(unittest.TestCase):
         self.assertEqual(result["summary"], {"connectorFiles": 1, "siteCommands": 2, "commandsWithoutConnector": 1})
         missing = result["offenders"]["withoutConnector"][0]
         self.assertEqual((missing["file"], missing["name"], missing["reachedFrom"]), (COMMANDS, "saveLines", [PAGE]))
+
+    def test_a_tool_that_runs_the_page_action_reaches_its_commands(self) -> None:
+        siteActions = sourceFile("src/lib/server/mcp/siteActions.ts", SITE_ACTIONS)
+        tool = sourceFile("src/lib/server/mcp/tools/lineTools.ts", PAGE_ACTION_TOOL)
+        result = measured(site(sourceFile(TOOL, PACKAGE_TOOL), siteActions, tool))
+        self.assertEqual(result["offenders"]["withoutConnector"], [])
 
     def test_a_write_in_the_page_itself_is_out_of_the_connectors_reach(self) -> None:
         notesPage = "src/routes/notes/+page.server.ts"

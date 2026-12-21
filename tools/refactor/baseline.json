@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T09:33:32+00:00",
-  "kitVersion": "1.71.3",
+  "generatedAt": "2026-12-21T01:43:26+00:00",
+  "kitVersion": "1.73.9",
   "score": {
-    "overall": 95.5,
+    "overall": 94.2,
     "groups": [
       {
         "group": "Standard baseline checks",
@@ -26,12 +26,12 @@
       },
       {
         "group": "Input validation",
-        "score": 100.0,
+        "score": 77.8,
         "weight": 8
       },
       {
         "group": "Connector coverage",
-        "score": 66.0,
+        "score": 67.0,
         "weight": 16
       },
       {
@@ -50,7 +50,7 @@
         "unit": "files",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 10671,
+        "measuredAgainst": 10841,
         "score": 100.0
       },
       {
@@ -74,7 +74,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 15675,
+        "measuredAgainst": 15986,
         "score": 100.0
       },
       {
@@ -86,7 +86,7 @@
         "unit": "branches",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 14173,
+        "measuredAgainst": 14470,
         "score": 100.0
       },
       {
@@ -110,7 +110,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 392.71,
+        "measuredAgainst": 399.75,
         "score": 100.0
       },
       {
@@ -122,7 +122,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 13,
-        "measuredAgainst": 392.71,
+        "measuredAgainst": 399.75,
         "score": 99.8
       },
       {
@@ -134,7 +134,7 @@
         "unit": "components and functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 17277,
+        "measuredAgainst": 17604,
         "score": 100.0
       },
       {
@@ -146,7 +146,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 392.71,
+        "measuredAgainst": 399.75,
         "score": 100.0
       },
       {
@@ -158,7 +158,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 392.71,
+        "measuredAgainst": 399.75,
         "score": 100.0
       },
       {
@@ -170,7 +170,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 15675,
+        "measuredAgainst": 15986,
         "score": 100.0
       },
       {
@@ -182,7 +182,7 @@
         "unit": "predicted files",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 741,
+        "measuredAgainst": 755,
         "score": 100.0
       },
       {
@@ -205,7 +205,7 @@
         "unit": "branches",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 14173,
+        "measuredAgainst": 14470,
         "score": 100.0
       },
       {
@@ -217,7 +217,7 @@
         "unit": "branches",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 14173,
+        "measuredAgainst": 14470,
         "score": 100.0
       },
       {
@@ -229,7 +229,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 15675,
+        "measuredAgainst": 15986,
         "score": 100.0
       },
       {
@@ -241,7 +241,7 @@
         "unit": "widget slots",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 1924,
+        "measuredAgainst": 1959,
         "score": 100.0
       },
       {
@@ -252,9 +252,9 @@
         "zeroAt": 0.5,
         "unit": "write doors",
         "isMeasured": true,
-        "offenders": 0,
-        "measuredAgainst": 745,
-        "score": 100.0
+        "offenders": 84,
+        "measuredAgainst": 758,
+        "score": 77.8
       },
       {
         "key": "commandsWithoutConnector",
@@ -264,9 +264,9 @@
         "zeroAt": 0.5,
         "unit": "site commands",
         "isMeasured": true,
-        "offenders": 36,
-        "measuredAgainst": 392,
-        "score": 81.6
+        "offenders": 35,
+        "measuredAgainst": 401,
+        "score": 82.5
       },
       {
         "key": "commandsWithoutSite",
@@ -277,8 +277,8 @@
         "unit": "connector commands",
         "isMeasured": true,
         "offenders": 131,
-        "measuredAgainst": 529,
-        "score": 50.5
+        "measuredAgainst": 539,
+        "score": 51.4
       },
       {
         "key": "storyFindings",
@@ -297,17 +297,17 @@
     "fileLength": {
       "limit": 100,
       "filesOverLimit": 0,
-      "totalFiles": 10671,
-      "totalLines": 392712,
+      "totalFiles": 10841,
+      "totalLines": 399751,
       "worstFileLines": 0,
       "worstFileTimesOverLimit": 0.0
     },
     "functionShape": {
       "limit": 30,
       "functionsOverLimit": 0,
-      "totalFunctions": 15675,
+      "totalFunctions": 15986,
       "elseBlocks": 0,
-      "ifBlocks": 14173,
+      "ifBlocks": 14470,
       "measurementIsHeuristic": true
     },
     "functionNames": {
@@ -320,14 +320,14 @@
       "measurementIsHeuristic": true
     },
     "duplication": {
-      "clones": 27,
-      "duplicatedLines": 226,
-      "totalLines": 400018,
+      "clones": 29,
+      "duplicatedLines": 247,
+      "totalLines": 407163,
       "duplicatedPercentage": 0.06
     },
     "naming": {
-      "bannedAbbreviationHits": 294,
-      "unprefixedBooleans": 38
+      "bannedAbbreviationHits": 309,
+      "unprefixedBooleans": 42
     },
     "comments": {
       "explanatoryCommentLines": 0,
@@ -342,7 +342,7 @@
     "prose": {
       "longMemberChainLines": 0,
       "deeplyIndentedLines": 0,
-      "overlongLines": 2636,
+      "overlongLines": 2718,
       "measurementIsHeuristic": true
     },
     "conditions": {
@@ -352,11 +352,11 @@
     },
     "orphans": {
       "orphanFunctions": 0,
-      "functionsExamined": 15675
+      "functionsExamined": 15986
     },
     "designPatterns": {
-      "roleFamilies": 450,
-      "predictedFiles": 741,
+      "roleFamilies": 452,
+      "predictedFiles": 755,
       "predictedFilesMissing": 0,
       "entities": 0,
       "entitiesOutOfRange": 0,
@@ -364,19 +364,19 @@
       "measurementIsHeuristic": true
     },
     "inventory": {
-      "pages": 287,
-      "components": 1602,
+      "pages": 294,
+      "components": 1618,
       "orphanComponents": 0,
       "averagePageLines": 35
     },
     "siteDefinition": {
-      "routes": 286,
-      "views": 1894,
-      "siteComponents": 1589,
+      "routes": 293,
+      "views": 1917,
+      "siteComponents": 1605,
       "catalogue": 14,
-      "widgetUsages": 1924,
+      "widgetUsages": 1959,
       "handRolledElements": 0,
-      "widgetSlots": 1924,
+      "widgetSlots": 1959,
       "viewsWithHandRolled": 0,
       "boxedContentWidgets": 0,
       "designSheets": 9,
@@ -384,34 +384,34 @@
       "brandCheckedAt": "never"
     },
     "inputValidation": {
-      "schemaTables": 414,
-      "limitedColumns": 0,
-      "writeDoors": 745,
-      "unvalidatedDoors": 0,
+      "schemaTables": 422,
+      "limitedColumns": 505,
+      "writeDoors": 758,
+      "unvalidatedDoors": 84,
       "looserLimits": 0
     },
     "connectorCoverage": {
-      "connectorFiles": 1112,
-      "siteCommands": 392,
-      "commandsWithoutConnector": 36
+      "connectorFiles": 1129,
+      "siteCommands": 401,
+      "commandsWithoutConnector": 35
     },
     "siteCoverage": {
-      "connectorCommands": 529,
+      "connectorCommands": 539,
       "commandsWithoutSite": 131
     },
     "story": {
       "skipped": "no readability reading yet: say \"Run the readability test\" to take one"
     },
     "fileAreas": {
-      "totalFiles": 11655,
-      "backend": 3068,
-      "frontend": 2293,
-      "shared": 2289,
-      "tests": 2022,
-      "api": 1165,
-      "database": 431,
+      "totalFiles": 11835,
+      "backend": 3124,
+      "frontend": 2317,
+      "shared": 2314,
+      "tests": 2066,
+      "api": 1186,
+      "database": 439,
       "tooling": 203,
-      "docs": 164,
+      "docs": 166,
       "infrastructure": 20
     }
   },
@@ -421,8 +421,8 @@
       "summary": {
         "limit": 100,
         "filesOverLimit": 0,
-        "totalFiles": 10671,
-        "totalLines": 392712,
+        "totalFiles": 10841,
+        "totalLines": 399751,
         "worstFileLines": 0,
         "worstFileTimesOverLimit": 0.0
       },
@@ -433,9 +433,9 @@
       "summary": {
         "limit": 30,
         "functionsOverLimit": 0,
-        "totalFunctions": 15675,
+        "totalFunctions": 15986,
         "elseBlocks": 0,
-        "ifBlocks": 14173,
+        "ifBlocks": 14470,
         "measurementIsHeuristic": true
       },
       "offenders": []
@@ -460,8 +460,8 @@
     "naming": {
       "name": "naming",
       "summary": {
-        "bannedAbbreviationHits": 294,
-        "unprefixedBooleans": 38
+        "bannedAbbreviationHits": 309,
+        "unprefixedBooleans": 42
       },
       "offenders": {
         "abbreviations": [
@@ -520,6 +520,14 @@
           {
             "file": "src/lib/server/admin/accountStandingActions.test.ts",
             "line": 7
+          },
+          {
+            "file": "src/lib/server/autocomplete/setAutocompleteFromForm.test.ts",
+            "line": 13
+          },
+          {
+            "file": "src/lib/server/autocomplete/setAutocompleteFromForm.test.ts",
+            "line": 14
           },
           {
             "file": "src/lib/server/backgroundRuns/knockWatchDoor.test.ts",
@@ -656,14 +664,6 @@
           {
             "file": "src/lib/server/chat/postChatMessageWithFiles.test.ts",
             "line": 30
-          },
-          {
-            "file": "src/lib/server/chat/readChatRoomAsAsked.test.ts",
-            "line": 14
-          },
-          {
-            "file": "src/lib/server/chat/readChatRoomAsAsked.test.ts",
-            "line": 24
           }
         ],
         "booleans": [
@@ -709,7 +709,7 @@
           },
           {
             "file": "src/lib/data/books/billingScheduleDraft.ts",
-            "line": 15,
+            "line": 16,
             "name": "sendsByItself"
           },
           {
@@ -721,6 +721,11 @@
             "file": "src/lib/data/projectDetailsRules.ts",
             "line": 24,
             "name": "deploysOnMerge"
+          },
+          {
+            "file": "src/lib/data/receptionistMinutes/minutesLineRules.ts",
+            "line": 5,
+            "name": "buysReceptionistMinutes"
           },
           {
             "file": "src/lib/data/staff/leave/leaveSettings.ts",
@@ -774,8 +779,18 @@
           },
           {
             "file": "src/lib/server/books/billingScheduleRecord.ts",
-            "line": 17,
+            "line": 7,
+            "name": "buysReceptionistMinutes"
+          },
+          {
+            "file": "src/lib/server/books/billingScheduleRecord.ts",
+            "line": 20,
             "name": "sends_by_itself"
+          },
+          {
+            "file": "src/lib/server/books/billingScheduleRecord.ts",
+            "line": 26,
+            "name": "buys_receptionist_minutes"
           },
           {
             "file": "src/lib/server/books/cashflowWeeks/booksToWeek.ts",
@@ -856,6 +871,11 @@
             "file": "src/lib/server/watch/watchRunsDatabase.fixture.ts",
             "line": 20,
             "name": "ascending"
+          },
+          {
+            "file": "src/lib/components/organisations/billing/BillingScheduleLineRow.svelte",
+            "line": 26,
+            "name": "offersMinutesLine"
           }
         ]
       }
@@ -940,7 +960,7 @@
       "summary": {
         "longMemberChainLines": 0,
         "deeplyIndentedLines": 0,
-        "overlongLines": 2636,
+        "overlongLines": 2718,
         "measurementIsHeuristic": true
       },
       "offenders": {
@@ -1088,14 +1108,6 @@
             "line": 32
           },
           {
-            "file": "src/lib/components/organisations/organisationOverviewTabs.test.ts",
-            "line": 4
-          },
-          {
-            "file": "src/lib/components/organisations/organisationPages.ts",
-            "line": 1
-          },
-          {
             "file": "src/lib/components/organisations/workflowMap/workflowMapTabs.ts",
             "line": 46
           },
@@ -1113,7 +1125,7 @@
           },
           {
             "file": "src/lib/components/site/lineIcons.ts",
-            "line": 56
+            "line": 61
           },
           {
             "file": "src/lib/components/staff/payBooksWords.ts",
@@ -1146,6 +1158,14 @@
           {
             "file": "src/lib/data/approachRanking/readyOrder.test.ts",
             "line": 45
+          },
+          {
+            "file": "src/lib/data/approachRanking/readyRanking.ts",
+            "line": 43
+          },
+          {
+            "file": "src/lib/data/approachRanking/readyRanking.ts",
+            "line": 57
           }
         ]
       }
@@ -1166,15 +1186,15 @@
       "name": "orphans",
       "summary": {
         "orphanFunctions": 0,
-        "functionsExamined": 15675
+        "functionsExamined": 15986
       },
       "offenders": []
     },
     "designPatterns": {
       "name": "designPatterns",
       "summary": {
-        "roleFamilies": 450,
-        "predictedFiles": 741,
+        "roleFamilies": 452,
+        "predictedFiles": 755,
         "predictedFilesMissing": 0,
         "entities": 0,
         "entitiesOutOfRange": 0,
@@ -1184,29 +1204,29 @@
       "offenders": {
         "roleFamilies": {
           "+layout.server.ts": 15,
-          "+page.server.ts": 269,
-          "+page.svelte": 287,
-          "+server.ts": 57,
+          "+page.server.ts": 275,
+          "+page.svelte": 294,
+          "+server.ts": 61,
           "absence": 9,
-          "access": 17,
+          "access": 19,
           "account": 13,
           "accounts": 14,
           "action": 43,
-          "actions": 449,
-          "address": 17,
+          "actions": 456,
+          "address": 18,
           "addresses": 7,
           "adverts": 4,
           "agreed": 11,
           "agreements": 4,
           "allowance": 5,
-          "answer": 23,
+          "answer": 24,
           "answers": 28,
           "api": 4,
           "approach": 8,
           "approaches": 7,
           "approval": 12,
           "approvers": 5,
-          "archive": 7,
+          "archive": 8,
           "arrivals": 4,
           "asked": 8,
           "at": 5,
@@ -1220,7 +1240,7 @@
           "bill": 4,
           "billing": 6,
           "blueprint": 5,
-          "board": 11,
+          "board": 16,
           "body": 9,
           "books": 6,
           "bounds": 4,
@@ -1233,11 +1253,11 @@
           "button": 19,
           "by": 4,
           "calendar": 5,
-          "call": 5,
-          "calls": 4,
+          "call": 6,
+          "calls": 8,
           "campaign": 4,
           "candidates": 4,
-          "card": 42,
+          "card": 43,
           "cashflow": 6,
           "catalogue": 6,
           "cell": 20,
@@ -1302,13 +1322,13 @@
           "document": 24,
           "documents": 13,
           "domain": 9,
-          "door": 9,
+          "door": 10,
           "doors": 4,
           "download": 4,
           "draft": 12,
           "due": 7,
-          "email": 48,
-          "emails": 6,
+          "email": 51,
+          "emails": 7,
           "entries": 17,
           "entry": 24,
           "error": 5,
@@ -1333,12 +1353,12 @@
           "finding": 5,
           "findings": 6,
           "firm": 7,
-          "fixture": 86,
-          "fixtures": 29,
+          "fixture": 87,
+          "fixtures": 30,
           "folders": 6,
           "footer": 5,
           "for": 15,
-          "form": 199,
+          "form": 203,
           "forms": 5,
           "found": 4,
           "frame": 5,
@@ -1347,7 +1367,7 @@
           "geometry": 4,
           "given": 8,
           "goal": 11,
-          "goals": 5,
+          "goals": 6,
           "grant": 5,
           "grid": 4,
           "group": 4,
@@ -1359,10 +1379,11 @@
           "holder": 4,
           "icon": 7,
           "icons": 6,
-          "id": 7,
+          "id": 9,
           "ideas": 4,
           "ids": 14,
           "in": 13,
+          "inbox": 7,
           "input": 19,
           "instructions": 5,
           "invoice": 17,
@@ -1372,9 +1393,9 @@
           "items": 35,
           "journal": 5,
           "keeping": 9,
-          "key": 8,
+          "key": 9,
           "keys": 6,
-          "kind": 13,
+          "kind": 14,
           "kinds": 14,
           "kit": 5,
           "label": 7,
@@ -1384,14 +1405,14 @@
           "leave": 9,
           "limit": 4,
           "limits": 19,
-          "line": 43,
+          "line": 45,
           "lines": 40,
           "link": 37,
-          "links": 31,
-          "list": 91,
+          "links": 32,
+          "list": 93,
           "listing": 4,
           "live": 5,
-          "log": 5,
+          "log": 6,
           "look": 4,
           "making": 7,
           "manifest": 5,
@@ -1407,7 +1428,7 @@
           "merge": 4,
           "message": 10,
           "messages": 11,
-          "minutes": 7,
+          "minutes": 13,
           "mocks": 27,
           "mockup": 4,
           "modal": 41,
@@ -1416,12 +1437,12 @@
           "money": 5,
           "months": 12,
           "moves": 8,
-          "name": 21,
+          "name": 22,
           "names": 18,
           "navigation": 5,
           "network": 7,
           "node": 4,
-          "note": 21,
+          "note": 22,
           "notes": 10,
           "notice": 13,
           "notices": 5,
@@ -1432,17 +1453,17 @@
           "opening": 4,
           "options": 5,
           "order": 18,
-          "organisation": 32,
+          "organisation": 36,
           "organisations": 9,
           "origin": 4,
           "outcome": 7,
           "owner": 10,
           "pack": 9,
           "packages": 4,
-          "page": 99,
-          "pages": 28,
+          "page": 100,
+          "pages": 29,
           "pane": 7,
-          "panel": 133,
+          "panel": 134,
           "panels": 7,
           "paper": 14,
           "parts": 11,
@@ -1457,7 +1478,7 @@
           "people": 16,
           "period": 12,
           "periods": 5,
-          "person": 19,
+          "person": 20,
           "picker": 10,
           "pictures": 5,
           "piece": 10,
@@ -1471,7 +1492,7 @@
           "points": 4,
           "premises": 4,
           "press": 6,
-          "presses": 27,
+          "presses": 28,
           "preview": 4,
           "priority": 4,
           "profile": 13,
@@ -1494,7 +1515,7 @@
           "reading": 36,
           "readings": 12,
           "ready": 4,
-          "record": 124,
+          "record": 131,
           "records": 31,
           "refund": 4,
           "refusal": 22,
@@ -1513,18 +1534,18 @@
           "results": 5,
           "return": 4,
           "returns": 5,
-          "review": 13,
+          "review": 16,
           "rhythm": 4,
           "roles": 5,
           "room": 11,
           "rooms": 5,
           "route": 5,
-          "row": 73,
+          "row": 75,
           "rows": 67,
           "rule": 10,
-          "rules": 181,
+          "rules": 184,
           "run": 27,
-          "runs": 58,
+          "runs": 59,
           "schedule": 6,
           "schedules": 5,
           "schema": 5,
@@ -1532,13 +1553,13 @@
           "scope": 12,
           "screen": 6,
           "search": 11,
-          "section": 64,
+          "section": 65,
           "sections": 41,
           "sector": 4,
-          "seen": 6,
+          "seen": 9,
           "select": 7,
           "sender": 4,
-          "sending": 9,
+          "sending": 10,
           "sentence": 11,
           "sentences": 4,
           "settings": 8,
@@ -1553,11 +1574,11 @@
           "skill": 8,
           "skills": 5,
           "snapshot": 5,
-          "source": 45,
+          "source": 46,
           "sources": 15,
           "stage": 4,
           "stages": 4,
-          "standing": 47,
+          "standing": 49,
           "standings": 9,
           "state": 8,
           "statement": 18,
@@ -1567,7 +1588,7 @@
           "status": 14,
           "step": 19,
           "steps": 32,
-          "storage": 13,
+          "storage": 14,
           "store": 6,
           "stories": 4,
           "story": 9,
@@ -1579,15 +1600,15 @@
           "svelte": 38,
           "swaps": 4,
           "tab": 9,
-          "table": 210,
+          "table": 214,
           "tables": 24,
           "tabs": 22,
           "targets": 5,
           "task": 32,
           "tasks": 19,
           "terms": 10,
-          "test": 1731,
-          "text": 18,
+          "test": 1763,
+          "text": 19,
           "tiles": 10,
           "time": 8,
           "timeline": 4,
@@ -1620,24 +1641,25 @@
           "views": 15,
           "visitor": 5,
           "website": 5,
-          "week": 4,
+          "week": 6,
           "weeks": 7,
           "whiteboard": 4,
-          "window": 6,
+          "window": 7,
           "within": 4,
-          "wording": 53,
-          "words": 109,
+          "wording": 54,
+          "words": 110,
           "work": 11,
           "workflows": 6,
           "world": 7,
           "writer": 25,
           "writes": 5,
-          "xml": 5
+          "xml": 5,
+          "you": 7
         },
         "patterns": [
           {
             "pattern": "every storage has a actions",
-            "predicted": 13,
+            "predicted": 14,
             "missing": []
           },
           {
@@ -1687,12 +1709,12 @@
           },
           {
             "pattern": "every +page.server.ts has a +page.svelte",
-            "predicted": 269,
+            "predicted": 275,
             "missing": []
           },
           {
             "pattern": "every +page.svelte has a +page.server.ts",
-            "predicted": 287,
+            "predicted": 294,
             "missing": []
           }
         ],
@@ -1703,8 +1725,8 @@
     "inventory": {
       "name": "inventory",
       "summary": {
-        "pages": 287,
-        "components": 1602,
+        "pages": 294,
+        "components": 1618,
         "orphanComponents": 0,
         "averagePageLines": 35
       },
@@ -1807,17 +1829,27 @@
             ]
           },
           {
+            "page": "src/routes/organisations/[organisationId=uuid]/inbox/+page.svelte",
+            "lines": 71,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/calls/+page.svelte",
+            "lines": 68,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/projects/[projectId]/goals/[goalId]/+page.svelte",
+            "lines": 68,
+            "widgets": [
+              "modal"
+            ]
+          },
+          {
             "page": "src/routes/organisations/[organisationId=uuid]/business-brain/chatbots/[chatbotId=uuid]/questions/+page.svelte",
             "lines": 66,
             "widgets": [
               "list"
-            ]
-          },
-          {
-            "page": "src/routes/projects/[projectId]/goals/[goalId]/+page.svelte",
-            "lines": 66,
-            "widgets": [
-              "modal"
             ]
           },
           {
@@ -1840,6 +1872,13 @@
             ]
           },
           {
+            "page": "src/routes/organisations/[organisationId=uuid]/+page.svelte",
+            "lines": 62,
+            "widgets": [
+              "modal"
+            ]
+          },
+          {
             "page": "src/routes/organisations/[organisationId=uuid]/chat/[roomId=uuid]/+page.svelte",
             "lines": 62,
             "widgets": [
@@ -1850,13 +1889,6 @@
             "page": "src/routes/portal/workflow-map/+page.svelte",
             "lines": 62,
             "widgets": []
-          },
-          {
-            "page": "src/routes/organisations/[organisationId=uuid]/+page.svelte",
-            "lines": 61,
-            "widgets": [
-              "modal"
-            ]
           },
           {
             "page": "src/routes/organisations/[organisationId=uuid]/books/cis/[taxMonth]/+page.svelte",
@@ -1881,6 +1913,11 @@
             "widgets": [
               "modal"
             ]
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/calls/weekly/+page.svelte",
+            "lines": 59,
+            "widgets": []
           },
           {
             "page": "src/routes/organisations/[organisationId=uuid]/staff/pay/[payPeriodId=uuid]/+page.svelte",
@@ -1964,6 +2001,13 @@
             ]
           },
           {
+            "page": "src/routes/organisations/[organisationId=uuid]/inbox/[emailId=uuid]/+page.svelte",
+            "lines": 53,
+            "widgets": [
+              "modal"
+            ]
+          },
+          {
             "page": "src/routes/organisations/[organisationId=uuid]/staff/[staffMemberId=uuid]/+page.svelte",
             "lines": 53,
             "widgets": []
@@ -1989,6 +2033,13 @@
             "page": "src/routes/organisations/[organisationId=uuid]/brand/campaigns/[campaignId]/+page.svelte",
             "lines": 52,
             "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/business-brain/pages/[pageId=uuid]/+page.svelte",
+            "lines": 52,
+            "widgets": [
+              "badge"
+            ]
           },
           {
             "page": "src/routes/account/sign-in/+page.svelte",
@@ -2028,13 +2079,6 @@
             "page": "src/routes/archive/jbb/finance/weekly-cashflow/as-at/+page.svelte",
             "lines": 49,
             "widgets": []
-          },
-          {
-            "page": "src/routes/organisations/[organisationId=uuid]/business-brain/pages/[pageId=uuid]/+page.svelte",
-            "lines": 49,
-            "widgets": [
-              "badge"
-            ]
           },
           {
             "page": "src/routes/archive/jbb/finance/payment-certificates/+page.svelte",
@@ -2261,6 +2305,11 @@
           },
           {
             "page": "src/routes/organisations/[organisationId=uuid]/books/margins/+page.svelte",
+            "lines": 41,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/organisations/[organisationId=uuid]/calls/[callId=uuid]/+page.svelte",
             "lines": 41,
             "widgets": []
           },
@@ -2640,6 +2689,11 @@
             "widgets": []
           },
           {
+            "page": "src/routes/my-board/+page.svelte",
+            "lines": 31,
+            "widgets": []
+          },
+          {
             "page": "src/routes/organisations/[organisationId=uuid]/books/accounts/[accountCode]/+page.svelte",
             "lines": 31,
             "widgets": []
@@ -2899,6 +2953,11 @@
             "widgets": []
           },
           {
+            "page": "src/routes/organisations/[organisationId=uuid]/documents/[documentId=uuid]/+page.svelte",
+            "lines": 25,
+            "widgets": []
+          },
+          {
             "page": "src/routes/organisations/[organisationId=uuid]/domain/+page.svelte",
             "lines": 25,
             "widgets": []
@@ -3036,11 +3095,6 @@
             "widgets": []
           },
           {
-            "page": "src/routes/organisations/[organisationId=uuid]/documents/[documentId=uuid]/+page.svelte",
-            "lines": 18,
-            "widgets": []
-          },
-          {
             "page": "src/routes/projects/[projectId]/documents/[documentId=uuid]/+page.svelte",
             "lines": 18,
             "widgets": []
@@ -3072,6 +3126,11 @@
           },
           {
             "page": "src/routes/portal/billing/invoices/[invoiceId]/+page.svelte",
+            "lines": 14,
+            "widgets": []
+          },
+          {
+            "page": "src/routes/what-we-have-built/+page.svelte",
             "lines": 14,
             "widgets": []
           },
@@ -3284,31 +3343,31 @@
         "componentReuse": [
           {
             "component": "src/lib/components/workspace/DashboardPanel.svelte",
-            "reusedBy": 346
+            "reusedBy": 353
           },
           {
             "component": "src/lib/components/site/Button.svelte",
-            "reusedBy": 277
+            "reusedBy": 280
           },
           {
             "component": "src/lib/components/workspace/RecordsCell.svelte",
-            "reusedBy": 240
+            "reusedBy": 246
           },
           {
             "component": "src/lib/components/workspace/RecordsTable.svelte",
-            "reusedBy": 234
+            "reusedBy": 240
           },
           {
             "component": "src/lib/components/site/FormField.svelte",
-            "reusedBy": 202
+            "reusedBy": 204
           },
           {
             "component": "src/lib/components/site/FormErrorNote.svelte",
-            "reusedBy": 183
+            "reusedBy": 187
           },
           {
             "component": "src/lib/components/site/Badge.svelte",
-            "reusedBy": 141
+            "reusedBy": 142
           },
           {
             "component": "src/lib/components/site/PageTitle.svelte",
@@ -3316,11 +3375,11 @@
           },
           {
             "component": "src/lib/components/site/SubmitButton.svelte",
-            "reusedBy": 114
+            "reusedBy": 116
           },
           {
             "component": "src/lib/components/workspace/WorkspaceHeader.svelte",
-            "reusedBy": 110
+            "reusedBy": 116
           },
           {
             "component": "src/lib/components/site/EmptyState.svelte",
@@ -3328,7 +3387,7 @@
           },
           {
             "component": "src/lib/components/site/Modal.svelte",
-            "reusedBy": 74
+            "reusedBy": 75
           },
           {
             "component": "src/lib/components/site/LineIcon.svelte",
@@ -3352,7 +3411,7 @@
           },
           {
             "component": "src/lib/components/site/DangerConfirmModal.svelte",
-            "reusedBy": 24
+            "reusedBy": 25
           },
           {
             "component": "src/lib/components/projects/ProjectPageHeader.svelte",
@@ -3375,12 +3434,12 @@
             "reusedBy": 15
           },
           {
-            "component": "src/lib/components/site/ProseText.svelte",
+            "component": "src/lib/components/site/PageMeta.svelte",
             "reusedBy": 14
           },
           {
-            "component": "src/lib/components/site/PageMeta.svelte",
-            "reusedBy": 13
+            "component": "src/lib/components/site/ProseText.svelte",
+            "reusedBy": 14
           },
           {
             "component": "src/lib/components/legacyArchive/jbbStock/ArchiveNotArrived.svelte",
@@ -3388,6 +3447,10 @@
           },
           {
             "component": "src/lib/components/workspace/StatTile.svelte",
+            "reusedBy": 12
+          },
+          {
+            "component": "src/lib/components/workspace/HeaderFact.svelte",
             "reusedBy": 11
           },
           {
@@ -3399,11 +3462,11 @@
             "reusedBy": 10
           },
           {
-            "component": "src/lib/components/site/WorkingSpinner.svelte",
-            "reusedBy": 9
+            "component": "src/lib/components/workspace/HeaderFacts.svelte",
+            "reusedBy": 10
           },
           {
-            "component": "src/lib/components/workspace/HeaderFact.svelte",
+            "component": "src/lib/components/site/WorkingSpinner.svelte",
             "reusedBy": 9
           },
           {
@@ -3416,10 +3479,6 @@
           },
           {
             "component": "src/lib/components/taxCalculator/BreakdownTable.svelte",
-            "reusedBy": 8
-          },
-          {
-            "component": "src/lib/components/workspace/HeaderFacts.svelte",
             "reusedBy": 8
           },
           {
@@ -3463,7 +3522,15 @@
             "reusedBy": 5
           },
           {
+            "component": "src/lib/components/clients/emails/FiledEmailsSection.svelte",
+            "reusedBy": 5
+          },
+          {
             "component": "src/lib/components/clients/leadTabs/LeadWorkspaceHeader.svelte",
+            "reusedBy": 5
+          },
+          {
+            "component": "src/lib/components/home/DiscoveryCallSection.svelte",
             "reusedBy": 5
           },
           {
@@ -3532,10 +3599,6 @@
           },
           {
             "component": "src/lib/components/frame/FramePicker.svelte",
-            "reusedBy": 4
-          },
-          {
-            "component": "src/lib/components/home/DiscoveryCallSection.svelte",
             "reusedBy": 4
           },
           {
@@ -3612,10 +3675,6 @@
           },
           {
             "component": "src/lib/components/brand/LibraryPreview.svelte",
-            "reusedBy": 3
-          },
-          {
-            "component": "src/lib/components/clients/emails/FiledEmailsSection.svelte",
             "reusedBy": 3
           },
           {
@@ -4136,6 +4195,10 @@
           },
           {
             "component": "src/lib/components/organisations/businessProfile/BusinessProfilePanel.svelte",
+            "reusedBy": 2
+          },
+          {
+            "component": "src/lib/components/organisations/calls/CallGapsNote.svelte",
             "reusedBy": 2
           },
           {
@@ -5551,6 +5614,14 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/built/BuiltProductCard.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/built/WhatWeHaveBuiltSection.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/businessBrain/BrainCheckKeepForm.svelte",
             "reusedBy": 1
           },
@@ -5980,6 +6051,14 @@
           },
           {
             "component": "src/lib/components/clients/emails/FiledEmailCells.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/clients/emails/TagEmailForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/clients/emails/TagEmailRow.svelte",
             "reusedBy": 1
           },
           {
@@ -7351,6 +7430,10 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/myBoard/MyBoardTable.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/news/AddWatchedThingForm.svelte",
             "reusedBy": 1
           },
@@ -7547,6 +7630,22 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/organisations/calls/AskedForTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/organisations/calls/CallDetailsList.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/organisations/calls/CallsAtAGlance.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/organisations/calls/ReviewedCallsTable.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/organisations/domain/DomainEventFacts.svelte",
             "reusedBy": 1
           },
@@ -7607,6 +7706,10 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/organisations/inbox/EmailAttachmentsList.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/organisations/mailboxes/MailHandleForm.svelte",
             "reusedBy": 1
           },
@@ -7616,6 +7719,22 @@
           },
           {
             "component": "src/lib/components/organisations/mailboxes/MailboxNameForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/organisations/minutes/AssignMinutesForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/organisations/minutes/BuyMinutesForm.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/organisations/minutes/MinuteEntriesTable.svelte",
+            "reusedBy": 1
+          },
+          {
+            "component": "src/lib/components/organisations/minutes/ReceptionistMinutesPanel.svelte",
             "reusedBy": 1
           },
           {
@@ -9671,6 +9790,10 @@
             "reusedBy": 1
           },
           {
+            "component": "src/lib/components/waitingOnYou/SeenForm.svelte",
+            "reusedBy": 1
+          },
+          {
             "component": "src/lib/components/waitingOnYou/WaitingGroupSection.svelte",
             "reusedBy": 1
           },
@@ -9697,13 +9820,13 @@
     "siteDefinition": {
       "name": "siteDefinition",
       "summary": {
-        "routes": 286,
-        "views": 1894,
-        "siteComponents": 1589,
+        "routes": 293,
+        "views": 1917,
+        "siteComponents": 1605,
         "catalogue": 14,
-        "widgetUsages": 1924,
+        "widgetUsages": 1959,
         "handRolledElements": 0,
-        "widgetSlots": 1924,
+        "widgetSlots": 1959,
         "viewsWithHandRolled": 0,
         "boxedContentWidgets": 0,
         "designSheets": 9,
@@ -9885,7 +10008,7 @@
           "route": "/[register=salesRegister]/[clientId]",
           "file": "src/routes/[register=salesRegister]/[clientId]/+page.svelte",
           "definition": "ClientHeader, LeadTabs, FormOutcomeNote, ?data.organisationId === null: OpenLeadOrganisationButton, CompanyJobAdverts, CompanyProfileForm, ClientPeopleSection, NetworkSection, CapturesSection, LeadConversationsSection, PreOnboardingSection, LeadFirstTermsSection, LeadNoSection, FiledEmailsSection, ClientGroupSection, ClientProjectsSection, ClientContinuityCopySection, ClientSupportSection, ClientObservations, ClientEventLedger, ClientDeletion",
-          "expanded": "ClientHeader=( LineIcon, PageTitle, ClientPremises=( ?listedPage !== '': ListedWebsite ), ClientBroughtInByForm=( FormField{ BroughtInBySelect }, FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ) ), LeadTabs=( TabStrip ), FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), ?data.organisationId === null: OpenLeadOrganisationButton=( QuietActionButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ), FormErrorNote=( ?message !== null: StatusIcon ) ) ), CompanyJobAdverts=( FindJobAdvertsButton=( Modal{ AskClaudeToFindJobAdverts=( CopyTextButton ) } ), (n) JobAdvertRow ), CompanyProfileForm=( FormErrorNote=( ?message !== null: StatusIcon ), FormField, [ FormField CompanyPlaceFields=( (2) FormField ) FormField CompanyScaleFields=( (2) FormField ) ], CompanyNarrativeFields=( (2) FormField ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), ClientPeopleSection=( ClientPeopleActions=( ?canImportOfficers: SubmitButton=( ButtonState ) ), (n) PersonCard=( ?canInvite: SubmitButton=( ButtonState ), PersonFacts=( WarmthPill ), PersonLinkList=( [ (n) PersonLinkChip EmptyState ], SubmitButton ), PersonNoteTimeline=( ProseText, SubmitButton ) ), Modal{ NewContactForm=( (4) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ClientSetUpForm=( (2) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ?personBeingEdited !== null: PersonFieldsForm=( FormErrorNote=( ?message !== null: StatusIcon ), [ FormField ?contactId !== null: FormField (2) FormField PersonProfileFields=( (5) FormField ) ], SubmitButton=( ButtonState ) ) }, Modal{ ?personToApproach !== null: AskClaudeToDraftApproach=( CopyTextButton ) } ), NetworkSection=( ?connection.captureId !== null: CaptureSourceLink, ?route !== undefined: WarmestRouteSection=( ( (n) LineIcon, LineIcon ) ) ), CapturesSection, LeadConversationsSection=( LeadConversationTable=( RecordsTable{ (6) RecordsCell } ), Modal{ LeadConversationForm=( (6) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ?conversationBeingRead !== null: LeadConversationRead } ), PreOnboardingSection=( ?hasReplied: (n) PreOnboardingReplyPanel=( DashboardPanel{ Badge, ?hasAnswers: PreOnboardingAnswersList } ) ), LeadFirstTermsSection=( ?isShown: DashboardPanel, ?address !== null: FirstTermsLinkField=( FormField ), ?canMakeLink: MakeFirstTermsLinkButton=( QuietActionButton=( ButtonState, FormErrorNote ) ) ), LeadNoSection=( ?isShown: DashboardPanel, ?shownCertificate !== null: DeletionCertificate, ?canDelete: DeleteLeadDataButton=( DangerConfirmModal=( DangerConfirmForm ) ), ?isChoosing: RecordLeadNoForm=( (2) FormField, SubmitButton=( ButtonState ) ) ), FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ Button } ) } ), ClientGroupSection=( ?children.length > 0: StagePill, ?children.length === 0 && parent\u2026: GroupUnderForm=( SubmitButton=( ButtonState ) ) ), ClientProjectsSection=( ClientProjectList, Modal{ AssignProjectForm=( FormField, (2) FormField, SubmitButton=( ButtonState ) ) } ), ClientContinuityCopySection=( [ (3) FormField ], SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), ClientSupportSection=( SupportTaskTable=( RecordsTable{ (4) RecordsCell } ) ), ClientObservations=( ?observations.length > 0: (n) ObservationRow ), ClientEventLedger=( EmptyState ), ClientDeletion=( DangerConfirmModal=( DangerConfirmForm=( FormErrorNote, SubmitButton ) ) )"
+          "expanded": "ClientHeader=( LineIcon, PageTitle, ClientPremises=( ?listedPage !== '': ListedWebsite ), ClientBroughtInByForm=( FormField{ BroughtInBySelect }, FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ) ), LeadTabs=( TabStrip ), FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), ?data.organisationId === null: OpenLeadOrganisationButton=( QuietActionButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ), FormErrorNote=( ?message !== null: StatusIcon ) ) ), CompanyJobAdverts=( FindJobAdvertsButton=( Modal{ AskClaudeToFindJobAdverts=( CopyTextButton ) } ), (n) JobAdvertRow ), CompanyProfileForm=( FormErrorNote=( ?message !== null: StatusIcon ), FormField, [ FormField CompanyPlaceFields=( (2) FormField ) FormField CompanyScaleFields=( (2) FormField ) ], CompanyNarrativeFields=( (2) FormField ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), ClientPeopleSection=( ClientPeopleActions=( ?canImportOfficers: SubmitButton=( ButtonState ) ), (n) PersonCard=( ?canInvite: SubmitButton=( ButtonState ), PersonFacts=( WarmthPill ), PersonLinkList=( [ (n) PersonLinkChip EmptyState ], SubmitButton ), PersonNoteTimeline=( ProseText, SubmitButton ) ), Modal{ NewContactForm=( (4) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ClientSetUpForm=( (2) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ?personBeingEdited !== null: PersonFieldsForm=( FormErrorNote=( ?message !== null: StatusIcon ), [ FormField ?contactId !== null: FormField (2) FormField PersonProfileFields=( (5) FormField ) ], SubmitButton=( ButtonState ) ) }, Modal{ ?personToApproach !== null: AskClaudeToDraftApproach=( CopyTextButton ) } ), NetworkSection=( ?connection.captureId !== null: CaptureSourceLink, ?route !== undefined: WarmestRouteSection=( ( (n) LineIcon, LineIcon ) ) ), CapturesSection, LeadConversationsSection=( LeadConversationTable=( RecordsTable{ (6) RecordsCell } ), Modal{ LeadConversationForm=( (6) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ?conversationBeingRead !== null: LeadConversationRead } ), PreOnboardingSection=( ?hasReplied: (n) PreOnboardingReplyPanel=( DashboardPanel{ Badge, ?hasAnswers: PreOnboardingAnswersList } ) ), LeadFirstTermsSection=( ?isShown: DashboardPanel, ?address !== null: FirstTermsLinkField=( FormField ), ?canMakeLink: MakeFirstTermsLinkButton=( QuietActionButton=( ButtonState, FormErrorNote ) ) ), LeadNoSection=( ?isShown: DashboardPanel, ?shownCertificate !== null: DeletionCertificate, ?canDelete: DeleteLeadDataButton=( DangerConfirmModal=( DangerConfirmForm ) ), ?isChoosing: RecordLeadNoForm=( (2) FormField, SubmitButton=( ButtonState ) ) ), FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ [ ?email.tagId === null: Button Button ] } ) }, ?tagging !== undefined: TagEmailForm=( ?taggableEmails.length > 0: (n) TagEmailRow=( [ Button ?tracker.errorMessage !== null: FormErrorNote ] ) ) ), ClientGroupSection=( ?children.length > 0: StagePill, ?children.length === 0 && parent\u2026: GroupUnderForm=( SubmitButton=( ButtonState ) ) ), ClientProjectsSection=( ClientProjectList, Modal{ AssignProjectForm=( FormField, (2) FormField, SubmitButton=( ButtonState ) ) } ), ClientContinuityCopySection=( [ (3) FormField ], SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), ClientSupportSection=( SupportTaskTable=( RecordsTable{ (4) RecordsCell } ) ), ClientObservations=( ?observations.length > 0: (n) ObservationRow ), ClientEventLedger=( EmptyState ), ClientDeletion=( DangerConfirmModal=( DangerConfirmForm=( FormErrorNote, SubmitButton ) ) )"
         },
         {
           "route": "/[register=salesRegister]/[clientId]/brain",
@@ -10698,6 +10821,12 @@
           "expanded": "PageMeta, LinkPageProfile=( BrandWordmark, PageTitle ), LinkPageLinkList=( (n) LineIcon, LineIcon, EmptyState )"
         },
         {
+          "route": "/my-board",
+          "file": "src/routes/my-board/+page.svelte",
+          "definition": "WorkspaceHeader, DashboardPanel{ MyBoardTable }",
+          "expanded": "WorkspaceHeader, DashboardPanel{ MyBoardTable=( RecordsTable{ RecordsCell, RecordsCell{ Badge }, (2) RecordsCell } ) }"
+        },
+        {
           "route": "/newsletter",
           "file": "src/routes/newsletter/+page.svelte",
           "definition": "PageMeta, PageTitle, NewsletterSignUpForm",
@@ -10737,7 +10866,7 @@
           "route": "/organisations/[organisationId=uuid]",
           "file": "src/routes/organisations/[organisationId=uuid]/+page.svelte",
           "definition": "WorkspaceHeader, FormOutcomeNote, OrganisationOverviewTabs, DangerConfirmModal",
-          "expanded": "WorkspaceHeader, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), OrganisationOverviewTabs=( TabStrip, ( ?shownTab === organisationOvervi\u2026: OrganisationPeoplePanel=( ?canManage: Button, DashboardPanel{ RecordsTable{ OrganisationMemberCells=( RecordsCell{ PersonLine }, RecordsCell{ Badge }, RecordsCell, ?canManage: RecordsCell{ Button }, Button ) } }, ?accountClosures.length > 0: AccountClosuresSection=( DashboardPanel{ (n) AccountClosureCard } ), Modal{ InviteMemberForm=( SmallCapsField, FormErrorNote, SubmitButton ) }, ?memberAwaitingRemoval !== null: DangerConfirmModal=( DangerConfirmForm ) ) | ?shownTab === organisationOvervi\u2026: OrganisationDetailsPanel=( ?canManage: Button, [ (n) DashboardPanel{ OrganisationDetailList } OrganisationVatPanel=( DashboardPanel{ ?canManage: Button }, Modal{ OrganisationVatForm } ) OrganisationConnectorPanel=( DashboardPanel{ CopyTextButton } ) OrganisationConnectorsFound=( DashboardPanel{ RecordsTable{ (2) RecordsCell } } ) ], Modal{ OrganisationDetailsForm=( OrganisationDetailsFields, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi\u2026: OrganisationModulesPanel=( DashboardPanel{ RecordsTable{ OrganisationModuleCells=( RecordsCell, RecordsCell{ Badge }, ?canSwitch: RecordsCell{ Button } ) } } ) | ?shownTab === organisationOvervi\u2026: OrganisationDirectorsPanel=( ?canNameAnother: Button, DashboardPanel{ RecordsTable{ OrganisationDirectorCells=( RecordsCell{ PersonLine }, RecordsCell, ?canName: RecordsCell{ ?director.accountId !== null: Button } ) } }, Modal{ NameDirectorForm=( FormField, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi\u2026: OrganisationBillingPanel=( Button, ( ?billing.schedules as schedule (\u2026: BillingScheduleSection=( DashboardPanel{ BillingScheduleMenu, BillingScheduleLinesTable } ) | EmptyState ), ?billing.azureCost !== null: BilledAzureCostSection=( DashboardPanel{ [ ?hasReading && azureCost.isHalfO\u2026: Badge Badge ] } ), ?serviceEnding !== null && hasSe\u2026: ServiceEndConfirmationsSection=( DashboardPanel{ SubmitButton, (n) ServiceEndConfirmationCard } ), BilledInvoicesTable=( DashboardPanel{ RecordsTable{ (4) RecordsCell, RecordsCell{ Badge }, RecordsCell } } ), ?openForm !== null: Modal{ BillingScheduleForm=( BillingScheduleSettingsFields, BillingScheduleLineRows, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi\u2026: OrganisationDataPanel=( Button, ?canDownload: Button, DashboardPanel, DashboardPanel{ RecordsTable{ OrganisationExportCells=( RecordsCell, RecordsCell{ PersonLine }, RecordsCell ) } } ) ) ), DangerConfirmModal=( DangerConfirmForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) )"
+          "expanded": "WorkspaceHeader, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), OrganisationOverviewTabs=( TabStrip, ( ?shownTab === organisationOvervi\u2026: OrganisationPeoplePanel=( ?canManage: Button, DashboardPanel{ RecordsTable{ OrganisationMemberCells=( RecordsCell{ PersonLine }, RecordsCell{ Badge }, RecordsCell, ?canManage: RecordsCell{ Button }, Button ) } }, ?accountClosures.length > 0: AccountClosuresSection=( DashboardPanel{ (n) AccountClosureCard } ), Modal{ InviteMemberForm=( SmallCapsField, FormErrorNote, SubmitButton ) }, ?memberAwaitingRemoval !== null: DangerConfirmModal=( DangerConfirmForm ) ) | ?shownTab === organisationOvervi\u2026: OrganisationDetailsPanel=( ?canManage: Button, [ (n) DashboardPanel{ OrganisationDetailList } OrganisationVatPanel=( DashboardPanel{ ?canManage: Button }, Modal{ OrganisationVatForm } ) OrganisationConnectorPanel=( DashboardPanel{ CopyTextButton } ) OrganisationConnectorsFound=( DashboardPanel{ RecordsTable{ (2) RecordsCell } } ) ], Modal{ OrganisationDetailsForm=( OrganisationDetailsFields, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi\u2026: OrganisationModulesPanel=( DashboardPanel{ RecordsTable{ OrganisationModuleCells=( RecordsCell, RecordsCell{ Badge }, ?canSwitch: RecordsCell{ Button } ) } } ) | ?shownTab === organisationOvervi\u2026: OrganisationDirectorsPanel=( ?canNameAnother: Button, DashboardPanel{ RecordsTable{ OrganisationDirectorCells=( RecordsCell{ PersonLine }, RecordsCell, ?canName: RecordsCell{ ?director.accountId !== null: Button } ) } }, Modal{ NameDirectorForm=( FormField, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi\u2026: OrganisationBillingPanel=( Button, ( ?billing.schedules as schedule (\u2026: BillingScheduleSection=( DashboardPanel{ BillingScheduleMenu, BillingScheduleLinesTable } ) | EmptyState ), ?billing.azureCost !== null: BilledAzureCostSection=( DashboardPanel{ [ ?hasReading && azureCost.isHalfO\u2026: Badge Badge ] } ), ?serviceEnding !== null && hasSe\u2026: ServiceEndConfirmationsSection=( DashboardPanel{ SubmitButton, (n) ServiceEndConfirmationCard } ), BilledInvoicesTable=( DashboardPanel{ RecordsTable{ (4) RecordsCell, RecordsCell{ Badge }, RecordsCell } } ), ?openForm !== null: Modal{ BillingScheduleForm=( BillingScheduleSettingsFields, BillingScheduleLineRows, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi\u2026: ReceptionistMinutesPanel=( ?canBuy || canAssign: ?canBuy && hasPrice: Button, ?canAssign: Button, DashboardPanel, DashboardPanel{ MinuteEntriesTable=( RecordsTable{ (4) RecordsCell } ) }, ?canBuy && hasPrice: Modal{ BuyMinutesForm=( FormField, FormErrorNote, SubmitButton ) }, ?canAssign: Modal{ AssignMinutesForm=( (2) FormField, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi\u2026: OrganisationDataPanel=( Button, ?canDownload: Button, DashboardPanel, DashboardPanel{ RecordsTable{ OrganisationExportCells=( RecordsCell, RecordsCell{ PersonLine }, RecordsCell ) } } ) ) ), DangerConfirmModal=( DangerConfirmForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) )"
         },
         {
           "route": "/organisations/[organisationId=uuid]/boardroom",
@@ -10773,7 +10902,7 @@
           "route": "/organisations/[organisationId=uuid]/books/aged-debts/[customerId=uuid]",
           "file": "src/routes/organisations/[organisationId=uuid]/books/aged-debts/[customerId=uuid]/+page.svelte",
           "definition": "WorkspaceHeader, FlashMessage, DashboardPanel{ ChaseStandingsTable }, DashboardPanel{ ChaserList }, ?hasDebts: ( DashboardPanel{ WriteChaserForm }, DashboardPanel{ RecordChaseForm } ), DashboardPanel{ ChasesTable }, FiledEmailsSection",
-          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DashboardPanel{ ChaseStandingsTable=( RecordsTable{ (5) RecordsCell, RecordsCell{ ChaseHoldForm=( ?hold === null: [ Button FormErrorNote=( ?message !== null: StatusIcon ) ], Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } } ) }, DashboardPanel{ ChaserList=( ?hasChasers: (n) ChaserCard=( [ (2) Button ], FormErrorNote=( ?message !== null: StatusIcon ) ) ) }, ?hasDebts: ( DashboardPanel{ WriteChaserForm=( ChaseInvoiceTicks, (4) FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) }, DashboardPanel{ RecordChaseForm=( ChaseInvoiceTicks, [ (2) FormField ], FormField, [ (3) FormField ], Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } ), DashboardPanel{ ChasesTable=( RecordsTable{ RecordsCell, ?customerNameOf !== null: RecordsCell, (7) RecordsCell } ) }, FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ Button } ) } )"
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DashboardPanel{ ChaseStandingsTable=( RecordsTable{ (5) RecordsCell, RecordsCell{ ChaseHoldForm=( ?hold === null: [ Button FormErrorNote=( ?message !== null: StatusIcon ) ], Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } } ) }, DashboardPanel{ ChaserList=( ?hasChasers: (n) ChaserCard=( [ (2) Button ], FormErrorNote=( ?message !== null: StatusIcon ) ) ) }, ?hasDebts: ( DashboardPanel{ WriteChaserForm=( ChaseInvoiceTicks, (4) FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) }, DashboardPanel{ RecordChaseForm=( ChaseInvoiceTicks, [ (2) FormField ], FormField, [ (3) FormField ], Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } ), DashboardPanel{ ChasesTable=( RecordsTable{ RecordsCell, ?customerNameOf !== null: RecordsCell, (7) RecordsCell } ) }, FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ [ ?email.tagId === null: Button Button ] } ) }, ?tagging !== undefined: TagEmailForm=( ?taggableEmails.length > 0: (n) TagEmailRow=( [ Button ?tracker.errorMessage !== null: FormErrorNote ] ) ) )"
         },
         {
           "route": "/organisations/[organisationId=uuid]/books/approvals",
@@ -10959,7 +11088,7 @@
           "route": "/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]",
           "file": "src/routes/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]/+page.svelte",
           "definition": "WorkspaceHeader, FlashMessage, DashboardPanel{ SupplierBillsTable }, DashboardPanel{ StatementsTable }, DashboardPanel{ FileStatementForm }, ?isUnderCis: DashboardPanel{ CisStatementMonthsTable }, DashboardPanel{ CisSubcontractorForm }, CisVerificationPanel, DashboardPanel{ SupplierSettingsForm }, FiledEmailsSection",
-          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DashboardPanel{ SupplierBillsTable=( RecordsTable{ (7) RecordsCell, RecordsCell{ BillDetailsCell=( Button, BillDetailsModal=( Modal{ BillFields, FormErrorNote, Button } ) ) } } ) }, DashboardPanel{ StatementsTable=( RecordsTable{ (3) RecordsCell } ) }, DashboardPanel{ FileStatementForm=( FormField, (n) StatementLineFields, [ ?canAddRow: Button Button ], FormErrorNote=( ?message !== null: StatusIcon ) ) }, ?isUnderCis: DashboardPanel{ CisStatementMonthsTable=( RecordsTable{ (4) RecordsCell } ) }, DashboardPanel{ CisSubcontractorForm=( [ (4) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) }, CisVerificationPanel=( DashboardPanel{ ?isWaitingForHmrc: BooksPressButton=( Button, FormErrorNote=( ?message !== null: StatusIcon ) ), ?canVerifyWithHmrc: VerifySubcontractorForm=( [ (4) FormField ?isPartnership: (2) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) } ), DashboardPanel{ SupplierSettingsForm=( [ SupplierGroupField=( FormField ) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) }, FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ Button } ) } )"
+          "expanded": "WorkspaceHeader, FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ), DashboardPanel{ SupplierBillsTable=( RecordsTable{ (7) RecordsCell, RecordsCell{ BillDetailsCell=( Button, BillDetailsModal=( Modal{ BillFields, FormErrorNote, Button } ) ) } } ) }, DashboardPanel{ StatementsTable=( RecordsTable{ (3) RecordsCell } ) }, DashboardPanel{ FileStatementForm=( FormField, (n) StatementLineFields, [ ?canAddRow: Button Button ], FormErrorNote=( ?message !== null: StatusIcon ) ) }, ?isUnderCis: DashboardPanel{ CisStatementMonthsTable=( RecordsTable{ (4) RecordsCell } ) }, DashboardPanel{ CisSubcontractorForm=( [ (4) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) }, CisVerificationPanel=( DashboardPanel{ ?isWaitingForHmrc: BooksPressButton=( Button, FormErrorNote=( ?message !== null: StatusIcon ) ), ?canVerifyWithHmrc: VerifySubcontractorForm=( [ (4) FormField ?isPartnership: (2) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) } ), DashboardPanel{ SupplierSettingsForm=( [ SupplierGroupField=( FormField ) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) }, FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ [ ?email.tagId === null: Button Button ] } ) }, ?tagging !== undefined: TagEmailForm=( ?taggableEmails.length > 0: (n) TagEmailRow=( [ Button ?tracker.errorMessage !== null: FormErrorNote ] ) ) )"
         },
         {
           "route": "/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]/cis/[taxMonth]",
@@ -11036,8 +11165,26 @@
         {
           "route": "/organisations/[organisationId=uuid]/business-brain/pages/[pageId=uuid]",
           "file": "src/routes/organisations/[organisationId=uuid]/business-brain/pages/[pageId=uuid]/+page.svelte",
-          "definition": "WorkspaceHeader{ Badge }, BusinessBrainPageText, BusinessBrainKeepingPanel, BusinessBrainSourcePanel, BusinessBrainFilesPanel, BusinessBrainHistoryPanel, BusinessBrainLinksPanel",
-          "expanded": "WorkspaceHeader{ Badge }, BusinessBrainPageText=( DashboardPanel{ ProseText } ), BusinessBrainKeepingPanel=( DashboardPanel{ ( PageCheckForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ), PageRetireForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) ) } ), BusinessBrainSourcePanel=( DashboardPanel ), BusinessBrainFilesPanel=( DashboardPanel{ (n) BusinessBrainFileRow } ), BusinessBrainHistoryPanel=( DashboardPanel ), BusinessBrainLinksPanel=( DashboardPanel )"
+          "definition": "WorkspaceHeader{ Badge }, BusinessBrainPageText, BusinessBrainKeepingPanel, BusinessBrainSourcePanel, BusinessBrainFilesPanel, BusinessBrainHistoryPanel, BusinessBrainLinksPanel, FiledEmailsSection",
+          "expanded": "WorkspaceHeader{ Badge }, BusinessBrainPageText=( DashboardPanel{ ProseText } ), BusinessBrainKeepingPanel=( DashboardPanel{ ( PageCheckForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ), PageRetireForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) ) } ), BusinessBrainSourcePanel=( DashboardPanel ), BusinessBrainFilesPanel=( DashboardPanel{ (n) BusinessBrainFileRow } ), BusinessBrainHistoryPanel=( DashboardPanel ), BusinessBrainLinksPanel=( DashboardPanel ), FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ [ ?email.tagId === null: Button Button ] } ) }, ?tagging !== undefined: TagEmailForm=( ?taggableEmails.length > 0: (n) TagEmailRow=( [ Button ?tracker.errorMessage !== null: FormErrorNote ] ) ) )"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/calls",
+          "file": "src/routes/organisations/[organisationId=uuid]/calls/+page.svelte",
+          "definition": "WorkspaceHeader, CallGapsNote, DashboardPanel{ RecordsTable{ (5) RecordsCell } }",
+          "expanded": "WorkspaceHeader, CallGapsNote, DashboardPanel{ RecordsTable{ (5) RecordsCell } }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/calls/[callId=uuid]",
+          "file": "src/routes/organisations/[organisationId=uuid]/calls/[callId=uuid]/+page.svelte",
+          "definition": "WorkspaceHeader{ HeaderFacts }, DashboardPanel{ CallDetailsList }, DashboardPanel",
+          "expanded": "WorkspaceHeader{ HeaderFacts=( ?facts.length > 0: (n) HeaderFact=( LineIcon ) ) }, DashboardPanel{ CallDetailsList }, DashboardPanel"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/calls/weekly",
+          "file": "src/routes/organisations/[organisationId=uuid]/calls/weekly/+page.svelte",
+          "definition": "WorkspaceHeader, CallGapsNote, CallsAtAGlance, (2) DashboardPanel{ ReviewedCallsTable }, DashboardPanel{ AskedForTable }, DashboardPanel{ ReviewedCallsTable }, DashboardPanel",
+          "expanded": "WorkspaceHeader, CallGapsNote, CallsAtAGlance=( (n) StatTile ), (2) DashboardPanel{ ReviewedCallsTable=( RecordsTable{ (4) RecordsCell } ) }, DashboardPanel{ AskedForTable=( RecordsTable{ (2) RecordsCell } ) }, DashboardPanel{ ReviewedCallsTable=( RecordsTable{ (4) RecordsCell } ) }, DashboardPanel"
         },
         {
           "route": "/organisations/[organisationId=uuid]/chat",
@@ -11126,8 +11273,8 @@
         {
           "route": "/organisations/[organisationId=uuid]/documents/[documentId=uuid]",
           "file": "src/routes/organisations/[organisationId=uuid]/documents/[documentId=uuid]/+page.svelte",
-          "definition": "WorkspaceHeader, DocumentReading",
-          "expanded": "WorkspaceHeader, DocumentReading=( DocumentReaderBar=( LineIcon ), ( ?documentHtml !== null: DocumentProse | ?viewUrl !== null: DocumentFileView=( PageTitle ) ), [ DashboardPanel{ DocumentReviewList=( (n) DocumentReviewItem=( (n) ReviewedClauseItem ) ) } DashboardPanel{ DocumentVersionList } DashboardPanel{ DocumentInputList } DashboardPanel{ SendForSignature=( Modal{ SignerFields, (3) FormField, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) } ), DocumentSigningList=( (n) SigningRequestItem=( ?isOpen: SubmitButton, FormErrorNote, (n) SignerLine ) ) } ] )"
+          "definition": "WorkspaceHeader, DocumentReading, FiledEmailsSection",
+          "expanded": "WorkspaceHeader, DocumentReading=( DocumentReaderBar=( LineIcon ), ( ?documentHtml !== null: DocumentProse | ?viewUrl !== null: DocumentFileView=( PageTitle ) ), [ DashboardPanel{ DocumentReviewList=( (n) DocumentReviewItem=( (n) ReviewedClauseItem ) ) } DashboardPanel{ DocumentVersionList } DashboardPanel{ DocumentInputList } DashboardPanel{ SendForSignature=( Modal{ SignerFields, (3) FormField, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) } ), DocumentSigningList=( (n) SigningRequestItem=( ?isOpen: SubmitButton, FormErrorNote, (n) SignerLine ) ) } ] ), FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ [ ?email.tagId === null: Button Button ] } ) }, ?tagging !== undefined: TagEmailForm=( ?taggableEmails.length > 0: (n) TagEmailRow=( [ Button ?tracker.errorMessage !== null: FormErrorNote ] ) ) )"
         },
         {
           "route": "/organisations/[organisationId=uuid]/documents/positions",
@@ -11142,10 +11289,22 @@
           "expanded": "WorkspaceHeader, OrganisationDomainBody=( ( ?!isBrainOpen: EmptyState | ?domain === null || cloud === nu\u2026: EmptyState ), TabStrip, ( ?shownTab === domainTabKeys.cloud: DashboardPanel{ DomainWordCloud=( ?wordCount === 0: EmptyState, DomainCloudKey, ?chosenWord !== undefined: DomainCloudChosenThing=( Button ) ) } | ?shownTab === domainTabKeys.thin\u2026: DomainThingsPane=( DashboardPanel{ DomainThingsTable=( RecordsTable{ (5) RecordsCell } ) }, ?openedThing !== undefined && th\u2026: DomainThingPanels=( DashboardPanel{ DomainThingFacts, ?isEvent: DomainEventFacts }, ( ?isGroup: DashboardPanel{ DomainGroupMembersTable } | ?hasLifecycle: DashboardPanel{ DomainThingLifecycleTable } ), DashboardPanel{ DomainThingExamplesTable }, DashboardPanel{ DomainThingFieldsTable }, DashboardPanel{ DomainRulesTable }, DashboardPanel{ DomainThingStationsTable }, DashboardPanel{ DomainThingSourcesTable } ) ) | ?shownTab === domainTabKeys.rules: DashboardPanel{ DomainRulesTable=( RecordsTable{ (2) RecordsCell, RecordsCell{ DomainRulePlaces }, RecordsCell } ) } | ?shownTab === domainTabKeys.ques\u2026: DashboardPanel{ DomainQuestionsTable=( RecordsTable{ (4) RecordsCell } ) } | DashboardPanel{ DomainWordsTable=( RecordsTable{ (2) RecordsCell, RecordsCell{ DomainWordNames }, (3) RecordsCell } ) } ) )"
         },
         {
+          "route": "/organisations/[organisationId=uuid]/inbox",
+          "file": "src/routes/organisations/[organisationId=uuid]/inbox/+page.svelte",
+          "definition": "WorkspaceHeader, DashboardPanel{ RecordsTable{ (4) RecordsCell } }",
+          "expanded": "WorkspaceHeader, DashboardPanel{ RecordsTable{ (4) RecordsCell } }"
+        },
+        {
+          "route": "/organisations/[organisationId=uuid]/inbox/[emailId=uuid]",
+          "file": "src/routes/organisations/[organisationId=uuid]/inbox/[emailId=uuid]/+page.svelte",
+          "definition": "WorkspaceHeader{ HeaderFacts }, DashboardPanel, DashboardPanel{ EmailAttachmentsList }, DangerConfirmModal",
+          "expanded": "WorkspaceHeader{ HeaderFacts=( ?facts.length > 0: (n) HeaderFact=( LineIcon ) ) }, DashboardPanel, DashboardPanel{ EmailAttachmentsList }, DangerConfirmModal=( DangerConfirmForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) )"
+        },
+        {
           "route": "/organisations/[organisationId=uuid]/mailboxes",
           "file": "src/routes/organisations/[organisationId=uuid]/mailboxes/+page.svelte",
           "definition": "WorkspaceHeader, MailHandlePanel, DashboardPanel{ RecordsTable{ (2) RecordsCell } }, ?canManage: MailboxNameForm",
-          "expanded": "WorkspaceHeader, MailHandlePanel=( DashboardPanel{ ( ?canManage: MailHandleForm=( FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) | ?isStaff: MailHandleForm=( FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) ) } ), DashboardPanel{ RecordsTable{ (2) RecordsCell } }, ?canManage: MailboxNameForm=( DashboardPanel{ FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) } )"
+          "expanded": "WorkspaceHeader, MailHandlePanel=( DashboardPanel{ ?canManage: MailHandleForm=( FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ), ?isStaff: MailHandleForm=( FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } ), DashboardPanel{ RecordsTable{ (2) RecordsCell } }, ?canManage: MailboxNameForm=( DashboardPanel{ FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) } )"
         },
         {
           "route": "/organisations/[organisationId=uuid]/news",
@@ -11384,8 +11543,8 @@
         {
           "route": "/projects/[projectId]/goals/[goalId]",
           "file": "src/routes/projects/[projectId]/goals/[goalId]/+page.svelte",
-          "definition": "GoalDetailHeader{ FormOutcomeNote, GoalMeasurePanel, GoalAutocompletePanel, GoalTaskList, ConversationThread, LifecyclePanel, ConversationParticipantsPanel, Modal{ EditGoalForm }, DangerConfirmModal }",
-          "expanded": "GoalDetailHeader=( WorkspaceHeader{ GoalStatusPill, HeaderFacts=( ?facts.length > 0: (n) HeaderFact=( LineIcon ) ) } ){ FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), GoalMeasurePanel=( DashboardPanel{ ProseText } ), GoalAutocompletePanel=( DashboardPanel{ ?canSwitch: SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ), FormErrorNote=( ?message !== null: StatusIcon ) } ), GoalTaskList=( DashboardPanel{ TaskLinkList=( TaskKindPill, EmptyState ) } ), ConversationThread=( DashboardPanel{ ConversationBaton=( ?stations.length > 0: BatonTrack=( (n) BatonStationNode ) ), (n) MessageRow=( ?handOff !== null: LineIcon, ProseText ), ConversationComposer=( FormErrorNote=( ?message !== null: StatusIcon ), [ HandOffPicker=( (2) FormField ) SubmitButton=( ButtonState ) ] ) } ), LifecyclePanel=( DashboardPanel{ (n) LifecycleStepItem=( [ ?branchAddress !== null: (2) LineIcon ?step.runUrl !== '': LineIcon ] ) } ), ConversationParticipantsPanel=( DashboardPanel{ (n) ParticipantChip=( LineIcon ), ?outsiders.length > 0: AddParticipantForm=( SubmitButton=( ButtonState ) ) } ), Modal{ EditGoalForm=( (2) SmallCapsField=( FormField ), [ SmallCapsField=( FormField ) GoalHorizonField=( SmallCapsField=( FormField ) ) PriorityField=( [ PriorityControls=( ArrowIcon, ?tracker.isSaving: WorkingSpinner ) FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ] ) ], FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) }, DangerConfirmModal=( DangerConfirmForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) ) }"
+          "definition": "GoalDetailHeader{ FormOutcomeNote, GoalMeasurePanel, ?data.canSeeAutocomplete: GoalAutocompletePanel, GoalTaskList, ConversationThread, LifecyclePanel, ConversationParticipantsPanel, Modal{ EditGoalForm }, DangerConfirmModal }",
+          "expanded": "GoalDetailHeader=( WorkspaceHeader{ GoalStatusPill, HeaderFacts=( ?facts.length > 0: (n) HeaderFact=( LineIcon ) ) } ){ FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), GoalMeasurePanel=( DashboardPanel{ ProseText } ), ?data.canSeeAutocomplete: GoalAutocompletePanel=( DashboardPanel{ SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ), FormErrorNote=( ?message !== null: StatusIcon ) } ), GoalTaskList=( DashboardPanel{ TaskLinkList=( TaskKindPill, EmptyState ) } ), ConversationThread=( DashboardPanel{ ConversationBaton=( ?stations.length > 0: BatonTrack=( (n) BatonStationNode ) ), (n) MessageRow=( ?handOff !== null: LineIcon, ProseText ), ConversationComposer=( FormErrorNote=( ?message !== null: StatusIcon ), [ HandOffPicker=( (2) FormField ) SubmitButton=( ButtonState ) ] ) } ), LifecyclePanel=( DashboardPanel{ (n) LifecycleStepItem=( [ ?branchAddress !== null: (2) LineIcon ?step.runUrl !== '': LineIcon ] ) } ), ConversationParticipantsPanel=( DashboardPanel{ (n) ParticipantChip=( LineIcon ), ?outsiders.length > 0: AddParticipantForm=( SubmitButton=( ButtonState ) ) } ), Modal{ EditGoalForm=( (2) SmallCapsField=( FormField ), [ SmallCapsField=( FormField ) GoalHorizonField=( SmallCapsField=( FormField ) ) PriorityField=( [ PriorityControls=( ArrowIcon, ?tracker.isSaving: WorkingSpinner ) FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ] ) ], FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) }, DangerConfirmModal=( DangerConfirmForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) ) }"
         },
         {
           "route": "/projects/[projectId]/legacy-data",
@@ -11445,7 +11604,7 @@
           "route": "/projects/[projectId]/tasks/[taskId]",
           "file": "src/routes/projects/[projectId]/tasks/[taskId]/+page.svelte",
           "definition": "TaskDetailHeader{ FormOutcomeNote, TaskWorkLeftNote, TaskWaitingNote, TaskStoryPanel, ?isAwaitingResolution: ResolveSupportTaskForm, AcceptanceCriteriaSection, SubtaskList{ TaskSequencePanel, TaskTodosPanel, ChecklistSection, TaskAttachmentsSection, ConversationThread }, TaskAside, TaskPageModals }",
-          "expanded": "TaskDetailHeader=( WorkspaceHeader{ TaskKindPill } ){ FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), TaskWorkLeftNote, TaskWaitingNote=( ?waitedFor !== null: TaskReferenceLink ), TaskStoryPanel=( DashboardPanel{ ?isSupportTask: SupportTaskFacts=( ?task.resolution !== '': ProseText ), ?task.details !== '': ProseText } ), ?isAwaitingResolution: ResolveSupportTaskForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), AcceptanceCriteriaSection=( DashboardPanel{ (n) CriterionRow=( [ ( ?tracker.isSaving: WorkingSpinner | ?criterion.isMet: LineIcon ) LineIcon ?tracker.errorMessage !== null: FormErrorNote=( ?message !== null: StatusIcon ) ] ) }, Modal{ SmallCapsField=( FormField ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) } ), SubtaskList=( DashboardPanel{ TaskLinkList=( TaskKindPill, EmptyState ) } ){ TaskSequencePanel=( DashboardPanel{ SequenceTrack=( (n) SequenceStepNode=( TaskReferenceLink{ ?look.isTicked: LineIcon }, TaskReferenceLink ) ) } ), TaskTodosPanel=( ?todos.length > 0: DashboardPanel, TodoStatusForm=( FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ), TodoDeleteButton=( [ ?tracker.isSaving: WorkingSpinner LineIcon ], FormErrorNote=( ?message !== null: StatusIcon ) ) ), ChecklistSection=( DashboardPanel{ (n) ChecklistPanel=( LineIcon, ?items.length > 0: (n) ChecklistItemRow=( [ ( ?tracker.isSaving: WorkingSpinner | ?item.isDone: LineIcon ) LineIcon ?tracker.errorMessage !== null: FormErrorNote ] ), AddChecklistItemForm=( SubmitButton, FormErrorNote ), RenameChecklistModal=( Modal{ SmallCapsField, FormErrorNote, SubmitButton } ), DangerConfirmModal=( DangerConfirmForm ) ) }, Modal{ SmallCapsField=( FormField ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) } ), TaskAttachmentsSection=( DashboardPanel{ (n) AttachmentRow=( [ AttachmentThumbnail=( ?isImage: ImageThumbnail ) LineIcon ], ?canPreview: AttachmentPreviewModal=( Modal ), DangerConfirmModal=( DangerConfirmForm ) ), ?errorMessage !== null: FormErrorNote=( ?message !== null: StatusIcon ) } ), ConversationThread=( DashboardPanel{ ConversationBaton=( ?stations.length > 0: BatonTrack=( (n) BatonStationNode ) ), (n) MessageRow=( ?handOff !== null: LineIcon, ProseText ), ConversationComposer=( FormErrorNote=( ?message !== null: StatusIcon ), [ HandOffPicker=( (2) FormField ) SubmitButton=( ButtonState ) ] ) } ) }, TaskAside=( TaskFactsPanel=( DashboardPanel{ PriorityMarkToggle=( ( ?tracker.isSaving: WorkingSpinner | LineIcon ) ), ?task.dueDate !== null: TaskDueDate, TaskAutocompleteFact=( TaskAutocompleteModal ) } ), TaskComplexityPanel=( DashboardPanel{ [ (3) TaskComplexityCount=( FormField ) ], FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) } ), TaskBranchPanel=( DashboardPanel{ TaskBranchLinks=( ( ?branchAddress === null: LineIcon | (2) LineIcon ), ?task.pullRequestUrl !== '': LineIcon ), ?isEditing: TaskBranchForm=( FormErrorNote, SubmitButton ) } ), LifecyclePanel=( DashboardPanel{ (n) LifecycleStepItem=( [ ?branchAddress !== null: (2) LineIcon ?step.runUrl !== '': LineIcon ] ) } ), ConversationParticipantsPanel=( DashboardPanel{ (n) ParticipantChip=( LineIcon ), ?outsiders.length > 0: AddParticipantForm=( SubmitButton ) } ) ), TaskPageModals=( Modal{ TaskEditForm=( (2) SmallCapsField=( FormField ), TaskStatusAndDueFields=( [ (2) SmallCapsField ] ), TaskPlanningFields=( [ (2) SmallCapsField ] ), TaskSequenceField=( SmallCapsField ), PriorityField=( [ PriorityControls FieldSaveState ] ), TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), TaskDepartmentField=( SmallCapsField ), TaskMoveFields=( SmallCapsField, SmallCapsField ), UserStoryFields=( ?isUserStory: [ (3) FormField ] ), TeamPickerFieldset, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) }, Modal{ NewTaskForm=( NewTaskFormShell=( NewTaskFormFooter ){ SmallCapsField=( FormField ), NewTaskDetailsField=( SmallCapsField ), NewTaskDueDateField=( SmallCapsField ), ?!isSubtask: NewTaskStoryFields, TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), ?canShareAcrossType && sharedTyp\u2026: SharedFaultField, ?sequenceChoices.length > 0: TaskSequenceField=( SmallCapsField ) } ) }, DeleteTaskModal=( ( ?isTaskDone(task.status): Modal | DangerConfirmModal=( DangerConfirmForm ){ SmallCapsField=( FormField ) } ) ) ) }"
+          "expanded": "TaskDetailHeader=( WorkspaceHeader{ TaskKindPill } ){ FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag\u2026: StatusIcon ) ) ), TaskWorkLeftNote, TaskWaitingNote=( ?waitedFor !== null: TaskReferenceLink ), TaskStoryPanel=( DashboardPanel{ ?isSupportTask: SupportTaskFacts=( ?task.resolution !== '': ProseText ), ?task.details !== '': ProseText } ), ?isAwaitingResolution: ResolveSupportTaskForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), AcceptanceCriteriaSection=( DashboardPanel{ (n) CriterionRow=( [ ( ?tracker.isSaving: WorkingSpinner | ?criterion.isMet: LineIcon ) LineIcon ?tracker.errorMessage !== null: FormErrorNote=( ?message !== null: StatusIcon ) ] ) }, Modal{ SmallCapsField=( FormField ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) } ), SubtaskList=( DashboardPanel{ TaskLinkList=( TaskKindPill, EmptyState ) } ){ TaskSequencePanel=( DashboardPanel{ SequenceTrack=( (n) SequenceStepNode=( TaskReferenceLink{ ?look.isTicked: LineIcon }, TaskReferenceLink ) ) } ), TaskTodosPanel=( ?todos.length > 0: DashboardPanel, TodoStatusForm=( FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ), TodoDeleteButton=( [ ?tracker.isSaving: WorkingSpinner LineIcon ], FormErrorNote=( ?message !== null: StatusIcon ) ) ), ChecklistSection=( DashboardPanel{ (n) ChecklistPanel=( LineIcon, ?items.length > 0: (n) ChecklistItemRow=( [ ( ?tracker.isSaving: WorkingSpinner | ?item.isDone: LineIcon ) LineIcon ?tracker.errorMessage !== null: FormErrorNote ] ), AddChecklistItemForm=( SubmitButton, FormErrorNote ), RenameChecklistModal=( Modal{ SmallCapsField, FormErrorNote, SubmitButton } ), DangerConfirmModal=( DangerConfirmForm ) ) }, Modal{ SmallCapsField=( FormField ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) } ), TaskAttachmentsSection=( DashboardPanel{ (n) AttachmentRow=( [ AttachmentThumbnail=( ?isImage: ImageThumbnail ) LineIcon ], ?canPreview: AttachmentPreviewModal=( Modal ), DangerConfirmModal=( DangerConfirmForm ) ), ?errorMessage !== null: FormErrorNote=( ?message !== null: StatusIcon ) } ), ConversationThread=( DashboardPanel{ ConversationBaton=( ?stations.length > 0: BatonTrack=( (n) BatonStationNode ) ), (n) MessageRow=( ?handOff !== null: LineIcon, ProseText ), ConversationComposer=( FormErrorNote=( ?message !== null: StatusIcon ), [ HandOffPicker=( (2) FormField ) SubmitButton=( ButtonState ) ] ) } ) }, TaskAside=( TaskFactsPanel=( DashboardPanel{ PriorityMarkToggle=( ( ?tracker.isSaving: WorkingSpinner | LineIcon ) ), ?task.dueDate !== null: TaskDueDate, ?canSeeAutocomplete: TaskAutocompleteFact=( TaskAutocompleteModal ) } ), TaskComplexityPanel=( DashboardPanel{ [ (3) TaskComplexityCount=( FormField ) ], FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) } ), TaskBranchPanel=( DashboardPanel{ TaskBranchLinks=( ( ?branchAddress === null: LineIcon | (2) LineIcon ), ?task.pullRequestUrl !== '': LineIcon ), ?isEditing: TaskBranchForm=( FormErrorNote, SubmitButton ) } ), LifecyclePanel=( DashboardPanel{ (n) LifecycleStepItem=( [ ?branchAddress !== null: (2) LineIcon ?step.runUrl !== '': LineIcon ] ) } ), ConversationParticipantsPanel=( DashboardPanel{ (n) ParticipantChip=( LineIcon ), ?outsiders.length > 0: AddParticipantForm=( SubmitButton ) } ) ), TaskPageModals=( Modal{ TaskEditForm=( (2) SmallCapsField=( FormField ), TaskStatusAndDueFields=( [ (2) SmallCapsField ] ), TaskPlanningFields=( [ (2) SmallCapsField ] ), TaskSequenceField=( SmallCapsField ), PriorityField=( [ PriorityControls FieldSaveState ] ), TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), TaskDepartmentField=( SmallCapsField ), TaskMoveFields=( SmallCapsField, SmallCapsField ), UserStoryFields=( ?isUserStory: [ (3) FormField ] ), TeamPickerFieldset, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) }, Modal{ NewTaskForm=( NewTaskFormShell=( NewTaskFormFooter ){ SmallCapsField=( FormField ), NewTaskDetailsField=( SmallCapsField ), NewTaskDueDateField=( SmallCapsField ), ?!isSubtask: NewTaskStoryFields, TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), ?canShareAcrossType && sharedTyp\u2026: SharedFaultField, ?sequenceChoices.length > 0: TaskSequenceField=( SmallCapsField ) } ) }, DeleteTaskModal=( ( ?isTaskDone(task.status): Modal | DangerConfirmModal=( DangerConfirmForm ){ SmallCapsField=( FormField ) } ) ) ) }"
         },
         {
           "route": "/projects/[projectId]/videos/[[library=videoLibrary]]",
@@ -11589,13 +11748,19 @@
           "route": "/waiting-on-you",
           "file": "src/routes/waiting-on-you/+page.svelte",
           "definition": "WorkspaceHeader, CompanyFilterChips, (n) WaitingGroupSection",
-          "expanded": "WorkspaceHeader, CompanyFilterChips, (n) WaitingGroupSection=( (n) WaitingPanelTable=( DashboardPanel{ RecordsTable{ (3) RecordsCell } } ) )"
+          "expanded": "WorkspaceHeader, CompanyFilterChips, (n) WaitingGroupSection=( (n) WaitingPanelTable=( DashboardPanel{ RecordsTable{ (3) RecordsCell, ?panel.canMarkSeen: RecordsCell{ SeenForm=( Button, FormErrorNote ) } }, ?canSeeEverything: SeenForm=( Button, FormErrorNote ) } ) )"
         },
         {
           "route": "/what-we-do",
           "file": "src/routes/what-we-do/+page.svelte",
           "definition": "PageMeta, OfferStepsSection, OfferTermsSection, DiscoveryCallSection",
           "expanded": "PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: SignalBadge ), DiscoveryCallButton=( ?hasCalendarIcon: LineIcon, LineIcon ) ), OfferTermsSection=( DiscoveryCallButton=( ?hasCalendarIcon: LineIcon, LineIcon ) ), DiscoveryCallSection=( DiscoveryCallButton=( ?hasCalendarIcon: LineIcon, LineIcon ) )"
+        },
+        {
+          "route": "/what-we-have-built",
+          "file": "src/routes/what-we-have-built/+page.svelte",
+          "definition": "PageMeta, WhatWeHaveBuiltSection, DiscoveryCallSection",
+          "expanded": "PageMeta, WhatWeHaveBuiltSection=( (n) BuiltProductCard ), DiscoveryCallSection=( DiscoveryCallButton=( ?hasCalendarIcon: LineIcon, LineIcon ) )"
         }
       ],
       "components": [
@@ -11603,19 +11768,19 @@
           "component": "RecordsCell",
           "file": "src/lib/components/workspace/RecordsCell.svelte",
           "definition": "",
-          "usedBy": 239
+          "usedBy": 245
         },
         {
           "component": "FormErrorNote",
           "file": "src/lib/components/site/FormErrorNote.svelte",
           "definition": "?message !== null: StatusIcon",
-          "usedBy": 183
+          "usedBy": 187
         },
         {
           "component": "SubmitButton",
           "file": "src/lib/components/site/SubmitButton.svelte",
           "definition": "ButtonState",
-          "usedBy": 114
+          "usedBy": 116
         },
         {
           "component": "LineIcon",
@@ -11645,7 +11810,7 @@
           "component": "DangerConfirmModal",
           "file": "src/lib/components/site/DangerConfirmModal.svelte",
           "definition": "DangerConfirmForm",
-          "usedBy": 24
+          "usedBy": 25
         },
         {
           "component": "ProjectPageHeader",
@@ -11678,16 +11843,16 @@
           "usedBy": 15
         },
         {
-          "component": "ProseText",
-          "file": "src/lib/components/site/ProseText.svelte",
+          "component": "PageMeta",
+          "file": "src/lib/components/site/PageMeta.svelte",
           "definition": "",
           "usedBy": 14
         },
         {
-          "component": "PageMeta",
-          "file": "src/lib/components/site/PageMeta.svelte",
+          "component": "ProseText",
+          "file": "src/lib/components/site/ProseText.svelte",
           "definition": "",
-          "usedBy": 13
+          "usedBy": 14
         },
         {
           "component": "ArchiveNotArrived",
@@ -11699,7 +11864,13 @@
           "component": "StatTile",
           "file": "src/lib/components/workspace/StatTile.svelte",
           "definition": "",
-          "usedBy": 11
+          "usedBy": 12
+        },
+        {
+          "component": "HeaderFacts",
+          "file": "src/lib/components/workspace/HeaderFacts.svelte",
+          "definition": "?facts.length > 0: (n) HeaderFact",
+          "usedBy": 10
         },
         {
           "component": "StatusIcon",
@@ -11723,12 +11894,6 @@
           "component": "DiscoveryCallButton",
           "file": "src/lib/components/site/DiscoveryCallButton.svelte",
           "definition": "?hasCalendarIcon: LineIcon, LineIcon",
-          "usedBy": 8
-        },
-        {
-          "component": "HeaderFacts",
-          "file": "src/lib/components/workspace/HeaderFacts.svelte",
-          "definition": "?facts.length > 0: (n) HeaderFact",
           "usedBy": 8
         },
         {
@@ -11801,6 +11966,18 @@
           "component": "ChoiceChips",
           "file": "src/lib/components/tradeReady/ChoiceChips.svelte",
           "definition": "",
+          "usedBy": 5
+        },
+        {
+          "component": "DiscoveryCallSection",
+          "file": "src/lib/components/home/DiscoveryCallSection.svelte",
+          "definition": "DiscoveryCallButton",
+          "usedBy": 5
+        },
+        {
+          "component": "FiledEmailsSection",
+          "file": "src/lib/components/clients/emails/FiledEmailsSection.svelte",
+          "definition": "RecordsTable{ FiledEmailCells }, ?tagging !== undefined: TagEmailForm",
           "usedBy": 5
         },
         {
@@ -11885,12 +12062,6 @@
           "component": "DeadlinesTabs",
           "file": "src/lib/components/deadlines/DeadlinesTabs.svelte",
           "definition": "TabStrip",
-          "usedBy": 4
-        },
-        {
-          "component": "DiscoveryCallSection",
-          "file": "src/lib/components/home/DiscoveryCallSection.svelte",
-          "definition": "DiscoveryCallButton",
           "usedBy": 4
         },
         {
@@ -11987,12 +12158,6 @@
           "component": "FamilyCommunicationsView",
           "file": "src/lib/components/legacyArchive/jbbCommunications/FamilyCommunicationsView.svelte",
           "definition": "PageTitle, ( ?emails !== null: DashboardPanel{ TabStrip, FiledEmailsTable } | DashboardPanel{ EmptyState } )",
-          "usedBy": 3
-        },
-        {
-          "component": "FiledEmailsSection",
-          "file": "src/lib/components/clients/emails/FiledEmailsSection.svelte",
-          "definition": "RecordsTable{ FiledEmailCells }",
           "usedBy": 3
         },
         {
@@ -12293,6 +12458,12 @@
           "component": "CalendarEventsTable",
           "file": "src/lib/components/legacyArchive/jbbActivity/CalendarEventsTable.svelte",
           "definition": "RecordsTable{ (2) RecordsCell, RecordsCell{ ?event.isCompanyEvent: Badge, ?event.isClientVisible: Badge }, RecordsCell, ?isShowingProject: RecordsCell, (2) RecordsCell }",
+          "usedBy": 2
+        },
+        {
+          "component": "CallGapsNote",
+          "file": "src/lib/components/organisations/calls/CallGapsNote.svelte",
+          "definition": "",
           "usedBy": 2
         },
         {
@@ -13538,6 +13709,18 @@
           "usedBy": 1
         },
         {
+          "component": "AskedForTable",
+          "file": "src/lib/components/organisations/calls/AskedForTable.svelte",
+          "definition": "RecordsTable{ (2) RecordsCell }",
+          "usedBy": 1
+        },
+        {
+          "component": "AssignMinutesForm",
+          "file": "src/lib/components/organisations/minutes/AssignMinutesForm.svelte",
+          "definition": "(2) FormField, FormErrorNote, SubmitButton",
+          "usedBy": 1
+        },
+        {
           "component": "AssignProjectForm",
           "file": "src/lib/components/clients/AssignProjectForm.svelte",
           "definition": "FormField, (2) FormField, SubmitButton",
@@ -14162,6 +14345,12 @@
           "usedBy": 1
         },
         {
+          "component": "BuiltProductCard",
+          "file": "src/lib/components/built/BuiltProductCard.svelte",
+          "definition": "",
+          "usedBy": 1
+        },
+        {
           "component": "BusinessBrainFileRow",
           "file": "src/lib/components/businessBrain/BusinessBrainFileRow.svelte",
           "definition": "",
@@ -14228,6 +14417,12 @@
           "usedBy": 1
         },
         {
+          "component": "BuyMinutesForm",
+          "file": "src/lib/components/organisations/minutes/BuyMinutesForm.svelte",
+          "definition": "FormField, FormErrorNote, SubmitButton",
+          "usedBy": 1
+        },
+        {
           "component": "CalculatorHero",
           "file": "src/lib/components/taxCalculator/CalculatorHero.svelte",
           "definition": "HeroIllustration",
@@ -14258,9 +14453,21 @@
           "usedBy": 1
         },
         {
+          "component": "CallDetailsList",
+          "file": "src/lib/components/organisations/calls/CallDetailsList.svelte",
+          "definition": "",
+          "usedBy": 1
+        },
+        {
           "component": "CallMeetingPanel",
           "file": "src/lib/components/boardroom/CallMeetingPanel.svelte",
           "definition": "DashboardPanel{ [ (2) FormField ], FormField, (n) AgendaItemFields, [ (2) Button ] }",
+          "usedBy": 1
+        },
+        {
+          "component": "CallsAtAGlance",
+          "file": "src/lib/components/organisations/calls/CallsAtAGlance.svelte",
+          "definition": "(n) StatTile",
           "usedBy": 1
         },
         {
@@ -15902,6 +16109,12 @@
           "usedBy": 1
         },
         {
+          "component": "EmailAttachmentsList",
+          "file": "src/lib/components/organisations/inbox/EmailAttachmentsList.svelte",
+          "definition": "",
+          "usedBy": 1
+        },
+        {
           "component": "EmailFindingKey",
           "file": "src/lib/components/pipeline/EmailFindingKey.svelte",
           "definition": "",
@@ -16066,7 +16279,7 @@
         {
           "component": "FiledEmailCells",
           "file": "src/lib/components/clients/emails/FiledEmailCells.svelte",
-          "definition": "(4) RecordsCell, RecordsCell{ Button }",
+          "definition": "(4) RecordsCell, RecordsCell{ [ ?email.tagId === null: Button Button ] }",
           "usedBy": 1
         },
         {
@@ -16318,7 +16531,7 @@
         {
           "component": "GoalAutocompletePanel",
           "file": "src/lib/components/goals/GoalAutocompletePanel.svelte",
-          "definition": "DashboardPanel{ ?canSwitch: SubmitButton, FormErrorNote }",
+          "definition": "DashboardPanel{ SubmitButton, FormErrorNote }",
           "usedBy": 1
         },
         {
@@ -17206,7 +17419,7 @@
         {
           "component": "MailHandlePanel",
           "file": "src/lib/components/organisations/mailboxes/MailHandlePanel.svelte",
-          "definition": "DashboardPanel{ ( ?canManage: MailHandleForm | ?isStaff: MailHandleForm ) }",
+          "definition": "DashboardPanel{ ?canManage: MailHandleForm, ?isStaff: MailHandleForm }",
           "usedBy": 1
         },
         {
@@ -17420,6 +17633,12 @@
           "usedBy": 1
         },
         {
+          "component": "MinuteEntriesTable",
+          "file": "src/lib/components/organisations/minutes/MinuteEntriesTable.svelte",
+          "definition": "RecordsTable{ (4) RecordsCell }",
+          "usedBy": 1
+        },
+        {
           "component": "MinutesAnswerEntry",
           "file": "src/lib/components/boardroom/MinutesAnswerEntry.svelte",
           "definition": "DirectorAnswerEntry",
@@ -17507,6 +17726,12 @@
           "component": "MoveProjectForm",
           "file": "src/lib/components/ideas/MoveProjectForm.svelte",
           "definition": "FormField, IdeaCategoryField, FormErrorNote, Button",
+          "usedBy": 1
+        },
+        {
+          "component": "MyBoardTable",
+          "file": "src/lib/components/myBoard/MyBoardTable.svelte",
+          "definition": "RecordsTable{ RecordsCell, RecordsCell{ Badge }, (2) RecordsCell }",
           "usedBy": 1
         },
         {
@@ -17788,7 +18013,7 @@
         {
           "component": "OrganisationOverviewTabs",
           "file": "src/lib/components/organisations/OrganisationOverviewTabs.svelte",
-          "definition": "TabStrip, ( ?shownTab === organisationOvervi\u2026: OrganisationPeoplePanel | ?shownTab === organisationOvervi\u2026: OrganisationDetailsPanel | ?shownTab === organisationOvervi\u2026: OrganisationModulesPanel | ?shownTab === organisationOvervi\u2026: OrganisationDirectorsPanel | ?shownTab === organisationOvervi\u2026: OrganisationBillingPanel | ?shownTab === organisationOvervi\u2026: OrganisationDataPanel )",
+          "definition": "TabStrip, ( ?shownTab === organisationOvervi\u2026: OrganisationPeoplePanel | ?shownTab === organisationOvervi\u2026: OrganisationDetailsPanel | ?shownTab === organisationOvervi\u2026: OrganisationModulesPanel | ?shownTab === organisationOvervi\u2026: OrganisationDirectorsPanel | ?shownTab === organisationOvervi\u2026: OrganisationBillingPanel | ?shownTab === organisationOvervi\u2026: ReceptionistMinutesPanel | ?shownTab === organisationOvervi\u2026: OrganisationDataPanel )",
           "usedBy": 1
         },
         {
@@ -19088,6 +19313,12 @@
           "usedBy": 1
         },
         {
+          "component": "ReceptionistMinutesPanel",
+          "file": "src/lib/components/organisations/minutes/ReceptionistMinutesPanel.svelte",
+          "definition": "?canBuy || canAssign: ?canBuy && hasPrice: Button, ?canAssign: Button, DashboardPanel, DashboardPanel{ MinuteEntriesTable }, ?canBuy && hasPrice: Modal{ BuyMinutesForm }, ?canAssign: Modal{ AssignMinutesForm }",
+          "usedBy": 1
+        },
+        {
           "component": "ReconciliationMovesTable",
           "file": "src/lib/components/legacyArchive/jbbFinance/ReconciliationMovesTable.svelte",
           "definition": "RecordsTable{ (4) RecordsCell }",
@@ -19310,6 +19541,12 @@
           "usedBy": 1
         },
         {
+          "component": "ReviewedCallsTable",
+          "file": "src/lib/components/organisations/calls/ReviewedCallsTable.svelte",
+          "definition": "RecordsTable{ (4) RecordsCell }",
+          "usedBy": 1
+        },
+        {
           "component": "ReviewedClauseItem",
           "file": "src/lib/components/projects/documents/review/ReviewedClauseItem.svelte",
           "definition": "",
@@ -19421,6 +19658,12 @@
           "component": "SecondStepPanel",
           "file": "src/lib/components/account/secondStep/SecondStepPanel.svelte",
           "definition": "SubmitButton",
+          "usedBy": 1
+        },
+        {
+          "component": "SeenForm",
+          "file": "src/lib/components/waitingOnYou/SeenForm.svelte",
+          "definition": "Button, FormErrorNote",
           "usedBy": 1
         },
         {
@@ -20090,6 +20333,18 @@
           "usedBy": 1
         },
         {
+          "component": "TagEmailForm",
+          "file": "src/lib/components/clients/emails/TagEmailForm.svelte",
+          "definition": "?taggableEmails.length > 0: (n) TagEmailRow",
+          "usedBy": 1
+        },
+        {
+          "component": "TagEmailRow",
+          "file": "src/lib/components/clients/emails/TagEmailRow.svelte",
+          "definition": "[ Button ?tracker.errorMessage !== null: FormErrorNote ]",
+          "usedBy": 1
+        },
+        {
           "component": "TaggedContentTable",
           "file": "src/lib/components/legacyArchive/jbbSales/TaggedContentTable.svelte",
           "definition": "RecordsTable{ (2) RecordsCell }",
@@ -20272,7 +20527,7 @@
         {
           "component": "TaskFactsPanel",
           "file": "src/lib/components/projects/TaskFactsPanel.svelte",
-          "definition": "DashboardPanel{ PriorityMarkToggle, ?task.dueDate !== null: TaskDueDate, TaskAutocompleteFact }",
+          "definition": "DashboardPanel{ PriorityMarkToggle, ?task.dueDate !== null: TaskDueDate, ?canSeeAutocomplete: TaskAutocompleteFact }",
           "usedBy": 1
         },
         {
@@ -20914,7 +21169,7 @@
         {
           "component": "WaitingPanelTable",
           "file": "src/lib/components/waitingOnYou/WaitingPanelTable.svelte",
-          "definition": "DashboardPanel{ RecordsTable{ (3) RecordsCell } }",
+          "definition": "DashboardPanel{ RecordsTable{ (3) RecordsCell, ?panel.canMarkSeen: RecordsCell{ SeenForm } }, ?canSeeEverything: SeenForm }",
           "usedBy": 1
         },
         {
@@ -20999,6 +21254,12 @@
           "component": "WhatWeDoSection",
           "file": "src/lib/components/home/WhatWeDoSection.svelte",
           "definition": "(n) OfferStepCard, [ DiscoveryCallButton BrandWordmark ]",
+          "usedBy": 1
+        },
+        {
+          "component": "WhatWeHaveBuiltSection",
+          "file": "src/lib/components/built/WhatWeHaveBuiltSection.svelte",
+          "definition": "(n) BuiltProductCard",
           "usedBy": 1
         },
         {
@@ -21138,9 +21399,9 @@
     "connectorCoverage": {
       "name": "connectorCoverage",
       "summary": {
-        "connectorFiles": 1112,
-        "siteCommands": 392,
-        "commandsWithoutConnector": 36
+        "connectorFiles": 1129,
+        "siteCommands": 401,
+        "commandsWithoutConnector": 35
       },
       "offenders": {
         "withoutConnector": [
@@ -21359,14 +21620,6 @@
             ]
           },
           {
-            "file": "src/lib/server/notifications/markSubjectNotificationsRead.ts",
-            "name": "markSubjectNotificationsRead",
-            "line": 12,
-            "reachedFrom": [
-              "src/routes/notifications/+page.server.ts"
-            ]
-          },
-          {
             "file": "src/lib/server/people/addAnythingToPerson.ts",
             "name": "recordPersonFile",
             "line": 61,
@@ -21454,7 +21707,7 @@
     "siteCoverage": {
       "name": "siteCoverage",
       "summary": {
-        "connectorCommands": 529,
+        "connectorCommands": 539,
         "commandsWithoutSite": 131
       },
       "offenders": {
@@ -22372,51 +22625,51 @@
     "fileAreas": {
       "name": "fileAreas",
       "summary": {
-        "totalFiles": 11655,
-        "backend": 3068,
-        "frontend": 2293,
-        "shared": 2289,
-        "tests": 2022,
-        "api": 1165,
-        "database": 431,
+        "totalFiles": 11835,
+        "backend": 3124,
+        "frontend": 2317,
+        "shared": 2314,
+        "tests": 2066,
+        "api": 1186,
+        "database": 439,
         "tooling": 203,
-        "docs": 164,
+        "docs": 166,
         "infrastructure": 20
       },
       "offenders": [
         {
           "area": "backend",
-          "files": 3068,
-          "sourceFiles": 3055,
-          "sourceLines": 98816
+          "files": 3124,
+          "sourceFiles": 3111,
+          "sourceLines": 101008
         },
         {
           "area": "frontend",
-          "files": 2293,
-          "sourceFiles": 2163,
-          "sourceLines": 66875
+          "files": 2317,
+          "sourceFiles": 2187,
+          "sourceLines": 67703
         },
         {
           "area": "shared",
-          "files": 2289,
-          "sourceFiles": 2267,
-          "sourceLines": 83013
+          "files": 2314,
+          "sourceFiles": 2292,
+          "sourceLines": 84048
         },
         {
           "area": "tests",
-          "files": 2022,
-          "sourceFiles": 1997,
-          "sourceLines": 91586
+          "files": 2066,
+          "sourceFiles": 2041,
+          "sourceLines": 93697
         },
         {
           "area": "api",
-          "files": 1165,
-          "sourceFiles": 1164,
-          "sourceLines": 51491
+          "files": 1186,
+          "sourceFiles": 1185,
+          "sourceLines": 52364
         },
         {
           "area": "database",
-          "files": 431,
+          "files": 439,
           "sourceFiles": 8,
           "sourceLines": 254
         },
@@ -22428,7 +22681,7 @@
         },
         {
           "area": "docs",
-          "files": 164,
+          "files": 166,
           "sourceFiles": 0,
           "sourceLines": 0
         },
@@ -22443,14 +22696,669 @@
     "inputValidation": {
       "name": "inputValidation",
       "summary": {
-        "schemaTables": 414,
-        "limitedColumns": 0,
-        "writeDoors": 745,
-        "unvalidatedDoors": 0,
+        "schemaTables": 422,
+        "limitedColumns": 505,
+        "writeDoors": 758,
+        "unvalidatedDoors": 84,
         "looserLimits": 0
       },
       "offenders": {
-        "unvalidated": [],
+        "unvalidated": [
+          {
+            "file": "src/lib/server/mcp/actions/acceptanceCriterionActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/approveGoalPlanAction.ts",
+            "tables": [
+              "conversationmessage",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/boardroomDirectorActions.ts",
+            "tables": [
+              "boardroomdirector",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/boardroomSeatControlActions.ts",
+            "tables": [
+              "boardroomagendaitem",
+              "boardroommeeting",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/brandContentPictureActions.ts",
+            "tables": [
+              "brandcontentpost",
+              "brandcontentpostchannel",
+              "brandcontentpostpicture",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/brandContentPictureRuns.ts",
+            "tables": [
+              "brandcontentpost",
+              "brandcontentpostchannel",
+              "brandcontentpostpicture",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/brandContentVideoActions.ts",
+            "tables": [
+              "brandlibraryitem",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/brandContentVideoRuns.ts",
+            "tables": [
+              "brandlibraryitem",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/brandLibraryRuns.ts",
+            "tables": [
+              "brandlibraryitem",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/checkConnectionEnds.ts",
+            "tables": [
+              "oauthtoken",
+              "people",
+              "personnote"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/checklistActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task",
+              "taskchecklist"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/checklistItemActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "taskchecklistitem"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/clientContinuityCopyActions.ts",
+            "tables": [
+              "client",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/clientGroupActions.ts",
+            "tables": [
+              "client",
+              "clientcontact",
+              "clientevent",
+              "oauthtoken",
+              "people",
+              "registercompany",
+              "registerload",
+              "watchrun"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/clientProfileActions.ts",
+            "tables": [
+              "client",
+              "clientevent",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/clientProjectActions.ts",
+            "tables": [
+              "clientevent",
+              "oauthtoken",
+              "project"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/companyResearchActions.ts",
+            "tables": [
+              "client",
+              "clientcontact",
+              "clientevent",
+              "oauthtoken",
+              "people"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/connectorTaskSeed.ts",
+            "tables": [
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/createTaskFields.ts",
+            "tables": [
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/describeFilmMaking.ts",
+            "tables": [
+              "brandlibraryitem"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/describeLeadNetwork.ts",
+            "tables": [
+              "oauthtoken",
+              "people"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/describeLibraryItem.ts",
+            "tables": [
+              "brandlibraryitem"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/describeLibraryUpload.ts",
+            "tables": [
+              "brandlibraryitem"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/describeNetwork.ts",
+            "tables": [
+              "people"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/describeTask.ts",
+            "tables": [
+              "filedemail",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/describeTaskDeletion.ts",
+            "tables": [
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/describeUploadGrant.ts",
+            "tables": [
+              "taskuploadgrant"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/findChecklistOnTask.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/findNamedAttachment.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/goalWriteActions.ts",
+            "tables": [
+              "goal",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/ideaActions.ts",
+            "tables": [
+              "oauthtoken",
+              "project",
+              "projectmember"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/ideaRuns.ts",
+            "tables": [
+              "oauthtoken",
+              "project",
+              "projectmember"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/networkActions.ts",
+            "tables": [
+              "oauthtoken",
+              "people",
+              "personnote"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/personUpdateActions.ts",
+            "tables": [
+              "clientcontact",
+              "oauthtoken",
+              "people",
+              "personnote"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/pipelineSendingActions.ts",
+            "tables": [
+              "client",
+              "leadconversation",
+              "oauthtoken",
+              "registercompany",
+              "registerload",
+              "watchrun"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/placeTaskAction.ts",
+            "tables": [
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/placementStory.ts",
+            "tables": [
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/portalRequestWriteActions.ts",
+            "tables": [
+              "clientevent",
+              "conversationmessage",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/premisesActions.ts",
+            "tables": [
+              "client",
+              "clientevent",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/prepareEmail.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "personnote"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/priorityMarkActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/progressField.ts",
+            "tables": [
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/projectActions.ts",
+            "tables": [
+              "clientevent",
+              "oauthtoken",
+              "project",
+              "projectblueprint",
+              "projectmember",
+              "projectprocesskit"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/projectCreateActions.ts",
+            "tables": [
+              "oauthtoken",
+              "project",
+              "projectmember"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/projectOwnershipActions.ts",
+            "tables": [
+              "clientevent",
+              "oauthtoken",
+              "project"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/projectReadActions.ts",
+            "tables": [
+              "oauthtoken",
+              "project",
+              "projectprocesskit"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/projectWriteActions.ts",
+            "tables": [
+              "oauthtoken",
+              "project"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/raiseDesignRequest.ts",
+            "tables": [
+              "conversationmessage",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/raisedTaskPlacement.ts",
+            "tables": [
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/salesLeaderboardActions.ts",
+            "tables": [
+              "client",
+              "clientevent",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/secondStepRecoveryActions.ts",
+            "tables": [
+              "emailedsecondstep",
+              "oauthtoken",
+              "secondsteprecovery"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/sharedByTypeField.ts",
+            "tables": [
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/sightingLeadActions.ts",
+            "tables": [
+              "client",
+              "clientevent",
+              "oauthtoken",
+              "sighting"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/similarTasksRefusal.ts",
+            "tables": [
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/subtasksField.ts",
+            "tables": [
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskAttachmentMoveAction.ts",
+            "tables": [
+              "conversationmessage",
+              "filedemail",
+              "oauthtoken",
+              "task",
+              "taskattachment"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskAttachmentReadActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskAttachmentWriteActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task",
+              "taskattachment"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskDetailsEdit.ts",
+            "tables": [
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskOrderActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskParentActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskProjectActions.ts",
+            "tables": [
+              "conversationmessage",
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskQueueActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskQueuePriorityActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskReadActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskRemovalActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskRoleActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskSequenceActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskStatusActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskStoryActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskTeamActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task",
+              "taskassignee"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/taskUpdateActions.ts",
+            "tables": [
+              "filedemail",
+              "oauthtoken",
+              "task"
+            ]
+          },
+          {
+            "file": "src/lib/server/mcp/actions/whatReadProjectSays.ts",
+            "tables": [
+              "project",
+              "projectprocesskit"
+            ]
+          },
+          {
+            "file": "src/routes/account/second-step/+page.server.ts",
+            "tables": [
+              "emailedsecondstep",
+              "emailedsecondstepcode",
+              "emailedsecondsteppasse",
+              "secondsteprecovery"
+            ]
+          },
+          {
+            "file": "src/routes/admin/+page.server.ts",
+            "tables": [
+              "emailedsecondstep",
+              "secondsteprecovery"
+            ]
+          },
+          {
+            "file": "src/routes/api/projects/[projectId=uuid]/live-builds/+server.ts",
+            "tables": [
+              "conversationmessage",
+              "task"
+            ]
+          },
+          {
+            "file": "src/routes/api/projects/[projectId=uuid]/live-builds/[taskId=uuid]/+server.ts",
+            "tables": [
+              "conversationmessage",
+              "task"
+            ]
+          },
+          {
+            "file": "src/routes/ideas/+page.server.ts",
+            "tables": [
+              "project",
+              "projectmember"
+            ]
+          },
+          {
+            "file": "src/routes/organisations/[organisationId=uuid]/documents/[documentId=uuid]/+page.server.ts",
+            "tables": [
+              "filedemail",
+              "filedemailtag",
+              "oauthtoken"
+            ]
+          },
+          {
+            "file": "src/routes/portal/projects/[projectId]/+page.server.ts",
+            "tables": [
+              "clientevent",
+              "conversationmessage",
+              "task"
+            ]
+          },
+          {
+            "file": "src/routes/projects/+page.server.ts",
+            "tables": [
+              "project",
+              "projectmember",
+              "projectprocesskit"
+            ]
+          },
+          {
+            "file": "src/routes/projects/[projectId]/goals/+page.server.ts",
+            "tables": [
+              "goal"
+            ]
+          },
+          {
+            "file": "src/routes/projects/[projectId]/requested/+page.server.ts",
+            "tables": [
+              "conversationmessage",
+              "task"
+            ]
+          },
+          {
+            "file": "src/routes/projects/[projectId]/site-map/+page.server.ts",
+            "tables": [
+              "projectblueprint",
+              "task"
+            ]
+          }
+        ],
         "looserLimits": []
       }
     },
@@ -22464,9 +23372,9 @@
     "duplication": {
       "name": "duplication",
       "summary": {
-        "clones": 27,
-        "duplicatedLines": 226,
-        "totalLines": 400018,
+        "clones": 29,
+        "duplicatedLines": 247,
+        "totalLines": 407163,
         "duplicatedPercentage": 0.06
       },
       "offenders": [
@@ -22515,20 +23423,20 @@
           "duplicatedLineInstances": 14
         },
         {
-          "file": "src/lib/components/legacyArchive/jbbRequests/RequestRegisterTable.svelte",
-          "duplicatedLineInstances": 9
+          "file": "src/lib/server/liveBuildChecks/liveBuildDoor.ts",
+          "duplicatedLineInstances": 12
         },
         {
-          "file": "src/lib/components/legacyArchive/jbbRequests/RfisAcrossProjectsTable.svelte",
-          "duplicatedLineInstances": 9
+          "file": "src/lib/server/projectErrors/errorReportDoor.ts",
+          "duplicatedLineInstances": 12
         },
         {
-          "file": "src/lib/components/pipeline/ChangeAddressModal.svelte",
-          "duplicatedLineInstances": 9
+          "file": "src/lib/components/organisations/minutes/AssignMinutesForm.svelte",
+          "duplicatedLineInstances": 11
         },
         {
-          "file": "src/lib/components/pipeline/TestLabelModal.svelte",
-          "duplicatedLineInstances": 9
+          "file": "src/lib/components/organisations/minutes/BuyMinutesForm.svelte",
+          "duplicatedLineInstances": 11
         }
       ]
     }
