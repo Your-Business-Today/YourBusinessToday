@@ -87,6 +87,23 @@ Only the greeting is sent: no secret, no other field, and nothing is created or 
 `VAPI_PRIVATE_KEY` as the call doors; until it is set, a push fails and says so. Put-through people are not pushed:
 on Jewel's lines one transfer tool in Vapi serves several lines, so a change for one line would change the others.
 
+## Confirming a call-out to the caller
+
+Once Ellie has taken a call-out, a line can text the caller that the team has their details, so they need not ring
+again to check (task 167bd076). A call-out is an urgent call on any line, or any message taken on a call-out line;
+never a sales call, a recording, a hang-up before a message, or a call where nobody spoke. The text goes to the
+callback number the caller gave, else the number they rang from, and only to a UK mobile. It comes from the line's own
+number, names the line's company and never promises a time: "<company>: thank you for your call. We have your details
+and the team will come back to you as soon as they can. Please do not reply to this message."
+
+Each line sets it under *How the line rings* (*After a call-out, tell the caller it was taken by*), or the connector's
+`save_phone_line_ringing` with `clientConfirmation`. Every line is **off** until its company chooses; `text` switches it
+on. WhatsApp is held by the column (0512) so it can be switched on later, but the service refuses it until it is built:
+it needs a WhatsApp sender and message template approved by Meta. Each confirmation is kept in
+`phone_line_client_confirmations` against the call's id, so a report sent twice texts the caller once; the caller's
+number and what was said are never kept there. A confirmation that fails is logged with the call's id alone and never
+stops the call email.
+
 ## The call log
 
 Every call the voice agent (Ellie, on Vapi) takes on a held line is kept in `phone_line_agent_calls` (0504) for 365

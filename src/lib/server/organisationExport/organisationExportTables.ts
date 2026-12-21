@@ -1,4 +1,5 @@
 import { tablesKeptByOrganisation } from './tablesKeptByOrganisation';
+import { tablesKeptUnderAPhoneLine } from './phoneLineTablesKeptByOrganisation';
 
 /** A parent a table is reached through: the parent table, and its own column that leads on up. */
 export type ParentLink = { tableName: string; keyColumn: string };
@@ -83,12 +84,7 @@ const tablesKeptUnderAParent: ExportedTable[] = [
 	underAParent('staff_payslip_notices', 'pay_period_id', payPeriods),
 	underAParent('staff_pay_postings', 'pay_period_id', payPeriods),
 	underAParent('staff_pay_posting_reversals', 'posting_id', payPostings, payPeriods),
-	underAParent('phone_line_put_throughs', 'phone_line_id', phoneLines),
-	underAParent('phone_line_team_mailboxes', 'phone_line_id', phoneLines),
-	underAParent('phone_line_calls', 'phone_line_id', phoneLines),
-	underAParent('phone_line_agent_calls', 'phone_line_id', phoneLines),
-	underAParent('phone_line_closures', 'phone_line_id', phoneLines),
-	underAParent('phone_line_agent_pushes', 'phone_line_id', phoneLines)
+	...tablesKeptUnderAPhoneLine.map((tableName) => underAParent(tableName, 'phone_line_id', phoneLines))
 ];
 
 /** Every table that holds an organisation's rows, the organisation's own row first. */
