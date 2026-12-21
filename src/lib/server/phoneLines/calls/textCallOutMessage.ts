@@ -10,6 +10,8 @@ import { textTheTeam } from './textTheTeam';
  */
 export async function textCallOutMessage(service: SupabaseClient, report: CallReport): Promise<number> {
 	const line = await findPhoneLineByNumber(service, report.lineNumber);
-	if (line === null || !line.ringing.isCallOutLine) return 0;
+	if (line === null) return 0;
+	const { ringing } = line;
+	if (!ringing.isCallOutLine) return 0;
 	return textTheTeam(line, callOutMessageText(line.name, report));
 }

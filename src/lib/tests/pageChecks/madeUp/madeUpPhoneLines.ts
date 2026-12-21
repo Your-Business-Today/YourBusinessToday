@@ -13,7 +13,6 @@ const madeUpLine: MadeUpRow = {
 	greeting: "Hello, you're through to Harbour Lane Consulting, Ellie speaking. Calls are recorded. How can I help?",
 	organisation: { name: 'Harbour Lane Consulting' },
 	ring_seconds: 20,
-	is_call_out_line: false,
 	opens_at: '08:00:00',
 	closes_at: '16:00:00',
 	missed_call_greeting: "Sorry the team couldn't get to the phone. This is Ellie, I can take a message for them.",
