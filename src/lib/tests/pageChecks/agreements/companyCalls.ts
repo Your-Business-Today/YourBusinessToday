@@ -16,7 +16,7 @@ export const companyCallsAgreement: PageAgreement = {
 			isEmpty: false,
 			madeUp: callLogHolding,
 			mustShow: ['Calls', 'Gap.', '+447700900901', madeUpCallSummary],
-			mustOffer: ['Weekly review']
+			mustOffer: ['Weekly review', 'Failed calls']
 		}
 	]
 };

@@ -18,7 +18,8 @@ async function textTheCaller(service: SupabaseClient, line: PhoneLine, report: C
 async function confirmOnLine(service: SupabaseClient, report: CallReport): Promise<boolean> {
 	const line = await findPhoneLineByNumber(service, report.lineNumber);
 	if (line === null || report.callId === '') return false;
-	const isCallOut = isCallOutToConfirm(report, line.ringing.isCallOutLine);
+	const { ringing } = line;
+	const isCallOut = isCallOutToConfirm(report, ringing.isCallOutLine);
 	const number = confirmationNumberOf(report);
 	if (!isCallOut || number === null) return false;
 	const channel = await readClientConfirmationChannel(service, line.id);

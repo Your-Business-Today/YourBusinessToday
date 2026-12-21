@@ -8,11 +8,12 @@ import { describeWeeklyCallReview } from './describeWeeklyCallReview';
 import { readWeeklyCallReview } from '$lib/server/phoneLines/archive/readWeeklyCallReview';
 import { organisationIdField } from './organisationDetailsFields';
 
-const callGuidance =
+export const callGuidance =
 	"Every call the voice agent took on the company's phone lines is fetched each morning and kept for a year; any stretch that could not be fetched is named as a gap. " +
 	"A transcript is the caller's personal data: only people on the company read its calls, and what is read is never copied anywhere else.";
 
-async function companyReadBy(caller: McpCaller, organisationId: string) {
+/** The company named, when the caller is on it and so reads its calls; else the sentence saying why not. */
+export async function companyReadBy(caller: McpCaller, organisationId: string) {
 	const organisation = await reachableOrganisation(caller, organisationId);
 	if (organisation === null) return noSuchOrganisation;
 	if (!readsCompanyCalls(caller, organisation.id)) return notOnTheCompany;
