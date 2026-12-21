@@ -15,12 +15,16 @@ COMMENT_LINE = re.compile(r"^\s*(?://|/\*|\*|@\*)")
 ALIAS_PREFIXES = ("$lib/", "@/", "~/", "./", "../")
 RELATIVE_PREFIXES = ("./", "../")
 TYPE_NAMED_FILES = (".cs", ".razor")
+SOURCE_EXTENSIONS = frozenset({".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".svelte", ".vue", ".py", ".cs", ".razor"})
 DEPTH = 5
 INDEX_MODULE = "index"
 
 
 def pathWithoutExtension(relative: str) -> str:
-    return str(PurePosixPath(relative).with_suffix(""))
+    path = PurePosixPath(relative)
+    if path.suffix not in SOURCE_EXTENSIONS:
+        return relative
+    return str(path.with_suffix(""))
 
 
 def moduleTail(module: str) -> str:
@@ -40,10 +44,10 @@ class Reach:
             self.index(sourceFile)
 
     def index(self, sourceFile: SourceFile) -> None:
-        stem = PurePosixPath(sourceFile.relative)
-        self.byTail[stem.stem].append(sourceFile.relative)
-        if stem.stem == INDEX_MODULE:
-            folder = stem.parent
+        module = PurePosixPath(pathWithoutExtension(sourceFile.relative))
+        self.byTail[module.name].append(sourceFile.relative)
+        folder = module.parent
+        if module.name == INDEX_MODULE:
             self.byTail[folder.name].append(sourceFile.relative)
         for line in sourceFile.lines:
             declaration = TYPE_DECLARATION.match(line)

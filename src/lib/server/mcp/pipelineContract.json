@@ -12,6 +12,7 @@
 	},
 	"actions": {
 		"add_project_video": {"isWrite": true, "inputs": {"byteCount": "integer", "captionsByteCount": "integer", "captionsFilename": "string", "captionsMimeType": "string", "description": "string", "durationSeconds": "integer", "filename": "string", "library": "string", "mimeType": "string", "position": "integer", "projectId": "string", "section": "string", "thumbnailByteCount": "integer", "thumbnailFilename": "string", "thumbnailMimeType": "string", "title": "string"}, "required": ["projectId", "title", "section", "position", "filename", "mimeType", "byteCount"]},
+		"add_task_assignees": {"isWrite": true, "inputs": {"accountIds": "array", "taskId": "string"}, "required": ["accountIds", "taskId"]},
 		"add_todo": {"isWrite": true, "inputs": {"dueDate": "string", "notes": "string", "organisationId": "string", "owner": "string", "status": "string", "taskId": "string", "title": "string"}, "required": ["title"]},
 		"attach_file_to_task": {"isWrite": true, "inputs": {"contentBase64": "string", "filename": "string", "mimeType": "string", "sourceUrl": "string", "taskId": "string"}, "required": ["taskId"]},
 		"create_goal": {"isWrite": true, "inputs": {"department": "string", "horizon": "string", "measure": "string", "projectId": "string", "title": "string"}, "required": ["projectId", "title"]},
@@ -77,6 +78,8 @@
 		"set_task_autocomplete": {"isWrite": true, "inputs": {"autocomplete": "string", "taskId": "string"}, "required": ["autocomplete", "taskId"], "values": {"autocomplete": ["off", "on"]}}
 	},
 	"namesFromElsewhere": {
+		"list_organizations": "a tool of the Supabase connector, which names the organisations a Supabase account holds",
+		"oauth_server_enabled": "the Supabase auth setting that switches on its OAuth server, set by the setup's connector stage",
 		"create_customer_portal": "the key of Your Business Today's Create a customer portal skill, read with read_agent_skill",
 		"mergeable_state": "a field of GitHub's pull request, read when a workflow never starts",
 		"service_role": "Supabase's older secret key name, which the project-setup skill says not to use",
