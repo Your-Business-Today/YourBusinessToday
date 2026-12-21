@@ -1,3 +1,5 @@
+import type { ClientConfirmationChannel } from './clientConfirmation';
+
 /** Someone the voice agent may put a caller through to on a line, and when it should. */
 export type PutThroughPerson = {
 	id: string;
@@ -27,6 +29,7 @@ export type PhoneLineSetUp = {
  * How a line rings the team before the voice agent answers. A null ringSeconds keeps the agent answering every call
  * straight away; the office is open Monday to Friday between opensAt and closesAt, UK time, bank holidays closed. A
  * call-out line, such as an emergency line, rings its team at every hour, and texts them each message the agent takes.
+ * clientConfirmation says how the caller of a call-out is told their call was taken.
  */
 export type PhoneLineRinging = {
 	ringSeconds: number | null;
@@ -36,6 +39,7 @@ export type PhoneLineRinging = {
 	voiceAgentNumberId: string | null;
 	voiceAgentAssistantId: string | null;
 	isCallOutLine: boolean;
+	clientConfirmation: ClientConfirmationChannel;
 };
 
 /** Days a line is closed, first to last inclusive, such as a Christmas shutdown: the voice agent answers every call on them. */

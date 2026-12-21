@@ -1,6 +1,7 @@
 <script lang="ts">
 	import FormField from '$lib/components/site/FormField.svelte';
 	import SubmitButton from '$lib/components/site/SubmitButton.svelte';
+	import { clientConfirmationChannelNames, clientConfirmationChannelsOffered } from '$lib/data/phoneLines/clientConfirmation';
 	import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
 	import { phoneLineFields, phoneLineInputPatterns, phoneLineLimits } from '$lib/data/phoneLines/phoneLineLimits';
 
@@ -33,6 +34,13 @@
 		<input type="checkbox" name={phoneLineFields.isCallOutLine} checked={ringing.isCallOutLine} />
 		<span>A call-out line: ring the team at any hour, not only office hours, and text them every message Ellie takes</span>
 	</label>
+	<FormField label="After a call-out, tell the caller it was taken by" hint="An urgent call, or any message on a call-out line. Off until the company chooses.">
+		<select name={phoneLineFields.clientConfirmation} value={ringing.clientConfirmation}>
+			{#each clientConfirmationChannelsOffered as channel (channel)}
+				<option value={channel}>{clientConfirmationChannelNames[channel]}</option>
+			{/each}
+		</select>
+	</FormField>
 	<FormField label="How Ellie opens a missed call">
 		<textarea name={phoneLineFields.missedCallGreeting} required maxlength={phoneLineLimits.longestMissedCallGreeting} rows="2"
 			>{ringing.missedCallGreeting}</textarea

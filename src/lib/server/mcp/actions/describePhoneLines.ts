@@ -1,3 +1,4 @@
+import { clientConfirmationChannelNames } from '$lib/data/phoneLines/clientConfirmation';
 import { closureWords, ringingWords } from '$lib/data/phoneLines/callWords';
 import type { PhoneLine, PhoneLineClosure, PhoneLineRinging, PutThroughPerson, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
 
@@ -21,6 +22,7 @@ function ringingLines(ringing: PhoneLineRinging): string[] {
 	return [
 		`- Answering: ${ringingWords(ringing)}`,
 		`- Missed-call greeting: ${ringing.missedCallGreeting}`,
+		`- After a call-out: ${clientConfirmationChannelNames[ringing.clientConfirmation]}`,
 		`- Voice agent ids: number ${numberId}, assistant ${assistantId}`
 	];
 }
