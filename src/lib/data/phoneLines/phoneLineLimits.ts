@@ -41,6 +41,7 @@ export const phoneLineFields = {
 	missedCallGreeting: 'missedCallGreeting',
 	voiceAgentNumberId: 'voiceAgentNumberId',
 	voiceAgentAssistantId: 'voiceAgentAssistantId',
+	isCallOutLine: 'isCallOutLine',
 	closureId: 'closureId',
 	firstDay: 'firstDay',
 	lastDay: 'lastDay',

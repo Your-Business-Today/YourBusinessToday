@@ -25,7 +25,8 @@ export type PhoneLineSetUp = {
 
 /**
  * How a line rings the team before the voice agent answers. A null ringSeconds keeps the agent answering every call
- * straight away; the office is open Monday to Friday between opensAt and closesAt, UK time, bank holidays closed.
+ * straight away; the office is open Monday to Friday between opensAt and closesAt, UK time, bank holidays closed. A
+ * call-out line, such as an emergency line, rings its team at every hour, and texts them each message the agent takes.
  */
 export type PhoneLineRinging = {
 	ringSeconds: number | null;
@@ -34,6 +35,7 @@ export type PhoneLineRinging = {
 	missedCallGreeting: string;
 	voiceAgentNumberId: string | null;
 	voiceAgentAssistantId: string | null;
+	isCallOutLine: boolean;
 };
 
 /** Days a line is closed, first to last inclusive, such as a Christmas shutdown: the voice agent answers every call on them. */

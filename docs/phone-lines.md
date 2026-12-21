@@ -9,6 +9,12 @@ no ring time or nobody ringing first, Ellie answers straight away with her own g
 through to the call-out team as her put-through rules say. Every call is logged in `phone_line_calls`: the way it
 went, whether a person answered, who, and for how long.
 
+A *call-out line*, such as Jewel Property Serve's emergency line 1011, rings its team at every hour instead, weekends
+and bank holidays included (0511, `is_call_out_line`); only a day the line is closed sends its calls straight to Ellie.
+Everyone it rings first is also texted, from the line's number, each message Ellie takes once the call has ended: who
+rang and on what number, where, the message, and URGENT when she marked it so. Tick it under how the line rings on
+`/admin/phone-lines`, or give `isCallOutLine` to `set_phone_line_ringing`.
+
 The team's phones show the line's own number while they ring, not the caller's, so they know which company the call
 is for. After each call that rang them, everyone rung first is texted from the line's number who rang and how it went:
 who took it and for how long, that Ellie took it, or that the caller rang off.

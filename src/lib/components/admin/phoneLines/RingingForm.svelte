@@ -29,6 +29,10 @@
 			<input type="time" name={phoneLineFields.closesAt} required value={ringing.closesAt} />
 		</FormField>
 	</div>
+	<label class="flex items-start gap-2 text-sm text-ink-muted">
+		<input type="checkbox" name={phoneLineFields.isCallOutLine} checked={ringing.isCallOutLine} />
+		<span>A call-out line: ring the team at any hour, not only office hours, and text them every message Ellie takes</span>
+	</label>
 	<FormField label="How Ellie opens a missed call">
 		<textarea name={phoneLineFields.missedCallGreeting} required maxlength={phoneLineLimits.longestMissedCallGreeting} rows="2"
 			>{ringing.missedCallGreeting}</textarea
