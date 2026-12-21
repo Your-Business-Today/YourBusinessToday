@@ -88,7 +88,8 @@ const tablesKeptUnderAParent: ExportedTable[] = [
 	underAParent('phone_line_calls', 'phone_line_id', phoneLines),
 	underAParent('phone_line_agent_calls', 'phone_line_id', phoneLines),
 	underAParent('phone_line_closures', 'phone_line_id', phoneLines),
-	underAParent('phone_line_agent_pushes', 'phone_line_id', phoneLines)
+	underAParent('phone_line_agent_pushes', 'phone_line_id', phoneLines),
+	underAParent('phone_line_call_alerts', 'phone_line_id', phoneLines)
 ];
 
 /** Every table that holds an organisation's rows, the organisation's own row first. */

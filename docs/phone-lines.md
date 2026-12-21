@@ -115,6 +115,25 @@ The review is worked out from the call log when it is opened, so nothing is stor
 as its calls, which is a year from its Monday, and a week not yet over has none. How each call is sorted is in
 `src/lib/data/phoneLines/reviewedCallKind.ts`; any gap in the log that touches the week is named on it.
 
+## Same-day alerts and failed calls
+
+A call fails when the voice agent's ending is anything but one of the endings that mean it finished as designed
+(`customer-ended-call`, `assistant-ended-call`, `assistant-said-end-call-phrase`,
+`assistant-ended-call-after-message-spoken`, `assistant-ended-call-with-hangup-task`, `assistant-forwarded-call`), or
+when it has no ending at all, as jewel-telephony's `scripts/calls.py` sorted them. Short hang-ups (the caller ringing off
+within 15 seconds) and calls with nothing said are counted apart, never as failures.
+
+- **The alert** (watch source `call_alerts`, knocked at 12:00, 16:00 and 19:00 UTC, each a little after an extra fetch
+  of the call archive at 11:47, 15:47 and 18:47): the line's mailbox is emailed from `calls@yourbusiness.today` when a
+  call to the line failed today, listing each one with how it ended, and when the line took no call all of a working
+  day (Monday to Friday, not a bank holiday, not a day the line is closed), once its office has closed. A day counts
+  the calls the team answered through YBT as well as Ellie's. Each failed call and each quiet day is told once
+  (`phone_line_call_alerts`, 0513); an email that does not go is told again at the next knock.
+- **The summary** at `/organisations/<id>/calls/failures` (*Failed calls* on the call log), or the connector's
+  `read_company_call_failures`: the last thirty days, or the days asked for, with the counts, failure rate, median
+  length, calls with nothing said and quick hang-ups, then each way calls failed with its lines and when last seen, as
+  jewel-telephony's `calls/SUMMARY.md` gave them. The call log marks each failed call as *Failed*.
+
 ## Receptionist minutes
 
 Each company pays for its receptionist in minutes (migration 0508; task efa715eb). The line of its billing schedule
