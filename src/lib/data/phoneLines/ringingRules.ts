@@ -1,3 +1,4 @@
+import { clientConfirmationChannelsOffered, type ClientConfirmationChannel } from './clientConfirmation';
 import type { PhoneLineRinging } from './phoneLine';
 import { phoneLineFields, phoneLineLimits, phoneLinePatterns } from './phoneLineLimits';
 import { phoneLineRefusals } from './phoneLineRefusals';
@@ -38,6 +39,11 @@ function agentRefusal(ringing: PhoneLineRingingGiven): string | null {
 	return isRinging && !isAgentHeld ? phoneLineRefusals.ringingNeedsTheAgent : null;
 }
 
+function clientConfirmationOf(given: Record<string, string>): ClientConfirmationChannel | null {
+	const answer = givenText(given, phoneLineFields.clientConfirmation) || clientConfirmationChannelsOffered[0];
+	return clientConfirmationChannelsOffered.find((channel) => channel === answer) ?? null;
+}
+
 function idOrNothing(given: Record<string, string>, field: string): string | null {
 	const id = givenText(given, field);
 	return id === '' ? null : id;
@@ -49,6 +55,8 @@ export function validatePhoneLineRinging(given: Record<string, string>): PhoneLi
 	if (ringSeconds === undefined) return phoneLineRefusals.ringSecondsOutOfRange;
 	const isCallOutLine = yesOrNoOf(givenText(given, phoneLineFields.isCallOutLine));
 	if (isCallOutLine === null) return phoneLineRefusals.isCallOutLineNotYesOrNo;
+	const clientConfirmation = clientConfirmationOf(given);
+	if (clientConfirmation === null) return phoneLineRefusals.clientConfirmationNotOffered;
 	const ringing = {
 		lineCode: givenText(given, phoneLineFields.lineCode),
 		ringSeconds,
@@ -57,7 +65,8 @@ export function validatePhoneLineRinging(given: Record<string, string>): PhoneLi
 		missedCallGreeting: givenText(given, phoneLineFields.missedCallGreeting),
 		voiceAgentNumberId: idOrNothing(given, phoneLineFields.voiceAgentNumberId),
 		voiceAgentAssistantId: idOrNothing(given, phoneLineFields.voiceAgentAssistantId),
-		isCallOutLine
+		isCallOutLine,
+		clientConfirmation
 	};
 	const refusals = [
 		lineCodeRefusal(ringing.lineCode),
