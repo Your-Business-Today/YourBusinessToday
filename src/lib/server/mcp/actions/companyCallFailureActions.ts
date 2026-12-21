@@ -8,15 +8,15 @@ import { organisationIdField } from './organisationDetailsFields';
 
 function describeFailures(companyName: string, reading: CallFailureReading): string {
 	const { period, summary, gaps } = reading;
-	const { overview } = summary;
+	const { overview, kinds } = summary;
 	const rate = overview.failurePercent === null ? 'n/a' : `${overview.failurePercent}%`;
-	const kinds = summary.kinds.map((kind) => `- ${kind.endedReason}: ${kind.count} on line ${kind.lineCodes.join(', ')}, last ${kind.lastSeenAt}`);
+	const kindLines = kinds.map((kind) => `- ${kind.endedReason}: ${kind.count} on line ${kind.lineCodes.join(', ')}, last ${kind.lastSeenAt}`);
 	const gapLines = gaps.map((gap) => `- Not fetched, ${gap.from} to ${gap.to}: ${gap.reason}`);
 	return [
 		`${companyName}'s calls, ${period.firstDay} to ${period.lastDay} (UK):`,
 		`${overview.calls} calls, ${overview.normal} normal, ${overview.failed} failed (${rate}); median ${overview.medianSeconds ?? 'n/a'} s; ${overview.emptyTranscripts} with nothing said; ${overview.shortHangUps} hung up within ${shortHangUpSeconds} s.`,
-		summary.kinds.length === 0 ? 'No call failed.' : 'How calls failed:',
-		...kinds,
+		kinds.length === 0 ? 'No call failed.' : 'How calls failed:',
+		...kindLines,
 		...gapLines
 	].join('\n');
 }

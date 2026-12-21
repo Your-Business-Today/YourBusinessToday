@@ -34,6 +34,7 @@ function lineDayOf(line: PhoneLine, agentRows: Row[], ybtCallLines: string[], al
 	const agentCallsToday = agentRows.filter((row) => row.phone_line_id === line.id).map((row) => agentCallOf(row, line));
 	const answeredThroughYbt = ybtCallLines.filter((lineId) => lineId === line.id).length;
 	const ownAlerts = alertRows.filter((row) => row.phone_line_id === line.id);
+	const { ringing } = line;
 	return {
 		lineId: line.id,
 		organisationId: line.organisationId,
@@ -41,7 +42,7 @@ function lineDayOf(line: PhoneLine, agentRows: Row[], ybtCallLines: string[], al
 		lineName: line.name,
 		companyName: line.companyName,
 		mailbox: line.mailbox,
-		closesAt: line.ringing.closesAt,
+		closesAt: ringing.closesAt,
 		closures: line.closures,
 		callsToday: agentCallsToday.length + answeredThroughYbt,
 		agentCallsToday,
@@ -51,7 +52,7 @@ function lineDayOf(line: PhoneLine, agentRows: Row[], ybtCallLines: string[], al
 }
 
 /** Every line as the alerts read it today: the calls the voice agent and the team took on it, and what it was already told. */
-export async function readLineDays(service: SupabaseClient, now: Date): Promise<LineDay[]> {
+export async function readTodayOnEachLine(service: SupabaseClient, now: Date): Promise<LineDay[]> {
 	const since = ukDayStart(now).toISOString();
 	const [lineRows, agentRows, ybtRows, alertRows] = await Promise.all([
 		rowsOf(service.from('phone_lines').select(phoneLineColumns)),

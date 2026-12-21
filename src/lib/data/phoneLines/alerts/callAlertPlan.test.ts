@@ -27,7 +27,7 @@ const mondayMorning = new Date('2026-12-21T12:15:00Z');
 
 describe('a line that goes quiet', () => {
 	it('is told the same day once its office has closed with no call taken', () => {
-		expect(callAlertsDue([quietReception], mondayAfterClosing)).toEqual([{ line: quietReception, failedCalls: [], isQuiet: true }]);
+		expect(callAlertsDue([quietReception], mondayAfterClosing)).toEqual([{ ...quietReception, failedCalls: [], failedCount: 0, isQuiet: true }]);
 	});
 
 	it('is not told while the office is still open', () => {
@@ -56,7 +56,7 @@ describe('a call that fails', () => {
 	const busyReception = { ...quietReception, callsToday: 3, agentCallsToday: [agentCall('a', 'customer-ended-call'), agentCall('b', 'silence-timed-out')] };
 
 	it('is told the same day, during the day, with only the failed calls', () => {
-		expect(callAlertsDue([busyReception], mondayMorning)).toEqual([{ line: busyReception, failedCalls: [agentCall('b', 'silence-timed-out')], isQuiet: false }]);
+		expect(callAlertsDue([busyReception], mondayMorning)).toEqual([{ ...busyReception, failedCalls: [agentCall('b', 'silence-timed-out')], failedCount: 1, isQuiet: false }]);
 	});
 
 	it('is told once', () => {
@@ -65,7 +65,7 @@ describe('a call that fails', () => {
 });
 
 describe('the alert email', () => {
-	const alert = { line: quietReception, failedCalls: [agentCall('b', 'silence-timed-out')], isQuiet: true };
+	const alert = { ...quietReception, failedCalls: [agentCall('b', 'silence-timed-out')], failedCount: 1, isQuiet: true };
 
 	it('names the company, the line and what went wrong in its subject', () => {
 		expect(callAlertSubject(alert)).toBe('Jewel Enterprises phone line 1015 (Jewel Reception 1015): 1 call failed and no calls today');

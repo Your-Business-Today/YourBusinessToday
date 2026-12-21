@@ -22,7 +22,7 @@ export type LineDay = {
 };
 
 /** What a line's company is told: the calls that failed and are not yet told of, and whether the line has gone quiet. */
-export type LineAlert = { line: LineDay; failedCalls: ArchivedCall[]; isQuiet: boolean };
+export type LineAlert = LineDay & { failedCalls: ArchivedCall[]; failedCount: number; isQuiet: boolean };
 
 const Weekdays = { sunday: 0, saturday: 6 } as const;
 
@@ -47,8 +47,12 @@ function failedCallsToTell(line: LineDay): ArchivedCall[] {
 	return failed.filter((call) => !line.alertedCallIds.includes(call.id));
 }
 
+function alertOf(line: LineDay, now: Date): LineAlert {
+	const failedCalls = failedCallsToTell(line);
+	return { ...line, failedCalls, failedCount: failedCalls.length, isQuiet: isQuietLine(line, now) };
+}
+
 /** The alerts due now: each line with a failed call not yet told of, or that has gone quiet today. */
 export function callAlertsDue(lines: LineDay[], now: Date): LineAlert[] {
-	const alerts = lines.map((line) => ({ line, failedCalls: failedCallsToTell(line), isQuiet: isQuietLine(line, now) }));
-	return alerts.filter((alert) => alert.failedCalls.length > 0 || alert.isQuiet);
+	return lines.map((line) => alertOf(line, now)).filter((alert) => alert.failedCount > 0 || alert.isQuiet);
 }

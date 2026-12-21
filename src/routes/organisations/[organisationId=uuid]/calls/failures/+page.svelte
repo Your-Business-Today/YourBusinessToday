@@ -13,6 +13,7 @@
 	const title = 'Failed calls';
 	const { organisation, reading } = $derived(data);
 	const { period, summary, gaps } = $derived(reading);
+	const { overview, kinds } = $derived(summary);
 	const callsCrumb = $derived({ label: 'Calls', href: organisationHref(organisation.id, organisationPages.calls) });
 </script>
 
@@ -29,8 +30,8 @@
 
 <div class={workspaceBodyClasses}>
 	<CallGapsNote {gaps} />
-	<CallFailureOverview overview={summary.overview} />
-	<DashboardPanel title="How calls failed" count={summary.kinds.length}>
-		<FailureKindsTable kinds={summary.kinds} />
+	<CallFailureOverview {overview} />
+	<DashboardPanel title="How calls failed" count={kinds.length}>
+		<FailureKindsTable {kinds} />
 	</DashboardPanel>
 </div>

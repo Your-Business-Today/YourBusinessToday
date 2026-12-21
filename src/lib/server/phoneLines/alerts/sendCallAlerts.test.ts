@@ -6,7 +6,7 @@ import type { LineDay } from '$lib/data/phoneLines/alerts/callAlertPlan';
 const held = vi.hoisted(() => ({ lines: [] as LineDay[], delivery: 'sent' as EmailDelivery }));
 const emailed = vi.hoisted(() => vi.fn(async () => held.delivery));
 const inserted = vi.hoisted(() => vi.fn(async () => ({ error: null })));
-vi.mock('./readLineDays', () => ({ readLineDays: async () => held.lines }));
+vi.mock('./readTodayOnEachLine', () => ({ readTodayOnEachLine: async () => held.lines }));
 vi.mock('$lib/server/email/sendTransactionalEmail', () => ({ sendTransactionalEmail: emailed }));
 
 const { sendCallAlerts } = await import('./sendCallAlerts');

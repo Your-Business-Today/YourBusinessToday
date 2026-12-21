@@ -42,7 +42,8 @@ describe("a company's failure summary, as jewel-telephony's SUMMARY.md gave it",
 	});
 
 	it('gives the median length in seconds', () => {
-		expect(summary.overview.medianSeconds).toBe(10);
+		const { overview } = summary;
+		expect(overview.medianSeconds).toBe(10);
 	});
 
 	it('lists each way calls failed, the most common first, with its lines and when it was last seen', () => {
