@@ -11,6 +11,7 @@ const madeUpRow = {
 	greeting: 'Hello.',
 	organisation: { name: 'Harbour Lane Consulting' },
 	ring_seconds: 20,
+	is_call_out_line: true,
 	opens_at: '08:00:00',
 	closes_at: '16:30:00',
 	missed_call_greeting: 'Sorry the team could not get to the phone.',
@@ -48,7 +49,8 @@ describe('a phone line as it is read', () => {
 			closesAt: '16:30',
 			missedCallGreeting: 'Sorry the team could not get to the phone.',
 			voiceAgentNumberId: 'number-2041',
-			voiceAgentAssistantId: null
+			voiceAgentAssistantId: null,
+			isCallOutLine: true
 		});
 		expect(line.putThroughPeople.map((person) => person.isRungFirst)).toEqual([true, false]);
 	});

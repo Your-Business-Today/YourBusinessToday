@@ -4,7 +4,7 @@ type Row = Record<string, unknown>;
 
 export const phoneLineColumns =
 	'id, line_code, number, name, organisation_id, mailbox, greeting, organisation:organisations(name), ' +
-	'ring_seconds, opens_at, closes_at, missed_call_greeting, voice_agent_number_id, voice_agent_assistant_id, ' +
+	'ring_seconds, opens_at, closes_at, missed_call_greeting, voice_agent_number_id, voice_agent_assistant_id, is_call_out_line, ' +
 	'put_throughs:phone_line_put_throughs(id, name, number, when_to_use, is_rung_first, added_at), ' +
 	'team_mailboxes:phone_line_team_mailboxes(team, mailbox), ' +
 	'closures:phone_line_closures(id, first_day, last_day, reason)';
@@ -43,7 +43,8 @@ function parseRinging(row: Row): PhoneLineRinging {
 		closesAt: timeOfDayOf(row.closes_at),
 		missedCallGreeting: String(row.missed_call_greeting),
 		voiceAgentNumberId: textOrNothing(row.voice_agent_number_id),
-		voiceAgentAssistantId: textOrNothing(row.voice_agent_assistant_id)
+		voiceAgentAssistantId: textOrNothing(row.voice_agent_assistant_id),
+		isCallOutLine: row.is_call_out_line === true
 	};
 }
 

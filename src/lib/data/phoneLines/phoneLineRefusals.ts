@@ -23,6 +23,7 @@ export const phoneLineRefusals = {
 	missedCallGreetingMissing: 'Say how the agent opens a call the team missed.',
 	missedCallGreetingTooLong: `The missed-call greeting can be at most ${phoneLineLimits.longestMissedCallGreeting} characters.`,
 	voiceAgentIdNotAnId: `The voice agent's ids must be letters, digits, hyphens or underscores, at most ${phoneLineLimits.longestVoiceAgentId} characters.`,
+	isCallOutLineNotYesOrNo: 'Whether the line is a call-out line must be true or false.',
 	ringingNeedsTheAgent: "A line can only ring the team first once the voice agent's number and assistant ids are held, so a missed call has somewhere to go.",
 	closureDayNotADay: 'The first and last days closed must be dates such as 2026-12-24.',
 	closureEndsBeforeItStarts: 'The last day closed cannot come before the first.',

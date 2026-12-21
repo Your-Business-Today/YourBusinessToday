@@ -14,7 +14,7 @@ const wellFormedRinging = {
 
 describe("how a line rings the team, checked against its columns", () => {
 	it('takes a ring time in whole seconds and the office hours', () => {
-		expect(validatePhoneLineRinging(wellFormedRinging)).toEqual({ ...wellFormedRinging, ringSeconds: 20 });
+		expect(validatePhoneLineRinging(wellFormedRinging)).toEqual({ ...wellFormedRinging, ringSeconds: 20, isCallOutLine: false });
 	});
 
 	it('keeps the agent answering straight away when no ring time is given', () => {
@@ -23,8 +23,18 @@ describe("how a line rings the team, checked against its columns", () => {
 			...wellFormedRinging,
 			ringSeconds: null,
 			voiceAgentNumberId: null,
-			voiceAgentAssistantId: null
+			voiceAgentAssistantId: null,
+			isCallOutLine: false
 		});
+	});
+
+	it.each([
+		['on', true],
+		['true', true],
+		['false', false]
+	])('takes whether it is a call-out line from %s', (answer, isCallOutLine) => {
+		const given = { ...wellFormedRinging, isCallOutLine: answer };
+		expect(validatePhoneLineRinging(given)).toEqual({ ...wellFormedRinging, ringSeconds: 20, isCallOutLine });
 	});
 
 	it.each([
@@ -36,7 +46,8 @@ describe("how a line rings the team, checked against its columns", () => {
 		['no missed-call greeting', { missedCallGreeting: ' ' }, phoneLineRefusals.missedCallGreetingMissing],
 		['a missed-call greeting too long', { missedCallGreeting: 'g'.repeat(1001) }, phoneLineRefusals.missedCallGreetingTooLong],
 		['an agent id with a space', { voiceAgentNumberId: 'number 2041' }, phoneLineRefusals.voiceAgentIdNotAnId],
-		['ringing with no agent to hand a missed call to', { voiceAgentAssistantId: '' }, phoneLineRefusals.ringingNeedsTheAgent]
+		['ringing with no agent to hand a missed call to', { voiceAgentAssistantId: '' }, phoneLineRefusals.ringingNeedsTheAgent],
+		['a call-out answer that is not yes or no', { isCallOutLine: 'sometimes' }, phoneLineRefusals.isCallOutLineNotYesOrNo]
 	])('refuses %s, naming it', (_, change, refusal) => {
 		expect(validatePhoneLineRinging({ ...wellFormedRinging, ...change })).toBe(refusal);
 	});

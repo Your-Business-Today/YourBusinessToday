@@ -33,6 +33,21 @@ describe('the way a call goes', () => {
 		expect(wayForCall(line, new Date('2026-12-15T09:30:00Z'))).toBe(CallWays.agentOnly);
 	});
 
+	it.each([
+		['a Saturday night', '2026-12-19T03:00:00Z'],
+		['Christmas Day', '2026-12-25T10:00:00Z'],
+		['a weekday evening', '2026-12-15T21:30:00Z']
+	])('rings the call-out team at any hour on a call-out line: %s', (_, moment) => {
+		const line = { ...ringingLine, ringing: { ...ringingLine.ringing, isCallOutLine: true } };
+		expect(wayForCall(line, new Date(moment))).toBe(CallWays.rangTheTeam);
+	});
+
+	it('still hands a call-out line to the agent on a day the line is closed', () => {
+		const closed = { id: 'c1', firstDay: '2026-12-25', lastDay: '2026-12-25', reason: 'Christmas Day' };
+		const line = { ...ringingLine, closures: [closed], ringing: { ...ringingLine.ringing, isCallOutLine: true } };
+		expect(wayForCall(line, new Date('2026-12-25T10:00:00Z'))).toBe(CallWays.outOfHours);
+	});
+
 	it('rings only the people who ring first', () => {
 		expect(ringGroupOf(ringingLine)).toEqual([officePhone.number]);
 	});

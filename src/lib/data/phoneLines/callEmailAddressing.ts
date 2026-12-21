@@ -1,5 +1,5 @@
 import type { CallReport } from './callReport';
-import { callerNameDetails, callOutcomeInWords, forwardedCallOutcome } from './callReportWords';
+import { callerNameDetails, callOutcomeInWords, forwardedCallOutcome, isUrgentCall } from './callReportWords';
 import type { PhoneLine } from './phoneLine';
 
 /** Who a call email goes to: a team's own mailbox with the line's copied in, or the line's mailbox alone. */
@@ -8,8 +8,6 @@ export type CallEmailAddressing = { to: string; copyTo: string | null; team: str
 /** The detail the agent names the team a message is for under, such as admin, accounts or quotes. */
 const messageForDetail = 'message_for';
 const companyForDetails = ['jewel_company', 'company_for'];
-const urgentDetail = 'urgent';
-const urgentAnswer = /^(yes|true)$/i;
 
 function teamMailboxFor(line: PhoneLine, team: string): string | null {
 	const teamMailbox = line.teamMailboxes.find((mailbox) => mailbox.team === team);
@@ -33,7 +31,7 @@ function firstDetail(report: CallReport, names: string[]): string {
 export function callEmailSubject(companyName: string, report: CallReport, addressing: CallEmailAddressing): string {
 	const callerName = firstDetail(report, callerNameDetails);
 	const companyFor = firstDetail(report, companyForDetails);
-	const isUrgent = urgentAnswer.test(firstDetail(report, [urgentDetail]));
+	const isUrgent = isUrgentCall(report);
 	const isForwarded = callOutcomeInWords(report.endedReason) === forwardedCallOutcome;
 	const parts = [
 		isUrgent ? 'URGENT -' : '',

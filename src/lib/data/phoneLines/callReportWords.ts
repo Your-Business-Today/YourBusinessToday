@@ -55,6 +55,14 @@ export function ukLocalNumber(number: string): string {
 	return `0${digits.slice(2, 6)} ${digits.slice(6)}`;
 }
 
+const urgentDetail = 'urgent';
+const urgentAnswer = /^(yes|true)$/i;
+
+/** Whether the agent marked the call urgent. */
+export function isUrgentCall(report: CallReport): boolean {
+	return urgentAnswer.test(report.details[urgentDetail] ?? '');
+}
+
 /** The detail names the agent keeps the caller's name under: it often mishears names, so a name is shown as heard. */
 export const callerNameDetails = ['caller_name', 'callerName'];
 

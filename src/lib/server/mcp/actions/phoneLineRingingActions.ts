@@ -8,7 +8,8 @@ const ringingGuidance =
 	`${phoneLineGuidance} A line rings the people marked to ring first (save_phone_line_put_through with isRungFirst) ` +
 	'for its ring time in office hours, Monday to Friday, UK time, bank holidays closed; the first to press 1 takes the ' +
 	'call. Nobody answering hands the call to the voice agent with the missed-call greeting; out of hours it answers ' +
-	'straight away. This happens only once the line number sends its calls to YBT (docs/phone-lines.md).';
+	'straight away. A call-out line (isCallOutLine) rings at any hour instead, and texts its team each message the voice agent ' +
+	'takes. This happens only once the line number sends its calls to YBT (docs/phone-lines.md).';
 
 export const phoneLineRingingActions: McpAction[] = [
 	{
@@ -29,7 +30,11 @@ export const phoneLineRingingActions: McpAction[] = [
 				[phoneLineFields.closesAt]: textField('When it closes, such as 16:00'),
 				[phoneLineFields.missedCallGreeting]: textField(`How the agent opens a call the team missed, at most ${phoneLineLimits.longestMissedCallGreeting} characters`),
 				[phoneLineFields.voiceAgentNumberId]: textField("The voice agent's id for the line's number; needed to ring the team first"),
-				[phoneLineFields.voiceAgentAssistantId]: textField("The voice agent's assistant id for the line; needed to ring the team first")
+				[phoneLineFields.voiceAgentAssistantId]: textField("The voice agent's assistant id for the line; needed to ring the team first"),
+				[phoneLineFields.isCallOutLine]: {
+					type: 'boolean',
+					description: "Whether it is a call-out line, such as an emergency line: it rings the team at any hour, not only office hours, and texts everyone rung first each message the agent takes; left out, it is not"
+				}
 			},
 			[phoneLineFields.lineCode, phoneLineFields.opensAt, phoneLineFields.closesAt, phoneLineFields.missedCallGreeting]
 		),

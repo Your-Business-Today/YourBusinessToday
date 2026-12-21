@@ -23,6 +23,7 @@ export const ringingLine: PhoneLine = {
 		closesAt: '16:00',
 		missedCallGreeting: 'Sorry the team could not get to the phone.',
 		voiceAgentNumberId: 'number',
-		voiceAgentAssistantId: 'assistant'
+		voiceAgentAssistantId: 'assistant',
+		isCallOutLine: false
 	}
 };
