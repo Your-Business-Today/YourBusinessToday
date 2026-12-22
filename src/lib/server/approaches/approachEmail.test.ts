@@ -41,6 +41,17 @@ describe('an approach email as it leaves', () => {
 		expect(email.text).toContain('Hello Brightwell,\n\nWe take quoting <off> your team.');
 	});
 
+	it('goes as a page beside the same plain text when it carries a picture, the picture above the sign-off', () => {
+		const picture = { file: `${token}.gif`, width: 1000, words: 'A job & its quote', link: 'https://yourbusiness.today/what-we-have-built' };
+		const signed = { ...approach, body: `${approach.body}\n\nNigel Reilly\nYour Business Today` };
+		const pictured = approachEmailOf(signed, undefined, picture);
+		expect(pictured.text).toContain('your team.\n\nA job & its quote\nhttps://yourbusiness.today/what-we-have-built\n\nNigel Reilly\nYour Business Today');
+		expect(pictured.html).toContain(`<img src="https://yourbusiness.today/approach/picture/${token}.gif" width="600" alt="A job &amp; its quote"`);
+		expect(pictured.html).toContain('We take quoting &lt;off&gt; your team.');
+		expect(pictured.html?.match(/<img/g)).toHaveLength(1);
+		expect(pictured.html).toContain(`<a href="https://yourbusiness.today/approach/stop/${token}">`);
+	});
+
 	it('says who we are and carries a stop line and one-click unsubscribe of its own', () => {
 		expect(email.text).toContain('Your Business Today');
 		expect(email.text).toContain(`Stop emails from us here and we will not write again: https://yourbusiness.today/approach/stop/${token}`);

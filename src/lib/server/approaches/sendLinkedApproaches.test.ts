@@ -10,6 +10,7 @@ const linked = groupsOf([craggy, whiteSpider].map((companyNumber) => ({ companyN
 
 const kept = vi.hoisted(() => ({ skipped: new Set<string>(), emailedTo: [] as string[], loggedOn: [] as string[] }));
 
+vi.mock('./pictures/pictureWriter', () => ({ readApproachPicture: async () => null }));
 vi.mock('./readTodaysSending', () => ({ readTodaysSending: async () => ({ limit: 10, warmUpWeek: 1, sentToday: 0 }) }));
 vi.mock('./approachWriter', () => ({ markApproach: async () => undefined }));
 vi.mock('$lib/server/prospectLinks/readLinkGroups', () => ({ readLinkGroups: async () => linked }));

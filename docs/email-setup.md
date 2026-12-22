@@ -93,6 +93,19 @@ route for approach replies*.
 Redeploy after changing them. The app reads these through `$env/dynamic/private`, so a
 running Vercel function picks them up on its next cold start, not before.
 
+### A picture in an approach email
+
+An approach goes as plain text alone unless a person puts a picture on it, with *Picture* on
+the firm's card or `place_approach_picture`. It then goes as a page beside the same plain
+text: the drafted words as real text, one picture above the sign-off, and its words beneath,
+both opening one page on `yourbusiness.today`. The picture is served from
+`yourbusiness.today/approach/picture/<file>`, at one address for every firm that gets it, so
+nothing records who opened it. Limits are in `approachPicture.ts`: PNG, JPEG or GIF, at most
+200 KB, at most 1200 pixels wide.
+
+Keep Resend's open and click tracking off for `yourbusiness.today`, as they are by default:
+with a page in the email, turning them on would add a hidden pixel and rewrite its links.
+
 ## Checking mail stays out of spam
 
 Gmail, Yahoo and Outlook now file mail as spam, or refuse it, unless it passes SPF or

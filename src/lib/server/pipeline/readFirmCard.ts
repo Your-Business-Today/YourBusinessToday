@@ -5,6 +5,7 @@ import { historyOf } from '$lib/data/pipeline/firmHistory';
 import { isAddedSince } from '$lib/data/prospectContext/contextItem';
 import { changesKeptFor } from '$lib/server/changes/changesKeptFor';
 import { readDiscussion } from '$lib/server/approachDiscussion/readDiscussion';
+import { readApproachPicture } from '$lib/server/approaches/pictures/pictureWriter';
 import { readTestLabel } from '$lib/server/approaches/approachTestLabelWriter';
 import { readFindings } from '$lib/server/prospectResearch/findingWriter';
 import { readFirmContext } from '$lib/server/prospectContext/contextWriter';
@@ -47,8 +48,8 @@ export async function readFirmCard(supabase: SupabaseClient, prospect: PickedPro
 	const { invitation } = after;
 	const links = { leadHref: prospect.clientId === null ? null : `/clients/${prospect.clientId}`, meetingHref: invitation === null ? null : `/clients/meetings/${invitation.id}` };
 	const approachId = approach?.id ?? null;
-	const [discussion, testLabel] = await Promise.all([readDiscussion(supabase, approachId), readTestLabel(supabase, approachId)]);
-	return { companyNumber, name, stage, ...ranked, ...shown, history: historyOf({ ...after, approach }), changes, ...links, namedRoute: wayIn.route, approach, testLabel, discussion };
+	const [discussion, testLabel, picture] = await Promise.all([readDiscussion(supabase, approachId), readTestLabel(supabase, approachId), readApproachPicture(supabase, approachId)]);
+	return { companyNumber, name, stage, ...ranked, ...shown, history: historyOf({ ...after, approach }), changes, ...links, namedRoute: wayIn.route, approach, picture, testLabel, discussion };
 }
 
 /** What the firm is ranked on: its key financials and the summary kept of its findings. */
