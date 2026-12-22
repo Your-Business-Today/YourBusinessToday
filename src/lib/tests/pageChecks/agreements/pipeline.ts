@@ -1,5 +1,6 @@
 import {
   madeUpFirmReadyToSend,
+  madeUpFirmToFollowUp,
   madeUpPickedFirmName,
   madeUpPickedFirmNumber,
 } from "../madeUp/madeUpPipeline";
@@ -14,7 +15,7 @@ const footerOpening =
 export const pipelineAgreement: PageAgreement = {
   route: "/clients/pipeline",
   agreed:
-    "The sales Pipeline: every picked firm counted by stage, the firms at one stage, and one firm open to its email exactly as it will leave, its footer below the drafted words, and above them a key saying what each finding number stands for and that the numbers are not sent. The email can carry one picture that opens a page of ours, and can be given its test round and version, and the sent emails are counted by round and version. One copy can be sent as a test to an address of ours, to see whether it lands in the inbox.",
+    "The sales Pipeline: every picked firm counted by stage, the firms at one stage, and one firm open to its email exactly as it will leave, its footer below the drafted words, and above them a key saying what each finding number stands for and that the numbers are not sent. The email can carry one picture that opens a page of ours, and can be given its test round and version, and the sent emails are counted by round and version. One copy can be sent as a test to an address of ours, to see whether it lands in the inbox. A firm at Sent that has not answered can be followed up in the same thread.",
   visits: [
     {
       name: "with one firm’s email ready to send",
@@ -30,6 +31,15 @@ export const pipelineAgreement: PageAgreement = {
         "In the news",
       ],
       mustOffer: ["Line up to send", "Send now", "Picture", "Test round", "Test rounds", "Send a test"],
+    },
+    {
+      name: "with a firm at Sent to follow up",
+      address: `/clients/pipeline?stage=sent&firm=${madeUpPickedFirmNumber}`,
+      isSignedIn: true,
+      isEmpty: false,
+      madeUp: () => madeUpFirmToFollowUp,
+      mustShow: [madeUpPickedFirmName, "Your quotes"],
+      mustOffer: ["Change the follow-up", "Send follow-up"],
     },
     {
       name: "with nothing picked yet",

@@ -1,5 +1,6 @@
 import { declinedReason, optedOutReason, skippedReason } from '../approaches/approachRules';
 import { formatUkDayAndTime } from '../britishDate';
+import { sentFollowUps, type FollowUp } from '../followUps/followUp';
 import { salesMeetingHost } from '../preOnboarding/salesMeetingHost';
 import type { PreOnboardingInvitation } from '../preOnboarding/preOnboardingInvitation';
 import type { ProspectApproach } from '../approaches/approach';
@@ -7,9 +8,10 @@ import type { ProspectApproach } from '../approaches/approach';
 /** One step a firm took after its email went, with when. */
 export type HistoryStep = { at: string; said: string };
 
-/** What is known of a firm after its email: the email, any reply and what followed it, and why it left the list. */
+/** What is known of a firm after its email: the email, any follow-ups, any reply and what followed it, and why it left the list. */
 export type FirmAfterTheEmail = {
 	approach: ProspectApproach | null;
+	followUps: FollowUp[];
 	invitation: PreOnboardingInvitation | null;
 	inviteSentAt: string | null;
 	suppression: { reason: string; at: string } | null;
@@ -38,11 +40,15 @@ function sentStep(approach: ProspectApproach | null): HistoryStep | null {
 	return { at: approach.sentAt, said: `Sent "${approach.subject}" to ${approach.toEmail}.` };
 }
 
+function followUpSteps(followUps: FollowUp[]): HistoryStep[] {
+	return sentFollowUps(followUps).map(({ sentAt, draftedAt }, index) => ({ at: sentAt ?? draftedAt, said: `Sent follow-up ${index + 1}.` }));
+}
+
 /** Everything after the email went, oldest first, as the card and a Claude read it. */
-export function historyOf({ approach, invitation, inviteSentAt, suppression }: FirmAfterTheEmail): HistoryStep[] {
+export function historyOf({ approach, followUps, invitation, inviteSentAt, suppression }: FirmAfterTheEmail): HistoryStep[] {
 	const sent = sentStep(approach);
 	const followed = invitation === null ? [] : invitationSteps(invitation, inviteSentAt);
 	const left = suppression === null ? null : { at: suppression.at, said: leavingSaid[suppression.reason] ?? 'Taken off the list.' };
-	const steps = [sent, ...followed, left].filter((step): step is HistoryStep => step !== null);
+	const steps = [sent, ...followUpSteps(followUps), ...followed, left].filter((step): step is HistoryStep => step !== null);
 	return steps.sort((first, second) => first.at.localeCompare(second.at));
 }

@@ -5,13 +5,14 @@
 	import CardFindings from './CardFindings.svelte';
 	import CardPeopleAndNotes from './CardPeopleAndNotes.svelte';
 	import CardSummary from './CardSummary.svelte';
+	import FollowUps from './FollowUps.svelte';
 	import ChangesTable from '$lib/components/changes/ChangesTable.svelte';
 	import ResearchTools from './ResearchTools.svelte';
 	import TabStrip from '$lib/components/workspace/TabStrip.svelte';
 	import { cardTabKeys, cardTabsOf } from '$lib/data/pipeline/cardTabs';
 	import { isWaitingToGo } from '$lib/data/approaches/approachRules';
 	import { regardedNames } from '$lib/data/prospectLinks/linkedFirm';
-	import { pipelineStageLabels } from '$lib/data/pipeline/pipelineStages';
+	import { pipelineStageLabels, pipelineStages } from '$lib/data/pipeline/pipelineStages';
 	import type { FirmCard } from '$lib/data/pipeline/firmCard';
 	import type { Snippet } from 'svelte';
 
@@ -21,6 +22,9 @@
 	const { approach } = $derived(card);
 	const isEmailWaiting = $derived(approach !== null && isWaitingToGo(approach.state));
 	const standing = $derived([pipelineStageLabels[card.stage], card.line, card.whyPicked].filter((part) => part !== '').join(' · '));
+	const { followUps } = $derived(card);
+	const isAtSent = $derived(card.stage === pipelineStages.sent);
+	const isFollowedUp = $derived(isAtSent || followUps.length > 0);
 	const regarding = $derived(approach === null ? [] : regardedNames(card, card.linked, approach));
 </script>
 
@@ -38,6 +42,9 @@
 	<div class="min-h-0 flex-1 overflow-y-auto">
 		{#if selectedKey === cardTabKeys.email}
 			<CardEmail {approach} companyNumber={card.companyNumber} firmName={card.name} {regarding} picture={card.picture} testLabel={card.testLabel} />
+			{#if isFollowedUp}
+				<FollowUps companyNumber={card.companyNumber} {followUps} canFollowUp={isAtSent} />
+			{/if}
 		{:else if selectedKey === cardTabKeys.discussion}
 			<CardDiscussion companyNumber={card.companyNumber} discussion={card.discussion} canPost={isEmailWaiting} />
 		{:else if selectedKey === cardTabKeys.financials}

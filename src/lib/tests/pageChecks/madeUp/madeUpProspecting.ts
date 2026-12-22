@@ -5,6 +5,7 @@ export const nothingProspectedYet: MadeUpData = {
 	tables: {
 		picked_prospects: [],
 		prospect_approaches: [],
+		approach_follow_ups: [],
 		pre_onboarding_invitations: [],
 		prospect_research_findings: [],
 		prospect_summaries: [],
