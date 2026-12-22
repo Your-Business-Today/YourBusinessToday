@@ -6,8 +6,10 @@ import { findFirmsEmail } from './findFirmsEmail';
 import { isApproachedAddress } from './approachWriter';
 import { normaliseCompanyNumber, validateCompanyNumber } from '$lib/data/prospectRules';
 import { readApproachAddress } from '$lib/data/approaches/approachAddress';
+import { readApproachPicture } from './pictures/pictureWriter';
 import { readRegisterCompaniesByNumber } from '$lib/server/register/readRegisterCompaniesByNumber';
 import { sendTransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
+import type { ApproachPicture } from '$lib/data/approaches/approachPicture';
 import type { ProspectApproach } from '$lib/data/approaches/approach';
 
 export const testRefusals = {
@@ -23,8 +25,8 @@ export function describeTestSent(address: string): string {
 }
 
 /**
- * Sends one copy of the firm's email, sent or not, to an address of ours, from the same sender and in the same words,
- * so where it lands says where the firm's lands. Its stop link names no approach, so opening it stops nobody, and
+ * Sends one copy of the firm's email, sent or not, to an address of ours, from the same sender, in the same words
+ * and with the same picture, so where it lands says where the firm's lands. Its stop link names no approach, so opening it stops nobody, and
  * nothing is marked or logged as sent. Answers what it did, or the refusal.
  */
 export async function sendApproachTest(supabase: SupabaseClient, companyNumberAsked: string, typedAddress: string): Promise<string | { said: string }> {
@@ -36,7 +38,8 @@ export async function sendApproachTest(supabase: SupabaseClient, companyNumberAs
 	const [email, isAFirms] = await Promise.all([findFirmsEmail(supabase, companyNumber), isApproachedAddress(supabase, address)]);
 	if (email === null) return testRefusals.noEmail;
 	if (isAFirms) return testRefusals.firmsAddress;
-	return deliverTest(await testCopyOf(supabase, email, address));
+	const [copy, picture] = await Promise.all([testCopyOf(supabase, email, address), readApproachPicture(supabase, email.id)]);
+	return deliverTest(copy, picture);
 }
 
 async function testCopyOf(supabase: SupabaseClient, email: ProspectApproach, address: string): Promise<ProspectApproach> {
@@ -45,8 +48,8 @@ async function testCopyOf(supabase: SupabaseClient, email: ProspectApproach, add
 	return { ...email, firmName: firm?.name ?? email.firmName, toEmail: address, optOutToken: crypto.randomUUID() };
 }
 
-async function deliverTest(copy: ProspectApproach): Promise<string | { said: string }> {
-	const delivery = await sendTransactionalEmail(approachEmailOf(copy, approachReplyAddress()));
+async function deliverTest(copy: ProspectApproach, picture: ApproachPicture | null): Promise<string | { said: string }> {
+	const delivery = await sendTransactionalEmail(approachEmailOf(copy, approachReplyAddress(), picture));
 	if (delivery === emailDeliveries.skipped) return testRefusals.notConfigured;
 	if (delivery === emailDeliveries.failed) return testRefusals.failed;
 	return { said: describeTestSent(copy.toEmail) };

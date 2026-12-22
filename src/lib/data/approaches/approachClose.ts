@@ -17,7 +17,8 @@ function writtenPositions(parts: string[]): number[] {
 	return parts.flatMap((part, index) => (isWritten(part) && !blankLine.test(part) ? [index] : []));
 }
 
-function isSignOff(part: string): boolean {
+/** True for the paragraph that signs the email as the meeting host. */
+export function isSignOff(part: string): boolean {
 	return part.trim().startsWith(salesMeetingHost.name);
 }
 

@@ -25,6 +25,7 @@ const card = {
 	leadHref: null,
 	meetingHref: null,
 	approach: null,
+	picture: null,
 	testLabel: { round: null, version: null },
 	discussion: []
 } as Omit<FirmCard, 'route'>;

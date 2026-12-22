@@ -1,22 +1,23 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { approachStates } from '$lib/data/approaches/approachRules';
 import { describeTestSent, sendApproachTest, testRefusals } from './sendApproachTest';
+import type { ApproachPicture } from '$lib/data/approaches/approachPicture';
 import type { ProspectApproach } from '$lib/data/approaches/approach';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { TransactionalEmail } from '$lib/server/email/sendTransactionalEmail';
 
 const fake = vi.hoisted(() => ({
 	email: null as ProspectApproach | null,
+	picture: null as ApproachPicture | null,
 	firmsAddresses: [] as string[],
 	delivery: 'sent' as 'sent' | 'failed' | 'skipped',
 	emailed: [] as TransactionalEmail[]
 }));
 
 vi.mock('./findFirmsEmail', () => ({ findFirmsEmail: async () => fake.email }));
+vi.mock('./pictures/pictureWriter', () => ({ readApproachPicture: async () => fake.picture }));
 vi.mock('./approachWriter', () => ({ isApproachedAddress: async (_supabase: unknown, address: string) => fake.firmsAddresses.includes(address) }));
-vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({
-	readRegisterCompaniesByNumber: async () => new Map([['01234567', { name: 'Brightwell Joinery Ltd' }]])
-}));
+vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({ readRegisterCompaniesByNumber: async () => new Map([['01234567', { name: 'Brightwell Joinery Ltd' }]]) }));
 vi.mock('$lib/server/email/sendTransactionalEmail', () => ({
 	sendTransactionalEmail: async (email: TransactionalEmail) => {
 		fake.emailed.push(email);
@@ -49,7 +50,7 @@ const firmsEmail: ProspectApproach = {
 };
 
 beforeEach(() => {
-	Object.assign(fake, { email: firmsEmail, firmsAddresses: [firmsAddress], delivery: 'sent', emailed: [] });
+	Object.assign(fake, { email: firmsEmail, picture: null, firmsAddresses: [firmsAddress], delivery: 'sent', emailed: [] });
 });
 
 describe('sending an approach email to ourselves as a test', () => {
@@ -59,6 +60,12 @@ describe('sending an approach email to ourselves as a test', () => {
 		expect(fake.emailed[0]).toMatchObject({ to: ourAddress, subject: 'Your quotes', from: 'Nigel Reilly at Your Business Today <hello@yourbusiness.today>' });
 		expect(fake.emailed[0].text).toContain('We take quoting off your team.');
 		expect(fake.emailed[0].text).toContain('Brightwell Joinery Ltd');
+	});
+
+	it('carries the picture the firm would get', async () => {
+		fake.picture = { file: '6f1c2b8e-1d2a-4c3b-9e8f-0a1b2c3d4e5f.png', width: 600, words: 'The job board', link: 'https://yourbusiness.today/what-we-have-built' };
+		await sendApproachTest(supabase, '01234567', ourAddress);
+		expect(fake.emailed[0].html).toContain('The job board');
 	});
 
 	it('never carries the firm’s own stop link, so opening the copy stops nobody', async () => {

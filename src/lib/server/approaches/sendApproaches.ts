@@ -9,6 +9,7 @@ import { emailDeliveries } from '$lib/data/emailDelivery';
 import { readLinkGroups } from '$lib/server/prospectLinks/readLinkGroups';
 import { readRegisterCompaniesByNumber } from '$lib/server/register/readRegisterCompaniesByNumber';
 import { readSuppressedCompanies } from '$lib/server/register/registerWriter';
+import { readApproachPicture } from './pictures/pictureWriter';
 import { readTodaysSending, type TodaysSending } from './readTodaysSending';
 import { recordApproachOnLead } from './recordApproachOnLead';
 import { roomLeftToday, sendingLimitChoices, type SendingLimitChoice } from '$lib/data/approaches/sendingWarmUp';
@@ -67,7 +68,8 @@ async function sendOne(sending: Sending, draft: ProspectApproach): Promise<void>
 	const isOverCap = tally.sent >= sending.room;
 	if (isOverCap || tally.isEmailUnconfigured) return holdForLater(tally);
 	const firmName = companies.get(draft.companyNumber)?.name ?? draft.firmName;
-	const delivery = await sendTransactionalEmail(approachEmailOf({ ...draft, firmName }, approachReplyAddress()));
+	const picture = await readApproachPicture(supabase, draft.id);
+	const delivery = await sendTransactionalEmail(approachEmailOf({ ...draft, firmName }, approachReplyAddress(), picture));
 	if (delivery === emailDeliveries.skipped) return markUnconfigured(tally);
 	if (delivery === emailDeliveries.failed) return failed(supabase, draft, tally);
 	await markApproach(supabase, draft.id, approachStates.sent);

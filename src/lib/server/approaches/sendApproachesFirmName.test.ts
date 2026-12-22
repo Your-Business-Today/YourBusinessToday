@@ -5,6 +5,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 const sentTexts = vi.hoisted(() => [] as string[]);
 
+vi.mock('./pictures/pictureWriter', () => ({ readApproachPicture: async () => null }));
 vi.mock('./readTodaysSending', () => ({ readTodaysSending: async () => ({ limit: 10, warmUpWeek: 1, sentToday: 0 }) }));
 vi.mock('./approachWriter', () => ({ markApproach: async () => undefined }));
 vi.mock('./recordApproachOnLead', () => ({ recordApproachOnLead: async () => undefined }));
