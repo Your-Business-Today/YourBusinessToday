@@ -67,3 +67,11 @@ export async function readFirstSentAt(supabase: SupabaseClient): Promise<string 
 	if (error) throw error;
 	return (data?.sent_at as string | undefined) ?? null;
 }
+
+/** Whether any approach email, sent or not, is addressed to the mailbox given, which makes it a firm's and not our own. */
+export async function isApproachedAddress(supabase: SupabaseClient, address: string): Promise<boolean> {
+	const query = supabase.from(approachTables.approaches).select('id', { count: 'exact', head: true });
+	const { count, error } = await query.eq('to_email', address);
+	if (error) throw error;
+	return (count ?? 0) > 0;
+}

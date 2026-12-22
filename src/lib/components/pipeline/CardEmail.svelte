@@ -3,6 +3,7 @@
 	import EmailFindingKey from './EmailFindingKey.svelte';
 	import EmailPicture from './EmailPicture.svelte';
 	import PictureModal from './PictureModal.svelte';
+	import SendTestModal from './SendTestModal.svelte';
 	import TestLabelModal from './TestLabelModal.svelte';
 	import AddAnythingBox from '$lib/components/addAnything/AddAnythingBox.svelte';
 	import { describeRegarding } from '$lib/data/prospectLinks/linkedFirm';
@@ -45,6 +46,7 @@
 					<PictureModal {companyNumber} {picture} />
 				{/if}
 				<TestLabelModal {companyNumber} {testLabel} />
+				<SendTestModal {companyNumber} />
 				<ChangeAddressModal {companyNumber} toEmail={approach.toEmail} />
 			</div>
 		</div>

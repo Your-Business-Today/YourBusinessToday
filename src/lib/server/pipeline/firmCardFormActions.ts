@@ -1,6 +1,7 @@
 import { addressFormActions } from '$lib/server/approaches/addressFormActions';
 import { approachFormActions } from '$lib/server/approaches/approachFormActions';
 import { pictureFormActions } from '$lib/server/approaches/pictures/pictureFormActions';
+import { sendTestFormActions } from '$lib/server/approaches/sendTestFormActions';
 import { testLabelFormActions } from '$lib/server/approaches/testLabelFormActions';
 import { pickedProspectFormActions } from '$lib/server/pickedProspects/pickedProspectFormActions';
 import { replyFormActions } from '$lib/server/preOnboarding/replyFormActions';
@@ -13,6 +14,7 @@ export const firmCardFormActions = {
 	...addressFormActions,
 	...pictureFormActions,
 	...testLabelFormActions,
+	...sendTestFormActions,
 	...replyFormActions,
 	...pickedProspectFormActions
 };
