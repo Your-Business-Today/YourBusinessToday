@@ -38,18 +38,19 @@ function followUpEmailOf(approach: ProspectApproach, messageId: string): Transac
 export async function sendFollowUp(supabase: SupabaseClient, companyNumber: string, actorId: string, now: Date = new Date()): Promise<string | { said: string }> {
 	const firm = await findFollowedUpFirm(supabase, companyNumber);
 	if (typeof firm === 'string') return firm;
-	const followUp = waitingFollowUp(firm.followUps);
+	const { approach, firstSentAt, followUps, regarded } = firm;
+	const followUp = waitingFollowUp(followUps);
 	if (followUp === null) return followUpRefusals.nothingWritten;
-	const tooSoon = tooSoonRefusal(firm.firstSentAt, firm.followUps, now);
+	const tooSoon = tooSoonRefusal(firstSentAt, followUps, now);
 	if (tooSoon !== null) return tooSoon;
 	const today = await readTodaysSending(supabase);
 	if (roomLeftToday(today.limit, today.sentToday) === 0) return followUpRefusals.noRoom;
-	const messageId = await findMessageId(supabase, firm.approach.id);
+	const messageId = await findMessageId(supabase, approach.id);
 	if (messageId === null) return followUpRefusals.noThread;
-	const companies = await readRegisterCompaniesByNumber(supabase, firm.regarded);
+	const companies = await readRegisterCompaniesByNumber(supabase, regarded);
 	const isClaimed = await claimFollowUp(supabase, followUp, actorId);
 	if (!isClaimed) return followUpRefusals.alreadyGoing;
-	return deliver(supabase, firm.approach, followUp, { messageId, companies, actorId });
+	return deliver(supabase, approach, followUp, { messageId, companies, actorId });
 }
 
 type Sending = { messageId: string; companies: Map<string, RegisterCompany>; actorId: string };

@@ -22,6 +22,9 @@
 	const { approach } = $derived(card);
 	const isEmailWaiting = $derived(approach !== null && isWaitingToGo(approach.state));
 	const standing = $derived([pipelineStageLabels[card.stage], card.line, card.whyPicked].filter((part) => part !== '').join(' · '));
+	const { followUps } = $derived(card);
+	const isAtSent = $derived(card.stage === pipelineStages.sent);
+	const isFollowedUp = $derived(isAtSent || followUps.length > 0);
 	const regarding = $derived(approach === null ? [] : regardedNames(card, card.linked, approach));
 </script>
 
@@ -39,8 +42,8 @@
 	<div class="min-h-0 flex-1 overflow-y-auto">
 		{#if selectedKey === cardTabKeys.email}
 			<CardEmail {approach} companyNumber={card.companyNumber} firmName={card.name} {regarding} picture={card.picture} testLabel={card.testLabel} />
-			{#if card.stage === pipelineStages.sent || card.followUps.length > 0}
-				<FollowUps companyNumber={card.companyNumber} followUps={card.followUps} canFollowUp={card.stage === pipelineStages.sent} />
+			{#if isFollowedUp}
+				<FollowUps companyNumber={card.companyNumber} {followUps} canFollowUp={isAtSent} />
 			{/if}
 		{:else if selectedKey === cardTabKeys.discussion}
 			<CardDiscussion companyNumber={card.companyNumber} discussion={card.discussion} canPost={isEmailWaiting} />

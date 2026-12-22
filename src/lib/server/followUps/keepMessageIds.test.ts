@@ -7,9 +7,10 @@ const fake = vi.hoisted(() => ({ isSetUp: true, pages: [] as SentEmail[][], page
 vi.mock('$lib/server/receivedReplies/inboundEmailSettings', () => ({ inboundEmailSettings: () => (fake.isSetUp ? { webhookSecret: 'secret', receivingKey: 'full-access' } : null) }));
 vi.mock('./resendSentEmails', () => ({
 	readSentEmailPage: async (_key: string, afterId: string | null) => {
-		fake.pagesRead.push(afterId);
-		const pageIndex = fake.pagesRead.length - 1;
-		return { data: fake.pages[pageIndex] ?? [], has_more: pageIndex < fake.pages.length - 1 };
+		const { pages, pagesRead } = fake;
+		const pageIndex = pagesRead.length;
+		pagesRead.push(afterId);
+		return { data: pages[pageIndex] ?? [], has_more: pageIndex < pages.length - 1 };
 	}
 }));
 
