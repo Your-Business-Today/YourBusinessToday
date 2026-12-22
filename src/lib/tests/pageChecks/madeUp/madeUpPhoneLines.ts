@@ -13,12 +13,12 @@ const madeUpLine: MadeUpRow = {
 	greeting: "Hello, you're through to Harbour Lane Consulting, Ellie speaking. Calls are recorded. How can I help?",
 	organisation: { name: 'Harbour Lane Consulting' },
 	ring_seconds: 20,
-	opens_at: '08:00:00',
-	closes_at: '16:00:00',
+	opens_at: '08:00:00', closes_at: '16:00:00',
 	missed_call_greeting: "Sorry the team couldn't get to the phone. This is Ellie, I can take a message for them.",
 	voice_agent_number_id: 'made-up-number-2041',
 	voice_agent_assistant_id: 'made-up-assistant-2041',
 	greeting_known_on_agent: "Hello, Harbour Lane Consulting, Ellie speaking. How can I help?",
+	client_confirmation: 'off',
 	put_throughs: [
 		{
 			id: '58585858-5858-4858-8858-000000000011',

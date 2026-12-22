@@ -42,6 +42,7 @@ export const phoneLineFields = {
 	voiceAgentNumberId: 'voiceAgentNumberId',
 	voiceAgentAssistantId: 'voiceAgentAssistantId',
 	isCallOutLine: 'isCallOutLine',
+	clientConfirmation: 'clientConfirmation',
 	closureId: 'closureId',
 	firstDay: 'firstDay',
 	lastDay: 'lastDay',

@@ -1,3 +1,4 @@
+import { clientConfirmationChannels, type ClientConfirmationChannel } from '$lib/data/phoneLines/clientConfirmation';
 import type { PhoneLine, PhoneLineClosure, PhoneLineRinging, PutThroughPerson, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
 
 type Row = Record<string, unknown>;
@@ -9,8 +10,11 @@ export const phoneLineColumns =
 	'team_mailboxes:phone_line_team_mailboxes(team, mailbox), ' +
 	'closures:phone_line_closures(id, first_day, last_day, reason)';
 
-/** The same with what the line's voice agent was last known to hold (0505), for the page and the connector, not the call doors. */
-export const phoneLineWithAgentColumns = `${phoneLineColumns}, greeting_known_on_agent`;
+/**
+ * The same with what the line's voice agent was last known to hold (0505) and how it confirms a call-out to the caller
+ * (0512), for the page and the connector, not the call doors, which must answer calls before a migration has run.
+ */
+export const phoneLineWithAgentColumns = `${phoneLineColumns}, greeting_known_on_agent, client_confirmation`;
 
 function rowsIn(value: unknown): Row[] {
 	return Array.isArray(value) ? (value as Row[]) : [];
@@ -36,6 +40,13 @@ function textOrNothing(value: unknown): string | null {
 	return typeof value === 'string' ? value : null;
 }
 
+const heldChannels: string[] = Object.values(clientConfirmationChannels);
+
+function clientConfirmationOfRow(value: unknown): ClientConfirmationChannel {
+	const isHeld = typeof value === 'string' && heldChannels.includes(value);
+	return isHeld ? (value as ClientConfirmationChannel) : clientConfirmationChannels.off;
+}
+
 function parseRinging(row: Row): PhoneLineRinging {
 	return {
 		ringSeconds: typeof row.ring_seconds === 'number' ? row.ring_seconds : null,
@@ -44,7 +55,8 @@ function parseRinging(row: Row): PhoneLineRinging {
 		missedCallGreeting: String(row.missed_call_greeting),
 		voiceAgentNumberId: textOrNothing(row.voice_agent_number_id),
 		voiceAgentAssistantId: textOrNothing(row.voice_agent_assistant_id),
-		isCallOutLine: row.is_call_out_line === true
+		isCallOutLine: row.is_call_out_line === true,
+		clientConfirmation: clientConfirmationOfRow(row.client_confirmation)
 	};
 }
 

@@ -5,8 +5,9 @@
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
 	import CallGapsNote from '$lib/components/organisations/calls/CallGapsNote.svelte';
 	import { formatUkDateTime } from '$lib/data/britishDate';
-	import { callArchiveDays, endingWords } from '$lib/data/phoneLines/archivedCall';
-	import { organisationHref, organisationPages, weeklyCallReviewHref } from '$lib/components/organisations/organisationPages';
+	import { callArchiveDays } from '$lib/data/phoneLines/archivedCall';
+	import { callLogEnding } from '$lib/data/phoneLines/alerts/callFailures';
+	import { callFailuresHref, organisationHref, organisationPages, weeklyCallReviewHref } from '$lib/components/organisations/organisationPages';
 	import { headerButtonClasses, workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data } = $props();
@@ -31,6 +32,7 @@
 <WorkspaceHeader crumbs={[]} {title}>
 	{#snippet actions()}
 		<a href={weeklyCallReviewHref(organisation.id)} class={headerButtonClasses}>Weekly review</a>
+		<a href={callFailuresHref(organisation.id)} class={headerButtonClasses}>Failed calls</a>
 		{#if !isFirstPage}
 			<a href={callsHref} class={headerButtonClasses}>Latest calls</a>
 		{/if}
@@ -60,7 +62,7 @@
 				<RecordsCell label="When">{formatUkDateTime(call.startedAt)}</RecordsCell>
 				<RecordsCell label="Line" isWideOnly>{call.lineCode}</RecordsCell>
 				<RecordsCell label="Caller">{call.caller ?? 'Withheld'}</RecordsCell>
-				<RecordsCell label="How it ended" isWideOnly>{endingWords(call.endedReason)}</RecordsCell>
+				<RecordsCell label="How it ended" isWideOnly>{callLogEnding(call.endedReason)}</RecordsCell>
 				<RecordsCell label="Summary"><span class="line-clamp-2 min-w-0 wrap-anywhere">{call.summary}</span></RecordsCell>
 			{/snippet}
 		</RecordsTable>

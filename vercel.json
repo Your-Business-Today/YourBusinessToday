@@ -310,6 +310,30 @@
 		{
 			"path": "/api/watch/call_archive",
 			"schedule": "47 5 * * *"
+		},
+		{
+			"path": "/api/watch/call_archive",
+			"schedule": "47 11 * * *"
+		},
+		{
+			"path": "/api/watch/call_archive",
+			"schedule": "47 15 * * *"
+		},
+		{
+			"path": "/api/watch/call_archive",
+			"schedule": "47 18 * * *"
+		},
+		{
+			"path": "/api/watch/call_alerts",
+			"schedule": "0 12 * * *"
+		},
+		{
+			"path": "/api/watch/call_alerts",
+			"schedule": "0 16 * * *"
+		},
+		{
+			"path": "/api/watch/call_alerts",
+			"schedule": "0 19 * * *"
 		}
 	],
 	"git": {

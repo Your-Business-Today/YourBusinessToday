@@ -42,6 +42,11 @@ export function weeklyCallReviewHref(organisationId: string, monday?: string): s
 	return `${reviewHref}?${reviewWeekQueryKey}=${monday}`;
 }
 
+/** The company's calls sorted into normal and failed, beneath its call log. */
+export function callFailuresHref(organisationId: string): string {
+	return `${organisationHref(organisationId, organisationPages.calls)}/failures`;
+}
+
 /** One email in the company's Inbox. */
 export function companyEmailHref(organisationId: string, emailId: string): string {
 	return `${organisationHref(organisationId, organisationPages.inbox)}/${emailId}`;

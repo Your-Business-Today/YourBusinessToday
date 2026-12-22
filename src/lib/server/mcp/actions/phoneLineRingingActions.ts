@@ -1,3 +1,4 @@
+import { clientConfirmationChannelsOffered } from '$lib/data/phoneLines/clientConfirmation';
 import { phoneLineFields, phoneLineLimits } from '$lib/data/phoneLines/phoneLineLimits';
 import { objectSchema, textField } from '../actionTypes';
 import type { McpAction } from '../actionTypes';
@@ -34,6 +35,11 @@ export const phoneLineRingingActions: McpAction[] = [
 				[phoneLineFields.isCallOutLine]: {
 					type: 'boolean',
 					description: "Whether it is a call-out line, such as an emergency line: it rings the team at any hour, not only office hours, and texts everyone rung first each message the agent takes; left out, it is not"
+				},
+				[phoneLineFields.clientConfirmation]: {
+					type: 'string',
+					enum: clientConfirmationChannelsOffered,
+					description: 'How the caller of a call-out (an urgent call, or any message on a call-out line) is told it was taken: off, or text to their UK mobile; left out, off. WhatsApp is not built yet'
 				}
 			},
 			[phoneLineFields.lineCode, phoneLineFields.opensAt, phoneLineFields.closesAt, phoneLineFields.missedCallGreeting]

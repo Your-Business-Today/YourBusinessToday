@@ -24,6 +24,7 @@ export const ringingLine: PhoneLine = {
 		missedCallGreeting: 'Sorry the team could not get to the phone.',
 		voiceAgentNumberId: 'number',
 		voiceAgentAssistantId: 'assistant',
-		isCallOutLine: false
+		isCallOutLine: false,
+		clientConfirmation: 'off'
 	}
 };
