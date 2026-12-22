@@ -14,7 +14,7 @@ const footerOpening =
 export const pipelineAgreement: PageAgreement = {
   route: "/clients/pipeline",
   agreed:
-    "The sales Pipeline: every picked firm counted by stage, the firms at one stage, and one firm open to its email exactly as it will leave, its footer below the drafted words, and above them a key saying what each finding number stands for and that the numbers are not sent. The email can be given its test round and version, and the sent emails are counted by round and version.",
+    "The sales Pipeline: every picked firm counted by stage, the firms at one stage, and one firm open to its email exactly as it will leave, its footer below the drafted words, and above them a key saying what each finding number stands for and that the numbers are not sent. The email can be given its test round and version, and the sent emails are counted by round and version. One copy can be sent as a test to an address of ours, to see whether it lands in the inbox.",
   visits: [
     {
       name: "with one firm’s email ready to send",
@@ -29,7 +29,7 @@ export const pipelineAgreement: PageAgreement = {
         "They are not sent.",
         "In the news",
       ],
-      mustOffer: ["Line up to send", "Send now", "Test round", "Test rounds"],
+      mustOffer: ["Line up to send", "Send now", "Test round", "Test rounds", "Send a test"],
     },
     {
       name: "with nothing picked yet",
@@ -46,7 +46,7 @@ export const pipelineAgreement: PageAgreement = {
 export const pickedFirmAgreement: PageAgreement = {
   route: "/clients/picked/[companyNumber]",
   agreed:
-    "A picked firm’s own page: its directors, what we hold on them, the warmest way in and its email exactly as it will leave, footer and all.",
+    "A picked firm’s own page: its directors, what we hold on them, the warmest way in and its email exactly as it will leave, footer and all, with a press that sends a copy as a test to an address of ours.",
   visits: [
     {
       name: "with its email drafted",
@@ -61,7 +61,7 @@ export const pickedFirmAgreement: PageAgreement = {
         "number 17329446",
         "Stop emails from us here",
       ],
-      mustOffer: ["Send now"],
+      mustOffer: ["Send now", "Send a test"],
     },
   ],
 };

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ChangeAddressModal from './ChangeAddressModal.svelte';
 	import EmailFindingKey from './EmailFindingKey.svelte';
+	import SendTestModal from './SendTestModal.svelte';
 	import TestLabelModal from './TestLabelModal.svelte';
 	import AddAnythingBox from '$lib/components/addAnything/AddAnythingBox.svelte';
 	import { describeRegarding } from '$lib/data/prospectLinks/linkedFirm';
@@ -35,6 +36,7 @@
 			<h3 class="font-display text-xs font-semibold text-ink-subtle">The email, to {approach.toEmail}{describeRegarding(regarding)}</h3>
 			<div class="flex flex-wrap items-center gap-2">
 				<TestLabelModal {companyNumber} {testLabel} />
+				<SendTestModal {companyNumber} />
 				<ChangeAddressModal {companyNumber} toEmail={approach.toEmail} />
 			</div>
 		</div>
