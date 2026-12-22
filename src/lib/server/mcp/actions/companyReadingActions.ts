@@ -17,6 +17,7 @@ import { prospectContextActions } from './prospectContextActions';
 import { approachRedraftActions } from './approachRedraftActions';
 import { approachAddressActions } from './approachAddressActions';
 import { approachPictureActions } from './approachPictureActions';
+import { approachFollowUpActions } from './approachFollowUpActions';
 import { sendApproachTestAction } from './sendApproachTestAction';
 import { approachTestActions } from './approachTestActions';
 import { approachCloseActions } from './approachCloseActions';
@@ -26,4 +27,4 @@ import { heldReplyActions } from './heldReplyActions';
 import type { McpAction } from '../actionTypes';
 
 /** What staff read about any company before an approach: its cash from the accounts, who is behind it, a whole territory screened for cash, and the firms YBT picked by itself. */
-export const companyReadingActions: McpAction[] = [...accountsReadingActions, ...companyConnectionActions, ...cashScreenActions, ...cashScreenReadingActions, ...pickedProspectActions, ...prospectResearchActions, ...prospectSummaryActions, ...approachRankingActions, ...approachDiscussionActions, ...pipelineActions, ...pipelinePromptActions, ...pipelineSendingActions, ...approachLineUpActions, ...prospectContextActions, pickMoreProspectsAction, ...approachActions, ...approachRedraftActions, ...approachAddressActions, ...approachPictureActions, ...approachTestActions, sendApproachTestAction, ...approachCloseActions, ...approachReplyActions, ...heldReplyActions, ...prospectLinkActions];
+export const companyReadingActions: McpAction[] = [...accountsReadingActions, ...companyConnectionActions, ...cashScreenActions, ...cashScreenReadingActions, ...pickedProspectActions, ...prospectResearchActions, ...prospectSummaryActions, ...approachRankingActions, ...approachDiscussionActions, ...pipelineActions, ...pipelinePromptActions, ...pipelineSendingActions, ...approachLineUpActions, ...prospectContextActions, pickMoreProspectsAction, ...approachActions, ...approachRedraftActions, ...approachAddressActions, ...approachPictureActions, ...approachTestActions, sendApproachTestAction, ...approachFollowUpActions, ...approachCloseActions, ...approachReplyActions, ...heldReplyActions, ...prospectLinkActions];

@@ -1,5 +1,6 @@
 import { researchTopicOrder } from '$lib/data/prospectResearch/researchTopics';
 import { approachStates } from '$lib/data/approaches/approachRules';
+import { followUpStates } from '$lib/data/followUps/followUp';
 import { madeUpStaffMember } from './madeUpStaffMember';
 import { nothingProspectedYet } from './madeUpProspecting';
 import { madeUpTogether, type MadeUpData } from '../standIn/madeUpData';
@@ -44,12 +45,27 @@ const approach = {
 	covered_company_numbers: []
 };
 
+const pickedFirm = {
+	picked_prospects: [{ company_number: madeUpPickedFirmNumber, cash: 410000, average_employees: 12, accounts_made_up_to: '2026-03-31', picked_at: pickedAt, email: approach.to_email, email_source_url: 'https://kestrel-lane.example.test/contact', email_searched_at: pickedAt }],
+	register_companies: [{ company_number: madeUpPickedFirmNumber, name: madeUpPickedFirmName, registered_address: '4 Kestrel Lane, Guildford', postcode: 'GU1 1AA', outcode: 'GU1', sector: 'Kitchen fitting', company_status: 'active', sic_codes: ['43320'] }],
+	prospect_research_findings: findings
+};
+
+const followUp = {
+	id: '66666666-6666-4666-8666-000000000004',
+	approach_id: approach.id,
+	body: 'Hello,\n\nOne kitchen fitter we know now sends quotes the same day.\n\nNigel',
+	state: followUpStates.drafted,
+	drafted_at: '2026-12-17T09:00:00Z',
+	sent_at: null
+};
+
 /** One picked firm with all five findings kept and its email drafted, waiting at Ready to send. */
 export const madeUpFirmReadyToSend: MadeUpData = madeUpTogether(madeUpStaffMember, nothingProspectedYet, {
-	tables: {
-		picked_prospects: [{ company_number: madeUpPickedFirmNumber, cash: 410000, average_employees: 12, accounts_made_up_to: '2026-03-31', picked_at: pickedAt, email: approach.to_email, email_source_url: 'https://kestrel-lane.example.test/contact', email_searched_at: pickedAt }],
-		register_companies: [{ company_number: madeUpPickedFirmNumber, name: madeUpPickedFirmName, registered_address: '4 Kestrel Lane, Guildford', postcode: 'GU1 1AA', outcode: 'GU1', sector: 'Kitchen fitting', company_status: 'active', sic_codes: ['43320'] }],
-		prospect_research_findings: findings,
-		prospect_approaches: [approach]
-	}
+	tables: { ...pickedFirm, prospect_approaches: [approach] }
+});
+
+/** The same firm at Sent, not answered, with a follow-up written and waiting for someone to send it. */
+export const madeUpFirmToFollowUp: MadeUpData = madeUpTogether(madeUpStaffMember, nothingProspectedYet, {
+	tables: { ...pickedFirm, prospect_approaches: [{ ...approach, state: approachStates.sent, sent_at: '2026-12-12T09:00:00Z' }], approach_follow_ups: [followUp] }
 });

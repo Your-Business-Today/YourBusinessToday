@@ -11,6 +11,7 @@ import type { ApproachPicture } from '../approaches/approachPicture';
 import type { ApproachTestLabel } from '../approaches/approachTestLabel';
 import type { ProspectFinding } from '../prospectResearch/prospectFinding';
 import type { ProspectSummary } from '../prospectSummary/prospectSummary';
+import type { FollowUp } from '../followUps/followUp';
 import type { ResearchTopic } from '../prospectResearch/researchTopics';
 import type { RouteShown } from '../routeDisplay';
 
@@ -36,5 +37,6 @@ export type FirmCard = {
 	approach: ProspectApproach | null;
 	picture: ApproachPicture | null;
 	testLabel: ApproachTestLabel;
+	followUps: FollowUp[];
 	discussion: DiscussionMessage[];
 };

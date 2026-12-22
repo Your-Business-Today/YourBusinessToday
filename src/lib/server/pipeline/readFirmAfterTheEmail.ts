@@ -3,7 +3,7 @@ import { approachTables } from '$lib/server/approaches/approachRecord';
 import { invitationColumns, invitationsTable, parseInvitationRow } from '$lib/server/preOnboarding/preOnboardingRecord';
 import type { FirmAfterTheEmail } from '$lib/data/pipeline/firmHistory';
 
-export type AfterTheEmail = Omit<FirmAfterTheEmail, 'approach'>;
+export type AfterTheEmail = Omit<FirmAfterTheEmail, 'approach' | 'followUps'>;
 
 /** The latest reply from the firm or a firm it is linked with, with what followed it, and why the firm is off the list when it is. */
 export async function readFirmAfterTheEmail(supabase: SupabaseClient, companyNumber: string, linkedNumbers: string[]): Promise<AfterTheEmail> {

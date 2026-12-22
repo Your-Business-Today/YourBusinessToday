@@ -8,6 +8,7 @@ import { describeFinancials } from '../prospectSummary/keyFinancials';
 import { describeSummary } from '../prospectSummary/prospectSummary';
 import { describeFindings } from '../prospectResearch/describeResearch';
 import { findingNumberOf } from './findingNumbers';
+import { describeFollowUps } from '../followUps/followUp';
 import { describeTestLabel, isLabelled } from '../approaches/approachTestLabel';
 import { paragraphsWithFindings } from '../approaches/paragraphFindings';
 import { approachFooterOf, stopLinkPlaceholder } from '../approaches/approachFooter';
@@ -62,5 +63,5 @@ function describeEmail(card: Omit<FirmCard, 'route'>): string {
 	const heading = `The email (${approach.state}, approach ${approach.id}${tested}), to ${approach.toEmail}${regarding}:`;
 	const pictured = picture === null ? [] : [`Above the sign-off, the picture ${picture.file}: "${picture.words}", opening ${picture.link}`];
 	const footer = approachFooterOf(card.name, stopLinkPlaceholder);
-	return [heading, `Subject: ${approach.subject}`, '', ...lines, ...pictured, '', '--', footer, '', describeDiscussion(card.discussion)].join('\n');
+	return [heading, `Subject: ${approach.subject}`, '', ...lines, ...pictured, '', '--', footer, ...describeFollowUps(card.followUps), '', describeDiscussion(card.discussion)].join('\n');
 }

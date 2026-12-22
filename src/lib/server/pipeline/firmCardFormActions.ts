@@ -5,6 +5,7 @@ import { sendTestFormActions } from '$lib/server/approaches/sendTestFormActions'
 import { testLabelFormActions } from '$lib/server/approaches/testLabelFormActions';
 import { pickedProspectFormActions } from '$lib/server/pickedProspects/pickedProspectFormActions';
 import { replyFormActions } from '$lib/server/preOnboarding/replyFormActions';
+import { followUpFormActions } from '$lib/server/followUps/followUpFormActions';
 import { linkFormActions } from '$lib/server/prospectLinks/linkFormActions';
 
 /** Every form the firm card posts, so each page that shows the card answers all of them. */
@@ -15,6 +16,7 @@ export const firmCardFormActions = {
 	...pictureFormActions,
 	...testLabelFormActions,
 	...sendTestFormActions,
+	...followUpFormActions,
 	...replyFormActions,
 	...pickedProspectFormActions
 };

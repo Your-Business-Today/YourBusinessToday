@@ -141,6 +141,10 @@ the same sender through the same Resend route, in the same words. It is not mark
 test, since changing the subject could change where it lands, and its stop link stops
 nobody. Send one to a Gmail and an Outlook address and see which folder each arrives in.
 
+A follow-up to a firm at Sent answers its first email's Message-ID, so both show as one
+thread. Resend keeps a sent email for 30 days, so the hourly sending keeps each Message-ID
+on `prospect_approaches` before then, read with `RESEND_RECEIVING_API_KEY`.
+
 Once every test passes from every sender the domain uses, tighten the record to
 `p=quarantine`. The root domain sends mail from Google Workspace as well as Resend
 (`consulting@yourbusiness.today` is a Gmail mailbox), so the root needs Google's SPF
