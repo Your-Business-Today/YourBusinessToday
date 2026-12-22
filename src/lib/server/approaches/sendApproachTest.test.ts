@@ -17,9 +17,7 @@ const fake = vi.hoisted(() => ({
 vi.mock('./findFirmsEmail', () => ({ findFirmsEmail: async () => fake.email }));
 vi.mock('./pictures/pictureWriter', () => ({ readApproachPicture: async () => fake.picture }));
 vi.mock('./approachWriter', () => ({ isApproachedAddress: async (_supabase: unknown, address: string) => fake.firmsAddresses.includes(address) }));
-vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({
-	readRegisterCompaniesByNumber: async () => new Map([['01234567', { name: 'Brightwell Joinery Ltd' }]])
-}));
+vi.mock('$lib/server/register/readRegisterCompaniesByNumber', () => ({ readRegisterCompaniesByNumber: async () => new Map([['01234567', { name: 'Brightwell Joinery Ltd' }]]) }));
 vi.mock('$lib/server/email/sendTransactionalEmail', () => ({
 	sendTransactionalEmail: async (email: TransactionalEmail) => {
 		fake.emailed.push(email);
