@@ -6,11 +6,11 @@ import { pictureAddressOf, widestDrawn, type ApproachPicture } from '$lib/data/a
 const letterStyle = 'font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222222;';
 const footerStyle = 'font-size:12px;color:#666666;';
 const pictureStyle = 'display:block;max-width:100%;height:auto;border:0;';
-const lineBreak = /\n/g;
+const lineBreak = '\n';
 const webAddress = /https:\/\/\S+/g;
 
 function paragraphHtml(paragraph: string): string {
-	return `<p>${escapeHtml(paragraph).replace(lineBreak, '<br>')}</p>`;
+	return `<p>${escapeHtml(paragraph).replaceAll(lineBreak, '<br>')}</p>`;
 }
 
 function pictureHtml({ file, width, words, link }: ApproachPicture): string {
@@ -20,9 +20,13 @@ function pictureHtml({ file, width, words, link }: ApproachPicture): string {
 	return `<p>${opening}${drawn}</a></p><p>${opening}${escapeHtml(words)}</a></p>`;
 }
 
+function withLinks(line: string): string {
+	return escapeHtml(line).replace(webAddress, (address) => `<a href="${address}">${address}</a>`);
+}
+
 function footerHtml(footer: string): string {
-	const lines = escapeHtml(footer).replace(lineBreak, '<br>');
-	return `<hr><p style="${footerStyle}">${lines.replace(webAddress, (address) => `<a href="${address}">${address}</a>`)}</p>`;
+	const lines = footer.split(lineBreak).map(withLinks);
+	return `<hr><p style="${footerStyle}">${lines.join('<br>')}</p>`;
 }
 
 /**

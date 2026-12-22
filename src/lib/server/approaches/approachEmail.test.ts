@@ -49,7 +49,8 @@ describe('an approach email as it leaves', () => {
 		expect(pictured.html).toContain(`<img src="https://yourbusiness.today/approach/picture/${token}.gif" width="600" alt="A job &amp; its quote"`);
 		expect(pictured.html).toContain('We take quoting &lt;off&gt; your team.');
 		expect(pictured.html?.match(/<img/g)).toHaveLength(1);
-		expect(pictured.html).toContain(`<a href="https://yourbusiness.today/approach/stop/${token}">`);
+		expect(pictured.html).toContain('<a href="https://yourbusiness.today/privacy">https://yourbusiness.today/privacy</a><br>Your Business Today Ltd');
+		expect(pictured.html).toContain(`<a href="https://yourbusiness.today/approach/stop/${token}">https://yourbusiness.today/approach/stop/${token}</a></p>`);
 	});
 
 	it('says who we are and carries a stop line and one-click unsubscribe of its own', () => {
