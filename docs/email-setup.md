@@ -93,6 +93,19 @@ route for approach replies*.
 Redeploy after changing them. The app reads these through `$env/dynamic/private`, so a
 running Vercel function picks them up on its next cold start, not before.
 
+### A picture in an approach email
+
+An approach goes as plain text alone unless a person puts a picture on it, with *Picture* on
+the firm's card or `place_approach_picture`. It then goes as a page beside the same plain
+text: the drafted words as real text, one picture above the sign-off, and its words beneath,
+both opening one page on `yourbusiness.today`. The picture is served from
+`yourbusiness.today/approach/picture/<file>`, at one address for every firm that gets it, so
+nothing records who opened it. Limits are in `approachPicture.ts`: PNG, JPEG or GIF, at most
+200 KB, at most 1200 pixels wide.
+
+Keep Resend's open and click tracking off for `yourbusiness.today`, as they are by default:
+with a page in the email, turning them on would add a hidden pixel and rewrite its links.
+
 ## Checking mail stays out of spam
 
 Gmail, Yahoo and Outlook now file mail as spam, or refuse it, unless it passes SPF or
@@ -121,6 +134,16 @@ page, a sign-up confirmation) to a Gmail and an Outlook address, then:
   `Authentication-Results`: `spf=pass`, `dkim=pass`, `dmarc=pass`.
 - **Score:** send one to the address [mail-tester.com](https://www.mail-tester.com)
   gives you. 9/10 or better is the aim; it names anything that costs points.
+
+To see where an approach email lands, open its firm on the Pipeline and press **Send a
+test**, or have Claude run `send_approach_test`: one copy goes to an address of ours, from
+the same sender through the same Resend route, in the same words. It is not marked as a
+test, since changing the subject could change where it lands, and its stop link stops
+nobody. Send one to a Gmail and an Outlook address and see which folder each arrives in.
+
+A follow-up to a firm at Sent answers its first email's Message-ID, so both show as one
+thread. Resend keeps a sent email for 30 days, so the hourly sending keeps each Message-ID
+on `prospect_approaches` before then, read with `RESEND_RECEIVING_API_KEY`.
 
 Once every test passes from every sender the domain uses, tighten the record to
 `p=quarantine`. The root domain sends mail from Google Workspace as well as Resend

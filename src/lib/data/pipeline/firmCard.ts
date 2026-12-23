@@ -7,9 +7,11 @@ import type { KeyFinancials } from '../prospectSummary/keyFinancials';
 import type { PickedFirmDirector } from '../pickedProspects/pickedFirmDirector';
 import type { PipelineStage } from './pipelineStages';
 import type { ProspectApproach } from '../approaches/approach';
+import type { ApproachPicture } from '../approaches/approachPicture';
 import type { ApproachTestLabel } from '../approaches/approachTestLabel';
 import type { ProspectFinding } from '../prospectResearch/prospectFinding';
 import type { ProspectSummary } from '../prospectSummary/prospectSummary';
+import type { FollowUp } from '../followUps/followUp';
 import type { ResearchTopic } from '../prospectResearch/researchTopics';
 import type { RouteShown } from '../routeDisplay';
 
@@ -33,6 +35,8 @@ export type FirmCard = {
 	meetingHref: string | null;
 	route: RouteShown | null;
 	approach: ProspectApproach | null;
+	picture: ApproachPicture | null;
 	testLabel: ApproachTestLabel;
+	followUps: FollowUp[];
 	discussion: DiscussionMessage[];
 };

@@ -8,6 +8,7 @@ import { describeFinancials } from '../prospectSummary/keyFinancials';
 import { describeSummary } from '../prospectSummary/prospectSummary';
 import { describeFindings } from '../prospectResearch/describeResearch';
 import { findingNumberOf } from './findingNumbers';
+import { describeFollowUps } from '../followUps/followUp';
 import { describeTestLabel, isLabelled } from '../approaches/approachTestLabel';
 import { paragraphsWithFindings } from '../approaches/paragraphFindings';
 import { approachFooterOf, stopLinkPlaceholder } from '../approaches/approachFooter';
@@ -51,7 +52,7 @@ function describeHistory({ history, leadHref, meetingHref }: Omit<FirmCard, 'rou
 }
 
 function describeEmail(card: Omit<FirmCard, 'route'>): string {
-	const { approach } = card;
+	const { approach, picture } = card;
 	if (approach === null) return 'The email: not written yet.';
 	const lines = paragraphsWithFindings(approach.body, approach.paragraphFindings).map(({ paragraph, finding }) => {
 		const number = findingNumberOf(finding);
@@ -60,6 +61,7 @@ function describeEmail(card: Omit<FirmCard, 'route'>): string {
 	const regarding = describeRegarding(regardedNames(card, card.linked, approach));
 	const tested = isLabelled(card.testLabel) ? `, ${describeTestLabel(card.testLabel)}` : '';
 	const heading = `The email (${approach.state}, approach ${approach.id}${tested}), to ${approach.toEmail}${regarding}:`;
+	const pictured = picture === null ? [] : [`Above the sign-off, the picture ${picture.file}: "${picture.words}", opening ${picture.link}`];
 	const footer = approachFooterOf(card.name, stopLinkPlaceholder);
-	return [heading, `Subject: ${approach.subject}`, '', ...lines, '', '--', footer, '', describeDiscussion(card.discussion)].join('\n');
+	return [heading, `Subject: ${approach.subject}`, '', ...lines, ...pictured, '', '--', footer, ...describeFollowUps(card.followUps), '', describeDiscussion(card.discussion)].join('\n');
 }
