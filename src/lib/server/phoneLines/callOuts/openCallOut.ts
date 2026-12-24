@@ -1,9 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { companyDetails } from '$lib/data/companyDetails';
 import { callOutPagePath, type CallOutEngineer } from '$lib/data/phoneLines/callOuts/callOut';
 import type { CallReport } from '$lib/data/phoneLines/callReport';
 import { confirmationNumberOf, hasAgreedToReviewText } from '$lib/data/phoneLines/clientConfirmation';
 import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
-import { portalAddress } from '$lib/portal/portalAddress';
 import { callOutEngineerTable, callOutTable, engineersTextedAbout } from './callOutRecord';
 
 async function keepCallOut(service: SupabaseClient, line: PhoneLine, report: CallReport, message: string): Promise<string> {
@@ -36,5 +36,5 @@ export async function openCallOut(service: SupabaseClient, line: PhoneLine, repo
 
 /** The address of an engineer's own link. */
 export function callOutLink(engineer: CallOutEngineer): string {
-	return `${portalAddress.origin}${callOutPagePath}${engineer.token}`;
+	return `${companyDetails.websiteUrl}${callOutPagePath}${engineer.token}`;
 }
