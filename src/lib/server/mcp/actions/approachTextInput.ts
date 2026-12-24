@@ -14,7 +14,7 @@ export const approachTextProperties = {
 		items: { type: 'string', enum: findingNames },
 		description:
 			`For each paragraph of the body, in order, the finding that shaped it, whether or not a fact from it is said: one of ${findingNames.join(', ')}. ` +
-			'At least two different findings must shape the email.'
+			'At least two different findings must shape the email, or one when it is given a testRound.'
 	}
 };
 

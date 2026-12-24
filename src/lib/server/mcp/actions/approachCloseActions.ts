@@ -18,7 +18,7 @@ export const approachCloseActions: McpAction[] = [
 		guidance:
 			'For a change to how emails end, made across the emails waiting to go. read_pipeline gives each email’s words: write ' +
 			'its new close for that firm as draft_prospect_approach’s guidance says, one paragraph, and give it alone. The rest ' +
-			'of the email, any line after the sign-off such as an opt-out line included, ' +
+			'of the email, any line after the sign-off included, ' +
 			'is kept as it was, so an email a person lined up stays lined up. The whole email must still pass the ' +
 			'style check. Any other change is a rewrite with redraft_prospect_approach, which stands a lined up email down. Say ' +
 			'in whatChanged what you changed and why; it is kept in the email’s discussion with the wording it replaced.',

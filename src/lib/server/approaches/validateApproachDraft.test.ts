@@ -25,6 +25,12 @@ describe('reading an approach draft', () => {
 		expect(readApproachWording('01234567', { subject: 'Your quotes', body: longBody, paragraphFindings })).toContain(`at most ${approachLimits.longestBody}`);
 	});
 
+	it('asks one finding of an email in a marked test round, and two of any other', () => {
+		const wording = { subject: 'Your quotes', body, paragraphFindings: ['none', 'what_they_do', 'none'] };
+		expect(readApproachWording('01234567', wording, { round: 5, version: null })).toMatchObject(wording);
+		expect(readApproachWording('01234567', wording)).toContain('at least 2 must');
+	});
+
 	it('refuses an email that does not say which finding shaped each paragraph', () => {
 		expect(readApproachWording('01234567', { subject: 'Your quotes', body, paragraphFindings: [] })).toContain('the body has 3');
 	});

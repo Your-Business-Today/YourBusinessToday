@@ -33,10 +33,10 @@ export const approachActions: McpAction[] = [
 async function draft(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
 	const fields = emailFieldsSent(input);
 	if (fields === null) return paragraphFindingsNotAList;
-	const wording = readApproachWording(readText(input, 'companyNumber'), fields);
-	if (typeof wording === 'string') return wording;
 	const label = readTestLabelSent(input);
 	if (typeof label === 'string') return label;
+	const wording = readApproachWording(readText(input, 'companyNumber'), fields, label);
+	if (typeof wording === 'string') return wording;
 	const drafted = await draftApproach(caller.supabase, wording, caller.accountId);
 	if (typeof drafted === 'string') return drafted;
 	if (isLabelled(label)) await labelApproachTest(caller.supabase, wording.companyNumber, label);

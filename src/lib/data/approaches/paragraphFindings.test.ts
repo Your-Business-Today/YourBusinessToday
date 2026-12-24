@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { paragraphsOf, paragraphsWithFindings, readParagraphFindings } from './paragraphFindings';
+import { fewestFindingsIn, paragraphsOf, paragraphsWithFindings, readParagraphFindings } from './paragraphFindings';
 
 const body = 'Hi Faye,\n\nYou run weddings and the carvery.\n\n  \n\nForty staff and cash to spare.\n\nJames';
 
@@ -24,6 +24,13 @@ describe('paragraph findings', () => {
 		const refusal = readParagraphFindings(body, ['none', 'what_they_do', 'what_they_do', 'none']);
 		expect(refusal).toContain('1 of the firm\'s findings shaped the email; at least 2 must');
 		expect(refusal).not.toContain('we looked');
+	});
+
+	it('keeps an email shaped by one finding in a marked test round, and never one shaped by none', () => {
+		const oneFinding = ['none', 'in_the_news', 'none', 'none'];
+		expect(readParagraphFindings(body, oneFinding, fewestFindingsIn({ round: 5, version: 'SORRY' }))).toEqual(oneFinding);
+		expect(readParagraphFindings(body, oneFinding, fewestFindingsIn({ round: null, version: 'SORRY' }))).toContain('at least 2 must');
+		expect(readParagraphFindings(body, ['none', 'none', 'none', 'none'], fewestFindingsIn({ round: 5, version: null }))).toContain('at least 1 must');
 	});
 
 	it('shows an older draft with no findings as none', () => {

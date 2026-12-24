@@ -40,8 +40,8 @@ export type ParagraphFinding = ResearchTopic | typeof noFindingUsed;
 /** The column limits of prospect_research_findings (0314), stated once for the door, the form and the migration. */
 export const researchLimits = { longestFinding: 1200, longestSourceUrl: 2000 } as const;
 
-/** How many different findings must shape an email. */
-export const fewestFindingsUsed = 2;
+/** How many different findings must shape an email: fewer in a marked test round, whose other words are the same for every firm (Nigel, 23 Dec 2026). */
+export const fewestFindingsUsed = { inAnyEmail: 2, inATestRound: 1 } as const;
 
 export function isResearchTopic(value: string): value is ResearchTopic {
 	return (researchTopicOrder as string[]).includes(value);
