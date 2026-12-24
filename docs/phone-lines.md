@@ -104,6 +104,39 @@ it needs a WhatsApp sender and message template approved by Meta. Each confirmat
 number and what was said are never kept there. A confirmation that fails is logged with the call's id alone and never
 stops the call email.
 
+## Accepting a call-out, and the texts that follow
+
+On a call-out line whose confirmation is set to `text`, each call-out Ellie takes is kept in `phone_line_call_outs` (0516)
+and everyone the line rings first gets Ellie's message with a link of their own, `/call-outs/<token>`, which needs no
+sign-in. While the line is off, nothing is kept and the team's text carries no link. A link that cannot be made never
+holds the message back. Put each engineer on the line by their own name: the caller is told its first word.
+
+| The engineer presses | What happens |
+|---|---|
+| Accept this call-out | who and when are recorded; the caller is texted "<company>: John has accepted your call-out and will be with you shortly." |
+| Take over this call-out | the same, with the new name |
+| The job is finished | only for whoever accepted it; a tick says the caller has a complaint |
+| The caller has cancelled | it ends, and nothing more is sent |
+
+If the caller could not be texted, the page tells the engineer to ring them. Over the connector the same steps are
+`read_company_call_outs` and `move_company_call_out`, for people on the line's company.
+
+**The review text** goes once, from the `review_texts` watcher (knocked at 10:10, 14:10 and 17:10 UTC, and never outside
+09:00 to 19:00 UK time), twelve hours to three days after the job is finished. It goes only when the caller said yes on
+the call, has no complaint, and the line holds a *Review link* (under *How the line rings*, or `reviewLink`). It ends
+"Reply STOP to opt out"; Twilio acts on STOP itself, and then refuses every later text from that line to that number.
+
+**The limit** is £10 a month for texts to callers across every line (Jeremy, 23 Dec 2026), counted from the first of the
+month, UK time, at 5.3p a text with VAT (`callerTextSpending.ts`). Each text is recorded in `phone_line_caller_texts`
+before it goes. Past the limit callers get no text, and the team still gets Ellie's message. Texts to the team are not counted.
+
+**What Ellie must ask** is set on her assistant in Vapi, not here. Two call details carry the answers:
+`mobile_for_texts`, the best mobile for the confirmation, read back to the caller (without it the callback number is
+used, then the number they rang from), and `review_text_agreed`, `yes` only when the caller agreed to "Can we text you
+afterwards to ask how we did?". Until she asks, no review text is ever sent.
+
+The message and the caller's number are blanked thirty days after the call; who attended and when stay.
+
 ## The call log
 
 Every call the voice agent (Ellie, on Vapi) takes on a held line is kept in `phone_line_agent_calls` (0504) for 365

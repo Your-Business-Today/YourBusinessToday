@@ -4,11 +4,11 @@ import type { CallReport } from '$lib/data/phoneLines/callReport';
 import type { ClientConfirmationChannel } from '$lib/data/phoneLines/clientConfirmation';
 import { ringingLine } from '$lib/data/phoneLines/ringingLine.fixture';
 
-const held = vi.hoisted(() => ({ channel: 'text' as ClientConfirmationChannel, isFirstReport: true, sentCount: 1 }));
-const sent = vi.hoisted(() => vi.fn(async () => held.sentCount));
+const held = vi.hoisted(() => ({ channel: 'text' as ClientConfirmationChannel, isFirstReport: true, isSent: true }));
+const sent = vi.hoisted(() => vi.fn(async () => held.isSent));
 const markedSent = vi.hoisted(() => vi.fn(async () => undefined));
 vi.mock('./findPhoneLineByNumber', () => ({ findPhoneLineByNumber: async () => ringingLine }));
-vi.mock('./twilioTexts', () => ({ sendTexts: sent }));
+vi.mock('../callOuts/sendCallerText', () => ({ sendCallerText: sent, CallerTextKinds: { taken: 'taken' } }));
 vi.mock('./clientConfirmations', () => ({
 	readClientConfirmationChannel: async () => held.channel,
 	holdClientConfirmation: async () => held.isFirstReport,
@@ -27,7 +27,7 @@ const urgentReport = {
 } as unknown as CallReport;
 
 beforeEach(() => {
-	Object.assign(held, { channel: 'text', isFirstReport: true, sentCount: 1 });
+	Object.assign(held, { channel: 'text', isFirstReport: true, isSent: true });
 	sent.mockClear();
 	markedSent.mockClear();
 });
@@ -35,7 +35,10 @@ beforeEach(() => {
 describe("confirming a call-out to its caller", () => {
 	it('texts the caller from the line, naming the company, and records it sent', async () => {
 		expect(await confirmCallOut(service, urgentReport)).toBe(true);
-		expect(sent).toHaveBeenCalledWith(ringingLine.number, [{ to: '+447700900999', body: expect.stringContaining(`${ringingLine.companyName}:`) }]);
+		expect(sent).toHaveBeenCalledWith(
+			service,
+			expect.objectContaining({ lineNumber: ringingLine.number, kind: 'taken', to: '+447700900999', body: expect.stringContaining(`${ringingLine.companyName}:`) })
+		);
 		expect(markedSent).toHaveBeenCalledWith(service, 'call-1');
 	});
 
@@ -57,8 +60,8 @@ describe("confirming a call-out to its caller", () => {
 		expect(sent).not.toHaveBeenCalled();
 	});
 
-	it('does not record a text Twilio refused as sent', async () => {
-		held.sentCount = 0;
+	it('does not record a text that did not go as sent', async () => {
+		held.isSent = false;
 		expect(await confirmCallOut(service, urgentReport)).toBe(false);
 		expect(markedSent).not.toHaveBeenCalled();
 	});

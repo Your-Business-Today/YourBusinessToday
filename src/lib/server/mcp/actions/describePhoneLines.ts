@@ -23,6 +23,7 @@ function ringingLines(ringing: PhoneLineRinging): string[] {
 		`- Answering: ${ringingWords(ringing)}`,
 		`- Missed-call greeting: ${ringing.missedCallGreeting}`,
 		`- After a call-out: ${clientConfirmationChannelNames[ringing.clientConfirmation]}`,
+		`- Review link: ${ringing.reviewLink ?? 'none, so no review is asked for'}`,
 		`- Voice agent ids: number ${numberId}, assistant ${assistantId}`
 	];
 }

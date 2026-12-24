@@ -1,5 +1,5 @@
 import type { CallReport } from './callReport';
-import { isUrgentCall } from './callReportWords';
+import { isDetailYes, isUrgentCall } from './callReportWords';
 
 /** How a line confirms a call-out to the caller once Ellie has taken it: not at all, or by text. WhatsApp waits on a sender Meta approves. */
 export const clientConfirmationChannels = { off: 'off', text: 'text', whatsapp: 'whatsapp' } as const;
@@ -17,6 +17,8 @@ export const clientConfirmationChannelNames: Record<ClientConfirmationChannel, s
 };
 
 const callTypeDetail = 'call_type';
+const mobileForTextsDetail = 'mobile_for_texts';
+const reviewAgreedDetail = 'review_text_agreed';
 const callbackDetail = 'callback_number';
 const callTypesWithNothingToConfirm = new Set(['sales call', 'wrong number or recorded message', 'no message left']);
 const ukMobile = /^\+447[0-9]{9}$/;
@@ -35,9 +37,16 @@ function ukMobileOf(given: string): string | null {
 	return ukMobileWrittenLocally.test(number) ? `+44${number.slice(1)}` : null;
 }
 
-/** The UK mobile to confirm to: the callback number the caller gave, else the one they rang from; null when neither can take a text. */
+/** The UK mobile to text: the one the caller gave for texts, else their callback number, else the one they rang from; null when none can take a text. */
 export function confirmationNumberOf(report: CallReport): string | null {
-	return ukMobileOf(report.details[callbackDetail] ?? '') ?? ukMobileOf(report.caller);
+	const given = [report.details[mobileForTextsDetail], report.details[callbackDetail], report.caller];
+	const mobiles = given.map((number) => ukMobileOf(number ?? ''));
+	return mobiles.find((mobile) => mobile !== null) ?? null;
+}
+
+/** Whether the caller told the voice agent they may be texted afterwards for a review: anything but a yes is a no. */
+export function hasAgreedToReviewText(report: CallReport): boolean {
+	return isDetailYes(report, reviewAgreedDetail);
 }
 
 /** What the caller is sent: who took the call and that the team has their details. It never promises a time, as Ellie never does. */

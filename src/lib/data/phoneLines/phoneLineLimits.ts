@@ -10,7 +10,8 @@ export const phoneLineLimits = {
 	longestRingSeconds: 60,
 	longestMissedCallGreeting: 1000,
 	longestVoiceAgentId: 64,
-	longestClosureReason: 120
+	longestClosureReason: 120,
+	longestReviewLink: 300
 } as const;
 
 export const phoneLinePatterns = {
@@ -21,6 +22,7 @@ export const phoneLinePatterns = {
 	timeOfDay: /^([01][0-9]|2[0-3]):[0-5][0-9]$/,
 	voiceAgentId: /^[A-Za-z0-9_-]+$/,
 	day: /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/,
+	reviewLink: /^https:\/\/\S+$/,
 	uuid: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 } as const;
 
@@ -43,6 +45,7 @@ export const phoneLineFields = {
 	voiceAgentAssistantId: 'voiceAgentAssistantId',
 	isCallOutLine: 'isCallOutLine',
 	clientConfirmation: 'clientConfirmation',
+	reviewLink: 'reviewLink',
 	closureId: 'closureId',
 	firstDay: 'firstDay',
 	lastDay: 'lastDay',
@@ -54,5 +57,6 @@ export const phoneLineInputPatterns = {
 	lineCode: '[A-Za-z0-9\\-]+',
 	internationalNumber: '\\+[1-9][0-9]{6,14}',
 	team: '[a-z]+(_[a-z]+)*',
-	voiceAgentId: '[A-Za-z0-9_\\-]+'
+	voiceAgentId: '[A-Za-z0-9_\\-]+',
+	reviewLink: 'https://\\S+'
 } as const;

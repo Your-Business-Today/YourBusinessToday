@@ -4,7 +4,7 @@ import { callerNameDetails, isUrgentCall, ukLocalNumber } from './callReportWord
 const callbackDetail = 'callback_number';
 const placeDetail = 'site_or_property';
 const withheldCaller = 'withheld';
-const longestText = 1500;
+const longestText = 1450;
 const cutMark = '…';
 
 function detailOf(report: CallReport, names: string[]): string {
@@ -24,6 +24,11 @@ function whoWords(report: CallReport): string {
 
 function withinOneText(words: string): string {
 	return words.length <= longestText ? words : `${words.slice(0, longestText - cutMark.length)}${cutMark}`;
+}
+
+/** The message with an engineer's own link after it, which the message's length leaves room for. */
+export function withCallOutLink(message: string, link: string): string {
+	return `${message} Accept it, or see who has: ${link}`;
 }
 
 /** The text a call-out team gets with each message Ellie takes, so whoever is free can ring the caller back. */
