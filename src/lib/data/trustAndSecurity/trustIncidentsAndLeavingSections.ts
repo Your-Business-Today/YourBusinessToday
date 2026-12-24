@@ -1,6 +1,6 @@
 import { companyDetails } from '$lib/data/companyDetails';
 import type { LegalSection } from '$lib/data/legalDocument';
-import { openFact } from './openFact';
+import { securityTextPath } from './securityText';
 
 export const trustIncidentsAndLeavingSections: LegalSection[] = [
 	{
@@ -11,14 +11,13 @@ export const trustIncidentsAndLeavingSections: LegalSection[] = [
 			'We tell you what happened, whose data and how much, what it is likely to mean, what we are doing about it and who to talk to at YBT. More follows as we learn it.'
 		],
 		listItems: [
-			`Phone number to call: ${openFact('the number a client calls')}`,
-			`security.txt: ${openFact('published at yourbusiness.today/.well-known/security.txt')}`
+			`For security researchers, the same address is published at ${companyDetails.websiteHost}${securityTextPath}.`
 		]
 	},
 	{
 		heading: 'When you leave',
 		paragraphs: [
-			'When the engagement ends you get a full export of your data. We delete it within 30 days of delivering the export, and the backups expire after that. You get a certificate of deletion once it is done.'
+			'When the engagement ends you get a full export of your data. We delete it within 30 days of delivering the export, and the backups expire within 12 months. You get a certificate of deletion once it is done.'
 		]
 	},
 	{

@@ -39,7 +39,7 @@ function isPrinted(section: LegalSection): boolean {
 function openingRowsOf(page: LegalDocument, readOn: string): TextRow[] {
 	const standing = `Last updated ${page.lastUpdatedOn}; printed ${readOn} from ${pageAddress}.`;
 	return [
-		{ text: `${author}: ${page.title}`, style: trustPdfStyles.title },
+		{ text: page.title, style: trustPdfStyles.title },
 		{ text: standing, style: trustPdfStyles.standing }
 	];
 }

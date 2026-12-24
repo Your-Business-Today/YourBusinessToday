@@ -16,7 +16,7 @@ export function trustAndSecurityPageFor(facts: FactsInForce, portals: PortalWith
 		title: 'Trust and security',
 		metaDescription:
 			'How Your Business Today and every portal it builds keep your data safe: where it lives, who can get in, AI, the providers we use, and what happens if something goes wrong.',
-		lastUpdatedOn: '8 December 2026',
+		lastUpdatedOn: '24 December 2026',
 		sections: [
 			...trustHowWeWorkSections(facts),
 			...trustWhereDataLivesSections(facts),
