@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { callAlertsSourceName } from './callAlertsSource';
 import { callArchiveSourceName } from './callArchiveSource';
+import { reviewTextsSourceName } from './reviewTextsSource';
 
 type Knock = { path: string; schedule: string };
 
@@ -18,5 +19,11 @@ describe('the same-day call alerts on Vercel', () => {
 
 	it('each follow a fetch of the call archive, so the calls they read are the latest', () => {
 		expect(schedulesOf(callArchiveSourceName)).toEqual(['47 5 * * *', '47 11 * * *', '47 15 * * *', '47 18 * * *']);
+	});
+});
+
+describe('the review texts on Vercel', () => {
+	it('are knocked three times in the UK daytime, winter and summer', () => {
+		expect(schedulesOf(reviewTextsSourceName)).toEqual(['10 10 * * *', '10 14 * * *', '10 17 * * *']);
 	});
 });

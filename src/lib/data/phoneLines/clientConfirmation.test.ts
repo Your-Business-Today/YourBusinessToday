@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CallReport } from './callReport';
-import { clientConfirmationText, confirmationNumberOf, isCallOutToConfirm } from './clientConfirmation';
+import { clientConfirmationText, confirmationNumberOf, hasAgreedToReviewText, isCallOutToConfirm } from './clientConfirmation';
 
 function reportWith(details: Record<string, string>, caller = '+447700900999', transcript = 'User: There is a leak.'): CallReport {
 	return { caller, transcript, details } as unknown as CallReport;
@@ -25,6 +25,7 @@ describe('which calls a caller is sent a confirmation for', () => {
 
 describe('the number a confirmation goes to', () => {
 	it.each([
+		['the mobile the caller gave for texts, over their callback number', { mobile_for_texts: '07700 900555', callback_number: '07700 900123' }, '+447700900999', '+447700900555'],
 		['the callback number the caller gave', { callback_number: '07700 900123' }, '+447700900999', '+447700900123'],
 		['the number they rang from when they gave none', {}, '+447700900999', '+447700900999'],
 		['the number they rang from when the callback is a landline', { callback_number: '020 7946 0000' }, '+447700900999', '+447700900999'],
@@ -32,6 +33,22 @@ describe('the number a confirmation goes to', () => {
 		['nobody when the number was withheld', {}, 'withheld', null]
 	])('is %s', (_, details, caller, number) => {
 		expect(confirmationNumberOf(reportWith(details, caller))).toBe(number);
+	});
+});
+
+describe('whether a review may be asked for', () => {
+	it.each([
+		['yes', true],
+		['true', true],
+		['no', false],
+		['', false],
+		['not asked', false]
+	])('an answer of "%s" is %s', (answer, hasAgreed) => {
+		expect(hasAgreedToReviewText(reportWith({ review_text_agreed: answer }))).toBe(hasAgreed);
+	});
+
+	it('is a no when the agent never asked', () => {
+		expect(hasAgreedToReviewText(reportWith({}))).toBe(false);
 	});
 });
 

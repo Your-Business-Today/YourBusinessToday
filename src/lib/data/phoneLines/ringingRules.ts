@@ -33,6 +33,12 @@ function voiceAgentIdRefusal(id: string | null): string | null {
 	return fits ? null : phoneLineRefusals.voiceAgentIdNotAnId;
 }
 
+function reviewLinkRefusal(link: string | null): string | null {
+	if (link === null) return null;
+	const fits = link.length <= phoneLineLimits.longestReviewLink && phoneLinePatterns.reviewLink.test(link);
+	return fits ? null : phoneLineRefusals.reviewLinkNotALink;
+}
+
 function agentRefusal(ringing: PhoneLineRingingGiven): string | null {
 	const isAgentHeld = ringing.voiceAgentNumberId !== null && ringing.voiceAgentAssistantId !== null;
 	const isRinging = ringing.ringSeconds !== null;
@@ -44,9 +50,9 @@ function clientConfirmationOf(given: Record<string, string>): ClientConfirmation
 	return clientConfirmationChannelsOffered.find((channel) => channel === answer) ?? null;
 }
 
-function idOrNothing(given: Record<string, string>, field: string): string | null {
-	const id = givenText(given, field);
-	return id === '' ? null : id;
+function textOrNothing(given: Record<string, string>, field: string): string | null {
+	const text = givenText(given, field);
+	return text === '' ? null : text;
 }
 
 /** How a line rings the team, checked against its columns, or the sentence saying what does not fit. */
@@ -63,10 +69,11 @@ export function validatePhoneLineRinging(given: Record<string, string>): PhoneLi
 		opensAt: givenText(given, phoneLineFields.opensAt),
 		closesAt: givenText(given, phoneLineFields.closesAt),
 		missedCallGreeting: givenText(given, phoneLineFields.missedCallGreeting),
-		voiceAgentNumberId: idOrNothing(given, phoneLineFields.voiceAgentNumberId),
-		voiceAgentAssistantId: idOrNothing(given, phoneLineFields.voiceAgentAssistantId),
+		voiceAgentNumberId: textOrNothing(given, phoneLineFields.voiceAgentNumberId),
+		voiceAgentAssistantId: textOrNothing(given, phoneLineFields.voiceAgentAssistantId),
 		isCallOutLine,
-		clientConfirmation
+		clientConfirmation,
+		reviewLink: textOrNothing(given, phoneLineFields.reviewLink)
 	};
 	const refusals = [
 		lineCodeRefusal(ringing.lineCode),
@@ -74,6 +81,7 @@ export function validatePhoneLineRinging(given: Record<string, string>): PhoneLi
 		missedCallGreetingRefusal(ringing.missedCallGreeting),
 		voiceAgentIdRefusal(ringing.voiceAgentNumberId),
 		voiceAgentIdRefusal(ringing.voiceAgentAssistantId),
+		reviewLinkRefusal(ringing.reviewLink),
 		agentRefusal(ringing)
 	];
 	return refusals.find((refusal) => refusal !== null) ?? ringing;

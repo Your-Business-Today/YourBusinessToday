@@ -41,6 +41,9 @@
 			{/each}
 		</select>
 	</FormField>
+	<FormField label="Review link" hint="Texted the day after a finished call-out to callers who agreed to it. Left empty, no review is asked for.">
+		<input type="url" name={phoneLineFields.reviewLink} maxlength={phoneLineLimits.longestReviewLink} pattern={phoneLineInputPatterns.reviewLink} value={ringing.reviewLink ?? ''} />
+	</FormField>
 	<FormField label="How Ellie opens a missed call">
 		<textarea name={phoneLineFields.missedCallGreeting} required maxlength={phoneLineLimits.longestMissedCallGreeting} rows="2"
 			>{ringing.missedCallGreeting}</textarea

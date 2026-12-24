@@ -13,6 +13,7 @@ const madeUpRow = {
 	ring_seconds: 20,
 	is_call_out_line: true,
 	client_confirmation: 'text',
+	review_link: 'https://g.page/r/made-up/review',
 	opens_at: '08:00:00',
 	closes_at: '16:30:00',
 	missed_call_greeting: 'Sorry the team could not get to the phone.',
@@ -52,7 +53,8 @@ describe('a phone line as it is read', () => {
 			voiceAgentNumberId: 'number-2041',
 			voiceAgentAssistantId: null,
 			isCallOutLine: true,
-			clientConfirmation: 'text'
+			clientConfirmation: 'text',
+			reviewLink: 'https://g.page/r/made-up/review'
 		});
 		expect(line.putThroughPeople.map((person) => person.isRungFirst)).toEqual([true, false]);
 	});

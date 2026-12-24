@@ -12,9 +12,9 @@ export const phoneLineColumns =
 
 /**
  * The same with what the line's voice agent was last known to hold (0505) and how it confirms a call-out to the caller
- * (0512), for the page and the connector, not the call doors, which must answer calls before a migration has run.
+ * (0512) and asks for a review (0516), for the page and the connector, not the call doors, which must answer calls before a migration has run.
  */
-export const phoneLineWithAgentColumns = `${phoneLineColumns}, greeting_known_on_agent, client_confirmation`;
+export const phoneLineWithAgentColumns = `${phoneLineColumns}, greeting_known_on_agent, client_confirmation, review_link`;
 
 function rowsIn(value: unknown): Row[] {
 	return Array.isArray(value) ? (value as Row[]) : [];
@@ -56,7 +56,8 @@ function parseRinging(row: Row): PhoneLineRinging {
 		voiceAgentNumberId: textOrNothing(row.voice_agent_number_id),
 		voiceAgentAssistantId: textOrNothing(row.voice_agent_assistant_id),
 		isCallOutLine: row.is_call_out_line === true,
-		clientConfirmation: clientConfirmationOfRow(row.client_confirmation)
+		clientConfirmation: clientConfirmationOfRow(row.client_confirmation),
+		reviewLink: textOrNothing(row.review_link)
 	};
 }
 

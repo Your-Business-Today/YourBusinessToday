@@ -10,5 +10,8 @@ export const tablesKeptUnderAPhoneLine = [
 	'phone_line_closures',
 	'phone_line_agent_pushes',
 	'phone_line_client_confirmations',
-	'phone_line_call_alerts'
+	'phone_line_call_alerts',
+	'phone_line_call_outs',
+	'phone_line_call_out_engineers',
+	'phone_line_caller_texts'
 ];

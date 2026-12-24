@@ -14,7 +14,7 @@ const wellFormedRinging = {
 
 describe("how a line rings the team, checked against its columns", () => {
 	it('takes a ring time in whole seconds and the office hours', () => {
-		expect(validatePhoneLineRinging(wellFormedRinging)).toEqual({ ...wellFormedRinging, ringSeconds: 20, isCallOutLine: false, clientConfirmation: 'off' });
+		expect(validatePhoneLineRinging(wellFormedRinging)).toEqual({ ...wellFormedRinging, ringSeconds: 20, isCallOutLine: false, clientConfirmation: 'off', reviewLink: null });
 	});
 
 	it('keeps the agent answering straight away when no ring time is given', () => {
@@ -25,7 +25,8 @@ describe("how a line rings the team, checked against its columns", () => {
 			voiceAgentNumberId: null,
 			voiceAgentAssistantId: null,
 			isCallOutLine: false,
-			clientConfirmation: 'off'
+			clientConfirmation: 'off',
+			reviewLink: null
 		});
 	});
 
@@ -35,12 +36,17 @@ describe("how a line rings the team, checked against its columns", () => {
 		['false', false]
 	])('takes whether it is a call-out line from %s', (answer, isCallOutLine) => {
 		const given = { ...wellFormedRinging, isCallOutLine: answer };
-		expect(validatePhoneLineRinging(given)).toEqual({ ...wellFormedRinging, ringSeconds: 20, isCallOutLine, clientConfirmation: 'off' });
+		expect(validatePhoneLineRinging(given)).toEqual({ ...wellFormedRinging, ringSeconds: 20, isCallOutLine, clientConfirmation: 'off', reviewLink: null });
 	});
 
 	it('takes a confirmation by text to the caller of a call-out', () => {
 		const given = { ...wellFormedRinging, clientConfirmation: 'text' };
-		expect(validatePhoneLineRinging(given)).toEqual({ ...wellFormedRinging, ringSeconds: 20, isCallOutLine: false, clientConfirmation: 'text' });
+		expect(validatePhoneLineRinging(given)).toEqual({ ...wellFormedRinging, ringSeconds: 20, isCallOutLine: false, clientConfirmation: 'text', reviewLink: null });
+	});
+
+	it('takes the link a review is asked for on', () => {
+		const given = { ...wellFormedRinging, reviewLink: 'https://g.page/r/made-up/review' };
+		expect(validatePhoneLineRinging(given)).toMatchObject({ reviewLink: 'https://g.page/r/made-up/review' });
 	});
 
 	it.each([
@@ -55,7 +61,9 @@ describe("how a line rings the team, checked against its columns", () => {
 		['ringing with no agent to hand a missed call to', { voiceAgentAssistantId: '' }, phoneLineRefusals.ringingNeedsTheAgent],
 		['a call-out answer that is not yes or no', { isCallOutLine: 'sometimes' }, phoneLineRefusals.isCallOutLineNotYesOrNo],
 		['a confirmation by WhatsApp, not built yet', { clientConfirmation: 'whatsapp' }, phoneLineRefusals.clientConfirmationNotOffered],
-		['a confirmation channel nobody offers', { clientConfirmation: 'pigeon' }, phoneLineRefusals.clientConfirmationNotOffered]
+		['a confirmation channel nobody offers', { clientConfirmation: 'pigeon' }, phoneLineRefusals.clientConfirmationNotOffered],
+		['a review link that is not https', { reviewLink: 'http://example.com' }, phoneLineRefusals.reviewLinkNotALink],
+		['a review link too long', { reviewLink: `https://${'a'.repeat(300)}` }, phoneLineRefusals.reviewLinkNotALink]
 	])('refuses %s, naming it', (_, change, refusal) => {
 		expect(validatePhoneLineRinging({ ...wellFormedRinging, ...change })).toBe(refusal);
 	});

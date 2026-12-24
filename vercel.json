@@ -334,6 +334,18 @@
 		{
 			"path": "/api/watch/call_alerts",
 			"schedule": "0 19 * * *"
+		},
+		{
+			"path": "/api/watch/review_texts",
+			"schedule": "10 10 * * *"
+		},
+		{
+			"path": "/api/watch/review_texts",
+			"schedule": "10 14 * * *"
+		},
+		{
+			"path": "/api/watch/review_texts",
+			"schedule": "10 17 * * *"
 		}
 	],
 	"git": {
