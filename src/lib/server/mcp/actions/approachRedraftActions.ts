@@ -46,10 +46,10 @@ export const approachRedraftActions: McpAction[] = [
 async function redraft(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
 	const fields = emailFieldsSent(input);
 	if (fields === null) return paragraphFindingsNotAList;
-	const wording = readApproachRedraft(readText(input, 'approachId'), fields);
-	if (typeof wording === 'string') return wording;
 	const label = readTestLabelSent(input);
 	if (typeof label === 'string') return label;
+	const wording = readApproachRedraft(readText(input, 'approachId'), fields, label);
+	if (typeof wording === 'string') return wording;
 	const speaker = { accountId: caller.accountId, postedVia: postedViaChannels.claude };
 	const redrafted = await redraftWithAccount(caller.supabase, wording, readText(input, 'whatChanged'), speaker);
 	if (typeof redrafted === 'string') return redrafted;

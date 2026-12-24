@@ -10,7 +10,7 @@ const whenItRuns =
 	'refused until all five are kept. The findings decide what the email says and are never recited in it. Every ' +
 	'specific thing the email says would change at the firm comes from a finding, and paragraphFindings names, ' +
 	'paragraph by paragraph, the finding that shaped it (none for the greeting and the sign-off), whether or not a ' +
-	'word of that finding is said; at least two different findings must shape the email. Where the warmest way in ' +
+	'word of that finding is said; at least two different findings must shape the email, or one when it is given a testRound. Where the warmest way in ' +
 	'names someone, say so.';
 
 const linkedFirms =
@@ -21,7 +21,7 @@ const linkedFirms =
 	'others are then covered and are not drafted for.';
 
 const whatTheSiteAdds =
-	'No attachments and no links, unless a person asks for a picture, which place_approach_picture puts on once the email is drafted: the site adds who we are and the opt-out line beneath every email. This only ' +
+	'No attachments and no links, unless a person asks for a picture, which place_approach_picture puts on once the email is drafted: the site adds who we are and the opt-out line beneath every email, so never write one. This only ' +
 	'drafts: the email waits at Ready to send on the Pipeline for Send, or for the weekday run when automatic sending ' +
 	`is on, and no more go in a day than the sending address can take: ten a day in its first week, rising to ${approachesPerDay}.`;
 

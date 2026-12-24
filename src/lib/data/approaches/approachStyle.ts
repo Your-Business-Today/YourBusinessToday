@@ -9,6 +9,8 @@ import { paragraphsOf } from './paragraphFindings';
  * It never says where its research was read, such as "from your website" (James, 6 Dec 2026). A first draft's close invites a
  * reply and never asks to come over or meet, since the meeting host takes it from the reply (James, 8 Dec 2026); "next week" is
  * refused only beside a word for meeting, so a tip about the firm's own week still reads (Nigel's query, 16 Dec 2026).
+ * A question asking what the reader would automate first is theirs to answer and not that offer, so it stands, and the
+ * site's own line beneath every email is its only way to opt out (Nigel, 23 Dec 2026).
  * It never congratulates: news about the firm is the reason for what we would change, or is left out (James, 8 Dec 2026).
  */
 export const approachStyle = { longestSentenceWords: 25, longestLabelWords: 3 } as const;
@@ -24,6 +26,8 @@ const namedSource = /\b(web ?site|web ?pages?|your pages|linkedin|companies hous
 const guessing = /\b(my guess|I expect|I imagine|I suspect|I would guess|I'd guess)\b/i;
 const congratulation = /\b(congratulat\w*|congrats|well done (on|for))\b/i;
 const piecemealClose = /\b(automate first|automate one|what we would automate)\b/i;
+const askedOfTheReader = /\byou(['’]d)?( (like|want|choose|rather))?( to)? automate first\b[^.!?\n]*\?/gi;
+const ownOptOut = /\b(no thanks|unsubscribe|(won['’]t|will not|never) (email|write to|contact) you again)\b/i;
 const visitAsk = /\b((could|can|may|might) (I|we) (come|visit|pop|drop|meet)|come (over|round|by|and see)|pop (in|over|round|by)|drop (in|by)|visit (you|your)|meet (you|in person|up)|in person|(meet|speak|talk|chat|call|visit|catch up)\b[^.!?\n]{0,40}\bnext week)\b/i;
 const fewClients = /\b(the )?(two|2) businesses\b/i;
 const fillerOpening = /^(then|also|next|plus|and|so|that is where)\b/i;
@@ -51,6 +55,18 @@ function meetingAskRefusal(text: string): string | null {
 	return `The email asks to visit or meet: "${visit[0]}". Invite a reply instead, such as "If that interests you, just reply to this email."${nothingDrafted}`;
 }
 
+function piecemealOfferRefusal(text: string): string | null {
+	const offer = piecemealClose.exec(text.replace(askedOfTheReader, ''));
+	if (offer === null) return null;
+	return `The email offers to automate one thing first: "${offer[0]}". Offer to talk about partnering to take the whole firm AI-first, or ask what they would automate first.${nothingDrafted}`;
+}
+
+function ownOptOutRefusal(text: string): string | null {
+	const optOut = ownOptOut.exec(text);
+	if (optOut === null) return null;
+	return `The email says how to opt out: "${optOut[0]}". Leave it out: the site adds the one opt-out line beneath every email.${nothingDrafted}`;
+}
+
 /**
  * Why a rewrite does not read as it must, or null when it does. A rewrite is crafted with a person, who may know their
  * diary by then, so it may offer a day or a meeting; every other rule holds (James, 16 Dec 2026).
@@ -70,8 +86,8 @@ export function redraftStyleRefusal(subject: string, body: string): string | nul
 	if (guess !== null) return `The email guesses: "${guess[0]}". Keep the inference to ourselves and say with confidence what would change.${nothingDrafted}`;
 	const praise = congratulation.exec(text);
 	if (praise !== null) return `The email congratulates: "${praise[0]}". Give news as the reason for what would change, or leave it out.${nothingDrafted}`;
-	const piecemeal = piecemealClose.exec(text);
-	if (piecemeal !== null) return `The email offers to automate one thing first: "${piecemeal[0]}". Offer to talk about partnering to take the whole firm AI-first.${nothingDrafted}`;
+	const standingRefusal = piecemealOfferRefusal(text) ?? ownOptOutRefusal(text);
+	if (standingRefusal !== null) return standingRefusal;
 	const few = fewClients.exec(text);
 	if (few !== null) return `The email says "${few[0]}", which reads as though we have only two clients. Say we already do this for a number of UK businesses.${nothingDrafted}`;
 	const rough = roughFigure.exec(text);
