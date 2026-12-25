@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { parsedObjectOrNull } from '$lib/data/jsonText';
 import { isRefusedBuildSeen, validateBuildSeen } from '$lib/data/liveBuildChecks/validateBuildSeen';
 import { isCalledWithProjectKey, projectKeyRefusal } from '$lib/server/projectErrors/projectErrorKeys';
 import { getProject } from '$lib/server/projects/getProject';
@@ -23,16 +24,6 @@ function refused(status: number, refusal: string): LiveBuildAnswer {
 	return { status, body: { refusal } };
 }
 
-function objectOf(text: string): Record<string, unknown> | null {
-	try {
-		const parsed: unknown = JSON.parse(text);
-		const isObject = typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed);
-		return isObject ? (parsed as Record<string, unknown>) : null;
-	} catch {
-		return null;
-	}
-}
-
 /** The gate a project's own system reads its builds still to be seen working through: the project's key, nothing else. */
 export async function answerBuildsToSee(service: SupabaseClient, projectId: string, authorisation: string | null, now: Date): Promise<LiveBuildAnswer> {
 	const isTheirKey = await isCalledWithProjectKey(service, projectId, authorisation);
@@ -54,7 +45,7 @@ export async function answerBuildSeen(service: SupabaseClient, call: BuildSeenCa
 	if (!isTheirKey) return refused(LiveBuildStatus.wrongKey, projectKeyRefusal);
 	const { text } = call;
 	if (text.length > largestCheckCharacters) return refused(LiveBuildStatus.tooLarge, liveBuildRefusals.tooLarge);
-	const sent = objectOf(text);
+	const sent = parsedObjectOrNull(text);
 	if (sent === null) return refused(LiveBuildStatus.refused, liveBuildRefusals.notAnObject);
 	const lines = validateBuildSeen(sent);
 	if (isRefusedBuildSeen(lines)) return refused(LiveBuildStatus.refused, lines.refusal);
