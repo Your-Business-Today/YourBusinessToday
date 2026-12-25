@@ -37,5 +37,6 @@ export const approachCloseActions: McpAction[] = [
 async function rewriteClose(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
 	const speaker = { accountId: caller.accountId, postedVia: postedViaChannels.claude };
 	const rewrite = { approachId: readText(input, 'approachId'), close: readText(input, 'close'), whatChanged: readText(input, 'whatChanged') };
-	return rewriteApproachClose(caller.supabase, rewrite, speaker);
+	const answer = await rewriteApproachClose(caller.supabase, rewrite, speaker);
+	return answer.said;
 }
