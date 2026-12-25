@@ -36,7 +36,7 @@
 			</select>
 		</FormField>
 		<label class="flex items-center gap-2 text-sm text-ink">
-			<input type="checkbox" name={decisionRuleFields.chairHasCastingVote} checked={rule.hasChairCastingVote} />
+			<input type="checkbox" name={decisionRuleFields.chairHasCastingVote} checked={rule.hasChairCastingVote} class="size-4 accent-action" />
 			The chair has a casting vote when the votes are equal
 		</label>
 		<FormField label="Where the articles say this" hint="Such as Article 12">
