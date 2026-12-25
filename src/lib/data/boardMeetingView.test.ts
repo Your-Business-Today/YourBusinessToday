@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { boardMeetingViewOf } from './boardMeetingView';
-import { agendaItem, calledMeeting, dayBeforeTheMeeting, formerSeat, jeremysSeat, meetingId, nigelsSeat } from './boardroomMeeting.fixtures';
+import { agendaItem, calledMeeting, dayBeforeTheMeeting, duringTheMeeting, formerSeat, jeremysSeat, meetingId, nigelsSeat } from './boardroomMeeting.fixtures';
 import type { BoardroomPaper } from './boardroomPaper';
 import type { BoardroomRecordPaper } from './boardroomRecordPaper';
 import type { MeetingRecord } from './describeBoardroomMeeting';
@@ -68,6 +68,15 @@ describe("a meeting's own page", () => {
 			[2, 'Item 2', 'to note']
 		]);
 		expect(view.withdrawnTitles).toEqual(['Item 3']);
+	});
+
+	it('offers a change to an item until the meeting opens, and a paper on it until the meeting has closed', () => {
+		const closed = { ...record, meeting: { ...calledMeeting, closedAt: '2026-11-12T11:00:00.000Z' } };
+		const [before] = view.agenda;
+		const [during] = boardMeetingViewOf(record, duringTheMeeting).agenda;
+		const [after] = boardMeetingViewOf(closed, duringTheMeeting).agenda;
+		expect([before.canRevise, during.canRevise, after.canRevise]).toEqual([true, false, false]);
+		expect([before.canAddPaper, during.canAddPaper, after.canAddPaper]).toEqual([true, true, false]);
 	});
 
 	it("shows a note's text, opens a file through its own path, and leaves out a file still being sent", () => {

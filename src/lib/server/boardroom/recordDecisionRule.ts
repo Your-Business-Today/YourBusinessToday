@@ -4,6 +4,7 @@ import { insertDecisionRule } from './saveBoardroomDecisions';
 import { sittingSeatOf } from '$lib/data/boardroomDirector';
 import { boardDecisionRefusals } from '$lib/data/boardroomDecisionRules';
 import { decisionRuleRecordedWords } from '$lib/data/describeDecisionRule';
+import { kept, refused, type SeatAnswer } from './seatAnswer';
 import type { DecisionRule } from '$lib/data/boardroomDecision';
 import type { RoomCaller } from '$lib/data/placeBoardContribution';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
@@ -17,10 +18,10 @@ export async function recordDecisionRule(
 	organisation: Organisation,
 	rule: DecisionRule,
 	caller: RoomCaller
-): Promise<string> {
+): Promise<SeatAnswer> {
 	const directors = await getDirectorsOfOrganisation(supabase, organisation.id);
 	const seat = sittingSeatOf(directors, caller.accountId);
-	if (seat === null) return boardDecisionRefusals.callerNotSitting;
+	if (seat === null) return refused(boardDecisionRefusals.callerNotSitting);
 	await insertDecisionRule(supabase, { organisationId: organisation.id, seatId: seat.id, recordedBy: caller.accountId }, rule);
-	return decisionRuleRecordedWords(organisation.name, rule);
+	return kept(decisionRuleRecordedWords(organisation.name, rule));
 }

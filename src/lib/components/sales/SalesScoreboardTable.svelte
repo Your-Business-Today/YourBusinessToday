@@ -15,7 +15,7 @@
 	];
 </script>
 
-<RecordsTable label="Sales scoreboard" {columns} {rows} keyOf={(row) => row.label}>
+<RecordsTable label="Sales scoreboard" {columns} {rows} keyOf={(row) => row.label} isCardsOnPhone>
 	{#snippet cells(row)}
 		<RecordsCell kind="link">{row.label}</RecordsCell>
 		<RecordsCell kind="figure" label="Last week">{row.week}</RecordsCell>

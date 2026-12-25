@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bodyWithClose, closeNotOneParagraph, noCloseToReplace } from './approachClose';
+import { bodyWithClose, closeIn, closeNotOneParagraph, noCloseToReplace } from './approachClose';
 
 const signOff = 'Nigel Reilly\nYour Business Today';
 const opening = "Hi Faye,\n\nI'm Nigel from Your Business Today.\n\nAn AI-first business costs less to run.";
@@ -28,5 +28,15 @@ describe('rewriting the close of an approach alone', () => {
 
 	it('refuses an email with no sign-off from the meeting host', () => {
 		expect(bodyWithClose(`${opening}\n\n${oldClose}\n\nJames`, newClose)).toEqual({ refusal: noCloseToReplace });
+	});
+});
+
+describe('reading the close an email has now', () => {
+	it('gives the paragraph before the sign-off', () => {
+		expect(closeIn(`${opening}\n\n${oldClose}\n\n${signOff}`)).toBe(oldClose);
+	});
+
+	it('gives nothing when the host has not signed the email', () => {
+		expect(closeIn(`${opening}\n\n${oldClose}\n\nJames`)).toBeNull();
 	});
 });

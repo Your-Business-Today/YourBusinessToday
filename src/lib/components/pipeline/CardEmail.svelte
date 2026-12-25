@@ -3,6 +3,7 @@
 	import EmailFindingKey from './EmailFindingKey.svelte';
 	import EmailPicture from './EmailPicture.svelte';
 	import PictureModal from './PictureModal.svelte';
+	import RewriteCloseModal from './RewriteCloseModal.svelte';
 	import SendTestModal from './SendTestModal.svelte';
 	import TestLabelModal from './TestLabelModal.svelte';
 	import AddAnythingBox from '$lib/components/addAnything/AddAnythingBox.svelte';
@@ -10,6 +11,7 @@
 	import { firmContextActions } from '$lib/data/prospectContext/firmContextActions';
 	import { findingKeyOf, findingNumberOf } from '$lib/data/pipeline/findingNumbers';
 	import { isWaitingToGo } from '$lib/data/approaches/approachRules';
+	import { closeIn } from '$lib/data/approaches/approachClose';
 	import { paragraphsBeforePicture } from '$lib/data/approaches/picturePlace';
 	import { paragraphsWithFindings } from '$lib/data/approaches/paragraphFindings';
 	import { approachFooterOf, stopLinkPlaceholder } from '$lib/data/approaches/approachFooter';
@@ -30,6 +32,7 @@
 	const lines = $derived(paragraphs.map(({ paragraph, finding }) => ({ paragraph, number: findingNumberOf(finding) })));
 	const lastBeforePicture = $derived(approach === null ? 0 : paragraphsBeforePicture(approach.body) - 1);
 	const findingKey = $derived(findingKeyOf(paragraphs.map(({ finding }) => finding)));
+	const rewritableClose = $derived(approach === null || !isWaitingToGo(approach.state) ? null : closeIn(approach.body));
 	const footer = $derived(approach === null ? '' : approachFooterOf(firmName, stopLinkPlaceholder));
 </script>
 
@@ -60,6 +63,9 @@
 				<EmailPicture {picture} />
 			{/if}
 		{/each}
+		{#if rewritableClose !== null}
+			<div><RewriteCloseModal approachId={approach.id} closeNow={rewritableClose} /></div>
+		{/if}
 		<p class="border-t border-line pt-3 text-xs whitespace-pre-line text-ink-subtle">{footer}</p>
 	{/if}
 </div>

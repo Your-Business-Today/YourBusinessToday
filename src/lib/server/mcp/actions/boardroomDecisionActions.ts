@@ -35,7 +35,8 @@ export const boardroomDecisionActions: McpAction[] = [
 		run: async (caller, input, organisation) => {
 			const rule = validateDecisionRule(input);
 			if (typeof rule === 'string') return rule;
-			return recordDecisionRule(caller.supabase, organisation, rule, { accountId: caller.accountId, now: new Date() });
+			const recorded = await recordDecisionRule(caller.supabase, organisation, rule, { accountId: caller.accountId, now: new Date() });
+			return recorded.answer;
 		}
 	})
 ];

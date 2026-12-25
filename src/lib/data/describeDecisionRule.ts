@@ -6,6 +6,12 @@ const agreementWords = {
 	[decisionAgreements.unanimous]: 'every director taking part agreeing carries it'
 } as const;
 
+/** Each agreement as a choice on the form that records a company's own rule. */
+export const agreementChoiceWords = {
+	[decisionAgreements.majority]: 'More for it than against',
+	[decisionAgreements.unanimous]: 'Everyone taking part'
+} as const;
+
 const modelArticlesAside =
 	' A board of one director decides alone (article 7(2)); a decision taken outside a meeting needs every eligible ' +
 	'director to agree (article 8), and every decision here is taken at a meeting.';

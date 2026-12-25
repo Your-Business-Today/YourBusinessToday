@@ -8,9 +8,7 @@ import { boardMinutesRefusals } from '$lib/data/boardroomMinutesRules';
 import { boardroomMeetingRefusals } from '$lib/data/boardroomMeetingRules';
 import type { RoomCaller } from '$lib/data/placeBoardContribution';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
-import type { SeatAnswer } from './steerOwnClaude';
-
-const refused = (answer: string): SeatAnswer => ({ answer, isKept: false });
+import { refused, type SeatAnswer } from './seatAnswer';
 
 /**
  * The minute-taker's Claude keeps its words as the next numbered version of a closed meeting's minutes. The service

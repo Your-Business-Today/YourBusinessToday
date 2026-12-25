@@ -11,12 +11,10 @@ import { isAskingFirst, isPaused } from '$lib/data/boardroomSeatControls';
 import type { BoardActionDraft } from '$lib/data/validateBoardAction';
 import type { RoomCaller } from '$lib/data/placeBoardContribution';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
-import type { SeatAnswer } from './steerOwnClaude';
+import { refused, type SeatAnswer } from './seatAnswer';
 
 /** Who records an action: the director, and whether it comes through their own Claude rather than the meeting page. */
 export type ActionRecorder = RoomCaller & { isThroughClaude: boolean };
-
-const refused = (answer: string): SeatAnswer => ({ answer, isKept: false });
 
 async function isClaudeHeldBack(supabase: SupabaseClient, meetingId: string, seatId: string): Promise<boolean> {
 	const controls = await getControlsOfSeat(supabase, meetingId, seatId);

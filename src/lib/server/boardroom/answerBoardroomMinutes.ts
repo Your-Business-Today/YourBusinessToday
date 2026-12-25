@@ -9,9 +9,7 @@ import { boardroomMeetingRefusals } from '$lib/data/boardroomMeetingRules';
 import type { MinutesAnswerDraft } from '$lib/data/validateMinutesAnswer';
 import type { RoomCaller } from '$lib/data/placeBoardContribution';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
-import type { SeatAnswer } from './steerOwnClaude';
-
-const refused = (answer: string): SeatAnswer => ({ answer, isKept: false });
+import { refused, type SeatAnswer } from './seatAnswer';
 
 /**
  * A director's own answer to the latest version of the minutes: approves it, or asks for a change in their words.

@@ -4,9 +4,10 @@ import { leadQuoteTabAgreement } from './leadQuoteTab';
 import { leadViewAgreements } from './leadViewPagesAgreed';
 import { pickedFirmAgreement, pipelineAgreement } from './pipeline';
 import { salesNewQuoteAgreement, salesQuoteAgreement, salesQuotesAgreement } from './salesQuotes';
+import { salesScoreboardAgreement } from './salesScoreboard';
 import type { PageAgreement } from './pageAgreement';
 
-/** The Sales pages: leads, clients, the pipeline and quotes. */
+/** The Sales pages: leads, clients, the pipeline, quotes and the scoreboard. */
 export const salesAgreements: PageAgreement[] = [
 	leadsAgreement,
 	clientsAgreement,
@@ -16,5 +17,6 @@ export const salesAgreements: PageAgreement[] = [
 	salesQuoteAgreement,
 	salesNewQuoteAgreement,
 	leadQuoteTabAgreement,
+	salesScoreboardAgreement,
 	...leadViewAgreements
 ];

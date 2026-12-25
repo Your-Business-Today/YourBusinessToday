@@ -1,3 +1,4 @@
+import { parsedObjectOrNull } from '$lib/data/jsonText';
 import { isRefusedReport, validateErrorReport } from '$lib/data/projectErrors/validateErrorReport';
 import { isCalledWithProjectKey, projectKeyRefusal } from './projectErrorKeys';
 import { recordProjectError } from './keptProjectErrors';
@@ -22,22 +23,12 @@ function refused(status: number, refusal: string): DoorAnswer {
 	return { status, body: { refusal } };
 }
 
-function reportObjectOf(text: string): Record<string, unknown> | null {
-	try {
-		const parsed: unknown = JSON.parse(text);
-		const isObject = typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed);
-		return isObject ? (parsed as Record<string, unknown>) : null;
-	} catch {
-		return null;
-	}
-}
-
 /** The gate a project's own system reports an error through: its own key first, then every field against its column. */
 export async function answerErrorReport(service: SupabaseClient, projectId: string, authorisation: string | null, text: string, receivedAt: Date): Promise<DoorAnswer> {
 	const isTheirKey = await isCalledWithProjectKey(service, projectId, authorisation);
 	if (!isTheirKey) return refused(DoorStatus.wrongKey, doorRefusals.wrongKey);
 	if (text.length > largestReportCharacters) return refused(DoorStatus.tooLarge, doorRefusals.tooLarge);
-	const sent = reportObjectOf(text);
+	const sent = parsedObjectOrNull(text);
 	if (sent === null) return refused(DoorStatus.refused, doorRefusals.notAnObject);
 	const report = validateErrorReport(sent, receivedAt);
 	if (isRefusedReport(report)) return refused(DoorStatus.refused, report.refusal);
