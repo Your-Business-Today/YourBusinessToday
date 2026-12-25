@@ -1,15 +1,19 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getMeetingRecord } from './readBoardroomMeeting';
-import { grantPaperUpload, insertNotePaper, type PaperPlacing } from './saveBoardroomPaper';
+import { grantPaperUpload, insertNotePaper, type GrantedPaperUpload, type PaperPlacing } from './saveBoardroomPaper';
 import { meetingStage, meetingStages, standingAgenda } from '$lib/data/boardroomMeeting';
 import { boardroomMeetingRefusals } from '$lib/data/boardroomMeetingRules';
 import { boardPaperRefusals } from '$lib/data/boardroomPaperRules';
 import { notePaperAdded, paperUploadGranted } from '$lib/data/describeBoardroomPaper';
 import { sittingSeatOf } from '$lib/data/boardroomDirector';
 import { boardPaperKinds, type BoardPaperDraft } from '$lib/data/boardroomPaper';
+import { kept, refused, type SeatAnswer } from './seatAnswer';
 import type { MeetingCaller } from './callBoardroomMeeting';
 import type { MeetingRecord } from '$lib/data/describeBoardroomMeeting';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
+
+/** What came of adding a paper: the answer, and for a file the link to send it to. */
+export type PaperAnswer = SeatAnswer & { upload: GrantedPaperUpload | null };
 
 type PaperOnItem = { itemNumber: number; title: string };
 
@@ -33,16 +37,16 @@ export async function addBoardroomPaper(
 	meetingId: string,
 	draft: BoardPaperDraft,
 	caller: MeetingCaller
-): Promise<string> {
+): Promise<PaperAnswer> {
 	const record = await getMeetingRecord(supabase, organisation.id, meetingId);
-	if (record === null) return boardroomMeetingRefusals.noSuchMeeting;
+	if (record === null) return { ...refused(boardroomMeetingRefusals.noSuchMeeting), upload: null };
 	const placing = placePaper(record, draft, caller);
-	if (typeof placing === 'string') return placing;
+	if (typeof placing === 'string') return { ...refused(placing), upload: null };
 	const content = draft.content;
 	if (content.kind === boardPaperKinds.note) {
 		const paperId = await insertNotePaper(supabase, placing, content.note, caller.now);
-		return notePaperAdded(draft.title, paperId, draft.itemNumber);
+		return { ...kept(notePaperAdded(draft.title, paperId, draft.itemNumber)), upload: null };
 	}
-	const granted = await grantPaperUpload(supabase, placing, content, caller.now);
-	return paperUploadGranted(content, granted, draft.itemNumber);
+	const upload = await grantPaperUpload(supabase, placing, content, caller.now);
+	return { ...kept(paperUploadGranted(content, upload, draft.itemNumber)), upload };
 }

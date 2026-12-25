@@ -70,11 +70,13 @@ describe("a meeting's own page", () => {
 		expect(view.withdrawnTitles).toEqual(['Item 3']);
 	});
 
-	it('offers an item to be reworded or withdrawn only until the meeting opens', () => {
+	it('offers a change to an item until the meeting opens, and a paper on it until the meeting has closed', () => {
+		const closed = { ...record, meeting: { ...calledMeeting, closedAt: '2026-11-12T11:00:00.000Z' } };
 		const [before] = view.agenda;
 		const [during] = boardMeetingViewOf(record, duringTheMeeting).agenda;
-		expect(before.canRevise).toBe(true);
-		expect(during.canRevise).toBe(false);
+		const [after] = boardMeetingViewOf(closed, duringTheMeeting).agenda;
+		expect([before.canRevise, during.canRevise, after.canRevise]).toEqual([true, false, false]);
+		expect([before.canAddPaper, during.canAddPaper, after.canAddPaper]).toEqual([true, true, false]);
 	});
 
 	it("shows a note's text, opens a file through its own path, and leaves out a file still being sent", () => {

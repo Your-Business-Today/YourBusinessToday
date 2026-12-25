@@ -7,15 +7,16 @@ import { hasExpired } from '$lib/data/expiry';
 import { boardPaperRefusals } from '$lib/data/boardroomPaperRules';
 import { isFilePaper, type BoardroomFilePaper } from '$lib/data/boardroomPaper';
 import { filePaperRecorded, paperAlreadyRecorded, paperLinkLapsed, paperNotArrived } from '$lib/data/describeBoardroomPaper';
+import { kept, refused, type SeatAnswer } from './seatAnswer';
 import type { MeetingCaller } from './callBoardroomMeeting';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
 
-async function recordArrival(supabase: SupabaseClient, paper: BoardroomFilePaper, now: Date): Promise<string> {
+async function recordArrival(supabase: SupabaseClient, paper: BoardroomFilePaper, now: Date): Promise<SeatAnswer> {
 	const byteCount = await measureStoredFile(supabase, boardroomPapersBucket, paper.storagePath);
-	if (byteCount === null) return hasExpired(paper.expiresAt ?? paper.createdAt, now) ? paperLinkLapsed : paperNotArrived;
+	if (byteCount === null) return refused(hasExpired(paper.expiresAt ?? paper.createdAt, now) ? paperLinkLapsed : paperNotArrived);
 	const isClaimed = await claimArrivedFile(supabase, 'boardroom_agenda_papers', paper.id, byteCount, now);
-	if (!isClaimed) return paperAlreadyRecorded(paper);
-	return filePaperRecorded(paper, byteCount);
+	if (!isClaimed) return kept(paperAlreadyRecorded(paper));
+	return kept(filePaperRecorded(paper, byteCount));
 }
 
 /**
@@ -27,10 +28,10 @@ export async function recordBoardroomPaperUpload(
 	organisation: Organisation,
 	paperId: string,
 	caller: MeetingCaller
-): Promise<string> {
+): Promise<SeatAnswer> {
 	const paper = await getBoardroomPaper(supabase, organisation.id, paperId);
 	const isTheirs = paper !== null && paper.addedBy === caller.accountId;
-	if (!isTheirs || !isFilePaper(paper)) return boardPaperRefusals.noSuchUpload;
-	if (paper.recordedAt !== null) return paperAlreadyRecorded(paper);
+	if (!isTheirs || !isFilePaper(paper)) return refused(boardPaperRefusals.noSuchUpload);
+	if (paper.recordedAt !== null) return kept(paperAlreadyRecorded(paper));
 	return recordArrival(supabase, paper, caller.now);
 }

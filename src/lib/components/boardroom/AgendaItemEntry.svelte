@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Badge from '$lib/components/site/Badge.svelte';
+	import AddPaperForm from './AddPaperForm.svelte';
 	import BoardPaperEntry from './BoardPaperEntry.svelte';
 	import AgendaItemBriefing from './AgendaItemBriefing.svelte';
 	import ItemRoomTalk from './ItemRoomTalk.svelte';
@@ -32,6 +33,9 @@
 				<BoardPaperEntry {paper} />
 			{/each}
 		</ul>
+	{/if}
+	{#if item.canAddPaper}
+		<AddPaperForm itemNumber={item.number} />
 	{/if}
 	<AgendaItemBriefing itemNumber={item.number} briefing={item.briefing} />
 	<ItemRoomTalk room={item.room} />

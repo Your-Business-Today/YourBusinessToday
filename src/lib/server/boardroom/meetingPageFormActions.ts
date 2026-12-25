@@ -1,5 +1,6 @@
 import { agendaItemFormActions } from './agendaItemFormActions';
 import { boardActionFormActions } from './boardActionFormActions';
+import { boardPaperFormActions } from './boardPaperFormActions';
 import { decisionRuleFormActions } from './decisionRuleFormActions';
 import { minutesWritingFormActions } from './minutesWritingFormActions';
 
@@ -7,6 +8,7 @@ import { minutesWritingFormActions } from './minutesWritingFormActions';
 export const meetingPageFormActions = {
 	...agendaItemFormActions,
 	...boardActionFormActions,
+	...boardPaperFormActions,
 	...decisionRuleFormActions,
 	...minutesWritingFormActions
 };

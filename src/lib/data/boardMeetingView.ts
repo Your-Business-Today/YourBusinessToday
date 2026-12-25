@@ -18,6 +18,7 @@ export type BoardAgendaItemView = {
 	purpose: AgendaPurpose;
 	purposeWords: string;
 	canRevise: boolean;
+	canAddPaper: boolean;
 	isAnyOtherBusiness: boolean;
 	papers: BoardPaperView[];
 	briefing: ItemBriefingView;
@@ -52,6 +53,7 @@ function agendaItemView(record: MeetingRecord, item: AgendaItem, index: number, 
 		purpose: item.purpose,
 		purposeWords: agendaPurposeWords[item.purpose],
 		canRevise: stage === meetingStages.called,
+		canAddPaper: stage !== meetingStages.closed,
 		isAnyOtherBusiness: item.isAnyOtherBusiness,
 		papers: paperViewsOfItem(record, item.id),
 		briefing: itemBriefingViewOf(record, item.id, now),
