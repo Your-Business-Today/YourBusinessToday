@@ -11,9 +11,7 @@ import type { DecisionAnswerDraft } from '$lib/data/validateDecisionAnswer';
 import type { RoomCaller } from '$lib/data/placeBoardContribution';
 import type { MeetingRecord } from '$lib/data/describeBoardroomMeeting';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
-import type { SeatAnswer } from './steerOwnClaude';
-
-const refused = (answer: string): SeatAnswer => ({ answer, isKept: false });
+import { refused, type SeatAnswer } from './seatAnswer';
 
 /** The decision's id: as kept, or put now with the rule in force, when this is the first answer to it. */
 async function decisionIdOf(supabase: SupabaseClient, record: MeetingRecord, place: DecisionAnswerPlace, caller: RoomCaller): Promise<string> {

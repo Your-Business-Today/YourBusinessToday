@@ -9,7 +9,7 @@ import { seatInRoom } from '$lib/data/boardroomRoomTurns';
 import type { MeetingRecord } from '$lib/data/describeBoardroomMeeting';
 import type { RoomCaller } from '$lib/data/placeBoardContribution';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
-import type { SeatAnswer } from './steerOwnClaude';
+import type { SeatAnswer } from './seatAnswer';
 
 /** The meeting as it stands after an answer or a close, and what was raised from it, in words. */
 export type RaisedAfter = { record: MeetingRecord; words: string };
