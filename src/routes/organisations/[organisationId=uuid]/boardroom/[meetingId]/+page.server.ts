@@ -7,8 +7,7 @@ import { answerHeldContribution } from '$lib/server/boardroom/answerHeldContribu
 import { answerBoardDecision } from '$lib/server/boardroom/answerBoardDecision';
 import { closeBoardroomMeeting } from '$lib/server/boardroom/closeBoardroomMeeting';
 import { answerBoardroomMinutes } from '$lib/server/boardroom/answerBoardroomMinutes';
-import { agendaItemFormActions } from '$lib/server/boardroom/agendaItemFormActions';
-import { boardActionFormActions } from '$lib/server/boardroom/boardActionFormActions';
+import { meetingPageFormActions } from '$lib/server/boardroom/meetingPageFormActions';
 import { getBoardActionChoices } from '$lib/server/boardroom/getBoardActionChoices';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { requireBoardroomDirector } from '$lib/server/auth/requireBoardroomDirector';
@@ -94,6 +93,5 @@ export const actions = {
 		const director = { accountId: user.id, now: new Date() };
 		return answerOf(await answerBoardroomMinutes(supabaseServiceClient(), organisation, params.meetingId, draft, director));
 	},
-	...agendaItemFormActions,
-	...boardActionFormActions
+	...meetingPageFormActions
 } satisfies Actions;

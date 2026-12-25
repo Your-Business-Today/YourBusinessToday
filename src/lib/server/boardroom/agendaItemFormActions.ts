@@ -1,11 +1,10 @@
-import { fail, type RequestEvent } from '@sveltejs/kit';
+import { fail } from '@sveltejs/kit';
 import { requireBoardroomDirector } from '$lib/server/auth/requireBoardroomDirector';
 import { changeBoardroomAgenda } from './changeBoardroomAgenda';
 import { answerOf, refusedStatus } from './seatAnswerResult';
+import type { MeetingPageEvent } from './meetingPageEvent';
 import { validateAgendaChange } from '$lib/data/validateAgendaChange';
 import { agendaRewordingInputOf, agendaWithdrawalInputOf } from '$lib/data/agendaItemForm';
-
-type MeetingPageEvent = RequestEvent<{ organisationId: string; meetingId: string }>;
 
 async function changeAgenda({ locals, params }: MeetingPageEvent, input: Record<string, unknown>) {
 	const { user, organisation } = await requireBoardroomDirector(locals, params.organisationId);

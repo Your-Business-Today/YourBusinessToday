@@ -7,7 +7,7 @@ import { heldPieceViewOf, ownClaudeViewOf, type HeldPieceView, type OwnClaudeVie
 import { itemDecisionViewOf, type ItemDecisionView } from './boardDecisionViews';
 import { itemActionsViewOf, type ItemActionsView } from './boardActionViews';
 import { decisionRuleSentence } from './describeDecisionRule';
-import { noMeetingDecisions } from './boardroomDecision';
+import { noMeetingDecisions, type DecisionRule } from './boardroomDecision';
 import { ukMeetingTime } from './ukMeetingTime';
 
 /** One item on the agenda as a meeting's page shows it, numbered as the directors' Claudes number it. */
@@ -39,6 +39,7 @@ export type BoardMeetingView = {
 	agenda: BoardAgendaItemView[];
 	withdrawnTitles: string[];
 	ownClaude: OwnClaudeView | null;
+	decisionRule: DecisionRule;
 	decisionRuleWords: string;
 };
 
@@ -80,6 +81,7 @@ export function boardMeetingViewOf(record: MeetingRecord, now: Date): BoardMeeti
 		agenda,
 		withdrawnTitles: withdrawnTitlesOf(record.items),
 		ownClaude: ownClaudeViewOf(record, now),
+		decisionRule: ruleInForce,
 		decisionRuleWords: decisionRuleSentence(ruleInForce)
 	};
 }
