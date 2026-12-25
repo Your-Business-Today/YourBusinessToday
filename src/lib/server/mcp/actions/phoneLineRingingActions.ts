@@ -39,8 +39,9 @@ export const phoneLineRingingActions: McpAction[] = [
 				[phoneLineFields.clientConfirmation]: {
 					type: 'string',
 					enum: clientConfirmationChannelsOffered,
-					description: 'How the caller of a call-out (an urgent call, or any message on a call-out line) is told it was taken: off, or text to their UK mobile; left out, off. WhatsApp is not built yet'
-				}
+					description: 'How the caller of a call-out (an urgent call, or any message on a call-out line) is told it was taken: off, or text to their UK mobile; left out, off. WhatsApp is not built yet. On a call-out line set to text, its engineers are also texted a link to accept the call-out, and the caller who accepted it'
+				},
+				[phoneLineFields.reviewLink]: textField(`Where a caller who agreed to it is asked for a review after a finished call-out, an https link of at most ${phoneLineLimits.longestReviewLink} characters; left out, no review is asked for`)
 			},
 			[phoneLineFields.lineCode, phoneLineFields.opensAt, phoneLineFields.closesAt, phoneLineFields.missedCallGreeting]
 		),

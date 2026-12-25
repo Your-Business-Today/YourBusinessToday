@@ -42,6 +42,6 @@ describe('the text the call-out team gets with each message Ellie takes', () => 
 
 	it('keeps a long message within one text', () => {
 		const long = { ...report, summary: 'word '.repeat(400) };
-		expect(callOutMessageText(lineName, long).length).toBe(1500);
+		expect(callOutMessageText(lineName, long).length).toBe(1450);
 	});
 });

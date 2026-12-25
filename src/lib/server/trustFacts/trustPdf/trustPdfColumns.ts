@@ -1,23 +1,26 @@
 import type { PDFDocument, PDFPage } from 'pdf-lib';
 import type { PdfPen, TextRow } from '$lib/server/books/invoicePdf/pdfPen';
-import { trustPdfColumnWidth, trustPdfPage } from './trustPdfLayout';
+import { letterheadHeight, trustPdfColumnWidth, trustPdfPage } from './trustPdfLayout';
+import { drawLetterheadOn } from './trustPdfLetterhead';
 
 const columnsAcross = 2;
 
 /**
- * The PDF written down one column and then the next, a line at a time. When both columns of a page are full the
+ * The PDF on YBT's headed paper, written down one column and then the next, a line at a time. When both columns of a page are full the
  * writing runs on to a new page, so nothing is ever cut off, even when the page outgrows one sheet.
  */
 export class TrustPdfColumns {
 	private page: PDFPage;
 	private columnNumber = 0;
-	private cursor = trustPdfPage.height - trustPdfPage.margin;
+	private cursor: number;
 
 	constructor(
 		private readonly pdf: PDFDocument,
 		private readonly pen: PdfPen
 	) {
 		this.page = pdf.addPage([trustPdfPage.width, trustPdfPage.height]);
+		drawLetterheadOn(this.page, pen);
+		this.cursor = this.columnTop();
 	}
 
 	write(row: TextRow): void {
@@ -47,13 +50,18 @@ export class TrustPdfColumns {
 
 	private nextColumn(): void {
 		this.columnNumber += 1;
+		if (this.columnNumber === columnsAcross) this.nextSheet();
 		this.cursor = this.columnTop();
-		if (this.columnNumber < columnsAcross) return;
+	}
+
+	private nextSheet(): void {
 		this.page = this.pdf.addPage([trustPdfPage.width, trustPdfPage.height]);
 		this.columnNumber = 0;
 	}
 
 	private columnTop(): number {
-		return trustPdfPage.height - trustPdfPage.margin;
+		const top = trustPdfPage.height - trustPdfPage.margin;
+		const isFirstSheet = this.pdf.getPageCount() === 1;
+		return isFirstSheet ? top - letterheadHeight : top;
 	}
 }

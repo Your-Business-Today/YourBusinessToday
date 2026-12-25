@@ -4,13 +4,15 @@ import type { CallReport } from '$lib/data/phoneLines/callReport';
 import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
 import { holdClientConfirmation, markClientConfirmationSent, readClientConfirmationChannel } from './clientConfirmations';
 import { findPhoneLineByNumber } from './findPhoneLineByNumber';
-import { sendTexts } from './twilioTexts';
+import { CallerTextKinds, sendCallerText } from '../callOuts/sendCallerText';
 
 async function textTheCaller(service: SupabaseClient, line: PhoneLine, report: CallReport, number: string): Promise<boolean> {
 	const isFirstReport = await holdClientConfirmation(service, line.id, report.callId, clientConfirmationChannels.text);
 	if (!isFirstReport) return false;
-	const sentCount = await sendTexts(line.number, [{ to: number, body: clientConfirmationText(line.companyName) }]);
-	if (sentCount === 0) return false;
+	const body = clientConfirmationText(line.companyName);
+	const text = { phoneLineId: line.id, lineNumber: line.number, agentCallId: report.callId, kind: CallerTextKinds.taken, to: number, body };
+	const isSent = await sendCallerText(service, text);
+	if (!isSent) return false;
 	await markClientConfirmationSent(service, report.callId);
 	return true;
 }

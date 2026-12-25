@@ -1,4 +1,5 @@
 import { builtProducts, whatWeHaveBuiltLabel, whatWeHaveBuiltPath } from '$lib/data/builtProducts';
+import { callOutPageAgreement } from './callOutPage';
 import { nothingMadeUp } from '../standIn/madeUpData';
 import type { PageAgreement } from './pageAgreement';
 
@@ -22,5 +23,5 @@ export const whatWeHaveBuiltPageAgreement: PageAgreement = {
 	]
 };
 
-/** The public site's marketing pages, each read by anyone with no sign-in. */
-export const publicSitePageAgreements = [whatWeHaveBuiltPageAgreement];
+/** The pages anyone reads with no sign-in: the marketing pages, and the call-out page an engineer opens from their text. */
+export const publicSitePageAgreements = [whatWeHaveBuiltPageAgreement, callOutPageAgreement];

@@ -25,6 +25,7 @@ export const ringingLine: PhoneLine = {
 		voiceAgentNumberId: 'number',
 		voiceAgentAssistantId: 'assistant',
 		isCallOutLine: false,
-		clientConfirmation: 'off'
+		clientConfirmation: 'off',
+		reviewLink: null
 	}
 };

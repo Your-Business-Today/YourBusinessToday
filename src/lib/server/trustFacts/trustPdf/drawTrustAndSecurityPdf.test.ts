@@ -30,6 +30,7 @@ describe('the trust and security PDF for questionnaires', () => {
 		expect(text).toContain('Who handles your data for us');
 		expect(text).toContain('Made Up Portal 1');
 		expect(text).toContain('printed 16 Dec 2026');
+		expect(text).toContain('Your Business Today Ltd, registered in England and Wales, number 17329446');
 		expect(text).not.toContain(questionnaireSectionHeading);
 	});
 

@@ -12,6 +12,12 @@ describe('a redraft a Claude sends for one draft', () => {
 		expect(readApproachRedraft(approachId, wordingOf('Room hire', body))).toEqual({ approachId, subject: 'Room hire', body, paragraphFindings });
 	});
 
+	it('asks one finding of a rewrite in a marked test round, and two of any other', () => {
+		const wording = { ...wordingOf('Room hire', body), paragraphFindings: ['none', 'what_they_do', 'none'] };
+		expect(readApproachRedraft(approachId, wording, { round: 5, version: null })).toMatchObject(wording);
+		expect(readApproachRedraft(approachId, wording)).toContain('at least 2 must');
+	});
+
 	it('refuses an id that is not a draft’s id', () => {
 		expect(readApproachRedraft('00168412', wordingOf('Room hire', body))).toBe(notAnApproachId);
 	});

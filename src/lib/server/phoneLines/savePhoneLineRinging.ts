@@ -17,7 +17,8 @@ export async function savePhoneLineRinging(
 		voice_agent_number_id: ringing.voiceAgentNumberId,
 		voice_agent_assistant_id: ringing.voiceAgentAssistantId,
 		is_call_out_line: ringing.isCallOutLine,
-		client_confirmation: ringing.clientConfirmation
+		client_confirmation: ringing.clientConfirmation,
+		review_link: ringing.reviewLink
 	};
 	const { data, error } = await supabase.from('phone_lines').update(row).eq('line_code', ringing.lineCode).select('id');
 	if (error) throw error;
