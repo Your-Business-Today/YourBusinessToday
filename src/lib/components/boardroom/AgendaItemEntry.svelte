@@ -6,6 +6,7 @@
 	import HeldPieceCard from './HeldPieceCard.svelte';
 	import ItemDecision from './ItemDecision.svelte';
 	import ItemActions from './ItemActions.svelte';
+	import ReviseAgendaItem from './ReviseAgendaItem.svelte';
 	import type { BoardAgendaItemView } from '$lib/data/boardMeetingView';
 
 	let { item }: { item: BoardAgendaItemView } = $props();
@@ -22,6 +23,9 @@
 			<Badge label="Any other business" tone="warning" />
 		{/if}
 	</div>
+	{#if item.canRevise}
+		<ReviseAgendaItem {item} />
+	{/if}
 	{#if papers.length > 0}
 		<ul class="flex flex-col gap-3">
 			{#each papers as paper (paper.id)}

@@ -1,4 +1,4 @@
-import { directorsOnMeeting, meetingStage, nameOfSeat, standingAgenda, type AgendaItem, type MeetingStage } from './boardroomMeeting';
+import { directorsOnMeeting, meetingStage, meetingStages, nameOfSeat, standingAgenda, type AgendaItem, type AgendaPurpose, type MeetingStage } from './boardroomMeeting';
 import { agendaPurposeWords, type MeetingRecord } from './describeBoardroomMeeting';
 import { paperViewsOfItem, type BoardPaperView } from './boardPaperViews';
 import { itemBriefingViewOf, type ItemBriefingView } from './boardBriefViews';
@@ -15,7 +15,9 @@ export type BoardAgendaItemView = {
 	id: string;
 	number: number;
 	title: string;
+	purpose: AgendaPurpose;
 	purposeWords: string;
+	canRevise: boolean;
 	isAnyOtherBusiness: boolean;
 	papers: BoardPaperView[];
 	briefing: ItemBriefingView;
@@ -41,11 +43,14 @@ export type BoardMeetingView = {
 };
 
 function agendaItemView(record: MeetingRecord, item: AgendaItem, index: number, now: Date): BoardAgendaItemView {
+	const stage = meetingStage(record.meeting, now);
 	return {
 		id: item.id,
 		number: index + 1,
 		title: item.title,
+		purpose: item.purpose,
 		purposeWords: agendaPurposeWords[item.purpose],
+		canRevise: stage === meetingStages.called,
 		isAnyOtherBusiness: item.isAnyOtherBusiness,
 		papers: paperViewsOfItem(record, item.id),
 		briefing: itemBriefingViewOf(record, item.id, now),

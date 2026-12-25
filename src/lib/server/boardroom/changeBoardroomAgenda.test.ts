@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { changeBoardroomAgenda } from './changeBoardroomAgenda';
+import { refused } from './seatAnswer';
 import { boardroomMeetingRefusals } from '$lib/data/boardroomMeetingRules';
 import { agendaItem, calledMeeting, dayBeforeTheMeeting, duringTheMeeting, meetingId, yourBusinessToday } from '$lib/data/boardroomMeeting.fixtures';
 import type { AgendaItem, BoardroomMeeting } from '$lib/data/boardroomMeeting';
@@ -62,8 +63,9 @@ describe("changing a board meeting's agenda", () => {
 
 	it('rewords and withdraws by the numbers read now, and adds after every item ever placed', async () => {
 		const reword = [{ number: 2, title: 'x', purpose: null }];
-		const answer = await changeAgenda({ reword, withdraw: [1], add: [newItem] });
+		const { answer, isKept } = await changeAgenda({ reword, withdraw: [1], add: [newItem] });
 		expect(answer.startsWith('The agenda is changed.')).toBe(true);
+		expect(isKept).toBe(true);
 		expect(board.reworded).toEqual(['item-3']);
 		expect(board.withdrawn).toEqual(['item-1']);
 		expect(board.added).toEqual([placedAt(4, false)]);
@@ -71,12 +73,12 @@ describe("changing a board meeting's agenda", () => {
 
 	it('refuses a number not on the agenda before changing anything', async () => {
 		const reword = [{ number: 1, title: 'x', purpose: null }];
-		expect(await changeAgenda({ reword, withdraw: [3] })).toBe(boardroomMeetingRefusals.numberNotOnAgenda);
+		expect(await changeAgenda({ reword, withdraw: [3] })).toEqual(refused(boardroomMeetingRefusals.numberNotOnAgenda));
 		expect(board.reworded).toEqual([]);
 	});
 
 	it('once the meeting has opened, adds only, as any other business', async () => {
-		expect(await changeAgenda({ withdraw: [1] }, onceOpen)).toBe(boardroomMeetingRefusals.meetingHasOpened);
+		expect(await changeAgenda({ withdraw: [1] }, onceOpen)).toEqual(refused(boardroomMeetingRefusals.meetingHasOpened));
 		await changeAgenda({ add: [newItem] }, onceOpen);
 		expect(board.added).toEqual([placedAt(4, true)]);
 		expect(board.withdrawn).toEqual([]);
@@ -84,12 +86,12 @@ describe("changing a board meeting's agenda", () => {
 
 	it('changes nothing once the meeting has closed', async () => {
 		board.meeting = { ...calledMeeting, closedAt: '2026-11-12T11:00:00.000Z' };
-		expect(await changeAgenda({ add: [newItem] }, onceOpen)).toBe(boardroomMeetingRefusals.meetingHasClosed);
+		expect(await changeAgenda({ add: [newItem] }, onceOpen)).toEqual(refused(boardroomMeetingRefusals.meetingHasClosed));
 		expect(board.added).toEqual([]);
 	});
 
 	it('finds no meeting for an id that is not one', async () => {
 		const answer = await changeAgenda({ add: [newItem] }, beforeItOpens, 'not-an-id');
-		expect(answer).toBe(boardroomMeetingRefusals.noSuchMeeting);
+		expect(answer).toEqual(refused(boardroomMeetingRefusals.noSuchMeeting));
 	});
 });
