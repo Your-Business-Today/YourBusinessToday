@@ -26,6 +26,7 @@
 	rows={standings}
 	keyOf={(standing) => standing.personId ?? standing.name}
 	emptyMessage="Nobody on the staff yet."
+	isCardsOnPhone
 >
 	{#snippet cells(standing)}
 		<RecordsCell label="#">{placeOf(standing)}</RecordsCell>

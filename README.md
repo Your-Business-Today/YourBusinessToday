@@ -126,24 +126,24 @@ Brand and widget designs: brand checked never, 9 widget sheets checked 2026-12-0
 | Element | Reading | Score | Weight | 0% at |
 | --- | --- | --- | --- | --- |
 | **Standard baseline checks** | | **99.9%** | **60** | |
-| Files over the line limit | 0 in 10959 files | 100.0% | 10 | 50% of files |
+| Files over the line limit | 0 in 10962 files | 100.0% | 10 | 50% of files |
 | Worst file, in limits over | 0 | 100.0% | 5 | 9 |
-| Functions over the line limit | 0 in 16212 functions | 100.0% | 8 | 25% of functions |
+| Functions over the line limit | 0 in 16213 functions | 100.0% | 8 | 25% of functions |
 | Else blocks | 0 in 14649 branches | 100.0% | 5 | 50% of branches |
 | Duplication % | 0.07 | 99.7% | 8 | 20 |
-| Explanatory comment lines | 0 in 404.92 thousand lines | 100.0% | 4 | 50 per thousand lines |
-| Inline magic values | 13 in 404.92 thousand lines | 99.8% | 4 | 20 per thousand lines |
-| Orphan components and functions | 0 in 17845 components and functions | 100.0% | 4 | 10% of components and functions |
-| Long member chain lines | 0 in 404.92 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Deeply indented lines | 0 in 404.92 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Overlong function names | 0 in 16212 functions | 100.0% | 4 | 10% of functions |
+| Explanatory comment lines | 0 in 404.98 thousand lines | 100.0% | 4 | 50 per thousand lines |
+| Inline magic values | 13 in 404.98 thousand lines | 99.8% | 4 | 20 per thousand lines |
+| Orphan components and functions | 0 in 17846 components and functions | 100.0% | 4 | 10% of components and functions |
+| Long member chain lines | 0 in 404.98 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Deeply indented lines | 0 in 404.98 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Overlong function names | 0 in 16213 functions | 100.0% | 4 | 10% of functions |
 | **Design pattern file count** | | **100.0%** | **10** | |
 | Files the patterns predict but are missing | 0 in 759 predicted files | 100.0% | 10 | 50% of predicted files |
 | Entities outside their expected file count | not measured | not measured | — | 50% of entities |
 | **Prose** | | **100.0%** | **20** | |
 | Conditions with calls tangled inside calls | 0 in 14649 branches | 100.0% | 8 | 25% of branches |
 | Conditions compared to a raw literal | 0 in 14649 branches | 100.0% | 6 | 25% of branches |
-| Accessor names that want to be a property | 0 in 16212 functions | 100.0% | 6 | 10% of functions |
+| Accessor names that want to be a property | 0 in 16213 functions | 100.0% | 6 | 10% of functions |
 | **Widget adoption** | | **100.0%** | **8** | |
 | Markup written by hand where a widget should be | 0 in 1993 widget slots | 100.0% | 8 | 50% of widget slots |
 | **Input validation** | | **78.0%** | **8** | |
@@ -164,15 +164,15 @@ Each element scores 100% with no offenders and falls in a straight line to 0% wh
 | Area | Files | Of which audited source | Source lines |
 | --- | --- | --- | --- |
 | backend | 3,167 | 3,154 | 102,620 |
-| frontend | 2,335 | 2,205 | 68,361 |
+| frontend | 2,335 | 2,205 | 68,362 |
 | shared | 2,334 | 2,312 | 84,906 |
-| tests | 2,101 | 2,071 | 95,392 |
+| tests | 2,101 | 2,074 | 95,452 |
 | api | 1,193 | 1,192 | 52,711 |
 | database | 445 | 8 | 254 |
 | tooling | 210 | 17 | 677 |
 | docs | 166 | 0 | 0 |
 | infrastructure | 20 | 0 | 0 |
-| **whole repository** | **11,971** | **10,959** | **404,921** |
+| **whole repository** | **11,971** | **10,962** | **404,982** |
 
 </details>
 

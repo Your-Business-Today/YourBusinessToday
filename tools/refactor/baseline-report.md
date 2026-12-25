@@ -6,31 +6,31 @@ The widgets' designs: a design index exists (9 of 14 catalogue widgets have a sh
 
 ## Headline
 
-**Code quality score 94.3% → 94.6%.** 0 of 10,959 source files are over the 100-line limit; the worst file is 0 lines. Commands the connector offers that the site does not 129 → 120, so connector coverage rose 68.0% → 69.7%. Duplication held at 0.07%.
+**Code quality score 94.3% → 94.6%.** 0 of 10,962 source files are over the 100-line limit; the worst file is 0 lines. Commands the connector offers that the site does not 129 → 120, so connector coverage rose 68.0% → 69.7%. Duplication held at 0.07%.
 
 ## Code quality score
 
 | Element | Reading | Score | Weight | 0% at |
 | --- | --- | --- | --- | --- |
 | **Standard baseline checks** | | **99.9%** | **60** | |
-| Files over the line limit | 0 in 10959 files | 100.0% | 10 | 50% of files |
+| Files over the line limit | 0 in 10962 files | 100.0% | 10 | 50% of files |
 | Worst file, in limits over | 0 | 100.0% | 5 | 9 |
-| Functions over the line limit | 0 in 16212 functions | 100.0% | 8 | 25% of functions |
+| Functions over the line limit | 0 in 16213 functions | 100.0% | 8 | 25% of functions |
 | Else blocks | 0 in 14649 branches | 100.0% | 5 | 50% of branches |
 | Duplication % | 0.07 | 99.7% | 8 | 20 |
-| Explanatory comment lines | 0 in 404.92 thousand lines | 100.0% | 4 | 50 per thousand lines |
-| Inline magic values | 13 in 404.92 thousand lines | 99.8% | 4 | 20 per thousand lines |
-| Orphan components and functions | 0 in 17845 components and functions | 100.0% | 4 | 10% of components and functions |
-| Long member chain lines | 0 in 404.92 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Deeply indented lines | 0 in 404.92 thousand lines | 100.0% | 4 | 30 per thousand lines |
-| Overlong function names | 0 in 16212 functions | 100.0% | 4 | 10% of functions |
+| Explanatory comment lines | 0 in 404.98 thousand lines | 100.0% | 4 | 50 per thousand lines |
+| Inline magic values | 13 in 404.98 thousand lines | 99.8% | 4 | 20 per thousand lines |
+| Orphan components and functions | 0 in 17846 components and functions | 100.0% | 4 | 10% of components and functions |
+| Long member chain lines | 0 in 404.98 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Deeply indented lines | 0 in 404.98 thousand lines | 100.0% | 4 | 30 per thousand lines |
+| Overlong function names | 0 in 16213 functions | 100.0% | 4 | 10% of functions |
 | **Design pattern file count** | | **100.0%** | **10** | |
 | Files the patterns predict but are missing | 0 in 759 predicted files | 100.0% | 10 | 50% of predicted files |
 | Entities outside their expected file count | not measured | not measured | — | 50% of entities |
 | **Prose** | | **100.0%** | **20** | |
 | Conditions with calls tangled inside calls | 0 in 14649 branches | 100.0% | 8 | 25% of branches |
 | Conditions compared to a raw literal | 0 in 14649 branches | 100.0% | 6 | 25% of branches |
-| Accessor names that want to be a property | 0 in 16212 functions | 100.0% | 6 | 10% of functions |
+| Accessor names that want to be a property | 0 in 16213 functions | 100.0% | 6 | 10% of functions |
 | **Widget adoption** | | **100.0%** | **8** | |
 | Markup written by hand where a widget should be | 0 in 1993 widget slots | 100.0% | 8 | 50% of widget slots |
 | **Input validation** | | **78.0%** | **8** | |
@@ -45,17 +45,17 @@ The widgets' designs: a design index exists (9 of 14 catalogue widgets have a sh
 
 | Check | Key figures |
 | --- | --- |
-| fileLength | limit: 100, filesOverLimit: 0, totalFiles: 10959, totalLines: 404921, worstFileLines: 0, worstFileTimesOverLimit: 0.0 |
-| functionShape | limit: 30, functionsOverLimit: 0, totalFunctions: 16212, elseBlocks: 0, ifBlocks: 14649, measurementIsHeuristic: True |
+| fileLength | limit: 100, filesOverLimit: 0, totalFiles: 10962, totalLines: 404982, worstFileLines: 0, worstFileTimesOverLimit: 0.0 |
+| functionShape | limit: 30, functionsOverLimit: 0, totalFunctions: 16213, elseBlocks: 0, ifBlocks: 14649, measurementIsHeuristic: True |
 | functionNames | overlongFunctionNames: 0, maxWords: 5, maxLength: 40 |
 | accessorNames | gluedAccessorNames: 0, measurementIsHeuristic: True |
-| duplication | clones: 33, duplicatedLines: 276, totalLines: 412491, duplicatedPercentage: 0.07 |
+| duplication | clones: 33, duplicatedLines: 276, totalLines: 412552, duplicatedPercentage: 0.07 |
 | naming | bannedAbbreviationHits: 319, unprefixedBooleans: 42 |
 | comments | explanatoryCommentLines: 0, filesWithComments: 0, taskMarkers: 0 |
 | magicValues | inlineHexColours: 0, inlineStyleAttributes: 0, repeatedStringLiterals: 13 |
-| prose | longMemberChainLines: 0, deeplyIndentedLines: 0, overlongLines: 2795, measurementIsHeuristic: True |
+| prose | longMemberChainLines: 0, deeplyIndentedLines: 0, overlongLines: 2797, measurementIsHeuristic: True |
 | conditions | tangledConditionLines: 0, literalComparisonLines: 0, measurementIsHeuristic: True |
-| orphans | orphanFunctions: 0, functionsExamined: 16212 |
+| orphans | orphanFunctions: 0, functionsExamined: 16213 |
 | designPatterns | roleFamilies: 459, predictedFiles: 759, predictedFilesMissing: 0, entities: 0, entitiesOutOfRange: 0, entitiesAccepted: 0, measurementIsHeuristic: True |
 | inventory | pages: 296, components: 1633, orphanComponents: 0, averagePageLines: 35 |
 | siteDefinition | routes: 295, views: 1934, siteComponents: 1620, catalogue: 14, widgetUsages: 1993, handRolledElements: 0, widgetSlots: 1993, viewsWithHandRolled: 0, boxedContentWidgets: 0, designSheets: 9, designsLastChecked: 2026-12-06, brandCheckedAt: never |
@@ -78,6 +78,7 @@ The gate passed at the start, so no drift was adopted. The round took the plan's
 - **Give the site `insertMinutesVersion`**: the minute-taker gains "Write them yourself", beside asking their Claude.
 - **Give the site `insertNotePaper` and `grantPaperUpload`**: the meeting's page gains "Add a paper", a written note or a file.
 - **One answer type for the board**: five private copies of what a boardroom command says back become `seatAnswer.ts`, and the meeting page's forms are one bundle, `meetingPageFormActions.ts`. What the connector says is unchanged.
+- **Two pages the page check had never opened**: the shared changes reach the Boardroom list and the sales Scoreboard, so both gain an agreement with made-up data. The Scoreboard scrolled sideways on a phone; its two tables now stack as cards there.
 - **Put back**: none.
 - **Held**: files and functions over the limit, worst file, else blocks, comments, magic values, member chains, deep indentation, overlong names, tangled and literal conditions, glued accessors, orphans, predicted files, hand-rolled widgets, commands without a connector (35) and unvalidated doors (84) all held.
 - **Not agreed for the page check**: a closed meeting, because the minutes prompt already on that page shows a record's id, which the check faults. The new minutes form was opened and posted there by hand.

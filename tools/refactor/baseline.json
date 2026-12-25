@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T13:01:08+00:00",
+  "generatedAt": "2026-12-25T13:23:01+00:00",
   "kitVersion": "1.73.10",
   "score": {
     "overall": 94.6,
@@ -50,7 +50,7 @@
         "unit": "files",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 10959,
+        "measuredAgainst": 10962,
         "score": 100.0
       },
       {
@@ -74,7 +74,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 16212,
+        "measuredAgainst": 16213,
         "score": 100.0
       },
       {
@@ -110,7 +110,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 404.92,
+        "measuredAgainst": 404.98,
         "score": 100.0
       },
       {
@@ -122,7 +122,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 13,
-        "measuredAgainst": 404.92,
+        "measuredAgainst": 404.98,
         "score": 99.8
       },
       {
@@ -134,7 +134,7 @@
         "unit": "components and functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 17845,
+        "measuredAgainst": 17846,
         "score": 100.0
       },
       {
@@ -146,7 +146,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 404.92,
+        "measuredAgainst": 404.98,
         "score": 100.0
       },
       {
@@ -158,7 +158,7 @@
         "unit": "thousand lines",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 404.92,
+        "measuredAgainst": 404.98,
         "score": 100.0
       },
       {
@@ -170,7 +170,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 16212,
+        "measuredAgainst": 16213,
         "score": 100.0
       },
       {
@@ -229,7 +229,7 @@
         "unit": "functions",
         "isMeasured": true,
         "offenders": 0,
-        "measuredAgainst": 16212,
+        "measuredAgainst": 16213,
         "score": 100.0
       },
       {
@@ -297,15 +297,15 @@
     "fileLength": {
       "limit": 100,
       "filesOverLimit": 0,
-      "totalFiles": 10959,
-      "totalLines": 404921,
+      "totalFiles": 10962,
+      "totalLines": 404982,
       "worstFileLines": 0,
       "worstFileTimesOverLimit": 0.0
     },
     "functionShape": {
       "limit": 30,
       "functionsOverLimit": 0,
-      "totalFunctions": 16212,
+      "totalFunctions": 16213,
       "elseBlocks": 0,
       "ifBlocks": 14649,
       "measurementIsHeuristic": true
@@ -322,7 +322,7 @@
     "duplication": {
       "clones": 33,
       "duplicatedLines": 276,
-      "totalLines": 412491,
+      "totalLines": 412552,
       "duplicatedPercentage": 0.07
     },
     "naming": {
@@ -342,7 +342,7 @@
     "prose": {
       "longMemberChainLines": 0,
       "deeplyIndentedLines": 0,
-      "overlongLines": 2795,
+      "overlongLines": 2797,
       "measurementIsHeuristic": true
     },
     "conditions": {
@@ -352,7 +352,7 @@
     },
     "orphans": {
       "orphanFunctions": 0,
-      "functionsExamined": 16212
+      "functionsExamined": 16213
     },
     "designPatterns": {
       "roleFamilies": 459,
@@ -421,8 +421,8 @@
       "summary": {
         "limit": 100,
         "filesOverLimit": 0,
-        "totalFiles": 10959,
-        "totalLines": 404921,
+        "totalFiles": 10962,
+        "totalLines": 404982,
         "worstFileLines": 0,
         "worstFileTimesOverLimit": 0.0
       },
@@ -433,7 +433,7 @@
       "summary": {
         "limit": 30,
         "functionsOverLimit": 0,
-        "totalFunctions": 16212,
+        "totalFunctions": 16213,
         "elseBlocks": 0,
         "ifBlocks": 14649,
         "measurementIsHeuristic": true
@@ -960,7 +960,7 @@
       "summary": {
         "longMemberChainLines": 0,
         "deeplyIndentedLines": 0,
-        "overlongLines": 2795,
+        "overlongLines": 2797,
         "measurementIsHeuristic": true
       },
       "offenders": {
@@ -1186,7 +1186,7 @@
       "name": "orphans",
       "summary": {
         "orphanFunctions": 0,
-        "functionsExamined": 16212
+        "functionsExamined": 16213
       },
       "offenders": []
     },
@@ -1464,7 +1464,7 @@
           "owner": 10,
           "pack": 9,
           "packages": 4,
-          "page": 101,
+          "page": 102,
           "pages": 29,
           "pane": 7,
           "panel": 134,
@@ -22811,7 +22811,7 @@
           "area": "frontend",
           "files": 2335,
           "sourceFiles": 2205,
-          "sourceLines": 68361
+          "sourceLines": 68362
         },
         {
           "area": "shared",
@@ -22822,8 +22822,8 @@
         {
           "area": "tests",
           "files": 2101,
-          "sourceFiles": 2071,
-          "sourceLines": 95392
+          "sourceFiles": 2074,
+          "sourceLines": 95452
         },
         {
           "area": "api",
@@ -23538,7 +23538,7 @@
       "summary": {
         "clones": 33,
         "duplicatedLines": 276,
-        "totalLines": 412491,
+        "totalLines": 412552,
         "duplicatedPercentage": 0.07
       },
       "offenders": [
