@@ -1,7 +1,7 @@
 import { addDays, addWeeks, weekStartOf } from '$lib/data/calendarDays';
 import { isCalendarDate } from '$lib/data/calendarDate';
 import { callArchiveDays } from './archivedCall';
-import { momentOnUkClock } from '$lib/data/ukClock';
+import { ukMidnightOf } from '$lib/data/ukClock';
 
 /** One week of calls, Monday to Sunday on the UK clock: its days, and the moments it starts and ends. */
 export type ReviewWeek = { monday: string; sunday: string; from: string; to: string };
@@ -9,14 +9,7 @@ export type ReviewWeek = { monday: string; sunday: string; from: string; to: str
 /** The address part that names the week a review page shows, by any date in it. */
 export const reviewWeekQueryKey = 'week';
 
-const midnight = '00:00';
 const daysFromMondayToSunday = 6;
-
-function ukMidnightOf(date: string): string {
-	const moment = momentOnUkClock({ date, time: midnight });
-	if (moment === null) throw new Error(`No UK midnight on ${date}`);
-	return moment.toISOString();
-}
 
 /** The week, Monday to Sunday UK time, that the date falls in. */
 export function reviewWeekOf(date: string): ReviewWeek {
