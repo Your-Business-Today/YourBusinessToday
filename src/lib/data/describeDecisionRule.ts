@@ -1,10 +1,15 @@
 import { decisionAgreements, decisionRuleSources, type DecisionRule } from './boardroomDecision';
 import { decisionReasons, type DecisionReason, type DecisionResult } from './boardDecisionResult';
 
-/** What each agreement means, as the rule's sentence says it and the form offers it. */
-export const agreementWords = {
+const agreementWords = {
 	[decisionAgreements.majority]: 'more of the directors taking part for it than against carries it',
 	[decisionAgreements.unanimous]: 'every director taking part agreeing carries it'
+} as const;
+
+/** Each agreement as a choice on the form that records a company's own rule. */
+export const agreementChoiceWords = {
+	[decisionAgreements.majority]: 'More for it than against',
+	[decisionAgreements.unanimous]: 'Everyone taking part'
 } as const;
 
 const modelArticlesAside =

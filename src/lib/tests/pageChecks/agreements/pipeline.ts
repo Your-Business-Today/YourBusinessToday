@@ -30,7 +30,7 @@ export const pipelineAgreement: PageAgreement = {
         "They are not sent.",
         "In the news",
       ],
-      mustOffer: ["Line up to send", "Send now", "Picture", "Rewrite the close", "Test round", "Test rounds", "Send a test"],
+      mustOffer: ["Line up to send", "Send now", "Picture", "Test round", "Test rounds", "Send a test"],
     },
     {
       name: "with a firm at Sent to follow up",

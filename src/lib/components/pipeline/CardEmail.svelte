@@ -48,9 +48,6 @@
 				{#if isWaitingToGo(approach.state)}
 					<PictureModal {companyNumber} {picture} />
 				{/if}
-				{#if rewritableClose !== null}
-					<RewriteCloseModal approachId={approach.id} closeNow={rewritableClose} />
-				{/if}
 				<TestLabelModal {companyNumber} {testLabel} />
 				<SendTestModal {companyNumber} />
 				<ChangeAddressModal {companyNumber} toEmail={approach.toEmail} />
@@ -66,6 +63,9 @@
 				<EmailPicture {picture} />
 			{/if}
 		{/each}
+		{#if rewritableClose !== null}
+			<div><RewriteCloseModal approachId={approach.id} closeNow={rewritableClose} /></div>
+		{/if}
 		<p class="border-t border-line pt-3 text-xs whitespace-pre-line text-ink-subtle">{footer}</p>
 	{/if}
 </div>

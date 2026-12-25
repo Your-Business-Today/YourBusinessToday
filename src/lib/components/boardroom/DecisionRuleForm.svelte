@@ -7,7 +7,7 @@
 	import { allDecisionAgreements, type DecisionRule } from '$lib/data/boardroomDecision';
 	import { boardDecisionLimits } from '$lib/data/boardroomDecisionRules';
 	import { decisionRuleFields } from '$lib/data/decisionRuleForm';
-	import { agreementWords } from '$lib/data/describeDecisionRule';
+	import { agreementChoiceWords } from '$lib/data/describeDecisionRule';
 
 	let { rule }: { rule: DecisionRule } = $props();
 
@@ -31,7 +31,7 @@
 		<FormField label="What carries a decision">
 			<select name={decisionRuleFields.agreement} value={rule.agreement} required>
 				{#each allDecisionAgreements as agreement (agreement)}
-					<option value={agreement}>{agreementWords[agreement]}</option>
+					<option value={agreement}>{agreementChoiceWords[agreement]}</option>
 				{/each}
 			</select>
 		</FormField>

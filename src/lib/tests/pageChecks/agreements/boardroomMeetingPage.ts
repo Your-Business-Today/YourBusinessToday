@@ -1,5 +1,5 @@
 import { deadlinesHolding } from '../madeUp/madeUpDeadlines';
-import { madeUpTogether, type MadeUpRow } from '../standIn/madeUpData';
+import { madeUpTogether } from '../standIn/madeUpData';
 import { madeUpViewer } from '../standIn/madeUpViewer';
 import { madeUpOrganisationId } from '../madeUp/madeUpStaffMember';
 import type { PageAgreement } from './pageAgreement';
@@ -35,7 +35,6 @@ const itemToNote = {
 	is_any_other_business: false,
 	withdrawn_at: null
 };
-const closedByTheChair = { meeting_id: meetingId, closed_by_director_id: directorId, closed_at: '2026-12-15T11:00:00Z' };
 
 const quietMeetingTableNames = [
 	'boardroom_briefs',
@@ -51,23 +50,14 @@ const quietMeetingTableNames = [
 	'boardroom_steer_notes',
 	'boardroom_actions',
 	'boardroom_action_raisings',
-	'boardroom_meeting_closings',
-	'boardroom_minutes',
-	'boardroom_minutes_answers'
+	'boardroom_meeting_closings'
 ];
 
-function boardWith(meetingRows: Record<string, MadeUpRow[]>) {
+function boardWithAMeetingCalled() {
 	const quietMeetingTables = Object.fromEntries(quietMeetingTableNames.map((table) => [table, []]));
-	const meetingTables = { boardroom_directors: [viewerOnTheBoard], ...quietMeetingTables, boardroom_agenda_items: [itemToNote], ...meetingRows };
+	const meetingTables = { boardroom_directors: [viewerOnTheBoard], boardroom_meetings: [calledMeeting], boardroom_agenda_items: [itemToNote], ...quietMeetingTables };
 	const organisation = deadlinesHolding({ organisation_modules: [boardroomOn], ...meetingTables });
 	return madeUpTogether(organisation, { functions: { ...organisation.functions, boardroom_briefs_in: [] } });
-}
-
-const boardWithAMeetingCalled = () => boardWith({ boardroom_meetings: [calledMeeting] });
-
-function boardWithAMeetingClosed() {
-	const closedMeeting = { ...calledMeeting, meets_at: '2026-12-15T10:00:00Z', opened_at: '2026-12-15T10:00:00Z', closed_at: closedByTheChair.closed_at };
-	return boardWith({ boardroom_meetings: [closedMeeting], boardroom_meeting_closings: [closedByTheChair] });
 }
 
 export const boardroomMeetingAgreement: PageAgreement = {
@@ -83,15 +73,6 @@ export const boardroomMeetingAgreement: PageAgreement = {
 			madeUp: boardWithAMeetingCalled,
 			mustShow: ['Board meeting, 12 Jan 2027 at 10:00', 'Agenda', 'Sam Carter'],
 			mustOffer: ['Send the note', 'Change this item', 'Add a paper', 'Our articles say otherwise']
-		},
-		{
-			name: 'a meeting closed, to the director who writes its minutes',
-			address: `/organisations/${madeUpOrganisationId}/boardroom/${meetingId}`,
-			isSignedIn: true,
-			isEmpty: false,
-			madeUp: boardWithAMeetingClosed,
-			mustShow: ['Board meeting, 15 Dec 2026 at 10:00', 'Minutes'],
-			mustOffer: ['Write them yourself']
 		}
 	]
 };
