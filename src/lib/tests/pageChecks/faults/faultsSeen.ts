@@ -1,4 +1,5 @@
 import { overlappingTexts } from './overlappingTexts';
+import { squeezedTexts } from './squeezedTexts';
 import { wordsFromTheCode } from './wordsFromTheCode';
 import type { AgreedVisit } from '../agreements/pageAgreement';
 import type { PageAsSeen } from '../seen/pageAsSeen';
@@ -12,6 +13,7 @@ export function faultsSeen(seen: PageAsSeen, visit: AgreedVisit): string[] {
 		...scrollsSideways(seen),
 		...cutOffTexts(seen),
 		...overlappingTexts(seen),
+		...squeezedTexts(seen),
 		...figuresWithNoLabel(seen),
 		...rowsWithNothingToDo(seen, visit),
 		...controlsWithNoName(seen),
