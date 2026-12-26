@@ -17,3 +17,8 @@ export function callStepAddress(origin: string, step: CallStep, lineCode?: strin
 	if (lineCode !== undefined) address.searchParams.set(lineCodeParameter, lineCode);
 	return address.href;
 }
+
+/** Where a line's receptionist looks a caller's question up on this site. */
+export function receptionistSearchAddress(origin: string, lineId: string): string {
+	return new URL(`/api/phone-lines/receptionist/search/${lineId}`, origin).href;
+}

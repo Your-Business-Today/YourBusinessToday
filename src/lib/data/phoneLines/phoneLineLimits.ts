@@ -49,7 +49,8 @@ export const phoneLineFields = {
 	closureId: 'closureId',
 	firstDay: 'firstDay',
 	lastDay: 'lastDay',
-	reason: 'reason'
+	reason: 'reason',
+	chatbotId: 'chatbotId'
 } as const;
 
 /** The same shapes for a form's pattern attribute, which anchors them itself. */

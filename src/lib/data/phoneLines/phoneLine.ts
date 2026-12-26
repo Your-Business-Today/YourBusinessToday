@@ -1,4 +1,5 @@
 import type { ClientConfirmationChannel } from './clientConfirmation';
+import type { LineReceptionist } from './receptionist/lineReceptionist';
 
 /** Someone the voice agent may put a caller through to on a line, and when it should. */
 export type PutThroughPerson = {
@@ -57,6 +58,7 @@ export type PhoneLine = PhoneLineSetUp & {
 	id: string;
 	ringing: PhoneLineRinging;
 	greetingKnownOnAgent: string | null;
+	receptionist: LineReceptionist | null;
 	companyName: string;
 	putThroughPeople: PutThroughPerson[];
 	teamMailboxes: TeamMailbox[];

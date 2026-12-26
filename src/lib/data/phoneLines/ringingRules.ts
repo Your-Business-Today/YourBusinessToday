@@ -1,8 +1,12 @@
 import { clientConfirmationChannelsOffered, type ClientConfirmationChannel } from './clientConfirmation';
 import type { PhoneLineRinging } from './phoneLine';
+import type { LineReceptionist } from './receptionist/lineReceptionist';
 import { phoneLineFields, phoneLineLimits, phoneLinePatterns } from './phoneLineLimits';
 import { phoneLineRefusals } from './phoneLineRefusals';
 import { givenText, lineCodeRefusal, yesOrNoOf } from './phoneLineRules';
+
+/** Whether the receptionist set up on a line answers its calls now. */
+export type ReceptionistStanding = Pick<LineReceptionist, 'isAnswering'>;
 
 export type PhoneLineRingingGiven = PhoneLineRinging & { lineCode: string };
 
@@ -39,7 +43,15 @@ function reviewLinkRefusal(link: string | null): string | null {
 	return fits ? null : phoneLineRefusals.reviewLinkNotALink;
 }
 
-function agentRefusal(ringing: PhoneLineRingingGiven): string | null {
+/** Whether Ellie on Vapi is held as the line's voice agent, rather than a receptionist YBT keeps on ElevenLabs. */
+export function isAnsweredOnVapi(ringing: PhoneLineRinging): boolean {
+	return ringing.voiceAgentNumberId !== null || ringing.voiceAgentAssistantId !== null;
+}
+
+function agentRefusal(ringing: PhoneLineRingingGiven, receptionist: ReceptionistStanding | null): string | null {
+	const isReceptionistAnswering = receptionist?.isAnswering ?? false;
+	if (isReceptionistAnswering && isAnsweredOnVapi(ringing)) return phoneLineRefusals.receptionistAnswersTheLine;
+	if (receptionist !== null) return null;
 	const isAgentHeld = ringing.voiceAgentNumberId !== null && ringing.voiceAgentAssistantId !== null;
 	const isRinging = ringing.ringSeconds !== null;
 	return isRinging && !isAgentHeld ? phoneLineRefusals.ringingNeedsTheAgent : null;
@@ -55,8 +67,8 @@ function textOrNothing(given: Record<string, string>, field: string): string | n
 	return text === '' ? null : text;
 }
 
-/** How a line rings the team, checked against its columns, or the sentence saying what does not fit. */
-export function validatePhoneLineRinging(given: Record<string, string>): PhoneLineRingingGiven | string {
+/** How a line rings the team, checked against its columns and the receptionist it has, or the sentence saying what does not fit. */
+export function validatePhoneLineRinging(given: Record<string, string>, receptionist: ReceptionistStanding | null = null): PhoneLineRingingGiven | string {
 	const ringSeconds = ringSecondsOf(givenText(given, phoneLineFields.ringSeconds));
 	if (ringSeconds === undefined) return phoneLineRefusals.ringSecondsOutOfRange;
 	const isCallOutLine = yesOrNoOf(givenText(given, phoneLineFields.isCallOutLine));
@@ -82,7 +94,7 @@ export function validatePhoneLineRinging(given: Record<string, string>): PhoneLi
 		voiceAgentIdRefusal(ringing.voiceAgentNumberId),
 		voiceAgentIdRefusal(ringing.voiceAgentAssistantId),
 		reviewLinkRefusal(ringing.reviewLink),
-		agentRefusal(ringing)
+		agentRefusal(ringing, receptionist)
 	];
 	return refusals.find((refusal) => refusal !== null) ?? ringing;
 }

@@ -1,5 +1,6 @@
 import { clientConfirmationChannelNames } from '$lib/data/phoneLines/clientConfirmation';
 import { closureWords, ringingWords } from '$lib/data/phoneLines/callWords';
+import { receptionistWords } from '$lib/data/phoneLines/receptionist/receptionistWords';
 import type { PhoneLine, PhoneLineClosure, PhoneLineRinging, PutThroughPerson, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
 
 function describePutThrough(person: PutThroughPerson): string {
@@ -47,6 +48,7 @@ export function describePhoneLine(line: PhoneLine): string {
 		`- Mailbox: ${line.mailbox}`,
 		`- Greeting: ${line.greeting}`,
 		`- Greeting the voice agent was last known to hold: ${line.greetingKnownOnAgent ?? 'not read yet'}`,
+		`- Receptionist: ${receptionistWords(line.receptionist)}`,
 		...ringingLines(line.ringing),
 		...closureLines(line.closures),
 		...teamMailboxLines(line.teamMailboxes),

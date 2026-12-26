@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { afterCallText } from './afterCallText';
 import { CallOutcomes } from './phoneLineCall';
 
-const call = { lineName: 'Jewel PFP 1013', caller: '+447700900999', answeredBy: null, answeredSeconds: null };
+const call = { lineName: 'Jewel PFP 1013', caller: '+447700900999', answeredBy: null, answeredSeconds: null, isTakenByEllie: true };
 
 describe('the text the team gets after each call', () => {
 	it('says who took an answered call and for how long', () => {
@@ -19,6 +19,11 @@ describe('the text the team gets after each call', () => {
 		expect(afterCallText({ ...call, outcome: CallOutcomes.missed })).toBe(
 			'Jewel PFP 1013: call from +447700900999. Nobody picked up, so Ellie took it and will send the message.'
 		);
+	});
+
+	it('asks for a call back when the line has no Ellie to take a message', () => {
+		const missed = { ...call, outcome: CallOutcomes.missed, isTakenByEllie: false };
+		expect(afterCallText(missed)).toBe('Jewel PFP 1013: call from +447700900999. Nobody picked up, so please ring them back.');
 	});
 
 	it('says the caller rang off before anyone picked up', () => {

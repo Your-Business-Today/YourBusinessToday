@@ -71,6 +71,41 @@ To switch one:
    number, make a test call and see its email arrive before moving the next; moving it back to the old mailer's
    address undoes it.
 
+## A receptionist on ElevenLabs
+
+Any company's line not held on Vapi can be answered by an AI receptionist (task 5d1cae9b, 0517). It opens with the line's
+own greeting and answers only from the Business Brain pages one of the company's chatbots may read, saying so when it
+does not know. It cannot take a message, put a caller through or act on anything a caller says. Jewel's lines stay on
+Ellie: a line holding a Vapi number or assistant id is refused a receptionist, and Vapi ids are refused while one answers.
+
+- **Setting it up**: *Have the receptionist answer* on the line (`set_up_phone_line_receptionist`) with one of the
+  company's chatbots. YBT makes the line's agent on ElevenLabs, or updates the one it has, and holds its id in
+  `phone_line_receptionists`. *Stop the receptionist* (`stop_phone_line_receptionist`) sends its calls to voicemail.
+- **When a call comes**: the team rings first where the line says so, then the company's minutes are read, then YBT
+  registers the call with ElevenLabs (`POST /v1/convai/twilio/register-call`) and gives Twilio the script it answers.
+  Each call carries the line's greeting, or its missed-call greeting, so a changed one is said from the next call. No
+  minutes, no receptionist or no answer from ElevenLabs all go to voicemail.
+- **When a caller asks something**: the agent posts key words to `/api/phone-lines/receptionist/search/<line id>` and is
+  given the best three pages whole, from the parts the chatbot may read at that moment. The call's own key opens it, for
+  that line alone and for an hour. Where a page came from is never given. These searches are not on the chatbot's
+  question record, which holds only signed-in people.
+- **When the call ends**: ElevenLabs posts to `/api/phone-lines/receptionist/call-ended`, signed, and the call's minutes
+  are taken once. No audio is recorded.
+
+To switch it on, once for the account:
+
+1. In ElevenLabs, make an API key that may write ElevenAgents, and a webhook to
+   `https://<site>/api/phone-lines/receptionist/call-ended` with HMAC signing; choose it as the post-call webhook, for
+   transcripts only, in the ElevenAgents settings.
+2. In Vercel (project `ybt`, Production), set `ELEVENLABS_API_KEY` and `ELEVENLABS_WEBHOOK_SECRET`. Until both are set
+   nothing is sent to ElevenLabs and no call is handed to it.
+3. Before the first company's calls, name ElevenLabs beside Vapi on the trust and security page and in the data
+   processing agreement's list of providers.
+
+Then for each company: buy its Twilio number, a paid step Jeremy approves each time, set the number's *A call comes in*
+webhook to `https://<site>/api/phone-lines/calls/incoming`, set up the line and its receptionist, ring it, and have the
+company forward its own number to it.
+
 ## Pushing a line's greeting to Ellie
 
 A line's greeting is changed in YBT with *Set up the line*, but Ellie (the line's Vapi assistant) only says it once it
