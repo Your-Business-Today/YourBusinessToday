@@ -4,6 +4,7 @@
 	import ClosureForm from '$lib/components/admin/phoneLines/ClosureForm.svelte';
 	import PhoneLineDetails from '$lib/components/admin/phoneLines/PhoneLineDetails.svelte';
 	import PhoneLineForm from '$lib/components/admin/phoneLines/PhoneLineForm.svelte';
+	import LineReceptionistPanel from '$lib/components/admin/phoneLines/LineReceptionistPanel.svelte';
 	import PutThroughForm from '$lib/components/admin/phoneLines/PutThroughForm.svelte';
 	import RecentCallsTable from '$lib/components/admin/phoneLines/RecentCallsTable.svelte';
 	import RingingForm from '$lib/components/admin/phoneLines/RingingForm.svelte';
@@ -38,6 +39,7 @@
 		<DashboardPanel title={`${line.lineCode}, ${line.name}`} isPadded>
 			<PhoneLineDetails {line} />
 			<div class="mt-4"><AgentGreetingState {line} /></div>
+			<div class="mt-4"><LineReceptionistPanel {line} chatbots={data.chatbots} /></div>
 			<details class="mt-4">
 				<summary class="cursor-pointer font-display text-sm font-semibold text-ink-subtle">Change how it rings the team</summary>
 				<div class="pt-4"><RingingForm {line} /></div>

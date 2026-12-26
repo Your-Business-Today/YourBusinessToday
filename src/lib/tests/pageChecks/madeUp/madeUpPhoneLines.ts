@@ -1,3 +1,4 @@
+import { madeUpGreetingPushes, madeUpLineCalls } from './madeUpPhoneLineCalls';
 import { madeUpOrganisationId, madeUpStaffMember } from './madeUpStaffMember';
 import { madeUpTogether, type MadeUpData, type MadeUpRow } from '../standIn/madeUpData';
 
@@ -41,60 +42,36 @@ const madeUpLine: MadeUpRow = {
 	closures: [{ id: '58585858-5858-4858-8858-000000000031', first_day: '2026-12-24', last_day: '2027-01-01', reason: 'Christmas shutdown' }]
 };
 
-const madeUpCalls: MadeUpRow[] = [
-	{
-		id: '58585858-5858-4858-8858-000000000021',
-		caller: '+447700900901',
-		way: 'rang_the_team',
-		outcome: 'answered',
-		answered_by: 'Office phone',
-		answered_seconds: 184,
-		started_at: '2026-12-15T09:42:00Z',
-		line: { line_code: '2041' }
-	},
-	{
-		id: '58585858-5858-4858-8858-000000000022',
-		caller: '+447700900902',
-		way: 'rang_the_team',
-		outcome: 'missed',
-		answered_by: null,
-		answered_seconds: null,
-		started_at: '2026-12-15T11:05:00Z',
-		line: { line_code: '2041' }
-	}
+const madeUpChatbotId = '58585858-5858-4858-8858-000000000051';
+
+const madeUpReceptionistLine: MadeUpRow = {
+	...madeUpLine,
+	id: '58585858-5858-4858-8858-000000000002',
+	line_code: '2042',
+	number: '+447700900142',
+	name: 'Harbour Lane Bookings 2042',
+	greeting: 'Hello, Harbour Lane Consulting, you are speaking to our AI receptionist. How can I help?',
+	voice_agent_number_id: null,
+	voice_agent_assistant_id: null,
+	greeting_known_on_agent: null,
+	put_throughs: [],
+	team_mailboxes: [],
+	closures: [],
+	receptionist: { organisation_id: madeUpOrganisationId, chatbot_id: madeUpChatbotId, is_answering: true, chatbot: { name: 'Front desk' } }
+};
+
+const madeUpChatbots: MadeUpRow[] = [
+	{ id: madeUpChatbotId, organisation_id: madeUpOrganisationId, name: 'Front desk', purpose: 'Answers what callers ask.', made_at: '2026-12-01T09:00:00Z' }
 ];
 
-const madeUpPushes: MadeUpRow[] = [
-	{
-		id: '58585858-5858-4858-8858-000000000041',
-		setting: 'first_message',
-		known_value: "Hello, Harbour Lane Consulting, Ellie speaking. How can I help?",
-		new_value: "Hello, you're through to Harbour Lane Consulting, Ellie speaking. Calls are recorded. How can I help?",
-		asked_at: '2026-12-16T10:00:00Z',
-		outcome: null,
-		note: null,
-		decided_at: null,
-		line: { line_code: '2041', name: 'Harbour Lane Reception 2041' }
-	},
-	{
-		id: '58585858-5858-4858-8858-000000000042',
-		setting: 'first_message',
-		known_value: 'Hello, Harbour Lane.',
-		new_value: "Hello, Harbour Lane Consulting, Ellie speaking. How can I help?",
-		asked_at: '2026-12-14T10:00:00Z',
-		outcome: 'refused_drift',
-		note: "Ellie's greeting was changed outside YBT, so nothing was sent.",
-		decided_at: '2026-12-14T10:05:00Z',
-		line: { line_code: '2041', name: 'Harbour Lane Reception 2041' }
-	}
-];
+export const madeUpPhoneLines: MadeUpRow[] = [madeUpLine, madeUpReceptionistLine];
 
 /** What the phone lines page reads: the lines held, with the made-up company they answer for, and their latest calls. */
 export function phoneLinesHolding(lines: MadeUpRow[]): MadeUpData {
-	const calls = lines.length === 0 ? [] : madeUpCalls;
-	const pushes = lines.length === 0 ? [] : madeUpPushes;
-	const tables = { ...madeUpStaffMember.tables, phone_lines: lines, phone_line_calls: calls, phone_line_agent_pushes: pushes };
+	const calls = lines.length === 0 ? [] : madeUpLineCalls;
+	const pushes = lines.length === 0 ? [] : madeUpGreetingPushes;
+	const modules = lines.length === 0 ? [] : [{ organisation_id: madeUpOrganisationId, module: 'business_brain', is_on: true }];
+	const receptionistTables = { organisation_modules: modules, business_brain_chatbots: madeUpChatbots };
+	const tables = { ...madeUpStaffMember.tables, ...receptionistTables, phone_lines: lines, phone_line_calls: calls, phone_line_agent_pushes: pushes };
 	return madeUpTogether(madeUpStaffMember, { tables });
 }
-
-export const madeUpPhoneLines: MadeUpRow[] = [madeUpLine];

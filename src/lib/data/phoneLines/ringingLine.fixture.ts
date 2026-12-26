@@ -17,6 +17,7 @@ export const ringingLine: PhoneLine = {
 	teamMailboxes: [],
 	closures: [],
 	greetingKnownOnAgent: null,
+	receptionist: null,
 	ringing: {
 		ringSeconds: 20,
 		opensAt: '08:00',

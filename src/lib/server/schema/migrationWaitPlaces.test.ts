@@ -17,6 +17,7 @@ const readersEveryRequestRuns = [
 	'src/lib/server/organisations/getMembershipsOfOrganisations.ts',
 	'src/lib/server/organisations/getSwitchedOnModules.ts',
 	'src/lib/server/organisations/isOnAnyOrganisation.ts',
+	'src/lib/server/phoneLines/receptionist/receptionistRecord.ts',
 	'src/lib/server/prospecting/readProspectingCounts.ts',
 	'src/lib/server/receptionistMinutes/minutesLeft.ts',
 	'src/lib/server/receptionistMinutes/takeCallMinutes.ts',

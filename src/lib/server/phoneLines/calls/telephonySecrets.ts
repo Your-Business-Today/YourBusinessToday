@@ -15,6 +15,19 @@ export function voiceAgentKey(): string | null {
 	return secretOrNothing(env.VAPI_PRIVATE_KEY);
 }
 
+/** What the receptionist on ElevenLabs needs: the account's API key, and the secret its webhooks are signed with. */
+export type ReceptionistSecrets = { apiKey: string; webhookSecret: string };
+
+/**
+ * The receptionist's secrets (ELEVENLABS_API_KEY and ELEVENLABS_WEBHOOK_SECRET); null until both are set, so no call
+ * is handed to it before the end of that call can take its minutes.
+ */
+export function receptionistSecrets(): ReceptionistSecrets | null {
+	const apiKey = secretOrNothing(env.ELEVENLABS_API_KEY);
+	const webhookSecret = secretOrNothing(env.ELEVENLABS_WEBHOOK_SECRET);
+	return apiKey === null || webhookSecret === null ? null : { apiKey, webhookSecret };
+}
+
 /** The Twilio account's id (TWILIO_ACCOUNT_SID); null until set, so no text is sent after a call. */
 export function twilioAccountSid(): string | null {
 	return secretOrNothing(env.TWILIO_ACCOUNT_SID);

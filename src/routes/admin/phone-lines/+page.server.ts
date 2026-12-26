@@ -2,6 +2,8 @@ import { fail } from '@sveltejs/kit';
 import { requireAdmin } from '$lib/server/admin/requireAdmin';
 import { requireUser } from '$lib/server/auth/requireUser';
 import { getOrganisations } from '$lib/server/organisations/getOrganisations';
+import { receptionistFormActions } from '$lib/server/phoneLines/receptionist/receptionistFormActions';
+import { readReceptionistChatbots } from '$lib/server/phoneLines/receptionist/receptionistChatbots';
 import { agentPushFormActions } from '$lib/server/phoneLines/agentPushes/agentPushFormActions';
 import { readAgentPushes } from '$lib/server/phoneLines/agentPushes/readAgentPushes';
 import { readLatestCalls } from '$lib/server/phoneLines/readLatestCalls';
@@ -32,11 +34,13 @@ export const load: PageServerLoad = async ({ locals }) => {
 		readLatestCalls(locals.supabase),
 		readAgentPushes(locals.supabase)
 	]);
-	return { lines, calls, pushes, companies };
+	const chatbots = await readReceptionistChatbots(locals.supabase, lines.map((line) => line.organisationId));
+	return { lines, calls, pushes, companies, chatbots };
 };
 
 export const actions = {
 	...agentPushFormActions,
+	...receptionistFormActions,
 	saveLine: async ({ locals, request }) => {
 		await requireAdmin(locals);
 		const administrator = await requireUser(locals);

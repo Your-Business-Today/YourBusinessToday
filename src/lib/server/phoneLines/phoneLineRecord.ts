@@ -1,5 +1,6 @@
 import { clientConfirmationChannels, type ClientConfirmationChannel } from '$lib/data/phoneLines/clientConfirmation';
 import type { PhoneLine, PhoneLineClosure, PhoneLineRinging, PutThroughPerson, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
+import { lineReceptionistColumns, parseLineReceptionist } from './receptionist/lineReceptionistRow';
 
 type Row = Record<string, unknown>;
 
@@ -12,9 +13,9 @@ export const phoneLineColumns =
 
 /**
  * The same with what the line's voice agent was last known to hold (0505) and how it confirms a call-out to the caller
- * (0512) and asks for a review (0516), for the page and the connector, not the call doors, which must answer calls before a migration has run.
+ * (0512), asks for a review (0516) and its receptionist (0517), for the page and the connector, not the call doors, which must answer calls before a migration has run.
  */
-export const phoneLineWithAgentColumns = `${phoneLineColumns}, greeting_known_on_agent, client_confirmation, review_link`;
+export const phoneLineWithAgentColumns = `${phoneLineColumns}, greeting_known_on_agent, client_confirmation, review_link, ${lineReceptionistColumns}`;
 
 function rowsIn(value: unknown): Row[] {
 	return Array.isArray(value) ? (value as Row[]) : [];
@@ -87,6 +88,7 @@ export function parsePhoneLineRecord(row: Row): PhoneLine {
 		greeting: String(row.greeting),
 		ringing: parseRinging(row),
 		greetingKnownOnAgent: textOrNothing(row.greeting_known_on_agent),
+		receptionist: parseLineReceptionist(row.receptionist, row.organisation_id),
 		putThroughPeople: inOrderAdded(rowsIn(row.put_throughs)).map(parsePutThrough),
 		teamMailboxes: teamMailboxes.sort((first, second) => first.team.localeCompare(second.team)),
 		closures: rowsIn(row.closures).map(parseClosure).sort((first, second) => first.firstDay.localeCompare(second.firstDay))

@@ -67,4 +67,14 @@ describe("how a line rings the team, checked against its columns", () => {
 	])('refuses %s, naming it', (_, change, refusal) => {
 		expect(validatePhoneLineRinging({ ...wellFormedRinging, ...change })).toBe(refusal);
 	});
+
+	it('lets a line with a receptionist ring its team first with no agent on Vapi', () => {
+		const given = { ...wellFormedRinging, voiceAgentNumberId: '', voiceAgentAssistantId: '' };
+		expect(validatePhoneLineRinging(given, { isAnswering: true })).toMatchObject({ ringSeconds: 20, voiceAgentNumberId: null });
+	});
+
+	it('refuses to give a line to Ellie while its receptionist answers it, and lets it once stopped', () => {
+		expect(validatePhoneLineRinging(wellFormedRinging, { isAnswering: true })).toBe(phoneLineRefusals.receptionistAnswersTheLine);
+		expect(validatePhoneLineRinging(wellFormedRinging, { isAnswering: false })).toMatchObject({ voiceAgentNumberId: wellFormedRinging.voiceAgentNumberId });
+	});
 });

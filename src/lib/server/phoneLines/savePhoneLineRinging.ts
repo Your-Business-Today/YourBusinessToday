@@ -1,13 +1,19 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { phoneLineRefusals } from '$lib/data/phoneLines/phoneLineRefusals';
+import { givenText } from '$lib/data/phoneLines/phoneLineRules';
+import { phoneLineFields } from '$lib/data/phoneLines/phoneLineLimits';
 import { validatePhoneLineRinging, type PhoneLineRingingGiven } from '$lib/data/phoneLines/ringingRules';
+import { findPhoneLineId } from './findPhoneLineId';
+import { findReceptionistOnLine } from './receptionist/receptionistRecord';
 
 /** Sets how a line rings the team before the voice agent answers, or answers the sentence saying what does not fit. */
 export async function savePhoneLineRinging(
 	supabase: SupabaseClient,
 	given: Record<string, string>
 ): Promise<PhoneLineRingingGiven | string> {
-	const ringing = validatePhoneLineRinging(given);
+	const lineId = await findPhoneLineId(supabase, givenText(given, phoneLineFields.lineCode));
+	const receptionist = lineId === null ? null : await findReceptionistOnLine(supabase, lineId);
+	const ringing = validatePhoneLineRinging(given, receptionist);
 	if (typeof ringing === 'string') return ringing;
 	const row = {
 		ring_seconds: ringing.ringSeconds,

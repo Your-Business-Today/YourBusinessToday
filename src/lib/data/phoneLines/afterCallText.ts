@@ -7,6 +7,7 @@ export type FinishedCall = {
 	outcome: CallOutcome;
 	answeredBy: string | null;
 	answeredSeconds: number | null;
+	isTakenByEllie: boolean;
 };
 
 const withheldCaller = 'unknown';
@@ -22,8 +23,13 @@ function lengthWords(answeredSeconds: number | null): string {
 	return `${Math.round(seconds / secondsInAMinute)} min`;
 }
 
+function missedSentence(isTakenByEllie: boolean): string {
+	if (isTakenByEllie) return 'Nobody picked up, so Ellie took it and will send the message.';
+	return 'Nobody picked up, so please ring them back.';
+}
+
 function outcomeSentence(call: FinishedCall): string {
-	if (call.outcome === CallOutcomes.missed) return 'Nobody picked up, so Ellie took it and will send the message.';
+	if (call.outcome === CallOutcomes.missed) return missedSentence(call.isTakenByEllie);
 	if (call.outcome === CallOutcomes.callerHungUp) return 'They rang off before anyone picked up.';
 	return `${call.answeredBy ?? 'Someone'} took it, ${lengthWords(call.answeredSeconds)}.`;
 }
