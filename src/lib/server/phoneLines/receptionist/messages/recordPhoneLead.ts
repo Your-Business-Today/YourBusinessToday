@@ -35,8 +35,13 @@ function leadNameOf({ callerCompany, callerName, callbackNumber }: CallerMessage
 /** The lead takes the message's own id, so a message landed twice adds one. */
 async function addLead(service: SupabaseClient, organisationId: string, message: CallerMessage): Promise<string> {
 	const name = leadNameOf(message);
-	const lead = { id: message.id, name, lifecycle_stage: leadStage, lead_source: phoneSource, kept_by_organisation_id: organisationId };
-	const { error } = await service.from('clients').insert(lead);
+	const { error } = await service.from('clients').insert({
+		id: message.id,
+		name,
+		lifecycle_stage: leadStage,
+		lead_source: phoneSource,
+		kept_by_organisation_id: organisationId
+	});
 	if (isUniqueViolation(error)) return message.id;
 	if (error) throw error;
 	const { callerName, callbackNumber: phone } = message;
