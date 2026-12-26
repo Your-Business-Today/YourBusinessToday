@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { faultsSeen } from './faultsSeen';
-import { pageSeen, textSeen, visitAgreeing } from './madeUpPageAsSeen';
+import { pageSeen, textOnLines, textSeen, visitAgreeing } from './madeUpPageAsSeen';
 
 const nothingAgreed = visitAgreeing({});
 
@@ -22,6 +22,14 @@ describe('the faults a person would see at a glance', () => {
 	it('lets words that stay put pass over the page, and lines that only touch', () => {
 		const pinned = { ...textSeen('Menu', 0), isPinned: true };
 		expect(faultsSeen(pageSeen({ texts: [pinned, textSeen('Leads', 0), textSeen('Next line', 18)] }), nothingAgreed)).toEqual([]);
+	});
+
+	it('names words squeezed into a column one word wide, and lets a narrow cell wrap a few lines', () => {
+		const summary = '1 ready to send · 0 waiting after a reply';
+		const squeezed = textOnLines(summary, 9);
+		const wrapped = textOnLines('Lintel size over the kitchen opening', 5);
+		expect(faultsSeen(pageSeen({ texts: [squeezed] }), nothingAgreed)).toEqual([`"${summary}" is squeezed into a column of 9 lines, about one word to a line.`]);
+		expect(faultsSeen(pageSeen({ texts: [wrapped] }), nothingAgreed)).toEqual([]);
 	});
 
 	it('names a number with no label, a row with nothing to do and a control with no name', () => {
