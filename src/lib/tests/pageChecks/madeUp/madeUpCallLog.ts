@@ -47,13 +47,15 @@ const madeUpMessages: MadeUpRow[] = [
 	}
 ];
 
+const madeUpPassOns: MadeUpRow[] = [{ agent_call_id: madeUpAgentCallId, person_name: 'Dan Hughes', outcome: 'answered', answered_seconds: 94 }];
+
 const madeUpGaps: MadeUpRow[] = [
 	{ gap_from: '2026-11-20T05:47:00Z', gap_to: '2026-12-04T05:57:00Z', reason: 'The voice agent keeps only 14 days of calls, and none was fetched in time' }
 ];
 
-/** The made-up company's call log: one call taken on its line, the message left on it, and a stretch that could not be fetched. */
+/** The made-up company's call log: one call taken on its line, the message left on it, who it was put through to, and a stretch that could not be fetched. */
 export function callLogHolding(): MadeUpData {
-	return deadlinesHolding({ phone_line_agent_calls: madeUpCalls, phone_line_call_gaps: madeUpGaps, phone_line_messages: madeUpMessages });
+	return deadlinesHolding({ phone_line_agent_calls: madeUpCalls, phone_line_call_gaps: madeUpGaps, phone_line_messages: madeUpMessages, phone_line_pass_ons: madeUpPassOns });
 }
 
 /** The made-up company with no message left on its line. */

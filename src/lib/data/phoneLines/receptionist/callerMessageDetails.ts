@@ -1,7 +1,7 @@
 import { callerMessageKindLabels } from './callerMessageWords';
 import type { CallerMessage } from './callerMessage';
 
-const callTypes = { messageTaken: 'message taken', questionAnswered: 'question answered' } as const;
+const callTypes = { messageTaken: 'message taken', questionAnswered: 'question answered', putThrough: 'put through' } as const;
 const ringBack = 'ring back';
 const yes = 'yes';
 
@@ -27,4 +27,9 @@ export function callDetailsFrom(messages: CallerMessage[]): Record<string, strin
 		action_needed: ringBack
 	};
 	return Object.fromEntries(Object.entries(details).filter((detail): detail is [string, string] => detail[1] !== undefined));
+}
+
+/** The same details for a call the receptionist passed on, naming who was rung as who the caller asked for. */
+export function detailsOfPassedCall(details: Record<string, string>, personRung: string): Record<string, string> {
+	return { ...details, call_type: callTypes.putThrough, asked_for: personRung };
 }

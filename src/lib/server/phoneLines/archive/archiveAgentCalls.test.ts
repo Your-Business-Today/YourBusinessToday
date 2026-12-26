@@ -40,7 +40,7 @@ describe('archiveAgentCalls', () => {
 		const archiving = await archiveAgentCalls(fakeService(written), now, '2026-11-01T00:00:00.000Z');
 		expect(written.upserted).toMatchObject([{ agent_call_id: 'call-1', phone_line_id: lineId }]);
 		expect(written.inserted).toMatchObject([{ gap_from: '2026-11-01T00:00:00.000Z', reason: lostToTheAgentReason }]);
-		expect(written.deletedBefore).toEqual({ phone_line_agent_calls: '2025-12-18T05:47:00.000Z', phone_line_messages: '2025-12-18T05:47:00.000Z', phone_line_call_gaps: '2025-12-18T05:47:00.000Z' });
+		expect(written.deletedBefore).toEqual({ phone_line_agent_calls: '2025-12-18T05:47:00.000Z', phone_line_messages: '2025-12-18T05:47:00.000Z', phone_line_pass_ons: '2025-12-18T05:47:00.000Z', phone_line_call_gaps: '2025-12-18T05:47:00.000Z' });
 		expect(archiving).toEqual({ keptCount: 1, fetchedAt: now.toISOString(), note: '1 calls kept; 1 on numbers no line holds were left out' });
 	});
 });

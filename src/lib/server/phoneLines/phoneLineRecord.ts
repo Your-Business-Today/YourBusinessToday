@@ -1,6 +1,6 @@
 import { clientConfirmationChannels, type ClientConfirmationChannel } from '$lib/data/phoneLines/clientConfirmation';
 import type { PhoneLine, PhoneLineClosure, PhoneLineRinging, TeamMailbox } from '$lib/data/phoneLines/phoneLine';
-import { putThroughColumns, putThroughPeopleIn } from './putThroughRow';
+import { putThroughColumns, putThroughPeopleIn, putThroughWithHoursColumns, timeOfDayOf } from './putThroughRow';
 import { lineReceptionistColumns, parseLineReceptionist } from './receptionist/lineReceptionistRow';
 
 type Row = Record<string, unknown>;
@@ -15,10 +15,10 @@ export const phoneLineColumns = `${lineColumns}, put_throughs:phone_line_put_thr
 
 /**
  * The same with what the line's voice agent was last known to hold (0505) and how it confirms a call-out to the caller
- * (0512), asks for a review (0516), its receptionist (0517) and whose list each person's messages reach (0518), for the page and the connector, not the call doors, which must answer calls before a migration has run.
+ * (0512), asks for a review (0516), its receptionist (0517) whose list each person's messages reach (0518) and when the receptionist may ring them (0519), for the page and the connector, not the call doors, which must answer calls before a migration has run.
  */
 export const phoneLineWithAgentColumns =
-	`${lineColumns}, put_throughs:phone_line_put_throughs(${putThroughColumns}, account:profiles(email)), ` +
+	`${lineColumns}, put_throughs:phone_line_put_throughs(${putThroughWithHoursColumns}, account:profiles(email)), ` +
 	`greeting_known_on_agent, client_confirmation, review_link, ${lineReceptionistColumns}`;
 
 function rowsIn(value: unknown): Row[] {
@@ -28,12 +28,6 @@ function rowsIn(value: unknown): Row[] {
 function companyNameOf(organisation: unknown): string {
 	const company = (organisation ?? {}) as Row;
 	return String(company.name ?? '');
-}
-
-const hoursAndMinutes = 5;
-
-function timeOfDayOf(value: unknown): string {
-	return String(value).slice(0, hoursAndMinutes);
 }
 
 function textOrNothing(value: unknown): string | null {

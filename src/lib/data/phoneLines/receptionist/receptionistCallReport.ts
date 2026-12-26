@@ -1,4 +1,5 @@
-import { phoneLineLimits, phoneLinePatterns } from '../phoneLineLimits';
+import { phoneLinePatterns } from '../phoneLineLimits';
+import { isAgentsId } from './knockFields';
 import { receptionistVariables } from './receptionistInstructions';
 import { hasEndedTheCall, transcriptText } from './receptionistTranscript';
 
@@ -29,10 +30,6 @@ type Fields = Record<string, unknown>;
 
 function fieldsOf(value: unknown): Fields {
 	return typeof value === 'object' && value !== null ? (value as Fields) : {};
-}
-
-function isAgentsId(value: unknown): value is string {
-	return typeof value === 'string' && value.length <= phoneLineLimits.longestVoiceAgentId && phoneLinePatterns.voiceAgentId.test(value);
 }
 
 function isLength(value: unknown): value is number {

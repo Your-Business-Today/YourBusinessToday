@@ -1,7 +1,7 @@
 import type { PhoneLine, PutThroughPerson } from './phoneLine';
 
-export const officePhone: PutThroughPerson = { id: 'p1', name: 'Office phone', number: '+447700900150', whenToUse: 'Office', isRungFirst: true, accountEmail: null };
-export const dutyMobile: PutThroughPerson = { id: 'p2', name: 'Duty mobile', number: '+447700900151', whenToUse: 'Urgent', isRungFirst: false, accountEmail: null };
+export const officePhone: PutThroughPerson = { id: 'p1', name: 'Office phone', number: '+447700900150', whenToUse: 'Office', isRungFirst: true, accountEmail: null, callHours: null };
+export const dutyMobile: PutThroughPerson = { id: 'p2', name: 'Duty mobile', number: '+447700900151', whenToUse: 'Urgent', isRungFirst: false, accountEmail: null, callHours: null };
 
 /** A made-up line that rings the office phone first for 20 seconds, Monday to Friday 08:00 to 16:00. */
 export const ringingLine: PhoneLine = {

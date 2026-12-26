@@ -3,7 +3,7 @@ import type { CallerMessage } from '$lib/data/phoneLines/receptionist/callerMess
 import { landingWords, whoRang } from '$lib/data/phoneLines/receptionist/callerMessageWords';
 import type { CompanyMessage } from '$lib/data/phoneLines/receptionist/companyMessage';
 import { getMembersOfOrganisation } from '$lib/server/organisations/getMembersOfOrganisation';
-import { callLogPageSize } from '$lib/server/phoneLines/archive/readCallArchive';
+import { callLogPageSize, readAgentCallIdOf } from '$lib/server/phoneLines/archive/readCallArchive';
 import { callerMessageColumns, callerMessagesTable, parseCallerMessage } from './callerMessageRecord';
 
 type Row = Record<string, unknown>;
@@ -51,12 +51,6 @@ export async function readMessagesOfCompany(supabase: SupabaseClient, organisati
 	const { data, error } = await query.order('taken_at', { ascending: false }).limit(callLogPageSize);
 	if (error) throw error;
 	return companyMessagesFrom(supabase, organisationId, (data ?? []) as unknown as Row[]);
-}
-
-async function readAgentCallIdOf(supabase: SupabaseClient, keptCallId: string): Promise<string | null> {
-	const { data, error } = await supabase.from(keptCallsTable).select('agent_call_id').eq('id', keptCallId).maybeSingle();
-	if (error) throw error;
-	return data === null ? null : String(data.agent_call_id);
 }
 
 /** The messages taken on one of the company's kept calls, in the order they were given. */

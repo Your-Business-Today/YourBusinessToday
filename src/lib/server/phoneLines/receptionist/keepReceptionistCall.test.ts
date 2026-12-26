@@ -3,8 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { archivedCallLimits } from '$lib/data/phoneLines/archivedCall';
 import { keptMessage } from '$lib/data/phoneLines/receptionist/callerMessage.fixture';
 
-const world = vi.hoisted(() => ({ messages: vi.fn(), land: vi.fn(), failed: vi.fn() }));
+const world = vi.hoisted(() => ({ messages: vi.fn(), land: vi.fn(), failed: vi.fn(), passOn: vi.fn() }));
 vi.mock('./messages/callerMessageRecord', () => ({ readMessagesOfCall: world.messages }));
+vi.mock('./passOns/passOnRecord', () => ({ findAgentCallPassOn: world.passOn }));
 vi.mock('./messages/landCallerMessage', () => ({ landOrRecordFailure: world.land }));
 vi.mock('$lib/server/projectErrors/ownErrorLog', () => ({ recordOwnError: world.failed }));
 
@@ -27,6 +28,7 @@ const report = {
 beforeEach(() => {
 	vi.clearAllMocks();
 	world.messages.mockResolvedValue([keptMessage]);
+	world.passOn.mockResolvedValue(null);
 });
 
 describe("a receptionist's finished call", () => {
@@ -42,6 +44,18 @@ describe("a receptionist's finished call", () => {
 			})
 		]);
 		expect(world.land).toHaveBeenCalledWith(service, receptionist, keptMessage);
+	});
+
+	it.each([
+		['answered', 'assistant-forwarded-call', { call_type: 'put through', asked_for: 'Dan Hughes' }],
+		['missed', 'assistant-forwarded-call', { call_type: 'put through', asked_for: 'Dan Hughes' }],
+		['not_rung', 'customer-ended-call', { call_type: 'message taken' }]
+	])('that was passed on and ended %s is kept as ended by %s', async (outcome, endedReason, details) => {
+		world.passOn.mockResolvedValue({ personName: 'Dan Hughes', outcome, answeredSeconds: null });
+		await keepReceptionistCall(service, receptionist, report);
+		const { calls } = upsert.mock;
+		const [[rows]] = calls;
+		expect(rows).toEqual([expect.objectContaining({ ended_reason: endedReason, details: expect.objectContaining(details) })]);
 	});
 
 	it.each([

@@ -57,7 +57,19 @@ const madeUpReceptionistLine: MadeUpRow = {
 	voice_agent_number_id: null,
 	voice_agent_assistant_id: null,
 	greeting_known_on_agent: null,
-	put_throughs: [],
+	put_throughs: [
+		{
+			id: '58585858-5858-4858-8858-000000000013',
+			name: 'Dan Hughes',
+			number: '+447700900152',
+			when_to_use: 'When a caller asks about a booking already made.',
+			is_rung_first: false,
+			passed_on_from: '09:00:00',
+			passed_on_until: '17:00:00',
+			is_passed_on_every_day: false,
+			added_at: '2026-12-01T09:02:00Z'
+		}
+	],
 	team_mailboxes: [],
 	closures: [],
 	receptionist: { organisation_id: madeUpOrganisationId, chatbot_id: madeUpChatbotId, is_answering: true, chatbot: { name: 'Front desk' }, requests_project: madeUpRequestsProject }

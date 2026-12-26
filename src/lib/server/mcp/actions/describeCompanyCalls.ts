@@ -1,5 +1,6 @@
 import { formatUkDateTime } from '$lib/data/britishDate';
 import { callLogPageSize } from '$lib/server/phoneLines/archive/readCallArchive';
+import { passOnWords, type PassOn } from '$lib/data/phoneLines/receptionist/passOn';
 import { callSeconds, endingWords, type ArchivedCall, type ArchivedCallInFull, type CallGap } from '$lib/data/phoneLines/archivedCall';
 
 function describeGap(gap: CallGap): string {
@@ -24,6 +25,11 @@ function describeDetails(details: Record<string, unknown>): string {
 	const entries = Object.entries(details);
 	if (entries.length === 0) return 'Call details: none noted.';
 	return ['Call details:', ...entries.map(([field, value]) => `- ${field}: ${typeof value === 'string' ? value : JSON.stringify(value)}`)].join('\n');
+}
+
+/** Who the receptionist put the call through to and how that went, when it did. */
+export function describePassOn(passOn: PassOn | null): string[] {
+	return passOn === null ? [] : [`${passOnWords(passOn)}.`];
 }
 
 /** One call in full, with its call details and transcript. */

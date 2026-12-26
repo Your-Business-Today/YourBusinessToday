@@ -1,14 +1,10 @@
+import { AgentOpenings, type AgentOpening } from '$lib/data/phoneLines/agentOpening';
 import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
 import { voiceAgentKey } from './telephonySecrets';
 
 const voiceAgentCallAddress = 'https://api.vapi.ai/call';
 const handoverDeadlineMilliseconds = 8000;
 const unknownCaller = 'unknown';
-
-/** Whether the agent opens with the line's missed-call greeting, or with its own greeting as it does out of hours. */
-export const AgentOpenings = { missedCall: 'missed_call', ownGreeting: 'own_greeting' } as const;
-
-export type AgentOpening = (typeof AgentOpenings)[keyof typeof AgentOpenings];
 
 type HandoverAnswer = { phoneCallProviderDetails?: { twiml?: unknown } };
 

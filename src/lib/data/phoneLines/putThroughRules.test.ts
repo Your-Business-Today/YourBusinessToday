@@ -13,7 +13,7 @@ const wellFormedPerson = {
 
 describe('someone to put callers through to, checked against their columns', () => {
 	it('is added when no putThroughId is given', () => {
-		expect(validatePutThroughPerson(wellFormedPerson)).toEqual({ ...wellFormedPerson, isRungFirst: false, putThroughId: null, accountEmail: null });
+		expect(validatePutThroughPerson(wellFormedPerson)).toEqual({ ...wellFormedPerson, isRungFirst: false, putThroughId: null, accountEmail: null, callHours: null });
 	});
 
 	it('rings first, before the voice agent answers, when the box is ticked or true is given', () => {
@@ -23,11 +23,17 @@ describe('someone to put callers through to, checked against their columns', () 
 
 	it('changes the one named by its putThroughId', () => {
 		const given = { ...wellFormedPerson, putThroughId: madeUpPutThroughId };
-		expect(validatePutThroughPerson(given)).toEqual({ ...given, isRungFirst: false, accountEmail: null });
+		expect(validatePutThroughPerson(given)).toEqual({ ...given, isRungFirst: false, accountEmail: null, callHours: null });
 	});
 
 	it('holds the address their messages go to in lower case', () => {
 		expect(validatePutThroughPerson({ ...wellFormedPerson, accountEmail: ' Dana@HarbourLane.example ' })).toMatchObject({ accountEmail: 'dana@harbourlane.example' });
+	});
+
+	it('holds the hours the receptionist may ring them in, and refuses hours that do not fit', () => {
+		const given = { ...wellFormedPerson, passedOnFrom: '09:00', passedOnUntil: '17:00' };
+		expect(validatePutThroughPerson(given)).toMatchObject({ callHours: { from: '09:00', until: '17:00', isEveryDay: false } });
+		expect(validatePutThroughPerson({ ...given, passedOnUntil: '' })).toBe(phoneLineRefusals.callHoursNotTimes);
 	});
 
 	it.each([
