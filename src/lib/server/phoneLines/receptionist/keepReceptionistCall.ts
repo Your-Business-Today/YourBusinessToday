@@ -1,11 +1,15 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { callDetailsFrom } from '$lib/data/phoneLines/receptionist/callerMessageDetails';
+import { forwardedCall } from '$lib/data/phoneLines/callReportWords';
+import { callDetailsFrom, detailsOfPassedCall } from '$lib/data/phoneLines/receptionist/callerMessageDetails';
+import { personRungOn } from '$lib/data/phoneLines/receptionist/passOn';
 import type { ReceptionistCallReport } from '$lib/data/phoneLines/receptionist/receptionistCallReport';
+import type { CallerMessage } from '$lib/data/phoneLines/receptionist/callerMessage';
 import { overLimit, type AgentCallRow } from '$lib/server/phoneLines/archive/agentCallRow';
 import { keepCalls } from '$lib/server/phoneLines/archive/archiveAgentCalls';
 import { recordOwnError } from '$lib/server/projectErrors/ownErrorLog';
 import { readMessagesOfCall } from './messages/callerMessageRecord';
 import { landOrRecordFailure } from './messages/landCallerMessage';
+import { findAgentCallPassOn } from './passOns/passOnRecord';
 import type { HeldReceptionist } from './receptionistRecord';
 
 const millisecondsInASecond = 1000;
@@ -37,6 +41,14 @@ async function keepOrRecordRefusal(service: SupabaseClient, callId: string, row:
 	await recordOwnError(`Receptionist call ${callId} was not kept: ${row}`, 'keepReceptionistCall');
 }
 
+async function rowOfCall(service: SupabaseClient, lineId: string, report: ReceptionistCallReport, messages: CallerMessage[]): Promise<AgentCallRow | string> {
+	const passOn = await findAgentCallPassOn(service, report.callId);
+	const personRung = personRungOn(passOn);
+	const details = callDetailsFrom(messages);
+	if (personRung === null) return rowOf(lineId, report, details);
+	return rowOf(lineId, { ...report, endedReason: forwardedCall }, detailsOfPassedCall(details, personRung));
+}
+
 /**
  * Keeps a finished call in its company's call log with its transcript, once however often it is reported, and lands any
  * of its messages that did not land while the caller was on the line. A call that does not fit is refused, never cut.
@@ -44,6 +56,6 @@ async function keepOrRecordRefusal(service: SupabaseClient, callId: string, row:
 export async function keepReceptionistCall(service: SupabaseClient, receptionist: HeldReceptionist, report: ReceptionistCallReport): Promise<void> {
 	const { lineId } = receptionist;
 	const messages = await readMessagesOfCall(service, lineId, report.callId);
-	await keepOrRecordRefusal(service, report.callId, rowOf(lineId, report, callDetailsFrom(messages)));
+	await keepOrRecordRefusal(service, report.callId, await rowOfCall(service, lineId, report, messages));
 	for (const message of messages) await landOrRecordFailure(service, receptionist, message);
 }

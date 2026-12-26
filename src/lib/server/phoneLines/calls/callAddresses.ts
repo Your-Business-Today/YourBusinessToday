@@ -6,6 +6,7 @@ export const CallSteps = {
 	screening: 'screening',
 	answered: 'answered',
 	afterRinging: 'after-ringing',
+	passingEnded: 'passing-ended',
 	voicemailLeft: 'voicemail-left'
 } as const;
 
@@ -20,8 +21,8 @@ export function callStepAddress(origin: string, step: CallStep, lineCode?: strin
 	return address.href;
 }
 
-/** Where a line's receptionist looks a caller's question up and leaves a caller's message on this site. */
+/** Where a line's receptionist looks a caller's question up, leaves a caller's message and asks for a caller to be put through. */
 export function receptionistDoorsOn(origin: string, lineId: string): ReceptionistDoors {
 	const addressOf = (door: string) => new URL(`/api/phone-lines/receptionist/${door}/${lineId}`, origin).href;
-	return { search: addressOf('search'), message: addressOf('message') };
+	return { search: addressOf('search'), message: addressOf('message'), putThrough: addressOf('put-through') };
 }

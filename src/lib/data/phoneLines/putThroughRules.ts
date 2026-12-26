@@ -1,3 +1,5 @@
+import { validateCallHours } from './callHoursRules';
+import type { CallHours } from './phoneLine';
 import { phoneLineFields, phoneLineLimits, phoneLinePatterns } from './phoneLineLimits';
 import { phoneLineRefusals } from './phoneLineRefusals';
 import { givenText, lineCodeRefusal, mailboxRefusal, nameRefusal, numberRefusal, yesOrNoOf } from './phoneLineRules';
@@ -11,6 +13,7 @@ export type PutThroughGiven = {
 	whenToUse: string;
 	isRungFirst: boolean;
 	accountEmail: string | null;
+	callHours: CallHours | null;
 };
 
 export type TeamMailboxGiven = {
@@ -45,6 +48,8 @@ export function validatePutThroughPerson(given: Record<string, string>): PutThro
 	const putThroughId = givenText(given, phoneLineFields.putThroughId);
 	const isRungFirst = yesOrNoOf(givenText(given, phoneLineFields.isRungFirst));
 	if (isRungFirst === null) return phoneLineRefusals.isRungFirstNotYesOrNo;
+	const callHours = validateCallHours(given);
+	if (typeof callHours === 'string') return callHours;
 	const accountEmail = givenText(given, phoneLineFields.accountEmail).toLowerCase();
 	const person = {
 		lineCode: givenText(given, phoneLineFields.lineCode),
@@ -62,7 +67,7 @@ export function validatePutThroughPerson(given: Record<string, string>): PutThro
 	];
 	const refusal = refusals.find((sentence) => sentence !== null);
 	if (refusal) return refusal;
-	return { ...person, isRungFirst, accountEmail: accountEmail === '' ? null : accountEmail, putThroughId: putThroughId === '' ? null : putThroughId };
+	return { ...person, isRungFirst, callHours, accountEmail: accountEmail === '' ? null : accountEmail, putThroughId: putThroughId === '' ? null : putThroughId };
 }
 
 /** A team mailbox checked against its columns; a mailbox left out takes the team's own mailbox off the line. */

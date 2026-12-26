@@ -1,3 +1,4 @@
+import type { AgentOpening } from './agentOpening';
 import type { CallWay } from './callWay';
 
 /** How a call that rang the team ended: a person answered, nobody did and the agent took it, or the caller rang off. */
@@ -23,3 +24,6 @@ export type PhoneLineCall = {
 
 /** What the phone network says of a call as it reaches YBT. */
 export type ArrivingCall = { callSid: string; caller: string; lineNumber: string };
+
+/** A call for the receptionist to take: how it opens, and who could not be reached when the call has come back from being passed on. */
+export type CallToTake = { callSid: string; caller: string; opening: AgentOpening; personNotReached: string | null };

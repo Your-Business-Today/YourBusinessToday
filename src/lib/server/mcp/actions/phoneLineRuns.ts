@@ -1,3 +1,4 @@
+import { callHoursWords } from '$lib/data/phoneLines/callHours';
 import { phoneLineFields } from '$lib/data/phoneLines/phoneLineLimits';
 import { readPhoneLines } from '$lib/server/phoneLines/readPhoneLines';
 import { removePutThroughPerson } from '$lib/server/phoneLines/removePutThroughPerson';
@@ -35,7 +36,8 @@ export async function saveLine(caller: McpCaller, input: Record<string, unknown>
 export async function savePerson(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
 	const saved = await savePutThroughPerson(caller.supabase, givenFrom(input));
 	if (typeof saved === 'string') return `${saved} ${nothingChanged}`;
-	return `On line ${saved.lineCode}, callers may be put through to ${saved.name} on ${saved.number}: ${saved.whenToUse}`;
+	const hours = saved.callHours === null ? '' : ` The receptionist may ring them ${callHoursWords(saved.callHours)}.`;
+	return `On line ${saved.lineCode}, callers may be put through to ${saved.name} on ${saved.number}: ${saved.whenToUse}${hours}`;
 }
 
 export async function removePerson(caller: McpCaller, input: Record<string, unknown>): Promise<string> {

@@ -28,6 +28,13 @@ export async function logCallOutcome(
 	if (error) throw error;
 }
 
+/** Whether a call reached the line named, so that a line's receptionist can move no call but its own. */
+export async function isCallOnLine(service: SupabaseClient, callSid: string, phoneLineId: string): Promise<boolean> {
+	const { data, error } = await service.from(callLog).select('call_sid').eq('call_sid', callSid).eq('phone_line_id', phoneLineId).maybeSingle();
+	if (error) throw error;
+	return data !== null;
+}
+
 /** Who in the team took a call, or null when nobody pressed to take it. */
 export async function readCallAnsweredBy(service: SupabaseClient, callSid: string): Promise<string | null> {
 	const { data, error } = await service.from(callLog).select('answered_by').eq('call_sid', callSid).maybeSingle();

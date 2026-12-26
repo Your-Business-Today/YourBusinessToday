@@ -1,12 +1,23 @@
 import { callerMessageFields, callerMessageKinds, callerMessageLimits } from './callerMessage';
-import { receptionistVariables, searchToolDescription, searchToolName, searchWordsDescription, takeMessageDescription, takeMessageToolName } from './receptionistInstructions';
+import { passOnFields } from './passOn';
+import {
+	personDescription,
+	putThroughDescription,
+	putThroughToolName,
+	receptionistVariables,
+	searchToolDescription,
+	searchToolName,
+	searchWordsDescription,
+	takeMessageDescription,
+	takeMessageToolName
+} from './receptionistInstructions';
 
 /** The header each knock carries its call's key in, and the field a search's words are in. */
 export const callKeyHeader = 'x-receptionist-key';
 export const searchWordsField = 'search';
 
 /** The doors on this site a line's receptionist knocks on during a call. */
-export type ReceptionistDoors = { search: string; message: string };
+export type ReceptionistDoors = { search: string; message: string; putThrough: string };
 
 type Tool = Record<string, unknown>;
 type Asked = { required: string[]; properties: Record<string, unknown> };
@@ -58,10 +69,23 @@ const messageAsked: Asked = {
 	}
 };
 
-/** All a receptionist can do on a call besides ending it: search its company's pages and take a message. */
-export function receptionistTools({ search, message }: ReceptionistDoors): Tool[] {
+const putThroughAsked: Asked = {
+	required: Object.values(passOnFields),
+	properties: {
+		[passOnFields.callId]: carriedByTheCall(receptionistVariables.callId),
+		[passOnFields.phoneCallId]: carriedByTheCall(receptionistVariables.phoneCallId),
+		[passOnFields.person]: textAsked(personDescription)
+	}
+};
+
+/** The call leaves the receptionist as soon as the door is knocked on, so it first finishes telling the caller. */
+const spokenBeforehand = { pre_tool_speech: 'force', execution_mode: 'post_tool_speech', interruption_mode: 'disable_during_tool' };
+
+/** All a receptionist can do on a call besides ending it: search its company's pages, take a message and put the caller through. */
+export function receptionistTools({ search, message, putThrough }: ReceptionistDoors): Tool[] {
 	return [
 		doorTool(searchToolName, searchToolDescription, search, searchAsked),
-		doorTool(takeMessageToolName, takeMessageDescription, message, messageAsked)
+		doorTool(takeMessageToolName, takeMessageDescription, message, messageAsked),
+		{ ...doorTool(putThroughToolName, putThroughDescription, putThrough, putThroughAsked), ...spokenBeforehand }
 	];
 }

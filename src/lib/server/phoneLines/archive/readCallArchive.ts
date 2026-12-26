@@ -54,6 +54,13 @@ export async function readCallForCompany(supabase: SupabaseClient, organisationI
 	return parseFullCall(data as Row);
 }
 
+/** The voice agent's own id of a kept call, which its messages and who it was passed to are held under. */
+export async function readAgentCallIdOf(supabase: SupabaseClient, keptCallId: string): Promise<string | null> {
+	const { data, error } = await supabase.from('phone_line_agent_calls').select('agent_call_id').eq('id', keptCallId).maybeSingle();
+	if (error) throw error;
+	return data === null ? null : String(data.agent_call_id);
+}
+
 function parseFullCall(row: Row): ArchivedCallInFull {
 	const details = (row.details ?? {}) as Record<string, unknown>;
 	return { ...parseArchivedCall(row), details, transcript: String(row.transcript ?? '') };

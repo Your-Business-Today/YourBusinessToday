@@ -1,24 +1,15 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { afterCallText } from '$lib/data/phoneLines/afterCallText';
+import { AgentOpenings } from '$lib/data/phoneLines/agentOpening';
 import { agentUnreachableScript, hangUpScript } from '$lib/data/phoneLines/callScripts';
 import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
 import { isAnsweredOnVapi } from '$lib/data/phoneLines/ringingRules';
-import { CallOutcomes, type ArrivingCall, type CallOutcome } from '$lib/data/phoneLines/phoneLineCall';
+import { CallOutcomes, type ArrivingCall } from '$lib/data/phoneLines/phoneLineCall';
 import { logCallOutcome, readCallAnsweredBy } from '../phoneLineCallLog';
 import { findPhoneLineByNumber } from './findPhoneLineByNumber';
 import { textTheTeam } from './textTheTeam';
-import { AgentOpenings } from './voiceAgentHandover';
 import { receptionistScript } from './receptionistScript';
-
-const callerRangOff = 'canceled';
-
-/** How ringing ended, as the network reports it: the dial's status and how long the answered leg lasted. */
-export type RingingEnd = { dialStatus: string; answeredSeconds: number | null };
-
-function outcomeOf(answeredBy: string | null, ringingEnd: RingingEnd): CallOutcome {
-	if (answeredBy !== null) return CallOutcomes.answered;
-	return ringingEnd.dialStatus === callerRangOff ? CallOutcomes.callerHungUp : CallOutcomes.missed;
-}
+import { endingOfRinging, type RingingEnd } from './ringingEnd';
 
 async function textedOrNot(line: PhoneLine | null, words: string): Promise<number> {
 	return line === null ? 0 : textTheTeam(line, words);
@@ -33,8 +24,7 @@ async function textedOrNot(line: PhoneLine | null, words: string): Promise<numbe
 export async function answerAfterRinging(service: SupabaseClient, call: ArrivingCall, ringingEnd: RingingEnd, origin: string): Promise<string> {
 	const line = await findPhoneLineByNumber(service, call.lineNumber);
 	const answeredBy = await readCallAnsweredBy(service, call.callSid);
-	const outcome = outcomeOf(answeredBy, ringingEnd);
-	const answeredSeconds = outcome === CallOutcomes.answered ? ringingEnd.answeredSeconds : null;
+	const { outcome, answeredSeconds } = endingOfRinging(answeredBy, ringingEnd);
 	await logCallOutcome(service, call.callSid, outcome, answeredSeconds);
 	const isTakenByEllie = line !== null && isAnsweredOnVapi(line.ringing);
 	const finishedCall = { lineName: line?.name ?? call.lineNumber, caller: call.caller, outcome, answeredBy, answeredSeconds, isTakenByEllie };
@@ -44,6 +34,7 @@ export async function answerAfterRinging(service: SupabaseClient, call: Arriving
 		return hangUpScript;
 	}
 	if (line === null) return agentUnreachableScript;
-	const [script] = await Promise.all([receptionistScript(service, line, call.caller, AgentOpenings.missedCall, origin), texting]);
+	const callToTake = { ...call, opening: AgentOpenings.missedCall, personNotReached: null };
+	const [script] = await Promise.all([receptionistScript(service, line, callToTake, origin), texting]);
 	return script;
 }

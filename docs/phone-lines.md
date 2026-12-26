@@ -29,6 +29,7 @@ Twilio knocks on `POST /api/phone-lines/calls/<step>` (`src/routes/api/phone-lin
 | `screening?line=<code>` | a team member picks up | "A call for <line>. Press 1 to take it." |
 | `answered?line=<code>` | they press a key | puts them through on 1, and logs who took it |
 | `after-ringing` | ringing ends | logs the outcome, texts the team; a missed call goes to Ellie |
+| `passing-ended` | ringing someone the receptionist passed a call to ends | logs the outcome; a call nobody took goes back to the receptionist |
 
 Only a request signed with the Twilio account's auth token is let in. Ellie is reached with Vapi's `POST /call`
 (`phoneCallProviderBypassEnabled`), using the line's voice agent number and assistant ids, which answers the script
@@ -75,7 +76,7 @@ To switch one:
 
 Any company's line not held on Vapi can be answered by an AI receptionist (task 5d1cae9b, 0517). It opens with the line's
 own greeting and answers only from the Business Brain pages one of the company's chatbots may read, saying so when it
-does not know. It takes messages, but cannot put a caller through or act on anything a caller says. Jewel's lines stay on
+does not know. It takes messages and passes a caller to someone in the hours set for them, but acts on nothing a caller says. Jewel's lines stay on
 Ellie: a line holding a Vapi number or assistant id is refused a receptionist, and Vapi ids are refused while one answers.
 
 - **Setting it up**: *Have the receptionist answer* on the line (`set_up_phone_line_receptionist`) with one of the
@@ -117,7 +118,34 @@ read every message at `/organisations/<id>/calls/messages` (*Messages* on the ca
 `read_company_phone_messages`, and on the call it was taken on. They are deleted after 365 days, with the calls; the to-do,
 lead or task stays.
 
-A receptionist set up before this learns to take messages when *Have the receptionist answer* is pressed again.
+### Passing a caller to someone
+
+Task 8fbf7870 (0519). Each person on a line's put-through list may hold the hours the receptionist may ring them in: a start
+and an end, UK time, Monday to Friday and never on a bank holiday, or every day where that is ticked. Nobody is rung on a
+day the line is closed. Someone with no hours held is never rung by it: it takes messages for them. The hours are set with
+the person on `/admin/phone-lines` or with `save_phone_line_put_through` (`passedOnFrom`, `passedOnUntil`,
+`isPassedOnEveryDay`); saving someone again without them takes them off.
+
+Each call tells the receptionist who takes calls at that moment and when to put a caller through to them. When that fits, it
+tells the caller and posts the name to `/api/phone-lines/receptionist/put-through/<line id>`, opened by the call's key. YBT
+checks the call is on that line and the person's hours again, keeps the pass in `phone_line_pass_ons`, and gives the live
+call a new script through Twilio (`POST /Calls/<CallSid>.json`), which takes the caller off ElevenLabs and rings the person
+from the line's own number, for the line's ring time or 20 seconds. ElevenLabs' own transfer is not used: it does not work
+on a call handed over by `register-call`.
+
+| What happens | What the caller hears |
+|---|---|
+| the person presses 1 | they are put through |
+| nobody presses 1, a voicemail included | the receptionist again, saying who could not take the call and offering to take a message |
+| Twilio refuses, or its account id and auth token are not set | the receptionist, which offers to take a message |
+
+A call is passed on once. The time spent talking to the person takes no receptionist minutes; a call that comes back does,
+as a call of its own in the log, and goes to voicemail if none are left. The company's people see who a call was put through
+to and how it went on the call's page and with `read_company_call`, and the weekly review counts it as put through. The
+record is deleted after 365 days, with the calls.
+
+A receptionist set up before this learns to take messages and to put callers through when *Have the receptionist answer* is
+pressed again. `TWILIO_ACCOUNT_SID` must be set, as it is for texts.
 
 To switch it on, once for the account:
 

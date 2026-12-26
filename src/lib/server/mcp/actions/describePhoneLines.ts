@@ -1,3 +1,4 @@
+import { callHoursWords } from '$lib/data/phoneLines/callHours';
 import { clientConfirmationChannelNames } from '$lib/data/phoneLines/clientConfirmation';
 import { closureWords, ringingWords } from '$lib/data/phoneLines/callWords';
 import { receptionistWords } from '$lib/data/phoneLines/receptionist/receptionistWords';
@@ -6,7 +7,8 @@ import type { PhoneLine, PhoneLineClosure, PhoneLineRinging, PutThroughPerson, T
 function describePutThrough(person: PutThroughPerson): string {
 	const ringsFirst = person.isRungFirst ? ', rings first' : '';
 	const messagesTo = person.accountEmail === null ? '' : `, messages to ${person.accountEmail}`;
-	return `  - ${person.name}, ${person.number}${ringsFirst}${messagesTo} (putThroughId ${person.id}): ${person.whenToUse}`;
+	const takesCalls = person.callHours === null ? '' : `, rung by the receptionist ${callHoursWords(person.callHours)}`;
+	return `  - ${person.name}, ${person.number}${ringsFirst}${takesCalls}${messagesTo} (putThroughId ${person.id}): ${person.whenToUse}`;
 }
 
 function describeTeamMailbox(teamMailbox: TeamMailbox): string {

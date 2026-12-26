@@ -3,6 +3,7 @@
 	import SubmitButton from '$lib/components/site/SubmitButton.svelte';
 	import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
 	import { phoneLineFields, phoneLineInputPatterns, phoneLineLimits } from '$lib/data/phoneLines/phoneLineLimits';
+	import CallHoursFields from './CallHoursFields.svelte';
 	import LineChoiceField from './LineChoiceField.svelte';
 
 	let { lines }: { lines: PhoneLine[] } = $props();
@@ -26,6 +27,7 @@
 		<input type="checkbox" name={phoneLineFields.isRungFirst} />
 		<span>Their phone rings first, before Ellie answers, in office hours</span>
 	</label>
+	<CallHoursFields />
 	<div>
 		<SubmitButton>Add them to the line</SubmitButton>
 	</div>

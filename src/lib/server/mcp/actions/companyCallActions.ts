@@ -3,8 +3,9 @@ import { readAllCallGaps, readCallForCompany, readCallsForCompany } from '$lib/s
 import { noSuchOrganisation, reachableOrganisation } from '../organisationAccess';
 import { objectSchema, readOptionalText, readText, textField, type McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
-import { describeCallLog, describeFullCall } from './describeCompanyCalls';
+import { describeCallLog, describeFullCall, describePassOn } from './describeCompanyCalls';
 import { readMessagesOfKeptCall } from '$lib/server/phoneLines/receptionist/messages/readMessagesOfCompany';
+import { findKeptCallPassOn } from '$lib/server/phoneLines/receptionist/passOns/passOnRecord';
 import { describeMessagesOfCall } from './describeCompanyMessages';
 import { describeWeeklyCallReview } from './describeWeeklyCallReview';
 import { readWeeklyCallReview } from '$lib/server/phoneLines/archive/readWeeklyCallReview';
@@ -36,8 +37,11 @@ async function readOneCall(caller: McpCaller, input: Record<string, unknown>): P
 	if (typeof organisation === 'string') return organisation;
 	const call = await readCallForCompany(caller.supabase, organisation.id, readText(input, 'callId'));
 	if (call === null) return 'No such call is kept for this company. read_company_calls lists them with their callId.';
-	const messages = await readMessagesOfKeptCall(caller.supabase, organisation.id, call.id);
-	return [describeFullCall(call), ...describeMessagesOfCall(messages)].join('\n\n');
+	const [messages, passOn] = await Promise.all([
+		readMessagesOfKeptCall(caller.supabase, organisation.id, call.id),
+		findKeptCallPassOn(caller.supabase, call.id)
+	]);
+	return [describeFullCall(call), ...describePassOn(passOn), ...describeMessagesOfCall(messages)].join('\n\n');
 }
 
 async function readWeekReview(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
@@ -67,7 +71,7 @@ export const companyCallActions: McpAction[] = [
 		area: 'organisations',
 		audience: 'everyone',
 		isWrite: false,
-		summary: 'one kept call in full: its line, caller, length, how it ended, summary, call details, transcript and the messages taken on it',
+		summary: 'one kept call in full: its line, caller, length, how it ended, summary, call details, transcript, who the receptionist put it through to and the messages taken on it',
 		guidance: callGuidance,
 		inputSchema: objectSchema(
 			{ organisationId: organisationIdField, callId: textField('The callId read_company_calls gives') },

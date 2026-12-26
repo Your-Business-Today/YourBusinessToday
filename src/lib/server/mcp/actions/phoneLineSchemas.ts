@@ -37,7 +37,15 @@ export const phoneLineSchemas = {
 			},
 			[phoneLineFields.accountEmail]: textField(
 				"The email they sign in to YBT with, of someone on the line's company, so that messages for them go on their to-do list; left out, none is held and their messages go to the company's first manager"
-			)
+			),
+			[phoneLineFields.passedOnFrom]: textField(
+				'From when a receptionist answering the line may ring them and pass a caller on, UK time, such as 09:00; left out with passedOnUntil, it only takes messages for them'
+			),
+			[phoneLineFields.passedOnUntil]: textField('Until when it may ring them, such as 17:00, later than passedOnFrom'),
+			[phoneLineFields.isPassedOnEveryDay]: {
+				type: 'boolean',
+				description: 'Whether it may ring them at weekends and on bank holidays too; left out, Monday to Friday only. Never on a day the line is closed'
+			}
 		},
 		[phoneLineFields.lineCode, phoneLineFields.name, phoneLineFields.number, phoneLineFields.whenToUse]
 	)

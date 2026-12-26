@@ -1,7 +1,10 @@
 import type { ClientConfirmationChannel } from './clientConfirmation';
 import type { LineReceptionist } from './receptionist/lineReceptionist';
 
-/** Someone the voice agent may put a caller through to on a line, when it should, and the sign-in email whose list their messages reach. */
+/** The hours someone takes calls passed on by the receptionist, UK time: Monday to Friday and not on bank holidays, unless every day. */
+export type CallHours = { from: string; until: string; isEveryDay: boolean };
+
+/** Someone the voice agent may put a caller through to on a line, when it should, the sign-in email whose list their messages reach, and the hours a receptionist may ring them in; null hours leave them messages alone. */
 export type PutThroughPerson = {
 	id: string;
 	name: string;
@@ -9,6 +12,7 @@ export type PutThroughPerson = {
 	whenToUse: string;
 	isRungFirst: boolean;
 	accountEmail: string | null;
+	callHours: CallHours | null;
 };
 
 /** A team's own mailbox on a line: a message the agent takes for that team goes there, the line's mailbox copied in. */

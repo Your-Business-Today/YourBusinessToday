@@ -10,7 +10,8 @@ const unknownCaller = 'unknown';
 /** A team member's leg of a call that is ringing the team, as the network describes it. */
 export type TeamMemberLegGiven = { parentCallSid: string; teamNumber: string; lineCode: string };
 
-function isCallSid(callSid: string): boolean {
+/** Whether text is the phone network's id of a call, and fits the columns that keep one. */
+export function isCallSid(callSid: string): boolean {
 	return callSid.length <= callLimits.longestCallSid && callSidPattern.test(callSid);
 }
 

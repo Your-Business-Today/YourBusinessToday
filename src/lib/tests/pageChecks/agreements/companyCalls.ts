@@ -23,7 +23,7 @@ export const companyCallsAgreement: PageAgreement = {
 
 export const companyCallAgreement: PageAgreement = {
 	route: '/organisations/[organisationId=uuid]/calls/[callId=uuid]',
-	agreed: "One call in full: when, the line, its length and how it ended, the agent's summary, any messages taken on it and where each went, the call details it noted and the transcript.",
+	agreed: "One call in full: when, the line, its length and how it ended, who the receptionist put it through to and how that went, the agent's summary, any messages taken on it and where each went, the call details it noted and the transcript.",
 	visits: [
 		{
 			name: 'a call Ellie took',
@@ -31,7 +31,7 @@ export const companyCallAgreement: PageAgreement = {
 			isSignedIn: true,
 			isEmpty: false,
 			madeUp: callLogHolding,
-			mustShow: ['Call from +447700900901', madeUpCallSummary, '184 seconds', madeUpMessageWords, '4 Quay Street', 'There is a leak under my kitchen sink.'],
+			mustShow: ['Call from +447700900901', madeUpCallSummary, '184 seconds', 'Put through to Dan Hughes, who took the call for 94 seconds', madeUpMessageWords, '4 Quay Street', 'There is a leak under my kitchen sink.'],
 			mustOffer: ['Calls'],
 			rowsAreOnlyRead: 'A kept call is a record of what was said: it is read here, and nothing on it is changed.'
 		}

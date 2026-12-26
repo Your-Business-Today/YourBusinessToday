@@ -7,6 +7,7 @@ import { fetchAgentCalls } from './fetchAgentCalls';
 const archivedCalls = 'phone_line_agent_calls';
 const callGaps = 'phone_line_call_gaps';
 const callerMessages = 'phone_line_messages';
+const passOns = 'phone_line_pass_ons';
 
 /** What one fetch did: the calls kept, the moment it read up to, or why it read nothing. */
 export type CallArchiving = { keptCount: number; fetchedAt: string | null; note: string };
@@ -45,6 +46,8 @@ async function deleteExpired(service: SupabaseClient, now: Date): Promise<void> 
 	if (calls.error) throw calls.error;
 	const messages = await service.from(callerMessages).delete().lt('taken_at', keptSince);
 	if (messages.error) throw messages.error;
+	const passed = await service.from(passOns).delete().lt('passed_at', keptSince);
+	if (passed.error) throw passed.error;
 	const gaps = await service.from(callGaps).delete().lt('gap_to', keptSince);
 	if (gaps.error) throw gaps.error;
 }
@@ -58,7 +61,7 @@ function noteOf(keptCount: number, refusals: string[], offLineCount: number): st
 
 /**
  * Reads every call the voice agent still holds into the call log, names as a gap the calls it let go before they
- * were read, and deletes calls, their messages and gaps more than a year old. Nothing moves when the agent cannot be read, so the
+ * were read, and deletes calls, their messages, who they were passed to and gaps more than a year old. Nothing moves when the agent cannot be read, so the
  * next fetch measures any gap from the last one that worked.
  */
 export async function archiveAgentCalls(service: SupabaseClient, now: Date, lastFetchedAt: string | null): Promise<CallArchiving> {

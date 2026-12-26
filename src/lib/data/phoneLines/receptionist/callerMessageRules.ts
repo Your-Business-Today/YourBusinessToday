@@ -1,7 +1,6 @@
-import { phoneLineLimits, phoneLinePatterns } from '../phoneLineLimits';
+import { phoneLinePatterns } from '../phoneLineLimits';
 import { callerMessageFields, callerMessageKinds, callerMessageLimits, type CallerMessageGiven, type CallerMessageKind } from './callerMessage';
-
-type Fields = Record<string, unknown>;
+import { isAgentsId, textIn, type KnockFields } from './knockFields';
 
 const callbackPattern = /^\+?[0-9][0-9 ()-]*$/;
 const kinds: string[] = Object.values(callerMessageKinds);
@@ -17,16 +16,6 @@ export const callerMessageRefusals = {
 	callerCompanyTooLong: `Not taken: the caller's company is over ${callerMessageLimits.longestCallerCompany} characters. Send its name alone.`,
 	callbackNotANumber: 'Not taken: the number to ring back is not a phone number. Ask the caller to say it again, digit by digit.'
 } as const;
-
-function textIn(fields: Fields, field: string): string {
-	const value = fields[field];
-	return typeof value === 'string' ? value.trim() : '';
-}
-
-function callRefusal(callId: string): string | null {
-	const fits = callId.length <= phoneLineLimits.longestVoiceAgentId && phoneLinePatterns.voiceAgentId.test(callId);
-	return fits ? null : callerMessageRefusals.callNotKnown;
-}
 
 function messageRefusal(message: string): string | null {
 	if (message === '') return callerMessageRefusals.messageMissing;
@@ -46,7 +35,7 @@ function lengthRefusal(text: string, longest: number, refusal: string): string |
 function refusalOf(given: CallerMessageGiven): string | null {
 	const { longestAskedFor, longestCallerName, longestCallerCompany } = callerMessageLimits;
 	const refusals = [
-		callRefusal(given.callId),
+		isAgentsId(given.callId) ? null : callerMessageRefusals.callNotKnown,
 		kinds.includes(given.kind) ? null : callerMessageRefusals.kindNotKnown,
 		messageRefusal(given.message),
 		lengthRefusal(given.askedFor, longestAskedFor, callerMessageRefusals.askedForTooLong),
@@ -58,7 +47,7 @@ function refusalOf(given: CallerMessageGiven): string | null {
 }
 
 /** The number the phone network gave for the caller, or none where it was withheld. */
-function numberRungFrom(fields: Fields): string {
+function numberRungFrom(fields: KnockFields): string {
 	const number = textIn(fields, callerMessageFields.callerNumber);
 	return phoneLinePatterns.internationalNumber.test(number) ? number : '';
 }
@@ -67,7 +56,7 @@ function numberRungFrom(fields: Fields): string {
  * The message checked against its columns, or the sentence saying what to put right. The number to ring back is the one
  * the caller gave, else the one they rang from. Nothing is cut to fit.
  */
-export function validateCallerMessage(fields: Fields): CallerMessageGiven | string {
+export function validateCallerMessage(fields: KnockFields): CallerMessageGiven | string {
 	const given = {
 		callId: textIn(fields, callerMessageFields.callId),
 		kind: textIn(fields, callerMessageFields.kind) as CallerMessageKind,

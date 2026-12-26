@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { phoneLineRefusals } from '$lib/data/phoneLines/phoneLineRefusals';
 import { validatePutThroughPerson, type PutThroughGiven } from '$lib/data/phoneLines/putThroughRules';
-import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
+import type { CallHours, PhoneLine } from '$lib/data/phoneLines/phoneLine';
 import { findOrganisationMember, getMembersOfOrganisation } from '$lib/server/organisations/getMembersOfOrganisation';
 import { findPhoneLineByCode } from './calls/findPhoneLineByCode';
 
@@ -12,6 +12,10 @@ async function findAccountOnCompany(supabase: SupabaseClient, line: PhoneLine, a
 	return findOrganisationMember(members, accountEmail)?.id;
 }
 
+function hoursRow(hours: CallHours | null) {
+	return { passed_on_from: hours?.from ?? null, passed_on_until: hours?.until ?? null, is_passed_on_every_day: hours?.isEveryDay ?? false };
+}
+
 async function writePutThrough(supabase: SupabaseClient, phoneLineId: string, person: PutThroughGiven, accountId: string | null): Promise<boolean> {
 	const row = {
 		phone_line_id: phoneLineId,
@@ -19,7 +23,8 @@ async function writePutThrough(supabase: SupabaseClient, phoneLineId: string, pe
 		number: person.number,
 		when_to_use: person.whenToUse,
 		is_rung_first: person.isRungFirst,
-		account_id: accountId
+		account_id: accountId,
+		...hoursRow(person.callHours)
 	};
 	if (person.putThroughId === null) {
 		const { error } = await supabase.from('phone_line_put_throughs').upsert(row, { onConflict: 'phone_line_id,name' });
