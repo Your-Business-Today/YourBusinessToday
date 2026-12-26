@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit';
-import { searchKeyHeader, searchWordsField } from '$lib/data/phoneLines/receptionist/receptionistAgent';
+import { callKeyHeader, searchWordsField } from '$lib/data/phoneLines/receptionist/receptionistTools';
 import { validateBusinessBrainSearch } from '$lib/server/businessBrain/validateBusinessBrainReading';
 import { searchForCaller } from '$lib/server/phoneLines/receptionist/searchForCaller';
-import { isSearchKeyFor } from '$lib/server/phoneLines/receptionist/searchKey';
+import { isCallKeyFor } from '$lib/server/phoneLines/receptionist/callKey';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import type { RequestHandler } from './$types';
 
@@ -14,8 +14,8 @@ const nothingFound = 'No page matches. Try once more with fewer or different wor
  * carries the key that opens it, and it reads only what the line's chatbot may read. See docs/phone-lines.md.
  */
 export const POST: RequestHandler = async ({ params, request }) => {
-	const key = request.headers.get(searchKeyHeader) ?? '';
-	const isOpened = isSearchKeyFor(key, params.lineId, new Date());
+	const key = request.headers.get(callKeyHeader) ?? '';
+	const isOpened = isCallKeyFor(key, params.lineId, new Date());
 	if (!isOpened) error(unauthorised, 'unauthorised');
 	const asked = (await request.json().catch(() => null)) as Record<string, unknown> | null;
 	const search = validateBusinessBrainSearch({ search: asked?.[searchWordsField] });

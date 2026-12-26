@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { boardMinutesTables } from './boardroomMinutesRecord';
-import { isUniqueViolation } from './saveBoardroomRoom';
+import { isUniqueViolation } from '$lib/server/schema/uniqueViolation';
 import type { BoardroomMeeting } from '$lib/data/boardroomMeeting';
 import type { MinutesFacts } from '$lib/data/boardroomMinutes';
 import type { MinutesAnswerDraft } from '$lib/data/validateMinutesAnswer';

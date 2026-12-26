@@ -4,6 +4,7 @@ import { requireUser } from '$lib/server/auth/requireUser';
 import { getOrganisations } from '$lib/server/organisations/getOrganisations';
 import { receptionistFormActions } from '$lib/server/phoneLines/receptionist/receptionistFormActions';
 import { readReceptionistChatbots } from '$lib/server/phoneLines/receptionist/receptionistChatbots';
+import { readReceptionistProjects } from '$lib/server/phoneLines/receptionist/receptionistProjects';
 import { agentPushFormActions } from '$lib/server/phoneLines/agentPushes/agentPushFormActions';
 import { readAgentPushes } from '$lib/server/phoneLines/agentPushes/readAgentPushes';
 import { readLatestCalls } from '$lib/server/phoneLines/readLatestCalls';
@@ -34,8 +35,12 @@ export const load: PageServerLoad = async ({ locals }) => {
 		readLatestCalls(locals.supabase),
 		readAgentPushes(locals.supabase)
 	]);
-	const chatbots = await readReceptionistChatbots(locals.supabase, lines.map((line) => line.organisationId));
-	return { lines, calls, pushes, companies, chatbots };
+	const lineCompanies = lines.map((line) => line.organisationId);
+	const [chatbots, projects] = await Promise.all([
+		readReceptionistChatbots(locals.supabase, lineCompanies),
+		readReceptionistProjects(locals.supabase, lineCompanies)
+	]);
+	return { lines, calls, pushes, companies, chatbots, projects };
 };
 
 export const actions = {

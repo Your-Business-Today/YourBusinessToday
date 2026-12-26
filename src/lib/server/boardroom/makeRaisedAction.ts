@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { createTask } from '$lib/server/projects/createTask';
 import { companyColumnFor, insertRaisedTodos } from '$lib/server/todos/raiseCompanyTodo';
 import { setTaskAssignees } from '$lib/server/projects/setTaskAssignees';
-import { isUniqueViolation } from './saveBoardroomRoom';
+import { isUniqueViolation } from '$lib/server/schema/uniqueViolation';
 import { raisedFromWords, type RaisingOccasion } from '$lib/data/describeRaisedAction';
 import { taskKinds } from '$lib/data/taskKind';
 import type { ActionProject } from '$lib/data/boardroomAction';

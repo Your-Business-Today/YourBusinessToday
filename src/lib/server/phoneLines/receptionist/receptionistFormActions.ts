@@ -9,8 +9,8 @@ const badRequest = 400;
 
 async function receptionistGivenIn(request: Request): Promise<Record<string, string>> {
 	const formData = await request.formData();
-	const { lineCode, chatbotId } = phoneLineFields;
-	return Object.fromEntries([lineCode, chatbotId].map((field) => [field, String(formData.get(field) ?? '')]));
+	const { lineCode, chatbotId, requestsProjectId } = phoneLineFields;
+	return Object.fromEntries([lineCode, chatbotId, requestsProjectId].map((field) => [field, String(formData.get(field) ?? '')]));
 }
 
 /** The presses on a line that set its receptionist up, or level with the line, and stop it answering. */

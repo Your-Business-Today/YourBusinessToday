@@ -39,7 +39,7 @@
 		<DashboardPanel title={`${line.lineCode}, ${line.name}`} isPadded>
 			<PhoneLineDetails {line} />
 			<div class="mt-4"><AgentGreetingState {line} /></div>
-			<div class="mt-4"><LineReceptionistPanel {line} chatbots={data.chatbots} /></div>
+			<div class="mt-4"><LineReceptionistPanel {line} chatbots={data.chatbots} projects={data.projects} /></div>
 			<details class="mt-4">
 				<summary class="cursor-pointer font-display text-sm font-semibold text-ink-subtle">Change how it rings the team</summary>
 				<div class="pt-4"><RingingForm {line} /></div>

@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { boardActionTables } from './boardroomActionRecord';
-import { isUniqueViolation } from './saveBoardroomRoom';
+import { isUniqueViolation } from '$lib/server/schema/uniqueViolation';
 import type { BoardroomMeeting } from '$lib/data/boardroomMeeting';
 import type { ActionProject, ActionRaisedAs } from '$lib/data/boardroomAction';
 

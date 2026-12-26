@@ -1,3 +1,5 @@
+import type { ReceptionistDoors } from '$lib/data/phoneLines/receptionist/receptionistTools';
+
 /** The doors the phone network knocks on as a call goes, under /api/phone-lines/calls/<step>. */
 export const CallSteps = {
 	incoming: 'incoming',
@@ -18,7 +20,8 @@ export function callStepAddress(origin: string, step: CallStep, lineCode?: strin
 	return address.href;
 }
 
-/** Where a line's receptionist looks a caller's question up on this site. */
-export function receptionistSearchAddress(origin: string, lineId: string): string {
-	return new URL(`/api/phone-lines/receptionist/search/${lineId}`, origin).href;
+/** Where a line's receptionist looks a caller's question up and leaves a caller's message on this site. */
+export function receptionistDoorsOn(origin: string, lineId: string): ReceptionistDoors {
+	const addressOf = (door: string) => new URL(`/api/phone-lines/receptionist/${door}/${lineId}`, origin).href;
+	return { search: addressOf('search'), message: addressOf('message') };
 }

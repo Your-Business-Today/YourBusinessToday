@@ -7,7 +7,11 @@ import { receptionistRefusals } from './receptionistRefusals';
 export function validateReceptionist(given: Record<string, string>): ReceptionistGiven | string {
 	const lineCode = givenText(given, phoneLineFields.lineCode);
 	const chatbotId = givenText(given, phoneLineFields.chatbotId);
+	const requestsProjectId = givenText(given, phoneLineFields.requestsProjectId);
+	const isProjectRefused = requestsProjectId !== '' && !phoneLinePatterns.uuid.test(requestsProjectId);
 	const codeRefusal = lineCodeRefusal(lineCode);
 	if (codeRefusal !== null) return codeRefusal;
-	return phoneLinePatterns.uuid.test(chatbotId) ? { lineCode, chatbotId } : receptionistRefusals.chatbotNotChosen;
+	if (!phoneLinePatterns.uuid.test(chatbotId)) return receptionistRefusals.chatbotNotChosen;
+	if (isProjectRefused) return receptionistRefusals.projectNotTheCompanys;
+	return { lineCode, chatbotId, requestsProjectId: requestsProjectId === '' ? null : requestsProjectId };
 }

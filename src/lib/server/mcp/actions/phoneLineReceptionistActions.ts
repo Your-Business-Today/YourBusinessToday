@@ -13,6 +13,8 @@ const receptionistGuidance =
 	"the line's greeting and answers only from the Business Brain pages one of the company's chatbots may read, saying so when it " +
 	'does not know. Anyone who rings can hear what that chatbot may read, so confirm the chatbot with the person first. It answers ' +
 	'only while the company holds receptionist minutes, and only once its secrets are set in Vercel (docs/phone-lines.md). ' +
+	"It takes messages: each lands as a to-do for the person asked for, a lead, or a request, and read_company_phone_messages lists them. " +
+	'One set up before it could take messages learns to when this is run again. ' +
 	"A new greeting is said from the next call. Buying the line's number is a person's paid step, never done here.";
 
 const lineCodeField = textField('The line code, such as 1012');
@@ -42,7 +44,10 @@ export const phoneLineReceptionistActions: McpAction[] = [
 		inputSchema: objectSchema(
 			{
 				[phoneLineFields.lineCode]: lineCodeField,
-				[phoneLineFields.chatbotId]: textField("The company's chatbot, a chatbotId from list_business_brain_chatbots")
+				[phoneLineFields.chatbotId]: textField("The company's chatbot, a chatbotId from list_business_brain_chatbots"),
+				[phoneLineFields.requestsProjectId]: textField(
+					"The company's project callers' requests are raised on as support tasks, a projectId; left out, none is held and requests land as to-dos"
+				)
 			},
 			[phoneLineFields.lineCode, phoneLineFields.chatbotId]
 		),

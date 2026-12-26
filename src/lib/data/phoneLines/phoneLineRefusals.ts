@@ -14,6 +14,8 @@ export const phoneLineRefusals = {
 	whenToUseTooLong: `When to put callers through can be at most ${phoneLineLimits.longestWhenToUse} characters.`,
 	isRungFirstNotYesOrNo: 'Whether their phone rings first must be true or false.',
 	putThroughNotKnown: 'The put-through person must be one read from the line.',
+	accountEmailNotAnAddress: `Their sign-in email must be an email address, at most ${phoneLineLimits.longestMailbox} characters.`,
+	accountNotOnTheCompany: "Their sign-in email must be that of someone on the line's company in Your Business Today.",
 	teamNotAWord: `The team must be a lower-case word such as accounts, at most ${phoneLineLimits.longestTeam} characters.`,
 	numberOnAnotherLine: 'That number is already held on another line.',
 	lineNotHeld: 'No phone line is held with that line code.',

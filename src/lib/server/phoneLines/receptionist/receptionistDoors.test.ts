@@ -5,7 +5,7 @@ const held = vi.hoisted(() => ({ secrets: null as { apiKey: string; webhookSecre
 vi.mock('../calls/telephonySecrets', () => ({ receptionistSecrets: () => held.secrets }));
 
 const { isSignedByElevenLabs } = await import('./elevenLabsWebhook');
-const { isSearchKeyFor, searchKeyFor } = await import('./searchKey');
+const { isCallKeyFor, callKeyFor } = await import('./callKey');
 
 const webhookSecret = 'made-up-secret';
 const moment = new Date('2026-12-26T10:00:00Z');
@@ -31,13 +31,13 @@ describe('the end-of-call door', () => {
 	});
 });
 
-describe("the key a call searches its line's pages with", () => {
+describe("the key a call opens its line's doors with", () => {
 	it('opens that line alone, for an hour', () => {
-		const key = searchKeyFor(webhookSecret, 'line-one', moment);
-		expect(isSearchKeyFor(key, 'line-one', minutesLater(59))).toBe(true);
-		expect(isSearchKeyFor(key, 'line-two', moment)).toBe(false);
-		expect(isSearchKeyFor(key, 'line-one', minutesLater(61))).toBe(false);
-		expect(isSearchKeyFor('', 'line-one', moment)).toBe(false);
+		const key = callKeyFor(webhookSecret, 'line-one', moment);
+		expect(isCallKeyFor(key, 'line-one', minutesLater(59))).toBe(true);
+		expect(isCallKeyFor(key, 'line-two', moment)).toBe(false);
+		expect(isCallKeyFor(key, 'line-one', minutesLater(61))).toBe(false);
+		expect(isCallKeyFor('', 'line-one', moment)).toBe(false);
 	});
 });
 
@@ -45,6 +45,6 @@ describe('until the secrets are set', () => {
 	it('keeps both doors shut', () => {
 		held.secrets = null;
 		expect(isSignedByElevenLabs(signatureAt(moment), body, moment)).toBe(false);
-		expect(isSearchKeyFor(searchKeyFor(webhookSecret, 'line-one', moment), 'line-one', moment)).toBe(false);
+		expect(isCallKeyFor(callKeyFor(webhookSecret, 'line-one', moment), 'line-one', moment)).toBe(false);
 	});
 });

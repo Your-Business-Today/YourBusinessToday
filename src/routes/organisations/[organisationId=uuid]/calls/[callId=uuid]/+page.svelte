@@ -2,6 +2,7 @@
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
 	import HeaderFacts from '$lib/components/workspace/HeaderFacts.svelte';
 	import WorkspaceHeader from '$lib/components/workspace/WorkspaceHeader.svelte';
+	import CallerMessagesTable from '$lib/components/organisations/calls/CallerMessagesTable.svelte';
 	import CallDetailsList from '$lib/components/organisations/calls/CallDetailsList.svelte';
 	import { formatUkDateTime } from '$lib/data/britishDate';
 	import { callSeconds, endingWords } from '$lib/data/phoneLines/archivedCall';
@@ -10,7 +11,7 @@
 
 	let { data } = $props();
 
-	const { organisation, call } = $derived(data);
+	const { organisation, call, messages } = $derived(data);
 	const title = $derived(`Call from ${call.caller ?? 'a withheld number'}`);
 	const callsCrumb = $derived({ label: 'Calls', href: organisationHref(organisation.id, organisationPages.calls) });
 	const seconds = $derived(callSeconds(call));
@@ -32,6 +33,11 @@
 </WorkspaceHeader>
 
 <div class={workspaceBodyClasses}>
+	{#if messages.length > 0}
+		<DashboardPanel title="Messages" count={messages.length}>
+			<CallerMessagesTable {messages} />
+		</DashboardPanel>
+	{/if}
 	<DashboardPanel title="Call details" isPadded>
 		<CallDetailsList details={call.details} />
 	</DashboardPanel>

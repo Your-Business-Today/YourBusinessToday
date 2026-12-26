@@ -4,7 +4,9 @@ import { receptionistAgentFor } from './receptionistAgent';
 import { receptionistInstructions } from './receptionistInstructions';
 
 const searchAddress = 'https://ybt.example/api/phone-lines/receptionist/search/line';
-const agent = receptionistAgentFor(ringingLine, searchAddress);
+const messageAddress = 'https://ybt.example/api/phone-lines/receptionist/message/line';
+const agent = receptionistAgentFor(ringingLine, { search: searchAddress, message: messageAddress });
+const keyHeader = { 'x-receptionist-key': { variable_name: 'secret__search_key' } };
 
 describe("the line's agent as YBT keeps it on ElevenLabs", () => {
 	it("opens with the line's greeting, and lets each call open with its own", () => {
@@ -18,13 +20,11 @@ describe("the line's agent as YBT keeps it on ElevenLabs", () => {
 		expect(agent).toMatchObject({ platform_settings: { auth: { enable_auth: true }, privacy: { record_voice: false } } });
 	});
 
-	it("can only search the line's own pages, with the call's key, and end the call", () => {
+	it("can only search the line's own pages and take a message, with the call's key, and end the call", () => {
 		const { conversation_config: { agent: { prompt } } } = agent as { conversation_config: { agent: { prompt: Record<string, unknown> } } };
 		expect(prompt.tools).toEqual([
-			expect.objectContaining({
-				type: 'webhook',
-				api_schema: expect.objectContaining({ url: searchAddress, request_headers: { 'x-receptionist-key': { variable_name: 'secret__search_key' } } })
-			})
+			expect.objectContaining({ type: 'webhook', api_schema: expect.objectContaining({ url: searchAddress, request_headers: keyHeader }) }),
+			expect.objectContaining({ type: 'webhook', api_schema: expect.objectContaining({ url: messageAddress, request_headers: keyHeader }) })
 		]);
 		expect(Object.keys(prompt.built_in_tools as object)).toEqual(['end_call']);
 	});

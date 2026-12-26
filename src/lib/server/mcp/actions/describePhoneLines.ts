@@ -5,7 +5,8 @@ import type { PhoneLine, PhoneLineClosure, PhoneLineRinging, PutThroughPerson, T
 
 function describePutThrough(person: PutThroughPerson): string {
 	const ringsFirst = person.isRungFirst ? ', rings first' : '';
-	return `  - ${person.name}, ${person.number}${ringsFirst} (putThroughId ${person.id}): ${person.whenToUse}`;
+	const messagesTo = person.accountEmail === null ? '' : `, messages to ${person.accountEmail}`;
+	return `  - ${person.name}, ${person.number}${ringsFirst}${messagesTo} (putThroughId ${person.id}): ${person.whenToUse}`;
 }
 
 function describeTeamMailbox(teamMailbox: TeamMailbox): string {

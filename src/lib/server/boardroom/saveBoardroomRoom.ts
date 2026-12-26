@@ -2,12 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { boardroomRoomTables } from './boardroomRoomRecord';
 import type { BoardroomMeeting } from '$lib/data/boardroomMeeting';
 import type { ContributionStance, OutcomeDraft } from '$lib/data/boardroomRoom';
-
-const uniqueViolation = '23505';
-
-export function isUniqueViolation(error: { code?: string } | null): boolean {
-	return error?.code === uniqueViolation;
-}
+import { isUniqueViolation } from '$lib/server/schema/uniqueViolation';
 
 /** Who opens a meeting's room and how many rounds it gives each item. */
 export type RoomOpening = { meeting: BoardroomMeeting; seatId: string; openedBy: string; roundsLimit: number };

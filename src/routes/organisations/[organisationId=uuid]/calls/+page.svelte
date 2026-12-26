@@ -7,7 +7,7 @@
 	import { formatUkDateTime } from '$lib/data/britishDate';
 	import { callArchiveDays } from '$lib/data/phoneLines/archivedCall';
 	import { callLogEnding } from '$lib/data/phoneLines/alerts/callFailures';
-	import { callFailuresHref, organisationHref, organisationPages, weeklyCallReviewHref } from '$lib/components/organisations/organisationPages';
+	import { callerMessagesHref, callFailuresHref, organisationHref, organisationPages, weeklyCallReviewHref } from '$lib/components/organisations/organisationPages';
 	import { headerButtonClasses, workspaceBodyClasses } from '$lib/components/workspace/workspaceStyles';
 
 	let { data } = $props();
@@ -31,6 +31,7 @@
 
 <WorkspaceHeader crumbs={[]} {title}>
 	{#snippet actions()}
+		<a href={callerMessagesHref(organisation.id)} class={headerButtonClasses}>Messages</a>
 		<a href={weeklyCallReviewHref(organisation.id)} class={headerButtonClasses}>Weekly review</a>
 		<a href={callFailuresHref(organisation.id)} class={headerButtonClasses}>Failed calls</a>
 		{#if !isFirstPage}
@@ -41,8 +42,8 @@
 		{/if}
 	{/snippet}
 	<p class="text-sm text-ink-subtle">
-		Every call the voice agent took on {organisation.name}’s phone lines, fetched each morning and kept for {callArchiveDays.kept} days. Only the people on
-		{organisation.name} see them, because a transcript is the caller’s personal data.
+		Every call the voice agent took on {organisation.name}’s phone lines, kept for {callArchiveDays.kept} days: a receptionist’s as each ends, Ellie’s
+		fetched each morning. Only the people on {organisation.name} see them, because a transcript is the caller’s personal data.
 	</p>
 </WorkspaceHeader>
 
