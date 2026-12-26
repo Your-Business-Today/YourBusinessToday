@@ -4,12 +4,14 @@ import { noSuchOrganisation, reachableOrganisation } from '../organisationAccess
 import { objectSchema, readOptionalText, readText, textField, type McpAction } from '../actionTypes';
 import type { McpCaller } from '../resolveMcpCaller';
 import { describeCallLog, describeFullCall } from './describeCompanyCalls';
+import { readMessagesOfKeptCall } from '$lib/server/phoneLines/receptionist/messages/readMessagesOfCompany';
+import { describeMessagesOfCall } from './describeCompanyMessages';
 import { describeWeeklyCallReview } from './describeWeeklyCallReview';
 import { readWeeklyCallReview } from '$lib/server/phoneLines/archive/readWeeklyCallReview';
 import { organisationIdField } from './organisationDetailsFields';
 
 export const callGuidance =
-	"Every call the voice agent took on the company's phone lines is fetched each morning and kept for a year; any stretch that could not be fetched is named as a gap. " +
+	"Every call the voice agent took on the company's phone lines is kept for a year, a receptionist's as it ends and Ellie's fetched each morning; any stretch that could not be fetched is named as a gap. " +
 	"A transcript is the caller's personal data: only people on the company read its calls, and what is read is never copied anywhere else.";
 
 /** The company named, when the caller is on it and so reads its calls; else the sentence saying why not. */
@@ -34,7 +36,8 @@ async function readOneCall(caller: McpCaller, input: Record<string, unknown>): P
 	if (typeof organisation === 'string') return organisation;
 	const call = await readCallForCompany(caller.supabase, organisation.id, readText(input, 'callId'));
 	if (call === null) return 'No such call is kept for this company. read_company_calls lists them with their callId.';
-	return describeFullCall(call);
+	const messages = await readMessagesOfKeptCall(caller.supabase, organisation.id, call.id);
+	return [describeFullCall(call), ...describeMessagesOfCall(messages)].join('\n\n');
 }
 
 async function readWeekReview(caller: McpCaller, input: Record<string, unknown>): Promise<string> {
@@ -64,7 +67,7 @@ export const companyCallActions: McpAction[] = [
 		area: 'organisations',
 		audience: 'everyone',
 		isWrite: false,
-		summary: 'one kept call in full: its line, caller, length, how it ended, summary, call details and transcript',
+		summary: 'one kept call in full: its line, caller, length, how it ended, summary, call details, transcript and the messages taken on it',
 		guidance: callGuidance,
 		inputSchema: objectSchema(
 			{ organisationId: organisationIdField, callId: textField('The callId read_company_calls gives') },

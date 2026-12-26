@@ -31,7 +31,8 @@ function transcriptOf(call: AgentCall): string {
 	return textOrNull(artifact.transcript) ?? textOrNull(call.transcript) ?? '';
 }
 
-function overLimit(row: AgentCallRow): string | null {
+/** The column a call does not fit, in words, or null when it fits them all. */
+export function overLimit(row: AgentCallRow): string | null {
 	const { agent_call_id: callId, summary, transcript } = row;
 	const caller = row.caller ?? '';
 	const endedReason = row.ended_reason ?? '';

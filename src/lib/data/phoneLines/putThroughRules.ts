@@ -10,6 +10,7 @@ export type PutThroughGiven = {
 	number: string;
 	whenToUse: string;
 	isRungFirst: boolean;
+	accountEmail: string | null;
 };
 
 export type TeamMailboxGiven = {
@@ -28,6 +29,12 @@ function putThroughIdRefusal(putThroughId: string): string | null {
 	return phoneLinePatterns.uuid.test(putThroughId) ? null : phoneLineRefusals.putThroughNotKnown;
 }
 
+function accountEmailRefusal(accountEmail: string): string | null {
+	const isGiven = accountEmail !== '';
+	const isRefused = isGiven && mailboxRefusal(accountEmail) !== null;
+	return isRefused ? phoneLineRefusals.accountEmailNotAnAddress : null;
+}
+
 function teamRefusal(team: string): string | null {
 	const fits = team.length <= phoneLineLimits.longestTeam && phoneLinePatterns.team.test(team);
 	return fits ? null : phoneLineRefusals.teamNotAWord;
@@ -38,6 +45,7 @@ export function validatePutThroughPerson(given: Record<string, string>): PutThro
 	const putThroughId = givenText(given, phoneLineFields.putThroughId);
 	const isRungFirst = yesOrNoOf(givenText(given, phoneLineFields.isRungFirst));
 	if (isRungFirst === null) return phoneLineRefusals.isRungFirstNotYesOrNo;
+	const accountEmail = givenText(given, phoneLineFields.accountEmail).toLowerCase();
 	const person = {
 		lineCode: givenText(given, phoneLineFields.lineCode),
 		name: givenText(given, phoneLineFields.name),
@@ -49,11 +57,12 @@ export function validatePutThroughPerson(given: Record<string, string>): PutThro
 		putThroughIdRefusal(putThroughId),
 		nameRefusal(person.name),
 		numberRefusal(person.number),
-		whenToUseRefusal(person.whenToUse)
+		whenToUseRefusal(person.whenToUse),
+		accountEmailRefusal(accountEmail)
 	];
 	const refusal = refusals.find((sentence) => sentence !== null);
 	if (refusal) return refusal;
-	return { ...person, isRungFirst, putThroughId: putThroughId === '' ? null : putThroughId };
+	return { ...person, isRungFirst, accountEmail: accountEmail === '' ? null : accountEmail, putThroughId: putThroughId === '' ? null : putThroughId };
 }
 
 /** A team mailbox checked against its columns; a mailbox left out takes the team's own mailbox off the line. */

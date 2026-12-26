@@ -13,7 +13,7 @@ const wellFormedPerson = {
 
 describe('someone to put callers through to, checked against their columns', () => {
 	it('is added when no putThroughId is given', () => {
-		expect(validatePutThroughPerson(wellFormedPerson)).toEqual({ ...wellFormedPerson, isRungFirst: false, putThroughId: null });
+		expect(validatePutThroughPerson(wellFormedPerson)).toEqual({ ...wellFormedPerson, isRungFirst: false, putThroughId: null, accountEmail: null });
 	});
 
 	it('rings first, before the voice agent answers, when the box is ticked or true is given', () => {
@@ -23,10 +23,15 @@ describe('someone to put callers through to, checked against their columns', () 
 
 	it('changes the one named by its putThroughId', () => {
 		const given = { ...wellFormedPerson, putThroughId: madeUpPutThroughId };
-		expect(validatePutThroughPerson(given)).toEqual({ ...given, isRungFirst: false });
+		expect(validatePutThroughPerson(given)).toEqual({ ...given, isRungFirst: false, accountEmail: null });
+	});
+
+	it('holds the address their messages go to in lower case', () => {
+		expect(validatePutThroughPerson({ ...wellFormedPerson, accountEmail: ' Dana@HarbourLane.example ' })).toMatchObject({ accountEmail: 'dana@harbourlane.example' });
 	});
 
 	it.each([
+		['an account that is not an email address', { accountEmail: 'Dana' }, phoneLineRefusals.accountEmailNotAnAddress],
 		['a putThroughId that is not one', { putThroughId: 'office' }, phoneLineRefusals.putThroughNotKnown],
 		['a number not in international form', { number: '01234 567890' }, phoneLineRefusals.numberNotInternational],
 		['a ring-first answer that is neither yes nor no', { isRungFirst: 'maybe' }, phoneLineRefusals.isRungFirstNotYesOrNo],

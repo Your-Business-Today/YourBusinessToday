@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { receptionistSecrets } from '../calls/telephonySecrets';
 
-const keyPurpose = 'receptionist-search';
+const keyPurpose = 'receptionist-call';
 const keyLifetimeSeconds = 3600;
 const millisecondsInASecond = 1000;
 const keyPattern = /^([0-9]{1,12})\.([0-9a-f]{64})$/;
@@ -14,14 +14,14 @@ function secondsAt(moment: Date): number {
 	return Math.floor(moment.getTime() / millisecondsInASecond);
 }
 
-/** The key one call carries to search its own line's pages: good for that line alone, and for an hour. */
-export function searchKeyFor(webhookSecret: string, lineId: string, moment: Date): string {
+/** The key one call carries to its own line's doors: good for that line alone, and for an hour. */
+export function callKeyFor(webhookSecret: string, lineId: string, moment: Date): string {
 	const expiresAt = String(secondsAt(moment) + keyLifetimeSeconds);
 	return `${expiresAt}.${signatureOf(webhookSecret, lineId, expiresAt)}`;
 }
 
-/** Whether a search carries a key YBT gave a call on this line within the hour; never while the receptionist is switched off. */
-export function isSearchKeyFor(key: string, lineId: string, moment: Date): boolean {
+/** Whether a knock carries a key YBT gave a call on this line within the hour; never while the receptionist is switched off. */
+export function isCallKeyFor(key: string, lineId: string, moment: Date): boolean {
 	const secrets = receptionistSecrets();
 	const parts = keyPattern.exec(key);
 	if (secrets === null || parts === null) return false;

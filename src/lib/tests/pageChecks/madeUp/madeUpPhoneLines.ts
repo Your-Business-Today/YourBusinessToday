@@ -33,6 +33,7 @@ const madeUpLine: MadeUpRow = {
 			id: '58585858-5858-4858-8858-000000000012',
 			name: 'Duty mobile',
 			number: '+447700900151',
+			account: { email: 'dan@harbourlane.example' },
 			when_to_use: 'At any time, for an urgent call where the caller says what the problem is.',
 			is_rung_first: false,
 			added_at: '2026-12-01T09:01:00Z'
@@ -43,6 +44,8 @@ const madeUpLine: MadeUpRow = {
 };
 
 const madeUpChatbotId = '58585858-5858-4858-8858-000000000051';
+
+const madeUpRequestsProject = { id: '58585858-5858-4858-8858-000000000061', name: 'Harbour Lane support', organisation_id: madeUpOrganisationId, client_id: null };
 
 const madeUpReceptionistLine: MadeUpRow = {
 	...madeUpLine,
@@ -57,7 +60,7 @@ const madeUpReceptionistLine: MadeUpRow = {
 	put_throughs: [],
 	team_mailboxes: [],
 	closures: [],
-	receptionist: { organisation_id: madeUpOrganisationId, chatbot_id: madeUpChatbotId, is_answering: true, chatbot: { name: 'Front desk' } }
+	receptionist: { organisation_id: madeUpOrganisationId, chatbot_id: madeUpChatbotId, is_answering: true, chatbot: { name: 'Front desk' }, requests_project: madeUpRequestsProject }
 };
 
 const madeUpChatbots: MadeUpRow[] = [
@@ -71,7 +74,7 @@ export function phoneLinesHolding(lines: MadeUpRow[]): MadeUpData {
 	const calls = lines.length === 0 ? [] : madeUpLineCalls;
 	const pushes = lines.length === 0 ? [] : madeUpGreetingPushes;
 	const modules = lines.length === 0 ? [] : [{ organisation_id: madeUpOrganisationId, module: 'business_brain', is_on: true }];
-	const receptionistTables = { organisation_modules: modules, business_brain_chatbots: madeUpChatbots };
+	const receptionistTables = { organisation_modules: modules, business_brain_chatbots: madeUpChatbots, projects: lines.length === 0 ? [] : [madeUpRequestsProject] };
 	const tables = { ...madeUpStaffMember.tables, ...receptionistTables, phone_lines: lines, phone_line_calls: calls, phone_line_agent_pushes: pushes };
 	return madeUpTogether(madeUpStaffMember, { tables });
 }

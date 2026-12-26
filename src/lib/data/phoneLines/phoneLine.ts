@@ -1,13 +1,14 @@
 import type { ClientConfirmationChannel } from './clientConfirmation';
 import type { LineReceptionist } from './receptionist/lineReceptionist';
 
-/** Someone the voice agent may put a caller through to on a line, and when it should. */
+/** Someone the voice agent may put a caller through to on a line, when it should, and the sign-in email whose list their messages reach. */
 export type PutThroughPerson = {
 	id: string;
 	name: string;
 	number: string;
 	whenToUse: string;
 	isRungFirst: boolean;
+	accountEmail: string | null;
 };
 
 /** A team's own mailbox on a line: a message the agent takes for that team goes there, the line's mailbox copied in. */

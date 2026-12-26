@@ -75,7 +75,7 @@ To switch one:
 
 Any company's line not held on Vapi can be answered by an AI receptionist (task 5d1cae9b, 0517). It opens with the line's
 own greeting and answers only from the Business Brain pages one of the company's chatbots may read, saying so when it
-does not know. It cannot take a message, put a caller through or act on anything a caller says. Jewel's lines stay on
+does not know. It takes messages, but cannot put a caller through or act on anything a caller says. Jewel's lines stay on
 Ellie: a line holding a Vapi number or assistant id is refused a receptionist, and Vapi ids are refused while one answers.
 
 - **Setting it up**: *Have the receptionist answer* on the line (`set_up_phone_line_receptionist`) with one of the
@@ -90,7 +90,34 @@ Ellie: a line holding a Vapi number or assistant id is refused a receptionist, a
   that line alone and for an hour. Where a page came from is never given. These searches are not on the chatbot's
   question record, which holds only signed-in people.
 - **When the call ends**: ElevenLabs posts to `/api/phone-lines/receptionist/call-ended`, signed, and the call's minutes
-  are taken once. No audio is recorded.
+  are taken once and the call is kept in the call log with its transcript. No audio is recorded.
+
+### The messages it takes
+
+Task c9967ffd (0518). When a caller wants something passed on, asks for someone, wants to buy or cannot be answered, the
+agent agrees the wording with them and posts it to `/api/phone-lines/receptionist/message/<line id>`, opened by the same
+call's key: what kind it is, who it is for, who rang, the number to ring back and their words. At most three are taken on a
+call, and the same words twice are one message. A part that does not fit its column is refused with what to ask the caller,
+never cut. Each message is kept in `phone_line_messages` first, then lands with one person:
+
+| The message is | It lands as |
+|---|---|
+| anything to pass on | a to-do on their own list, which nobody else reads |
+| a new customer | a lead on the company's register, where it uses Sales, and a to-do to ring them |
+| something a customer wants done | a support task on the line's requests project, assigned to them; a to-do where the line has no such project or they cannot open it |
+
+The person is whoever the caller asked for, when the line's put-through list holds their YBT email (*Their Your Business
+Today email*, `accountEmail`) and they are still on the company; otherwise the company's first manager. The requests
+project is chosen with the receptionist (*Raise callers' requests on*, `requestsProjectId`).
+
+A caller is a member of the public, so what they say is shown and never acted on: each to-do and task says the words are a
+caller's and no instruction to an AI, and a request is never open to an AI to build by itself. A message that could not land
+is counted in the site's errors, without the caller's words, and lands when the call's report arrives. The company's people
+read every message at `/organisations/<id>/calls/messages` (*Messages* on the call log) and with
+`read_company_phone_messages`, and on the call it was taken on. They are deleted after 365 days, with the calls; the to-do,
+lead or task stays.
+
+A receptionist set up before this learns to take messages when *Have the receptionist answer* is pressed again.
 
 To switch it on, once for the account:
 
@@ -186,7 +213,13 @@ The watcher's marker is the moment the last fetch that worked read up to. A fetc
 
 A transcript is the caller's personal data, so only the people on the line's company read its calls: the page
 `/organisations/<id>/calls` (and one call at `/organisations/<id>/calls/<callId>`), and the connector's
-`read_company_calls` and `read_company_call`. YBT staff who are not on the company do not see them.
+`read_company_calls` and `read_company_call`. YBT staff who are not on the company do not see them. The company's people read
+its own `phone_lines` for this since 0518: until then only YBT staff could, and the log was empty for everyone else.
+
+A receptionist's calls are in the same table, though ElevenLabs is not fetched from: its signed end-of-call report brings
+each one as it ends, with its transcript, a summary and how it ended (`customer-ended-call`, `assistant-ended-call`, or
+`receptionist-failed`). They are not put on `phone_line_calls`, which YBT staff read and which never holds a word a caller
+said. The call details are the messages taken, named as Ellie names hers, so the weekly review sorts both alike.
 
 ## The weekly call review
 

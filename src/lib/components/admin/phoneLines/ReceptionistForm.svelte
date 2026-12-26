@@ -4,11 +4,13 @@
 	import { primaryButtonClasses } from '$lib/components/site/formStyles';
 	import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
 	import { phoneLineFields } from '$lib/data/phoneLines/phoneLineLimits';
-	import type { ReceptionistChatbot } from '$lib/data/phoneLines/receptionist/lineReceptionist';
+	import type { ReceptionistChatbot, ReceptionistProject } from '$lib/data/phoneLines/receptionist/lineReceptionist';
 
-	let { line, chatbots }: { line: PhoneLine; chatbots: ReceptionistChatbot[] } = $props();
+	let { line, chatbots, projects }: { line: PhoneLine; chatbots: ReceptionistChatbot[]; projects: ReceptionistProject[] } = $props();
 	const receptionist = $derived(line.receptionist);
 	const chosenChatbotId = $derived(receptionist?.chatbotId ?? '');
+	const requestsProject = $derived(receptionist?.requestsProject);
+	const chosenProjectId = $derived(requestsProject?.id ?? '');
 </script>
 
 <form method="POST" action="?/setUpReceptionist" class="flex flex-col gap-3">
@@ -18,6 +20,14 @@
 			<option value="" disabled>Choose a chatbot</option>
 			{#each chatbots as chatbot (chatbot.chatbotId)}
 				<option value={chatbot.chatbotId}>{chatbot.name}</option>
+			{/each}
+		</select>
+	</FormField>
+	<FormField label="Raise callers’ requests on" hint="The project a request becomes a support task on, for someone who can open it.">
+		<select name={phoneLineFields.requestsProjectId} value={chosenProjectId} class="w-full min-w-0">
+			<option value="">No project: requests are to-dos</option>
+			{#each projects as project (project.id)}
+				<option value={project.id}>{project.name}</option>
 			{/each}
 		</select>
 	</FormField>

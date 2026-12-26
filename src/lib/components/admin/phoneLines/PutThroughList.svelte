@@ -18,6 +18,7 @@
 					<p class="font-semibold text-ink">{person.name}, {person.number}</p>
 					{#if person.isRungFirst}<p class="text-sm text-ink">Rings first, before Ellie answers</p>{/if}
 					<p class="text-sm text-ink-muted">{person.whenToUse}</p>
+					{#if person.accountEmail !== null}<p class="text-sm break-all text-ink-muted">Messages go to {person.accountEmail}</p>{/if}
 				</div>
 				<form method="POST" action="?/removePutThrough">
 					<input type="hidden" name={phoneLineFields.putThroughId} value={person.id} />

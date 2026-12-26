@@ -7,6 +7,7 @@ export const tablesKeptUnderAPhoneLine = [
 	'phone_line_team_mailboxes',
 	'phone_line_calls',
 	'phone_line_agent_calls',
+	'phone_line_messages',
 	'phone_line_closures',
 	'phone_line_agent_pushes',
 	'phone_line_client_confirmations',

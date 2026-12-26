@@ -6,6 +6,7 @@ import { fetchAgentCalls } from './fetchAgentCalls';
 
 const archivedCalls = 'phone_line_agent_calls';
 const callGaps = 'phone_line_call_gaps';
+const callerMessages = 'phone_line_messages';
 
 /** What one fetch did: the calls kept, the moment it read up to, or why it read nothing. */
 export type CallArchiving = { keptCount: number; fetchedAt: string | null; note: string };
@@ -25,7 +26,8 @@ function rowsFor(calls: AgentCall[], lineIds: Map<string, string>): { rows: Agen
 	return { rows, refusals, offLineCount: calls.length - onHeldLines.length };
 }
 
-async function keepCalls(service: SupabaseClient, rows: AgentCallRow[]): Promise<void> {
+/** Keeps calls in the call log, once for each of the voice agent's own ids however often one is given. */
+export async function keepCalls(service: SupabaseClient, rows: AgentCallRow[]): Promise<void> {
 	if (rows.length === 0) return;
 	const { error } = await service.from(archivedCalls).upsert(rows, { onConflict: 'agent_call_id' });
 	if (error) throw error;
@@ -41,6 +43,8 @@ async function deleteExpired(service: SupabaseClient, now: Date): Promise<void> 
 	const keptSince = callKeptSince(now).toISOString();
 	const calls = await service.from(archivedCalls).delete().lt('started_at', keptSince);
 	if (calls.error) throw calls.error;
+	const messages = await service.from(callerMessages).delete().lt('taken_at', keptSince);
+	if (messages.error) throw messages.error;
 	const gaps = await service.from(callGaps).delete().lt('gap_to', keptSince);
 	if (gaps.error) throw gaps.error;
 }
@@ -54,7 +58,7 @@ function noteOf(keptCount: number, refusals: string[], offLineCount: number): st
 
 /**
  * Reads every call the voice agent still holds into the call log, names as a gap the calls it let go before they
- * were read, and deletes calls and gaps more than a year old. Nothing moves when the agent cannot be read, so the
+ * were read, and deletes calls, their messages and gaps more than a year old. Nothing moves when the agent cannot be read, so the
  * next fetch measures any gap from the last one that worked.
  */
 export async function archiveAgentCalls(service: SupabaseClient, now: Date, lastFetchedAt: string | null): Promise<CallArchiving> {

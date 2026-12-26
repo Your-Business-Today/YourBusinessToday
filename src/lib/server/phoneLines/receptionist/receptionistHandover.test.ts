@@ -40,7 +40,7 @@ describe("a call to a line its company's receptionist answers", () => {
 			to_number: line.number,
 			conversation_initiation_client_data: {
 				conversation_config_override: { agent: { first_message: greeting } },
-				dynamic_variables: { company_name: line.companyName }
+				dynamic_variables: { company_name: line.companyName, people: line.putThroughPeople.map(({ name }) => name).join(', ') || 'nobody by name', caller_number: '+447700900999' }
 			}
 		});
 	});

@@ -2,7 +2,7 @@ import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
 import { phoneLineLimits, phoneLinePatterns } from '$lib/data/phoneLines/phoneLineLimits';
 import { receptionistAgentFor } from '$lib/data/phoneLines/receptionist/receptionistAgent';
 import { receptionistRefusals } from '$lib/data/phoneLines/receptionist/receptionistRefusals';
-import { receptionistSearchAddress } from '../calls/callAddresses';
+import { receptionistDoorsOn } from '../calls/callAddresses';
 import { askElevenLabs, HttpMethods } from './elevenLabs';
 
 const agentsPath = '/agents';
@@ -27,7 +27,7 @@ async function makeAgent(agent: Record<string, unknown>): Promise<{ agentId: str
  * holds it, and answers its id, or the sentence saying why it could not.
  */
 export async function keepReceptionistAgent(line: PhoneLine, heldAgentId: string | null, origin: string): Promise<{ agentId: string } | string> {
-	const agent = receptionistAgentFor(line, receptionistSearchAddress(origin, line.id));
+	const agent = receptionistAgentFor(line, receptionistDoorsOn(origin, line.id));
 	if (heldAgentId === null) return makeAgent(agent);
 	const path = `${agentsPath}/${encodeURIComponent(heldAgentId)}`;
 	const answer = await askElevenLabs({ method: HttpMethods.patch, path, body: agent, deadlineMilliseconds });

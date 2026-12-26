@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { boardDecisionTables } from './boardroomDecisionRecord';
-import { isUniqueViolation } from './saveBoardroomRoom';
+import { isUniqueViolation } from '$lib/server/schema/uniqueViolation';
 import type { BoardroomMeeting } from '$lib/data/boardroomMeeting';
 import type { DecisionRule } from '$lib/data/boardroomDecision';
 import type { PutDecision } from '$lib/data/boardDecisionOnItem';

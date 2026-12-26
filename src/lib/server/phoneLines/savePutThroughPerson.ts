@@ -1,15 +1,25 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { phoneLineRefusals } from '$lib/data/phoneLines/phoneLineRefusals';
 import { validatePutThroughPerson, type PutThroughGiven } from '$lib/data/phoneLines/putThroughRules';
-import { findPhoneLineId } from './findPhoneLineId';
+import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
+import { findOrganisationMember, getMembersOfOrganisation } from '$lib/server/organisations/getMembersOfOrganisation';
+import { findPhoneLineByCode } from './calls/findPhoneLineByCode';
 
-async function writePutThrough(supabase: SupabaseClient, phoneLineId: string, person: PutThroughGiven): Promise<boolean> {
+/** The account a person signs in with on the line's company: null when none is given, undefined when nobody there has it. */
+async function findAccountOnCompany(supabase: SupabaseClient, line: PhoneLine, accountEmail: string | null): Promise<string | null | undefined> {
+	if (accountEmail === null) return null;
+	const members = await getMembersOfOrganisation(supabase, line.organisationId);
+	return findOrganisationMember(members, accountEmail)?.id;
+}
+
+async function writePutThrough(supabase: SupabaseClient, phoneLineId: string, person: PutThroughGiven, accountId: string | null): Promise<boolean> {
 	const row = {
 		phone_line_id: phoneLineId,
 		name: person.name,
 		number: person.number,
 		when_to_use: person.whenToUse,
-		is_rung_first: person.isRungFirst
+		is_rung_first: person.isRungFirst,
+		account_id: accountId
 	};
 	if (person.putThroughId === null) {
 		const { error } = await supabase.from('phone_line_put_throughs').upsert(row, { onConflict: 'phone_line_id,name' });
@@ -33,8 +43,10 @@ export async function savePutThroughPerson(
 ): Promise<PutThroughGiven | string> {
 	const person = validatePutThroughPerson(given);
 	if (typeof person === 'string') return person;
-	const phoneLineId = await findPhoneLineId(supabase, person.lineCode);
-	if (phoneLineId === null) return phoneLineRefusals.lineNotHeld;
-	const isWritten = await writePutThrough(supabase, phoneLineId, person);
+	const line = await findPhoneLineByCode(supabase, person.lineCode);
+	if (line === null) return phoneLineRefusals.lineNotHeld;
+	const accountId = await findAccountOnCompany(supabase, line, person.accountEmail);
+	if (accountId === undefined) return phoneLineRefusals.accountNotOnTheCompany;
+	const isWritten = await writePutThrough(supabase, line.id, person, accountId);
 	return isWritten ? person : phoneLineRefusals.putThroughNotKnown;
 }

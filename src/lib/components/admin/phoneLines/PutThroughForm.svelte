@@ -19,6 +19,9 @@
 	<FormField label="When to put callers through">
 		<textarea name={phoneLineFields.whenToUse} required maxlength={phoneLineLimits.longestWhenToUse} rows="3"></textarea>
 	</FormField>
+	<FormField label="Their Your Business Today email" hint="The address they sign in with. Messages for them go on their to-do list; left empty, to the company’s first manager.">
+		<input type="email" name={phoneLineFields.accountEmail} maxlength={phoneLineLimits.longestMailbox} />
+	</FormField>
 	<label class="flex items-start gap-2 text-sm text-ink-muted">
 		<input type="checkbox" name={phoneLineFields.isRungFirst} />
 		<span>Their phone rings first, before Ellie answers, in office hours</span>

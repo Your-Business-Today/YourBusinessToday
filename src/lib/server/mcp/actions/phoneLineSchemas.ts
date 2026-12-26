@@ -34,7 +34,10 @@ export const phoneLineSchemas = {
 			[phoneLineFields.isRungFirst]: {
 				type: 'boolean',
 				description: 'Whether their phone rings first, before the voice agent answers, in office hours; left out, it does not'
-			}
+			},
+			[phoneLineFields.accountEmail]: textField(
+				"The email they sign in to YBT with, of someone on the line's company, so that messages for them go on their to-do list; left out, none is held and their messages go to the company's first manager"
+			)
 		},
 		[phoneLineFields.lineCode, phoneLineFields.name, phoneLineFields.number, phoneLineFields.whenToUse]
 	)

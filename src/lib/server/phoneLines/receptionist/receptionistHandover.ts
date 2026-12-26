@@ -1,11 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { PhoneLine } from '$lib/data/phoneLines/phoneLine';
-import { receptionistVariables } from '$lib/data/phoneLines/receptionist/receptionistInstructions';
+import { nobodyNamed, receptionistVariables } from '$lib/data/phoneLines/receptionist/receptionistInstructions';
 import { receptionistSecrets } from '../calls/telephonySecrets';
 import { AgentOpenings, type AgentOpening } from '../calls/voiceAgentHandover';
 import { askElevenLabs, HttpMethods } from './elevenLabs';
 import { findReceptionistOnLine } from './receptionistRecord';
-import { searchKeyFor } from './searchKey';
+import { callKeyFor } from './callKey';
 
 const registerCallPath = '/twilio/register-call';
 const deadlineMilliseconds = 8000;
@@ -14,6 +14,20 @@ const jsonText = '"';
 function greetingFor(line: PhoneLine, opening: AgentOpening): string {
 	const { ringing } = line;
 	return opening === AgentOpenings.missedCall ? ringing.missedCallGreeting : line.greeting;
+}
+
+function peopleNamedOn(line: PhoneLine): string {
+	const names = line.putThroughPeople.map(({ name }) => name);
+	return names.length === 0 ? nobodyNamed : names.join(', ');
+}
+
+function callVariables(line: PhoneLine, caller: string, webhookSecret: string): Record<string, string> {
+	return {
+		[receptionistVariables.companyName]: line.companyName,
+		[receptionistVariables.people]: peopleNamedOn(line),
+		[receptionistVariables.callerNumber]: caller,
+		[receptionistVariables.callKey]: callKeyFor(webhookSecret, line.id, new Date())
+	};
 }
 
 function callScriptIn(text: string): string | null {
@@ -37,10 +51,7 @@ export async function receptionistHandoverScript(service: SupabaseClient, line: 
 		direction: 'inbound',
 		conversation_initiation_client_data: {
 			conversation_config_override: { agent: { first_message: greetingFor(line, opening) } },
-			dynamic_variables: {
-				[receptionistVariables.companyName]: line.companyName,
-				[receptionistVariables.searchKey]: searchKeyFor(secrets.webhookSecret, line.id, new Date())
-			}
+			dynamic_variables: callVariables(line, caller, secrets.webhookSecret)
 		}
 	};
 	const answer = await askElevenLabs({ method: HttpMethods.post, path: registerCallPath, body, deadlineMilliseconds });
