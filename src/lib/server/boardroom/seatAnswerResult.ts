@@ -1,5 +1,5 @@
 import { fail } from '@sveltejs/kit';
-import type { SeatAnswer } from './steerOwnClaude';
+import type { SeatAnswer } from './seatAnswer';
 
 /** The status a meeting page's form gets back when the answer refuses what was asked. */
 export const refusedStatus = 400;

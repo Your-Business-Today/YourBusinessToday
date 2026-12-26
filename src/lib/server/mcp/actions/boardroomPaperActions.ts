@@ -23,7 +23,8 @@ export const boardroomPaperActions: McpAction[] = [
 			const draft = validateBoardroomPaper(input);
 			if (typeof draft === 'string') return draft;
 			const meetingCaller = { accountId: caller.accountId, now: new Date() };
-			return addBoardroomPaper(caller.supabase, organisation, readText(input, 'meetingId'), draft, meetingCaller);
+			const added = await addBoardroomPaper(caller.supabase, organisation, readText(input, 'meetingId'), draft, meetingCaller);
+			return added.answer;
 		}
 	}),
 	boardroomAction({
@@ -53,7 +54,8 @@ export const boardroomPaperActions: McpAction[] = [
 		inputSchema: paperSchema,
 		run: async (caller, input, organisation) => {
 			const meetingCaller = { accountId: caller.accountId, now: new Date() };
-			return recordBoardroomPaperUpload(caller.supabase, organisation, readText(input, 'paperId'), meetingCaller);
+			const recorded = await recordBoardroomPaperUpload(caller.supabase, organisation, readText(input, 'paperId'), meetingCaller);
+			return recorded.answer;
 		}
 	}),
 	boardroomAction({

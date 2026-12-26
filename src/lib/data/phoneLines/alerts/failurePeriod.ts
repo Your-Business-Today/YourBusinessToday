@@ -1,6 +1,6 @@
 import { addDays } from '$lib/data/calendarDays';
 import { isCalendarDate } from '$lib/data/calendarDate';
-import { momentOnUkClock } from '$lib/data/ukClock';
+import { ukMidnightOf } from '$lib/data/ukClock';
 import { callArchiveDays } from '../archivedCall';
 
 /** The days a failure summary covers, first to last inclusive on the UK clock, and the moments it starts and ends. */
@@ -11,14 +11,6 @@ export const failurePeriodQueryKeys = { firstDay: 'from', lastDay: 'to' } as con
 
 /** The days the summary covers when none are asked for: the last thirty, today among them. */
 export const defaultFailureDays = 30;
-
-const midnight = '00:00';
-
-function ukMidnightOf(day: string): string {
-	const moment = momentOnUkClock({ date: day, time: midnight });
-	if (moment === null) throw new Error(`No UK midnight on ${day}`);
-	return moment.toISOString();
-}
 
 function refusalOf(firstDay: string, lastDay: string, today: string): string | null {
 	if (!isCalendarDate(firstDay) || !isCalendarDate(lastDay)) return 'The first and last days are dates, such as 2026-11-01.';

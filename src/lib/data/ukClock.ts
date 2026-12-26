@@ -10,6 +10,8 @@ const londonClock = new Intl.DateTimeFormat('en-GB', {
 	hourCycle: 'h23'
 });
 
+const midnight = '00:00';
+
 /** A moment read on a UK clock: the calendar date as YYYY-MM-DD and the time of day as HH:MM. */
 export type UkClock = { date: string; time: string };
 
@@ -38,4 +40,11 @@ export function momentOnUkClock(clock: UkClock): Date | null {
 	const shown = ukClockAt(moment);
 	const isShownAsGiven = shown.date === clock.date && shown.time === clock.time;
 	return isShownAsGiven ? moment : null;
+}
+
+/** The moment the date given begins on a UK clock. */
+export function ukMidnightOf(date: string): string {
+	const moment = momentOnUkClock({ date, time: midnight });
+	if (moment === null) throw new Error(`No UK midnight on ${date}`);
+	return moment.toISOString();
 }

@@ -11,6 +11,7 @@ import {
 } from '$lib/data/boardroomMeeting';
 import { boardroomMeetingRefusals } from '$lib/data/boardroomMeetingRules';
 import { revisedNumbers, type AgendaChange } from '$lib/data/validateAgendaChange';
+import { kept, refused, type SeatAnswer } from './seatAnswer';
 import type { MeetingCaller } from './callBoardroomMeeting';
 import type { MeetingRecord } from '$lib/data/describeBoardroomMeeting';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
@@ -63,13 +64,13 @@ export async function changeBoardroomAgenda(
 	meetingId: string,
 	change: AgendaChange,
 	caller: MeetingCaller
-): Promise<string> {
+): Promise<SeatAnswer> {
 	const record = await getMeetingRecord(supabase, organisation.id, meetingId);
-	if (record === null) return boardroomMeetingRefusals.noSuchMeeting;
+	if (record === null) return refused(boardroomMeetingRefusals.noSuchMeeting);
 	const refusal = stageRefusal(record, change, caller.now);
-	if (refusal !== null) return refusal;
+	if (refusal !== null) return refused(refusal);
 	const revisionRefusal = await reviseStandingItems(supabase, record, change, caller);
-	if (revisionRefusal !== null) return revisionRefusal;
+	if (revisionRefusal !== null) return refused(revisionRefusal);
 	const isAnyOtherBusiness = meetingStage(record.meeting, caller.now) === meetingStages.open;
 	const placing = {
 		meetingId,
@@ -79,5 +80,5 @@ export async function changeBoardroomAgenda(
 	};
 	await insertAgendaItems(supabase, placing, change.add);
 	const meeting = await readBoardroomMeeting(supabase, organisation, meetingId, caller);
-	return [changedSentence, '', meeting].join('\n');
+	return kept([changedSentence, '', meeting].join('\n'));
 }

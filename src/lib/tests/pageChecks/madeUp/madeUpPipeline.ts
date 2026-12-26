@@ -32,7 +32,7 @@ const approach = {
 	company_number: madeUpPickedFirmNumber,
 	to_email: 'office@kestrel-lane.example.test',
 	subject: 'Your quotes',
-	body: 'Hello,\n\nI saw the farmhouse kitchen award. Well done.\n\nWe take the typing out of quotes. Would a short call help?\n\nNigel',
+	body: 'Hello,\n\nI saw the farmhouse kitchen award. Well done.\n\nWe take the typing out of quotes. Would a short call help?\n\nNigel Reilly\nYour Business Today',
 	state: approachStates.drafted,
 	drafted_at: '2026-12-11T09:00:00Z',
 	drafted_by: null,

@@ -63,7 +63,8 @@ export const boardroomMeetingActions: McpAction[] = [
 			const change = validateAgendaChange(input);
 			if (typeof change === 'string') return change;
 			const meetingCaller = { accountId: caller.accountId, now: new Date() };
-			return changeBoardroomAgenda(caller.supabase, organisation, readText(input, 'meetingId'), change, meetingCaller);
+			const changed = await changeBoardroomAgenda(caller.supabase, organisation, readText(input, 'meetingId'), change, meetingCaller);
+			return changed.answer;
 		}
 	})
 ];

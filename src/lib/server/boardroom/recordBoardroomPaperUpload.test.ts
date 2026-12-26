@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { recordBoardroomPaperUpload } from './recordBoardroomPaperUpload';
+import { refused } from './seatAnswer';
 import { boardPaperRefusals } from '$lib/data/boardroomPaperRules';
 import { paperLinkLapsed, paperNotArrived } from '$lib/data/describeBoardroomPaper';
 import { yourBusinessToday } from '$lib/data/boardroomMeeting.fixtures';
@@ -54,25 +55,28 @@ describe('recording a file sent to a granted link', () => {
 	});
 
 	it('keeps the paper at the size that actually arrived', async () => {
-		expect(await record()).toContain('2 KB');
+		const { answer, isKept } = await record();
+		expect(answer).toContain('2 KB');
+		expect(isKept).toBe(true);
 		expect(store.claims).toEqual([2048]);
 	});
 
 	it('says when nothing has arrived yet, and when the link lapsed unused', async () => {
 		store.arrivedSize = null;
-		expect(await record()).toBe(paperNotArrived);
-		expect(await record(theNextDay)).toBe(paperLinkLapsed);
+		expect(await record()).toEqual(refused(paperNotArrived));
+		expect(await record(theNextDay)).toEqual(refused(paperLinkLapsed));
 		expect(store.claims).toEqual([]);
 	});
 
 	it('keeps a file that arrived however late it is recorded', async () => {
-		expect(await record(theNextDay)).toContain('is kept with the meeting');
+		const { answer } = await record(theNextDay);
+		expect(answer).toContain('is kept with the meeting');
 	});
 
 	it('records only a file granted to the director asking', async () => {
-		expect(await record({ ...withinTheHour, accountId: 'jeremy' })).toBe(boardPaperRefusals.noSuchUpload);
+		expect(await record({ ...withinTheHour, accountId: 'jeremy' })).toEqual(refused(boardPaperRefusals.noSuchUpload));
 		store.paper = { ...grantedFile, kind: 'note', storagePath: null };
-		expect(await record()).toBe(boardPaperRefusals.noSuchUpload);
+		expect(await record()).toEqual(refused(boardPaperRefusals.noSuchUpload));
 		expect(store.claims).toEqual([]);
 	});
 });

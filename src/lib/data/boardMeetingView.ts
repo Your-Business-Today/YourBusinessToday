@@ -1,4 +1,4 @@
-import { directorsOnMeeting, meetingStage, nameOfSeat, standingAgenda, type AgendaItem, type MeetingStage } from './boardroomMeeting';
+import { directorsOnMeeting, meetingStage, meetingStages, nameOfSeat, standingAgenda, type AgendaItem, type AgendaPurpose, type MeetingStage } from './boardroomMeeting';
 import { agendaPurposeWords, type MeetingRecord } from './describeBoardroomMeeting';
 import { paperViewsOfItem, type BoardPaperView } from './boardPaperViews';
 import { itemBriefingViewOf, type ItemBriefingView } from './boardBriefViews';
@@ -7,7 +7,7 @@ import { heldPieceViewOf, ownClaudeViewOf, type HeldPieceView, type OwnClaudeVie
 import { itemDecisionViewOf, type ItemDecisionView } from './boardDecisionViews';
 import { itemActionsViewOf, type ItemActionsView } from './boardActionViews';
 import { decisionRuleSentence } from './describeDecisionRule';
-import { noMeetingDecisions } from './boardroomDecision';
+import { noMeetingDecisions, type DecisionRule } from './boardroomDecision';
 import { ukMeetingTime } from './ukMeetingTime';
 
 /** One item on the agenda as a meeting's page shows it, numbered as the directors' Claudes number it. */
@@ -15,7 +15,10 @@ export type BoardAgendaItemView = {
 	id: string;
 	number: number;
 	title: string;
+	purpose: AgendaPurpose;
 	purposeWords: string;
+	canRevise: boolean;
+	canAddPaper: boolean;
 	isAnyOtherBusiness: boolean;
 	papers: BoardPaperView[];
 	briefing: ItemBriefingView;
@@ -37,15 +40,20 @@ export type BoardMeetingView = {
 	agenda: BoardAgendaItemView[];
 	withdrawnTitles: string[];
 	ownClaude: OwnClaudeView | null;
+	decisionRule: DecisionRule;
 	decisionRuleWords: string;
 };
 
 function agendaItemView(record: MeetingRecord, item: AgendaItem, index: number, now: Date): BoardAgendaItemView {
+	const stage = meetingStage(record.meeting, now);
 	return {
 		id: item.id,
 		number: index + 1,
 		title: item.title,
+		purpose: item.purpose,
 		purposeWords: agendaPurposeWords[item.purpose],
+		canRevise: stage === meetingStages.called,
+		canAddPaper: stage !== meetingStages.closed,
 		isAnyOtherBusiness: item.isAnyOtherBusiness,
 		papers: paperViewsOfItem(record, item.id),
 		briefing: itemBriefingViewOf(record, item.id, now),
@@ -75,6 +83,7 @@ export function boardMeetingViewOf(record: MeetingRecord, now: Date): BoardMeeti
 		agenda,
 		withdrawnTitles: withdrawnTitlesOf(record.items),
 		ownClaude: ownClaudeViewOf(record, now),
+		decisionRule: ruleInForce,
 		decisionRuleWords: decisionRuleSentence(ruleInForce)
 	};
 }

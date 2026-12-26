@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { addBoardroomPaper } from './addBoardroomPaper';
+import { refused } from './seatAnswer';
 import { boardPaperRefusals } from '$lib/data/boardroomPaperRules';
 import { boardroomMeetingRefusals } from '$lib/data/boardroomMeetingRules';
 import {
@@ -43,7 +44,8 @@ describe('putting a paper on an agenda item', () => {
 	});
 
 	it('keeps a note on the item numbered as the agenda reads now, under the seat that added it', async () => {
-		const answer = await addPaper(accountsNote);
+		const { answer, upload } = await addPaper(accountsNote);
+		expect(upload).toBeNull();
 		expect(answer).toContain('is on item 2 (paper note-paper)');
 		expect(board.notes).toEqual([
 			{ meeting: calledMeeting, agendaItemId: 'item-3', seatId: 'nigels-seat', addedBy: 'nigel', title: 'Accounts' }
@@ -51,26 +53,27 @@ describe('putting a paper on an agenda item', () => {
 	});
 
 	it('grants a link for a file and says how to send it and record it', async () => {
-		const answer = await addPaper(accountsFile);
+		const { answer, upload } = await addPaper(accountsFile);
+		expect(upload).toMatchObject({ paperId: 'file-paper', uploadUrl: 'https://files.example/upload' });
 		expect(answer).toContain('https://files.example/upload');
 		expect(answer).toContain('record_board_paper_upload');
 		expect(board.grants).toHaveLength(1);
 	});
 
 	it('refuses a number not on the agenda, withdrawn items not counted', async () => {
-		expect(await addPaper({ ...accountsNote, itemNumber: 3 })).toBe(boardPaperRefusals.itemNotOnAgenda);
+		expect(await addPaper({ ...accountsNote, itemNumber: 3 })).toMatchObject(refused(boardPaperRefusals.itemNotOnAgenda));
 		expect(board.notes).toEqual([]);
 	});
 
 	it('refuses once the meeting has closed, and a meeting the organisation does not have', async () => {
 		board.record = { ...board.record!, meeting: { ...calledMeeting, closedAt: '2026-11-12T11:00:00Z' } };
-		expect(await addPaper(accountsFile)).toBe(boardPaperRefusals.meetingHasClosed);
+		expect(await addPaper(accountsFile)).toMatchObject(refused(boardPaperRefusals.meetingHasClosed));
 		board.record = null;
-		expect(await addPaper(accountsFile)).toBe(boardroomMeetingRefusals.noSuchMeeting);
+		expect(await addPaper(accountsFile)).toMatchObject(refused(boardroomMeetingRefusals.noSuchMeeting));
 		expect(board.grants).toEqual([]);
 	});
 
 	it('refuses anyone without a sitting seat on the board', async () => {
-		expect(await addPaper(accountsNote, { ...nigel, accountId: 'james' })).toBe(boardPaperRefusals.callerHasNoSeat);
+		expect(await addPaper(accountsNote, { ...nigel, accountId: 'james' })).toMatchObject(refused(boardPaperRefusals.callerHasNoSeat));
 	});
 });

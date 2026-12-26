@@ -1,11 +1,13 @@
 <script lang="ts">
 	import Badge from '$lib/components/site/Badge.svelte';
+	import AddPaperForm from './AddPaperForm.svelte';
 	import BoardPaperEntry from './BoardPaperEntry.svelte';
 	import AgendaItemBriefing from './AgendaItemBriefing.svelte';
 	import ItemRoomTalk from './ItemRoomTalk.svelte';
 	import HeldPieceCard from './HeldPieceCard.svelte';
 	import ItemDecision from './ItemDecision.svelte';
 	import ItemActions from './ItemActions.svelte';
+	import ReviseAgendaItem from './ReviseAgendaItem.svelte';
 	import type { BoardAgendaItemView } from '$lib/data/boardMeetingView';
 
 	let { item }: { item: BoardAgendaItemView } = $props();
@@ -22,12 +24,18 @@
 			<Badge label="Any other business" tone="warning" />
 		{/if}
 	</div>
+	{#if item.canRevise}
+		<ReviseAgendaItem {item} />
+	{/if}
 	{#if papers.length > 0}
 		<ul class="flex flex-col gap-3">
 			{#each papers as paper (paper.id)}
 				<BoardPaperEntry {paper} />
 			{/each}
 		</ul>
+	{/if}
+	{#if item.canAddPaper}
+		<AddPaperForm itemNumber={item.number} />
 	{/if}
 	<AgendaItemBriefing itemNumber={item.number} briefing={item.briefing} />
 	<ItemRoomTalk room={item.room} />

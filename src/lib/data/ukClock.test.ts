@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { momentOnUkClock, ukClockAt } from './ukClock';
+import { momentOnUkClock, ukClockAt, ukMidnightOf } from './ukClock';
 
 describe('ukClockAt', () => {
 	it('reads a summer moment an hour ahead of UTC', () => {
@@ -27,5 +27,12 @@ describe('momentOnUkClock', () => {
 
 	it('has no moment for a time the clocks going forward skip', () => {
 		expect(momentOnUkClock({ date: '2027-03-28', time: '01:30' })).toBeNull();
+	});
+});
+
+describe('ukMidnightOf', () => {
+	it('begins a summer day at eleven the night before on UTC, and a winter day at midnight', () => {
+		expect(ukMidnightOf('2026-07-01')).toBe('2026-06-30T23:00:00.000Z');
+		expect(ukMidnightOf('2026-12-01')).toBe('2026-12-01T00:00:00.000Z');
 	});
 });

@@ -1,13 +1,12 @@
-import { fail, type RequestEvent } from '@sveltejs/kit';
+import { fail } from '@sveltejs/kit';
 import { requireBoardroomDirector } from '$lib/server/auth/requireBoardroomDirector';
 import { supabaseServiceClient } from '$lib/server/payments/supabaseServiceClient';
 import { recordBoardAction } from './recordBoardAction';
 import { raiseActionsWhenAsked } from './raiseCarriedActions';
 import { answerOf, refusedStatus } from './seatAnswerResult';
+import type { MeetingPageEvent } from './meetingPageEvent';
 import { validateBoardAction } from '$lib/data/validateBoardAction';
 import { boardActionInputOf } from '$lib/data/boardActionForm';
-
-type MeetingPageEvent = RequestEvent<{ organisationId: string; meetingId: string }>;
 
 /** The meeting page's forms for the actions a meeting agrees: a director records one, or asks for those not on their board to be raised. */
 export const boardActionFormActions = {

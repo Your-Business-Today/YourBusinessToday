@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getReadyToApproach } from '$lib/server/pickedProspects/pickedProspectWriter';
-import { insertApproach } from './approachWriter';
-import { openBatchId } from './approachBatchWriter';
+import { insertApproach, openBatchId } from './draftedApproachWriter';
 import { readFirmsToCover } from '$lib/server/prospectLinks/readLinkGroups';
 import { researchGap } from '$lib/server/prospectResearch/researchGap';
 import { greetingRefusal } from '$lib/data/approaches/approachGreeting';

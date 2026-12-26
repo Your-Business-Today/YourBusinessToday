@@ -1,5 +1,6 @@
 <script lang="ts">
 	import DashboardPanel from '$lib/components/workspace/DashboardPanel.svelte';
+	import DecisionRuleForm from './DecisionRuleForm.svelte';
 	import type { BoardMeetingView } from '$lib/data/boardMeetingView';
 
 	let { meeting }: { meeting: BoardMeetingView } = $props();
@@ -22,4 +23,5 @@
 			</div>
 		{/each}
 	</dl>
+	<div class="mt-3"><DecisionRuleForm rule={meeting.decisionRule} /></div>
 </DashboardPanel>

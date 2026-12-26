@@ -3,7 +3,8 @@ export const boardMinutesFields = {
 	closeWithItemsWaiting: 'closeWithItemsWaiting',
 	version: 'version',
 	answer: 'answer',
-	changeWords: 'changeWords'
+	changeWords: 'changeWords',
+	words: 'words'
 } as const;
 
 const tickedValue = 'on';
@@ -19,4 +20,9 @@ export function minutesAnswerInputOf(formData: FormData): Record<string, unknown
 	const answer = String(formData.get(boardMinutesFields.answer) ?? '');
 	const changeWords = String(formData.get(boardMinutesFields.changeWords) ?? '');
 	return { version, answer, changeWords };
+}
+
+/** The minute-taker's own words, as the input write_board_minutes takes. */
+export function minutesWordsInputOf(formData: FormData): Record<string, unknown> {
+	return { words: String(formData.get(boardMinutesFields.words) ?? '') };
 }

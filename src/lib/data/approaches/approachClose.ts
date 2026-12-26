@@ -22,6 +22,20 @@ export function isSignOff(part: string): boolean {
 	return part.trim().startsWith(salesMeetingHost.name);
 }
 
+/** Where the close, the paragraph before the sign-off, stands among the parts, or null when there is none. */
+function closePositionIn(parts: string[]): number | null {
+	const positions = writtenPositions(parts);
+	const paragraphsBeforeTheSignOff = positions.findLastIndex((position) => isSignOff(parts[position]));
+	return paragraphsBeforeTheSignOff < fewestParagraphsBeforeTheSignOff ? null : positions[paragraphsBeforeTheSignOff - 1];
+}
+
+/** The close an email has now, or null when it has none that can be rewritten alone. */
+export function closeIn(body: string): string | null {
+	const parts = body.split(blankLineKept);
+	const position = closePositionIn(parts);
+	return position === null ? null : parts[position].trim();
+}
+
 /**
  * The body with its close, the paragraph before the sign-off, replaced and every other word kept as it was, lines
  * after the sign-off included; or the refusal when the close is not one paragraph or the body has no close before a
@@ -31,10 +45,8 @@ export function bodyWithClose(body: string, close: string): { body: string } | {
 	const newClose = close.trim();
 	if (newClose === '' || blankLine.test(newClose)) return { refusal: closeNotOneParagraph };
 	const parts = body.split(blankLineKept);
-	const positions = writtenPositions(parts);
-	const paragraphsBeforeTheSignOff = positions.findLastIndex((position) => isSignOff(parts[position]));
-	if (paragraphsBeforeTheSignOff < fewestParagraphsBeforeTheSignOff) return { refusal: noCloseToReplace };
-	const closePosition = positions[paragraphsBeforeTheSignOff - 1];
+	const closePosition = closePositionIn(parts);
+	if (closePosition === null) return { refusal: noCloseToReplace };
 	const kept = parts.map((part, index) => (index === closePosition ? newClose : part));
 	return { body: kept.join('') };
 }

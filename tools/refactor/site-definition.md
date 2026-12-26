@@ -1,8 +1,8 @@
 # Site definition
 
-Written on 2026-12-18 from the views themselves — by the widget identification or the code quality check, never by hand, so it is never stale. Each route is what a user sees there, in the widget notation; each component of the site is defined the same way.
+Written on 2026-12-25 from the views themselves — by the widget identification or the code quality check, never by hand, so it is never stale. Each route is what a user sees there, in the widget notation; each component of the site is defined the same way.
 
-**286 routes, 1589 components of the site, 14 catalogue widgets.** 1,924 widget usages and 0 pieces of markup written by hand where a widget should be, in 0 views; 0 content widgets draw their own box.
+**295 routes, 1620 components of the site, 14 catalogue widgets.** 1,993 widget usages and 0 pieces of markup written by hand where a widget should be, in 0 views; 0 content widgets draw their own box.
 
 **Notation.** `a, b` stacked top to bottom · `[ a b ]` side by side · `(3) a` three of them, `(n) a` one per item · `?when: a` shown on a condition · `( a | b )` one or the other · `Widget{ … }` a catalogue widget with its content · `Part=( … )` one of the site's own components opened out · `⚠table→RecordsTable` markup written by hand where the named widget should be.
 
@@ -41,7 +41,7 @@ Brand sheet: `docs/design/brand.md`, the site last checked against it never. 9 o
 `src/routes/[register=salesRegister]/[clientId]/+page.svelte`
 
 ```
-ClientHeader=( LineIcon, PageTitle, ClientPremises=( ?listedPage !== '': ListedWebsite ), ClientBroughtInByForm=( FormField{ BroughtInBySelect }, FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ) ), LeadTabs=( TabStrip ), FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), ?data.organisationId === null: OpenLeadOrganisationButton=( QuietActionButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ), FormErrorNote=( ?message !== null: StatusIcon ) ) ), CompanyJobAdverts=( FindJobAdvertsButton=( Modal{ AskClaudeToFindJobAdverts=( CopyTextButton ) } ), (n) JobAdvertRow ), CompanyProfileForm=( FormErrorNote=( ?message !== null: StatusIcon ), FormField, [ FormField CompanyPlaceFields=( (2) FormField ) FormField CompanyScaleFields=( (2) FormField ) ], CompanyNarrativeFields=( (2) FormField ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), ClientPeopleSection=( ClientPeopleActions=( ?canImportOfficers: SubmitButton=( ButtonState ) ), (n) PersonCard=( ?canInvite: SubmitButton=( ButtonState ), PersonFacts=( WarmthPill ), PersonLinkList=( [ (n) PersonLinkChip EmptyState ], SubmitButton ), PersonNoteTimeline=( ProseText, SubmitButton ) ), Modal{ NewContactForm=( (4) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ClientSetUpForm=( (2) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ?personBeingEdited !== null: PersonFieldsForm=( FormErrorNote=( ?message !== null: StatusIcon ), [ FormField ?contactId !== null: FormField (2) FormField PersonProfileFields=( (5) FormField ) ], SubmitButton=( ButtonState ) ) }, Modal{ ?personToApproach !== null: AskClaudeToDraftApproach=( CopyTextButton ) } ), NetworkSection=( ?connection.captureId !== null: CaptureSourceLink, ?route !== undefined: WarmestRouteSection=( ( (n) LineIcon, LineIcon ) ) ), CapturesSection, LeadConversationsSection=( LeadConversationTable=( RecordsTable{ (6) RecordsCell } ), Modal{ LeadConversationForm=( (6) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ?conversationBeingRead !== null: LeadConversationRead } ), PreOnboardingSection=( ?hasReplied: (n) PreOnboardingReplyPanel=( DashboardPanel{ Badge, ?hasAnswers: PreOnboardingAnswersList } ) ), LeadFirstTermsSection=( ?isShown: DashboardPanel, ?address !== null: FirstTermsLinkField=( FormField ), ?canMakeLink: MakeFirstTermsLinkButton=( QuietActionButton=( ButtonState, FormErrorNote ) ) ), LeadNoSection=( ?isShown: DashboardPanel, ?shownCertificate !== null: DeletionCertificate, ?canDelete: DeleteLeadDataButton=( DangerConfirmModal=( DangerConfirmForm ) ), ?isChoosing: RecordLeadNoForm=( (2) FormField, SubmitButton=( ButtonState ) ) ), FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ Button } ) } ), ClientGroupSection=( ?children.length > 0: StagePill, ?children.length === 0 && parent…: GroupUnderForm=( SubmitButton=( ButtonState ) ) ), ClientProjectsSection=( ClientProjectList, Modal{ AssignProjectForm=( FormField, (2) FormField, SubmitButton=( ButtonState ) ) } ), ClientContinuityCopySection=( [ (3) FormField ], SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), ClientSupportSection=( SupportTaskTable=( RecordsTable{ (4) RecordsCell } ) ), ClientObservations=( ?observations.length > 0: (n) ObservationRow ), ClientEventLedger=( EmptyState ), ClientDeletion=( DangerConfirmModal=( DangerConfirmForm=( FormErrorNote, SubmitButton ) ) )
+ClientHeader=( LineIcon, PageTitle, ClientPremises=( ?listedPage !== '': ListedWebsite ), ClientBroughtInByForm=( FormField{ BroughtInBySelect }, FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ) ), LeadTabs=( TabStrip ), FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), ?data.organisationId === null: OpenLeadOrganisationButton=( QuietActionButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ), FormErrorNote=( ?message !== null: StatusIcon ) ) ), CompanyJobAdverts=( FindJobAdvertsButton=( Modal{ AskClaudeToFindJobAdverts=( CopyTextButton ) } ), (n) JobAdvertRow ), CompanyProfileForm=( FormErrorNote=( ?message !== null: StatusIcon ), FormField, [ FormField CompanyPlaceFields=( (2) FormField ) FormField CompanyScaleFields=( (2) FormField ) ], CompanyNarrativeFields=( (2) FormField ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), ClientPeopleSection=( ClientPeopleActions=( ?canImportOfficers: SubmitButton=( ButtonState ) ), (n) PersonCard=( ?canInvite: SubmitButton=( ButtonState ), PersonFacts=( WarmthPill ), PersonLinkList=( [ (n) PersonLinkChip EmptyState ], SubmitButton ), PersonNoteTimeline=( ProseText, SubmitButton ) ), Modal{ NewContactForm=( (4) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ClientSetUpForm=( (2) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ?personBeingEdited !== null: PersonFieldsForm=( FormErrorNote=( ?message !== null: StatusIcon ), [ FormField ?contactId !== null: FormField (2) FormField PersonProfileFields=( (5) FormField ) ], SubmitButton=( ButtonState ) ) }, Modal{ ?personToApproach !== null: AskClaudeToDraftApproach=( CopyTextButton ) } ), NetworkSection=( ?connection.captureId !== null: CaptureSourceLink, ?route !== undefined: WarmestRouteSection=( ( (n) LineIcon, LineIcon ) ) ), CapturesSection, LeadConversationsSection=( LeadConversationTable=( RecordsTable{ (6) RecordsCell } ), Modal{ LeadConversationForm=( (6) FormField, SubmitButton=( ButtonState ) ) }, Modal{ ?conversationBeingRead !== null: LeadConversationRead } ), PreOnboardingSection=( ?hasReplied: (n) PreOnboardingReplyPanel=( DashboardPanel{ Badge, ?hasAnswers: PreOnboardingAnswersList } ) ), LeadFirstTermsSection=( ?isShown: DashboardPanel, ?address !== null: FirstTermsLinkField=( FormField ), ?canMakeLink: MakeFirstTermsLinkButton=( QuietActionButton=( ButtonState, FormErrorNote ) ) ), LeadNoSection=( ?isShown: DashboardPanel, ?shownCertificate !== null: DeletionCertificate, ?canDelete: DeleteLeadDataButton=( DangerConfirmModal=( DangerConfirmForm ) ), ?isChoosing: RecordLeadNoForm=( (2) FormField, SubmitButton=( ButtonState ) ) ), FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ [ ?email.tagId === null: Button Button ] } ) }, ?tagging !== undefined: TagEmailForm=( ?taggableEmails.length > 0: (n) TagEmailRow=( [ Button ?tracker.errorMessage !== null: FormErrorNote ] ) ) ), ClientGroupSection=( ?children.length > 0: StagePill, ?children.length === 0 && parent…: GroupUnderForm=( SubmitButton=( ButtonState ) ) ), ClientProjectsSection=( ClientProjectList, Modal{ AssignProjectForm=( FormField, (2) FormField, SubmitButton=( ButtonState ) ) } ), ClientContinuityCopySection=( [ (3) FormField ], SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), ClientSupportSection=( SupportTaskTable=( RecordsTable{ (4) RecordsCell } ) ), ClientObservations=( ?observations.length > 0: (n) ObservationRow ), ClientEventLedger=( EmptyState ), ClientDeletion=( DangerConfirmModal=( DangerConfirmForm=( FormErrorNote, SubmitButton ) ) )
 ```
 
 ### `/[register=salesRegister]/[clientId]/brain`
@@ -167,7 +167,7 @@ LineIcon, PageTitle, OrganisationPicker=( [ FormField Button ] ), ?picked !== nu
 `src/routes/admin/phone-lines/+page.svelte`
 
 ```
-PageTitle, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), ( ?lines as line (line.id): DashboardPanel{ PhoneLineDetails=( ?closures.length > 0: ClosureList=( SubmitButton=( ButtonState ) ), PutThroughList=( ?people.length === 0: EmptyState, SubmitButton=( ButtonState ) ) ), AgentGreetingState=( [ ?canPush: SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ] ), RingingForm=( FormField, [ (2) FormField ], FormField, [ (2) FormField ], SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) } | DashboardPanel{ EmptyState } ), DashboardPanel{ PhoneLineForm=( (6) FormField, SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) }, ?hasLines: ( DashboardPanel{ AgentPushList=( ?pushes.length === 0: EmptyState, ?push.outcome === null: AgentPushDecision=( [ (2) SubmitButton=( ButtonState ) ] ) ) }, DashboardPanel{ RecentCallsTable=( RecordsTable{ (6) RecordsCell } ) }, DashboardPanel{ PutThroughForm=( LineChoiceField=( FormField ), (3) FormField, SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) }, DashboardPanel{ ClosureForm=( LineChoiceField=( FormField ), (3) FormField, SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) }, DashboardPanel{ TeamMailboxForm=( LineChoiceField=( FormField ), (2) FormField, SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) } )
+PageTitle, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), ( ?lines as line (line.id): DashboardPanel{ PhoneLineDetails=( ?closures.length > 0: ClosureList=( SubmitButton=( ButtonState ) ), PutThroughList=( ?people.length === 0: EmptyState, SubmitButton=( ButtonState ) ) ), AgentGreetingState=( [ ?canPush: SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ] ), RingingForm=( FormField, [ (2) FormField ], (3) FormField, [ (2) FormField ], SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) } | DashboardPanel{ EmptyState } ), DashboardPanel{ PhoneLineForm=( (6) FormField, SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) }, ?hasLines: ( DashboardPanel{ AgentPushList=( ?pushes.length === 0: EmptyState, ?push.outcome === null: AgentPushDecision=( [ (2) SubmitButton=( ButtonState ) ] ) ) }, DashboardPanel{ RecentCallsTable=( RecordsTable{ (6) RecordsCell } ) }, DashboardPanel{ PutThroughForm=( LineChoiceField=( FormField ), (3) FormField, SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) }, DashboardPanel{ ClosureForm=( LineChoiceField=( FormField ), (3) FormField, SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) }, DashboardPanel{ TeamMailboxForm=( LineChoiceField=( FormField ), (2) FormField, SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) } )
 ```
 
 ### `/admin/stripe-payments`
@@ -842,6 +842,13 @@ WorkspaceHeader, DashboardPanel{ SkillSwapAdsTable=( RecordsTable{ (4) RecordsCe
 WorkspaceHeader, ?offerChoices.length > 0: SkillSwapOfferForm=( DashboardPanel{ TradingBusinessField=( FormField ), FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) } ), DashboardPanel{ SkillSwapOffersTable=( RecordsTable{ (3) RecordsCell, ?canAccept: RecordsCell{ AcceptOfferButton=( Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } } ) }
 ```
 
+### `/call-outs/[token]`
+`src/routes/call-outs/[token]/+page.svelte`
+
+```
+PageTitle, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), CallOutStepForms=( ?isOpen: ( ?isTheirs: Button | Button ), Button )
+```
+
 ### `/case-study`
 `src/routes/case-study/+page.svelte`
 
@@ -874,14 +881,14 @@ PageTitle, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: St
 `src/routes/clients/picked/[companyNumber]/+page.svelte`
 
 ```
-LineIcon, PageTitle, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), ?card !== null: DashboardPanel{ FirmCardView=( ResearchTools=( [ GoogleSearchMenu ?isResearching: CopyTextButton CopyTextButton ] ), TabStrip, ( ?selectedKey === cardTabKeys.ema…: CardEmail=( ?approach === null: AddAnythingBox=( (2) FormField, Button, FormErrorNote ), [ TestLabelModal=( ?isLabelled(testLabel): Badge, Button, Modal{ (2) FormField, FormErrorNote, [ Button SubmitButton ] } ) ChangeAddressModal=( Button, Modal{ FormField, FormErrorNote, [ Button SubmitButton ] } ) ], EmailFindingKey ) | ?selectedKey === cardTabKeys.dis…: CardDiscussion=( (n) DiscussionEntry, ?canPost: ( FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) ) | ?selectedKey === cardTabKeys.fin…: CardFinancials=( SummaryPoints ) | ?selectedKey === cardTabKeys.sum…: CardSummary=( ( ?hasSummary: SummaryPoints | ?isResearched: CopyTextButton ) ) | ?selectedKey === cardTabKeys.ref…: CardFindings=( CardFinding=( Button, FindingModal ), EmptyState, WarmestRouteSection=( ( (n) LineIcon, LineIcon ) ) ) | ?selectedKey === cardTabKeys.cha…: ChangesTable=( RecordsTable{ (3) RecordsCell } ) | CardPeopleAndNotes=( [ ( CardPeople, CardLinks=( Button, [ FormField Button ] ) ) CardContext=( ?hasBox: AddAnythingBox ) ], ?hasHistory: [ CardHistory ?awaitingReply !== null: ReplyForm=( (3) FormField, Button ) ] ) ) ) }, FirmActions=( [ ?isReady: Button ?canSkip: SkipFirmButton=( Button, Modal{ FormField, FormErrorNote=( ?message !== null: StatusIcon ), [ (2) Button ] } ) ] ), DashboardPanel{ PickedFirmDirectorsTable=( RecordsTable{ (2) RecordsCell, RecordsCell{ ?held === null: Button } } ) }
+LineIcon, PageTitle, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), ?card !== null: DashboardPanel{ FirmCardView=( ResearchTools=( [ GoogleSearchMenu ?isResearching: CopyTextButton CopyTextButton ] ), TabStrip, ( ?selectedKey === cardTabKeys.ema…: ( CardEmail=( ?approach === null: AddAnythingBox=( (2) FormField, Button, FormErrorNote ), [ ?isWaitingToGo(approach.state): PictureModal=( Button, Modal{ (3) FormField, FormErrorNote, [ Button SubmitButton ], ?picture !== null: TakeOutPictureForm } ) TestLabelModal=( ?isLabelled(testLabel): Badge, Button, Modal{ (2) FormField, FormErrorNote, [ Button SubmitButton ] } ) SendTestModal=( Button, Modal{ FormField, FormErrorNote, [ Button SubmitButton ] } ) ChangeAddressModal=( Button, Modal{ FormField, FormErrorNote, [ Button SubmitButton ] } ) ], EmailFindingKey, ?picture !== null && index === l…: EmailPicture, ?rewritableClose !== null: RewriteCloseModal=( Button, Modal{ (2) FormField, FormErrorNote, [ Button SubmitButton ] } ) ), ?isFollowedUp: FollowUps=( ?canWrite: FollowUpModal=( Button, Modal{ FormField, FormErrorNote, [ Button SubmitButton ] } ), ?canFollowUp && waiting !== null: ( Button, FormErrorNote=( ?message !== null: StatusIcon ) ) ) ) | ?selectedKey === cardTabKeys.dis…: CardDiscussion=( (n) DiscussionEntry, ?canPost: ( FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) ) | ?selectedKey === cardTabKeys.fin…: CardFinancials=( SummaryPoints ) | ?selectedKey === cardTabKeys.sum…: CardSummary=( ( ?hasSummary: SummaryPoints | ?isResearched: CopyTextButton ) ) | ?selectedKey === cardTabKeys.ref…: CardFindings=( CardFinding=( Button, FindingModal ), EmptyState, WarmestRouteSection=( ( (n) LineIcon, LineIcon ) ) ) | ?selectedKey === cardTabKeys.cha…: ChangesTable=( RecordsTable{ (3) RecordsCell } ) | CardPeopleAndNotes=( [ ( CardPeople, CardLinks=( Button, [ FormField Button ] ) ) CardContext=( ?hasBox: AddAnythingBox ) ], ?hasHistory: [ CardHistory ?awaitingReply !== null: ReplyForm=( (3) FormField, Button ) ] ) ) ) }, FirmActions=( [ ?isReady: Button ?canSkip: SkipFirmButton=( Button, Modal{ FormField, FormErrorNote=( ?message !== null: StatusIcon ), [ (2) Button ] } ) ] ), DashboardPanel{ PickedFirmDirectorsTable=( RecordsTable{ (2) RecordsCell, RecordsCell{ ?held === null: Button } } ) }
 ```
 
 ### `/clients/pipeline`
 `src/routes/clients/pipeline/+page.svelte`
 
 ```
-PipelineHeader=( [ PageTitle SalesSearchBox=( SubmitButton=( ButtonState ) ) HeldRepliesModal=( Button, Modal{ ?fromPeople.length === 0: EmptyState, (2) (n) HeldReplyRow=( [ FormField Button ] ) } ) TestResultsModal=( Button, Modal{ TestResultsTable=( RecordsTable{ (5) RecordsCell } ) } ) PickMoreProspectsForm=( Button ) ] ), FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), DashboardPanel{ ?narrowing !== null: PickedFromNote, StageChips, ?isReadyStage: SendingStrip=( [ [ (2) SendingFigure SendingFigure{ SendingFigure } ] ?roomToLineUp > 0: Button Button ], ?isShowingOptions: MoreSendingOptions=( ?goingToday > 0: SendTopNow=( SendingOptionRow{ Button }, DangerConfirmModal ), ?readyCount > roomToday: SendOverLimit=( SendingOptionRow{ Button }, DangerConfirmModal ), SendingPaceSetting=( SendingOptionRow{ [ FormField Button ] } ), AutomaticSendingSwitch=( SendingOptionRow{ ?isAdmin && isAutomatic: Button, ?isAdmin && !isAutomatic: Button }, DangerConfirmModal ) ) ), SummariseReadyPrompt=( ?batch.length > 0: CopyTextButton ), ?isResearchingStage: BatchResearchPrompt=( ?batchCount > 0: CopyTextButton ), ?isReadyStage || isResearchingSt…: PipelineFilters=( ?isFitShown || isCashShown: ?isFitShown: (n) CountedFilterChip, ?isCashShown: (n) CountedFilterChip ), ( ?stageRows.length === 0: EmptyState | ?rows.length === 0: EmptyState | ( ( ?isRankedList: ReadyRankingList=( ReadyRankingRow{ TabStrip, ?isTicking: TickedLineUpBar=( ?hasTicked: ( SendOnFields=( (2) FormField ), Button ), Button, ?!isAllTicked: Button ) } ) | PipelineFirmList ), PipelineReadingPanel=( ( ?card === null: EmptyState | ( [ CardTitle=( ?status !== null: Badge ) ?stepping !== null: FirmStepper=( [ ?previousHref === null: LineIcon LineIcon ?nextHref === null: LineIcon LineIcon ] ) ], ?ranking !== null: RankControls=( [ Button (2) Button{ ArrowIcon=( LineIcon ) } Button ] ), ?card.summary !== null: CardFit=( Badge ), FirmCardView=( ResearchTools=( [ GoogleSearchMenu ?isResearching: CopyTextButton CopyTextButton ] ), TabStrip, ( ?selectedKey === cardTabKeys.ema…: CardEmail=( ?approach === null: AddAnythingBox, [ TestLabelModal ChangeAddressModal ], EmailFindingKey ) | ?selectedKey === cardTabKeys.dis…: CardDiscussion=( (n) DiscussionEntry, ?canPost: ( FormField, Button, FormErrorNote ) ) | ?selectedKey === cardTabKeys.fin…: CardFinancials=( SummaryPoints ) | ?selectedKey === cardTabKeys.sum…: CardSummary=( ( ?hasSummary: SummaryPoints | ?isResearched: CopyTextButton ) ) | ?selectedKey === cardTabKeys.ref…: CardFindings=( CardFinding, EmptyState, WarmestRouteSection ) | ?selectedKey === cardTabKeys.cha…: ChangesTable=( RecordsTable{ (3) RecordsCell } ) | CardPeopleAndNotes=( [ ( CardPeople, CardLinks ) CardContext ], ?hasHistory: [ CardHistory ?awaitingReply !== null: ReplyForm ] ) ) ) ) ), ?ranking !== null: LineUpControls=( [ ?isLinedUp: Button Button ] ), FirmActions=( [ ?isReady: Button ?canSkip: SkipFirmButton=( Button, Modal{ FormField, FormErrorNote, [ (2) Button ] } ) ] ) ) ) ) }
+PipelineHeader=( [ PageTitle SalesSearchBox=( SubmitButton=( ButtonState ) ) HeldRepliesModal=( Button, Modal{ ?fromPeople.length === 0: EmptyState, (2) (n) HeldReplyRow=( [ FormField Button ] ) } ) TestResultsModal=( Button, Modal{ TestResultsTable=( RecordsTable{ (5) RecordsCell } ) } ) PickMoreProspectsForm=( Button ) ] ), FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), DashboardPanel{ ?narrowing !== null: PickedFromNote, StageChips, ?isReadyStage: SendingStrip=( [ [ (2) SendingFigure SendingFigure{ SendingFigure } ] ?roomToLineUp > 0: Button Button ], ?isShowingOptions: MoreSendingOptions=( ?goingToday > 0: SendTopNow=( SendingOptionRow{ Button }, DangerConfirmModal ), ?readyCount > roomToday: SendOverLimit=( SendingOptionRow{ Button }, DangerConfirmModal ), SendingPaceSetting=( SendingOptionRow{ [ FormField Button ] } ), AutomaticSendingSwitch=( SendingOptionRow{ ?isAdmin && isAutomatic: Button, ?isAdmin && !isAutomatic: Button }, DangerConfirmModal ) ) ), SummariseReadyPrompt=( ?batch.length > 0: CopyTextButton ), ?isResearchingStage: BatchResearchPrompt=( ?batchCount > 0: CopyTextButton ), ?isReadyStage || isResearchingSt…: PipelineFilters=( ?isFitShown || isCashShown: ?isFitShown: (n) CountedFilterChip, ?isCashShown: (n) CountedFilterChip ), ( ?stageRows.length === 0: EmptyState | ?rows.length === 0: EmptyState | ( ( ?isRankedList: ReadyRankingList=( ReadyRankingRow{ TabStrip, ?isTicking: TickedLineUpBar=( ?hasTicked: ( SendOnFields=( (2) FormField ), Button ), Button, ?!isAllTicked: Button ) } ) | PipelineFirmList ), PipelineReadingPanel=( ( ?card === null: EmptyState | ( [ CardTitle=( ?status !== null: Badge ) ?stepping !== null: FirmStepper=( [ ?previousHref === null: LineIcon LineIcon ?nextHref === null: LineIcon LineIcon ] ) ], ?ranking !== null: RankControls=( [ Button (2) Button{ ArrowIcon=( LineIcon ) } Button ] ), ?card.summary !== null: CardFit=( Badge ), FirmCardView=( ResearchTools=( [ GoogleSearchMenu ?isResearching: CopyTextButton CopyTextButton ] ), TabStrip, ( ?selectedKey === cardTabKeys.ema…: ( CardEmail=( ?approach === null: AddAnythingBox, [ ?isWaitingToGo(approach.state): PictureModal TestLabelModal SendTestModal ChangeAddressModal ], EmailFindingKey, ?picture !== null && index === l…: EmailPicture, ?rewritableClose !== null: RewriteCloseModal ), ?isFollowedUp: FollowUps=( ?canWrite: FollowUpModal, ?canFollowUp && waiting !== null: ( Button, FormErrorNote ) ) ) | ?selectedKey === cardTabKeys.dis…: CardDiscussion=( (n) DiscussionEntry, ?canPost: ( FormField, Button, FormErrorNote ) ) | ?selectedKey === cardTabKeys.fin…: CardFinancials=( SummaryPoints ) | ?selectedKey === cardTabKeys.sum…: CardSummary=( ( ?hasSummary: SummaryPoints | ?isResearched: CopyTextButton ) ) | ?selectedKey === cardTabKeys.ref…: CardFindings=( CardFinding, EmptyState, WarmestRouteSection ) | ?selectedKey === cardTabKeys.cha…: ChangesTable=( RecordsTable{ (3) RecordsCell } ) | CardPeopleAndNotes=( [ ( CardPeople, CardLinks ) CardContext ], ?hasHistory: [ CardHistory ?awaitingReply !== null: ReplyForm ] ) ) ) ) ), ?ranking !== null: LineUpControls=( [ ?isLinedUp: Button Button ] ), FirmActions=( [ ?isReady: Button ?canSkip: SkipFirmButton=( Button, Modal{ FormField, FormErrorNote, [ (2) Button ] } ) ] ) ) ) ) }
 ```
 
 ### `/clients/prospect`
@@ -989,6 +996,13 @@ SalesRegisterPage=( WorkspaceHeader, Button, SalesSearchBox=( SubmitButton=( But
 PageMeta, LinkPageProfile=( BrandWordmark, PageTitle ), LinkPageLinkList=( (n) LineIcon, LineIcon, EmptyState )
 ```
 
+### `/my-board`
+`src/routes/my-board/+page.svelte`
+
+```
+WorkspaceHeader, DashboardPanel{ MyBoardTable=( RecordsTable{ RecordsCell, RecordsCell{ Badge }, (2) RecordsCell } ) }
+```
+
 ### `/newsletter`
 `src/routes/newsletter/+page.svelte`
 
@@ -1035,7 +1049,7 @@ OrganisationsPageHeader=( WorkspaceHeader ){ FormOutcomeNote=( ( ?isRefused: For
 `src/routes/organisations/[organisationId=uuid]/+page.svelte`
 
 ```
-WorkspaceHeader, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), OrganisationOverviewTabs=( TabStrip, ( ?shownTab === organisationOvervi…: OrganisationPeoplePanel=( ?canManage: Button, DashboardPanel{ RecordsTable{ OrganisationMemberCells=( RecordsCell{ PersonLine }, RecordsCell{ Badge }, RecordsCell, ?canManage: RecordsCell{ Button }, Button ) } }, ?accountClosures.length > 0: AccountClosuresSection=( DashboardPanel{ (n) AccountClosureCard } ), Modal{ InviteMemberForm=( SmallCapsField, FormErrorNote, SubmitButton ) }, ?memberAwaitingRemoval !== null: DangerConfirmModal=( DangerConfirmForm ) ) | ?shownTab === organisationOvervi…: OrganisationDetailsPanel=( ?canManage: Button, [ (n) DashboardPanel{ OrganisationDetailList } OrganisationVatPanel=( DashboardPanel{ ?canManage: Button }, Modal{ OrganisationVatForm } ) OrganisationConnectorPanel=( DashboardPanel{ CopyTextButton } ) OrganisationConnectorsFound=( DashboardPanel{ RecordsTable{ (2) RecordsCell } } ) ], Modal{ OrganisationDetailsForm=( OrganisationDetailsFields, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi…: OrganisationModulesPanel=( DashboardPanel{ RecordsTable{ OrganisationModuleCells=( RecordsCell, RecordsCell{ Badge }, ?canSwitch: RecordsCell{ Button } ) } } ) | ?shownTab === organisationOvervi…: OrganisationDirectorsPanel=( ?canNameAnother: Button, DashboardPanel{ RecordsTable{ OrganisationDirectorCells=( RecordsCell{ PersonLine }, RecordsCell, ?canName: RecordsCell{ ?director.accountId !== null: Button } ) } }, Modal{ NameDirectorForm=( FormField, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi…: OrganisationBillingPanel=( Button, ( ?billing.schedules as schedule (…: BillingScheduleSection=( DashboardPanel{ BillingScheduleMenu, BillingScheduleLinesTable } ) | EmptyState ), ?billing.azureCost !== null: BilledAzureCostSection=( DashboardPanel{ [ ?hasReading && azureCost.isHalfO…: Badge Badge ] } ), ?serviceEnding !== null && hasSe…: ServiceEndConfirmationsSection=( DashboardPanel{ SubmitButton, (n) ServiceEndConfirmationCard } ), BilledInvoicesTable=( DashboardPanel{ RecordsTable{ (4) RecordsCell, RecordsCell{ Badge }, RecordsCell } } ), ?openForm !== null: Modal{ BillingScheduleForm=( BillingScheduleSettingsFields, BillingScheduleLineRows, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi…: OrganisationDataPanel=( Button, ?canDownload: Button, DashboardPanel, DashboardPanel{ RecordsTable{ OrganisationExportCells=( RecordsCell, RecordsCell{ PersonLine }, RecordsCell ) } } ) ) ), DangerConfirmModal=( DangerConfirmForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) )
+WorkspaceHeader, FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), OrganisationOverviewTabs=( TabStrip, ( ?shownTab === organisationOvervi…: OrganisationPeoplePanel=( ?canManage: Button, DashboardPanel{ RecordsTable{ OrganisationMemberCells=( RecordsCell{ PersonLine }, RecordsCell{ Badge }, RecordsCell, ?canManage: RecordsCell{ Button }, Button ) } }, ?accountClosures.length > 0: AccountClosuresSection=( DashboardPanel{ (n) AccountClosureCard } ), Modal{ InviteMemberForm=( SmallCapsField, FormErrorNote, SubmitButton ) }, ?memberAwaitingRemoval !== null: DangerConfirmModal=( DangerConfirmForm ) ) | ?shownTab === organisationOvervi…: OrganisationDetailsPanel=( ?canManage: Button, [ (n) DashboardPanel{ OrganisationDetailList } OrganisationVatPanel=( DashboardPanel{ ?canManage: Button }, Modal{ OrganisationVatForm } ) OrganisationConnectorPanel=( DashboardPanel{ CopyTextButton } ) OrganisationConnectorsFound=( DashboardPanel{ RecordsTable{ (2) RecordsCell } } ) ], Modal{ OrganisationDetailsForm=( OrganisationDetailsFields, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi…: OrganisationModulesPanel=( DashboardPanel{ RecordsTable{ OrganisationModuleCells=( RecordsCell, RecordsCell{ Badge }, ?canSwitch: RecordsCell{ Button } ) } } ) | ?shownTab === organisationOvervi…: OrganisationDirectorsPanel=( ?canNameAnother: Button, DashboardPanel{ RecordsTable{ OrganisationDirectorCells=( RecordsCell{ PersonLine }, RecordsCell, ?canName: RecordsCell{ ?director.accountId !== null: Button } ) } }, Modal{ NameDirectorForm=( FormField, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi…: OrganisationBillingPanel=( Button, ( ?billing.schedules as schedule (…: BillingScheduleSection=( DashboardPanel{ BillingScheduleMenu, BillingScheduleLinesTable } ) | EmptyState ), ?billing.azureCost !== null: BilledAzureCostSection=( DashboardPanel{ [ ?hasReading && azureCost.isHalfO…: Badge Badge ] } ), ?serviceEnding !== null && hasSe…: ServiceEndConfirmationsSection=( DashboardPanel{ SubmitButton, (n) ServiceEndConfirmationCard } ), BilledInvoicesTable=( DashboardPanel{ RecordsTable{ (4) RecordsCell, RecordsCell{ Badge }, RecordsCell } } ), ?openForm !== null: Modal{ BillingScheduleForm=( BillingScheduleSettingsFields, BillingScheduleLineRows, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi…: ReceptionistMinutesPanel=( ?canBuy || canAssign: ?canBuy && hasPrice: Button, ?canAssign: Button, DashboardPanel, DashboardPanel{ MinuteEntriesTable=( RecordsTable{ (4) RecordsCell } ) }, ?canBuy && hasPrice: Modal{ BuyMinutesForm=( FormField, FormErrorNote, SubmitButton ) }, ?canAssign: Modal{ AssignMinutesForm=( (2) FormField, FormErrorNote, SubmitButton ) } ) | ?shownTab === organisationOvervi…: OrganisationDataPanel=( Button, ?canDownload: Button, DashboardPanel, DashboardPanel{ RecordsTable{ OrganisationExportCells=( RecordsCell, RecordsCell{ PersonLine }, RecordsCell ) } } ) ) ), DangerConfirmModal=( DangerConfirmForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) )
 ```
 
 ### `/organisations/[organisationId=uuid]/boardroom`
@@ -1049,7 +1063,7 @@ WorkspaceHeader, DashboardPanel{ BoardMeetingsTable=( RecordsTable{ MeetingStage
 `src/routes/organisations/[organisationId=uuid]/boardroom/[meetingId]/+page.svelte`
 
 ```
-WorkspaceHeader{ MeetingStageBadge=( Badge ) }, ?minutes.isClosed: MeetingMinutesPanel=( DashboardPanel{ ?minutes.latestVersion !== null: Badge, CopyTextButton, ?minutes.canAnswer && minutes.la…: MinutesAnswerForm=( FormField, [ (2) Button ] ), (n) MinutesVersionEntry=( ?answers.length > 0: (n) MinutesAnswerEntry=( DirectorAnswerEntry ) ) } ), MeetingAgendaPanel=( DashboardPanel{ (n) AgendaItemEntry=( [ Badge ?item.isAnyOtherBusiness: Badge ], ?papers.length > 0: (n) BoardPaperEntry, AgendaItemBriefing=( ?ownBrief !== null: OwnBriefSummary, ?briefing.canBrief: BoardBriefForm ), ItemRoomTalk=( ?badge !== null: Badge, ?said.length > 0: (n) BoardContributionEntry ), ?item.held !== null: HeldPieceCard=( [ (2) Button ] ), ?item.decision !== null: ItemDecision=( Badge, ?answers.length > 0: (n) DecisionAnswerEntry, ?decision.canAnswer: DecisionAnswerForm ), ItemActions=( ?entries.length > 0 || actions.c…: ( ?entries.length > 0: (n) BoardActionEntry, ?actions.canRaiseAgain: Button ), ?actions.canRecord: BoardActionForm ) ), ?withdrawnTitles.length > 0: WithdrawnAgendaItems } ), ?close.canClose: MeetingClosePanel=( DashboardPanel{ Button } ), ?meeting.ownClaude !== null: OwnClaudePanel=( DashboardPanel{ [ Badge ?ownClaude.isAskingFirst: Badge ], ?ownClaude.canChange: ( [ (2) SeatSettingForm=( Button ) ], SteerNoteForm=( FormField, Button ) ), SteerNotesList } ), MeetingFactsPanel=( DashboardPanel )
+WorkspaceHeader{ MeetingStageBadge=( Badge ) }, ?minutes.isClosed: MeetingMinutesPanel=( DashboardPanel{ ?minutes.latestVersion !== null: Badge, CopyTextButton, WriteMinutesForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button ), ?minutes.canAnswer && minutes.la…: MinutesAnswerForm=( FormField, [ (2) Button ] ), (n) MinutesVersionEntry=( ?answers.length > 0: (n) MinutesAnswerEntry=( DirectorAnswerEntry ) ) } ), MeetingAgendaPanel=( DashboardPanel{ (n) AgendaItemEntry=( [ Badge ?item.isAnyOtherBusiness: Badge ], ?item.canRevise: ReviseAgendaItem=( RewordAgendaItemForm, FormErrorNote, Button ), ?papers.length > 0: (n) BoardPaperEntry, ?item.canAddPaper: AddPaperForm=( (3) FormField, FormErrorNote, Button ), AgendaItemBriefing=( ?ownBrief !== null: OwnBriefSummary, ?briefing.canBrief: BoardBriefForm ), ItemRoomTalk=( ?badge !== null: Badge, ?said.length > 0: (n) BoardContributionEntry ), ?item.held !== null: HeldPieceCard=( [ (2) Button ] ), ?item.decision !== null: ItemDecision=( Badge, ?answers.length > 0: (n) DecisionAnswerEntry, ?decision.canAnswer: DecisionAnswerForm ), ItemActions=( ?entries.length > 0 || actions.c…: ( ?entries.length > 0: (n) BoardActionEntry, ?actions.canRaiseAgain: Button ), ?actions.canRecord: BoardActionForm ) ), ?withdrawnTitles.length > 0: WithdrawnAgendaItems } ), ?close.canClose: MeetingClosePanel=( DashboardPanel{ Button } ), ?meeting.ownClaude !== null: OwnClaudePanel=( DashboardPanel{ [ Badge ?ownClaude.isAskingFirst: Badge ], ?ownClaude.canChange: ( [ (2) SeatSettingForm=( Button ) ], SteerNoteForm=( FormField, Button ) ), SteerNotesList } ), MeetingFactsPanel=( DashboardPanel{ DecisionRuleForm=( (3) FormField, FormErrorNote=( ?message !== null: StatusIcon ), Button ) } )
 ```
 
 ### `/organisations/[organisationId=uuid]/books`
@@ -1077,7 +1091,7 @@ WorkspaceHeader, DashboardPanel{ AgeBandTotals }, DashboardPanel{ AgedDebtsTable
 `src/routes/organisations/[organisationId=uuid]/books/aged-debts/[customerId=uuid]/+page.svelte`
 
 ```
-WorkspaceHeader, FlashMessage=( ?message !== undefined && messag…: StatusIcon ), DashboardPanel{ ChaseStandingsTable=( RecordsTable{ (5) RecordsCell, RecordsCell{ ChaseHoldForm=( ?hold === null: [ Button FormErrorNote=( ?message !== null: StatusIcon ) ], Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } } ) }, DashboardPanel{ ChaserList=( ?hasChasers: (n) ChaserCard=( [ (2) Button ], FormErrorNote=( ?message !== null: StatusIcon ) ) ) }, ?hasDebts: ( DashboardPanel{ WriteChaserForm=( ChaseInvoiceTicks, (4) FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) }, DashboardPanel{ RecordChaseForm=( ChaseInvoiceTicks, [ (2) FormField ], FormField, [ (3) FormField ], Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } ), DashboardPanel{ ChasesTable=( RecordsTable{ RecordsCell, ?customerNameOf !== null: RecordsCell, (7) RecordsCell } ) }, FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ Button } ) } )
+WorkspaceHeader, FlashMessage=( ?message !== undefined && messag…: StatusIcon ), DashboardPanel{ ChaseStandingsTable=( RecordsTable{ (5) RecordsCell, RecordsCell{ ChaseHoldForm=( ?hold === null: [ Button FormErrorNote=( ?message !== null: StatusIcon ) ], Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } } ) }, DashboardPanel{ ChaserList=( ?hasChasers: (n) ChaserCard=( [ (2) Button ], FormErrorNote=( ?message !== null: StatusIcon ) ) ) }, ?hasDebts: ( DashboardPanel{ WriteChaserForm=( ChaseInvoiceTicks, (4) FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) }, DashboardPanel{ RecordChaseForm=( ChaseInvoiceTicks, [ (2) FormField ], FormField, [ (3) FormField ], Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } ), DashboardPanel{ ChasesTable=( RecordsTable{ RecordsCell, ?customerNameOf !== null: RecordsCell, (7) RecordsCell } ) }, FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ [ ?email.tagId === null: Button Button ] } ) }, ?tagging !== undefined: TagEmailForm=( ?taggableEmails.length > 0: (n) TagEmailRow=( [ Button ?tracker.errorMessage !== null: FormErrorNote ] ) ) )
 ```
 
 ### `/organisations/[organisationId=uuid]/books/approvals`
@@ -1294,7 +1308,7 @@ WorkspaceHeader{ Button }, FlashMessage=( ?message !== undefined && messag…: S
 `src/routes/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]/+page.svelte`
 
 ```
-WorkspaceHeader, FlashMessage=( ?message !== undefined && messag…: StatusIcon ), DashboardPanel{ SupplierBillsTable=( RecordsTable{ (7) RecordsCell, RecordsCell{ BillDetailsCell=( Button, BillDetailsModal=( Modal{ BillFields, FormErrorNote, Button } ) ) } } ) }, DashboardPanel{ StatementsTable=( RecordsTable{ (3) RecordsCell } ) }, DashboardPanel{ FileStatementForm=( FormField, (n) StatementLineFields, [ ?canAddRow: Button Button ], FormErrorNote=( ?message !== null: StatusIcon ) ) }, ?isUnderCis: DashboardPanel{ CisStatementMonthsTable=( RecordsTable{ (4) RecordsCell } ) }, DashboardPanel{ CisSubcontractorForm=( [ (4) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) }, CisVerificationPanel=( DashboardPanel{ ?isWaitingForHmrc: BooksPressButton=( Button, FormErrorNote=( ?message !== null: StatusIcon ) ), ?canVerifyWithHmrc: VerifySubcontractorForm=( [ (4) FormField ?isPartnership: (2) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) } ), DashboardPanel{ SupplierSettingsForm=( [ SupplierGroupField=( FormField ) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) }, FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ Button } ) } )
+WorkspaceHeader, FlashMessage=( ?message !== undefined && messag…: StatusIcon ), DashboardPanel{ SupplierBillsTable=( RecordsTable{ (7) RecordsCell, RecordsCell{ BillDetailsCell=( Button, BillDetailsModal=( Modal{ BillFields, FormErrorNote, Button } ) ) } } ) }, DashboardPanel{ StatementsTable=( RecordsTable{ (3) RecordsCell } ) }, DashboardPanel{ FileStatementForm=( FormField, (n) StatementLineFields, [ ?canAddRow: Button Button ], FormErrorNote=( ?message !== null: StatusIcon ) ) }, ?isUnderCis: DashboardPanel{ CisStatementMonthsTable=( RecordsTable{ (4) RecordsCell } ) }, DashboardPanel{ CisSubcontractorForm=( [ (4) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) }, CisVerificationPanel=( DashboardPanel{ ?isWaitingForHmrc: BooksPressButton=( Button, FormErrorNote=( ?message !== null: StatusIcon ) ), ?canVerifyWithHmrc: VerifySubcontractorForm=( [ (4) FormField ?isPartnership: (2) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) } ), DashboardPanel{ SupplierSettingsForm=( [ SupplierGroupField=( FormField ) FormField FormErrorNote=( ?message !== null: StatusIcon ) Button ] ) }, FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ [ ?email.tagId === null: Button Button ] } ) }, ?tagging !== undefined: TagEmailForm=( ?taggableEmails.length > 0: (n) TagEmailRow=( [ Button ?tracker.errorMessage !== null: FormErrorNote ] ) ) )
 ```
 
 ### `/organisations/[organisationId=uuid]/books/suppliers/[supplierId=uuid]/cis/[taxMonth]`
@@ -1385,7 +1399,35 @@ WorkspaceHeader, DashboardPanel{ ChatbotQuestionsFilterForm=( (3) FormField, [ (
 `src/routes/organisations/[organisationId=uuid]/business-brain/pages/[pageId=uuid]/+page.svelte`
 
 ```
-WorkspaceHeader{ Badge }, BusinessBrainPageText=( DashboardPanel{ ProseText } ), BusinessBrainKeepingPanel=( DashboardPanel{ ( PageCheckForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ), PageRetireForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) ) } ), BusinessBrainSourcePanel=( DashboardPanel ), BusinessBrainFilesPanel=( DashboardPanel{ (n) BusinessBrainFileRow } ), BusinessBrainHistoryPanel=( DashboardPanel ), BusinessBrainLinksPanel=( DashboardPanel )
+WorkspaceHeader{ Badge }, BusinessBrainPageText=( DashboardPanel{ ProseText } ), BusinessBrainKeepingPanel=( DashboardPanel{ ( PageCheckForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ), PageRetireForm=( FormField, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) ) } ), BusinessBrainSourcePanel=( DashboardPanel ), BusinessBrainFilesPanel=( DashboardPanel{ (n) BusinessBrainFileRow } ), BusinessBrainHistoryPanel=( DashboardPanel ), BusinessBrainLinksPanel=( DashboardPanel ), FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ [ ?email.tagId === null: Button Button ] } ) }, ?tagging !== undefined: TagEmailForm=( ?taggableEmails.length > 0: (n) TagEmailRow=( [ Button ?tracker.errorMessage !== null: FormErrorNote ] ) ) )
+```
+
+### `/organisations/[organisationId=uuid]/calls`
+`src/routes/organisations/[organisationId=uuid]/calls/+page.svelte`
+
+```
+WorkspaceHeader, CallGapsNote, DashboardPanel{ RecordsTable{ (5) RecordsCell } }
+```
+
+### `/organisations/[organisationId=uuid]/calls/[callId=uuid]`
+`src/routes/organisations/[organisationId=uuid]/calls/[callId=uuid]/+page.svelte`
+
+```
+WorkspaceHeader{ HeaderFacts=( ?facts.length > 0: (n) HeaderFact=( LineIcon ) ) }, DashboardPanel{ CallDetailsList }, DashboardPanel
+```
+
+### `/organisations/[organisationId=uuid]/calls/failures`
+`src/routes/organisations/[organisationId=uuid]/calls/failures/+page.svelte`
+
+```
+WorkspaceHeader, CallGapsNote, CallFailureOverview=( (n) StatTile ), DashboardPanel{ FailureKindsTable=( RecordsTable{ (4) RecordsCell } ) }
+```
+
+### `/organisations/[organisationId=uuid]/calls/weekly`
+`src/routes/organisations/[organisationId=uuid]/calls/weekly/+page.svelte`
+
+```
+WorkspaceHeader, CallGapsNote, CallsAtAGlance=( (n) StatTile ), (2) DashboardPanel{ ReviewedCallsTable=( RecordsTable{ (4) RecordsCell } ) }, DashboardPanel{ AskedForTable=( RecordsTable{ (2) RecordsCell } ) }, DashboardPanel{ ReviewedCallsTable=( RecordsTable{ (4) RecordsCell } ) }, DashboardPanel
 ```
 
 ### `/organisations/[organisationId=uuid]/chat`
@@ -1490,7 +1532,7 @@ WorkspaceHeader, DocumentShelf=( ( ?shelves.length === 0: DocumentShelfEmpty | (
 `src/routes/organisations/[organisationId=uuid]/documents/[documentId=uuid]/+page.svelte`
 
 ```
-WorkspaceHeader, DocumentReading=( DocumentReaderBar=( LineIcon ), ( ?documentHtml !== null: DocumentProse | ?viewUrl !== null: DocumentFileView=( PageTitle ) ), [ DashboardPanel{ DocumentReviewList=( (n) DocumentReviewItem=( (n) ReviewedClauseItem ) ) } DashboardPanel{ DocumentVersionList } DashboardPanel{ DocumentInputList } DashboardPanel{ SendForSignature=( Modal{ SignerFields, (3) FormField, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) } ), DocumentSigningList=( (n) SigningRequestItem=( ?isOpen: SubmitButton, FormErrorNote, (n) SignerLine ) ) } ] )
+WorkspaceHeader, DocumentReading=( DocumentReaderBar=( LineIcon ), ( ?documentHtml !== null: DocumentProse | ?viewUrl !== null: DocumentFileView=( PageTitle ) ), [ DashboardPanel{ DocumentReviewList=( (n) DocumentReviewItem=( (n) ReviewedClauseItem ) ) } DashboardPanel{ DocumentVersionList } DashboardPanel{ DocumentInputList } DashboardPanel{ SendForSignature=( Modal{ SignerFields, (3) FormField, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) } ), DocumentSigningList=( (n) SigningRequestItem=( ?isOpen: SubmitButton, FormErrorNote, (n) SignerLine ) ) } ] ), FiledEmailsSection=( RecordsTable{ FiledEmailCells=( (4) RecordsCell, RecordsCell{ [ ?email.tagId === null: Button Button ] } ) }, ?tagging !== undefined: TagEmailForm=( ?taggableEmails.length > 0: (n) TagEmailRow=( [ Button ?tracker.errorMessage !== null: FormErrorNote ] ) ) )
 ```
 
 ### `/organisations/[organisationId=uuid]/documents/positions`
@@ -1507,11 +1549,25 @@ WorkspaceHeader, ContractPositionList=( DashboardPanel{ ( ?hasPositions: (n) Con
 WorkspaceHeader, OrganisationDomainBody=( ( ?!isBrainOpen: EmptyState | ?domain === null || cloud === nu…: EmptyState ), TabStrip, ( ?shownTab === domainTabKeys.cloud: DashboardPanel{ DomainWordCloud=( ?wordCount === 0: EmptyState, DomainCloudKey, ?chosenWord !== undefined: DomainCloudChosenThing=( Button ) ) } | ?shownTab === domainTabKeys.thin…: DomainThingsPane=( DashboardPanel{ DomainThingsTable=( RecordsTable{ (5) RecordsCell } ) }, ?openedThing !== undefined && th…: DomainThingPanels=( DashboardPanel{ DomainThingFacts, ?isEvent: DomainEventFacts }, ( ?isGroup: DashboardPanel{ DomainGroupMembersTable } | ?hasLifecycle: DashboardPanel{ DomainThingLifecycleTable } ), DashboardPanel{ DomainThingExamplesTable }, DashboardPanel{ DomainThingFieldsTable }, DashboardPanel{ DomainRulesTable }, DashboardPanel{ DomainThingStationsTable }, DashboardPanel{ DomainThingSourcesTable } ) ) | ?shownTab === domainTabKeys.rules: DashboardPanel{ DomainRulesTable=( RecordsTable{ (2) RecordsCell, RecordsCell{ DomainRulePlaces }, RecordsCell } ) } | ?shownTab === domainTabKeys.ques…: DashboardPanel{ DomainQuestionsTable=( RecordsTable{ (4) RecordsCell } ) } | DashboardPanel{ DomainWordsTable=( RecordsTable{ (2) RecordsCell, RecordsCell{ DomainWordNames }, (3) RecordsCell } ) } ) )
 ```
 
+### `/organisations/[organisationId=uuid]/inbox`
+`src/routes/organisations/[organisationId=uuid]/inbox/+page.svelte`
+
+```
+WorkspaceHeader, DashboardPanel{ RecordsTable{ (4) RecordsCell } }
+```
+
+### `/organisations/[organisationId=uuid]/inbox/[emailId=uuid]`
+`src/routes/organisations/[organisationId=uuid]/inbox/[emailId=uuid]/+page.svelte`
+
+```
+WorkspaceHeader{ HeaderFacts=( ?facts.length > 0: (n) HeaderFact=( LineIcon ) ) }, DashboardPanel, DashboardPanel{ EmailAttachmentsList }, DangerConfirmModal=( DangerConfirmForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) )
+```
+
 ### `/organisations/[organisationId=uuid]/mailboxes`
 `src/routes/organisations/[organisationId=uuid]/mailboxes/+page.svelte`
 
 ```
-WorkspaceHeader, MailHandlePanel=( DashboardPanel{ ( ?canManage: MailHandleForm=( FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) | ?isStaff: MailHandleForm=( FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) ) } ), DashboardPanel{ RecordsTable{ (2) RecordsCell } }, ?canManage: MailboxNameForm=( DashboardPanel{ FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) } )
+WorkspaceHeader, MailHandlePanel=( DashboardPanel{ ?canManage: MailHandleForm=( FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ), ?isStaff: MailHandleForm=( FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) ) } ), DashboardPanel{ RecordsTable{ (2) RecordsCell } }, ?canManage: MailboxNameForm=( DashboardPanel{ FormField, Button, FormErrorNote=( ?message !== null: StatusIcon ) } )
 ```
 
 ### `/organisations/[organisationId=uuid]/news`
@@ -1791,7 +1847,7 @@ ProjectPageHeader=( TabStrip, WorkspaceHeader{ ProjectStatusBadge=( Badge ) } ),
 `src/routes/projects/[projectId]/goals/[goalId]/+page.svelte`
 
 ```
-GoalDetailHeader=( WorkspaceHeader{ GoalStatusPill, HeaderFacts=( ?facts.length > 0: (n) HeaderFact=( LineIcon ) ) } ){ FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), GoalMeasurePanel=( DashboardPanel{ ProseText } ), GoalAutocompletePanel=( DashboardPanel{ ?canSwitch: SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ), FormErrorNote=( ?message !== null: StatusIcon ) } ), GoalTaskList=( DashboardPanel{ TaskLinkList=( TaskKindPill, EmptyState ) } ), ConversationThread=( DashboardPanel{ ConversationBaton=( ?stations.length > 0: BatonTrack=( (n) BatonStationNode ) ), (n) MessageRow=( ?handOff !== null: LineIcon, ProseText ), ConversationComposer=( FormErrorNote=( ?message !== null: StatusIcon ), [ HandOffPicker=( (2) FormField ) SubmitButton=( ButtonState ) ] ) } ), LifecyclePanel=( DashboardPanel{ (n) LifecycleStepItem=( [ ?branchAddress !== null: (2) LineIcon ?step.runUrl !== '': LineIcon ] ) } ), ConversationParticipantsPanel=( DashboardPanel{ (n) ParticipantChip=( LineIcon ), ?outsiders.length > 0: AddParticipantForm=( SubmitButton=( ButtonState ) ) } ), Modal{ EditGoalForm=( (2) SmallCapsField=( FormField ), [ SmallCapsField=( FormField ) GoalHorizonField=( SmallCapsField=( FormField ) ) PriorityField=( [ PriorityControls=( ArrowIcon, ?tracker.isSaving: WorkingSpinner ) FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ] ) ], FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) }, DangerConfirmModal=( DangerConfirmForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) ) }
+GoalDetailHeader=( WorkspaceHeader{ GoalStatusPill, HeaderFacts=( ?facts.length > 0: (n) HeaderFact=( LineIcon ) ) } ){ FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), GoalMeasurePanel=( DashboardPanel{ ProseText } ), ?data.canSeeAutocomplete: GoalAutocompletePanel=( DashboardPanel{ SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ), FormErrorNote=( ?message !== null: StatusIcon ) } ), GoalTaskList=( DashboardPanel{ TaskLinkList=( TaskKindPill, EmptyState ) } ), ConversationThread=( DashboardPanel{ ConversationBaton=( ?stations.length > 0: BatonTrack=( (n) BatonStationNode ) ), (n) MessageRow=( ?handOff !== null: LineIcon, ProseText ), ConversationComposer=( FormErrorNote=( ?message !== null: StatusIcon ), [ HandOffPicker=( (2) FormField ) SubmitButton=( ButtonState ) ] ) } ), LifecyclePanel=( DashboardPanel{ (n) LifecycleStepItem=( [ ?branchAddress !== null: (2) LineIcon ?step.runUrl !== '': LineIcon ] ) } ), ConversationParticipantsPanel=( DashboardPanel{ (n) ParticipantChip=( LineIcon ), ?outsiders.length > 0: AddParticipantForm=( SubmitButton=( ButtonState ) ) } ), Modal{ EditGoalForm=( (2) SmallCapsField=( FormField ), [ SmallCapsField=( FormField ) GoalHorizonField=( SmallCapsField=( FormField ) ) PriorityField=( [ PriorityControls=( ArrowIcon, ?tracker.isSaving: WorkingSpinner ) FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ] ) ], FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ) }, DangerConfirmModal=( DangerConfirmForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) ) }
 ```
 
 ### `/projects/[projectId]/legacy-data`
@@ -1861,7 +1917,7 @@ DeployNowButton=( [ ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedT
 `src/routes/projects/[projectId]/tasks/[taskId]/+page.svelte`
 
 ```
-TaskDetailHeader=( WorkspaceHeader{ TaskKindPill } ){ FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), TaskWorkLeftNote, TaskWaitingNote=( ?waitedFor !== null: TaskReferenceLink ), TaskStoryPanel=( DashboardPanel{ ?isSupportTask: SupportTaskFacts=( ?task.resolution !== '': ProseText ), ?task.details !== '': ProseText } ), ?isAwaitingResolution: ResolveSupportTaskForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), AcceptanceCriteriaSection=( DashboardPanel{ (n) CriterionRow=( [ ( ?tracker.isSaving: WorkingSpinner | ?criterion.isMet: LineIcon ) LineIcon ?tracker.errorMessage !== null: FormErrorNote=( ?message !== null: StatusIcon ) ] ) }, Modal{ SmallCapsField=( FormField ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) } ), SubtaskList=( DashboardPanel{ TaskLinkList=( TaskKindPill, EmptyState ) } ){ TaskSequencePanel=( DashboardPanel{ SequenceTrack=( (n) SequenceStepNode=( TaskReferenceLink{ ?look.isTicked: LineIcon }, TaskReferenceLink ) ) } ), TaskTodosPanel=( ?todos.length > 0: DashboardPanel, TodoStatusForm=( FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ), TodoDeleteButton=( [ ?tracker.isSaving: WorkingSpinner LineIcon ], FormErrorNote=( ?message !== null: StatusIcon ) ) ), ChecklistSection=( DashboardPanel{ (n) ChecklistPanel=( LineIcon, ?items.length > 0: (n) ChecklistItemRow=( [ ( ?tracker.isSaving: WorkingSpinner | ?item.isDone: LineIcon ) LineIcon ?tracker.errorMessage !== null: FormErrorNote ] ), AddChecklistItemForm=( SubmitButton, FormErrorNote ), RenameChecklistModal=( Modal{ SmallCapsField, FormErrorNote, SubmitButton } ), DangerConfirmModal=( DangerConfirmForm ) ) }, Modal{ SmallCapsField=( FormField ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) } ), TaskAttachmentsSection=( DashboardPanel{ (n) AttachmentRow=( [ AttachmentThumbnail=( ?isImage: ImageThumbnail ) LineIcon ], ?canPreview: AttachmentPreviewModal=( Modal ), DangerConfirmModal=( DangerConfirmForm ) ), ?errorMessage !== null: FormErrorNote=( ?message !== null: StatusIcon ) } ), ConversationThread=( DashboardPanel{ ConversationBaton=( ?stations.length > 0: BatonTrack=( (n) BatonStationNode ) ), (n) MessageRow=( ?handOff !== null: LineIcon, ProseText ), ConversationComposer=( FormErrorNote=( ?message !== null: StatusIcon ), [ HandOffPicker=( (2) FormField ) SubmitButton=( ButtonState ) ] ) } ) }, TaskAside=( TaskFactsPanel=( DashboardPanel{ PriorityMarkToggle=( ( ?tracker.isSaving: WorkingSpinner | LineIcon ) ), ?task.dueDate !== null: TaskDueDate, TaskAutocompleteFact=( TaskAutocompleteModal ) } ), TaskComplexityPanel=( DashboardPanel{ [ (3) TaskComplexityCount=( FormField ) ], FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) } ), TaskBranchPanel=( DashboardPanel{ TaskBranchLinks=( ( ?branchAddress === null: LineIcon | (2) LineIcon ), ?task.pullRequestUrl !== '': LineIcon ), ?isEditing: TaskBranchForm=( FormErrorNote, SubmitButton ) } ), LifecyclePanel=( DashboardPanel{ (n) LifecycleStepItem=( [ ?branchAddress !== null: (2) LineIcon ?step.runUrl !== '': LineIcon ] ) } ), ConversationParticipantsPanel=( DashboardPanel{ (n) ParticipantChip=( LineIcon ), ?outsiders.length > 0: AddParticipantForm=( SubmitButton ) } ) ), TaskPageModals=( Modal{ TaskEditForm=( (2) SmallCapsField=( FormField ), TaskStatusAndDueFields=( [ (2) SmallCapsField ] ), TaskPlanningFields=( [ (2) SmallCapsField ] ), TaskSequenceField=( SmallCapsField ), PriorityField=( [ PriorityControls FieldSaveState ] ), TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), TaskDepartmentField=( SmallCapsField ), TaskMoveFields=( SmallCapsField, SmallCapsField ), UserStoryFields=( ?isUserStory: [ (3) FormField ] ), TeamPickerFieldset, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) }, Modal{ NewTaskForm=( NewTaskFormShell=( NewTaskFormFooter ){ SmallCapsField=( FormField ), NewTaskDetailsField=( SmallCapsField ), NewTaskDueDateField=( SmallCapsField ), ?!isSubtask: NewTaskStoryFields, TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), ?canShareAcrossType && sharedTyp…: SharedFaultField, ?sequenceChoices.length > 0: TaskSequenceField=( SmallCapsField ) } ) }, DeleteTaskModal=( ( ?isTaskDone(task.status): Modal | DangerConfirmModal=( DangerConfirmForm ){ SmallCapsField=( FormField ) } ) ) ) }
+TaskDetailHeader=( WorkspaceHeader{ TaskKindPill } ){ FormOutcomeNote=( ( ?isRefused: FormErrorNote=( ?message !== null: StatusIcon ) | FlashMessage=( ?message !== undefined && messag…: StatusIcon ) ) ), TaskWorkLeftNote, TaskWaitingNote=( ?waitedFor !== null: TaskReferenceLink ), TaskStoryPanel=( DashboardPanel{ ?isSupportTask: SupportTaskFacts=( ?task.resolution !== '': ProseText ), ?task.details !== '': ProseText } ), ?isAwaitingResolution: ResolveSupportTaskForm=( FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) ), AcceptanceCriteriaSection=( DashboardPanel{ (n) CriterionRow=( [ ( ?tracker.isSaving: WorkingSpinner | ?criterion.isMet: LineIcon ) LineIcon ?tracker.errorMessage !== null: FormErrorNote=( ?message !== null: StatusIcon ) ] ) }, Modal{ SmallCapsField=( FormField ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) } ), SubtaskList=( DashboardPanel{ TaskLinkList=( TaskKindPill, EmptyState ) } ){ TaskSequencePanel=( DashboardPanel{ SequenceTrack=( (n) SequenceStepNode=( TaskReferenceLink{ ?look.isTicked: LineIcon }, TaskReferenceLink ) ) } ), TaskTodosPanel=( ?todos.length > 0: DashboardPanel, TodoStatusForm=( FieldSaveState=( [ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote ) ), TodoDeleteButton=( [ ?tracker.isSaving: WorkingSpinner LineIcon ], FormErrorNote=( ?message !== null: StatusIcon ) ) ), ChecklistSection=( DashboardPanel{ (n) ChecklistPanel=( LineIcon, ?items.length > 0: (n) ChecklistItemRow=( [ ( ?tracker.isSaving: WorkingSpinner | ?item.isDone: LineIcon ) LineIcon ?tracker.errorMessage !== null: FormErrorNote ] ), AddChecklistItemForm=( SubmitButton, FormErrorNote ), RenameChecklistModal=( Modal{ SmallCapsField, FormErrorNote, SubmitButton } ), DangerConfirmModal=( DangerConfirmForm ) ) }, Modal{ SmallCapsField=( FormField ), FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState=( ( ?isSaving: WorkingSpinner | ?isSaved: SavedTick ) ) ) } ), TaskAttachmentsSection=( DashboardPanel{ (n) AttachmentRow=( [ AttachmentThumbnail=( ?isImage: ImageThumbnail ) LineIcon ], ?canPreview: AttachmentPreviewModal=( Modal ), DangerConfirmModal=( DangerConfirmForm ) ), ?errorMessage !== null: FormErrorNote=( ?message !== null: StatusIcon ) } ), ConversationThread=( DashboardPanel{ ConversationBaton=( ?stations.length > 0: BatonTrack=( (n) BatonStationNode ) ), (n) MessageRow=( ?handOff !== null: LineIcon, ProseText ), ConversationComposer=( FormErrorNote=( ?message !== null: StatusIcon ), [ HandOffPicker=( (2) FormField ) SubmitButton=( ButtonState ) ] ) } ) }, TaskAside=( TaskFactsPanel=( DashboardPanel{ PriorityMarkToggle=( ( ?tracker.isSaving: WorkingSpinner | LineIcon ) ), ?task.dueDate !== null: TaskDueDate, ?canSeeAutocomplete: TaskAutocompleteFact=( TaskAutocompleteModal ) } ), TaskComplexityPanel=( DashboardPanel{ [ (3) TaskComplexityCount=( FormField ) ], FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) } ), TaskBranchPanel=( DashboardPanel{ TaskBranchLinks=( ( ?branchAddress === null: LineIcon | (2) LineIcon ), ?task.pullRequestUrl !== '': LineIcon ), ?isEditing: TaskBranchForm=( FormErrorNote, SubmitButton ) } ), LifecyclePanel=( DashboardPanel{ (n) LifecycleStepItem=( [ ?branchAddress !== null: (2) LineIcon ?step.runUrl !== '': LineIcon ] ) } ), ConversationParticipantsPanel=( DashboardPanel{ (n) ParticipantChip=( LineIcon ), ?outsiders.length > 0: AddParticipantForm=( SubmitButton ) } ) ), TaskPageModals=( Modal{ TaskEditForm=( (2) SmallCapsField=( FormField ), TaskStatusAndDueFields=( [ (2) SmallCapsField ] ), TaskPlanningFields=( [ (2) SmallCapsField ] ), TaskSequenceField=( SmallCapsField ), PriorityField=( [ PriorityControls FieldSaveState ] ), TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), TaskDepartmentField=( SmallCapsField ), TaskMoveFields=( SmallCapsField, SmallCapsField ), UserStoryFields=( ?isUserStory: [ (3) FormField ] ), TeamPickerFieldset, FormErrorNote=( ?message !== null: StatusIcon ), SubmitButton=( ButtonState ) ) }, Modal{ NewTaskForm=( NewTaskFormShell=( NewTaskFormFooter ){ SmallCapsField=( FormField ), NewTaskDetailsField=( SmallCapsField ), NewTaskDueDateField=( SmallCapsField ), ?!isSubtask: NewTaskStoryFields, TaskGoalAndKindFields=( [ SmallCapsField{ GoalSelectOptions } ?shouldOfferKind: SmallCapsField ] ), ?canShareAcrossType && sharedTyp…: SharedFaultField, ?sequenceChoices.length > 0: TaskSequenceField=( SmallCapsField ) } ) }, DeleteTaskModal=( ( ?isTaskDone(task.status): Modal | DangerConfirmModal=( DangerConfirmForm ){ SmallCapsField=( FormField ) } ) ) ) }
 ```
 
 ### `/projects/[projectId]/videos/[[library=videoLibrary]]`
@@ -2029,7 +2085,7 @@ PageTitle, [ (2) HelplineCard=( PhoneLink, SourceLine ) ], FreeHelpPanel
 `src/routes/waiting-on-you/+page.svelte`
 
 ```
-WorkspaceHeader, CompanyFilterChips, (n) WaitingGroupSection=( (n) WaitingPanelTable=( DashboardPanel{ RecordsTable{ (3) RecordsCell } } ) )
+WorkspaceHeader, CompanyFilterChips, (n) WaitingGroupSection=( (n) WaitingPanelTable=( DashboardPanel{ RecordsTable{ (3) RecordsCell, ?panel.canMarkSeen: RecordsCell{ SeenForm=( Button, FormErrorNote ) } }, ?canSeeEverything: SeenForm=( Button, FormErrorNote ) } ) )
 ```
 
 ### `/what-we-do`
@@ -2039,32 +2095,39 @@ WorkspaceHeader, CompanyFilterChips, (n) WaitingGroupSection=( (n) WaitingPanelT
 PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: SignalBadge ), DiscoveryCallButton=( ?hasCalendarIcon: LineIcon, LineIcon ) ), OfferTermsSection=( DiscoveryCallButton=( ?hasCalendarIcon: LineIcon, LineIcon ) ), DiscoveryCallSection=( DiscoveryCallButton=( ?hasCalendarIcon: LineIcon, LineIcon ) )
 ```
 
+### `/what-we-have-built`
+`src/routes/what-we-have-built/+page.svelte`
+
+```
+PageMeta, WhatWeHaveBuiltSection=( (n) BuiltProductCard ), DiscoveryCallSection=( DiscoveryCallButton=( ?hasCalendarIcon: LineIcon, LineIcon ) )
+```
+
 ## Components of the site
 
 | Component | Used by | Definition |
 | --- | --- | --- |
-| `RecordsCell` | 239 | — |
-| `FormErrorNote` | 183 | `?message !== null: StatusIcon` |
-| `SubmitButton` | 114 | `ButtonState` |
+| `RecordsCell` | 246 | — |
+| `FormErrorNote` | 198 | `?message !== null: StatusIcon` |
+| `SubmitButton` | 120 | `ButtonState` |
 | `LineIcon` | 71 | — |
 | `SmallCapsField` | 36 | `FormField` |
 | `FlashMessage` | 35 | `?message !== undefined && messag…: StatusIcon` |
-| `FormOutcomeNote` | 33 | `( ?isRefused: FormErrorNote \| FlashMessage )` |
-| `DangerConfirmModal` | 24 | `DangerConfirmForm` |
+| `FormOutcomeNote` | 34 | `( ?isRefused: FormErrorNote \| FlashMessage )` |
+| `DangerConfirmModal` | 25 | `DangerConfirmForm` |
 | `ProjectPageHeader` | 20 | `TabStrip, WorkspaceHeader{ ProjectStatusBadge }` |
 | `CopyTextButton` | 19 | — |
 | `BooksPressButton` | 17 | `Button, FormErrorNote` |
 | `ArchivedLabelledList` | 16 | — |
 | `SourceLine` | 15 | — |
+| `PageMeta` | 14 | — |
 | `ProseText` | 14 | — |
-| `PageMeta` | 13 | — |
+| `StatTile` | 13 | — |
 | `ArchiveNotArrived` | 12 | `DashboardPanel{ EmptyState }` |
-| `StatTile` | 11 | — |
+| `HeaderFacts` | 10 | `?facts.length > 0: (n) HeaderFact` |
 | `StatusIcon` | 9 | — |
 | `WorkingSpinner` | 9 | — |
 | `DevelopmentTabs` | 8 | `TabStrip` |
 | `DiscoveryCallButton` | 8 | `?hasCalendarIcon: LineIcon, LineIcon` |
-| `HeaderFacts` | 8 | `?facts.length > 0: (n) HeaderFact` |
 | `DisclosureMarker` | 7 | — |
 | `FieldSaveState` | 7 | `[ ?tracker.isSaving: WorkingSpinner ?tracker.isSaved: SavedTick ], FormErrorNote` |
 | `WidgetIcon` | 7 | — |
@@ -2077,6 +2140,8 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `BooksPeriodForm` | 5 | `Button` |
 | `ButtonState` | 5 | `( ?isSaving: WorkingSpinner \| ?isSaved: SavedTick )` |
 | `ChoiceChips` | 5 | — |
+| `DiscoveryCallSection` | 5 | `DiscoveryCallButton` |
+| `FiledEmailsSection` | 5 | `RecordsTable{ FiledEmailCells }, ?tagging !== undefined: TagEmailForm` |
 | `LeadWorkspaceHeader` | 5 | `WorkspaceHeader{ LeadTabs }` |
 | `LegalArticle` | 5 | `LegalSections` |
 | `PersonInitials` | 5 | — |
@@ -2091,7 +2156,6 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `ClaimList` | 4 | — |
 | `CountedFilterChip` | 4 | — |
 | `DeadlinesTabs` | 4 | `TabStrip` |
-| `DiscoveryCallSection` | 4 | `DiscoveryCallButton` |
 | `NavGroupHeading` | 4 | — |
 | `NoLeadOrganisation` | 4 | `EmptyState, [ OpenLeadOrganisationButton CopyTextButton ]` |
 | `PriorityControls` | 4 | `ArrowIcon, ?tracker.isSaving: WorkingSpinner` |
@@ -2104,11 +2168,11 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `ArrowIcon` | 3 | `LineIcon` |
 | `BillingScheduleLineRows` | 3 | `(n) BillingScheduleLineRow, Button` |
 | `BreachRuleNote` | 3 | — |
+| `CallGapsNote` | 3 | — |
 | `ConnectSection` | 3 | — |
 | `ContentStageBadge` | 3 | `Badge` |
 | `DocumentRow` | 3 | `[ DocumentNewVersion DocumentDetailsChange DocumentRemoval ]` |
 | `FamilyCommunicationsView` | 3 | `PageTitle, ( ?emails !== null: DashboardPanel{ TabStrip, FiledEmailsTable } \| DashboardPanel{ EmptyState } )` |
-| `FiledEmailsSection` | 3 | `RecordsTable{ FiledEmailCells }` |
 | `FormsAwaitingExport` | 3 | `DashboardPanel{ EmptyState }` |
 | `FormsSectionTabs` | 3 | `TabStrip` |
 | `HmrcPressForm` | 3 | `Button, FormErrorNote` |
@@ -2192,7 +2256,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `FigureTiles` | 2 | `(n) StatTile` |
 | `FiledEmailsTable` | 2 | `RecordsTable{ (2) RecordsCell, RecordsCell{ ?email.pathway !== '': Badge }, (3) RecordsCell }` |
 | `FirmActions` | 2 | `[ ?isReady: Button ?canSkip: SkipFirmButton ]` |
-| `FirmCardView` | 2 | `ResearchTools, TabStrip, ( ?selectedKey === cardTabKeys.ema…: CardEmail \| ?selectedKey === cardTabKeys.dis…: CardDiscussion \| ?selectedKey === cardTabKeys.fin…: CardFinancials \| ?selectedKey === cardTabKeys.sum…: CardSummary \| ?selectedKey === cardTabKeys.ref…: CardFindings \| ?selectedKey === cardTabKeys.cha…: ChangesTable \| CardPeopleAndNotes )` |
+| `FirmCardView` | 2 | `ResearchTools, TabStrip, ( ?selectedKey === cardTabKeys.ema…: ( CardEmail, ?isFollowedUp: FollowUps ) \| ?selectedKey === cardTabKeys.dis…: CardDiscussion \| ?selectedKey === cardTabKeys.fin…: CardFinancials \| ?selectedKey === cardTabKeys.sum…: CardSummary \| ?selectedKey === cardTabKeys.ref…: CardFindings \| ?selectedKey === cardTabKeys.cha…: ChangesTable \| CardPeopleAndNotes )` |
 | `FirstTermsWording` | 2 | — |
 | `ForecastAgainstActualTable` | 2 | `RecordsTable{ (6) RecordsCell }` |
 | `FormFileList` | 2 | — |
@@ -2312,6 +2376,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `AddGoalForm` | 1 | `(2) SmallCapsField, GoalHorizonField, FormErrorNote, SubmitButton` |
 | `AddLeadForm` | 1 | `( ?leadKind === leadKinds.person: AddPersonForm \| ( BroughtInBySelect, SubmitButton ) )` |
 | `AddLedgerAccountModal` | 1 | `Modal{ (3) FormField, FormErrorNote, Button }` |
+| `AddPaperForm` | 1 | `(3) FormField, FormErrorNote, Button` |
 | `AddParticipantForm` | 1 | `SubmitButton` |
 | `AddPersonForm` | 1 | `SubmitButton` |
 | `AddStaffPanel` | 1 | `DashboardPanel{ StaffLoginField, StaffDetailsFields, StaffContactFields, Button }` |
@@ -2324,7 +2389,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `AgeBandTotals` | 1 | — |
 | `AgedDebtsTable` | 1 | `RecordsTable{ RecordsCell, (n) RecordsCell, (2) RecordsCell }` |
 | `AgendaItemBriefing` | 1 | `?ownBrief !== null: OwnBriefSummary, ?briefing.canBrief: BoardBriefForm` |
-| `AgendaItemEntry` | 1 | `[ Badge ?item.isAnyOtherBusiness: Badge ], ?papers.length > 0: (n) BoardPaperEntry, AgendaItemBriefing, ItemRoomTalk, ?item.held !== null: HeldPieceCard, ?item.decision !== null: ItemDecision, ItemActions` |
+| `AgendaItemEntry` | 1 | `[ Badge ?item.isAnyOtherBusiness: Badge ], ?item.canRevise: ReviseAgendaItem, ?papers.length > 0: (n) BoardPaperEntry, ?item.canAddPaper: AddPaperForm, AgendaItemBriefing, ItemRoomTalk, ?item.held !== null: HeldPieceCard, ?item.decision !== null: ItemDecision, ItemActions` |
 | `AgendaItemFields` | 1 | `FormField, [ FormField ?canRemove: Button ]` |
 | `AgentGreetingState` | 1 | `[ ?canPush: SubmitButton SubmitButton ]` |
 | `AgentPushDecision` | 1 | `[ (2) SubmitButton ]` |
@@ -2366,6 +2431,8 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `AskClaudeToFindJobAdverts` | 1 | `CopyTextButton` |
 | `AskClaudeToResearch` | 1 | `?clientId === null: FormField, CopyTextButton` |
 | `AskClaudeToResearchPerson` | 1 | `CopyTextButton` |
+| `AskedForTable` | 1 | `RecordsTable{ (2) RecordsCell }` |
+| `AssignMinutesForm` | 1 | `(2) FormField, FormErrorNote, SubmitButton` |
 | `AssignProjectForm` | 1 | `FormField, (2) FormField, SubmitButton` |
 | `AssignedElsewhereNote` | 1 | — |
 | `AssignedToYouNote` | 1 | — |
@@ -2470,6 +2537,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `BuildingControlCasePanel` | 1 | `DashboardPanel{ Badge, ArchivedLabelledList }` |
 | `BuildingControlView` | 1 | `PageTitle, ( ?activeCase === null: DashboardPanel \| ( BuildingControlCasePanel, CaseDocuments, DashboardPanel{ InspectionsTable } ) )` |
 | `BuiltForSection` | 1 | `(n) ClientBusinessCard` |
+| `BuiltProductCard` | 1 | — |
 | `BusinessBrainFileRow` | 1 | — |
 | `BusinessBrainFilesPanel` | 1 | `DashboardPanel{ (n) BusinessBrainFileRow }` |
 | `BusinessBrainFilesTable` | 1 | `RecordsTable{ RecordsCell, RecordsCell{ ( ?file.isNamedByPage: Badge \| Badge ) }, (2) RecordsCell }` |
@@ -2481,17 +2549,22 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `BusinessProfilePublishing` | 1 | `[ Button FormErrorNote ]` |
 | `BusinessSearchForm` | 1 | `[ (2) FormField Button ]` |
 | `BusinessesFoundTable` | 1 | `RecordsTable{ (4) RecordsCell }` |
+| `BuyMinutesForm` | 1 | `FormField, FormErrorNote, SubmitButton` |
 | `CalculatorHero` | 1 | `HeroIllustration` |
 | `CalculatorSubNavigation` | 1 | — |
 | `CalendarDayCell` | 1 | `(n) CalendarEntryLink` |
 | `CalendarGrid` | 1 | `(n) CalendarDayCell` |
 | `CalendarNavigation` | 1 | `[ Button{ LineIcon } Button Button{ LineIcon } ]` |
+| `CallDetailsList` | 1 | — |
+| `CallFailureOverview` | 1 | `(n) StatTile` |
 | `CallMeetingPanel` | 1 | `DashboardPanel{ [ (2) FormField ], FormField, (n) AgendaItemFields, [ (2) Button ] }` |
+| `CallOutStepForms` | 1 | `?isOpen: ( ?isTheirs: Button \| Button ), Button` |
+| `CallsAtAGlance` | 1 | `(n) StatTile` |
 | `CampaignAudienceTable` | 1 | `RecordsTable{ (4) RecordsCell }` |
 | `CampaignFigureTiles` | 1 | `[ (6) StatTile ]` |
 | `CardContext` | 1 | `?hasBox: AddAnythingBox` |
 | `CardDiscussion` | 1 | `(n) DiscussionEntry, ?canPost: ( FormField, Button, FormErrorNote )` |
-| `CardEmail` | 1 | `?approach === null: AddAnythingBox, [ TestLabelModal ChangeAddressModal ], EmailFindingKey` |
+| `CardEmail` | 1 | `?approach === null: AddAnythingBox, [ ?isWaitingToGo(approach.state): PictureModal TestLabelModal SendTestModal ChangeAddressModal ], EmailFindingKey, ?picture !== null && index === l…: EmailPicture, ?rewritableClose !== null: RewriteCloseModal` |
 | `CardFinancials` | 1 | `SummaryPoints` |
 | `CardFinding` | 1 | `Button, FindingModal` |
 | `CardFindings` | 1 | `CardFinding, EmptyState, WarmestRouteSection` |
@@ -2689,6 +2762,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `DeadlinesEmailSent` | 1 | — |
 | `DecisionAnswerEntry` | 1 | `DirectorAnswerEntry` |
 | `DecisionAnswerForm` | 1 | `FormField, [ (3) Button ]` |
+| `DecisionRuleForm` | 1 | `(3) FormField, FormErrorNote, Button` |
 | `DeclineForm` | 1 | `FormField, FormErrorNote, SubmitButton` |
 | `DefectView` | 1 | `PageTitle, Badge, DashboardPanel{ ArchivedLabelledList }` |
 | `DefectsTable` | 1 | `RecordsTable{ (6) RecordsCell, RecordsCell{ Badge } }` |
@@ -2760,8 +2834,10 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `EarningsForm` | 1 | `EarningTypeTiles, ?form.isEmployed: BigAmountField, ?form.isSelfEmployed: SelfEmploymentFields, TaxRegionField, MoreAccurateOptions` |
 | `EditGoalForm` | 1 | `(2) SmallCapsField, [ SmallCapsField GoalHorizonField PriorityField ], FormErrorNote, SubmitButton` |
 | `EditStaffPanel` | 1 | `DashboardPanel{ ?hasNoLogin: StaffLoginField, StaffDetailsFields, StaffContactFields, Button }` |
+| `EmailAttachmentsList` | 1 | — |
 | `EmailFindingKey` | 1 | — |
 | `EmailPasswordForm` | 1 | `(2) SmallCapsField, FormErrorNote, SubmitButton` |
+| `EmailPicture` | 1 | — |
 | `EmergencyContactCard` | 1 | — |
 | `EmergencyContactList` | 1 | `?contacts.length === 0: EmptyState, ?contacts.length > 0: (n) EmergencyContactCard` |
 | `EmptyTakeHome` | 1 | — |
@@ -2783,11 +2859,12 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `ExtractionNotes` | 1 | — |
 | `ExtractionSections` | 1 | `ExtractionDimensions, ExtractionNotes, ExtractionShapes` |
 | `ExtractionShapes` | 1 | `RecordsTable{ (6) RecordsCell }` |
+| `FailureKindsTable` | 1 | `RecordsTable{ (4) RecordsCell }` |
 | `FigureBasisList` | 1 | `(n) Badge` |
 | `FigureSources` | 1 | `LineIcon` |
 | `FilePayFiguresForm` | 1 | `(n) PersonPayFields, FormField, Button` |
 | `FileStatementForm` | 1 | `FormField, (n) StatementLineFields, [ ?canAddRow: Button Button ], FormErrorNote` |
-| `FiledEmailCells` | 1 | `(4) RecordsCell, RecordsCell{ Button }` |
+| `FiledEmailCells` | 1 | `(4) RecordsCell, RecordsCell{ [ ?email.tagId === null: Button Button ] }` |
 | `FiledVatReturnsTable` | 1 | `RecordsTable{ (4) RecordsCell }` |
 | `FinalisePeriodForm` | 1 | `[ (2) FormField Button ]` |
 | `FinancialsFigureCell` | 1 | `RecordsCell` |
@@ -2805,7 +2882,9 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `FirmsTable` | 1 | `RecordsTable{ RecordsCell, RecordsCell{ Badge }, RecordsCell{ (n) Badge }, (2) RecordsCell, RecordsCell{ Badge } }` |
 | `FirstTermsAcceptanceForm` | 1 | `(2) FormField, Button` |
 | `FirstTermsLinkField` | 1 | `FormField` |
+| `FollowUpModal` | 1 | `Button, Modal{ FormField, FormErrorNote, [ Button SubmitButton ] }` |
 | `FollowUpRow` | 1 | — |
+| `FollowUps` | 1 | `?canWrite: FollowUpModal, ?canFollowUp && waiting !== null: ( Button, FormErrorNote )` |
 | `FollowUpsPanel` | 1 | `DashboardPanel{ (n) FollowUpRow }` |
 | `FormAnswerList` | 1 | `?line.table !== null && line.has…: FormAnswerTableView, ?line.hasFiles: FormFileList` |
 | `FormAnswerTableView` | 1 | `RecordsTable{ (n) RecordsCell }` |
@@ -2829,7 +2908,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `FrameStepNumber` | 1 | — |
 | `FrameTopBar` | 1 | `[ MobileMenuButton ?outboxSentCount !== null: OutboxMailIcon NotificationsBell FrameMenu NavigationProgressLine ]` |
 | `FreeHelpPanel` | 1 | — |
-| `GoalAutocompletePanel` | 1 | `DashboardPanel{ ?canSwitch: SubmitButton, FormErrorNote }` |
+| `GoalAutocompletePanel` | 1 | `DashboardPanel{ SubmitButton, FormErrorNote }` |
 | `GoalDetailHeader` | 1 | `WorkspaceHeader{ GoalStatusPill, HeaderFacts }` |
 | `GoalList` | 1 | `( ?goalSummaries as goalSummary, g…: GoalRow \| EmptyState )` |
 | `GoalMeasurePanel` | 1 | `DashboardPanel{ ProseText }` |
@@ -2977,7 +3056,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `LoansTable` | 1 | `RecordsTable{ (4) RecordsCell }` |
 | `LostSecondStepForm` | 1 | `SubmitButton` |
 | `MailHandleForm` | 1 | `FormField, Button, FormErrorNote` |
-| `MailHandlePanel` | 1 | `DashboardPanel{ ( ?canManage: MailHandleForm \| ?isStaff: MailHandleForm ) }` |
+| `MailHandlePanel` | 1 | `DashboardPanel{ ?canManage: MailHandleForm, ?isStaff: MailHandleForm }` |
 | `MailboxNameForm` | 1 | `DashboardPanel{ FormField, Button, FormErrorNote }` |
 | `MailshotHistoryTable` | 1 | `RecordsTable{ (4) RecordsCell }` |
 | `MailshotPanel` | 1 | `DashboardPanel{ MailshotHistoryTable }` |
@@ -3007,12 +3086,13 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `MeetingAgendaPanel` | 1 | `DashboardPanel{ (n) AgendaItemEntry, ?withdrawnTitles.length > 0: WithdrawnAgendaItems }` |
 | `MeetingClosePanel` | 1 | `DashboardPanel{ Button }` |
 | `MeetingDayOptions` | 1 | — |
-| `MeetingFactsPanel` | 1 | `DashboardPanel` |
-| `MeetingMinutesPanel` | 1 | `DashboardPanel{ ?minutes.latestVersion !== null: Badge, CopyTextButton, ?minutes.canAnswer && minutes.la…: MinutesAnswerForm, (n) MinutesVersionEntry }` |
+| `MeetingFactsPanel` | 1 | `DashboardPanel{ DecisionRuleForm }` |
+| `MeetingMinutesPanel` | 1 | `DashboardPanel{ ?minutes.latestVersion !== null: Badge, CopyTextButton, WriteMinutesForm, ?minutes.canAnswer && minutes.la…: MinutesAnswerForm, (n) MinutesVersionEntry }` |
 | `MeetingSummary` | 1 | — |
 | `MessageRow` | 1 | `?handOff !== null: LineIcon, ProseText` |
 | `MileageAndHomeFields` | 1 | `[ (2) FormField ], ?form.vehicleType !== vehicleTyp…: PeriodAmountField` |
 | `MilesField` | 1 | `FormField, SourceLine` |
+| `MinuteEntriesTable` | 1 | `RecordsTable{ (4) RecordsCell }` |
 | `MinutesAnswerEntry` | 1 | `DirectorAnswerEntry` |
 | `MinutesAnswerForm` | 1 | `FormField, [ (2) Button ]` |
 | `MinutesVersionEntry` | 1 | `?answers.length > 0: (n) MinutesAnswerEntry` |
@@ -3028,6 +3108,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `MoreAccurateOptions` | 1 | `DisclosureMarker, PensionField, StudentLoanFields, ?form.isEmployed: PeriodAmountField, ?form.isSelfEmployed: MileageAndHomeFields` |
 | `MoreSendingOptions` | 1 | `?goingToday > 0: SendTopNow, ?readyCount > roomToday: SendOverLimit, SendingPaceSetting, AutomaticSendingSwitch` |
 | `MoveProjectForm` | 1 | `FormField, IdeaCategoryField, FormErrorNote, Button` |
+| `MyBoardTable` | 1 | `RecordsTable{ RecordsCell, RecordsCell{ Badge }, (2) RecordsCell }` |
 | `NameDirectorForm` | 1 | `FormField, FormErrorNote, SubmitButton` |
 | `NewBillingScheduleForm` | 1 | `BillingCustomerField, BillingScheduleSettingsFields, BillingScheduleLineRows, FormErrorNote, Button` |
 | `NewContactForm` | 1 | `(4) FormField, SubmitButton` |
@@ -3074,7 +3155,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `OrganisationMemberCells` | 1 | `RecordsCell{ PersonLine }, RecordsCell{ Badge }, RecordsCell, ?canManage: RecordsCell{ Button }, Button` |
 | `OrganisationModuleCells` | 1 | `RecordsCell, RecordsCell{ Badge }, ?canSwitch: RecordsCell{ Button }` |
 | `OrganisationModulesPanel` | 1 | `DashboardPanel{ RecordsTable{ OrganisationModuleCells } }` |
-| `OrganisationOverviewTabs` | 1 | `TabStrip, ( ?shownTab === organisationOvervi…: OrganisationPeoplePanel \| ?shownTab === organisationOvervi…: OrganisationDetailsPanel \| ?shownTab === organisationOvervi…: OrganisationModulesPanel \| ?shownTab === organisationOvervi…: OrganisationDirectorsPanel \| ?shownTab === organisationOvervi…: OrganisationBillingPanel \| ?shownTab === organisationOvervi…: OrganisationDataPanel )` |
+| `OrganisationOverviewTabs` | 1 | `TabStrip, ( ?shownTab === organisationOvervi…: OrganisationPeoplePanel \| ?shownTab === organisationOvervi…: OrganisationDetailsPanel \| ?shownTab === organisationOvervi…: OrganisationModulesPanel \| ?shownTab === organisationOvervi…: OrganisationDirectorsPanel \| ?shownTab === organisationOvervi…: OrganisationBillingPanel \| ?shownTab === organisationOvervi…: ReceptionistMinutesPanel \| ?shownTab === organisationOvervi…: OrganisationDataPanel )` |
 | `OrganisationPeoplePanel` | 1 | `?canManage: Button, DashboardPanel{ RecordsTable{ OrganisationMemberCells } }, ?accountClosures.length > 0: AccountClosuresSection, Modal{ InviteMemberForm }, ?memberAwaitingRemoval !== null: DangerConfirmModal` |
 | `OrganisationPicker` | 1 | `[ FormField Button ]` |
 | `OrganisationRegister` | 1 | `(n) OrganisationRow` |
@@ -3146,6 +3227,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `PickMoreProspectsForm` | 1 | `Button` |
 | `PickedFirmDirectorsTable` | 1 | `RecordsTable{ (2) RecordsCell, RecordsCell{ ?held === null: Button } }` |
 | `PickedFromNote` | 1 | — |
+| `PictureModal` | 1 | `Button, Modal{ (3) FormField, FormErrorNote, [ Button SubmitButton ], ?picture !== null: TakeOutPictureForm }` |
 | `PipelineCardView` | 1 | — |
 | `PipelineColumnView` | 1 | `?column.cards as card (card.lead…: PipelineCardView` |
 | `PipelineFilters` | 1 | `?isFitShown \|\| isCashShown: ?isFitShown: (n) CountedFilterChip, ?isCashShown: (n) CountedFilterChip` |
@@ -3291,6 +3373,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `ReadyRankingList` | 1 | `ReadyRankingRow{ TabStrip, ?isTicking: TickedLineUpBar }` |
 | `ReadyRankingRow` | 1 | — |
 | `RecentCallsTable` | 1 | `RecordsTable{ (6) RecordsCell }` |
+| `ReceptionistMinutesPanel` | 1 | `?canBuy \|\| canAssign: ?canBuy && hasPrice: Button, ?canAssign: Button, DashboardPanel, DashboardPanel{ MinuteEntriesTable }, ?canBuy && hasPrice: Modal{ BuyMinutesForm }, ?canAssign: Modal{ AssignMinutesForm }` |
 | `ReconciliationMovesTable` | 1 | `RecordsTable{ (4) RecordsCell }` |
 | `RecordAbsenceForm` | 1 | `[ (4) FormField Button ]` |
 | `RecordApproverForm` | 1 | `[ Button FormErrorNote ]` |
@@ -3328,13 +3411,17 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `ResultPeriodToggle` | 1 | — |
 | `ReviewForm` | 1 | `DashboardPanel{ (2) FormField, Button, FormErrorNote }` |
 | `ReviewModelForm` | 1 | `FormErrorNote, [ FormField SubmitButton SavedAt ]` |
+| `ReviewedCallsTable` | 1 | `RecordsTable{ (4) RecordsCell }` |
 | `ReviewedClauseItem` | 1 | — |
+| `ReviseAgendaItem` | 1 | `RewordAgendaItemForm, FormErrorNote, Button` |
 | `RevisionHistory` | 1 | `DashboardPanel{ (n) RevisionItem }` |
 | `RevisionItem` | 1 | `(2) DocumentBadges` |
+| `RewordAgendaItemForm` | 1 | `(2) FormField, FormErrorNote, Button` |
+| `RewriteCloseModal` | 1 | `Button, Modal{ (2) FormField, FormErrorNote, [ Button SubmitButton ] }` |
 | `RfisAcrossProjectsTable` | 1 | `RecordsTable{ (2) RecordsCell, RecordsCell{ ?rfi.impliesVariation: Badge }, (5) RecordsCell, RecordsCell{ RequestStatusPill } }` |
 | `RightToWorkCheckCell` | 1 | — |
 | `RightToWorkTable` | 1 | `RecordsTable{ (2) RecordsCell, RecordsCell{ RightToWorkCheckCell }, (2) RecordsCell{ Badge } }` |
-| `RingingForm` | 1 | `FormField, [ (2) FormField ], FormField, [ (2) FormField ], SubmitButton` |
+| `RingingForm` | 1 | `FormField, [ (2) FormField ], (3) FormField, [ (2) FormField ], SubmitButton` |
 | `SalesLeaderboardTable` | 1 | `RecordsTable{ (6) RecordsCell }` |
 | `SalesScoreboardTable` | 1 | `RecordsTable{ (5) RecordsCell }` |
 | `SalesSkillHistory` | 1 | `(n) SalesSkillVersionRow` |
@@ -3347,6 +3434,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `SecondStepChoice` | 1 | `(2) SubmitButton` |
 | `SecondStepCodeForm` | 1 | `SecondStepCodeField, SubmitButton, ?isEmailed: SubmitButton` |
 | `SecondStepPanel` | 1 | `SubmitButton` |
+| `SeenForm` | 1 | `Button, FormErrorNote` |
 | `SegmentLegend` | 1 | — |
 | `SelfAssessmentBillCard` | 1 | `WidgetIcon, ?plan: PaymentTimeline, BreakdownTable` |
 | `SelfAssessmentSection` | 1 | `SectionHeading, [ SelfAssessmentBillCard ?paymentsOnAccount: PaymentsOnAccountCard MakingTaxDigitalCard Class2Card ]` |
@@ -3357,6 +3445,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `SendForSignature` | 1 | `Modal{ SignerFields, (3) FormField, FormErrorNote, SubmitButton }` |
 | `SendOnFields` | 1 | `(2) FormField` |
 | `SendOverLimit` | 1 | `SendingOptionRow{ Button }, DangerConfirmModal` |
+| `SendTestModal` | 1 | `Button, Modal{ FormField, FormErrorNote, [ Button SubmitButton ] }` |
 | `SendTopNow` | 1 | `SendingOptionRow{ Button }, DangerConfirmModal` |
 | `SendVatReturnForm` | 1 | `HmrcPressForm` |
 | `SendingFigure` | 1 | — |
@@ -3458,6 +3547,8 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `SuppliersTable` | 1 | `RecordsTable{ (6) RecordsCell }` |
 | `SupportTaskFacts` | 1 | `?task.resolution !== '': ProseText` |
 | `SupportTaskTable` | 1 | `RecordsTable{ (4) RecordsCell }` |
+| `TagEmailForm` | 1 | `?taggableEmails.length > 0: (n) TagEmailRow` |
+| `TagEmailRow` | 1 | `[ Button ?tracker.errorMessage !== null: FormErrorNote ]` |
 | `TaggedContentTable` | 1 | `RecordsTable{ (2) RecordsCell }` |
 | `TakeCisForm` | 1 | `[ FormField FormErrorNote Button ]` |
 | `TakeHomeActions` | 1 | `[ (2) LineIcon ]` |
@@ -3467,6 +3558,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `TakeHomeNote` | 1 | `StatusIcon` |
 | `TakeHomePageHead` | 1 | `PageMeta` |
 | `TakeHomePanel` | 1 | — |
+| `TakeOutPictureForm` | 1 | `FormErrorNote, Button` |
 | `TapCardForm` | 1 | `?isStepping: TapCardSteps, (n) TapCardScreen, TypedBoxField, ?!hasMeeting: MeetingTimeChoice, (2) Button` |
 | `TapCardScreen` | 1 | `(n) TapChoiceRow, ?typedBox !== null: TypedBoxField` |
 | `TapCardSteps` | 1 | `[ (2) Button ]` |
@@ -3488,7 +3580,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `TaskDepartmentField` | 1 | `SmallCapsField` |
 | `TaskDetailHeader` | 1 | `WorkspaceHeader{ TaskKindPill }` |
 | `TaskEditForm` | 1 | `(2) SmallCapsField, TaskStatusAndDueFields, TaskPlanningFields, TaskSequenceField, PriorityField, TaskGoalAndKindFields, TaskDepartmentField, TaskMoveFields, UserStoryFields, TeamPickerFieldset, FormErrorNote, SubmitButton` |
-| `TaskFactsPanel` | 1 | `DashboardPanel{ PriorityMarkToggle, ?task.dueDate !== null: TaskDueDate, TaskAutocompleteFact }` |
+| `TaskFactsPanel` | 1 | `DashboardPanel{ PriorityMarkToggle, ?task.dueDate !== null: TaskDueDate, ?canSeeAutocomplete: TaskAutocompleteFact }` |
 | `TaskFoldButton` | 1 | `?subtaskCount > 0: ChevronIcon` |
 | `TaskGoalChoiceForm` | 1 | — |
 | `TaskGoalModal` | 1 | `Modal{ FormErrorNote, WorkingNote, (n) TaskGoalChoiceForm }` |
@@ -3595,7 +3687,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `ViewReachedFrom` | 1 | — |
 | `WaitingGroupSection` | 1 | `(n) WaitingPanelTable` |
 | `WaitingOnYouList` | 1 | `(n) WaitingTaskRow` |
-| `WaitingPanelTable` | 1 | `DashboardPanel{ RecordsTable{ (3) RecordsCell } }` |
+| `WaitingPanelTable` | 1 | `DashboardPanel{ RecordsTable{ (3) RecordsCell, ?panel.canMarkSeen: RecordsCell{ SeenForm } }, ?canSeeEverything: SeenForm }` |
 | `WaitingTaskRow` | 1 | — |
 | `WatchListSuggestionLine` | 1 | — |
 | `WatchListSuggestionsForm` | 1 | `(n) WatchListSuggestionLine, FormErrorNote, SubmitButton` |
@@ -3610,6 +3702,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `WeeklyCashflowGridTable` | 1 | `RecordsTable{ RecordsCell, (n) RecordsCell }` |
 | `WhatIfCard` | 1 | `WidgetIcon` |
 | `WhatWeDoSection` | 1 | `(n) OfferStepCard, [ DiscoveryCallButton BrandWordmark ]` |
+| `WhatWeHaveBuiltSection` | 1 | `(n) BuiltProductCard` |
 | `Wireframe` | 1 | `WireframeNode` |
 | `WireframeNode` | 1 | `?depth <= deepestDrawn: (n) ( ?isContainer: (n) Self \| WireframeShape )` |
 | `WireframeShape` | 1 | — |
@@ -3625,6 +3718,7 @@ PageMeta, OfferStepsSection=( (n) OfferStepCard=( ?step.isMonthlyRetainer: Signa
 | `WorkingWeekdaysField` | 1 | — |
 | `WorkstationActionsTable` | 1 | `RecordsTable{ (4) RecordsCell, RecordsCell{ Badge }, RecordsCell }` |
 | `WriteChaserForm` | 1 | `ChaseInvoiceTicks, (4) FormField, Button, FormErrorNote` |
+| `WriteMinutesForm` | 1 | `FormField, FormErrorNote, Button` |
 | `YearComparisonCard` | 1 | — |
 | `+error` | 0 | `PageTitle, ?!isNotFound: FormErrorNote` |
 | `+layout` | 0 | `?slowNavigation.isShowingSkeleton: PageSkeleton, ?isFramed: PortalFrame, ?!isFramed && !isArchive: ( NavigationProgressLine, ?isPortal: PortalHeader, ?!isPortal: SiteHeader, SiteFooter ), NoticeTray` |

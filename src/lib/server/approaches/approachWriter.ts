@@ -1,25 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { approachColumns, approachTables, parseApproachRow } from './approachRecord';
 import { approachStates, type ApproachState } from '$lib/data/approaches/approachRules';
-import type { ApproachDraft, ProspectApproach } from '$lib/data/approaches/approach';
+import type { ProspectApproach } from '$lib/data/approaches/approach';
 
 const waitingToGo = [approachStates.drafted, approachStates.failed];
-
-/** Keeps a drafted approach in the batch named; the database refuses a second approach to a firm not taken out. */
-export async function insertApproach(supabase: SupabaseClient, batchId: string, draft: ApproachDraft, draftedBy: string): Promise<void> {
-	const row = {
-		batch_id: batchId,
-		company_number: draft.companyNumber,
-		to_email: draft.toEmail,
-		subject: draft.subject,
-		body: draft.body,
-		paragraph_findings: draft.paragraphFindings,
-		covered_company_numbers: draft.coveredCompanyNumbers,
-		drafted_by: draftedBy
-	};
-	const { error } = await supabase.from(approachTables.approaches).insert(row);
-	if (error) throw error;
-}
 
 /** The emails waiting to go, to the firms named or to any: drafted, or failed on an earlier try, and written from the firm's research; in ranked order, the ones nobody has placed after them, the oldest first. */
 export async function readSendableDrafts(supabase: SupabaseClient, companyNumbers: string[] | null): Promise<ProspectApproach[]> {

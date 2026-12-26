@@ -11,9 +11,7 @@ import { draftOfHeld } from '$lib/data/heldContributionDraft';
 import { heldKeptUnsaidWords } from '$lib/data/describeSeatControls';
 import type { HeldAnswerDraft } from '$lib/data/validateSeatControl';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
-import type { SeatAnswer } from './steerOwnClaude';
-
-const refused = (answer: string): SeatAnswer => ({ answer, isKept: false });
+import { refused, type SeatAnswer } from './seatAnswer';
 
 /** On the director's yes, the held piece is said through the same placing and saying as speak_on_board_item. */
 async function sayHeld(supabase: SupabaseClient, ownSeat: OwnSeat, held: HeldContribution, caller: RoomCaller): Promise<SeatAnswer> {

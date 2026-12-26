@@ -9,9 +9,7 @@ import { boardroomMeetingRefusals } from '$lib/data/boardroomMeetingRules';
 import type { MeetingCloseDraft } from '$lib/data/validateMeetingClose';
 import type { RoomCaller } from '$lib/data/placeBoardContribution';
 import type { Organisation } from '$lib/server/organisations/organisationRecord';
-import type { SeatAnswer } from './steerOwnClaude';
-
-const refused = (answer: string): SeatAnswer => ({ answer, isKept: false });
+import { refused, type SeatAnswer } from './seatAnswer';
 
 /**
  * The minute-taker closes an open meeting, once. Closing cannot be undone and ends the taking of answers, so while

@@ -1,6 +1,6 @@
 import type { StarlingFeedItem } from '$lib/data/books/bankFeeds/starlingFeedLines';
 import type { FeedDays } from '$lib/data/books/bankFeeds/bankFeedWindow';
-import { momentOnUkClock } from '$lib/data/ukClock';
+import { ukMidnightOf } from '$lib/data/ukClock';
 import { addDays } from '$lib/data/calendarDays';
 
 /** The account a token reads: Starling's ids for it and its main space, and its name. */
@@ -11,7 +11,6 @@ export class StarlingRefusal extends Error {}
 
 const starlingApi = 'https://api.starlingbank.com/api/v2';
 const HttpStatus = { unauthorised: 401, forbidden: 403 } as const;
-const startOfDay = '00:00';
 const theDayAfter = 1;
 
 type StarlingAccountRow = { accountUid: string; defaultCategory: string; name: string };
@@ -32,11 +31,6 @@ export async function readStarlingFeed(token: string, account: StarlingAccount, 
 	const path = `/feed/account/${account.accountUid}/category/${account.categoryUid}/transactions-between?${range}`;
 	const answer = (await askStarling(token, path)) as { feedItems?: StarlingFeedItem[] };
 	return answer.feedItems ?? [];
-}
-
-function ukMidnightOf(date: string): string {
-	const midnight = momentOnUkClock({ date, time: startOfDay }) as Date;
-	return midnight.toISOString();
 }
 
 async function askStarling(token: string, path: string): Promise<unknown> {

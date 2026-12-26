@@ -38,7 +38,7 @@ function emailOf(row: Row) {
 describe('rewriting only the close of an email waiting to go', () => {
 	it('keeps a lined up email lined up, every other word as it was', async () => {
 		const row: Row = { subject: 'Making Glenmore House AI-first', body: `${opening}\n\nCould I come over next week?\n\n${signOff}`, lined_up_at: linedUpToday, lined_up_by: james };
-		const said = await rewriteApproachClose(emailOf(row), { approachId: 'approach', close: softClose, whatChanged }, speaker);
+		const { said } = await rewriteApproachClose(emailOf(row), { approachId: 'approach', close: softClose, whatChanged }, speaker);
 		expect(said).toContain('stays lined up');
 		expect(row).toMatchObject({ body: `${opening}\n\n${softClose}\n\n${signOff}`, lined_up_at: linedUpToday, lined_up_by: james });
 	});
@@ -47,7 +47,7 @@ describe('rewriting only the close of an email waiting to go', () => {
 		const body = `${opening}\n\nI would love to talk.\n\n${signOff}`;
 		const row: Row = { subject: 'Making Glenmore House AI-first', body, lined_up_at: linedUpToday, lined_up_by: james };
 		const close = 'Could I come over next Friday?';
-		const said = await rewriteApproachClose(emailOf(row), { approachId: 'approach', close, whatChanged }, speaker);
+		const { said } = await rewriteApproachClose(emailOf(row), { approachId: 'approach', close, whatChanged }, speaker);
 		expect(said).not.toContain('visit or meet');
 		expect(row.body).toBe(`${opening}\n\n${close}\n\n${signOff}`);
 	});
@@ -55,8 +55,17 @@ describe('rewriting only the close of an email waiting to go', () => {
 	it('refuses a close the style still forbids, and changes nothing', async () => {
 		const body = `${opening}\n\nI would love to talk.\n\n${signOff}`;
 		const row: Row = { subject: 'Making Glenmore House AI-first', body, lined_up_at: linedUpToday, lined_up_by: james };
-		const said = await rewriteApproachClose(emailOf(row), { approachId: 'approach', close: 'Congratulations on the award.', whatChanged }, speaker);
+		const { said } = await rewriteApproachClose(emailOf(row), { approachId: 'approach', close: 'Congratulations on the award.', whatChanged }, speaker);
 		expect(said).toContain('congratulates');
+		expect(row.body).toBe(body);
+	});
+
+	it('refuses a close that makes the email longer than it can be, and changes nothing', async () => {
+		const body = `${opening}\n\nI would love to talk.\n\n${signOff}`;
+		const row: Row = { subject: 'Making Glenmore House AI-first', body, lined_up_at: linedUpToday, lined_up_by: james };
+		const close = 'Reply to this email. '.repeat(300);
+		const { said } = await rewriteApproachClose(emailOf(row), { approachId: 'approach', close, whatChanged }, speaker);
+		expect(said).toContain('longer than 5000 characters');
 		expect(row.body).toBe(body);
 	});
 });
